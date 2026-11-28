@@ -28,7 +28,7 @@ Max 4 MP / manőver (támadó)
   fázisánál mindkét oldalon
 ```
 
-Az MP keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes elvégzett Manővereit. A Manőver Pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így megvan a rizikója, hogy kudarc esetén elvesznek. Bővebben: Manőver [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) fázisa.
+Az **MP** keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes Manővereit. A pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így kudarc esetén elvesznek. Bővebben: Manőver [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) fázisa.
 
 ---
 
@@ -42,7 +42,7 @@ Itt az angol nyelvű szerepjátékokban előforduló "counter" jellegű felhaszn
 
 Amennyiben a karakter szeretne egy ellene irányuló Manővert nehezebbé tenni, akkor ő is beletehet maximum `2 MP` bónuszt a dobás Célszámába.
 
-**Fontos**: ezt a szándékát még a dobás **előtt** kell megtenni, így ha végül nem sikerül ellene a Manőver, akkor feleslegesen használta el a beáldozott pontot.
+Ezt szintén még a dobás **előtt** kell megtenni, így ha végül nem sikerül ellened a Manőver, akkor ezek a pontok is pocsékba mentek.
 
 ---
 
