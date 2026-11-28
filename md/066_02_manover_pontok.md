@@ -14,30 +14,28 @@ Manőver Pontok =
 
 Egy karakter [harcmodor](kepzettsegek.primer/harci/harcmodor.md) képzettség-szintjeinek összegét osztjuk el a **Tapasztalati Szinttel** (felfelé ↑ kerekítve), majd szorozzuk `2`-vel.
 
-Ez adja a **Manőver Pontok** mennyiségét. Látható, hogy a pontok értékének fenntartásához - a Tapasztalati Szint növekedésével - folyamatosan kell növelni a harcmodor képzettségeket. A Manőver pontok értéke így mindig `[0-10]` tartományban mozog.
+A keret értékének fenntartásához - a Tapasztalati Szint növekedésével - folyamatosan kell növelni a harcmodor képzettségeket, így az mindig `[0-10]` tartományban mozog.
 
 ---
 
 ### Felhasználása, Hatása
 
 ```
-Max 4 MP / manőver (aktív)
+Max 4 MP / manőver (támadó)
 
 1 MP:
   +1 módosítót ad "Ellenpróba"
   fázisánál mindkét oldalon
 ```
 
-A fenti pont keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes elvégzett Manővereit. A [Védő Érték regenerálódásakor](064_02_09_ve_regeneralodas.md) ez a keret is "visszatöltődik". A Manőver Pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így megvan a rizikója, hogy kudarc esetén elvesznek.
-
-Egy manőver során legfeljebb `4 MP` használható fel. Bővebben lásd: Manőver [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) fázisa.
+Az MP keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes elvégzett Manővereit. A Manőver Pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így megvan a rizikója, hogy kudarc esetén elvesznek. Bővebben: Manőver [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) fázisa.
 
 ---
 
 ### Ellenfelhasználás
 
 ```
-Max 2 MP / manőver (passzív)
+Max 2 MP / manőver (védekező)
 ```
 
 Itt az angol nyelvű szerepjátékokban előforduló "counter" jellegű felhasználásra gondolunk.
@@ -48,10 +46,9 @@ Amennyiben a karakter szeretne egy ellene irányuló Manővert nehezebbé tenni,
 
 ---
 
-### MP keret  regenerálódása
+### MP keret regenerálódása
 
-A **Manőver Pontok** keretét csak a **Védő Értékkel** együtt, azonos zavartalan pihenési körülmények között lehet visszanyerni.
-
+A **Manőver Pontok** keretét csak a [Védő Érték regenerálódásakor](064_02_09_ve_regeneralodas.md), zavartalan pihenési körülmények között lehet visszanyerni.
 
 ---
 
