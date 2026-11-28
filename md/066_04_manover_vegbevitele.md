@@ -59,6 +59,7 @@ Ha a **Végrehajtás** sikertelen, akkor a helyzet talán megvolt, de nem siker�
 
 ```
 Manőver Alap + k10
+ + módosítók
 
        vs
 
@@ -67,7 +68,12 @@ Manőver Célszám =
  + Manőver Nehézség
 ```
 
-🔆 A dobás `k10`-je **`Hátrány-2`** (`3 db k10`, a legkisebb számít), ha az alkalmazó bármely **Normál követelményt** nem teljesít (lásd lentebb). Hiányzó **Erős követelmény** esetén dobni sem lehet.
+Ha a dobott érték eléri a célszámot, akkor az **Ellenpróba** **sikeres volt.**
+
+Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent. Logikailag az **Ellenpróba** van előrébb, de a **Végrehajtás** gyorsabban számolható, ezért azt dobjuk előbb (ha van).
+
+-  [Manőver Alap](066_01_manover_alap.md)
+- [Manőver Pontok](066_02_manover_pontok.md)
 
 ### 🔆 Ellenpróba Dobás extra módosítói - nem-belharcos manővereknél
 
@@ -85,11 +91,9 @@ KM módosító
 Adott Manőver - Helyzetfüggő módosítók ∓
 ```
 
-Az egyes Manőverek adatlapján található **Helyzetfüggő módosítók** szintén az **Ellenpróba** dobásodhoz adódnak hozzá (nem a Célszámhoz). A pozitív érték értelemszerűen könnyít, a negatív nehezít.
-
 ### 🔆 Ellenpróba Dobás extra módosítói - csak belharcos manővereknél
 
-**[Belharcos](fortelyok.harci/belharcos.md) fortély** ismerete bónuszt ad a **támadó** és **védekező** számára is az **Ellenpróba** fázisnál. Ettől függetlenül Belharci szituációban mindenki, képzetlenül is megpróbálhatja mindegyik Manővert.
+**[Belharcos](fortelyok.harci/belharcos.md) fortély** ismerete bónuszt ad a **támadó** és **védekező** számára is az **Ellenpróba** fázisnál, de képzetlenség esetén is megpróbálható mindegyik Manőver - nincs büntetés.
 
 ```
 +1 / Manőver pont
@@ -121,12 +125,6 @@ Belharcos manővereknél csak:
   +2 / Belharc fortély fok (védekező)
 ```
 
-Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent, amelynek sikere függ a karakter és ellenfelének **Manőver Alapjától**, a Manőver **Nehézségétől** és egyéb módosító körülményektől. A játékban logikailag az **Ellenpróbának** kéne előbb jönnie, de mivel a **Végrehajtás** gyorsabban számolható, azt dobjuk előbb (ha van).
-
-Az **Ellenpróba** dobása során a KM meghatározza a próba **Célszámát**, a játékos, pedig veszi [Manőver Alapját](066_01_manover_alap.md), esetlegesen felhasznál [Manőver Pontokat](066_02_manover_pontok.md), majd dob hozzá `k10`-zel. Ha a végső érték eléri a célszámot, akkor az **Ellenpróba** **sikeres volt.**
-
-Ha csak az **Ellenpróba** az adott Manőver követelménye, akkor annak sikere esetén az egész **Manőver** automatikusan sikeresnek tekinthető.
-
 ### Manőver Pontok
 
 ```
@@ -137,7 +135,7 @@ Egyszerre elkölthető
 
 Opcionális felhasználásukkal mindkét fél növelheti esélyeit: a támadó fél az **Ellenpróba** dobásához adhat bónusz pontokat, a védekező a Manőver Célszámát növelheti ugyanígy. Támadó oldalán egy manőverre maximum `4 MP`, védő oldalon `2 MP` használható fel és ezt előre be kell jelenteniük - még a dobások előtt.
 
-Manőver Pontokat a **Védő Értékkel** együtt, azonos zavartalan pihenési körülmények között lehet visszanyerni.
+A **Manőver Pontok** keretét a **Védő Értékkel** együtt, azonos zavartalan pihenési körülmények között lehet visszanyerni.
 
 ---
 
@@ -145,7 +143,12 @@ Manőver Pontokat a **Védő Értékkel** együtt, azonos zavartalan pihenési k
 
 ### 🟨 Normál Manőver-követelmények
 
-Jártassági küszöb - például adott **Harcmodor** szint, **fortély** fok. Ha nem teljesül bármelyik, a Manőver akkor is megkísérelhető, de az **Ellenpróba** dobásnál `Hátrány-2` büntetést kapsz (nem halmozódik).
+```
+Hiánya:
+  Hátrány-2 Ellenpróba dobásra
+```
+
+Jártassági küszöb - például adott **Harcmodor** szint, **fortély** fok. Ha nem teljesül bármelyik, jár a büntetés (nem halmozódik).
 
 ### 🟥 Erős Manőver-követelmények
 
