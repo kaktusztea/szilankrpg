@@ -72,7 +72,7 @@ Ha a dobott érték eléri a célszámot, akkor az **Ellenpróba** **sikeres vol
 
 Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent. Logikailag az **Ellenpróba** van előrébb, de a **Végrehajtás** gyorsabban számolható, ezért azt dobjuk előbb (ha van).
 
--  [Manőver Alap](066_01_manover_alap.md)
+- [Manőver Alap](066_01_manover_alap.md)
 - [Manőver Pontok](066_02_manover_pontok.md)
 
 ### 🔆 Ellenpróba Dobás extra módosítói - nem-belharcos manővereknél
@@ -93,7 +93,7 @@ Adott Manőver - Helyzetfüggő módosítók ∓
 
 ### 🔆 Ellenpróba Dobás extra módosítói - csak belharcos manővereknél
 
-**[Belharcos](fortelyok.harci/belharcos.md) fortély** ismerete bónuszt ad a **támadó** és **védekező** számára is az **Ellenpróba** fázisnál, de képzetlenség esetén is megpróbálható mindegyik Manőver - nincs büntetés.
+**[Belharcos](fortelyok.harci/belharcos.md) fortély** ismerete bónuszt ad a **támadó** és **védekező** számára is az **Ellenpróba** fázisnál, de képzetlenség esetén is megpróbálható mindegyik Manőver.
 
 ```
 +1 / Manőver pont
