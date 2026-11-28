@@ -70,7 +70,7 @@ Manőver Célszám =
 
 Ha a dobott érték eléri a célszámot, akkor az **Ellenpróba** **sikeres volt.**
 
-Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent. Logikailag az **Ellenpróba** van előrébb, de a **Végrehajtás** gyorsabban számolható, ezért azt dobjuk előbb (ha van).
+Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent. Logikailag az **Ellenpróba** van előrébb, de a **Végrehajtás** gyorsabban számolható, ezért dobjuk azt előbb (ha van).
 
 - [Manőver Alap](066_01_manover_alap.md)
 - [Manőver Pontok](066_02_manover_pontok.md)
@@ -124,18 +124,6 @@ Belharc körülmények (KM): **mindegyik** belharcos manőverre érvényes. Ez a
 Belharcos manővereknél csak:
   +2 / Belharc fortély fok (védekező)
 ```
-
-### Manőver Pontok
-
-```
-Egyszerre elkölthető
- max 4: Támadó
- max 2: Védekező
-```
-
-Opcionális felhasználásukkal mindkét fél növelheti esélyeit: a támadó fél az **Ellenpróba** dobásához adhat bónusz pontokat, a védekező a Manőver Célszámát növelheti ugyanígy. Támadó oldalán egy manőverre maximum `4 MP`, védő oldalon `2 MP` használható fel és ezt előre be kell jelenteniük - még a dobások előtt.
-
-A **Manőver Pontok** keretét a **Védő Értékkel** együtt, azonos zavartalan pihenési körülmények között lehet visszanyerni.
 
 ---
 

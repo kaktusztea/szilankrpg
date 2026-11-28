@@ -21,10 +21,11 @@ Ez adja a **Manőver Pontok** mennyiségét. Látható, hogy a pontok értékén
 ### Felhasználása, Hatása
 
 ```
-1 Manőver Pont:
-   +1 módosítót ad a Manőver
-   "Ellenpróba" fázisánál
-   mindkét oldalon
+Max 4 MP / manőver (aktív)
+
+1 MP:
+  +1 módosítót ad "Ellenpróba"
+  fázisánál mindkét oldalon
 ```
 
 A fenti pont keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes elvégzett Manővereit. A [Védő Érték regenerálódásakor](064_02_09_ve_regeneralodas.md) ez a keret is "visszatöltődik". A Manőver Pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így megvan a rizikója, hogy kudarc esetén elvesznek.
@@ -36,7 +37,7 @@ Egy manőver során legfeljebb `4 MP` használható fel. Bővebben lásd: Manőv
 ### Ellenfelhasználás
 
 ```
-Max 2 MP / manőver
+Max 2 MP / manőver (passzív)
 ```
 
 Itt az angol nyelvű szerepjátékokban előforduló "counter" jellegű felhasználásra gondolunk.
@@ -47,10 +48,17 @@ Amennyiben a karakter szeretne egy ellene irányuló Manővert nehezebbé tenni,
 
 ---
 
+### MP keret  regenerálódása
+
+A **Manőver Pontok** keretét csak a **Védő Értékkel** együtt, azonos zavartalan pihenési körülmények között lehet visszanyerni.
+
+
+---
+
 ### NJK Manőver Pontok
 
 ```
-NJK: 0 MP
+Átlag NJK: 0 MP
 
 Erős, Kalandozó, Őrszem NJK:
   annyi MP, mint egy JK esetén
@@ -58,7 +66,7 @@ Erős, Kalandozó, Őrszem NJK:
 
 A **Nem Játékos Karakterek** alapból **nem kapnak** `MP` javadalmazást.
 
-A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy különleges esetben ugyanannyi `MP` mennyiséggel rendelkeznek, mint egy **Játékos Karakter**: mégpedig akkor, amennyiben ők is [**Kalandozók**](010_03_00_karakter_jellemzoi.md), vagy **[Őrszemek](010_03_02_orszem_karakterek.md)**.
+A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy különleges esetben ugyanannyi `MP` mennyiséggel rendelkeznek, mint egy **Játékos Karakter** amennyiben ők is [**Kalandozók**](010_03_00_karakter_jellemzoi.md), vagy **[Őrszemek](010_03_02_orszem_karakterek.md)**.
 
 ---
 
