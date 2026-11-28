@@ -15,6 +15,7 @@ manőverek:
     fázis_cselekvő: ""         # opcionális. Üres ("") ha nincs. Map: fázis-betű → "én" | "ellenfél"
       # Default (ha nincs megadva): M → ellenfél, V → én, E → én (az alkalmazó szemszögéből).
       # Pl. Távoltartás: { M: "én" } - a Megakasztást az alkalmazó adja.
+    megakasztás_túldobás: 0    # opcionális (int). Ha a Megakasztás talál, a manőver NEM zárul le: az Ellenpróba ennyi túldobással még sikeres (pl. Belharcba kerülés: 4, md/066_06 Nagy siker). Hiányzik = a találat lezárja a manővert.
     ellenpróba_bünteti: false  # opcionális. true = az Ellenpróba NEM buktató: sikertelenül is sikeres a manőver, de büntetés jár (pl. Átsiklás, Kibontakozás).
     hatás:                     # kötelező, dict: { aktív: [...], passzív: [...] } - mondatonként egy elem.
       aktív: []                # az alkalmazó (én hajtom végre) szemszögéből
@@ -23,7 +24,7 @@ manőverek:
     követelmények: ""          # opcionális. Üres ("") ha nincs. Lista ha van:
       # - erősség: "normál"    # "normál" = hiány → Ellenpróba Hátrány-2 (nem halmozódik); "erős" = hiány → auto-kudarc
       #   típus: "képzettség"  # gépi (auto-kiértékelt): "képzettség" | "fortély" | "fegyver_kategória" | "fegyver_sebzéstípus"; informatív: "egyéb"
-      #   név: ""              # gépi (képzettség/fortély): a képzettség/fortély neve ("Harcmodor" = bármely harcmodor-képzettség max szintje)
+      #   név: ""              # gépi (képzettség/fortély): a képzettség/fortély neve ("harcmodor" elem nélkül = az aktuálisan HASZNÁLT harcmodor szintje)
       #   érték: 0             # gépi: képzettség szint / fortély fok küszöb (szám); VAGY fegyver_kategória kulcs / sebzéstípus-betű (string, pl. "kardvívó", "V")
       #   leírás: ""           # informatív ("egyéb"): a játékos/KM dönti el, teljesül-e
     helyzetfüggő_módosítók: "" # opcionális. Üres ("") ha nincs. Lista ha van (kepzettseg minta):

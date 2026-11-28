@@ -184,6 +184,8 @@ export interface ManoverEntry {
   fázis_info: { aktív: Record<string, string>; passzív: Record<string, string> };
   fázis_cselekvő: Record<string, 'én' | 'ellenfél'>;
   ellenpróba_bünteti: boolean;
+  /** Találó Megakasztás után az Ellenpróba ennyi túldobással még sikeres (md/066_06 Nagy siker); null = a találat lezár. */
+  megakasztás_túldobás: number | null;
   /** Hatás-szövegek a dobó szemszögéből: aktív (én hajtom végre) / passzív (ellenem). */
   hatás: { aktív: string[]; passzív: string[] };
   végrehajtás_té_módosító: number;

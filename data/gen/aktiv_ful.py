@@ -84,6 +84,7 @@ def generate_aktiv_ful():
         fcs = m.get('fázis_cselekvő')
         m['fázis_cselekvő'] = fcs if isinstance(fcs, dict) else {}
         m.setdefault('ellenpróba_bünteti', False)
+        m.setdefault('megakasztás_túldobás', None)
         m.setdefault('végrehajtás_té_módosító', _manover_konst['végrehajtás_TÉ_standard'])
 
     write_json('taktikak.json', taktikak)

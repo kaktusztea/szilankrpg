@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc } from '../../engine/harc/manover-dobas-calc';
+import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc, ellenpróbaTöbblet } from '../../engine/harc/manover-dobas-calc';
 import type { FázisEredmény } from '../../engine/harc/manover-dobas-calc';
 
 describe('parseFázisok', () => {
@@ -90,5 +90,26 @@ describe('manőverFázisSikeres', () => {
   });
   it('bünteti, de nem E fázis → cselekvő-alapú', () => {
     expect(manőverFázisSikeres('V', 'nem', bünteti)).toBe(false);
+  });
+});
+
+describe('Nagy siker: megakasztás_túldobás (md/066_06 Belharcba kerülés)', () => {
+  const belharcba = { ellenpróba_bünteti: false, fázis_cselekvő: {}, megakasztás_túldobás: 4 };
+  const sima = { ellenpróba_bünteti: false, fázis_cselekvő: {} };
+  it('találó Megakasztás (igen) nem zárja le a manővert; sima manővernél igen', () => {
+    expect(manőverFázisSikeres('M', 'igen', belharcba)).toBe(true);
+    expect(manőverFázisSikeres('M', 'pending', belharcba)).toBe(false);
+    expect(manőverFázisSikeres('M', 'igen', sima)).toBe(false);
+  });
+  it('az Ellenpróba továbbra is dönt', () => {
+    expect(manőverFázisSikeres('E', 'igen', belharcba)).toBe(true);
+    expect(manőverFázisSikeres('E', 'nem', belharcba)).toBe(false);
+  });
+  it('ellenpróbaTöbblet: csak találó Megakasztás után +4', () => {
+    expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['igen', 'pending'])).toBe(4);
+    expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['nem', 'pending'])).toBe(0);
+    expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['pending', 'pending'])).toBe(0);
+    expect(ellenpróbaTöbblet(belharcba, ['E'], ['pending'])).toBe(0);   // Meglepetés: nincs M
+    expect(ellenpróbaTöbblet(sima, ['M', 'E'], ['igen', 'pending'])).toBe(0);
   });
 });

@@ -58,6 +58,8 @@ export interface ManőverDef {
   fázis_info: { aktív: Record<string, string>; passzív: Record<string, string> };
   fázis_cselekvő: Record<string, 'én' | 'ellenfél'>;
   ellenpróba_bünteti: boolean;
+  /** Találó Megakasztás után az Ellenpróba ennyi túldobással még sikeres (md/066_06 Nagy siker). */
+  megakasztás_túldobás?: number | null;
   típus: string;
   hatás: { aktív: string[]; passzív: string[] };
   végrehajtás_té_módosító: number;
@@ -428,9 +430,11 @@ export function fázisSikeres(eredmény: FázisEredmény, cselekvő: 'én' | 'el
  */
 export function manőverFázisSikeres(
   fázis: 'M' | 'V' | 'E', eredmény: FázisEredmény,
-  manőver: Pick<ManőverDef, 'ellenpróba_bünteti' | 'fázis_cselekvő'>,
+  manőver: Pick<ManőverDef, 'ellenpróba_bünteti' | 'fázis_cselekvő' | 'megakasztás_túldobás'>,
 ): boolean {
   if (manőver.ellenpróba_bünteti && fázis === 'E') return eredmény !== 'pending';
+  // Nagy siker (md/066_06): a találó Megakasztás nem zárja le a manővert - az Ellenpróba dönt (+túldobással).
+  if (manőver.megakasztás_túldobás && fázis === 'M') return eredmény !== 'pending';
   return fázisSikeres(eredmény, fázisCselekvő(fázis, manőver.fázis_cselekvő));
 }
 
@@ -519,6 +523,19 @@ export const FÁZIS_FELIRAT: Record<'M' | 'V' | 'E', string> = {
  * (HM/10 ↑), a KM [-5;+5] módosítója pedig a dobás előtt dől el. Ha a dobás végső értéke
  * (Manőver Alap + módosítók + k10) a Nehézséget sem éri el, a célszám semmiképp nem teljesül.
  */
+/**
+ * Az Ellenpróba célszám-többlete (md/066_06 Nagy siker): ha a manőver `megakasztás_túldobás`-t ad és a
+ * Megakasztás (ellenfél-cselekvő) TALÁLT, az Ellenpróba csak ennyi túldobással sikeres. Egyébként 0.
+ */
+export function ellenpróbaTöbblet(
+  manőver: Pick<ManőverDef, 'megakasztás_túldobás' | 'fázis_cselekvő'>,
+  fázisok: ('M' | 'V' | 'E')[], eredmények: FázisEredmény[],
+): number {
+  const i = fázisok.indexOf('M');
+  if (!manőver.megakasztás_túldobás || i < 0 || fázisCselekvő('M', manőver.fázis_cselekvő) !== 'ellenfél') return 0;
+  return eredmények[i] === 'igen' ? manőver.megakasztás_túldobás : 0;   // 'igen' = a megakasztó talált
+}
+
 export function ellenpróbaBiztosKudarc(dobásVégső: number, nehézség: number): boolean {
   return dobásVégső < nehézség;
 }

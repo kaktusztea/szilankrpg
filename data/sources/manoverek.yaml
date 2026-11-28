@@ -620,6 +620,7 @@ manőverek:
   típus: "belharcos"
   nehézség: 9
   fázisok: "M,E"
+  megakasztás_túldobás: 4   # Nagy siker (md/066_06): találó Megakasztás után is sikeres, ha az Ellenpróba +4-gyel túldob
   hatás:
     aktív:
       - "Belharci szituáció létrejött."

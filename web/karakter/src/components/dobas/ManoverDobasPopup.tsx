@@ -15,7 +15,7 @@ import type { DobásHatás } from '../../engine/harc/combat-roll-info';
 import type { ProbaDobás } from '../../engine/dice';
 import {
   type Mód, type FázisEredmény, type ManőverDef, type KövetelményDöntés,
-  követelményÁllapot, parseFázisok, könnyítettFázisok, helyzetKönnyítés, aktívFegyverInfo,
+  követelményÁllapot, ellenpróbaTöbblet, parseFázisok, könnyítettFázisok, helyzetKönnyítés, aktívFegyverInfo,
   calcManőverPont, getBelharcFok, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, rontottVFázis,
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
 } from '../../engine/harc/manover-dobas-calc';
@@ -145,6 +145,9 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const ellenpróbaSzint = netElőnySzint(ellenpróbaForrások);
 
   const fázisSikeresM = (i: number, e: FázisEredmény) => manőverFázisSikeres(fázisok[i], e, manőver);
+  // Nagy siker (md/066_06): találó Megakasztás után az Ellenpróba célszáma ennyivel nő (különben 0).
+  const többlet = ellenpróbaTöbblet(manőver, fázisok, eredmények);
+  const ellenpróbaNehézség = manőver.nehézség + többlet;
 
   // Find current active phase (first pending), but stop if manőver already failed.
   const manőverMárSikertelen = eredmények.some((e, i) => e !== 'pending' && !fázisSikeresM(i, e));
@@ -253,14 +256,14 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   /** Aktív Ellenpróba roll: below the bare Nehézség the target can't be reached even with ellen MA 0 -> auto "Nem értem el". */
   function onEDobás(d: ProbaDobás | null) {
     setEDobás(d);
-    if (d && ellenpróbaBiztosKudarc(ellenpróbaAlap + d.eredmény, manőver.nehézség)) handleSiker(false);
+    if (d && ellenpróbaBiztosKudarc(ellenpróbaAlap + d.eredmény, ellenpróbaNehézség)) handleSiker(false);
   }
 
   /** Rolled result shown in a closed phase header (aktív V/E only; passive mode has no own roll). */
   function lezártÉrték(f: 'M' | 'V' | 'E'): string | null {
     if (mód !== 'aktív') return null;
     if (f === 'V' && vÖsszeg != null) return `${vÖsszeg}`;
-    if (f === 'E' && eDobás) return `${ellenpróbaAlap + eDobás.eredmény} vs ${manőver.nehézség}+MA`;
+    if (f === 'E' && eDobás) return `${ellenpróbaAlap + eDobás.eredmény} vs ${ellenpróbaNehézség}+MA`;
     return null;
   }
 
@@ -296,6 +299,9 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   );
 
   function renderEllenpróba() {
+    const nagySikerSor = többlet > 0 && (
+      <div className="manover-konnyites-chip">Megakasztás talált: csak legalább {többlet}-gyel túldobva sikeres (Nagy siker)</div>
+    );
     if (mód === 'aktív') {
       // §066_04: a Helyzetfüggő módosítók a DOBÁShoz adódnak (nem a Célszámhoz). A Célszám fix:
       // a Manőver Nehézsége + ellenfél Manőver Alapja. Pozitív szitMod könnyít (nagyobb dobás).
@@ -303,8 +309,9 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
       const dobható = !szitLehetetlen && !szitImmunis;
       return (
         <div className="manover-fazis-info">
+          {nagySikerSor}
           {dobható && !eDobás && (
-            <EllenprobaParbaj alap={ellenpróbaAlap} kocka={ELLENPRÓBA_KOCKA} szint={ellenpróbaSzint} célszám={manőver.nehézség} />
+            <EllenprobaParbaj alap={ellenpróbaAlap} kocka={ELLENPRÓBA_KOCKA} szint={ellenpróbaSzint} célszám={ellenpróbaNehézség} />
           )}
           {dobható && !eDobás && ellenpróbaForrások.length > 0 && (
             <ForrasLista hatások={ellenpróbaForrások} szint={ellenpróbaSzint} alapSzint={ellenpróbaSzint} onVissza={() => {}} />
@@ -313,16 +320,17 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
           {dobható && (
             <ManoverDobasSor alap={ellenpróbaAlap} alapLabel="Alap" kocka={ELLENPRÓBA_KOCKA} szint={ellenpróbaSzint}
               dobás={eDobás} setDobás={onEDobás}
-              cél={<><strong className="manover-celszam-ertek">{manőver.nehézség}</strong> + ellen MA</>} />
+              cél={<><strong className="manover-celszam-ertek">{ellenpróbaNehézség}</strong> + ellen MA</>} />
           )}
         </div>
       );
     }
     // Passzív: a passzív-oldali táblák (pl. fegyver-extrák: "Lefegyverzés ellene nehezebb +2") a passzív
     // fél szemszögéből értendők - pozitív = neki kedvez → az ellenfél célszáma nő (mint a költött MP).
-    const célszám = manőverAlap + manőver.nehézség + ellenpróbaMódosító;
+    const célszám = manőverAlap + ellenpróbaNehézség + ellenpróbaMódosító;
     return (
       <div className="manover-fazis-info">
+        {nagySikerSor}
         {kapszulák}
         <div className="manover-ep-vs-row">
           <span className="manover-ep-side">Célszám: <strong className="manover-celszam-ertek">{célszám}</strong></span>
@@ -404,7 +412,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
             const kész = eredmények[i] !== 'pending';
             return (
               <div key={i} className={`manover-fazis${isAktív ? ' manover-fazis-aktiv' : ''}${kész ? ' manover-fazis-done' : ''}`}>
-                <ManoverFazisFejlec fázis={f} aktív={isAktív} kész={kész} sikeres={fázisSikeresM(i, eredmények[i])}
+                <ManoverFazisFejlec fázis={f} aktív={isAktív} kész={kész} sikeres={fázisSikeresM(i, eredmények[i]) && !(f === 'M' && többlet > 0)}
                   lezártÉrték={kész ? lezártÉrték(f) : null} téVégső={téVégső} onTé={() => setAlPopup('té')} />
                 {isAktív && renderAktívFázis(f)}
               </div>
