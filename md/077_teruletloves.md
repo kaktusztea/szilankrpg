@@ -8,18 +8,14 @@ K: lövészek átlagos
 ```
 
 ```
-Célszám (VÉ) =
+Célszám =
    + 10
    + (Távolság / 20) ↓
    - (K / 3) ↓
    - Lövészek száma
-```
-
-```
-Pajzs lövészek felé tartva
- +3: Kis pajzs
- +6: Közepes pajzs
- +9: nagy pajzs
+   + 3: Kis pajzs (lövészek felé tartva)
+   + 6: Közepes pajzs
+   + 9: nagy pajzs
 ```
 
 ```

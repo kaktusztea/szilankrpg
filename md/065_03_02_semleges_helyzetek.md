@@ -56,6 +56,12 @@ Minden pajzs TÉ,VÉ értéke
   Kis Pajzsnak számít
 ```
 
+```
+Más ellenfelek ellen
+  akik nem belharcolnak veled, teljes,
+  fegyveres harcértékeddel küzdhetsz
+```
+
 <br />
 
 ---

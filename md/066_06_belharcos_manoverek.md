@@ -49,7 +49,7 @@
 
 🔆 **Nagy siker**: `4`-gyel túldobott Ellenpróbánál még sebző **Megakasztás** támadást elszenvedve is bekerülsz belharci szituációba, szóval mindenképp dobjatok Ellenpróbát.
 
-🔆 Ha az ellenfél úgy dönt, hogy szándékosan beenged belharcba, akkor nincs szükség a Manőverre.
+🔆 Az ellenfél dönthet úgy, hogy szándékosan beenged belharcba → nincs szükség a Manőverre.
 
 **Kapcsolódik**: [Manőverfókuszok: Belharcmozgás](fortelyok.harci/manoverfokuszok_belharcmozgas.md) fortély
 
