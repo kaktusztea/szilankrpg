@@ -132,8 +132,8 @@ A `Szilánk` rendszerében nincsenek kasztok, egyes jellemzőket szabad pontokb�
 ![](https://progress-bar.xyz/100/?title=H%C3%A1tterek%20%20%20%20%20%20%20%20%20%20%20&width=200&color=babaca)\
 ![](https://progress-bar.xyz/98/?title=Harcrendszer%20%20%20%20%20%20%20&width=200&color=babaca)\
 ![](https://progress-bar.xyz/15/?title=M%C3%A1giarendszer%20%20%20%20%20%20&width=200&color=babaca)\
-![](https://progress-bar.xyz/85/?title=Méregrendszer%20%20%20%20%20%20&width=200&color=babaca)\
-![](https://progress-bar.xyz/90/?title=Szituációk%20%20%20%20%20%20%20%20%20&width=200&color=babaca)
+![](https://progress-bar.xyz/95/?title=Méregrendszer%20%20%20%20%20%20&width=200&color=babaca)\
+![](https://progress-bar.xyz/100/?title=Szituációk%20%20%20%20%20%20%20%20%20&width=200&color=babaca)
 
 ## Eszközök
 
@@ -1651,7 +1651,11 @@ Mikor karaktert alkotsz, elképzeled magad előtt a külsejét, megálmodod a be
 
 A későbbiekben ezek a számok fogják alapját adni a karakter más, összetettebb jellemzőinek, számértékeinek, ezért javasolt igen áttekintően meghatározni őket. A fenti alapvető értékek leírását az ún. **Tulajdonságokkal** végezzük, melyekből `8` darab különbözőt definiálunk.
 
+### Fizikai Tulajdonságok
+
 [Erő](010_05_01_01_ero.md) - [Edzettség](010_05_01_02_edzettseg.md) - [Ügyesség](010_05_01_03_ugyesseg.md) - [Gyorsaság](010_05_01_04_gyorsasag.md)
+
+### Szellemi Tulajdonságok
 
 [Intelligencia](010_05_01_05_intelligencia.md) - [Emlékezet](010_05_01_06_emlekezet.md) - [Önuralom](010_05_01_07_onuralom.md) - [Érzékenység](010_05_01_08_erzekenyseg.md)
 
@@ -12665,7 +12669,7 @@ A [Csoportos képzettségpróba](030_06_02_csoportos_kepzettsegproba.md) fejezet
 
 Egyes **[Státuszok](082_statuszok.md)** hatására [Hátrány-1 és Hátrány-2](081_hatasok.md#%EF%B8%8F-el%C5%91ny12-%C3%A9s-h%C3%A1tr%C3%A1ny-12-hat%C3%A1sok) Hatásokat szenvedhetsz el képzettségpróba dobásodra. Az alábbiak egyfajta "fordított kivonatot" mutatnak a **Státuszok** oldalból kiválogatva.
 
-A Fizikai / Szellemi / Szociális / nem-harci kategóriák jelentése: [Próba-kategóriák](010_11_bonuszok_alkalmazasi_sorrendje_okolszabalyok.md#-ökölszabály-próba-kategóriák).
+A Fizikai / Szellemi / Szociális kategóriák jelentése: [Próba-kategóriák](010_11_bonuszok_alkalmazasi_sorrendje_okolszabalyok.md#-ökölszabály-próba-kategóriák).
 
 ---
 
@@ -12688,7 +12692,6 @@ A Fizikai / Szellemi / Szociális / nem-harci kategóriák jelentése: [Próba-k
 - Átkozott Viselkedés (`2`) (KM határozza meg)
 - Eszmélet (`2`) Kábultság
 - Érzékvesztés (`2`) Részleges (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Fizikai (`3`) Elcsigázottság (nem-harci képzettségekre)
 - Hangulat (`3`) Eufórikus (koncentrációt igénylő feladatokra)
 - Sérült (`2`) S4
 
@@ -12708,6 +12711,7 @@ Automatikus kudarc
 `Hátrány-1`
 
 - Felszerelés keret aktuális értéke: `-1`
+- Fizikai (`3`) Elcsigázottság
 - Rosszullét (`1`) Közepes
 
 `Hátrány-2`
@@ -12721,12 +12725,14 @@ Automatikus kudarc
 
 `Hátrány-1`
 
-- Fizikai (`1`) Fáradtság
+- Fizikai (`1`) Fáradtság, Fejfájás
+- Rosszullét (`2`) Erős
 - Szellemi (`2`) Eltompultság
 
 `Hátrány-2`
 
 - Fizikai (`2`) Kimerültség
+- Fizikai (`3`) Elcsigázottság
 - Szellemi (`3`) Delírium (nem-mágikus)
 - Zavar (`1`) Kizökkent
 
@@ -12742,7 +12748,6 @@ Automatikus kudarc
 `Hátrány-1`
 
 - Félelem (`1`) Szorongás
-- Rosszullét (`2`) Erős
 - Szellemi (`2`) Eltompultság
 - Trauma (`1`) Lélekrepedés (Önuralom / Érzékenység használatakor)
 
@@ -24118,7 +24123,7 @@ Módosítók • csak az 1.támadásra!
 → ❌ Harci taktikák NEM használhatóak
 
 → Manőver: [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) használható (páncél megkerüléséhez) ✅
-→ Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról](066_05_altalanos_manoverek.md#rávetődés-hátulról) - követelményük az **Orvtámadás** helyzet
+→ Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról - észrevétlenül](066_05_altalanos_manoverek.md#rávetődés-hátulról---észrevétlenül) - követelményük az **Orvtámadás** helyzet
 → [Manőverek és Orvtámadás viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---orvtámadás): `(E)llenpróba` dobás csak
 
 <br />
@@ -24196,6 +24201,12 @@ Pajzsok belharcban
 
 Minden pajzs TÉ,VÉ értéke
   Kis Pajzsnak számít
+```
+
+```
+Más ellenfelek ellen
+  akik nem belharcolnak veled, teljes,
+  fegyveres harcértékeddel küzdhetsz
 ```
 
 <br />
@@ -25290,43 +25301,48 @@ Manőver Pontok =
 
 Egy karakter [harcmodor](kepzettsegek.primer/harci/harcmodor.md) képzettség-szintjeinek összegét osztjuk el a **Tapasztalati Szinttel** (felfelé ↑ kerekítve), majd szorozzuk `2`-vel.
 
-Ez adja a **Manőver Pontok** mennyiségét. Látható, hogy a pontok értékének fenntartásához - a Tapasztalati Szint növekedésével - folyamatosan kell növelni a harcmodor képzettségeket. A Manőver pontok értéke így mindig `[0-10]` tartományban mozog.
+A keret értékének fenntartásához - a Tapasztalati Szint növekedésével - folyamatosan kell növelni a harcmodor képzettségeket, így az mindig `[0-10]` tartományban mozog.
 
 ---
 
 ### Felhasználása, Hatása
 
 ```
-1 Manőver Pont:
-   +1 módosítót ad a Manőver
-   "Ellenpróba" fázisánál
-   mindkét oldalon
+Max 4 MP / manőver (támadó)
+
+1 MP:
+  +1 módosítót ad "Ellenpróba"
+  fázisánál mindkét oldalon
 ```
 
-A fenti pont keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes elvégzett Manővereit. A [Védő Érték regenerálódásakor](064_02_09_ve_regeneralodas.md) ez a keret is "visszatöltődik". A Manőver Pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így megvan a rizikója, hogy kudarc esetén elvesznek.
-
-Egy manőver során legfeljebb `4 MP` használható fel. Bővebben lásd: Manőver [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) fázisa.
+Az **MP** keretet `1` harci jelenet során használhatja fel a karakter - megtámogatva egyes Manővereit. A pontokat a Manőver dobásainak megkezdése **előtt** kell beletenni, így kudarc esetén elvesznek. Bővebben: Manőver [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) fázisa.
 
 ---
 
 ### Ellenfelhasználás
 
 ```
-Max 2 MP / manőver
+Max 2 MP / manőver (védekező)
 ```
 
 Itt az angol nyelvű szerepjátékokban előforduló "counter" jellegű felhasználásra gondolunk.
 
-Amennyiben a karakter szeretne egy ellene irányuló Manővert nehezebbé tenni, akkor ő is beletehet maximum `2 MP` bónuszt a dobás Nehézségébe.
+Amennyiben a karakter szeretne egy ellene irányuló Manővert nehezebbé tenni, akkor ő is beletehet maximum `2 MP` bónuszt a dobás Célszámába.
 
-**Fontos**: ezt a szándékát még a dobás **előtt** kell megtenni, így ha végül nem sikerül ellene a Manőver, akkor feleslegesen használta el a beáldozott pontot.
+Ezt szintén még a dobás **előtt** kell megtenni, így ha végül nem sikerül ellened a Manőver, akkor ezek a pontok is pocsékba mentek.
+
+---
+
+### MP keret regenerálódása
+
+A **Manőver Pontok** keretét csak a [Védő Érték regenerálódásakor](064_02_09_ve_regeneralodas.md), zavartalan pihenési körülmények között lehet visszanyerni.
 
 ---
 
 ### NJK Manőver Pontok
 
 ```
-NJK: 0 MP
+Átlag NJK: 0 MP
 
 Erős, Kalandozó, Őrszem NJK:
   annyi MP, mint egy JK esetén
@@ -25334,7 +25350,7 @@ Erős, Kalandozó, Őrszem NJK:
 
 A **Nem Játékos Karakterek** alapból **nem kapnak** `MP` javadalmazást.
 
-A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy különleges esetben ugyanannyi `MP` mennyiséggel rendelkeznek, mint egy **Játékos Karakter**: mégpedig akkor, amennyiben ők is [**Kalandozók**](010_03_00_karakter_jellemzoi.md), vagy **[Őrszemek](010_03_02_orszem_karakterek.md)**.
+A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy különleges esetben ugyanannyi `MP` mennyiséggel rendelkeznek, mint egy **Játékos Karakter** amennyiben ők is [**Kalandozók**](010_03_00_karakter_jellemzoi.md), vagy **[Őrszemek](010_03_02_orszem_karakterek.md)**.
 
 ---
 
@@ -25349,13 +25365,12 @@ A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy külö
 
 ## ⚜️ Általános szabályok manőverekre
 
-- Egy Manőver végrehajtása `1 támadást` emészt fel
-- Nem szükséges hozzá nyert kezdeményezés.
 - Körönként maximum `1 db` manőver alkalmazható.
-- Manővert Ellenfél **ellen** alkalmazunk. Így például kiszaltózni az ablakon, vagy leugrani a várfalról **nem** számít Manővernek.
-- Egy Manőver `3` opcionális fázisból épülhet fel (`M V E`). Bővebben a [Manőver végbevitele](066_04_manover_vegbevitele.md) oldalon.
+- Egy Manőver végrehajtása `1 támadást` emészt fel.
+- Nem szükséges hozzá nyert kezdeményezés.
+- Manővert Ellenfél **ellen** alkalmazunk.
+- Egy Manőver `3` opcionális fázisból épülhet fel (`M V E`). Lásd: [Manőver végbevitele](066_04_manover_vegbevitele.md).
 - Ha minden kötelező fázisa sikeres a végrehajtó szempontjából (`V E`) és sikertelen a védekező szempontjából (`M`), akkor az adott Manőver "Hatás" részénél leírtak következnek be.
-- 🟥 Manőver csak minimum `3.szintű` Harcmodor használata esetén alkalmazható. Ez **Erős követelmény** (lásd [Manőver-követelmények](066_04_manover_vegbevitele.md#-normál-manőver-követelmények)): enélkül a Manőver nem kísérelhető meg.
 
 <br />
 
@@ -25468,7 +25483,7 @@ Az **Ellenfél** teszi. Sima (extra) támadás, ami ha talál, a Manőver automa
 
 #### `2.` Végrehajtás
 
-Manővert végző teszi aktuális, fegyveres `TÉ` értékkel. Sikeréhez sebzést érő támadás szükséges `TÉ:+5` módosítóval, de nem okoz sebet. Ha a támadás sikertelen, a Manőver is. Azért dobjuk ezt az Ellenpróba előtt, mert ez ad gyorsabban eredményt 🔆
+Manővert végző teszi aktuális, fegyveres `TÉ` értékkel. Alapeset: sikeréhez sebzést érő támadás szükséges `TÉ:+5` módosítóval, de nem okoz sebet. Ha a támadás sikertelen, a Manőver is. Azért dobjuk ezt az Ellenpróba előtt, mert ez ad gyorsabban eredményt 🔆
 
 #### `3.` Ellenpróba
 
@@ -25511,6 +25526,7 @@ Ha a **Végrehajtás** sikertelen, akkor a helyzet talán megvolt, de nem siker�
 
 ```
 Manőver Alap + k10
+ + módosítók
 
        vs
 
@@ -25519,58 +25535,62 @@ Manőver Célszám =
  + Manőver Nehézség
 ```
 
-🔆 A dobás `k10`-je **`Hátrány-2`** (`3 db k10`, a legkisebb számít), ha az alkalmazó bármely **Normál követelményt** nem teljesít (lásd lentebb). Hiányzó **Erős követelmény** esetén dobni sem lehet.
+Ha a dobott érték eléri a célszámot, akkor az **Ellenpróba** **sikeres volt.**
 
-### 🔆 Ellenpróba Dobás extra módosítói
+Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent. Logikailag az **Ellenpróba** van előrébb, de a **Végrehajtás** gyorsabban számolható, ezért dobjuk azt előbb (ha van).
+
+- [Manőver Alap](066_01_manover_alap.md)
+- [Manőver Pontok](066_02_manover_pontok.md)
+
+### 🔆 Ellenpróba Dobás extra módosítói - nem-belharcos manővereknél
 
 ```
 +1 / Manőver pont
   (max 4 költhető)
 
-+2 / Belharc fortély fok
-  (csak belharcos manővereknél)
+KM módosító
+  -3: KM: nehezebb körülmények
+  +3: KM: könnyebb körülmények
 
-[-2; +2] Testméret különbség
-[-2; +2] Páncél különbség
-
-Helyzetfüggő módosítók ∓
-
-Hátrány-1
-  Eszmélet: Bódultság Státus
-Hátrány-2
-  Eszmélet: Kábultság Státus
-```
-
-Az egyes Manőverek adatlapján található **Helyzetfüggő módosítók** szintén az **Ellenpróba** dobásodhoz adódnak hozzá (nem a Célszámhoz). A pozitív érték értelemszerűen könnyít, a negatív nehezít.
-
-### 🔆Manőver Célszám extra módosítói
-
-```
-+1 / Manőver Pont (ellenfél)
-  (max 2 költhető)
-
-+2 / Belharc fortély fok (ellenfél)
-  (csak belharcos manővereknél)
-
-+2: Újrapróbálkozás
+-2: Újrapróbálkozás
   → az ellenfél már számít rá
 
-[-5;+5]
-  KM által megadott +/- érték.
-  Körülmény függő könnyítés / nehezítés.
+Adott Manőver - Helyzetfüggő módosítók ∓
 ```
 
-Az **Ellenpróba** azt modellezi, hogy a karakter képes-e megteremteni maga számára a lehetőséget, úgymond "megágyazni magának", hogy megkísérelhesse a **Manővert**. A harcban ez helyezkedést, "pozícióba kerülést" jelent, amelynek sikere függ a karakter és ellenfelének **Manőver Alapjától**, a Manőver **Nehézségétől** és egyéb módosító körülményektől. A játékban logikailag az **Ellenpróbának** kéne előbb jönnie, de mivel a **Végrehajtás** gyorsabban számolható, azt dobjuk előbb (ha van).
+### 🔆 Ellenpróba Dobás extra módosítói - csak belharcos manővereknél
 
-Az **Ellenpróba** dobása során a KM meghatározza a próba **Célszámát**, a játékos, pedig veszi [Manőver Alapját](066_01_manover_alap.md), esetlegesen felhasznál [Manőver Pontokat](066_02_manover_pontok.md), majd dob hozzá `k10`-zel. Ha a végső érték eléri a célszámot, akkor az **Ellenpróba** **sikeres volt.**
+**[Belharcos](fortelyok.harci/belharcos.md) fortély** ismerete bónuszt ad a **támadó** és **védekező** számára is az **Ellenpróba** fázisnál, de képzetlenség esetén is megpróbálható mindegyik Manőver.
 
-Ha csak az **Ellenpróba** az adott Manőver követelménye, akkor annak sikere esetén az egész **Manőver** automatikusan sikeresnek tekinthető.
+```
++1 / Manőver pont
+  (max 4 költhető)
 
-### Manőver Pontok
++2 / Belharc fortély foka (támadó)
 
-Opcionális felhasználásukkal mindkét fél növelheti esélyeit: a támadó fél az **Ellenpróba** dobásához adhat bónusz pontokat, a védekező a Manőver Célszámát növelheti ugyanígy. Támadó oldalán egy manőverre maximum `4 MP`, védő oldalon `2 MP` használható fel és ezt előre be kell jelenteniük - még a dobások előtt.
+Belharc körülmények (KM):
+  -6: Testméret / páncél / Erő hátrány
+  -3: Testméret / páncél / Erő hátrány
+  +3: Testméret / páncél / Erő előny
+  +6: Testméret / páncél / Erő előny
 
-Manőver Pontokat a **Védő Értékkel** együtt, azonos zavartalan pihenési körülmények között lehet visszanyerni.
+-2: Újrapróbálkozás
+  → az ellenfél már számít rá
+
+Adott Manőver - Helyzetfüggő módosítók ∓
+```
+
+Belharc körülmények (KM): **mindegyik** belharcos manőverre érvényes. Ez a KM - szubjektív értékelésétől függő - módosító a két fél közti testméret / páncél / Erő különbségtől függ. Nem szükséges erre bonyolult matematikai képlet, a KM döntsön a két fél 3 felsorolt adottságának ismeretében.
+
+### 🔆 Manőver Célszám extra módosítói
+
+```
++1 / Manőver Pont (védekező)
+  (max 2 költhető)
+
+Belharcos manővereknél csak:
+  +2 / Belharc fortély fok (védekező)
+```
 
 ---
 
@@ -25578,16 +25598,23 @@ Manőver Pontokat a **Védő Értékkel** együtt, azonos zavartalan pihenési k
 
 ### 🟨 Normál Manőver-követelmények
 
-Jártassági küszöb - például adott **Harcmodor** szint, **fortély** fok. Ha nem teljesül bármelyik, a Manőver akkor is megkísérelhető, de az **Ellenpróba** dobásnál `Hátrány-2` büntetést kapsz (nem halmozódik).
+```
+Hiánya:
+  Hátrány-2 Ellenpróba dobásra
+```
+
+Jártassági küszöb - például adott **Harcmodor** szint, **fortély** fok. Ha nem teljesül bármelyik, jár a büntetés (nem halmozódik).
 
 ### 🟥 Erős Manőver-követelmények
 
 ```
-• 3. szintű Harcmodor (mindig)
-• Fizikai / eszköz / szituációs előfeltétel
+Előfeltételek
+• Fizikai
+• Eszköz
+• Szituációs 
 ```
 
-Ezek lehetnek fizikai / eszköz / szituációs előfeltételek - például megfelelő **fegyvertípus**, **harci helyzet**, **anatómia**, megelőző **Manőver**. Ha az Erős követelményekből akár `1 db` is hiányzik, a Manőver automatikus kudarc, dobni sem lehet.
+Például megfelelő **fegyvertípus**, **harci helyzet**, **anatómia**, megelőző **Manőver**. Ha az Erős követelményekből akár `1 db` is hiányzik, a Manőver automatikus kudarc, dobni sem lehet.
 
 🔆 Ha van akár `1 db` hiányzó Erős követelmény, a Manőver akkor sem dobható, ha egyébként minden Normál követelmény teljesül.
 
@@ -25596,11 +25623,6 @@ Ezek lehetnek fizikai / eszköz / szituációs előfeltételek - például megfe
 A Manőver ha sikeres volt, ha nem – az Ellenfél legközelebb már számít az ilyen jellegű támadásra, ezért amennyiben ismét ezt a Manővert kísérli meg az alkalmazó, akkor az **Ellenpróba** során `-2` Helyzetfüggő módosítót kapsz dobásodra. Ez a büntetés **nem** halmozódik.
 
 A fenti módosító akkor is megjelenhet, ha az Ellenfél az alkalmazót már látta korábban küzdeni és egy konkrét Manővert gyakran alkalmazni. KM dönt.
-
-### Körülmények
-
-A KM a körülményektől és szituációtól függően adhat pozitív/negatív célszám módosítót:`-3`, `+3`.\
-Sőt, a KM dönthet úgy, hogy a feltételei adottak, nincs szükség Ellenpróbára.
 
 ### Sikertelen Manőver és VÉ csökkentés
 
@@ -25639,7 +25661,8 @@ A sikertelen Manőver ugyanúgy és ugyanakkora **VÉ csökkentést** okoz, mint
 - [Pajzzsal felöklelés](#pajzzsal-fel%C3%B6klel%C3%A9s)
 - [Piszkos trükk](#piszkos-trükk)
 - [Precíz támadás](#prec%C3%ADz-t%C3%A1mad%C3%A1s)
-- [Rávetődés hátulról](#r%C3%A1vet%C5%91d%C3%A9s-h%C3%A1tulr%C3%B3l)
+- [Rávetődés hátulról - észrevétlenül](#rávetődés-hátulról---észrevétlenül)
+- [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
 - [Távoltartás](#t%C3%A1voltart%C3%A1s)
 - [Terelés](#terel%C3%A9s)
 - [Véreztetés](#véreztetés-1)
@@ -25741,7 +25764,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Harcmodor – `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
 - 🟥 Erős követelmény: karmok/szarvak ellen nem használható (ott **Csonkolás** szükséges).
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
@@ -25909,7 +25932,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Harcmodor – `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
 - 🟥 Erős követelmény: Kardvívás / Lándzsavívás / Ostorharc harcmodor
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
@@ -25935,8 +25958,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 Célod ellenfeled ájulása. A **Nehézség** a [Precíz támadás](#prec%C3%ADz-t%C3%A1mad%C3%A1s) Manőverből származtatott, könnyített érték.
 
 - Nehézség: `6`
-- Fázisok: `Végrehajtás, Ellenpróba`
-  - `V` fázisban: `Célpont VÉ = Mozgás jellegétől függő érték` (lásd [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás))
+- Fázisok: `Ellenpróba`
 - 🟥 Erős követelmény:
   - [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet
   - Célpont elfszabású anatómiával
@@ -26083,15 +26105,32 @@ Meglepetés esetén is kell **Ellenpróbát** dobni.
 
 ---
 
-### Rávetődés hátulról
+### Rávetődés hátulról - észrevétlenül
 
 Ha sikeres **Észlelés + Érzékenység** vs. **Lopakodás/rejtőzés + Ügyesség** ellenpróbát dobtál és sikerült észrevétlenül ellenfeled mögé kerülni, megpróbálkozhatsz a nyakába/hátára ugrani.
 
 - Nehézség: `6`
+- Fázisok: `Ellenpróba`
+- 🟥 Erős követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet
+
+**Hatás**:
+
+- Ellenfeledre vetetted magad, rácsimpaszkodsz a hátára.
+- [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet)
+- [Hátulról támadás](065_03_01_pozitiv_helyzetek.md#hátulról-támadás) bónuszait folyamatosan megkapod, amíg ellenfeled a [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s) manőverét meg nem dobja (az ehhez tartozó Ellenpróba dobására `-2` Helyzetfüggő módosítót kap).
+
+<br />
+
+---
+
+### Rávetődés hátulról - egyszerűen
+
+Ha sikerült ellenfeled mögé kerülni, megpróbálkozhatsz a nyakába/hátára ugrani.
+
+- Nehézség: `6`
 - Fázisok:
-  - Orvtámadás esetén: `Ellenpróba`
-  - Nincs Orvtámadás: `Végrehajtás, Ellenpróba` (`V`: standard, fegyveres VÉ ellen)
-- 🟥 Erős követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás), VAGY [Hátulról támadás](065_03_01_pozitiv_helyzetek.md#hátulról-támadás) harci helyzet
+  - `Végrehajtás, Ellenpróba` (`V`: standard, fegyveres VÉ ellen)
+- 🟥 Erős követelmény: [Hátulról támadás](065_03_01_pozitiv_helyzetek.md#hátulról-támadás) harci helyzet
 
 **Hatás**:
 
@@ -26109,7 +26148,7 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 
 - Nehézség: `5`
 - Fázisok: `Megakasztás* Ellenpróba`
-- 🟨 Normál követelmény: Harcmodor - `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor - `5.szint`
 - 🟥 Erős követelmény: [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny)
 - Helyzetfüggő módosítók:
   - Harci alakzat:
@@ -26160,10 +26199,15 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
   - Fegyver sebzés típus:
     - `-2`: Szúró
     - `+0`: Vágás egyenes penge
-    - `+2` Vágás íves penge
+    - `+2`: Vágás íves penge
+    - `99`: Zúzó fegyver → a Manőver nem kísérelhető meg
 - **Hatás**:
-  - Státusz: [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
-  - nincs fegyver sebzés, hanem a fenti Hatás / kör alkalmazódik rögtön amíg el nem állítják a vérzést
+  - HA Sebzésed átment az esetleges páncélon
+    - Státusz: [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
+    - Nincs fegyver sebzés
+    - Vérző(1) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
+- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba. ([Újradobás](https://github.com/kaktusztea/szilankrpg/blob/master/md/066_04_manover_vegbevitele.md#-man%C5%91ver-c%C3%A9lsz%C3%A1m-extra-m%C3%B3dos%C3%ADt%C3%B3i): +2 Célszámra)
+- Speciális: ha egy  Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
 
 ### Véreztetés (2)
 
@@ -26174,10 +26218,15 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
   - Fegyver sebzés típus:
     - `-2`: Szúró
     - `+0`: Vágás egyenes penge
-    - `+2` Vágás íves penge
+    - `+2`: Vágás íves penge
+    - `99`: Zúzó fegyver → a Manőver nem kísérelhető meg
 - **Hatás**:
-  - Státusz: [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
-  - nincs fegyver sebzés, hanem a fenti Hatás / kör alkalmazódik rögtön amíg el nem állítják a vérzést
+  - HA Sebzésed átment az esetleges páncélon
+    - Státusz: [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
+    - Nincs fegyver sebzés
+    - Vérző(2) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
+- Speciális: Ha egy Vérző (1) Státuszú ellenfélre alkalmazod, simán átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba, nincs más extra. ([Újradobás](https://github.com/kaktusztea/szilankrpg/blob/master/md/066_04_manover_vegbevitele.md#-man%C5%91ver-c%C3%A9lsz%C3%A1m-extra-m%C3%B3dos%C3%ADt%C3%B3i): +2 Célszámra)
+- Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
 
 ---
 
@@ -26208,27 +26257,14 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 ---
 
-## [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) mint követelmény
+## 🟥 Erős Követelmény: [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet)
 
-🟥 **Erős követelmény** mindegyik Belharcos Manővernek - kivéve a **Belharcba kerülést**. Enélkül a manőver nem kísérelhető meg.
+- mindegyik Belharcos Manőverre
+- kivétel: **Belharcba kerülés**
 
-## [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) módosítói
+## Ellenpróba módosítói belharcos manővereknél
 
-**[Belharcos](fortelyok.harci/belharcos.md) fortély** ismerete bónuszt ad a **támadó** és **védekező** számára is az **Ellenpróba** fázisnál. Ettől függetlenül Belharci szituációban mindenki, képzetlenül is megpróbálhatja mindegyik Manővert.
-
-```
-+2 / Belharc fortély foka
-  Támadó és Védekező számára
-```
-
-- Helyzetfüggő módosítók:
-  - Belharc körülmények (KM):
-    - `+6`: Testméret / páncél / Erő előny
-    - `+3`: Testméret / páncél / Erő előny
-    - `-3`: Testméret / páncél / Erő előny
-    - `-6`: Testméret / páncél / Erő hátrány
-
-A fenti módosító **mindegyik** belharcos manőverre érvényes. Ez a KM - szubjektív értékelésétől függő - módosító a két fél közti testméret / páncél / Erő különbségtől függ. Nem szükséges erre bonyolult matematikai képlet, a KM döntsön a két fél 3 felsorolt adottságának ismeretében.
+[Lásd itt](066_04_manover_vegbevitele.md#-ellenpróba-dobás-extra-módosítói---csak-belharcos-manővereknél)
 
 <br />
 
@@ -26254,7 +26290,7 @@ A fenti módosító **mindegyik** belharcos manőverre érvényes. Ez a KM - szu
 
 🔆 **Nagy siker**: `4`-gyel túldobott Ellenpróbánál még sebző **Megakasztás** támadást elszenvedve is bekerülsz belharci szituációba, szóval mindenképp dobjatok Ellenpróbát.
 
-🔆 Ha az ellenfél úgy dönt, hogy szándékosan beenged belharcba, akkor nincs szükség a Manőverre.
+🔆 Az ellenfél dönthet úgy, hogy szándékosan beenged belharcba → nincs szükség a Manőverre.
 
 **Kapcsolódik**: [Manőverfókuszok: Belharcmozgás](fortelyok.harci/manoverfokuszok_belharcmozgas.md) fortély
 
@@ -30644,18 +30680,14 @@ K: lövészek átlagos
 ```
 
 ```
-Célszám (VÉ) =
+Célszám =
    + 10
    + (Távolság / 20) ↓
    - (K / 3) ↓
    - Lövészek száma
-```
-
-```
-Pajzs lövészek felé tartva
- +3: Kis pajzs
- +6: Közepes pajzs
- +9: nagy pajzs
+   + 3: Kis pajzs (lövészek felé tartva)
+   + 6: Közepes pajzs
+   + 9: nagy pajzs
 ```
 
 ```
@@ -31188,6 +31220,7 @@ Képzettségpróba (mágia is)
 Sebzésdobás
 Mágia Akarata
 Mágiaellenállás
+Manőver Ellenpróba
 ```
 
 🔆 Halmozódásuk esetén is alsó és felső korlátuk érvényes: `[-2, +2]`.
@@ -31645,6 +31678,7 @@ Hátrány-1
   TÉ dobásra
   Képzettségpróbákra
   Tulajdonságpróbákra
+  Manőver Ellenpróba
 
 1 támadás elvesztése
 Varázslás: szabad varázslás elvesztése
@@ -31664,6 +31698,7 @@ Hátrány-2
   TÉ dobásra
   Képzettségpróbákra
   Tulajdonságpróbákra
+  Manőver Ellenpróba
 
 Előny+2 Fájdalomtűrés dobásra
   Áfiumok, kábítószerek, fejbekólintás hatására
@@ -31758,7 +31793,7 @@ Taktika kötelező: Védő taktika (3)
   VÉ:+3; TÉ:-6
 
 Hátrány-1
-  Szociális képzettségpróbákra
+  Szociális Képzettségpróbákra
 ```
 
 #### Mi okozhatja?
@@ -31781,7 +31816,7 @@ Pánik érzete is ide tartozik.
 Taktika kötelező: Teljes Védekezés taktika
 
 Automatikus kudarc
-  Szociális képzettségpróbákra
+  Szociális Képzettségpróbákra
 ```
 
 Lásd: [Teljes Védekezés](065_02_harci_taktikak.md#teljes-v%C3%A9dekez%C3%A9s-taktika) taktika
@@ -31809,7 +31844,8 @@ Csak mágia vagy démonok hatására
 ```
 Hátrány-1
   KÉ dobásra
-  Szellemi képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 ```
 
 Kapcsolódik: [Szívósság](fortelyok.altalanos/szivossag.md) fortély
@@ -31824,7 +31860,9 @@ Kapcsolódik: [Szívósság](fortelyok.altalanos/szivossag.md) fortély
 ```
 VÉ veszteség duplázódik
 Hátrány-1 KÉ dobásra
-Hátrány-2 Szellemi képzettségpróbákra
+Hátrány-2
+  Szellemi Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 FP S1
 ```
 
@@ -31838,9 +31876,13 @@ Kapcsolódik: [Szívósság](fortelyok.altalanos/szivossag.md) fortély
 ### ✴️ Fizikai (3) Elcsigázottság
 
 ```
+Hátrány-1
+  Fizikai Képzettségpróbákra
+  Fizikai Tulajdonságpróbákra
 Hátrány-2
   KÉ dobásra
-  Nem-harci képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 
 Többszörös támadás elvesztése
 VÉ veszteség duplázódik
@@ -31951,8 +31993,9 @@ Lásd "Indulat (2) Gyűlölet"
     barát, szövetséges..
 
 Automatikus kudarc
-  Szociális képzettségpróbákra
-  Szellemi képzettségpróbákra
+  Szociális Képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 ```
 
 <br />
@@ -32015,8 +32058,8 @@ Lásd a [Méregrendszer](140_meregrendszer.md) fejezetben a mérgek **hatásait*
 Hátrány-1
   KÉ dobásra
   TÉ dobásra
-  Fizikai Képzettségpróbára
-  Fizikai Tulajdonságpróbára
+  Fizikai Képzettségpróbákra
+  Fizikai Tulajdonságpróbákra
 ```
 
 ### ✴️  Rosszullét (2) Erős
@@ -32025,11 +32068,12 @@ Hátrány-1
 Hátrány-2
   KÉ dobásra
   TÉ dobásra
-  Fizikai képzettségpróbára
-  Fizikai Tulajdonságpróbára
+  Fizikai Képzettségpróbákra
+  Fizikai Tulajdonságpróbákra
 
 Hátrány-1
-  Szociális képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 ```
 
 <br />
@@ -32092,8 +32136,9 @@ Hátrány-1
 Pszí használat elvesztése
 
 Hátrány-1
-  Szellemi képzettségpróbákra
-  Szociális képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szociális Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
   Mágiahasználat
     (random mágia hatás esélye ↑)
 ```
@@ -32105,8 +32150,9 @@ Pszí használat elvesztése
 
 Hátrány-2
   Mágiahasználat
-  Nem-mágikus szellemi képzettségpróbákra
-  Szociális képzettségpróbákra
+  Nem-mágikus Szellemi Képzettségpróbákra
+  Szociális Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 ```
 
 <br />
@@ -32119,7 +32165,7 @@ Hátrány-2
 Hátrány-1
   Önuralom Tulajdonságpróbára
   Érzékenység Tulajdonságpróbára
-  Szociális képzettségpróbákra,
+  Szociális Képzettségpróbákra,
     mikor Önuralom/Érzékenység
     Tulajdonságok egyikét használod
 
@@ -32132,7 +32178,7 @@ Antyssjárás esetén "rossz" helyre kerülsz
 Hátrány-2
   Önuralom Tulajdonságpróba
   Érzékenység Tulajdonságpróba
-  Szociális képzettségpróbákra,
+  Szociális Képzettségpróbákra,
     mikor a fenti 2 Tulajdonságot használod
 
 Antyssjárás esetén "nagyon rossz" helyre kerülsz
@@ -32174,8 +32220,9 @@ Hátrány-1
   Gyorsaság és Ügyesség Tulajdonságpróbákra
 
 Hátrány-2
-  Szellemi képzettségpróbákra
-  Szociális képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szociális Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 ```
 
 Példa: ledöbbenés.
@@ -32188,8 +32235,9 @@ A következő utáni kör végéig tart csak (`2 kör`). Ez a videójátékokbó
 2 körig tart
 
 Automatikus kudarc
-  Szellemi képzettségpróbákra
-  Szociális képzettségpróbákra
+  Szellemi Képzettségpróbákra
+  Szociális Képzettségpróbákra
+  Szellemi Tulajdonságpróbákra
 
 Hátrány-1
   TÉ dobásra
