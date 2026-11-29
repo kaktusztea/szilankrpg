@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ListaPicker } from '../picker/ListaPicker';
+import { Ikon } from '../common/Ikon';
 
 interface Props {
   label: string;
@@ -14,9 +15,11 @@ export function FegyverSelectField({ label, selectedIdx, options, onChange }: Pr
   const kiválasztott = options.find(f => f.idx === selectedIdx)?.név ?? '-';
   return (
     <>
-      <button type="button" className="aktiv-field-btn" onClick={() => setNyitva(true)}>
+      <button type="button" className="aktiv-field-btn aktiv-field-btn-lenyilo" onClick={() => setNyitva(true)}>
         <span className="aktiv-field-label">{label}</span>
         <strong className="aktiv-field-select">{kiválasztott}</strong>
+        {/* Dropdown arrow: shows that a tap opens the weapon list */}
+        <span className="aktiv-field-nyil" aria-hidden="true"><Ikon név="lenyit" /></span>
       </button>
       {nyitva && (
         <ListaPicker title={label} aktív={String(selectedIdx)} onClose={() => setNyitva(false)}

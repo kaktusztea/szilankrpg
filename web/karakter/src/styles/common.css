@@ -334,6 +334,9 @@ button.fort-fok-btn.szin-fortely.active { border-color: var(--color-fortely); ba
 .aktiv-field-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .aktiv-field-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+/* Field button that opens a list: chevron on the right (value text keeps clear of it) */
+.aktiv-field-btn-lenyilo { position: relative; padding-right: 30px; }
+.aktiv-field-nyil { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: flex; color: var(--text-dim); font-size: 20px; pointer-events: none; }
 
 .aktiv-field-label {
   font-size: 11px;
