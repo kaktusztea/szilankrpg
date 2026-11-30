@@ -4,7 +4,7 @@ import { resolve } from 'path';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc-computed';
 import { elsődlegesMód } from './fegyver-calc';
-import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
+import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltóForrások, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
 import type { Session, Karakter } from '../types';
 import type { GameData } from '../data-loader';
 import type { SebzésjellegPáncélMátrix, FegyverAlap } from '../data-types';
@@ -308,6 +308,26 @@ describe('harcképtelenForrások', () => {
   it('a KÉ dobás nem tiltott Harcképtelenül (md/081)', () => {
     const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: ['bénultság (1)'] } as Session;
     expect(collectKéDobásInfo(session, { ...alap, fortélyok: [], session } as Karakter, data).automatikusKudarc).toEqual([]);
+  });
+});
+
+// Manőver nem végezhető (md/081): `letilt manőver` sources; no real source uses it unconditionally yet → injected status.
+describe('manőverTiltóForrások', () => {
+  const valódi = loadGameDataSync();
+  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const teszt = { ...valódi.statuszok[0], id: 'teszt_tiltó', név: 'Teszt tiltó', alkategóriák: [],
+    fokok: [{ fok: 1, hatások: [{ mód: 'letilt', cél: 'manőver', hatás_id: 'manőver_nem_végezhető', hatás_név: 'Manőver nem végezhető' }] }] };
+  const data = { ...valódi, statuszok: [...valódi.statuszok, teszt] } as typeof valódi;
+  const források = (st: string[]) => {
+    const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: st } as Session;
+    return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, data);
+  };
+
+  it('a letilt manőver forrás megjelenik; Harcképtelenség nem tiltja külön a manővert', () => {
+    expect(források(['teszt_tiltó (1)'])).toHaveLength(1);
+    expect(források(['teszt_tiltó (1)'])[0]).toMatch(/Manőver nem végezhető/);
+    expect(források(['bénultság (1)'])).toEqual([]);
+    expect(források([])).toEqual([]);
   });
 });
 

@@ -64,7 +64,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 |------|-----------|
 | `reactive.ts` | Rule engine: evaluate, buildContext, buildArrayContext, `evalRule` (egy szabály skalár inputokkal, a TS-képletmásolatok helyett; minden deklarált input kötelező) |
 | `harc/aktiv-fegyver-ctx.ts` | Aktív fegyver kontextus feloldás (kétkezes > fogás > pajzs > jobb kéz) |
-| `harc/combat-roll-info.ts` | KÉ (`collectKéDobásInfo`, automatikus kudarc) / Harcképtelen tiltó források (`harcképtelenForrások`) / Támadó / Sebzés / CÉ dobás-hatások + SP-bónuszok (a közös `engine/effekt.ts` gyűjtőből, dobás-célokra szűrve) |
+| `harc/combat-roll-info.ts` | KÉ (`collectKéDobásInfo`, automatikus kudarc) / Harcképtelen és Manőver-tiltó források (`harcképtelenForrások`, `manőverTiltóForrások`) / Támadó / Sebzés / CÉ dobás-hatások + SP-bónuszok (a közös `engine/effekt.ts` gyűjtőből, dobás-célokra szűrve) |
 | `harc/ep-logic.ts` | ÉP sebesülés/gyógyulás pure logika |
 | `harc/fegyver-calc.ts` | Per-fegyver TÉ/VÉ/SP/harckeret (optimalizált: 5 rule/fegyver) |
 | `harc/fegyver-helpers.ts` | Fegyver segéd (pajzs-fegyvernév, lookup wrapperek) |
@@ -368,11 +368,11 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `kepzettsegek/{primer,szekunder}/*.yaml` | Képzettség definíciók (81 db, stabil `id` + `név`) | `kepzettsegek.json` |
 | `fajok/*.yaml` | Faj hátterek (27 db) | `fajok.json`, `faj_tulajdonsag_keretek.json`, `faj_fortelyok.json` (faj → {fortély: max_fok}, `faj` követelmény) |
 | `taktikak.yaml` | Harci taktikák (19 db) | `taktikak.json` |
-| `harci_helyzetek.yaml` | Harci helyzetek (42 db) | `harci_helyzetek.json` |
+| `harci_helyzetek.yaml` | Harci helyzetek (43 db) | `harci_helyzetek.json` |
 | `manoverek.yaml` | Manőverek (41 db) | `manoverek.json` |
 | `statuszok.yaml` | Státuszok (22 db) | `statuszok.json` |
 | `hatasok.yaml` | Hatás mechanikák | - (csak validáció, az app nem tölti be) |
-| `esemenyek.yaml` | Célpontok/események (23 db) | `esemenyek.json` |
+| `esemenyek.yaml` | Célpontok/események (24 db) | `esemenyek.json` |
 | `hatterek.yaml` | Leíró + Karma hátterek | `hatterek.json` |
 | `szituacio_mapping.yaml` | Képzettség / fortély → Szituáció kapcsolatok (kulcs `képzettség:<id>[/<elem>]` / `fortély:<id>`) | → `kepzettsegek.json` (`kapcsolódó_szituációk`, `kapcsolódó_szituációk_elem`), `fortelyok.json` (`kapcsolódó_szituációk`) |
 | `fegyverek/fegyverek.yaml` (+ `fegyverek_fixed.json`) | Fegyver v2 definíciók (módok[], fegyverhossz, sebzésjelleg) | `fegyverek_v2.json` |

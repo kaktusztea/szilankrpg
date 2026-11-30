@@ -312,6 +312,28 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Leszorítva": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Leszorítva",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Levegőből támadás": {
     "c": {
       "céHatások": [],
@@ -1406,6 +1428,28 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
           "megjegyzés": undefined,
           "operátor": "előny",
           "érték": 1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Leszorítva": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Leszorítva",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
         },
       ],
       "téMegjegyzések": [],
@@ -2510,6 +2554,28 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Leszorítva": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Leszorítva",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Levegőből támadás": {
     "c": {
       "céHatások": [],
@@ -3574,6 +3640,28 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Leszorítva": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Leszorítva",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Levegőből támadás": {
     "c": {
       "céHatások": [],
@@ -4581,6 +4669,28 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
           "megjegyzés": undefined,
           "operátor": "előny",
           "érték": 1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Leszorítva": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Leszorítva",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
         },
       ],
       "téMegjegyzések": [],

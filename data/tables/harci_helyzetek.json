@@ -437,6 +437,9 @@
         "text": "Valami helyhez rögzít: nem tudsz helyet változtatni, kitérni (pl. Garott, Lánccsapda)."
       },
       {
+        "text": "Okozza: Garott (a használóján), Lánccsapda manőver, Feszítés, Leszorítás manőver (a feszítőn)."
+      },
+      {
         "text": "Enyhíti: Helyhez kötve fejlesztése fortély."
       }
     ],
@@ -465,7 +468,6 @@
       "lovas_harc",
       "léglovas_harc",
       "harci_szekér",
-      "belharci_helyzet",
       "földön_fekve",
       "levegőből"
     ],
@@ -629,6 +631,55 @@
       "elvesztett_egyensúly"
     ],
     "feltétel_kulcs": "harci_helyzet:levegőből"
+  },
+  {
+    "név": "Leszorítva",
+    "infó": "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel harcolhat.",
+    "megjegyzések": [
+      {
+        "text": "Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (Pusztakezes harc)."
+      },
+      {
+        "text": "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Kudarc esetén: Minden támadás elvesztése, Varázslás képesség elvesztése, Pszí használat elvesztése, Manőver nem végezhető."
+      },
+      {
+        "text": "Okozza: Feszítés, Leszorítás manőver (a leszorító fél Helyhez kötve harci helyzetbe kerül)."
+      },
+      {
+        "text": "Megszűnik: Leszorításból kijövetel manőverrel, vagy ha a leszorító fél elenged (bármikor). A Belharci helyzet megmarad."
+      }
+    ],
+    "hatások": [
+      {
+        "mód": "hátrány",
+        "érték": -2,
+        "cél": "té_dobás"
+      },
+      {
+        "mód": "szorzó",
+        "érték": 2,
+        "cél": "vé_veszteség"
+      },
+      {
+        "mód": "letilt",
+        "cél": "ké_dobás",
+        "megjegyzés": "Automatikus kudarc: KÉ dobás"
+      },
+      {
+        "mód": "letilt",
+        "cél": "mozgás",
+        "megjegyzés": "Mozgás - lecövekelt"
+      }
+    ],
+    "id": "leszorítva",
+    "csoport": "negatív",
+    "rejtett": false,
+    "tiltja_taktikákat": false,
+    "kizár_helyzetek": [
+      "földön_fekve",
+      "helyhez_kötve"
+    ],
+    "feltétel_kulcs": "harci_helyzet:leszorítva"
   },
   {
     "név": "Lények méret különbsége",

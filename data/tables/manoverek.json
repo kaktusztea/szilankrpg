@@ -1663,23 +1663,23 @@
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
-        "TÉ/VÉ:-7, KÉ elvesztés.",
-        "Csak puszta kézzel harcol.",
-        "Körönként Fájdalomtűrés próba (15)."
+        "Ellenfél: Leszorítva harci helyzet.",
+        "Te: Helyhez kötve harci helyzet, a leszorítás végéig.",
+        "Bármikor elengedheted: mindkét helyzet megszűnik."
       ],
       "passzív": [
-        "TÉ/VÉ:-7, KÉ elvesztés (rajtad).",
-        "Csak puszta kézzel harcolhatsz.",
-        "Körönként Fájdalomtűrés próba (15)."
+        "Rajtad: Leszorítva harci helyzet.",
+        "Ellenfeled: Helyhez kötve harci helyzet, a leszorítás végéig.",
+        "Ellenfeled bármikor elengedhet."
       ]
     },
     "id": "feszítés_leszorítás",
     "fázis_info": {
       "aktív": {
-        "E": "Fenntartás: az áldozat körönként Fájdalomtűrés + Önuralom próbát dob (célszám 15). Kudarcnál nem tud visszatámadni, mágiát/pszít/manővert használni."
+        "E": "Fenntartás: az áldozat körönként Fájdalomtűrés + Önuralom próbát dob (célszám 15). Kudarc esetén: Minden támadás elvesztése, Varázslás képesség elvesztése, Pszí használat elvesztése, Manőver nem végezhető."
       },
       "passzív": {
-        "E": "Fenntartás: körönként Fájdalomtűrés + Önuralom próbát dobsz (célszám 15). Kudarcnál nem tudsz visszatámadni, mágiát/pszít/manővert használni."
+        "E": "Fenntartás: körönként Fájdalomtűrés + Önuralom próbát dobsz (célszám 15). Kudarc esetén: Minden támadás elvesztése, Varázslás képesség elvesztése, Pszí használat elvesztése, Manőver nem végezhető."
       }
     },
     "követelmények": [
@@ -1719,34 +1719,31 @@
     "végrehajtás_té_módosító": 5
   },
   {
-    "név": "Feszítésből kijövetel",
+    "név": "Leszorításból kijövetel",
     "típus": "belharcos",
     "nehézség": 8,
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
-        "Kilépés feszítésből.",
+        "Megszűnik rajtad a Leszorítva, a leszorítón a Helyhez kötve harci helyzet.",
         "Belharci szituáció megmarad."
       ],
       "passzív": [
-        "Ellenfeled kilép a feszítésből.",
+        "Ellenfeleden megszűnik a Leszorítva, rajtad a Helyhez kötve harci helyzet.",
         "Belharci szituáció megmarad."
       ]
     },
-    "id": "feszítésből_kijövetel",
-    "fázis_info": {
-      "aktív": {
-        "E": "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Kudarcnál nem tudsz visszatámadni, mágiát/pszít/manővert használni."
-      },
-      "passzív": {
-        "E": "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Kudarcnál ellenfeled nem tud visszatámadni, mágiát/pszít/manővert használni."
-      }
-    },
+    "id": "leszorításból_kijövetel",
     "követelmények": [
       {
         "erősség": "erős",
         "típus": "egyéb",
         "leírás": "Belharci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "egyéb",
+        "leírás": "Leszorítva harci helyzet (rajtad)"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1773,6 +1770,10 @@
         ]
       }
     ],
+    "fázis_info": {
+      "aktív": {},
+      "passzív": {}
+    },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
@@ -2008,11 +2009,11 @@
     "hatás": {
       "aktív": [
         "Ellenfél terelése kívánt irányba (max 5m).",
-        "Feltétel: Lefeszített ellenfélnél Nehézség 6."
+        "Feltétel: Leszorított ellenfélnél Nehézség 6."
       ],
       "passzív": [
         "Ellenfeled a kívánt irányba terel (max 5m).",
-        "Feltétel: Lefeszített állapotban Nehézség 6."
+        "Feltétel: Leszorított állapotban Nehézség 6."
       ]
     },
     "id": "leforgatás_irányítás",
@@ -2030,7 +2031,7 @@
         "sorok": [
           {
             "érték": 4,
-            "leírás": "Lefeszített ellenfél"
+            "leírás": "Leszorított ellenfél"
           }
         ]
       },
@@ -2074,11 +2075,11 @@
     "hatás": {
       "aktív": [
         "Azonnali halál (elfszabású anatómia).",
-        "Feltétel: megelőző sikeres Feszítés szükséges."
+        "Feltétel: ellenfeled Leszorítva harci helyzetben van."
       ],
       "passzív": [
         "Azonnali halál (elfszabású anatómia).",
-        "Feltétel: ellenfeled megelőző sikeres Feszítése szükséges."
+        "Feltétel: Leszorítva harci helyzetben vagy."
       ]
     },
     "id": "nyaktörés",
@@ -2091,7 +2092,7 @@
       {
         "erősség": "erős",
         "típus": "egyéb",
-        "leírás": "Megelőző sikeres Feszítés, Leszorítás manőver"
+        "leírás": "Ellenfél Leszorítva harci helyzetben (Feszítés, Leszorítás manőver)"
       },
       {
         "erősség": "erős",

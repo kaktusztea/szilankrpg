@@ -111,6 +111,11 @@ hatások:
   leírás: "Mozogni tudsz, harcolni nem. Minden támadás ellened automatikusan sebző. KÉ dobás engedélyezett."
   mechanika: [{mód: "letilt", cél: "harci_képesség"}]
 
+- id: "manőver_nem_végezhető"
+  név: "Manőver nem végezhető"
+  leírás: "Csak védekező félként vehetsz részt egy manőverben."
+  mechanika: [{mód: "letilt", cél: "manőver"}]
+
 # --- Mozgás ---
 - id: "mozgás_feleződik"
   név: "Mozgás - feleződik"
@@ -156,6 +161,11 @@ hatások:
   név: "Többszörös támadás elvesztése"
   leírás: "Max 1 támadás / kör."
   mechanika: [{mód: "max_limit", érték: 1, cél: "támadások_száma"}]
+
+- id: "támadás_elvesztés_minden"
+  név: "Minden támadás elvesztése"
+  leírás: "Védekezhetsz, de harci Támadást nem adhatsz le a körben."
+  mechanika: [{mód: "max_limit", érték: 0, cél: "támadások_száma"}]
 
 # --- Varázslás ---
 - id: "szabad_varázslás_elvesztése"

@@ -128,6 +128,11 @@
     "csoport": "képesség"
   },
   {
+    "id": "manőver",
+    "név": "Manőver képesség",
+    "csoport": "képesség"
+  },
+  {
     "id": "varázslás",
     "név": "Varázslás képesség",
     "csoport": "képesség"

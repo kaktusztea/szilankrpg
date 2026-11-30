@@ -202,6 +202,16 @@ export function harcképtelenForrások(
   return collectSessionHatások(session, karakter, data, new Set(['harci_képesség']), undefined, feltételTeljesül).letiltók;
 }
 
+/**
+ * Sources of "Manőver nem végezhető" (`letilt manőver`, md/081): non-empty → no active Manőver
+ * (info popup, KM may override); passive participation (Ellenpróba) stays allowed.
+ */
+export function manőverTiltóForrások(
+  session: Session, karakter: Karakter, data: GameData, feltételTeljesül?: (feltétel: unknown) => boolean,
+): string[] {
+  return collectSessionHatások(session, karakter, data, new Set(['manőver']), undefined, feltételTeljesül).letiltók;
+}
+
 /** Az aktív harci helyzetek ⚠ megjegyzései egy dobás-célra (harci_helyzetek.yaml `megjegyzés_dobásra`), aktiválási sorrendben. */
 export function helyzetDobásMegjegyzések(
   session: Pick<Session, 'aktív_helyzetek'>, data: GameData, cél: DobásCél,

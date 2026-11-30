@@ -1297,6 +1297,7 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 | Elvesztett egyensúly | elvesztett_egyensúly | Hátrány-1 Támadó dobásra, többsz. tám. elvesztés, mozgás feleződik. Akrobatika(12) megoldja. |
 | Földön fekve | földön_fekve | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik. |
 | Helyhez kötve | helyhez_kötve | Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt. |
+| Leszorítva | leszorítva | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel. Feszítés, Leszorítás okozza (a leszorítón: Helyhez kötve). Kizárja: Földön fekve, Helyhez kötve. |
 | Lények méret különbsége | méret_különbség | Méretkülönbség [0-6] fokozat: +1 VÉ csökkentés / különbség. |
 | Gyengébb kéz | gyengébb_kéz | Hátrány-1 Támadó dobásra. Kétkezesség fortély kioltja. |
 | Vakharc - félhomályban | vakharc_1_félhomályban | Hátrány-1 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
@@ -1387,7 +1388,7 @@ Fázisok: M=Megakasztás, V=Végrehajtás, E=Ellenpróba.
 | Belharcba kerülés | belharcba_kerülés | 9 | M,E |
 | Belharcból kibontakozás | belharcból_kibontakozás | 5 | M,E |
 | Feszítés, Leszorítás | feszítés_leszorítás | 8 | V,E |
-| Feszítésből kijövetel | feszítésből_kijövetel | 8 | V,E |
+| Leszorításból kijövetel | leszorításból_kijövetel | 8 | V,E |
 | Gáncsolás | gáncsolás | 7 | V,E |
 | Kéztörés | kéztörés | 9 | V,E |
 | Lábtörés | lábtörés | 10 | V,E |
@@ -1527,8 +1528,8 @@ Forrás: md/080_hatasok_es_statuszok.md, md/081_hatasok.md, md/082_statuszok.md
 | Réteg | Fájl / Forrás | Leírás |
 |-------|------|--------|
 | **Hatás mechanika** | `konstansok.yaml → effekt_módok` | Egységes effekt-módok (§42.2): flat, szorzó, override, max_limit, előny, hátrány, enyhít, letilt, szöveges, scaled |
-| **Célpontok** | `esemenyek.yaml` | Amire a hatás mechanika vonatkozhat (23 db): dobások, képességek, fizikai |
-| **Hatások** | `hatasok.yaml` (29 db paraméterezhető sablon, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
+| **Célpontok** | `esemenyek.yaml` | Amire a hatás mechanika vonatkozhat (24 db): dobások, képességek, fizikai |
+| **Hatások** | `hatasok.yaml` (31 db paraméterezhető sablon, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
 | **Státuszok** | `statuszok.yaml` (19 db) | Állapotok fokozatokkal, amelyek Hatás(oka)t okoznak. |
 | **Harci helyzetek** | `harci_helyzetek.yaml` (40 db) | Speciális harci státuszok, amelyek szintén Hatás(oka)t okoznak. |
 
@@ -1605,6 +1606,10 @@ Harcképtelen (`letilt harci_képesség`: Harcképtelenség, Mozgás - képtelen
 Célzó dobás helyett `TiltvaInfoPopup`; passzív Manővernél `könnyítettFázisok(…, harcképtelen)` → a Megakasztás (auto kudarc)
 és a Végrehajtás (az ellenfél auto sikere) kimarad, csak az Ellenpróba; a KÉ dobás engedélyezett; VÉ box ⚠. A többi tiltás
 (`mozgás`, `varázslás`, `pszi`, `beszéd`) csak felirat (nincs hozzá dobás a webappban).
+
+Manőver nem végezhető (`letilt manőver`, md/081): `manőverTiltóForrások()` (`combat-roll-info.ts`). Nem üres → aktív Manőver
+helyett `TiltvaInfoPopup` (Felülbírál gombbal; a Harcképtelen tiltás előbb jön); passzív Manőver (Ellenpróba) változatlan.
+Minden támadás elvesztése (md/081): `max_limit 0 támadások_száma` (a Többszörös támadás elvesztése `max_limit 1` párja).
 
 API: `calcStátuszPróbaEH(…, képzettség, csoport, érzék?, tulajdonság?)` (KepzettsegProbaPopup: `selTul`),
 `calcStátuszTulajdonságPróbaEH(…, tulajdonság, érzék?)` (TulajdonsagProbaPopup: Előny/Hátrány alapszint = felszerelés +

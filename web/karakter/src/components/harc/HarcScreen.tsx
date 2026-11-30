@@ -23,7 +23,7 @@ import { useSérültStátusz } from './useSerultStatusz';
 import { useVéCsökkenés } from './useVeCsokkenes';
 import { VeSzorzoInfoPopup } from './VeSzorzoInfoPopup';
 import { PancelInfoPopup } from './PancelInfoPopup';
-import { collectDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások } from '../../engine/harc/combat-roll-info';
+import { collectDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltóForrások } from '../../engine/harc/combat-roll-info';
 import { ManoverDobasPopup } from '../dobas/ManoverDobasPopup';
 import { ManoverPicker } from './ManoverPicker';
 import './HarcScreen.css';
@@ -37,6 +37,8 @@ type HarcPopup =
   | { t: 'ké' } | { t: 'támadó' } | { t: 'fárasztás' } | { t: 'teljesVédekezés' }
   /** Harcképtelen info; `tovább`: a „Felülbírál" után nyíló (tiltott) popup. */
   | { t: 'harcképtelen'; tovább: HarcPopup }
+  /** Manőver nem végezhető info (md/081); `tovább`: the (blocked) active Manőver popup after „Felülbírál". */
+  | { t: 'manőverTiltva'; tovább: HarcPopup }
   | { t: 'véHistory' } | { t: 'támInfo'; info: TámInfo } | { t: 'fegyverInfo'; result: FegyverResult }
   | { t: 'fegyverfogás' } | { t: 'páncélInfo' }
   | { t: 'manőverMód' } | { t: 'manőverLista'; mód: 'aktív' | 'passzív' } | { t: 'manőver'; manőver: ManőverDef; mód: 'aktív' | 'passzív' };
@@ -87,6 +89,9 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
 
   // Harcképtelen (státusz `letilt harci_képesség`, md/081): nincs Támadó / aktív Manőver dobás, csak info.
   const harcképtelen = useMemo(() => harcképtelenForrások(session, karakter, data, hc.feltételTeljesül),
+    [session, karakter, data, hc.feltételTeljesül]);
+  // Manőver nem végezhető (`letilt manőver`, md/081): no active Manőver, only info; passive (Ellenpróba) allowed.
+  const manőverTiltók = useMemo(() => manőverTiltóForrások(session, karakter, data, hc.feltételTeljesül),
     [session, karakter, data, hc.feltételTeljesül]);
 
   // A TÉ chip / ProbaHub TÉ chip közös dispatch-e: Harcképtelen → info, Teljes Védekezés → info, Fárasztás → VÉ
@@ -278,6 +283,11 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           onFelülbírál={() => setNyitott(nyitott.tovább)} onClose={bezár} />
       )}
 
+      {nyitott?.t === 'manőverTiltva' && (
+        <TiltvaInfoPopup cím="Manőver nem végezhető" szöveg="Csak védekező félként vehetsz részt egy manőverben."
+          források={manőverTiltók} onFelülbírál={() => setNyitott(nyitott.tovább)} onClose={bezár} />
+      )}
+
       {nyitott?.t === 'fegyverfogás' && (
         <HarcFegyverfogas
           data={data} karakter={karakter} session={session}
@@ -309,7 +319,9 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
             const mód = nyitott.t === 'manőverLista' ? nyitott.mód : 'aktív';
             // Harcképtelen: aktív manővert nem hajthatsz végre (info); passzívnál az Ellenpróba marad (ManoverDobasPopup).
             const tovább: HarcPopup = { t: 'manőver', manőver: m, mód };
-            setNyitott(mód === 'aktív' && harcképtelen.length ? { t: 'harcképtelen', tovább } : tovább);
+            setNyitott(mód !== 'aktív' ? tovább
+              : harcképtelen.length ? { t: 'harcképtelen', tovább }
+              : manőverTiltók.length ? { t: 'manőverTiltva', tovább } : tovább);
           }}
           onClose={bezár}
         />

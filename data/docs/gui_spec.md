@@ -290,6 +290,7 @@ Mindkét módban (szerkesztő + game) elérhető és szerkeszthető.
 
 #### Manőver dobás popup (`ManoverDobasPopup.tsx`)
 A Harc fül „⚔️ Manőver" gombjáról indul: előbb mód (Aktív = én hajtom végre / Passzív = ellenem), majd manőver választás (`ManoverPicker`, típus szerint csoportosítva - mindegyik kategória vékony színes bal-sávot + azonos színű fejlécet kap: kék/barna/zöld), végül a dobás popup.
+- **Manőver nem végezhető** (`manőverTiltóForrások`, `letilt manőver`): aktív manőver választásakor info popup („Manőver nem végezhető" + források, Felülbírál gombbal); passzív mód változatlan.
 - **Harcképtelen**: aktív mód nem indul (info popup); passzív módban a Megakasztás / Végrehajtás kimarad (`könnyítettFázisok`), chip: „Harcképtelen: a Megakasztás automatikus kudarc, a Végrehajtás automatikus siker (az ellenfélé) - csak az Ellenpróbát dobod".
 - **Nagy siker** (`megakasztás_túldobás`, pl. Belharcba kerülés): találó Megakasztás után a popup NEM zárul le, az E fázis jön; sárga sor: „Megakasztás talált: csak legalább 4-gyel túldobva sikeres (Nagy siker)", a célszám `+4` (aktív: párbaj-sor, passzív: Célszám). A lezárt M fejléce kudarc-ikon.
 - **Ellenem (passzív, ritka eset)**: kis „Ellenem" kapszula a fejléc alatt (csak amíg az első fázis-eredmény / dobás előtt állítható, vagy ha be van állítva) → al-popup: Alap / Meglepetés / Orvtámadás. Meglepetés → nincs Megakasztás, Orvtámadás → csak Ellenpróba, mindkettőnél nincs ellen-MP (md/066_03).
@@ -1257,7 +1258,7 @@ Minden adat `fetchJson`-nel:
 - `tables/tradiciok.json` - tradíciók (altípusokkal, Szakrális istenekkel)
 - `tables/nyelvek.json` - 37 nyelv (csoportosítva)
 - `tables/taktikak.json` - 19 taktika (módosítók, fokok, kombó szabályok)
-- `tables/harci_helyzetek.json` - 42 harci helyzet (id, infó, hatások, csoport)
+- `tables/harci_helyzetek.json` - 43 harci helyzet (id, infó, hatások, csoport)
 - `tables/manoverek.json` - 38 manőver (id, típus, nehézség, fázisok, hatás lista, végrehajtás_té_módosító, követelmények, helyzetfüggő_módosítók)
 - `tables/statuszok.json` - 19 státusz (fokok, hatások)
 - `tables/esemenyek.json` - 23 esemény/célpont
