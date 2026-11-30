@@ -312,7 +312,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
       "céMegjegyzések": [],
@@ -325,7 +325,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téHatások": [
         {
           "cél": "té_dobás",
-          "forrás": "Leszorítva",
+          "forrás": "Leszorítva - harcol",
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,
@@ -1433,7 +1433,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téMegjegyzések": [],
     },
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
       "céMegjegyzések": [],
@@ -1446,7 +1446,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téHatások": [
         {
           "cél": "té_dobás",
-          "forrás": "Leszorítva",
+          "forrás": "Leszorítva - harcol",
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,
@@ -2554,7 +2554,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
       "céMegjegyzések": [],
@@ -2567,7 +2567,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téHatások": [
         {
           "cél": "té_dobás",
-          "forrás": "Leszorítva",
+          "forrás": "Leszorítva - harcol",
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,
@@ -3640,7 +3640,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
       "céMegjegyzések": [],
@@ -3653,7 +3653,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téHatások": [
         {
           "cél": "té_dobás",
-          "forrás": "Leszorítva",
+          "forrás": "Leszorítva - harcol",
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,
@@ -4674,7 +4674,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "téMegjegyzések": [],
     },
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
       "céMegjegyzések": [],
@@ -4687,7 +4687,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "téHatások": [
         {
           "cél": "té_dobás",
-          "forrás": "Leszorítva",
+          "forrás": "Leszorítva - harcol",
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,

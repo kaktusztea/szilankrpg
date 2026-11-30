@@ -329,6 +329,15 @@ describe('manőverTiltóForrások', () => {
     expect(források(['bénultság (1)'])).toEqual([]);
     expect(források([])).toEqual([]);
   });
+
+  it('Leszorítva - tehetetlen (valódi adat): tiltja az aktív manővert, a harcol nem', () => {
+    const helyzet = (h: string) => {
+      const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [h], aktív_státuszok: [] } as Session;
+      return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, valódi);
+    };
+    expect(helyzet('Leszorítva - tehetetlen')).toHaveLength(1);
+    expect(helyzet('Leszorítva - harcol')).toEqual([]);
+  });
 });
 
 describe('helyzetDobásMegjegyzések / Fegyverrántás meglepetésből', () => {

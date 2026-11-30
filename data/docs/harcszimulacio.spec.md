@@ -478,7 +478,7 @@ sikertelen_támadás_VÉ_csökkentés(támadó, védő):
 
     HA támadó taktikája Roham VAGY Öngyilkos roham (első oda-vissza csapás):
         alap × 2
-    HA védőn "VÉ veszteség duplázódik" hatás aktív:  # Földön fekve, Helyhez kötve, Leszorítva,
+    HA védőn "VÉ veszteség duplázódik" hatás aktív:  # Földön fekve, Helyhez kötve, Leszorítva (mindkettő),
         alap × 2                                     # VÉ kiterjesztés, Fizikai(2)/(3) státusz
     # Halmozás (2026-10-16): oldalon belül a LEGNAGYOBB szorzó számít (több védő oldali
     # duplázó együtt is csak ×2); a támadó és a védő oldal szorzódik → plafon ×4 (engine_spec §42.3).
@@ -821,7 +821,8 @@ Forrás: `data/tables/harci_helyzetek.json` (40 db). Csak a közelharcra hatók.
 | Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. `Akrobatika` próba `12` megoldja |
 | Földön fekve | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2** |
 | Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt) |
-| Leszorítva | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ mozgás (lecövekelt); csak Puszta kéz |
+| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ mozgás (lecövekelt); csak Puszta kéz |
+| Leszorítva - tehetetlen | negatív | **támadások: 0**; ❌ ké_dobás; ❌ manőver (aktív); **VÉ veszteség ×2**; ❌ mozgás; ❌ varázslás, pszí |
 | Gyengébb kéz | negatív | Hátrány-1 té_dobás (`Kétkezesség` fortély kioltja) |
 | Vakharc – félhomályban | negatív | Hátrány-1 té_dobás |
 | Vakharc – sötétben | negatív | Hátrány-2 té_dobás |

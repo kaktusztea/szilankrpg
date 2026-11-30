@@ -1258,7 +1258,7 @@ Minden adat `fetchJson`-nel:
 - `tables/tradiciok.json` - tradíciók (altípusokkal, Szakrális istenekkel)
 - `tables/nyelvek.json` - 37 nyelv (csoportosítva)
 - `tables/taktikak.json` - 19 taktika (módosítók, fokok, kombó szabályok)
-- `tables/harci_helyzetek.json` - 43 harci helyzet (id, infó, hatások, csoport)
+- `tables/harci_helyzetek.json` - 44 harci helyzet (id, infó, hatások, csoport)
 - `tables/manoverek.json` - 38 manőver (id, típus, nehézség, fázisok, hatás lista, végrehajtás_té_módosító, követelmények, helyzetfüggő_módosítók)
 - `tables/statuszok.json` - 19 státusz (fokok, hatások)
 - `tables/esemenyek.json` - 23 esemény/célpont

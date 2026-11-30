@@ -1297,7 +1297,8 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 | Elvesztett egyensúly | elvesztett_egyensúly | Hátrány-1 Támadó dobásra, többsz. tám. elvesztés, mozgás feleződik. Akrobatika(12) megoldja. |
 | Földön fekve | földön_fekve | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik. |
 | Helyhez kötve | helyhez_kötve | Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt. |
-| Leszorítva | leszorítva | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel. Feszítés, Leszorítás okozza (a leszorítón: Helyhez kötve). Kizárja: Földön fekve, Helyhez kötve. |
+| Leszorítva - harcol | leszorítva_1_harcol | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel. Feszítés, Leszorítás okozza (a leszorítón: Helyhez kötve). Körönkénti próba rontásakor → tehetetlen. |
+| Leszorítva - tehetetlen | leszorítva_2_tehetetlen | Minden támadás elvesztése (`max_limit 0`), KÉ: automatikus kudarc, manőver nem végezhető, VÉ veszteség duplázódik, mozgás lecövekelt, varázslás / pszí elvesztése. Sikeres próbával → harcol. |
 | Lények méret különbsége | méret_különbség | Méretkülönbség [0-6] fokozat: +1 VÉ csökkentés / különbség. |
 | Gyengébb kéz | gyengébb_kéz | Hátrány-1 Támadó dobásra. Kétkezesség fortély kioltja. |
 | Vakharc - félhomályban | vakharc_1_félhomályban | Hátrány-1 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
@@ -1331,7 +1332,7 @@ Data layer mezők:
     Implementált: Orvtámadás (true). Hozzáadáskor aktív taktikák automatikusan törlődnek.
   kizár_helyzetek: string[] - id-kat tartalmaz. Ezen helyzetek nem adhatók hozzá / eltávolítódnak hozzáadáskor.
     Pl. Orvtámadás → ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
-    Többfokú helyzetek: kölcsönösen kizárják egymást (blokkolt_1/2_*, vakharc_1/2_*, tűz_ruhán_1/2_*,
+    Többfokú helyzetek: kölcsönösen kizárják egymást (blokkolt_1/2_*, leszorítva_1/2_*, vakharc_1/2_*, tűz_ruhán_1/2_*,
     láthatatlan_1/2_*, fegyverrántás_a/b_*, hajítás_*, ellenfél_beszorított / _hosszú_fegyverrel)
     Id-konvenció párokra: `<alap>_<1|2>_<alnév>` ha fokozat, `<alap>_<a|b>_<alnév>` ha csak sorrend
     (a picker csoporton belül id szerint rendez).
@@ -1609,6 +1610,7 @@ Célzó dobás helyett `TiltvaInfoPopup`; passzív Manővernél `könnyítettFá
 
 Manőver nem végezhető (`letilt manőver`, md/081): `manőverTiltóForrások()` (`combat-roll-info.ts`). Nem üres → aktív Manőver
 helyett `TiltvaInfoPopup` (Felülbírál gombbal; a Harcképtelen tiltás előbb jön); passzív Manőver (Ellenpróba) változatlan.
+Forrás: Leszorítva - tehetetlen harci helyzet (a Minden támadás elvesztése `max_limit 0` forrása is).
 Minden támadás elvesztése (md/081): `max_limit 0 támadások_száma` (a Többszörös támadás elvesztése `max_limit 1` párja).
 
 API: `calcStátuszPróbaEH(…, képzettség, csoport, érzék?, tulajdonság?)` (KepzettsegProbaPopup: `selTul`),

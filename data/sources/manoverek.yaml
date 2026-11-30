@@ -687,19 +687,19 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Ellenfél: Leszorítva harci helyzet."
+      - "Ellenfél: Leszorítva - harcol harci helyzet."
       - "Te: Helyhez kötve harci helyzet, a leszorítás végéig."
       - "Bármikor elengedheted: mindkét helyzet megszűnik."
     passzív:
-      - "Rajtad: Leszorítva harci helyzet."
+      - "Rajtad: Leszorítva - harcol harci helyzet."
       - "Ellenfeled: Helyhez kötve harci helyzet, a leszorítás végéig."
       - "Ellenfeled bármikor elengedhet."
   id: "feszítés_leszorítás"
   fázis_info:
     aktív:
-      E: "Fenntartás: az áldozat körönként Fájdalomtűrés + Önuralom próbát dob (célszám 15). Kudarc esetén: Minden támadás elvesztése, Varázslás képesség elvesztése, Pszí használat elvesztése, Manőver nem végezhető."
+      E: "Fenntartás: az áldozat körönként Fájdalomtűrés + Önuralom próbát dob (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzet."
     passzív:
-      E: "Fenntartás: körönként Fájdalomtűrés + Önuralom próbát dobsz (célszám 15). Kudarc esetén: Minden támadás elvesztése, Varázslás képesség elvesztése, Pszí használat elvesztése, Manőver nem végezhető."
+      E: "Fenntartás: körönként Fájdalomtűrés + Önuralom próbát dobsz (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzet."
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
   helyzetfüggő_módosítók:
@@ -716,15 +716,15 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Megszűnik rajtad a Leszorítva, a leszorítón a Helyhez kötve harci helyzet."
+      - "Megszűnik rajtad a Leszorítva - harcol, a leszorítón a Helyhez kötve harci helyzet."
       - "Belharci szituáció megmarad."
     passzív:
-      - "Ellenfeleden megszűnik a Leszorítva, rajtad a Helyhez kötve harci helyzet."
+      - "Ellenfeleden megszűnik a Leszorítva - harcol, rajtad a Helyhez kötve harci helyzet."
       - "Belharci szituáció megmarad."
   id: "leszorításból_kijövetel"
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Leszorítva harci helyzet (rajtad)" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Leszorítva - harcol harci helyzet (rajtad)" }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -847,14 +847,14 @@ manőverek:
   hatás:
     aktív:
       - "Azonnali halál (elfszabású anatómia)."
-      - "Feltétel: ellenfeled Leszorítva harci helyzetben van."
+      - "Feltétel: ellenfeled Leszorítva (harcol vagy tehetetlen) harci helyzetben van."
     passzív:
       - "Azonnali halál (elfszabású anatómia)."
-      - "Feltétel: Leszorítva harci helyzetben vagy."
+      - "Feltétel: Leszorítva (harcol vagy tehetetlen) harci helyzetben vagy."
   id: "nyaktörés"
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél Leszorítva harci helyzetben (Feszítés, Leszorítás manőver)" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél Leszorítva (harcol vagy tehetetlen) harci helyzetben (Feszítés, Leszorítás manőver)" }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású anatómia" }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"

@@ -176,7 +176,15 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
+    "f": {
+      "KÉ": 3,
+      "SFÉ": 2,
+      "harckeret": 4,
+    },
+    "t": {},
+  },
+  "helyzet Leszorítva - tehetetlen": {
     "f": {
       "KÉ": 3,
       "SFÉ": 2,
@@ -889,7 +897,15 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
+    "f": {
+      "KÉ": 6,
+      "SFÉ": 4,
+      "harckeret": 6,
+    },
+    "t": {},
+  },
+  "helyzet Leszorítva - tehetetlen": {
     "f": {
       "KÉ": 6,
       "SFÉ": 4,
@@ -1602,7 +1618,15 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
+    "f": {
+      "KÉ": 9,
+      "SFÉ": 6,
+      "harckeret": 8,
+    },
+    "t": {},
+  },
+  "helyzet Leszorítva - tehetetlen": {
     "f": {
       "KÉ": 9,
       "SFÉ": 6,
@@ -2291,7 +2315,14 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
     },
     "t": {},
   },
-  "helyzet Leszorítva": {
+  "helyzet Leszorítva - harcol": {
+    "f": {
+      "KÉ": 5,
+      "harckeret": 4,
+    },
+    "t": {},
+  },
+  "helyzet Leszorítva - tehetetlen": {
     "f": {
       "KÉ": 5,
       "harckeret": 4,

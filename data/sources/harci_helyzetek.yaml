@@ -323,13 +323,13 @@ harci_helyzetek:
   rejtett: false
   tiltja_taktikákat: false
   kizár_helyzetek: ["lovas_harc", "harci_szekér", "magasabbról", "belharci_helyzet", "földön_fekve", "helyhez_kötve", "takarásban", "elvesztett_egyensúly"]
-- név: "Leszorítva"
+- név: "Leszorítva - harcol"
   infó: "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel harcolhat."
   megjegyzések:
   - text: "Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (Pusztakezes harc)."
-  - text: "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Kudarc esetén: Minden támadás elvesztése, Varázslás képesség elvesztése, Pszí használat elvesztése, Manőver nem végezhető."
+  - text: "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzetbe kerülsz."
   - text: "Okozza: Feszítés, Leszorítás manőver (a leszorító fél Helyhez kötve harci helyzetbe kerül)."
-  - text: "Megszűnik: Leszorításból kijövetel manőverrel, vagy ha a leszorító fél elenged (bármikor). A Belharci helyzet megmarad."
+  - text: "Megszűnteti: Leszorításból kijövetel manőver, vagy ha a leszorító fél elenged. A Belharci helyzet megmarad."
   hatások:
   - mód: "hátrány"
     érték: -2
@@ -343,11 +343,44 @@ harci_helyzetek:
   - mód: "letilt"
     cél: "mozgás"
     megjegyzés: "Mozgás - lecövekelt"
-  id: "leszorítva"
+  id: "leszorítva_1_harcol"
   csoport: "negatív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["földön_fekve", "helyhez_kötve"]
+  kizár_helyzetek: ["leszorítva_2_tehetetlen", "földön_fekve", "helyhez_kötve"]
+- név: "Leszorítva - tehetetlen"
+  infó: "Minden támadás elvesztése, KÉ: automatikus kudarc, manőver nem végezhető, VÉ veszteség duplázódik, mozgás lecövekelt, varázslás és pszí elvesztése."
+  megjegyzések:
+  - text: "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Sikerkor: Leszorítva - harcol harci helyzetbe kerülsz vissza."
+  - text: "Megszűnteti: ha a leszorító fél elenged. A Belharci helyzet megmarad."
+  hatások:
+  - mód: "max_limit"
+    érték: 0
+    cél: "támadások_száma"
+    megjegyzés: "Minden támadás elvesztése"
+  - mód: "letilt"
+    cél: "ké_dobás"
+    megjegyzés: "Automatikus kudarc: KÉ dobás"
+  - mód: "letilt"
+    cél: "manőver"
+    megjegyzés: "Manőver nem végezhető"
+  - mód: "szorzó"
+    érték: 2
+    cél: "vé_veszteség"
+  - mód: "letilt"
+    cél: "mozgás"
+    megjegyzés: "Mozgás - lecövekelt"
+  - mód: "letilt"
+    cél: "varázslás"
+    megjegyzés: "Varázslás képesség elvesztése"
+  - mód: "letilt"
+    cél: "pszi"
+    megjegyzés: "Pszí használat elvesztése"
+  id: "leszorítva_2_tehetetlen"
+  csoport: "negatív"
+  rejtett: false
+  tiltja_taktikákat: false
+  kizár_helyzetek: ["leszorítva_1_harcol", "földön_fekve", "helyhez_kötve"]
 - név: "Lények méret különbsége"
   infó: "Méretkülönbség [0-6] fokozat: +1 VÉ csökkentés / különbség."
   megjegyzések:
