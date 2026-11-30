@@ -758,60 +758,6 @@
     ]
   },
   {
-    "id": "blokkolt",
-    "név": "Blokkolt",
-    "kategória": "fizikai",
-    "többszörös": false,
-    "alkategóriák": [],
-    "fokok": [
-      {
-        "fok": 1,
-        "alcím": "Közepesen",
-        "megjegyzések": [
-          {
-            "text": "Harci lassulást értünk ez alatt, amit jellemzően különféle mágikus hatások okoznak."
-          }
-        ],
-        "hatások": [
-          {
-            "mód": "hátrány",
-            "érték": -1,
-            "cél": "té_dobás",
-            "hatás_id": "hátrány",
-            "hatás_név": "Hátrány-1: TÉ dobás"
-          },
-          {
-            "mód": "szorzó",
-            "érték": 0.5,
-            "cél": "mozgás",
-            "hatás_id": "mozgás_feleződik",
-            "hatás_név": "Mozgás - feleződik"
-          }
-        ]
-      },
-      {
-        "fok": 2,
-        "alcím": "Erősen",
-        "hatások": [
-          {
-            "mód": "hátrány",
-            "érték": -2,
-            "cél": "té_dobás",
-            "hatás_id": "hátrány",
-            "hatás_név": "Hátrány-2: TÉ dobás"
-          },
-          {
-            "mód": "szorzó",
-            "érték": 0.5,
-            "cél": "mozgás",
-            "hatás_id": "mozgás_feleződik",
-            "hatás_név": "Mozgás - feleződik"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "eszmélet",
     "név": "Eszmélet",
     "kategória": "fizikai",

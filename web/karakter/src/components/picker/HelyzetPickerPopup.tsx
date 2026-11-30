@@ -41,7 +41,7 @@ export function HelyzetPickerPopup({ data, session, setSession, pushUndo, onClos
     <PickerOverlay title={terület === 'távharc' ? 'Távharci helyzet választó' : 'Harci helyzet választó'} onClose={onClose}>
       {groups.flatMap(g => g.items.length > 0 ? [
         <div key={g.label} className={`aktiv-picker-group-label ${g.cls}`}>{g.label}</div>,
-        ...g.items.sort((a, b) => a.név.localeCompare(b.név, 'hu')).map(h => {
+        ...g.items.sort((a, b) => a.id.localeCompare(b.id, 'hu')).map(h => {
           const aktív = session.aktív_helyzetek.includes(h.név);
           const tiltott = !aktív && !isHelyzetAvailable(h, session, data);
           return (

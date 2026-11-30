@@ -107,6 +107,70 @@
     "feltétel_kulcs": "harci_helyzet:beszorítva"
   },
   {
+    "név": "Blokkolt - közepesen",
+    "infó": "Hátrány-1 TÉ dobásra, mozgás feleződik.",
+    "megjegyzések": [
+      {
+        "text": "Valami fizikailag visszafog: tudsz mozogni és harcolni, de lassabban."
+      },
+      {
+        "text": "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás."
+      }
+    ],
+    "hatások": [
+      {
+        "mód": "hátrány",
+        "érték": -1,
+        "cél": "té_dobás"
+      },
+      {
+        "mód": "szorzó",
+        "érték": 0.5,
+        "cél": "mozgás"
+      }
+    ],
+    "id": "blokkolt_1_közepesen",
+    "csoport": "negatív",
+    "rejtett": false,
+    "tiltja_taktikákat": false,
+    "kizár_helyzetek": [
+      "blokkolt_2_erősen"
+    ],
+    "feltétel_kulcs": "harci_helyzet:blokkolt_1_közepesen"
+  },
+  {
+    "név": "Blokkolt - erősen",
+    "infó": "Hátrány-2 TÉ dobásra, mozgás feleződik.",
+    "megjegyzések": [
+      {
+        "text": "Valami fizikailag erősen visszafog: tudsz mozogni és harcolni, de jelentősen lassabban."
+      },
+      {
+        "text": "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás."
+      }
+    ],
+    "hatások": [
+      {
+        "mód": "hátrány",
+        "érték": -2,
+        "cél": "té_dobás"
+      },
+      {
+        "mód": "szorzó",
+        "érték": 0.5,
+        "cél": "mozgás"
+      }
+    ],
+    "id": "blokkolt_2_erősen",
+    "csoport": "negatív",
+    "rejtett": false,
+    "tiltja_taktikákat": false,
+    "kizár_helyzetek": [
+      "blokkolt_1_közepesen"
+    ],
+    "feltétel_kulcs": "harci_helyzet:blokkolt_2_erősen"
+  },
+  {
     "név": "Csúszós talaj",
     "infó": "Hátrány-1 Támadó dobásra.",
     "megjegyzések": [
@@ -204,17 +268,17 @@
       }
     ],
     "hatások": [],
-    "id": "fegyverrántás",
+    "id": "fegyverrántás_b_váratlanul",
     "csoport": "semleges",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "fegyverrántás_meglepetésből"
+      "fegyverrántás_a_meglepetésből"
     ],
     "megjegyzés_dobásra": {
       "ké_dobás": "Fegyverméret (KM dönt): Tőr méretű: nincs, Kard méretű: Hátrány-1, Csatabárd méretű: Hátrány-2. Állítsd be a léptetőn."
     },
-    "feltétel_kulcs": "harci_helyzet:fegyverrántás"
+    "feltétel_kulcs": "harci_helyzet:fegyverrántás_b_váratlanul"
   },
   {
     "név": "Fegyverrántás meglepetésből",
@@ -234,14 +298,14 @@
         "cél": "ké_dobás"
       }
     ],
-    "id": "fegyverrántás_meglepetésből",
+    "id": "fegyverrántás_a_meglepetésből",
     "csoport": "semleges",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "fegyverrántás"
+      "fegyverrántás_b_váratlanul"
     ],
-    "feltétel_kulcs": "harci_helyzet:fegyverrántás_meglepetésből"
+    "feltétel_kulcs": "harci_helyzet:fegyverrántás_a_meglepetésből"
   },
   {
     "név": "Földön fekve",
@@ -367,8 +431,11 @@
   },
   {
     "név": "Helyhez kötve",
-    "infó": "Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik.",
+    "infó": "Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt.",
     "megjegyzések": [
+      {
+        "text": "Valami helyhez rögzít: nem tudsz helyet változtatni, kitérni (pl. Garott, Lánccsapda)."
+      },
       {
         "text": "Enyhíti: Helyhez kötve fejlesztése fortély."
       }
@@ -383,6 +450,11 @@
         "mód": "szorzó",
         "érték": 2,
         "cél": "vé_veszteség"
+      },
+      {
+        "mód": "letilt",
+        "cél": "mozgás",
+        "megjegyzés": "Mozgás - lecövekelt"
       }
     ],
     "id": "helyhez_kötve",
@@ -471,14 +543,14 @@
         "cél": "VÉ"
       }
     ],
-    "id": "láthatatlan_részlegesen",
+    "id": "láthatatlan_1_részlegesen",
     "csoport": "pozitív",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "láthatatlan_teljesen"
+      "láthatatlan_2_teljesen"
     ],
-    "feltétel_kulcs": "harci_helyzet:láthatatlan_részlegesen"
+    "feltétel_kulcs": "harci_helyzet:láthatatlan_1_részlegesen"
   },
   {
     "név": "Láthatatlan - teljesen",
@@ -515,14 +587,14 @@
         "cél": "VÉ"
       }
     ],
-    "id": "láthatatlan_teljesen",
+    "id": "láthatatlan_2_teljesen",
     "csoport": "pozitív",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "láthatatlan_részlegesen"
+      "láthatatlan_1_részlegesen"
     ],
-    "feltétel_kulcs": "harci_helyzet:láthatatlan_teljesen"
+    "feltétel_kulcs": "harci_helyzet:láthatatlan_2_teljesen"
   },
   {
     "név": "Levegőből támadás",
@@ -813,14 +885,14 @@
         "cél": "té_dobás"
       }
     ],
-    "id": "vakharc_félhomály",
+    "id": "vakharc_1_félhomályban",
     "csoport": "negatív",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "vakharc_sötétben"
+      "vakharc_2_sötétben"
     ],
-    "feltétel_kulcs": "harci_helyzet:vakharc_félhomály"
+    "feltétel_kulcs": "harci_helyzet:vakharc_1_félhomályban"
   },
   {
     "név": "Vakharc - sötétben",
@@ -837,14 +909,14 @@
         "cél": "té_dobás"
       }
     ],
-    "id": "vakharc_sötétben",
+    "id": "vakharc_2_sötétben",
     "csoport": "negatív",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "vakharc_félhomály"
+      "vakharc_1_félhomályban"
     ],
-    "feltétel_kulcs": "harci_helyzet:vakharc_sötétben"
+    "feltétel_kulcs": "harci_helyzet:vakharc_2_sötétben"
   },
   {
     "név": "Tűz ruhán - ég",
@@ -869,14 +941,14 @@
         "cél": "cé_dobás"
       }
     ],
-    "id": "tűz_ruhán_1",
+    "id": "tűz_ruhán_1_ég",
     "csoport": "negatív",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "tűz_ruhán_2"
+      "tűz_ruhán_2_lángol"
     ],
-    "feltétel_kulcs": "harci_helyzet:tűz_ruhán_1"
+    "feltétel_kulcs": "harci_helyzet:tűz_ruhán_1_ég"
   },
   {
     "név": "Tűz ruhán - lángol",
@@ -901,14 +973,14 @@
         "cél": "cé_dobás"
       }
     ],
-    "id": "tűz_ruhán_2",
+    "id": "tűz_ruhán_2_lángol",
     "csoport": "negatív",
     "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
-      "tűz_ruhán_1"
+      "tűz_ruhán_1_ég"
     ],
-    "feltétel_kulcs": "harci_helyzet:tűz_ruhán_2"
+    "feltétel_kulcs": "harci_helyzet:tűz_ruhán_2_lángol"
   },
   {
     "név": "Vadállatok elleni harc",

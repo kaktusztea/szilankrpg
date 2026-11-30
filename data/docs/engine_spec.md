@@ -1262,8 +1262,8 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 | Beszorított ellenfél | ellenfél_beszorított | Előny+1 TÉ dobásra. |
 | Beszorított ellenfél - hosszú fegyverrel | ellenfél_beszorított_hosszú_fegyverrel | Előny+2 TÉ dobásra. |
 | Hátulról támadás | hátulról | Előny+1 TÉ dobásra. Pajzs VÉ NEM számít. |
-| Láthatatlan - részlegesen | láthatatlan_részlegesen | Előny+1 TÉ, VÉ csökkentés: +1, VÉ: +5. Ellened Fárasztó nem alkalmazható. |
-| Láthatatlan - teljesen | láthatatlan_teljesen | Előny+2 TÉ, VÉ csökkentés: +2, VÉ: +10. Ellened Fárasztó nem alkalmazható. |
+| Láthatatlan - részlegesen | láthatatlan_1_részlegesen | Előny+1 TÉ, VÉ csökkentés: +1, VÉ: +5. Ellened Fárasztó nem alkalmazható. |
+| Láthatatlan - teljesen | láthatatlan_2_teljesen | Előny+2 TÉ, VÉ csökkentés: +2, VÉ: +10. Ellened Fárasztó nem alkalmazható. |
 | Levegőből támadás | levegőből | Előny+2 TÉ dobásra. Roham pluszban. Fárasztó taktika OK. |
 | Magasabbról | magasabbról | Előny+1 TÉ dobásra. |
 | Meglepetés | meglepetés | Előny+1 TÉ; VÉ csökkentés: +2 |
@@ -1279,8 +1279,8 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 | Helyzet | id | Infó (data: `infó`) |
 |---------|-----|---------|
 | Belharci helyzet | belharci_helyzet | Közelharc harcmodor + max 1 fegyverhossz. Belharcos fortély bónuszok. Egyéb fegyver: fegyver TÉ/VÉ=0. |
-| Fegyverrántás váratlanul | fegyverrántás | KÉ dobás: fegyverméret Hátrány (KM dönt, a KÉ popup ⚠ megjegyzése: `megjegyzés_dobásra`). Fegyverrántás fortély: Előny+1 / +2 `ké_dobás`-ra. |
-| Fegyverrántás meglepetésből | fegyverrántás_meglepetésből | Előny+1 `ké_dobás`. Kizárja a Fegyverrántás váratlanul helyzetet (és fordítva); a fortély lépése nem jár. |
+| Fegyverrántás váratlanul | fegyverrántás_b_váratlanul | KÉ dobás: fegyverméret Hátrány (KM dönt, a KÉ popup ⚠ megjegyzése: `megjegyzés_dobásra`). Fegyverrántás fortély: Előny+1 / +2 `ké_dobás`-ra. |
+| Fegyverrántás meglepetésből | fegyverrántás_a_meglepetésből | Előny+1 `ké_dobás`. Kizárja a Fegyverrántás váratlanul helyzetet (és fordítva); a fortély lépése nem jár. |
 | Közrefogás | közrefogás | Semlegesíti ellenfél Fegyverelőnyét → Fegyverazonosság. |
 | Vadállatok elleni harc | vadállatok | Informatív: Közelharc + Belharcos 2.fok bónuszai relevánsak. |
 | Takarásban harcolás | takarásban | Hátrány-1 TÉ, VÉ: +5. |
@@ -1291,16 +1291,18 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 
 | Helyzet | id | Infó (data: `infó`) |
 |---------|-----|---------|
+| Blokkolt - közepesen | blokkolt_1_közepesen | Hátrány-1 TÉ dobásra, mozgás feleződik. |
+| Blokkolt - erősen | blokkolt_2_erősen | Hátrány-2 TÉ dobásra, mozgás feleződik. |
 | Csúszós talaj | csúszós_talaj | Hátrány-1 Támadó dobásra. |
 | Elvesztett egyensúly | elvesztett_egyensúly | Hátrány-1 Támadó dobásra, többsz. tám. elvesztés, mozgás feleződik. Akrobatika(12) megoldja. |
 | Földön fekve | földön_fekve | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik. |
-| Helyhez kötve | helyhez_kötve | Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik. |
+| Helyhez kötve | helyhez_kötve | Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt. |
 | Lények méret különbsége | méret_különbség | Méretkülönbség [0-6] fokozat: +1 VÉ csökkentés / különbség. |
 | Gyengébb kéz | gyengébb_kéz | Hátrány-1 Támadó dobásra. Kétkezesség fortély kioltja. |
-| Vakharc - félhomályban | vakharc_félhomály | Hátrány-1 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
-| Vakharc - sötétben | vakharc_sötétben | Hátrány-2 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
-| Tűz ruhán - ég | tűz_ruhán_1 | Hátrány-1 Támadó dobásra, (-5+k20) SP/kör. Eloltás: 1 kör. |
-| Tűz ruhán - lángol | tűz_ruhán_2 | Hátrány-2 Támadó dobásra, (0+k20) SP/kör. Eloltás: harcban lehetetlen, kívül 2 kör + segítség. |
+| Vakharc - félhomályban | vakharc_1_félhomályban | Hátrány-1 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
+| Vakharc - sötétben | vakharc_2_sötétben | Hátrány-2 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
+| Tűz ruhán - ég | tűz_ruhán_1_ég | Hátrány-1 Támadó dobásra, (-5+k20) SP/kör. Eloltás: 1 kör. |
+| Tűz ruhán - lángol | tűz_ruhán_2_lángol | Hátrány-2 Támadó dobásra, (0+k20) SP/kör. Eloltás: harcban lehetetlen, kívül 2 kör + segítség. |
 | Vér elvakít | vér_elvakít | Hátrány-1 Támadó dobásra, Hátrány-1 Érzék(Látás). 1 Akció: kitörlés. |
 
 #### Távharci helyzetek
@@ -1328,8 +1330,10 @@ Data layer mezők:
     Implementált: Orvtámadás (true). Hozzáadáskor aktív taktikák automatikusan törlődnek.
   kizár_helyzetek: string[] - id-kat tartalmaz. Ezen helyzetek nem adhatók hozzá / eltávolítódnak hozzáadáskor.
     Pl. Orvtámadás → ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
-    Többfokú helyzetek: kölcsönösen kizárják egymást (vakharc_félhomály/sötétben, tűz_ruhán_1/2,
-    láthatatlan_részlegesen/teljesen, hajítás_*, ellenfél_beszorított / _hosszú_fegyverrel)
+    Többfokú helyzetek: kölcsönösen kizárják egymást (blokkolt_1/2_*, vakharc_1/2_*, tűz_ruhán_1/2_*,
+    láthatatlan_1/2_*, fegyverrántás_a/b_*, hajítás_*, ellenfél_beszorított / _hosszú_fegyverrel)
+    Id-konvenció párokra: `<alap>_<1|2>_<alnév>` ha fokozat, `<alap>_<a|b>_<alnév>` ha csak sorrend
+    (a picker csoporton belül id szerint rendez).
   Taktika megkötések (taktikak.yaml → megkötések[]):
     Fárasztás: harci_helyzet/tiltott/Fegyverhátrány,
               harci_helyzet/tiltott/Láthatatlan - részlegesen,
@@ -1543,7 +1547,7 @@ A lánc: **Státusz/Harci helyzet** → okoz **Hatás(oka)t** → minden Hatás 
 #### Enyhítés szcenárió (fortély → hatás csökkentés)
 
 ```
-Státusz: "Blokkolt (2)" → Hatás: "Hátrány-2 TÉ dobásra" + "Mozgás feleződik"
+Harci helyzet: "Blokkolt - erősen" → Hatás: "Hátrány-2 TÉ dobásra" + "Mozgás feleződik"
 Fortély: "Harcos Elme 2.fok" → enyhít: Hátrány TÉ dobásra (-1 fokkal)
 Eredmény: effektív Hátrány-1 TÉ dobásra (a fortély részben semlegesítette)
 ```
@@ -1678,17 +1682,17 @@ letiltja és kikapcsolja (hint: "<státusz>: Fortély hatás letiltása"). Pl. F
 
 ```yaml
 státuszok:
-  - név: "Blokkolt"
+  - név: "Rosszullét"
     kategória: "fizikai"          # fizikai | szellemi | mágikus
-    # id: "blokkolt"              # kötelező hivatkozási kulcs (session, feltételek); a fenti példa a forrás-alak
+    # id: "rosszullét"            # kötelező hivatkozási kulcs (session, feltételek); a fenti példa a forrás-alak
     többszörös: false             # true = több példány egyszerre
     alkategóriák: []              # pl. Érzékvesztés: érzékenként
     fokok:
       - fok: 1
-        alcím: "Közepesen"
+        alcím: "Közepes"
         hatások:                   # Hatás-hivatkozások (hatasok.yaml sablon + paraméterek, §22.4)
+          - { hatás: "hátrány", érték: -1, cél: "ké_dobás" }
           - { hatás: "hátrány", érték: -1, cél: "té_dobás" }
-          - { hatás: "mozgás_feleződik" }
 ```
 
 Hatás-sor mezői (forrás): `hatás` (kötelező, hatasok.yaml id) + a sablon paraméterei + opcionális `alcél`, `megjegyzés`.

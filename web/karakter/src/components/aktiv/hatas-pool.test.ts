@@ -15,7 +15,7 @@ describe('hatás-pool feliratok (fmtHatás + hatás_név)', () => {
   };
 
   it('nevesített Hatások a mód/cél felirat helyett', () => {
-    expect(pool('blokkolt (1)')).toEqual(['Hátrány-1: TÉ dobás', 'Mozgás - feleződik']);
+    expect(pool('fizikai (3)')).toContain('Mozgás - feleződik');
     expect(pool('fizikai (3)')).toContain('Fortély hatás letiltása: Harci akrobatika');
     expect(pool('fizikai (3)')).toContain('VÉ veszteség duplázódik');
   });

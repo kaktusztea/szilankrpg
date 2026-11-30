@@ -328,8 +328,8 @@ describe('helyzetDobásMegjegyzések / Fegyverrántás meglepetésből', () => {
     const session = sessionHelyzet(['Fegyverrántás meglepetésből']);
     const k = { ...alap, fortélyok: [{ id: 'fegyverrántás', fok: 2, elem: '' }], session } as Karakter;
     expect(netElőnySzint(collectKéDobásInfo(session, k, data).kéHatások)).toBe(1);
-    expect(data.harciHelyzetek.find(h => h.id === 'fegyverrántás')?.kizár_helyzetek).toContain('fegyverrántás_meglepetésből');
-    expect(data.harciHelyzetek.find(h => h.id === 'fegyverrántás_meglepetésből')?.kizár_helyzetek).toContain('fegyverrántás');
+    expect(data.harciHelyzetek.find(h => h.id === 'fegyverrántás_b_váratlanul')?.kizár_helyzetek).toContain('fegyverrántás_a_meglepetésből');
+    expect(data.harciHelyzetek.find(h => h.id === 'fegyverrántás_a_meglepetésből')?.kizár_helyzetek).toContain('fegyverrántás_b_váratlanul');
   });
 });
 

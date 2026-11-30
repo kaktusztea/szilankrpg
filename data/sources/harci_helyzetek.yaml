@@ -49,6 +49,40 @@ harci_helyzetek:
   rejtett: false
   tiltja_taktikákat: false
   kizár_helyzetek: []
+- név: "Blokkolt - közepesen"
+  infó: "Hátrány-1 TÉ dobásra, mozgás feleződik."
+  megjegyzések:
+  - text: "Valami fizikailag visszafog: tudsz mozogni és harcolni, de lassabban."
+  - text: "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás."
+  hatások:
+  - mód: "hátrány"
+    érték: -1
+    cél: "té_dobás"
+  - mód: "szorzó"
+    érték: 0.5
+    cél: "mozgás"
+  id: "blokkolt_1_közepesen"
+  csoport: "negatív"
+  rejtett: false
+  tiltja_taktikákat: false
+  kizár_helyzetek: ["blokkolt_2_erősen"]
+- név: "Blokkolt - erősen"
+  infó: "Hátrány-2 TÉ dobásra, mozgás feleződik."
+  megjegyzések:
+  - text: "Valami fizikailag erősen visszafog: tudsz mozogni és harcolni, de jelentősen lassabban."
+  - text: "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás."
+  hatások:
+  - mód: "hátrány"
+    érték: -2
+    cél: "té_dobás"
+  - mód: "szorzó"
+    érték: 0.5
+    cél: "mozgás"
+  id: "blokkolt_2_erősen"
+  csoport: "negatív"
+  rejtett: false
+  tiltja_taktikákat: false
+  kizár_helyzetek: ["blokkolt_1_közepesen"]
 - név: "Csúszós talaj"
   infó: "Hátrány-1 Támadó dobásra."
   megjegyzések:
@@ -100,11 +134,11 @@ harci_helyzetek:
   - text: "Meglepetésből vagy észrevétlen fegyverrántásnál lásd a Fegyverrántás meglepetésből helyzetet."
   - text: "Nagy kétkezes fegyverek (szálfegyverek) esetén értelmetlen a fegyverrántás."
   hatások: []
-  id: "fegyverrántás"
+  id: "fegyverrántás_b_váratlanul"
   csoport: "semleges"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["fegyverrántás_meglepetésből"]
+  kizár_helyzetek: ["fegyverrántás_a_meglepetésből"]
   megjegyzés_dobásra:
     ké_dobás: "Fegyverméret (KM dönt): Tőr méretű: nincs, Kard méretű: Hátrány-1, Csatabárd méretű: Hátrány-2. Állítsd be a léptetőn."
 - név: "Fegyverrántás meglepetésből"
@@ -116,11 +150,11 @@ harci_helyzetek:
   - mód: "előny"
     érték: 1
     cél: "ké_dobás"
-  id: "fegyverrántás_meglepetésből"
+  id: "fegyverrántás_a_meglepetésből"
   csoport: "semleges"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["fegyverrántás"]
+  kizár_helyzetek: ["fegyverrántás_b_váratlanul"]
 - név: "Földön fekve"
   infó: "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik."
   megjegyzések: []
@@ -187,8 +221,9 @@ harci_helyzetek:
   tiltja_taktikákat: false
   kizár_helyzetek: []
 - név: "Helyhez kötve"
-  infó: "Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik."
+  infó: "Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt."
   megjegyzések:
+  - text: "Valami helyhez rögzít: nem tudsz helyet változtatni, kitérni (pl. Garott, Lánccsapda)."
   - text: "Enyhíti: Helyhez kötve fejlesztése fortély."
   hatások:
   - mód: "hátrány"
@@ -197,6 +232,9 @@ harci_helyzetek:
   - mód: "szorzó"
     érték: 2
     cél: "vé_veszteség"
+  - mód: "letilt"
+    cél: "mozgás"
+    megjegyzés: "Mozgás - lecövekelt"
   id: "helyhez_kötve"
   csoport: "negatív"
   rejtett: false
@@ -242,11 +280,11 @@ harci_helyzetek:
   - mód: "flat"
     érték: 5
     cél: "VÉ"
-  id: "láthatatlan_részlegesen"
+  id: "láthatatlan_1_részlegesen"
   csoport: "pozitív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["láthatatlan_teljesen"]
+  kizár_helyzetek: ["láthatatlan_2_teljesen"]
 - név: "Láthatatlan - teljesen"
   infó: "Előny+2 TÉ, VÉ csökkentés: +2, VÉ: +10. Ellened Fárasztó nem alkalmazható."
   megjegyzések:
@@ -265,11 +303,11 @@ harci_helyzetek:
   - mód: "flat"
     érték: 10
     cél: "VÉ"
-  id: "láthatatlan_teljesen"
+  id: "láthatatlan_2_teljesen"
   csoport: "pozitív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["láthatatlan_részlegesen"]
+  kizár_helyzetek: ["láthatatlan_1_részlegesen"]
 - név: "Levegőből támadás"
   infó: "Előny+2 TÉ dobásra. Roham pluszban. Fárasztó taktika OK."
   megjegyzések:
@@ -412,11 +450,11 @@ harci_helyzetek:
   - mód: "hátrány"
     érték: -1
     cél: "té_dobás"
-  id: "vakharc_félhomály"
+  id: "vakharc_1_félhomályban"
   csoport: "negatív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["vakharc_sötétben"]
+  kizár_helyzetek: ["vakharc_2_sötétben"]
 - név: "Vakharc - sötétben"
   infó: "Hátrány-2 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli."
   megjegyzések:
@@ -425,11 +463,11 @@ harci_helyzetek:
   - mód: "hátrány"
     érték: -2
     cél: "té_dobás"
-  id: "vakharc_sötétben"
+  id: "vakharc_2_sötétben"
   csoport: "negatív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["vakharc_félhomály"]
+  kizár_helyzetek: ["vakharc_1_félhomályban"]
 - név: "Tűz ruhán - ég"
   infó: "Hátrány-1 Támadó dobásra, (-5+k20) SP/kör. Eloltás: 1 kör."
   megjegyzések:
@@ -442,11 +480,11 @@ harci_helyzetek:
   - mód: "hátrány"
     érték: -1
     cél: "cé_dobás"
-  id: "tűz_ruhán_1"
+  id: "tűz_ruhán_1_ég"
   csoport: "negatív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["tűz_ruhán_2"]
+  kizár_helyzetek: ["tűz_ruhán_2_lángol"]
 - név: "Tűz ruhán - lángol"
   infó: "Hátrány-2 Támadó dobásra, (0+k20) SP/kör. Eloltás: harcban lehetetlen, kívül 2 kör + segítség."
   megjegyzések:
@@ -459,11 +497,11 @@ harci_helyzetek:
   - mód: "hátrány"
     érték: -2
     cél: "cé_dobás"
-  id: "tűz_ruhán_2"
+  id: "tűz_ruhán_2_lángol"
   csoport: "negatív"
   rejtett: false
   tiltja_taktikákat: false
-  kizár_helyzetek: ["tűz_ruhán_1"]
+  kizár_helyzetek: ["tűz_ruhán_1_ég"]
 - név: "Vadállatok elleni harc"
   infó: "Informatív: Közelharc + Belharcos 2.fok bónuszai relevánsak."
   megjegyzések:

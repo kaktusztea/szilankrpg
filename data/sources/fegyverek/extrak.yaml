@@ -193,8 +193,8 @@ extrak:
     állapot: aktív
     leírás: >
       Hajítófegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
-      Célzó dobás a pajzsot találja: kisebb hajítófegyver → Pajzs-VÉ:-3 (kihúzásig) + Blokkolt (1);
-      szálfegyver → Pajzs-VÉ:-5 (kihúzásig) + Blokkolt (2). (KM könyveli.)
+      Célzó dobás a pajzsot találja: kisebb hajítófegyver → Pajzs-VÉ:-3 (kihúzásig) + Blokkolt - közepesen harci helyzet;
+      szálfegyver → Pajzs-VÉ:-5 (kihúzásig) + Blokkolt - erősen harci helyzet. (KM könyveli.)
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
       - {típus: narratív, név: "Célzó dobás találat: pajzsot"}   # dobás-gate, nem automatikus

@@ -36,7 +36,7 @@ fokok:
     mód: "előny"
     forrás: ""
     arány: 0
-    feltétel: "harci_helyzet:fegyverrántás"
+    feltétel: "harci_helyzet:fegyverrántás_b_váratlanul"
 - fok: 2
   követelménytext:
     - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 8.szint"
@@ -52,4 +52,4 @@ fokok:
     mód: "előny"
     forrás: ""
     arány: 0
-    feltétel: "harci_helyzet:fegyverrántás"
+    feltétel: "harci_helyzet:fegyverrántás_b_váratlanul"

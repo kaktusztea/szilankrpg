@@ -183,28 +183,6 @@ státuszok:
     - hatás: harcképtelenség
     - hatás: mozgás_képtelen
     - hatás: beszéd_némult
-- id: blokkolt
-  név: Blokkolt
-  kategória: fizikai
-  többszörös: false
-  alkategóriák: []
-  fokok:
-  - fok: 1
-    alcím: Közepesen
-    megjegyzések:
-    - text: "Harci lassulást értünk ez alatt, amit jellemzően különféle mágikus hatások okoznak."
-    hatások:
-    - hatás: hátrány
-      érték: -1
-      cél: té_dobás
-    - hatás: mozgás_feleződik
-  - fok: 2
-    alcím: Erősen
-    hatások:
-    - hatás: hátrány
-      érték: -2
-      cél: té_dobás
-    - hatás: mozgás_feleződik
 - id: eszmélet
   név: Eszmélet
   kategória: fizikai

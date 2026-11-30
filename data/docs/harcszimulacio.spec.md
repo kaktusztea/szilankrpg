@@ -815,10 +815,12 @@ Forrás: `data/tables/harci_helyzetek.json` (40 db). Csak a közelharcra hatók.
 | Láthatatlan – részlegesen | pozitív | Előny+1 té_dobás; VÉ csökk +1; VÉ +5; ellene Fárasztás nem alkalmazható |
 | Láthatatlan – teljesen | pozitív | Előny+2 té_dobás; VÉ csökk +2; VÉ +10; ellene Fárasztás nem alkalmazható |
 | Takarásban harcolás | semleges | Hátrány-1 té_dobás; **VÉ +5** |
+| Blokkolt - közepesen | negatív | Hátrány-1 té_dobás; mozgás ×0,5 |
+| Blokkolt - erősen | negatív | Hátrány-2 té_dobás; mozgás ×0,5 |
 | Csúszós talaj | negatív | Hátrány-1 té_dobás |
 | Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. `Akrobatika` próba `12` megoldja |
 | Földön fekve | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2** |
-| Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2** |
+| Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt) |
 | Gyengébb kéz | negatív | Hátrány-1 té_dobás (`Kétkezesség` fortély kioltja) |
 | Vakharc – félhomályban | negatív | Hátrány-1 té_dobás |
 | Vakharc – sötétben | negatív | Hátrány-2 té_dobás |
@@ -858,8 +860,6 @@ Forrás: `data/tables/statuszok.json`. Formátum: `"Név (fok)"`.
 |---|---|---|
 | Bénultság (1) | Cselekvőképtelenség | ❌ harci_képesség, ❌ mozgás |
 | Bénultság (2) | Paralízis | ❌ harci_képesség, ❌ mozgás, ❌ beszéd |
-| Blokkolt (1) | Közepesen | Hátrány-1 té_dobás; mozgás ×0,5 |
-| Blokkolt (2) | Erősen | Hátrány-2 té_dobás; mozgás ×0,5 |
 | Eszmélet (1) | Bódultság | Hátrány-1: ké_dobás, té_dobás, manőver_ellenpróba; −1 támadás (min 1) |
 | Eszmélet (2) | Kábultság | Hátrány-2: ké_dobás, té_dobás, manőver_ellenpróba; **max 1 támadás**; ❌ varázslás |
 | Eszmélet (3) | Ájulás | ❌ harci_képesség, ❌ mozgás, ❌ ké_dobás (utolsónak cselekszik) |

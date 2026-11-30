@@ -3097,7 +3097,7 @@
             "mód": "előny",
             "forrás": "",
             "arány": 0,
-            "feltétel": "harci_helyzet:fegyverrántás"
+            "feltétel": "harci_helyzet:fegyverrántás_b_váratlanul"
           }
         ],
         "próba_enyhítések": []
@@ -3130,7 +3130,7 @@
             "mód": "előny",
             "forrás": "",
             "arány": 0,
-            "feltétel": "harci_helyzet:fegyverrántás"
+            "feltétel": "harci_helyzet:fegyverrántás_b_váratlanul"
           }
         ],
         "próba_enyhítések": []

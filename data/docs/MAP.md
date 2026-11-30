@@ -301,7 +301,7 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
 
 picker/                    Taktika- / helyzet-választók (Aktív fül + dobás-popupok; fület nem importálhat)
   picker.css               A pickerek stílusai
-  HelyzetPickerPopup.tsx   Harci helyzet választó popup (Aktív fül + Támadó / CÉ dobás; felvétel: engine `helyzetFelvéve`)
+  HelyzetPickerPopup.tsx   Harci helyzet választó popup (Aktív fül + Támadó / CÉ dobás; felvétel: engine `helyzetFelvéve`; csoporton belül id szerint rendez)
   TaktikaHelyzetPicker.tsx A dobás-popupok Taktika / Harci helyzet al-popupja (TaktikaPickerPopup vagy HelyzetPickerPopup)
   ListaPicker.tsx          Általános lista-választó overlay (natív <select> helyett: Faj, Anyanyelv, fegyverválasztók) + `FelvevőGomb` ("+ Új ..." gomb → lista: távfegyver, harcmodor, arkánum, misztikus fortély)
   PickerOverlay.tsx        Közös picker overlay-keret (fejléc, bezárás, lista)
@@ -368,9 +368,9 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `kepzettsegek/{primer,szekunder}/*.yaml` | Képzettség definíciók (81 db, stabil `id` + `név`) | `kepzettsegek.json` |
 | `fajok/*.yaml` | Faj hátterek (27 db) | `fajok.json`, `faj_tulajdonsag_keretek.json`, `faj_fortelyok.json` (faj → {fortély: max_fok}, `faj` követelmény) |
 | `taktikak.yaml` | Harci taktikák (19 db) | `taktikak.json` |
-| `harci_helyzetek.yaml` | Harci helyzetek (40 db) | `harci_helyzetek.json` |
+| `harci_helyzetek.yaml` | Harci helyzetek (42 db) | `harci_helyzetek.json` |
 | `manoverek.yaml` | Manőverek (41 db) | `manoverek.json` |
-| `statuszok.yaml` | Státuszok (23 db) | `statuszok.json` |
+| `statuszok.yaml` | Státuszok (22 db) | `statuszok.json` |
 | `hatasok.yaml` | Hatás mechanikák | - (csak validáció, az app nem tölti be) |
 | `esemenyek.yaml` | Célpontok/események (23 db) | `esemenyek.json` |
 | `hatterek.yaml` | Leíró + Karma hátterek | `hatterek.json` |

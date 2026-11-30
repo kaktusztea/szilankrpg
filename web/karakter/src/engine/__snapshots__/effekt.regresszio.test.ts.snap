@@ -29,6 +29,22 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
+  "helyzet Blokkolt - erősen": {
+    "f": {
+      "KÉ": 3,
+      "SFÉ": 2,
+      "harckeret": 4,
+    },
+    "t": {},
+  },
+  "helyzet Blokkolt - közepesen": {
+    "f": {
+      "KÉ": 3,
+      "SFÉ": 2,
+      "harckeret": 4,
+    },
+    "t": {},
+  },
   "helyzet Csúszós talaj": {
     "f": {
       "KÉ": 3,
@@ -711,6 +727,22 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     "t": {},
   },
   "helyzet Beszorítva": {
+    "f": {
+      "KÉ": 6,
+      "SFÉ": 4,
+      "harckeret": 6,
+    },
+    "t": {},
+  },
+  "helyzet Blokkolt - erősen": {
+    "f": {
+      "KÉ": 6,
+      "SFÉ": 4,
+      "harckeret": 6,
+    },
+    "t": {},
+  },
+  "helyzet Blokkolt - közepesen": {
     "f": {
       "KÉ": 6,
       "SFÉ": 4,
@@ -1407,6 +1439,22 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
+  "helyzet Blokkolt - erősen": {
+    "f": {
+      "KÉ": 9,
+      "SFÉ": 6,
+      "harckeret": 8,
+    },
+    "t": {},
+  },
+  "helyzet Blokkolt - közepesen": {
+    "f": {
+      "KÉ": 9,
+      "SFÉ": 6,
+      "harckeret": 8,
+    },
+    "t": {},
+  },
   "helyzet Csúszós talaj": {
     "f": {
       "KÉ": 9,
@@ -2087,6 +2135,20 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
     "t": {},
   },
   "helyzet Beszorítva": {
+    "f": {
+      "KÉ": 5,
+      "harckeret": 4,
+    },
+    "t": {},
+  },
+  "helyzet Blokkolt - erősen": {
+    "f": {
+      "KÉ": 5,
+      "harckeret": 4,
+    },
+    "t": {},
+  },
+  "helyzet Blokkolt - közepesen": {
     "f": {
       "KÉ": 5,
       "harckeret": 4,

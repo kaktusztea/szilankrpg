@@ -24,6 +24,50 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Blokkolt - erősen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - erősen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Blokkolt - közepesen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - közepesen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Csúszós talaj": {
     "c": {
       "céHatások": [
@@ -651,50 +695,6 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
           "megjegyzés": undefined,
           "operátor": "előny",
           "érték": 2,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (1)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (1)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -1,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (2)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (2)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -2,
         },
       ],
       "téMegjegyzések": [],
@@ -1116,6 +1116,50 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Blokkolt - erősen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - erősen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Blokkolt - közepesen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - közepesen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Csúszós talaj": {
     "c": {
       "céHatások": [
@@ -1750,50 +1794,6 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
           "megjegyzés": undefined,
           "operátor": "előny",
           "érték": 2,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (1)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (1)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -1,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (2)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (2)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -2,
         },
       ],
       "téMegjegyzések": [],
@@ -2215,6 +2215,50 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Blokkolt - erősen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - erősen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Blokkolt - közepesen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - közepesen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Csúszós talaj": {
     "c": {
       "céHatások": [
@@ -2854,50 +2898,6 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
-  "státusz Blokkolt (1)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (1)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -1,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (2)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (2)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -2,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
   "státusz Eszmélet (1)": {
     "c": {
       "céHatások": [],
@@ -3314,6 +3314,50 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Blokkolt - erősen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - erősen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Blokkolt - közepesen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - közepesen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Csúszós talaj": {
     "c": {
       "céHatások": [
@@ -3875,50 +3919,6 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
           "megjegyzés": undefined,
           "operátor": "előny",
           "érték": 2,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (1)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (1)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -1,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (2)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (2)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -2,
         },
       ],
       "téMegjegyzések": [],
@@ -4326,6 +4326,50 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Blokkolt - erősen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - erősen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Blokkolt - közepesen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Blokkolt - közepesen",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Csúszós talaj": {
     "c": {
       "céHatások": [
@@ -4887,50 +4931,6 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
           "megjegyzés": undefined,
           "operátor": "előny",
           "érték": 2,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (1)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (1)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -1,
-        },
-      ],
-      "téMegjegyzések": [],
-    },
-  },
-  "státusz Blokkolt (2)": {
-    "c": {
-      "céHatások": [],
-      "céMegjegyzések": [],
-    },
-    "d": {
-      "sebzésHatások": [],
-      "sebzésMegjegyzések": [],
-      "sebzésTiltók": [],
-      "spBónuszok": [],
-      "téHatások": [
-        {
-          "cél": "té_dobás",
-          "forrás": "Blokkolt (2)",
-          "megjegyzés": undefined,
-          "operátor": "hátrány",
-          "érték": -2,
         },
       ],
       "téMegjegyzések": [],

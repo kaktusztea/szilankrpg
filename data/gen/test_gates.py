@@ -158,9 +158,9 @@ class AktivFulGates(unittest.TestCase):
         return st
 
     def _kifejt_hiba(self, sor, kotelezo=False):
-        """Egy státusz-hatás sor a Blokkolt (1)-be téve: a kifejtés hibát ad-e."""
+        """Egy státusz-hatás sor a Vérző (1)-be téve: a kifejtés hibát ad-e."""
         st = self._st()
-        next(x for x in st if x['név'] == 'Blokkolt')['fokok'][0]['hatások'] = [sor]
+        next(x for x in st if x['név'] == 'Vérző')['fokok'][0]['hatások'] = [sor]
         return kifejt_statuszok(st, self.A.hatasok, self.A.esemenyek, self.A.taktikak, fortely_lista(SOURCES_DIR), hivatkozas_kotelezo=kotelezo)
 
     def test_hatas_hivatkozas_ervenyes_ok(self):
@@ -190,7 +190,7 @@ class AktivFulGates(unittest.TestCase):
     def test_kifejtes_osszevonas(self):
         """Nincs összevonás: az ismétlődő tiltás mindkét Hatással megmarad; összeadódó mód ismétlése ugyanarra a célra hiba."""
         st = self._st()
-        fok = next(x for x in st if x['név'] == 'Blokkolt')['fokok'][0]
+        fok = next(x for x in st if x['név'] == 'Vérző')['fokok'][0]
         fok['hatások'] = [{'hatás': 'harcképtelenség'}, {'hatás': 'mozgás_képtelen'},
                           {'hatás': 'taktika_kötelező', 'taktika': 'támadó', 'fok': 'MAX'},
                           {'hatás': 'narratív', 'cél': 'harci_képesség', 'megjegyzés': 'x'}]
@@ -201,13 +201,13 @@ class AktivFulGates(unittest.TestCase):
                           ('szöveges', 'harci_képesség', 'narratív')])
         self.assertTrue(self._kifejt_hiba({'hatás': 'hátrány', 'érték': -1, 'cél': 'té_dobás'}) == [])
         st = self._st()
-        fok = next(x for x in st if x['név'] == 'Blokkolt')['fokok'][0]
+        fok = next(x for x in st if x['név'] == 'Vérző')['fokok'][0]
         fok['hatások'] = [{'hatás': 'hátrány', 'érték': -1, 'cél': 'té_dobás'}, {'hatás': 'hátrány', 'érték': -2, 'cél': 'té_dobás'}]
         self.assertTrue(kifejt_statuszok(st, self.A.hatasok, self.A.esemenyek, self.A.taktikak, fortely_lista(SOURCES_DIR)))
 
     def test_hatas_nev_celponttal(self):
         st = self._st()
-        fok = next(x for x in st if x['név'] == 'Blokkolt')['fokok'][0]
+        fok = next(x for x in st if x['név'] == 'Vérző')['fokok'][0]
         fok['hatások'] = [{'hatás': 'automatikus_kudarc', 'cél': 'szociális_próba'}, {'hatás': 'mozgás_feleződik'}]
         kifejt_statuszok(st, self.A.hatasok, self.A.esemenyek, self.A.taktikak, fortely_lista(SOURCES_DIR))
         self.assertEqual([h['hatás_név'] for h in fok['hatások']], ['Automatikus kudarc: Szociális képzettségpróba', 'Mozgás - feleződik'])
@@ -223,12 +223,12 @@ class AktivFulGates(unittest.TestCase):
         self.assertEqual(len(alkategoria_kifejt(st, ['erő'], [])), 3)
 
     def test_alkategoria_helyorzo(self):
-        # Blokkolt: nincs alkategória → a {alkategória} helyőrző hiba
+        # Vérző: nincs alkategória → a {alkategória} helyőrző hiba
         self.assertTrue(self._kifejt_hiba({'hatás': 'érzék_hátrány', 'érték': -1, 'érzék': '{alkategória}'}))
         self.assertTrue(self._kifejt_hiba({'hatás': 'előny', 'érték': 1, 'cél': 'tulajdonságpróba', 'alcél': 'tulajdonság:{alkategória}'}))
         # alkategóriával: érvényes; nem megengedett érzék-alkategória: hiba
         st = copy.deepcopy(self.A.statuszok)
-        b = next(x for x in st if x['név'] == 'Blokkolt'); b['fokok'] = [b['fokok'][0]]
+        b = next(x for x in st if x['név'] == 'Vérző'); b['fokok'] = [b['fokok'][0]]
         b['alkategóriák'] = ['Látás']; b['fokok'][0]['hatások'] = [{'hatás': 'érzék_hátrány', 'érték': -1, 'érzék': '{alkategória}'}]
         args = (self.A.hatasok, self.A.esemenyek, self.A.taktikak, fortely_lista(SOURCES_DIR))
         self.assertEqual(kifejt_statuszok([b], *args), [])
