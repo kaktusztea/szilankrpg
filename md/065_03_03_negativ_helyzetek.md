@@ -123,9 +123,11 @@ VÉ veszteség duplázódik
 Mozgás - lecövekelt
 ```
 
+Okozza: [Garott](068_02_kozelharci_fegyverek.md#garottos-támadás) (a használóján), [Lánccsapda](066_05_altalanos_manoverek.md#lánccsapda) manőver, [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (a feszítőn)
+
 Enyhíti: [Helyhez kötve fejlesztése](fortelyok.harci/helyhez_kotve_fejlesztese.md) fortély
 
-❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Belharci helyzet, Földön fekve, Levegőből támadás
+❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Földön fekve, Levegőből támadás
 
 <br />
 
@@ -164,6 +166,44 @@ Ogár
 ### Fegyverméret-különbség és lények mérete
 
 A [Fegyverméret-különbség](065_03_04_fegyver_harci_helyzetek.md#fegyverviszony) és a fenti lények méret különbsége két, egymás **mellett** működő szabály.
+
+<br />
+
+---
+
+## Leszorítva
+
+Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (lásd [Pusztakezes harc](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc)).
+
+```
+Hátrány-2 TÉ dobásra
+VÉ veszteség duplázódik
+Automatikus kudarc: KÉ dobás
+Mozgás - lecövekelt
+```
+
+```
+Körönként
+  Fájdalomtűrés + Önuralom próba
+  Célszám: 15
+
+Kudarc esetén
+  Minden támadás elvesztése
+  Varázslás képesség elvesztése
+  Pszí használat elvesztése
+  Manőver nem végezhető
+```
+
+Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (a leszorító fél [Helyhez kötve](#helyhez-kötve) harci helyzetbe kerül)
+
+Megszűnteti:
+
+- [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőverrel
+- ha a leszorító fél elenged (saját döntéséből, bármikor)
+
+A [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+
+❌ Kizárja: Földön fekve, Helyhez kötve
 
 <br />
 

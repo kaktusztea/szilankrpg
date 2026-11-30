@@ -38,6 +38,7 @@ A Harci helyzetek speciális [Státuszok](080_hatasok_es_statuszok.md), melyek s
 - [Gyengébb kéz](065_03_03_negativ_helyzetek.md#gyengébb-kéz)
 - [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve)
 - [Lények méret különbsége](065_03_03_negativ_helyzetek.md#lények-méret-különbsége)
+- [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva)
 - [Tűz ruhán - ég](065_03_03_negativ_helyzetek.md#tűz-ruhán---ég)
 - [Tűz ruhán - lángol](065_03_03_negativ_helyzetek.md#tűz-ruhán---lángol)
 - [Vakharc - félhomályban](065_03_03_negativ_helyzetek.md#vakharc---félhomályban)

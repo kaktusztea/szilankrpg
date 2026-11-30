@@ -182,6 +182,14 @@ Az `S1` ÉS `S2` Egészség kategóriák összes rubrikája feltöltődik új [F
 
 ---
 
+### 🔥 Manőver nem végezhető
+
+Csak védekező félként vehetsz részt egy manőverben.
+
+<br />
+
+---
+
 ### 🔥 Mozgás - feleződik
 
 - [Mozgás](063_01_harci_kor.md#2-mozgás) értéked feleződik ↑ - harc közben
@@ -221,6 +229,26 @@ Képtelen vagy [Pszí](090_pszi.md) alkalmazására. Az Aurádra nincs hatással
 (minimum 1 marad)
 ```
 
+<br />
+
+---
+
+### 🔥 Többszörös támadás elvesztése
+
+```
+Max 1 támadás / kör
+```
+
+<br />
+
+---
+
+### 🔥 Minden támadás elvesztése
+
+Védekezhetsz, de harci Támadást nem adhatsz le a körben.
+
+<br />
+
 ---
 
 ### 🔥 Taktika kötelező: X
@@ -231,16 +259,6 @@ Képtelen vagy [Pszí](090_pszi.md) alkalmazására. Az Aurádra nincs hatással
 - Taktika alkalmazásának foka: opcionális paraméter (ha értelmezhető)
   - lehet `X`
   - lehet `MAX`
-
-<br />
-
----
-
-### 🔥 Többszörös támadás elvesztése
-
-```
-Max 1 támadás / kör
-```
 
 <br />
 

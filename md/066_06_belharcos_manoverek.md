@@ -4,7 +4,7 @@
 - [Belharcból kibontakozás](#belharcb%C3%B3l-kibontakoz%C3%A1s)
 - [Átdobás](#%C3%A1tdob%C3%A1s)
 - [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s)
-- [Feszítésből kijövetel](#fesz%C3%ADt%C3%A9sb%C5%91l-kij%C3%B6vetel)
+- [Leszorításból kijövetel](#leszor%C3%ADt%C3%A1sb%C3%B3l-kij%C3%B6vetel)
 - [Gáncsolás](#g%C3%A1ncsol%C3%A1s)
 - [Kéztörés](#k%C3%A9zt%C3%B6r%C3%A9s)
 - [Lábtörés](#l%C3%A1bt%C3%B6r%C3%A9s)
@@ -93,26 +93,24 @@
 - Fázisok: `Végrehajtás, Ellenpróba`
 
 **Hatás**:
-
-- Ellenfél: `TÉ/VÉ:-7` + `KÉ` elvesztése
-- Sikeresen lefeszítetted ellenfeled, ebben az állapotban csak Puszta kézzel képes harcolni
-- Extra képzettségpróba követelmény:
-  - Körönként dobandó: `Fájdalomtűrés + Önuralom. Célszám: 15`
-  - Kudarc esetén áldozatod képtelen visszatámadni és mágiát, pszít használni, vagy bármilyen manővert alkalmazni.
+- Ellenfeled [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva) harci helyzetbe került.
+- Te [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzetbe kerülsz, a leszorítás végéig.
+- Ellenfeled bármikor elengedheted, ekkor mindkét harci helyzet megszűnik.
 
 <br />
 
 ---
 
-### Feszítésből kijövetel
+### Leszorításból kijövetel
 
 - Nehézség: `8`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- Extra képzettségpróba követelmény:
-  - Fájdalomtűrés + Önuralom. Célszám: `15`
-  - Körönként dobandó. Kudarc esetén képtelen vagy visszatámadni és mágiát, pszít használni, vagy bármilyen manővert alkalmazni.
+- 🟥 Erős követelmény: [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva) harci helyzet (rajtad)
 
-**Hatás**: Sikeresen kijöttél a leszorításból. A [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
+**Hatás**: Sikeresen kijöttél a leszorításból.
+
+- Megszűnik rajtad a [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
+- [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
 
 <br />
 
@@ -174,7 +172,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Helyzetfüggő módosítók:
   - Ellenfél helyzete:
-    - `+4`: Lefeszített ellenfél
+    - `+4`: [Leszorított](065_03_03_negativ_helyzetek.md#leszorítva) ellenfél
 
 **Hatás**:
 
@@ -189,7 +187,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás Ellenpróba`
-- 🟥 Erős követelmény: Megelőző sikeres [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver
+- 🟥 Erős követelmény: ellenfeled [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva) harci helyzetben van ([Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver)
 
 **Hatás**:
 
