@@ -171,14 +171,14 @@ A [Fegyverméret-különbség](065_03_04_fegyver_harci_helyzetek.md#fegyverviszo
 
 ---
 
-## Leszorítva
+## Leszorítva - harcol
 
 Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (lásd [Pusztakezes harc](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc)).
 
 ```
+Automatikus kudarc: KÉ dobás
 Hátrány-2 TÉ dobásra
 VÉ veszteség duplázódik
-Automatikus kudarc: KÉ dobás
 Mozgás - lecövekelt
 ```
 
@@ -187,23 +187,53 @@ Körönként
   Fájdalomtűrés + Önuralom próba
   Célszám: 15
 
-Kudarc esetén
-  Minden támadás elvesztése
-  Varázslás képesség elvesztése
-  Pszí használat elvesztése
-  Manőver nem végezhető
+Rontáskor: "Leszorítva - tehetetlen"
+           harci helyzetbe kerülsz le
 ```
 
-Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (a leszorító fél [Helyhez kötve](#helyhez-kötve) harci helyzetbe kerül)
+Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (leszorító fél [Helyhez kötve](#helyhez-kötve) harci helyzetbe kerül)
 
 Megszűnteti:
+- [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver
+- Ha a leszorító fél elenged
 
-- [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőverrel
-- ha a leszorító fél elenged (saját döntéséből, bármikor)
+[Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
 
-A [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+❌ Kizárja: Leszorítva - tehetetlen, Földön fekve, Helyhez kötve
 
-❌ Kizárja: Földön fekve, Helyhez kötve
+<br />
+
+---
+
+## Leszorítva - tehetetlen
+
+```
+Automatikus kudarc: KÉ dobás
+Minden támadás elvesztése
+VÉ veszteség duplázódik
+Manőver nem végezhető
+
+Mozgás - lecövekelt
+Varázslás képesség elvesztése
+Pszí használat elvesztése
+```
+
+```
+Körönként
+  Fájdalomtűrés + Önuralom próba
+  Célszám: 15
+
+Sikerkor: "Leszorítva - harcol"
+           harci helyzetbe kerülsz vissza
+```
+
+Megszűnteti:
+- Sikeres Fájdalomtűrés próba (lásd fenn)
+- Ha a leszorító fél elenged
+
+[Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+
+❌ Kizárja: Leszorítva - harcol, Földön fekve, Helyhez kötve
 
 <br />
 

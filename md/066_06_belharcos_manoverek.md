@@ -93,7 +93,7 @@
 - Fázisok: `Végrehajtás, Ellenpróba`
 
 **Hatás**:
-- Ellenfeled [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva) harci helyzetbe került.
+- Ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzetbe került.
 - Te [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzetbe kerülsz, a leszorítás végéig.
 - Ellenfeled bármikor elengedheted, ekkor mindkét harci helyzet megszűnik.
 
@@ -105,11 +105,11 @@
 
 - Nehézség: `8`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟥 Erős követelmény: [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva) harci helyzet (rajtad)
+- 🟥 Erős követelmény: [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzet (rajtad)
 
 **Hatás**: Sikeresen kijöttél a leszorításból.
 
-- Megszűnik rajtad a [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
+- Megszűnik rajtad a [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
 - [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
 
 <br />
@@ -172,7 +172,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Helyzetfüggő módosítók:
   - Ellenfél helyzete:
-    - `+4`: [Leszorított](065_03_03_negativ_helyzetek.md#leszorítva) ellenfél
+    - `+4`: Leszorított ellenfél ([harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen))
 
 **Hatás**:
 
@@ -187,7 +187,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás Ellenpróba`
-- 🟥 Erős követelmény: ellenfeled [Leszorítva](065_03_03_negativ_helyzetek.md#leszorítva) harci helyzetben van ([Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver)
+- 🟥 Erős követelmény: ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen) harci helyzetben van ([Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver)
 
 **Hatás**:
 
