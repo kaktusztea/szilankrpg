@@ -86,6 +86,7 @@ Megszűnteti: Kétkezesség fortély
 ```
 Hátrány-1 TÉ dobásra
 VÉ veszteség duplázódik
+Mozgás - lecövekelt
 ```
 
 Enyhíti: [Helyhez kötve fejlesztése](fortelyok.harci/helyhez_kotve_fejlesztese.md) fortély

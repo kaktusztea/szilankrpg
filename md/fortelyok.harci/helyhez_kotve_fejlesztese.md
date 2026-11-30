@@ -1,6 +1,6 @@
 ## 🟣 Helyhez kötve fejlesztése (2)
 
-Nem esel kétségbe akkor sem, ha nagyon kis helyen, vagy kimozgás lehetősége nélkül kell harcolni.
+Nem esel kétségbe akkor sem, ha helyhez kötve, vagy kimozgás lehetősége nélkül kell harcolni.
 
 ### Alapeset
 
