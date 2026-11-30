@@ -11,7 +11,6 @@ Kivétel: Érzékvesztés (érzékenként).
 
 - [Áldott / Átkozott (1,2)](#%EF%B8%8F-%C3%A1ldott--%C3%A1tkozott-12-tulajdons%C3%A1g)
 - [Bénultság (2)](#%EF%B8%8F-b%C3%A9nults%C3%A1g-1-cselekv%C5%91k%C3%A9ptelens%C3%A9g)
-- [Blokkolt (2)](#%EF%B8%8F-blokkolt-1-k%C3%B6zepesen)
 - [Eszmélet (4)](#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g)
 - [Érzékvesztés (3)](#%EF%B8%8F-%C3%A9rz%C3%A9kveszt%C3%A9s-1-zavart)
 - [Félelem (3)](#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
@@ -136,26 +135,6 @@ Szellemi képességeket
 Harcképtelenség
 Mozgás - képtelen
 Beszéd - némult
-```
-
-<br />
-
----
-
-### ✴️ Blokkolt (1) Közepesen
-
-**Harci lassulást** értünk ez alatt, amit jellemzően különféle mágikus hatások okoznak.
-
-```
-Hátrány-1 TÉ dobásra
-Mozgás - feleződik
-```
-
-### ✴️ Blokkolt (2) Erősen
-
-```
-Hátrány-2 TÉ dobásra
-Mozgás - feleződik
 ```
 
 <br />

@@ -30,6 +30,8 @@ A Harci helyzetek speciális [Státuszok](080_hatasok_es_statuszok.md), melyek s
 ### [Negatív helyzetek](065_03_03_negativ_helyzetek.md)
 
 - [Beszorítva](065_03_03_negativ_helyzetek.md#beszorítva)
+- [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+- [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
 - [Csúszós talaj](065_03_03_negativ_helyzetek.md#csúszós-talaj)
 - [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly)
 - [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve)

@@ -174,13 +174,15 @@ id: pajzsbénító
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:    Kisebb hajítófegyver
              Cél Pajzs-VÉ: -3 (kihúzásig)
-             Státusz: Blokkolt (1)
+             Harci helyzet: Blokkolt - közepesen
           Szálfegyver
              Cél Pajzs-VÉ: -5 (kihúzásig)
-             Státusz: Blokkolt (2)
+             Harci helyzet: Blokkolt - erősen
 ```
 
 Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
+
+Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen), [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
 
 <br />
 

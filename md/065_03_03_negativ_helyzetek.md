@@ -26,6 +26,38 @@ A fegyverenkénti büntetést a [Beszorítható (enyhén/nagyon)](065_03_04_fegy
 
 ---
 
+## Blokkolt - közepesen
+
+Valami fizikailag visszafog: tudsz mozogni és harcolni, de lassabban.\
+Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás.
+
+```
+Hátrány-1 TÉ dobásra
+Mozgás - feleződik
+```
+
+❌ Kizárja: Blokkolt - erősen
+
+<br />
+
+---
+
+## Blokkolt - erősen
+
+Valami fizikailag erősen visszafog: tudsz mozogni és harcolni, de jelentősen lassabban.\
+Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás.
+
+```
+Hátrány-2 TÉ dobásra
+Mozgás - feleződik
+```
+
+❌ Kizárja: Blokkolt - közepesen
+
+<br />
+
+---
+
 ## Csúszós talaj
 
 ```
@@ -82,6 +114,8 @@ Megszűnteti: Kétkezesség fortély
 ---
 
 ## Helyhez kötve
+
+Valami helyhez rögzít: nem tudsz helyet változtatni, kitérni (pl. Garott, Lánccsapda).
 
 ```
 Hátrány-1 TÉ dobásra
