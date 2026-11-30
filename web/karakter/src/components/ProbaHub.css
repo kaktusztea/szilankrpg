@@ -5,7 +5,7 @@
      hogy ne takarja a tartalmat. A fab 64px széles → a keret-szél (50% - 300px) mínusz a fab + gap.
      Ha a sáv túl keskeny (kis desktop / mobil), a 16px a nagyobb → viewport jobb széle mellett marad. */
   right: max(16px, calc(50% - 300px - 72px));
-  bottom: 72px; /* a tab-bar fölé */
+  bottom: 84px; /* a tab-bar fölé */
   z-index: 900;
   width: 64px;
   height: 64px;

@@ -394,16 +394,17 @@
   gap: 4px;
   background: var(--surface);
   border-top: 1px solid var(--border-light);
-  padding: 4px 0;
+  --tab-bar-alsó: 12px; /* extra hely az OS alsó swipe-gesztus sávnak */
+  padding: 4px 0 calc(4px + var(--tab-bar-alsó));
   overflow: hidden;
   position: relative;
 }
 
 .tab-indicator {
   position: absolute;
-  bottom: 4px;
+  bottom: calc(4px + var(--tab-bar-alsó));
   left: 0;
-  height: calc(100% - 8px);
+  height: calc(100% - 8px - var(--tab-bar-alsó));
   aspect-ratio: 1;
   border: 2px solid #b0bec5;
   border-radius: 50%;
