@@ -637,7 +637,7 @@ note: feltétel == "" → mindig aktív (karakterlap számolja).
       Prefixek (lásd konstansok.yaml → feltétel_prefixek):
         harci_helyzet, taktika, fegyver, fegyver_kategória, fegyverfogás, manőver, státusz, páncél
       Módok (konstansok.yaml → effekt_módok, build-validált; teljes nyelvtan: §42):
-        flat, szorzó, scaled, override, max_limit, előny, hátrány, enyhít, letilt, szöveges
+        flat, szorzó, scaled, override, max_limit, min_limit, előny, hátrány, enyhít, letilt, szöveges
       Hol kezelődik:
         - "flat", "scaled": calcFortelyMods (fent)
         - "override": CSAK cél: "SP" + feltétel: "fegyver:X" → fegyver-calc.ts (§8 SP override)
@@ -1528,7 +1528,7 @@ Forrás: md/080_hatasok_es_statuszok.md, md/081_hatasok.md, md/082_statuszok.md
 
 | Réteg | Fájl / Forrás | Leírás |
 |-------|------|--------|
-| **Hatás mechanika** | `konstansok.yaml → effekt_módok` | Egységes effekt-módok (§42.2): flat, szorzó, override, max_limit, előny, hátrány, enyhít, letilt, szöveges, scaled |
+| **Hatás mechanika** | `konstansok.yaml → effekt_módok` | Egységes effekt-módok (§42.2): flat, szorzó, override, max_limit, min_limit, előny, hátrány, enyhít, letilt, szöveges, scaled |
 | **Célpontok** | `esemenyek.yaml` | Amire a hatás mechanika vonatkozhat (24 db): dobások, képességek, fizikai |
 | **Hatások** | `hatasok.yaml` (31 db paraméterezhető sablon, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
 | **Státuszok** | `statuszok.yaml` (19 db) | Állapotok fokozatokkal, amelyek Hatás(oka)t okoznak. |
@@ -1674,7 +1674,7 @@ taktika / fortély id, taktika-fok, kötelező megjegyzés; `hivatkozas_kotelezo
 | mozgás_feleződik / lecövekelt / képtelen | Mozgás - … | - | szorzó 0.5 / letilt mozgás / letilt mozgás + harci_képesség |
 | pszi_elvesztése | Pszí használat elvesztése | - | letilt pszi |
 | taktika_kötelező | Taktika kötelező: {taktika} taktika{fok} | taktika, fok? | szöveges harci_képesség (+ a taktikát a `kötelezőTaktikák` automatikusan aktiválja, §21.1) |
-| támadás_elvesztés_1 / _többszörös | 1 támadás / Többszörös támadás elvesztése | - | szöveges / max_limit 1 támadások_száma |
+| támadás_elvesztés_1 / _többszörös | 1 támadás / Többszörös támadás elvesztése | - | flat -1 + min_limit 1 / max_limit 1 támadások_száma |
 | szabad_varázslás_elvesztése / varázslás_elvesztése | Varázslás: szabad … / Varázslás képesség elvesztése | - | szöveges / letilt varázslás |
 | vé_veszteség_duplázódik | VÉ veszteség duplázódik | - | szorzó 2 vé_veszteség |
 | vé_csökkentés_bónusz / _fix | VÉ csökkentés bónusz +{érték} / VÉ csökkentés: {érték} | érték | szöveges vé_csökkentés |
@@ -1764,6 +1764,7 @@ Hatás sor formázás (`components/formatters.tsx` `fmtHatás` / `hatásFelirato
 - `előny`/`hátrány`: "Előny+N: {cél név}" / "Hátrány-N: {cél név}"
 - `duplázás`/`arányos`: "×N: {cél név}"
 - `max_limit`: "max N: {cél név}"
+- `min_limit`: "min N: {cél név}"
 - `enyhít`: "Enyhítés+N: {cél név}"
 
 note: A pool informatív - a KM alkalmazza. Nincs aggregáció (minden státusz/taktika saját blokkban).
@@ -4292,7 +4293,7 @@ effekt = {cél, mód, érték, feltétel?}
   cél    : HARCÉRTÉK csupasz string (TÉ/VÉ/SP/SFÉ/CÉ/KÉ/harckeret/fegyverhossz/pajzs-VÉ/vé_veszteség …)
            VAGY entitás prefix-string ("manőver:<id>", "fortély:<név>", "képzettség:<név>")
   mód    : lásd 42.2
-  érték  : numerikus (flat/szorzó/scaled/override/max_limit/előny/hátrány/enyhít) - vagy nincs (letilt/szöveges)
+  érték  : numerikus (flat/szorzó/scaled/override/max_limit/min_limit/előny/hátrány/enyhít) - vagy nincs (letilt/szöveges)
   feltétel? : opcionális "prefix:érték" string (mint §16/§24) - al-feltétel ERRE az effektre
 ```
 
@@ -4308,6 +4309,7 @@ REFERENCIA-listát használják (a `manoverek.yaml` `követelmények`-je; pilot:
 | `scaled` | érték-transzf. | cél += FLOOR(forrás × arány) | arány + `forrás` |
 | `override` | érték-transzf. | cél = érték | int |
 | `max_limit` | korlát | cél = MIN(cél, érték) | int |
+| `min_limit` | korlát | cél = MAX(cél, érték) (alsó korlát; a `max_limit` erősebb) | int |
 | `előny` | kocka | a cél dobására Előny (kategória: `előny_hátrány`) | +1..+2 |
 | `hátrány` | kocka | a cél dobására Hátrány (kategória: `előny_hátrány`) | -2..-1 |
 | `enyhít` | státusz | a cél negatív hatás-fokát csökkenti (§22.7) | int |
@@ -4327,7 +4329,8 @@ A sorrendet a MÓD adja, nem az elem helye a listában.
 1. override        → a BÁZIST cseréli (több override: az utolsó); a többi réteg erre rakódik
 2. flat + scaled   → additív réteg összegződik
 3. szorzó          → a szumma szorzása (egy félen belül a legnagyobb, l. lent; kerekítés: FLOOR)
-4. max_limit       → felső korlát
+4. min_limit       → alsó korlát (pl. 1 támadás elvesztése: flat -1 + min_limit 1)
+   max_limit       → felső korlát, a min_limit UTÁN (ütközésnél a felső korlát nyer: min 1 + max 0 → 0)
 5. előny/hátrány   → a VÉGSŐ érték dobására (kocka-dimenzió, clamp [-2,+2]; mód-kategória: előny_hátrány)
 6. letilt          → ha aktív, a cél semmis / auto-kudarc
    szöveges        → nem számol, csak listáz

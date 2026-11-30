@@ -154,6 +154,7 @@ effekt_módok:
   - "scaled"      # cél += floor(forrás × arány)
   - "override"    # cél = érték
   - "max_limit"   # cél = min(cél, érték)
+  - "min_limit"   # cél = max(cél, érték) (alsó korlát; a max_limit erősebb)
   - "előny"       # kocka Előny (érték +1..+2; kategória: előny_hátrány)
   - "hátrány"     # kocka Hátrány (érték -1..-2; kategória: előny_hátrány)
   - "enyhít"      # Hatás-fok csökkentés

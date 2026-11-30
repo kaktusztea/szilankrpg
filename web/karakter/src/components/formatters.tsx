@@ -47,6 +47,7 @@ export function fmtHatás(
   if (op === 'előny' || op === 'hátrány') return `${op === 'előny' ? 'Előny' : 'Hátrány'}${(h.érték ?? 0) > 0 ? '+' : ''}${h.érték ?? 0}: ${eseményNév(h.cél)}`;
   if (op === 'szorzó') return `×${h.érték ?? 1}: ${eseményNév(h.cél)}`;
   if (op === 'max_limit') return `max ${h.érték}: ${eseményNév(h.cél)}`;
+  if (op === 'min_limit') return `min ${h.érték}: ${eseményNév(h.cél)}`;
   if (op === 'enyhít') return `Enyhítés+${h.érték}: ${eseményNév(h.cél)}`;
   return `${op} ${h.érték ?? ''}: ${eseményNév(h.cél)}`;
 }

@@ -1,7 +1,7 @@
 /**
  * Egységes effekt-precedencia (engine_spec §42.3) - egyetlen harcérték-célra.
  *
- * A §42.3 sorrend: override (bázis-csere) → additív (flat+scaled) → szorzó → max_limit → (kocka: előny/hátrány,
+ * A §42.3 sorrend: override (bázis-csere) → additív (flat+scaled) → szorzó → min_limit → max_limit → (kocka: előny/hátrány,
  * itt nem numerikus) → letilt/szöveges (nem számol). Kerekítés: FLOOR minden nem-egész köztesnél.
  *
  * Ez a §42 3. fázisának izolált, tesztelhető magja. JELENLEG csak ott hívjuk, ahol a teljes
@@ -23,6 +23,7 @@ export function alkalmazEffektek(bázis: number, hatások: ExtraHatás[]): numbe
   let kicsinyítő = 1;
   let override: number | null = null;
   let maxLimit: number | null = null;
+  let minLimit: number | null = null;
 
   for (const h of hatások) {
     if (typeof h.érték !== 'number') continue; // letilt/szöveges: nem numerikus, kihagyva
@@ -36,11 +37,14 @@ export function alkalmazEffektek(bázis: number, hatások: ExtraHatás[]): numbe
         break;
       case 'override': override = h.érték; break;
       case 'max_limit': maxLimit = maxLimit === null ? h.érték : Math.min(maxLimit, h.érték); break;
+      case 'min_limit': minLimit = minLimit === null ? h.érték : Math.max(minLimit, h.érték); break;
     }
   }
 
   // §42.3 (2026-10-16): az override a BÁZIST cseréli (több override: az utolsó), az additív/szorzó utána rárakódik.
   let érték = Math.floor(((override ?? bázis) + additív) * nagyító * kicsinyítő);
+  // Lower bound first, then the upper bound: max_limit wins (e.g. "min 1" + "max 0" → 0).
+  if (minLimit !== null) érték = Math.max(érték, minLimit);
   if (maxLimit !== null) érték = Math.min(érték, maxLimit);
   return érték;
 }

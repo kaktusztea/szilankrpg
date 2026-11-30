@@ -154,8 +154,7 @@ hatások:
 - id: "támadás_elvesztés_1"
   név: "1 támadás elvesztése"
   leírás: "-1 támadás a körben (min 1)."
-  szöveg: "1 támadás elvesztése"
-  mechanika: [{mód: "szöveges", cél: "támadások_száma"}]
+  mechanika: [{mód: "flat", érték: -1, cél: "támadások_száma"}, {mód: "min_limit", érték: 1, cél: "támadások_száma"}]
 
 - id: "támadás_elvesztés_többszörös"
   név: "Többszörös támadás elvesztése"

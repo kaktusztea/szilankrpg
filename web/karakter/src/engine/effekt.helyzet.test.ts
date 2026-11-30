@@ -50,6 +50,12 @@ describe('státusz-effektek (§42 4b-2)', () => {
     expect(be.fegyverResults.every(r => r.támadások <= 1 && r.módok.every(m => m.támadások <= 1))).toBe(true);
     expect([hc(['fizikai (2)']).véVeszSzorzó, hc(['fizikai (2)']).véVeszSzorzóForrás]).toEqual([2, 'Fizikai (2)']);
   });
+
+  it('Eszmélet (1): 1 támadás elvesztése (-1, minimum 1) minden fegyversoron', () => {
+    const ki = hc([]), be = hc(['eszmélet (1)']);
+    const sorok = (h: ReturnType<typeof hc>) => h.fegyverResults.map(r => r.támadások);
+    expect(sorok(be)).toEqual(sorok(ki).map(t => Math.max(1, t - 1)));
+  });
 });
 
 describe('fortély-módosítók soronként (§42 4b-3)', () => {

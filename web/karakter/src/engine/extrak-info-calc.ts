@@ -144,6 +144,7 @@ function hatásAlapSzöveg(h: ExtraHatás): string {
     case 'override': return `${cél}:${h.érték}`;
     case 'scaled': return `${cél} +arányos`;
     case 'max_limit': return `${cél} ≤ ${h.érték}`;
+    case 'min_limit': return `${cél} ≥ ${h.érték}`;
     case 'letilt': return `${cél}: letilt`;
     case 'szöveges': return `${cél} (KM)`;
     default: return `${cél} ${h.mód}`;

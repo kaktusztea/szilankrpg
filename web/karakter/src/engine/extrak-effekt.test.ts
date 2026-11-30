@@ -27,6 +27,13 @@ describe('alkalmazEffektek - §42.3 precedencia', () => {
     expect(alkalmazEffektek(3, h)).toBe(12);
   });
 
+  it('min_limit alsó korlát (1 támadás elvesztése: -1, min 1); a max_limit erősebb', () => {
+    const le: ExtraHatás[] = [{ cél: 'támadások_száma', mód: 'flat', érték: -1 }, { cél: 'támadások_száma', mód: 'min_limit', érték: 1 }];
+    expect(alkalmazEffektek(3, le)).toBe(2);
+    expect(alkalmazEffektek(1, le)).toBe(1);
+    expect(alkalmazEffektek(3, [...le, { cél: 'támadások_száma', mód: 'max_limit', érték: 0 }])).toBe(0);
+  });
+
   it('több szorzó: oldalon belül a legnagyobb nagyító számít (nem kumulál)', () => {
     // 8 * max(2, 2) = 16 (nem 32)
     const h: ExtraHatás[] = [{ cél: 'SFÉ', mód: 'szorzó', érték: 2 }, { cél: 'SFÉ', mód: 'szorzó', érték: 2 }];

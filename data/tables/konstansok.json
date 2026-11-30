@@ -171,6 +171,7 @@
     "scaled",
     "override",
     "max_limit",
+    "min_limit",
     "előny",
     "hátrány",
     "enyhít",

@@ -27,9 +27,9 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
   // Harci helyzetek saját oldali effektjei (§42): VÉ a harcértékbe, vé_csökkentés a VÉ-csökkentés popupba.
   const helyzetEffektek = gyűjtHelyzetEffektek(session, data);
   const státuszEffektek = gyűjtStátuszEffektek(session, data);
-  // Saját oldali korlát a támadások számára (pl. Félelem (2), Zavar: max 1 támadás) - §42.3 max_limit.
+  // Saját oldali támadásszám-módosítók (pl. Félelem (2), Zavar: max 1 támadás; Eszmélet (1): -1, min 1) - §42.3.
   const támadásKorlát = [...helyzetEffektek, ...státuszEffektek]
-    .filter(e => e.cél === 'támadások_száma' && e.mód === 'max_limit' && typeof e.érték === 'number')
+    .filter(e => e.cél === 'támadások_száma' && ['flat', 'min_limit', 'max_limit'].includes(e.mód) && typeof e.érték === 'number')
     .map(e => ({ cél: e.cél, mód: e.mód, érték: e.érték }));
   const helyzetMods = { VÉ: értékCélra(helyzetEffektek, 'VÉ') };
   const helyzetVéCsökkentés = flatBontás(helyzetEffektek, 'vé_csökkentés');
