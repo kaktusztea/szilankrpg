@@ -93,6 +93,7 @@
 - Fázisok: `Végrehajtás, Ellenpróba`
 
 **Hatás**:
+
 - Ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzetbe került.
 - Te [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzetbe kerülsz, a leszorítás végéig.
 - Ellenfeled bármikor elengedheted, ekkor mindkét harci helyzet megszűnik.

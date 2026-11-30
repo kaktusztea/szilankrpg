@@ -194,6 +194,7 @@ Rontáskor: "Leszorítva - tehetetlen"
 Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (leszorító fél [Helyhez kötve](#helyhez-kötve) harci helyzetbe kerül)
 
 Megszűnteti:
+
 - [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver
 - Ha a leszorító fél elenged
 
@@ -228,6 +229,7 @@ Sikerkor: "Leszorítva - harcol"
 ```
 
 Megszűnteti:
+
 - Sikeres Fájdalomtűrés próba (lásd fenn)
 - Ha a leszorító fél elenged
 
