@@ -1530,7 +1530,7 @@ Forrás: md/080_hatasok_es_statuszok.md, md/081_hatasok.md, md/082_statuszok.md
 |-------|------|--------|
 | **Hatás mechanika** | `konstansok.yaml → effekt_módok` | Egységes effekt-módok (§42.2): flat, szorzó, override, max_limit, min_limit, előny, hátrány, enyhít, letilt, szöveges, scaled |
 | **Célpontok** | `esemenyek.yaml` | Amire a hatás mechanika vonatkozhat (24 db): dobások, képességek, fizikai |
-| **Hatások** | `hatasok.yaml` (31 db paraméterezhető sablon, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
+| **Hatások** | `hatasok.yaml` (30 db paraméterezhető sablon, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
 | **Státuszok** | `statuszok.yaml` (19 db) | Állapotok fokozatokkal, amelyek Hatás(oka)t okoznak. |
 | **Harci helyzetek** | `harci_helyzetek.yaml` (40 db) | Speciális harci státuszok, amelyek szintén Hatás(oka)t okoznak. |
 
@@ -1677,7 +1677,7 @@ taktika / fortély id, taktika-fok, kötelező megjegyzés; `hivatkozas_kotelezo
 | támadás_elvesztés_1 / _többszörös | 1 támadás / Többszörös támadás elvesztése | - | flat -1 + min_limit 1 / max_limit 1 támadások_száma |
 | szabad_varázslás_elvesztése / varázslás_elvesztése | Varázslás: szabad … / Varázslás képesség elvesztése | - | szöveges / letilt varázslás |
 | vé_veszteség_duplázódik | VÉ veszteség duplázódik | - | szorzó 2 vé_veszteség |
-| vé_csökkentés_bónusz / _fix | VÉ csökkentés bónusz +{érték} / VÉ csökkentés: {érték} | érték | flat vé_csökkentés / szöveges vé_csökkentés |
+| vé_csökkentés_bónusz | VÉ csökkentés bónusz +{érték} | érték | flat vé_csökkentés |
 
 VÉ csökkentés bónusz plafon (md/081): a harci helyzetek `vé_csökkentés` flat bónuszainak összege legfeljebb `konstansok.vé_csökkentés_bónusz_max` (3). A `calcHarcComputed` a `helyzetVéCsökkentés` bontáshoz egy negatív „Bónusz max +3" sort fűz, ha az összeg túllépi; így minden fogyasztó (VÉ csökkentés popup, Fárasztás) a vágott összeget kapja. A fortély-eredetű bővítéseket (pl. Fárasztás fortély) a plafon nem érinti.
 | vérzés_közepes / erős | Vérzés - … | - | szöveges általános |

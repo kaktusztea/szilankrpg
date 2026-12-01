@@ -191,14 +191,6 @@ hatások:
     érték: {típus: "szám", értékek: [1, 2]}
   mechanika: [{mód: "flat", érték: "{érték}", cél: "vé_csökkentés"}]
 
-- id: "vé_csökkentés_fix"
-  név: "VÉ csökkentés: {érték}"
-  leírás: "Ellenfeled VÉ-t csökkented X értékkel."
-  paraméterek:
-    érték: {típus: "szám"}
-  szöveg: "VÉ csökkentés: {érték}"
-  mechanika: [{mód: "szöveges", cél: "vé_csökkentés"}]
-
 # --- Vérzés ---
 - id: "vérzés_közepes"
   név: "Vérzés - közepes"
