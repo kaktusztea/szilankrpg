@@ -150,8 +150,10 @@ Az egyes fajokat méret kategóriákba osztályozzuk.
 ```
 Minden egyes kategória
   különbségnél a nagyobb
-  lény +1 VÉ csökkentést okoz
+  lény +1 VÉ csökkentés bónuszt kap
 ```
+
+Ez is [VÉ csökkentés bónusz](081_hatasok.md#-vé-csökkentés-bónusz-12), így a többi bónusszal együtt legfeljebb `+3`.
 
 ### ⚡ Példa
 

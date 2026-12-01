@@ -294,15 +294,7 @@ Irányodba indított támadásnál az elszenvedett `VÉ` veszteséged duplázód
 
 Védő Érték csökkentésedhez `1` vagy `2` bónuszt kapsz.
 
-Additív, de maximum: `+2`
-
-<br />
-
----
-
-### 🔥 VÉ csökkentés: `X`
-
-Ellenfeled Védő Értékét csökkented `X` értékkel.
+Additív, de maximum: `+3`
 
 <br />
 

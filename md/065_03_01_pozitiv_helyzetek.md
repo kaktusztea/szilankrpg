@@ -36,7 +36,7 @@ Látással csak részben vagy érzékelhető. Példa: részben láthatatlanul, d
 
 ```
 Előny+1 TÉ dobásra
-VÉ csökkentés: +1 bónusz
+VÉ csökkentés bónusz: +1
 VÉ: +5
 ```
 
@@ -54,7 +54,7 @@ Látással, hallással nem vagy érzékelhető. Példa: teljes láthatatlanság 
 
 ```
 Előny+2 TÉ dobásra
-VÉ csökkentés: +2 bónusz
+VÉ csökkentés bónusz: +2
 VÉ: +10
 ```
 
@@ -124,7 +124,7 @@ Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni,
 
 ```
 Előny+1 TÉ dobásra
-VÉ csökkentés: +2
+VÉ csökkentés bónusz: +2
 ```
 
 🔆 [Meglepetés és Manőverek viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---meglepetés)
