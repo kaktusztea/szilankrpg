@@ -15760,7 +15760,7 @@ Hiába viselsz hárítófegyvert kiegészítésként a nem-fegyverforgató kezed
 
 ## 🟣 Helyhez kötve fejlesztése (2)
 
-Nem esel kétségbe akkor sem, ha nagyon kis helyen, vagy kimozgás lehetősége nélkül kell harcolni.
+Nem esel kétségbe akkor sem, ha helyhez kötve, vagy kimozgás lehetősége nélkül kell harcolni.
 
 ### Alapeset
 
@@ -22408,17 +22408,17 @@ Az aktuális fegyverméretek különbségét [Harci helyzetekkel](065_03_04_fegy
 ### ⚜️ [Fegyverhátrány](065_03_04_fegyver_harci_helyzetek.md#️-fegyverhátrány)
 
 - Fegyvered mérete legalább `2 fegyverhossz-kategóriával` rövidebb ellenfeledénél
-- [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x): `k20P`
+- VÉ csökkentés: `k20P`
 
 ### ⚜️ [Fegyverazonosság](065_03_04_fegyver_harci_helyzetek.md#️-fegyverazonosság)
 
 - A felek fegyverhossz-kategóriáinak különbsége kisebb `2 kategóriánál`
-- [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x): `1 + k20P`
+- VÉ csökkentés: `1 + k20P`
 
 ### ⚜️ [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny)
 
 - Fegyverméret-különbség legalább `+2` fegyverhossz-kategória
-- [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x): `2 + k20P`
+- VÉ csökkentés: `2 + k20P`
 - ⚡ Példa: **Hosszú kard**  vs. **Tőr**
 - ⚡ Példa: **Alabárd** vs **Hosszú kard**
 
@@ -23912,12 +23912,16 @@ A Harci helyzetek speciális [Státuszok](080_hatasok_es_statuszok.md), melyek s
 ### [Negatív helyzetek](065_03_03_negativ_helyzetek.md)
 
 - [Beszorítva](065_03_03_negativ_helyzetek.md#beszorítva)
+- [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+- [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
 - [Csúszós talaj](065_03_03_negativ_helyzetek.md#csúszós-talaj)
 - [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly)
 - [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve)
 - [Gyengébb kéz](065_03_03_negativ_helyzetek.md#gyengébb-kéz)
 - [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve)
 - [Lények méret különbsége](065_03_03_negativ_helyzetek.md#lények-méret-különbsége)
+- [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol)
+- [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen)
 - [Tűz ruhán - ég](065_03_03_negativ_helyzetek.md#tűz-ruhán---ég)
 - [Tűz ruhán - lángol](065_03_03_negativ_helyzetek.md#tűz-ruhán---lángol)
 - [Vakharc - félhomályban](065_03_03_negativ_helyzetek.md#vakharc---félhomályban)
@@ -23980,7 +23984,7 @@ Látással csak részben vagy érzékelhető. Példa: részben láthatatlanul, d
 
 ```
 Előny+1 TÉ dobásra
-VÉ csökkentés: +1 bónusz
+VÉ csökkentés bónusz: +1
 VÉ: +5
 ```
 
@@ -23998,7 +24002,7 @@ Látással, hallással nem vagy érzékelhető. Példa: teljes láthatatlanság 
 
 ```
 Előny+2 TÉ dobásra
-VÉ csökkentés: +2 bónusz
+VÉ csökkentés bónusz: +2
 VÉ: +10
 ```
 
@@ -24068,7 +24072,7 @@ Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni,
 
 ```
 Előny+1 TÉ dobásra
-VÉ csökkentés: +2
+VÉ csökkentés bónusz: +2
 ```
 
 🔆 [Meglepetés és Manőverek viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---meglepetés)
@@ -24407,6 +24411,38 @@ A fegyverenkénti büntetést a [Beszorítható (enyhén/nagyon)](065_03_04_fegy
 
 ---
 
+## Blokkolt - közepesen
+
+Valami fizikailag visszafog: tudsz mozogni és harcolni, de lassabban.\
+Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás.
+
+```
+Hátrány-1 TÉ dobásra
+Mozgás - feleződik
+```
+
+❌ Kizárja: Blokkolt - erősen
+
+<br />
+
+---
+
+## Blokkolt - erősen
+
+Valami fizikailag erősen visszafog: tudsz mozogni és harcolni, de jelentősen lassabban.\
+Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás.
+
+```
+Hátrány-2 TÉ dobásra
+Mozgás - feleződik
+```
+
+❌ Kizárja: Blokkolt - közepesen
+
+<br />
+
+---
+
 ## Csúszós talaj
 
 ```
@@ -24464,14 +24500,19 @@ Megszűnteti: Kétkezesség fortély
 
 ## Helyhez kötve
 
+Valami helyhez rögzít: nem tudsz helyet változtatni, kitérni (pl. Garott, Lánccsapda).
+
 ```
 Hátrány-1 TÉ dobásra
 VÉ veszteség duplázódik
+Mozgás - lecövekelt
 ```
+
+Okozza: [Garott](068_02_kozelharci_fegyverek.md#garottos-támadás) (a használóján), [Lánccsapda](066_05_altalanos_manoverek.md#lánccsapda) manőver, [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (a feszítőn)
 
 Enyhíti: [Helyhez kötve fejlesztése](fortelyok.harci/helyhez_kotve_fejlesztese.md) fortély
 
-❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Belharci helyzet, Földön fekve, Levegőből támadás
+❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Földön fekve, Levegőből támadás
 
 <br />
 
@@ -24494,8 +24535,10 @@ Az egyes fajokat méret kategóriákba osztályozzuk.
 ```
 Minden egyes kategória
   különbségnél a nagyobb
-  lény +1 VÉ csökkentést okoz
+  lény +1 VÉ csökkentés bónuszt kap
 ```
+
+Ez is [VÉ csökkentés bónusz](081_hatasok.md#-vé-csökkentés-bónusz-12), így a többi bónusszal együtt legfeljebb `+3`.
 
 ### ⚡ Példa
 
@@ -24510,6 +24553,76 @@ Ogár
 ### Fegyverméret-különbség és lények mérete
 
 A [Fegyverméret-különbség](065_03_04_fegyver_harci_helyzetek.md#fegyverviszony) és a fenti lények méret különbsége két, egymás **mellett** működő szabály.
+
+<br />
+
+---
+
+## Leszorítva - harcol
+
+Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (lásd [Pusztakezes harc](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc)).
+
+```
+Automatikus kudarc: KÉ dobás
+Hátrány-2 TÉ dobásra
+VÉ veszteség duplázódik
+Mozgás - lecövekelt
+```
+
+```
+Körönként
+  Fájdalomtűrés + Önuralom próba
+  Célszám: 15
+
+Rontáskor: "Leszorítva - tehetetlen"
+           harci helyzetbe kerülsz le
+```
+
+Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (leszorító fél [Helyhez kötve](#helyhez-kötve) harci helyzetbe kerül)
+
+Megszűnteti:
+
+- [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver
+- Ha a leszorító fél elenged
+
+[Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+
+❌ Kizárja: Leszorítva - tehetetlen, Földön fekve, Helyhez kötve
+
+<br />
+
+---
+
+## Leszorítva - tehetetlen
+
+```
+Automatikus kudarc: KÉ dobás
+Minden támadás elvesztése
+VÉ veszteség duplázódik
+Manőver nem végezhető
+
+Mozgás - lecövekelt
+Varázslás képesség elvesztése
+Pszí használat elvesztése
+```
+
+```
+Körönként
+  Fájdalomtűrés + Önuralom próba
+  Célszám: 15
+
+Sikerkor: "Leszorítva - harcol"
+           harci helyzetbe kerülsz vissza
+```
+
+Megszűnteti:
+
+- Sikeres Fájdalomtűrés próba (lásd fenn)
+- Ha a leszorító fél elenged
+
+[Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+
+❌ Kizárja: Leszorítva - harcol, Földön fekve, Helyhez kötve
 
 <br />
 
@@ -24617,7 +24730,7 @@ A felek által forgatott fegyverek hosszának egymáshoz mért viszonya meghatá
 Fegyvered mérete legalább `2 fegyverhossz-kategóriával` rövidebb ellenfeledénél.
 A `VÉ` csökkentést tekintve hátrányban vagy a **Fegyverazonossághoz** képest, viszont vannak szituációk, mint például a [Fárasztó taktika](065_02_harci_taktikak.md#f%C3%A1raszt%C3%B3-taktika-), ahol korlátozó tényező lehet.
 
-Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
+Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ```
 k20P
@@ -24627,7 +24740,7 @@ k20P
 
 Fegyvered azonos hosszú, vagy a különbség kevesebb, mint `2 fegyverhossz-kategória` ellenfeledénél. Ha egy karakter Fegyverazonosság helyzetben van, akkor nyilván ellenfele is csak abban lehet.
 
-Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
+Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ```
 1 + k20P
@@ -24637,7 +24750,7 @@ Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
 
 Fegyvered mérete legalább `2 fegyverhossz-kategóriával` hosszabb ellenfeledénél. **Csak akkor** kerül valaki Fegyverelőnybe - és így a másik Fegyverhátrányba - ha ez a fegyverhossz-kategória különbség megvan.
 
-Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
+Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ```
 2 + k20P
@@ -26245,7 +26358,7 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 - [Belharcból kibontakozás](#belharcb%C3%B3l-kibontakoz%C3%A1s)
 - [Átdobás](#%C3%A1tdob%C3%A1s)
 - [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s)
-- [Feszítésből kijövetel](#fesz%C3%ADt%C3%A9sb%C5%91l-kij%C3%B6vetel)
+- [Leszorításból kijövetel](#leszor%C3%ADt%C3%A1sb%C3%B3l-kij%C3%B6vetel)
 - [Gáncsolás](#g%C3%A1ncsol%C3%A1s)
 - [Kéztörés](#k%C3%A9zt%C3%B6r%C3%A9s)
 - [Lábtörés](#l%C3%A1bt%C3%B6r%C3%A9s)
@@ -26335,25 +26448,24 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 **Hatás**:
 
-- Ellenfél: `TÉ/VÉ:-7` + `KÉ` elvesztése
-- Sikeresen lefeszítetted ellenfeled, ebben az állapotban csak Puszta kézzel képes harcolni
-- Extra képzettségpróba követelmény:
-  - Körönként dobandó: `Fájdalomtűrés + Önuralom. Célszám: 15`
-  - Kudarc esetén áldozatod képtelen visszatámadni és mágiát, pszít használni, vagy bármilyen manővert alkalmazni.
+- Ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzetbe került.
+- Te [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzetbe kerülsz, a leszorítás végéig.
+- Ellenfeled bármikor elengedheted, ekkor mindkét harci helyzet megszűnik.
 
 <br />
 
 ---
 
-### Feszítésből kijövetel
+### Leszorításból kijövetel
 
 - Nehézség: `8`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- Extra képzettségpróba követelmény:
-  - Fájdalomtűrés + Önuralom. Célszám: `15`
-  - Körönként dobandó. Kudarc esetén képtelen vagy visszatámadni és mágiát, pszít használni, vagy bármilyen manővert alkalmazni.
+- 🟥 Erős követelmény: [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzet (rajtad)
 
-**Hatás**: Sikeresen kijöttél a leszorításból. A [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
+**Hatás**: Sikeresen kijöttél a leszorításból.
+
+- Megszűnik rajtad a [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
+- [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
 
 <br />
 
@@ -26415,7 +26527,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Helyzetfüggő módosítók:
   - Ellenfél helyzete:
-    - `+4`: Lefeszített ellenfél
+    - `+4`: Leszorított ellenfél ([harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen))
 
 **Hatás**:
 
@@ -26430,7 +26542,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás Ellenpróba`
-- 🟥 Erős követelmény: Megelőző sikeres [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver
+- 🟥 Erős követelmény: ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen) harci helyzetben van ([Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver)
 
 **Hatás**:
 
@@ -27382,13 +27494,15 @@ id: pajzsbénító
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:    Kisebb hajítófegyver
              Cél Pajzs-VÉ: -3 (kihúzásig)
-             Státusz: Blokkolt (1)
+             Harci helyzet: Blokkolt - közepesen
           Szálfegyver
              Cél Pajzs-VÉ: -5 (kihúzásig)
-             Státusz: Blokkolt (2)
+             Harci helyzet: Blokkolt - erősen
 ```
 
 Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
+
+Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen), [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
 
 <br />
 
@@ -31371,6 +31485,14 @@ Az `S1` ÉS `S2` Egészség kategóriák összes rubrikája feltöltődik új [F
 
 ---
 
+### 🔥 Manőver nem végezhető
+
+Csak védekező félként vehetsz részt egy manőverben.
+
+<br />
+
+---
+
 ### 🔥 Mozgás - feleződik
 
 - [Mozgás](063_01_harci_kor.md#2-mozgás) értéked feleződik ↑ - harc közben
@@ -31410,6 +31532,26 @@ Képtelen vagy [Pszí](090_pszi.md) alkalmazására. Az Aurádra nincs hatással
 (minimum 1 marad)
 ```
 
+<br />
+
+---
+
+### 🔥 Többszörös támadás elvesztése
+
+```
+Max 1 támadás / kör
+```
+
+<br />
+
+---
+
+### 🔥 Minden támadás elvesztése
+
+Védekezhetsz, de harci Támadást nem adhatsz le a körben.
+
+<br />
+
 ---
 
 ### 🔥 Taktika kötelező: X
@@ -31420,16 +31562,6 @@ Képtelen vagy [Pszí](090_pszi.md) alkalmazására. Az Aurádra nincs hatással
 - Taktika alkalmazásának foka: opcionális paraméter (ha értelmezhető)
   - lehet `X`
   - lehet `MAX`
-
-<br />
-
----
-
-### 🔥 Többszörös támadás elvesztése
-
-```
-Max 1 támadás / kör
-```
 
 <br />
 
@@ -31465,15 +31597,7 @@ Irányodba indított támadásnál az elszenvedett `VÉ` veszteséged duplázód
 
 Védő Érték csökkentésedhez `1` vagy `2` bónuszt kapsz.
 
-Additív, de maximum: `+2`
-
-<br />
-
----
-
-### 🔥 VÉ csökkentés: `X`
-
-Ellenfeled Védő Értékét csökkented `X` értékkel.
+Additív, de maximum: `+3`
 
 <br />
 
@@ -31517,7 +31641,6 @@ Kivétel: Érzékvesztés (érzékenként).
 
 - [Áldott / Átkozott (1,2)](#%EF%B8%8F-%C3%A1ldott--%C3%A1tkozott-12-tulajdons%C3%A1g)
 - [Bénultság (2)](#%EF%B8%8F-b%C3%A9nults%C3%A1g-1-cselekv%C5%91k%C3%A9ptelens%C3%A9g)
-- [Blokkolt (2)](#%EF%B8%8F-blokkolt-1-k%C3%B6zepesen)
 - [Eszmélet (4)](#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g)
 - [Érzékvesztés (3)](#%EF%B8%8F-%C3%A9rz%C3%A9kveszt%C3%A9s-1-zavart)
 - [Félelem (3)](#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
@@ -31642,26 +31765,6 @@ Szellemi képességeket
 Harcképtelenség
 Mozgás - képtelen
 Beszéd - némult
-```
-
-<br />
-
----
-
-### ✴️ Blokkolt (1) Közepesen
-
-**Harci lassulást** értünk ez alatt, amit jellemzően különféle mágikus hatások okoznak.
-
-```
-Hátrány-1 TÉ dobásra
-Mozgás - feleződik
-```
-
-### ✴️ Blokkolt (2) Erősen
-
-```
-Hátrány-2 TÉ dobásra
-Mozgás - feleződik
 ```
 
 <br />
