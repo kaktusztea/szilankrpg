@@ -11,7 +11,7 @@ A felek által forgatott fegyverek hosszának egymáshoz mért viszonya meghatá
 Fegyvered mérete legalább `2 fegyverhossz-kategóriával` rövidebb ellenfeledénél.
 A `VÉ` csökkentést tekintve hátrányban vagy a **Fegyverazonossághoz** képest, viszont vannak szituációk, mint például a [Fárasztó taktika](065_02_harci_taktikak.md#f%C3%A1raszt%C3%B3-taktika-), ahol korlátozó tényező lehet.
 
-Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
+Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ```
 k20P
@@ -21,7 +21,7 @@ k20P
 
 Fegyvered azonos hosszú, vagy a különbség kevesebb, mint `2 fegyverhossz-kategória` ellenfeledénél. Ha egy karakter Fegyverazonosság helyzetben van, akkor nyilván ellenfele is csak abban lehet.
 
-Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
+Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ```
 1 + k20P
@@ -31,7 +31,7 @@ Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
 
 Fegyvered mérete legalább `2 fegyverhossz-kategóriával` hosszabb ellenfeledénél. **Csak akkor** kerül valaki Fegyverelőnybe - és így a másik Fegyverhátrányba - ha ez a fegyverhossz-kategória különbség megvan.
 
-Hatás: [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x) ↓
+Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ```
 2 + k20P

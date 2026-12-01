@@ -15,17 +15,17 @@ Az aktuális fegyverméretek különbségét [Harci helyzetekkel](065_03_04_fegy
 ### ⚜️ [Fegyverhátrány](065_03_04_fegyver_harci_helyzetek.md#️-fegyverhátrány)
 
 - Fegyvered mérete legalább `2 fegyverhossz-kategóriával` rövidebb ellenfeledénél
-- [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x): `k20P`
+- VÉ csökkentés: `k20P`
 
 ### ⚜️ [Fegyverazonosság](065_03_04_fegyver_harci_helyzetek.md#️-fegyverazonosság)
 
 - A felek fegyverhossz-kategóriáinak különbsége kisebb `2 kategóriánál`
-- [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x): `1 + k20P`
+- VÉ csökkentés: `1 + k20P`
 
 ### ⚜️ [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny)
 
 - Fegyverméret-különbség legalább `+2` fegyverhossz-kategória
-- [VÉ csökkentés](081_hatasok.md#-v%C3%A9-cs%C3%B6kkent%C3%A9s-x): `2 + k20P`
+- VÉ csökkentés: `2 + k20P`
 - ⚡ Példa: **Hosszú kard**  vs. **Tőr**
 - ⚡ Példa: **Alabárd** vs **Hosszú kard**
 
