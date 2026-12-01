@@ -84,6 +84,8 @@
 /* --- Szorzó picker --- */
 .th-szorzo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .th-szorzo-grid .th-picker:last-child:nth-child(odd) { grid-column: 1; }
+/* Narrow screens: one column - in two, the long labels wrap and cost more height than they save */
+@media (max-width: 480px) { .th-szorzo-grid { grid-template-columns: 1fr; } }
 
 .th-picker {
   background: var(--surface);
@@ -119,10 +121,10 @@
 .th-picker-active { background: rgba(76, 175, 80, 0.2); color: var(--text); font-weight: bold; }
 .th-picker-active .th-picker-szorzo { color: #81c784; }
 
-/* --- Lövéskitérés box (a szorzó-grid Szél ereje melletti cellája) --- */
+/* --- Lövéskitérés box (a szorzó-grid utolsó cellája: Szél ereje mellett / keskeny képernyőn alatta) --- */
 .th-lk-box { display: flex; flex-direction: column; gap: 6px; border-color: var(--warning); }
 .th-lk-box .th-picker-label { color: color-mix(in srgb, var(--warning) 60%, var(--text-dim)); }
-.th-lk-fejlec { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.th-lk-fejlec { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }  /* wrap: the long label does not fit in a 2-column cell just above 480px */
 .th-lk-akrobatika { color: var(--text-dim); font-size: 12px; white-space: nowrap; }
 .th-lk-akrobatika strong { color: var(--text); font-size: 15px; }
 .th-lk-hint { color: var(--text-muted); font-style: italic; font-size: 12px; text-align: center; padding: 6px 0; }

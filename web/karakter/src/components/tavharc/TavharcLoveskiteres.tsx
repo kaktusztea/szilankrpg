@@ -47,7 +47,7 @@ export function TavharcLoveskiteres({ karakter, data }: Props) {
     <div className="th-picker th-lk-box">
       <div className="th-lk-fejlec">
         <span className="th-picker-label">Lövéskitérés</span>
-        <span className="th-lk-akrobatika">Akrob+Gy <strong>{akrobatika}</strong></span>
+        <span className="th-lk-akrobatika">Akrobatika + Gyorsaság: <strong>{akrobatika}</strong></span>
       </div>
 
       <div className="th-lk-chipek" role="group" aria-label="Bejövő fegyver">
