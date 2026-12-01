@@ -94,11 +94,11 @@
   padding: 8px;
 }
 
-.th-picker-label { font-weight: bold; font-size: 13px; margin-bottom: 4px; color: var(--text-soft); }
+.th-picker-label { font-weight: bold; font-size: 14px; margin-bottom: 4px; color: var(--text-soft); }
 
 .th-picker-item {
   padding: 4px 6px;
-  font-size: 12px;
+  font-size: 13px;
   border-radius: 3px;
   cursor: pointer;
   border: 1px solid transparent;
@@ -110,7 +110,7 @@
   text-align: left;
   background: none;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   color: inherit;
 }
 .th-picker-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
