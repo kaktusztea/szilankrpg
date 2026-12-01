@@ -22,6 +22,12 @@ describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bőví
     expect(be.maxVéCsökk - ki.maxVéCsökk).toBe(10);
   });
 
+  it('VÉ csökkentés bónusz max +3: Láthatatlan - teljesen + Meglepetés (2 + 2) → vágó sor -1', () => {
+    expect(hc(['Láthatatlan - teljesen', 'Meglepetés']).helyzetVéCsökkentés).toEqual([
+      { forrás: 'Láthatatlan - teljesen', érték: 2 }, { forrás: 'Meglepetés', érték: 2 }, { forrás: 'Bónusz max +3', érték: -1 }]);
+    expect(hc(['Láthatatlan - részlegesen', 'Meglepetés']).helyzetVéCsökkentés.reduce((s, h) => s + h.érték, 0)).toBe(3);
+  });
+
   it('Takarásban: VÉ +5; Meglepetés: csak VÉ-csökkentés +2; helyzet nélkül semmi', () => {
     expect(hc(['Takarásban harcolás']).helyzetMods.VÉ).toBe(5);
     expect([hc(['Meglepetés']).helyzetMods.VÉ, hc(['Meglepetés']).helyzetVéCsökkentés]).toEqual([0, [{ forrás: 'Meglepetés', érték: 2 }]]);

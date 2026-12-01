@@ -277,7 +277,7 @@ harci_helyzetek:
   - mód: "flat"
     érték: 1
     cél: "vé_csökkentés"
-    megjegyzés: "VÉ csökkentés: +1 bónusz"
+    megjegyzés: "VÉ csökkentés bónusz +1"
   - mód: "flat"
     érték: 5
     cél: "VÉ"
@@ -300,7 +300,7 @@ harci_helyzetek:
   - mód: "flat"
     érték: 2
     cél: "vé_csökkentés"
-    megjegyzés: "VÉ csökkentés: +2 bónusz"
+    megjegyzés: "VÉ csökkentés bónusz +2"
   - mód: "flat"
     érték: 10
     cél: "VÉ"
@@ -385,7 +385,7 @@ harci_helyzetek:
   infó: "Méretkülönbség [0-6] fokozat: +1 VÉ csökkentés / különbség."
   megjegyzések:
   - text: "Az egyes fajokat méret kategóriákba osztályozzuk: 1 Bögöly, 2 Erdőpille, 3 Goblin/Gnóm, 4 Ember/Törpe/Ork, 5 Ogár, 6 Wyvern, 7 Sárkány."
-  - text: "Minden egyes kategóriakülönbségnél a nagyobb lény +1 VÉ csökkentést okoz."
+  - text: "Minden egyes kategóriakülönbségnél a nagyobb lény +1 VÉ csökkentés bónuszt kap (a többi bónusszal együtt max +3; KM könyveli)."
   - text: "Példa: Goblin vs Ogár 2 kategória különbség - az Ogár +2 VÉ csökkentés bónuszt kap."
   - text: "A Fegyverméret-különbség és a lények méret különbsége két, egymás mellett működő szabály."
   hatások: []
@@ -422,7 +422,7 @@ harci_helyzetek:
   - mód: "flat"
     érték: 2
     cél: "vé_csökkentés"
-    megjegyzés: "VÉ csökkentés: +2"
+    megjegyzés: "VÉ csökkentés bónusz +2"
   id: "meglepetés"
   csoport: "pozitív"
   rejtett: false

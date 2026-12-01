@@ -33,6 +33,10 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
     .map(e => ({ cél: e.cél, mód: e.mód, érték: e.érték }));
   const helyzetMods = { VÉ: értékCélra(helyzetEffektek, 'VÉ') };
   const helyzetVéCsökkentés = flatBontás(helyzetEffektek, 'vé_csökkentés');
+  // md/081 VÉ csökkentés bónusz: the summed helyzet bonus is capped; the cut shows as its own row (every consumer sums the list).
+  const bónuszMax = konstansok.vé_csökkentés_bónusz_max;
+  const bónuszÖssz = helyzetVéCsökkentés.reduce((s, h) => s + h.érték, 0);
+  if (bónuszÖssz > bónuszMax) helyzetVéCsökkentés.push({ forrás: `Bónusz max +${bónuszMax}`, érték: bónuszMax - bónuszÖssz });
 
   const harcmodorÖsszeg = calcHarcmodorÖsszeg(k,
     [...new Set(Object.values(konstansok.fegyver_kategória_harcmodor) as string[])]);

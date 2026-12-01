@@ -1262,11 +1262,11 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 | Beszorított ellenfél | ellenfél_beszorított | Előny+1 TÉ dobásra. |
 | Beszorított ellenfél - hosszú fegyverrel | ellenfél_beszorított_hosszú_fegyverrel | Előny+2 TÉ dobásra. |
 | Hátulról támadás | hátulról | Előny+1 TÉ dobásra. Pajzs VÉ NEM számít. |
-| Láthatatlan - részlegesen | láthatatlan_1_részlegesen | Előny+1 TÉ, VÉ csökkentés: +1, VÉ: +5. Ellened Fárasztó nem alkalmazható. |
-| Láthatatlan - teljesen | láthatatlan_2_teljesen | Előny+2 TÉ, VÉ csökkentés: +2, VÉ: +10. Ellened Fárasztó nem alkalmazható. |
+| Láthatatlan - részlegesen | láthatatlan_1_részlegesen | Előny+1 TÉ, VÉ csökkentés bónusz +1, VÉ: +5. Ellened Fárasztó nem alkalmazható. |
+| Láthatatlan - teljesen | láthatatlan_2_teljesen | Előny+2 TÉ, VÉ csökkentés bónusz +2, VÉ: +10. Ellened Fárasztó nem alkalmazható. |
 | Levegőből támadás | levegőből | Előny+2 TÉ dobásra. Roham pluszban. Fárasztó taktika OK. |
 | Magasabbról | magasabbról | Előny+1 TÉ dobásra. |
-| Meglepetés | meglepetés | Előny+1 TÉ; VÉ csökkentés: +2 |
+| Meglepetés | meglepetés | Előny+1 TÉ; VÉ csökkentés bónusz +2 |
 | Orvtámadás | orvtámadás | Előny+2 TÉ;  Áldozat VÉ: Közelharc Puszta kézzel |
 | Lovas harc | lovas_harc | Lóhátról harcolás. Lovas harc fortély bónuszok aktívak. |
 | Léglovas harc | léglovas_harc | Repülő hátas hátáról harcolás. Léglovas harc fortély bónuszok aktívak. |
@@ -1677,7 +1677,9 @@ taktika / fortély id, taktika-fok, kötelező megjegyzés; `hivatkozas_kotelezo
 | támadás_elvesztés_1 / _többszörös | 1 támadás / Többszörös támadás elvesztése | - | flat -1 + min_limit 1 / max_limit 1 támadások_száma |
 | szabad_varázslás_elvesztése / varázslás_elvesztése | Varázslás: szabad … / Varázslás képesség elvesztése | - | szöveges / letilt varázslás |
 | vé_veszteség_duplázódik | VÉ veszteség duplázódik | - | szorzó 2 vé_veszteség |
-| vé_csökkentés_bónusz / _fix | VÉ csökkentés bónusz +{érték} / VÉ csökkentés: {érték} | érték | szöveges vé_csökkentés |
+| vé_csökkentés_bónusz / _fix | VÉ csökkentés bónusz +{érték} / VÉ csökkentés: {érték} | érték | flat vé_csökkentés / szöveges vé_csökkentés |
+
+VÉ csökkentés bónusz plafon (md/081): a harci helyzetek `vé_csökkentés` flat bónuszainak összege legfeljebb `konstansok.vé_csökkentés_bónusz_max` (3). A `calcHarcComputed` a `helyzetVéCsökkentés` bontáshoz egy negatív „Bónusz max +3" sort fűz, ha az összeg túllépi; így minden fogyasztó (VÉ csökkentés popup, Fárasztás) a vágott összeget kapja. A fortély-eredetű bővítéseket (pl. Fárasztás fortély) a plafon nem érinti.
 | vérzés_közepes / erős | Vérzés - … | - | szöveges általános |
 | narratív | (a státusz megjegyzése) | cél | szöveges {cél} |
 

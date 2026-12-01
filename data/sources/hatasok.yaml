@@ -186,11 +186,10 @@ hatások:
 
 - id: "vé_csökkentés_bónusz"
   név: "VÉ csökkentés bónusz +{érték}"
-  leírás: "VÉ csökkentésedhez +1 vagy +2 bónusz. Additív, de maximális értéke összesen +2."
+  leírás: "VÉ csökkentésedhez +1 vagy +2 bónusz. Additív, de maximális értéke összesen +3 (konstansok: vé_csökkentés_bónusz_max)."
   paraméterek:
     érték: {típus: "szám", értékek: [1, 2]}
-  szöveg: "VÉ csökkentés bónusz +{érték}"
-  mechanika: [{mód: "szöveges", cél: "vé_csökkentés"}]
+  mechanika: [{mód: "flat", érték: "{érték}", cél: "vé_csökkentés"}]
 
 - id: "vé_csökkentés_fix"
   név: "VÉ csökkentés: {érték}"

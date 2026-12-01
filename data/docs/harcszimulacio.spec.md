@@ -474,7 +474,7 @@ sikertelen_támadás_VÉ_csökkentés(támadó, védő):
              fegyverelőny:      2 + k20P }[fegyverviszony(támadó, védő)]
 
     alap += méretkülönbség_bónusz(támadó, védő)       # +1 / lénykategória-különbség
-    alap += helyzet_vé_csökkentés_bónusz(támadó)      # §8 tábla (Meglepetés +2, stb.)
+    alap += helyzet_vé_csökkentés_bónusz(támadó)      # §8 tábla (Meglepetés +2, stb.); összeg max +3 (md/081)
 
     HA támadó taktikája Roham VAGY Öngyilkos roham (első oda-vissza csapás):
         alap × 2

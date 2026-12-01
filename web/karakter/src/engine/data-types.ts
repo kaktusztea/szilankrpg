@@ -338,6 +338,8 @@ export interface KonstansokRaw {
   sebesülés_kategóriák_száma: number;
   hm_aszimmetria_osztó: number;
   vé_csökkentés_gombok: number[];
+  /** md/081 "VÉ csökkentés bónusz": cap on the summed helyzet VÉ csökkentés bonuses. */
+  vé_csökkentés_bónusz_max: number;
   taktika_vé_eltolás_limit: number;
   vé_csökkentés_alap: { fegyverhátrány: number; fegyverazonosság: number; fegyverelőny: number };
   /** md/064_02_07: melee hit → target VÉ drops by this much (always, even if armor absorbed all SP). Not for ranged. */
