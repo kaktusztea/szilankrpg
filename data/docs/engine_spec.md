@@ -1208,7 +1208,9 @@ note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A 
 
 A státusz `taktika_kötelező` Hatása (pl. Félelem (1): Védő (3), Indulat (1-2): Támadó (`MAX`)) automatikusan aktív taktikát ad:
 `engine/taktika/kotelezo-taktika.ts` `kötelezőTaktikák()`. A `MAX` fok = a karakter számára elérhető legmagasabb fok (skálázható
-taktika, `getExtraFokok`); a `szituációs` sor (pl. Öngyilkos roham „egyszer") csak szöveg, nem aktiválódik; egy taktika egyszer.
+taktika, `getExtraFokok`; legalább az alap legmagasabb fok, pl. Támadó: 3); a `szituációs` sor (pl. Öngyilkos roham „egyszer") csak szöveg, nem aktiválódik; egy taktika egyszer.
+
+**Kikényszerítés**: a kötelező taktika zárolt (nem kapcsolható ki, a foka nem állítható). `kötelezőTaktikaKényszer` (idempotens) visszaírja a hiányzó / eltérő fokú kötelező taktikát; a `useTaktikaInvalidation` futtatja státusz-, fegyver- és képzettség-változásra, így a `MAX` fok követi a fegyverváltást / harcmodor-szintet. A kötelező taktika nem esik ki megkötés miatt (a státusz erősebb), helyette a vele nem kombinálható többi taktika esik ki; a kombó-szabály a felvételt is tiltja. `kötelezőTaktikaOka` = a kötelezővé tevő státusz felirata (UI-zár). Státusz megszűnésekor `kötelezőTaktikaSzinkron` törli a taktikát.
 
 ### 21.1b Skálázható taktikák
 

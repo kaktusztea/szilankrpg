@@ -8,6 +8,7 @@ import type { TaktikaHatásPerElem } from './aktiv-calc';
 import { isTaktikaAllowed } from '../../engine/taktika/taktika-megkotes';
 import { getTaktikaMods } from '../../engine/taktika/taktika-helpers';
 import { taktikaDef } from '../../engine/lookup';
+import { kötelezőTaktikaOka } from '../../engine/taktika/kotelezo-taktika';
 import { KotottFortelySorok } from './KotottFortelySorok';
 
 interface Props {
@@ -42,18 +43,19 @@ export function AktivTaktikak({ data, karakter, session, setSession, pushUndo, t
           const mods = getTaktikaMods(t, data);
           const hatásLabel = `${t.név}${t.fok != null ? ` (${t.fok})` : ''}`;
           const hatásEntry = taktikaHatásPerElem.find(h => h.név === hatásLabel);
+          const kötelezőOk = kötelezőTaktikaOka(t.név, session, karakter, data);
           const kötöttFortélyok = taktikaFortélyok.get(t.név) || [];
           return (
             <div key={i} className="aktiv-flex-col">
-              <div className={`item-row aktiv-taktika-item${def?.fokozatos ? ' aktiv-taktika-row-clickable' : ''}`}
-                onClick={() => { if (def?.fokozatos) setShowPicker(true); }}>
+              <div className={`item-row aktiv-taktika-item${def?.fokozatos && !kötelezőOk ? ' aktiv-taktika-row-clickable' : ''}`}
+                onClick={() => { if (def?.fokozatos && !kötelezőOk) setShowPicker(true); }}>
                 <div className="aktiv-flex-1">
                   <div className="aktiv-taktika-header">
                     <span>
                       <strong className="aktiv-taktika-name">{hatásLabel}</strong>
                       {mods.length > 0 && <span className="aktiv-taktika-mods"> {mods.map((m, k) => <span key={k}>{k > 0 && <span className="aktiv-mod-sep">, </span>}<span className={m.includes(':-') ? 'fmt-hatrany' : 'fmt-elony'}>{m}</span></span>)} <Ikon név="pipa" /></span>}
                     </span>
-                    <button className="item-delete" onClick={e => { e.stopPropagation(); removeTaktika(i); }}><Ikon név="bezár" /></button>
+                    {!kötelezőOk && <button className="item-delete" onClick={e => { e.stopPropagation(); removeTaktika(i); }}><Ikon név="bezár" /></button>}
                   </div>
                   {hatásEntry && (
                     // One effect per line, like the Státuszok section
@@ -64,6 +66,7 @@ export function AktivTaktikak({ data, karakter, session, setSession, pushUndo, t
                       })}
                     </div>
                   )}
+                  {kötelezőOk && <div className="aktiv-taktika-note"><Ikon név="zár" /> Kötelező: {kötelezőOk}</div>}
                   {def?.megjegyzés && <div className="aktiv-taktika-note">{def.megjegyzés}</div>}
                 </div>
               </div>

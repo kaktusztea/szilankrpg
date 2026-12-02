@@ -273,6 +273,7 @@ Mindkét módban (szerkesztő + game) elérhető és szerkeszthető.
 - `harci_helyzet/szükséges`: taktika disabled ha a szükséges helyzet(ek) egyike sincs aktív (pl. (Lég)Lovas roham → lovas_harc/léglovas_harc kell)
 - `távfegyver_kategória/szükséges`: taktika disabled ha az aktív távfegyver kategóriája nem egyezik (pl. Kitartott célzás → csak íj/nyílpuska)
 - Fokozatos taktikáknál két lépéses picker (taktika → fok)
+- Státusz által kötelező taktika (Félelem / Indulat, §21.1): zárolt - a pickerben nem kapcsolható ki (🔒 "kötelező: <státusz>"), a chipen nincs ✕ és a fokválasztó nem nyílik; a chip alatt "Kötelező: <státusz>" sor
 - Chip kattintás fokozatos taktikánál: fokválasztó picker újra felugrik
 
 ### Taktika fortély bővítés (fok picker)

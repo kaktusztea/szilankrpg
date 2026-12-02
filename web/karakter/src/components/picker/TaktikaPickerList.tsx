@@ -2,6 +2,7 @@ import { Ikon } from '../common/Ikon';
 import type { GameData } from '../../engine/data-loader';
 import type { Karakter, Session } from '../../engine/types';
 import { taktikaTiltásOka } from '../../engine/taktika/taktika-megkotes';
+import { kötelezőTaktikaOka } from '../../engine/taktika/kotelezo-taktika';
 import { formatFokMods, területIllik, type HarcTerület } from '../../engine/taktika/taktika-helpers';
 import './picker.css';
 
@@ -46,7 +47,9 @@ export function TaktikaPickerList({ data, karakter, session, onAddSimple, onFokv
       const aktív = session.aktív_taktikák.some(a => a.név === t.név);
       // Toggle-módban a nem-aktív, de nem-engedélyezett taktikák halványan/letiltva (okkal: kizárás/megkötés).
       const tiltásOk = toggle && !aktív ? taktikaTiltásOka(t.név, session, karakter, data) : null;
-      const tiltott = tiltásOk !== null;
+      // Státusz által kötelező taktika: zárolt (nem kapcsolható ki, a foka nem állítható).
+      const kötelezőOk = aktív ? kötelezőTaktikaOka(t.név, session, karakter, data) : null;
+      const tiltott = tiltásOk !== null || kötelezőOk !== null;
       return <div key={t.név}>
         {showHeader && <div className="manover-category-label aktiv-picker-tavharc-header"><Ikon név="távharc" /> Távharci taktikák</div>}
         {/* Forbidden (combo / restriction): really disabled, the reason stays visible */}
@@ -63,6 +66,7 @@ export function TaktikaPickerList({ data, karakter, session, onAddSimple, onFokv
               ? t.fokok.map(f => `${f.fok}: ${formatFokMods(f)}`).join(' | ')
               : t.módosítók ? Object.entries(t.módosítók).filter(([, v]) => v !== 0).map(([k, v]) => `${k}: ${(v as number) > 0 ? '+' : ''}${v}`).join(', ') : ''}
           </span>
+          {kötelezőOk && <span className="aktiv-picker-item-tiltas"><Ikon név="zár" /> kötelező: {kötelezőOk}</span>}
           {tiltásOk && <span className="aktiv-picker-item-tiltas"><Ikon név="zár" /> {tiltásOk}</span>}
           {t.megjegyzés && <span className="aktiv-picker-item-hatas">{t.megjegyzés}</span>}
         </button>
