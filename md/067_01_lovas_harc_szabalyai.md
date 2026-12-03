@@ -27,7 +27,7 @@ Fegyverméretre +2 bónusz
 Minimum fegyverméret: 3
 ```
 
-A hátas hatása miatt úgy vesszük, mintha `1` pengével hosszabb fegyverrel harcolnál.
+A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverrel harcolnál.
 
 🗡️  [Lovas harc](fortelyok.harci/lovas_harc.md) fortély, [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély határozza meg a bónuszokat
 
