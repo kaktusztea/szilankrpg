@@ -344,6 +344,15 @@ export interface KonstansokRaw {
   vé_csökkentés_alap: { fegyverhátrány: number; fegyverazonosság: number; fegyverelőny: number };
   /** md/064_02_07: melee hit → target VÉ drops by this much (always, even if armor absorbed all SP). Not for ranged. */
   vé_csökkenés_találatnál: number;
+  /** Harc-feloldás (engine/harc/talalat.ts): túldobás SP, Győzelmi szabály, S4 / haldoklás próba. */
+  harc_feloldás: {
+    fegyverviszony_küszöb: number;
+    túldobás_lépcső: number;
+    túldobás_SP: number;
+    győzelmi_vé: number;
+    s4_próba: { képzettség: string; tulajdonság: string; nehézség: number; kudarc_státusz: string };
+    haldoklás_próba: { tulajdonság: string; nehézség: number };
+  };
   fegyver_erő_követelmény_hátrány: number;
   skálázható_taktika_max_fok: { szint: number; max_fok: number }[];
   max_manőver_per_kör: number;

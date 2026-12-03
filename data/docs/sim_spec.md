@@ -1,0 +1,133 @@
+# Headless szimuláció (sim) - interfész spec
+
+> Cél: komplett próbák, (később) harcok és hatás-mechanizmusok lejátszása GUI nélkül, külső teszter AI vagy
+> script vezérlésével, a webapp SAJÁT szabálymotorjával (nem újraírt szabályokkal).
+> Kód: `web/karakter/src/sim/`. Állapot: F1 (Tulajdonság- és Képzettségpróba) + F2 (közelharci kör). Ütemterv: DEVSTATE „Headless sim”.
+> A harc szabálylogikája: engine_spec §44.
+
+## Elv
+
+- **Eseménynapló + tiszta feloldás**: `végrehajt(világ, lépés, n, data) → { világ, bejegyzés }`. A `scenario` (forgatókönyv)
+  a kiinduló állapot, a `journal` (napló) a lépések sora; bármely lépés utáni állapot = kiinduló állapot + napló.
+- **Egy forrás**: a szabálylogika az `engine/`-ben él, és a webapp popupjai is ugyanezt hívják
+  (próbák: `engine/proba/proba-allapot.ts`). A `sim/` csak bemenet-ellenőrzés + bekötés + napló.
+- **Determinisztikus**: minden lépés kockái a (`seed`, lépés-sorszám) párból jönnek (mulberry32), így egy lépés
+  önmagában is reprodukálható. A lépés `dobások` mezője kötelező kockaértékeket ad (what-if, visszajátszás).
+- **Szigorú bemenet**: ismeretlen lépés-típus / mező / harcos / képzettség / tábla-sor → hiba (`{ "hiba": "..." }`),
+  nem csendes alapérték.
+
+## Futtatás
+
+```bash
+cd web/karakter
+npm run sim:build                     # → dist-sim/sim.mjs (önálló Node ESM, függőség nélkül)
+node dist-sim/sim.mjs run     <forgatókönyv.json> <lépések.json> [--naplo napló.json]
+node dist-sim/sim.mjs step    <forgatókönyv.json> [--naplo napló.json]    # JSONL: soronként 1 lépés be, 1 bejegyzés ki
+node dist-sim/sim.mjs replay  <forgatókönyv.json> <napló.json>            # exit 1, ha a mai szabály mást ad
+node dist-sim/sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [--harcos id]
+```
+
+- `step --naplo`: a meglévő naplót előbb visszajátssza (folytatás), minden lépés után kiírja. Így egy AI lépésenként
+  külön folyamatot is indíthat: `echo '<lépés>' | node dist-sim/sim.mjs step f.json --naplo n.json`.
+- `allapot --harcos`: a harcos karakter JSON-ja az adott lépés után - a webappba betölthető (időutazás GUI-munka nélkül).
+- `--data <dir>`: a repo `data/` mappája (alapból a bundle mellől: `../../../data`).
+- Kimenet: JSON a stdout-on; hiba: `{ "hiba": "..." }` a stderr-en, exit 2 (bemenet-hiba) / 3 (belső hiba).
+- Cowork VM: a build előtt a Linuxos `NODE_PATH` kell (l. AI steering).
+- Teszter-futások naplói: repón kívül. A repóban csak a golden naplók élnek.
+
+## Forgatókönyv (`*.forgatokonyv.json`)
+
+```json
+{
+  "seed": 20261203,
+  "kör": 0,
+  "leírás": "big picture: mi történik (szabad szöveg)",
+  "szituáció": "eses_magasbol",
+  "környezet": {},
+  "harcosok": [
+    { "id": "teszt", "oldal": 0, "pozíció": null, "karakter": "../../data/karakter/test_karakter2.json" }
+  ]
+}
+```
+
+- `karakter`: beágyazott karakter JSON (séma v3) vagy útvonal a forgatókönyv fájlhoz képest. Betöltéskor a webapp
+  validálója ellenőrzi (`validateKarakter` + `validateKarakterData`). A harcos „work példánya” maga a karakter:
+  a `session` a futásidejű állapot (státuszok, taktikák, VÉ csökkenés, sebek...).
+- **Automatikus státuszok** (mint az appban a `useAkadalyStatusz` / `useSérültStátusz` hook): Akadály → Fizikai, ÉP → Sérült.
+  Betöltéskor felkerülnek; lépés után csak akkor alkalmazódnak újra, ha a forrás célszintje változott - így a kézi
+  státusz-módosítás (pl. `beállít`) megmarad, mint az appban. A naplóban külön `változás` sor, `"ok": "auto: fizikai"`.
+- `oldal`: csapat-index. `pozíció`, `környezet`, `szituáció`: a sim ma még nem értelmezi (F2 / F3), csak hordozza.
+
+## Lépések
+
+Közös próba-mezők (Tulajdonság- és Képzettségpróba):
+
+| Mező | Jelentés |
+|---|---|
+| `ki` | harcos id |
+| `nehézség` | célszám; `-1` = rejtett (csak az összeg) - VAGY `ellenpróba: true` (pontosan az egyik kell) |
+| `összetett` | Összetett próba másodlagos dobásainak száma (0-`összetett_max_másodlagos`; ellenpróbával nem) |
+| `eh` | kézi Előny/Hátrány szint (-2..+2); elhagyva a forrásokból |
+| `érzék` | alkategóriás státuszhoz (Érzékvesztés): elhagyva automatikus (az első érintett), `null` = egyik sem |
+| `szituációs` | bekapcsolt helyzetfüggő státusz-sorok kulcsai (az eredmény `szituációs[].kulcs`-ából) |
+| `dobások` | kötelező kockaértékek dobás-sorrendben (E/H-nál minden kocka külön; a többit a seed dobja) |
+
+`tulajdonságpróba`: + `tulajdonság` (kulcs, pl. `erő`), `fortélyBónuszok` (bekapcsolt sorok indexei az eredmény
+`fortélyBónuszok` listájából).
+
+`képzettségpróba`: + `képzettség` (kulcs, `harcmodor/kardvívás`; nem felvett → képzetlen próba; `''` = általános képzetlen),
+`tulajdonság`, `kiterjesztések` (kiterjesztő fortély id-k), `helyzetfüggő` (`{ kategória: sorindex | [sorindexek] }` -
+egyválasztós / többválasztós tábla; a táblák az eredmény `módosítóTáblák` mezőjében), `helyettesítés` (felvett képzettség kulcs),
+`vállalás`, `fizikai` (általános képzetlen próbánál: fizikai, nincs +3).
+
+`beállít`: `{ ki, mező, érték }` - a karakter egy LÉTEZŐ mezőjének felülírása pont-elválasztott úttal
+(`session.aktív_státuszok`, `tulajdonságok.erő`, `fortélyok`). Új mezőt nem vesz fel.
+
+`kör_vége`: kör számláló +1; a le nem adott támadások elvesznek (eredmény: `kimaradtTámadások`).
+
+### Közelharc (F2, engine_spec §44)
+
+A döntéseket (ki kit támad, milyen taktikával, passzol-e) a teszter hozza; a sim a szabályt és a sorrendet tartja be.
+Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `session.aktív_helyzetek`, ...).
+
+| Lépés | Mezők | Mit csinál |
+|---|---|---|
+| `kör_eleje` | - | VÉ regeneráció (Harcos elme), a kör-állapot törlése |
+| `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{ id: szám }`), `dobások?` | KÉ + k20 mindenkinek (a résztvevők sorrendjében dob), csökkenő sorrend, támadási sor (mindenki 1. támadása, aztán 2., ...) |
+| `támadás` | `ki`, `cél`, `mód?` (index), `eh?`, `sebzésEh?`, `kézi?`, `sebzésKézi?`, `dobások?` | TÉ dobás → a cél aktuális VÉ-je ellen; elhibázva VÉ csökkentés a célon; találatnál Sebzésdobás, SFÉ, ÉP, VÉ -3, S4 próba, haldoklás / halál, Kaszabolás bónusz támadás |
+| `passz` | `ki` | a soron következő támadását kihagyja (Kaszabolás bónuszt is) |
+| `haldoklás_próba` | `ki`, `dobások?` | Edzettség vs 5; kudarc → halott |
+| `stabilizál` | `ki` | a haldokló stabilizált (a Kirurgia próbát a teszter dobja `képzettségpróba`-val) |
+| `győzelmi_szabály` | `ki` | +3 VÉ vissza (a „hasonló tudású / erősebb" ellenfelet a teszter ítéli meg) |
+
+- Kezdeményezés után a `támadás` / `passz` csak a sor elején álló harcostól fogadható el; a hiba megmondja, ki következik.
+  Kezdeményezés nélkül a `támadás` szabad (egyedi támadás-teszt).
+- Kockasorrend `támadás`-nál: TÉ (E/H-nál több kocka), Sebzésdobás, majd az S4 próba kockái.
+- A `támadás` eredménye: `kimenet` (`talált` / `nem_talált` / `fárasztás`), `té`, `téDobás`, `támadóÉrték`, `védőVÉ`,
+  `fegyverviszony`, `véCsökkentés` (bontással), `sebzésDobás`, `alapSP`, `túldobásSP`, `páncélosztály`, `páncélDelta`, `sp`,
+  `sfé`, `végsőSP`, `véCsökkenés`, `s4Próba`, `bónuszTámadás`, `események` (pl. harcképtelen, Győzelmi szabály alkalmazható),
+  `módok` (a választható fegyvermódok).
+- Harcos-szintű állapot a napló `változás` soraiban: `session.*` mezők, `halott`, `stabilizált`. VÉ: `session.vé_csökkenés`
+  (egy számláló: a találat VÉ csökkenése is ideiglenes).
+
+## Napló-bejegyzés
+
+```json
+{ "n": 7, "kör": 0, "lépés": { "...": "a bemenet, dobások nélkül" },
+  "dobások": [{ "kocka": 10, "érték": 5 }, { "kocka": 6, "érték": 1 }],
+  "eredmény": { "...": "lépésfüggő" },
+  "változás": [{ "harcos": "teszt", "mező": "session.aktív_státuszok", "előtte": [], "utána": ["hangulat (2)"] }] }
+```
+
+Próba-eredmény fő mezői: `bázis`, `célszám` (null: ellenpróba / rejtett), `ehSzint`, `ehForrásSzint`, `ehForrások`,
+`kimenet` (`dobás` | `lehetetlen` | `biztos_siker` | `tiltott` - a popup logikája szerint: lehetetlen / biztos sikernél
+nincs dobás), `összeg`, `siker` (null: nincs célszám), `felirat` (Siker / Sikertelen / Kiemelt ...), `összetett`
+(soronként), `vállalás` (`k6`, `kritikusHiba`), valamint a választható opciók (`érzékOpciók`, `szituációs`,
+`módosítóTáblák`, `kiterjesztőFortélyok`, `fortélyBónuszok`) - a teszter ezekből építi a következő lépést.
+
+## Golden naplók (regressziós kapu)
+
+`src/sim/__golden__/<név>.{forgatokonyv,lepesek,naplo}.json`. A `src/sim/golden.test.ts` (vitest, a buildben fut):
+1. a napló visszajátszva ugyanazt adja (forced dice), és 2. a lépések újrafuttatva ugyanazt a naplót adják.
+Ha elbukik: a webapp viselkedése változott - ellenőrizd, és ha szándékos, generáld újra:
+`node dist-sim/sim.mjs run <forgatókönyv> <lépések> --naplo <napló>` (majd `git diff` a naplón: mi változott).

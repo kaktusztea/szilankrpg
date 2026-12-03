@@ -14,7 +14,8 @@ import type { DobásInfo } from '../../engine/harc/combat-roll-info';
 import type { SebzésjellegPáncélMátrix, FegyverExtraDef } from '../../engine/data-types';
 import type { Fegyverviszony } from '../../engine/harc/ve-csokkentes-calc';
 import { támadódobástTiltóTaktika } from '../../engine/harc/ve-csokkentes-calc';
-import { netElőnySzint, fegyverSpBónuszok, sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
+import { netElőnySzint, fegyverSpBónuszok } from '../../engine/harc/combat-roll-info';
+import { támadóMód, sebzésAlapElőny } from '../../engine/harc/tamadas-allapot';
 import { ExtrakInfo } from '../dobas/ExtrakInfo';
 import { KeziBonuszBtn } from '../dobas/KeziBonuszBtn';
 import type { ExtraKontextus } from '../../engine/extrak-info-calc';
@@ -79,14 +80,9 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
   // A `té`/`sp` propok az ELSŐDLEGES mód már-korrigált (taktika mods, levonás) értékei;
   // más módra váltáskor a mód nyers-értékei közti DELTÁ-t adjuk hozzá, hogy a korrekciók
   // (taktika/levonás) megmaradjanak.
-  const elsődleges = módok?.find(m => m.sebzéstípus === 'elsődleges') ?? módok?.[0];
-  const aktívMód = módok?.[módIndex];
-  const téDelta = aktívMód && elsődleges ? aktívMód.TÉ - elsődleges.TÉ : 0;
-  const spDelta = aktívMód && elsődleges ? aktívMód.SP - elsődleges.SP : 0;
-  const aktívTé = té + téDelta;
-  const aktívSp = sp + spDelta;
-  const aktívÁtütés = aktívMód?.Átütés ?? átütés;
-  const aktívSebzéstípus = aktívMód?.sebzéstípus ?? 'elsődleges';
+  // Shared with the headless sim: engine/harc/tamadas-allapot.ts.
+  const { mód: aktívMód, elsődleges, té: aktívTé, sp: aktívSp, átütés: aktívÁtütés, sebzéstípus: aktívSebzéstípus } =
+    támadóMód(módok, módIndex, té, sp, átütés);
 
   function rögzít(dobás: ProbaDobás) {
     setBontásNyitva(false);
@@ -95,7 +91,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
 
   const k20Érték = téResult?.dobás.eredmény ?? 0;
   // Másodlagos sebzéstípus → Hátrány−1 (a Sebzés popupba beépítve adjuk át).
-  const sebzésElőny = sebzésElőnyK20ból(k20Érték) + (aktívSebzéstípus === 'másodlagos' ? -1 : 0);
+  const sebzésElőny = sebzésAlapElőny(k20Érték, aktívSebzéstípus);
 
   // Ha a popupon BELÜL olyan taktikát kapcsolnak be, ami kizárja a rendes Támadó dobást (Fárasztás /
   // Teljes Védekezés), a dobás-fázisban nem engedünk dobni (csak Bezár). A tiltás oka a taktika saját

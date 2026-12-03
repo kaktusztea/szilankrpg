@@ -1,20 +1,18 @@
 import { ElonyLepteto } from '../dobas/ElonyLepteto';
 import { ForrasLista } from '../dobas/ForrasLista';
-import { SzituaciosEHLista, szituációsSzint } from '../dobas/SzituaciosEHLista';
-import type { DobásHatás } from '../../engine/harc/combat-roll-info';
+import { SzituaciosEHLista } from '../dobas/SzituaciosEHLista';
 import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
 import type { Kepzettseg, Tulajdonsagok } from '../../engine/types';
 import type { KepzettsegDef, KiterjesztesEntry } from '../../engine/data-loader';
 import type { EsemenyEntry, ModositoTabla, PróbaEnyhítés, PróbaKonstansok, StatuszEntry } from '../../engine/data-types';
-import { képzettségSzint, képzettségNév as képzettségNévId, findDef } from '../../engine/azonosito';
-import { calcStátuszPróbaEH, próbaÉrzékek } from '../../engine/statusz-proba';
-import { rollDie, clampEHSzint } from '../../engine/dice';
+import { képzettségNév as képzettségNévId, findDef } from '../../engine/azonosito';
+import { rollDie } from '../../engine/dice';
 import { PopupOverlay } from '../PopupOverlay';
 import { KepzettsegProbaPickers, type ProbaPickerId } from './KepzettsegProbaPickers';
-import { probaLehetetlen, probaBiztosSiker, tulLabel, képzetlenCélszám, státuszEHForrások, felszerelésEHForrás } from '../../engine/proba/proba-common';
-import { calcMultiKiterjesztésMod, calcSzitModÖsszeg, calcEffSzint, effektívFortélyFokok } from '../../engine/proba/kepzettseg-proba-calc';
-import { useProbaDobas, useVálasztottÉrzék, useKapcsolóHalmaz } from './useProbaDobas';
+import { tulLabel } from '../../engine/proba/proba-common';
+import { képzettségPróbaÁllapot } from '../../engine/proba/proba-allapot';
+import { useProbaDobas, useKapcsolóHalmaz } from './useProbaDobas';
 import { ProbaFejlec, ProbaEredmeny, CelszamGomb, ProbaModValaszto, ProbaSzamPicker, OsszetettChip, OsszetettPicker, ErzekSor, ProbaOsszegzo, ProbaDobasSor } from './ProbaReszek';
 
 /** Vállalás próba eredménye (k6 vs vállalás: Kritikus hiba, ha ≤). */
@@ -106,11 +104,24 @@ export function KepzettsegProbaPopup({
 
   // (A szerepjátékos módosító nem külön state: standard helyzetfüggő módosító tábla a yaml-ból.)
 
-  const szitModÖsszeg = calcSzitModÖsszeg(módosítóTáblák, szitMods, multiMods, próbaEnyhítések);
+  // Used sense for an alkategóriás státusz: null = automatic (the first affected sense), undefined = off by hand.
+  const [érzékKézi, setÉrzék] = useState<string | undefined | null>(null);
+  // Helyzetfüggő státusz-sorok (szituációs, pl. Hangulat: kreatív / koncentráció): alapból ki, a lista alatt kapcsolhatók.
+  const [szitBe, szitVált] = useKapcsolóHalmaz();
 
-  // A manuálisan negált kiterjesztéseket VALÓDIként vesszük be: effektív fok-map ehhez a
-  // képzettséghez (a negált fortélyok auto-értéke megfordítva). A calc + pötty ezt használja.
-  const effFortélyFokok = effektívFortélyFokok(fortélyFokok, képzettségKulcs, kiterjesztesek, negáltKulcsok);
+  // The rules part (base, E/H, target number, bans) - shared with the headless sim (engine/proba/proba-allapot.ts).
+  const á = képzettségPróbaÁllapot({
+    képzettségKulcs, képzettségCsoport, szint, tulajdonságok, kiterjesztesek, fortélyFokok, negáltKulcsok, képzettségek,
+    aktívStátuszok, statuszDefs, esemenyek, módosítóTáblák, próbaEnyhítések, felszEH, felszNemHarcol, próba,
+    képzetlen, képzetlenFizikaiToggle,
+  }, {
+    tulajdonság: selTul, nehézség, ellenpróba, kiterjesztések: [...selKits], szitMods, multiMods, helyettesítés,
+    vállalás, összetettDb, ehKézi, érzék: érzékKézi, szitBe, fizikaiKépzetlen,
+  });
+  const { szitModÖsszeg, effFortélyFokok, kit, érzékek, érzék, státuszEH, ehForrásSzint, ehForrások, ismeretlen,
+    képzetlenBüntetés, effNehézség, kész, effSzint, bázis, vanCélszám, lehetetlen, biztosSiker, maxVállalás } = á;
+  const erősTiltott = á.tiltásOk !== null;
+  const eh = { szint: á.ehSzint };
 
   // A képzettség domináns tulajdonságai (data: domináns_tulajdonságok) - a chip háttere ennél kiemelt.
   // A lista nagy kezdőbetűs ("Ügyesség"), a chip id-je kisbetűs ("ügyesség") → tulLabel-lel vetjük össze.
@@ -120,25 +131,6 @@ export function KepzettsegProbaPopup({
   );
 
   const selectedKits = [...selKits].map(i => kiterjesztesek[i]);
-  // Extension fortély → static modifier on the base (md/030_08_01: -3 / +0 / +2 / +4; Erős missing → not rollable).
-  const kit = calcMultiKiterjesztésMod(selectedKits, effFortélyFokok, { hiány: p.kiterjesztés_hiány ?? 0, fokbónusz: p.kiterjesztés_fokbónusz ?? 0 });
-  // Státuszok hatása a képzettségpróbára (Előny/Hátrány + letilt). Alkategóriás státusz (Érzékvesztés: Látás)
-  // csak a választott érzékre hat; alapból az első érintett érzék (a büntetés látható, átkapcsolható / kikapcsolható).
-  // A fizikai / szellemi / érzék próba-kategória a választott Tulajdonságon múlik (md/010_11) - Tulajdonság nélkül nem hat.
-  const érzékek = próbaÉrzékek(aktívStátuszok, statuszDefs, esemenyek, képzettségKulcs, képzettségCsoport, selTul ?? undefined);
-  const [érzék, setÉrzék] = useVálasztottÉrzék(érzékek.érintett);
-  const státuszEH = calcStátuszPróbaEH(aktívStátuszok, statuszDefs, esemenyek, képzettségKulcs, képzettségCsoport, érzék, selTul ?? undefined);
-  // Helyzetfüggő státusz-sorok (szituációs, pl. Hangulat: kreatív / koncentráció): alapból ki, a lista alatt kapcsolhatók.
-  const [szitBe, szitVált] = useKapcsolóHalmaz();
-  const ehSzintRaw = státuszEH.szint + szituációsSzint(státuszEH.szituációs, szitBe) + felszEH;
-  const ehForrásSzint = clampEHSzint(ehSzintRaw);
-  const eh = { szint: ehKézi ?? ehForrásSzint, tiltott: kit.tiltott || státuszEH.tiltott || felszNemHarcol };
-  const erősTiltott = eh.tiltott;
-  // Sources listed under the E/H stepper (ForrasLista). Státusz sources are ready-made text lines (value included).
-  const ehForrások: DobásHatás[] = [
-    ...státuszEHForrások(státuszEH.források),
-    ...felszerelésEHForrás(felszEH),
-  ];
 
   // Pötty szín az EFFEKTÍV fok szerint (a negálás már bele van számolva): felvéve → zöld,
   // hiányzó Erős → piros, hiányzó Normál → sárga. Így a negálás mindkét irányban látható
@@ -152,22 +144,6 @@ export function KepzettsegProbaPopup({
     const fok = effFortélyFokok[k.fortély] ?? 0;
     return '●'.repeat(Math.max(1, fok));
   };
-
-  // Ellenpróba módban nincs célszám szükséges
-  const ismeretlen = nehézség === -1;
-  // Képzetlen próba: +képzetlen_büntetés a célszámra, DE fizikai képzettségnél nincs büntetés (§030_06_01).
-  // Általános képzetlen (nincs konkrét képzettség): a belső "Fizikai" kapcsoló dönti; különben a csoport.
-  const fizikaiKépzettség = képzetlenFizikaiToggle ? fizikaiKépzetlen : képzettségCsoport === 'fizikai';
-  const képzetlenBüntetés = képzetlen && !fizikaiKépzettség ? (p.képzetlen_büntetés ?? 0) : 0;
-  const effNehézség = képzetlenCélszám(nehézség, képzetlen, fizikaiKépzettség, p.képzetlen_büntetés ?? 0);
-  const kész = selTul !== null && (ellenpróba || nehézség !== null);
-  const tulÉrték = selTul !== null ? tulajdonságok[selTul] : 0;
-  const helyettesítőSzint = helyettesítés ? képzettségSzint(képzettségek, helyettesítés) : null;
-  const effSzint = calcEffSzint(szint, helyettesítőSzint, vállalás, szitModÖsszeg, próba.helyettesítés);
-  const bázis = tulÉrték + effSzint + kit.mod;
-  const vanCélszám = !ellenpróba && !ismeretlen && nehézség !== null;
-  const lehetetlen = kész && vanCélszám && probaLehetetlen(bázis, p.kocka, effNehézség ?? 0);
-  const biztosSiker = kész && vanCélszám && !lehetetlen && probaBiztosSiker(bázis, effNehézség ?? 0);
 
   const d = useProbaDobas({
     bázis, ehSzint: eh.szint, kocka: p.kocka, nehézség: effNehézség, összetettDb, másodlagosLevonás: p.másodlagos_levonás,
@@ -188,9 +164,6 @@ export function KepzettsegProbaPopup({
     if (!vanEredmény && openPicker !== null) { setOpenPicker(null); return; }
     onClose();
   };
-
-  // Max vállalás: a konstans, de legfeljebb a képzettség szintje
-  const maxVállalás = Math.min(próba.vállalás.max, szint);
 
   const renderVállalásEredmény = () => vállalásEredmény && (
     <div className={`kep-proba-vallalás-result${vállalásEredmény.kritikusHiba ? ' kep-proba-vallalás-krit' : ''}`}>

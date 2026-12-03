@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, useEffect, type Dispatch, type SetStateA
 import type { Session } from '../../engine/types';
 import type { HarcBaseProps } from './types';
 import { coalesceVéHistory } from '../../engine/harc/shared';
+import { véVáltozás } from '../../engine/harc/talalat';
 import { VÉ_FLASH_MS, VÉ_COALESCE_MS } from '../../ui-constants';
 
 /**
@@ -47,11 +48,11 @@ export function useVéCsökkenés(
   const changeVé = useCallback((delta: number, reset = false) => {
     // Csökkenéskor (delta > 0) a "VÉ veszteség duplázódik" jellegű harci helyzetek szorzót adnak
     // (Földön fekve, Helyhez kötve, VÉ kiterjesztés - l. harci_helyzetek.yaml `mód: szorzó`, cél: vé_veszteség).
-    const scaledDelta = delta > 0 ? delta * véVeszSzorzó : delta;
     if (delta > 0 && véVeszSzorzó !== 1) setVéSzorzóInfo(delta);
     const cur = sessionRef.current;
-    const newVal = reset ? 0 : Math.max(0, Math.min(cur.vé_csökkenés + scaledDelta, maxVéCsökk));
-    const diff = newVal - cur.vé_csökkenés;
+    // The rule part (multiplier, clamp) is shared with the headless sim: engine/harc/talalat.ts.
+    const { session: újSession, diff } = véVáltozás(cur, delta, véVeszSzorzó, maxVéCsökk, reset);
+    const newVal = újSession.vé_csökkenés;
     if (diff !== 0) pushUndo(`${diff > 0 ? 'VÉ csökkenés' : 'VÉ visszanyerés'}: ${diff > 0 ? '-' : '+'}${Math.abs(diff)}`, [{ field: 'session', prev: cur }]);
     const now = Date.now();
     const elapsed = now - lastVéChangeRef.current;

@@ -28,8 +28,9 @@ fokok:
     érték: 6
     típus: "képzettség"
   hatástext: 
-  - text: "Minden kör elején visszanyersz: 1 VÉ (kivéve ami sebesülésből)."
-  módosítók: ""
+  - text: "Minden kör elején visszanyersz: 1 VÉ."
+  módosítók:
+  - { cél: "vé_regeneráció", érték: 1, mód: "flat" }
 - fok: 2
   követelménytext:
     - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 9.szint"
@@ -38,8 +39,9 @@ fokok:
     érték: 9
     típus: "képzettség"
   hatástext: 
-  - text: "Minden kör elején visszanyersz: 2 VÉ (kivéve ami sebesülésből)."
-  módosítók: ""
+  - text: "Minden kör elején visszanyersz: 2 VÉ."
+  módosítók:
+  - { cél: "vé_regeneráció", érték: 2, mód: "flat" }
 - fok: 3
   követelménytext:
     - text: "Teljes Védekezés Taktika alkalmazása folyamatosan."
@@ -49,4 +51,6 @@ fokok:
     típus: "képzettség"
   hatástext: 
   - text: "Visszanyersz: 2 VÉ + minden előző harci körben elvesztett VÉ-t is."
-  módosítók: ""
+  módosítók:
+  - { cél: "vé_regeneráció", érték: 2, mód: "flat" }
+  - { cél: "vé_regeneráció_előző_kör", érték: 1, mód: "flat", feltétel: "taktika:teljes_védekezés" }

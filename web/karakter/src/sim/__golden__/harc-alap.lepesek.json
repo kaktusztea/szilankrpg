@@ -1,0 +1,21 @@
+[
+  { "lépés": "beállít", "ki": "a", "mező": "session.aktív_helyzetek", "érték": [] },
+  { "lépés": "beállít", "ki": "b", "mező": "session.aktív_helyzetek", "érték": [] },
+  { "lépés": "kör_eleje" },
+  { "lépés": "kezdeményezés", "dobások": [18, 20, 5, 3] },
+  { "lépés": "támadás", "ki": "a", "cél": "b", "dobások": [3, 2] },
+  { "lépés": "támadás", "ki": "b", "cél": "a", "dobások": [12, 14, 10, 9, 8] },
+  { "lépés": "kör_vége" },
+  { "lépés": "kör_eleje" },
+  { "lépés": "kezdeményezés", "dobások": [2, 1, 19, 17] },
+  { "lépés": "támadás", "ki": "b", "cél": "a", "dobások": [16, 11, 10] },
+  { "lépés": "passz", "ki": "b" },
+  { "lépés": "haldoklás_próba", "ki": "a", "dobások": [6] },
+  { "lépés": "stabilizál", "ki": "a" },
+  { "lépés": "győzelmi_szabály", "ki": "b" },
+  { "lépés": "kör_vége" },
+  { "lépés": "kör_eleje" },
+  { "lépés": "kezdeményezés" },
+  { "lépés": "támadás", "ki": "b", "cél": "a", "dobások": [20, 20, 5] },
+  { "lépés": "kör_vége" }
+]

@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { ElonyLepteto } from '../dobas/ElonyLepteto';
 import { ForrasLista } from '../dobas/ForrasLista';
-import { SzituaciosEHLista, szituációsSzint } from '../dobas/SzituaciosEHLista';
-import type { DobásHatás } from '../../engine/harc/combat-roll-info';
+import { SzituaciosEHLista } from '../dobas/SzituaciosEHLista';
 import { PopupOverlay } from '../PopupOverlay';
 import type { EsemenyEntry, PróbaKonstansok, StatuszEntry } from '../../engine/data-types';
-import { calcStátuszTulajdonságPróbaEH, próbaÉrzékek } from '../../engine/statusz-proba';
-import { clampEHSzint } from '../../engine/dice';
-import { probaLehetetlen, probaBiztosSiker, tulLabel, státuszEHForrások, felszerelésEHForrás } from '../../engine/proba/proba-common';
-import { useProbaDobas, useVálasztottÉrzék, useKapcsolóHalmaz } from './useProbaDobas';
+import { tulLabel } from '../../engine/proba/proba-common';
+import { tulajdonságPróbaÁllapot } from '../../engine/proba/proba-allapot';
+import { useProbaDobas, useKapcsolóHalmaz } from './useProbaDobas';
 import { ProbaFejlec, ProbaEredmeny, CelszamGomb, ProbaModValaszto, OsszetettChip, OsszetettPicker, ErzekSor, ProbaOsszegzo, ProbaDobasSor } from './ProbaReszek';
 
 interface Props {
@@ -36,34 +34,29 @@ export function TulajdonsagProbaPopup({ tulajdonságNév, érték: tulÉrték, p
   const p = próba.tulajdonság;
   // Bekapcsolt fortély-bónuszok: a dobás alapértékéhez adódnak.
   const [bónuszBe, setBónuszBe] = useState<boolean[]>(() => fortélyBónuszok.map(() => false));
-  const bónusz = fortélyBónuszok.reduce((s, b, i) => s + (bónuszBe[i] ? b.érték : 0), 0);
-  const érték = tulÉrték + bónusz;
   const [nehézség, setNehézség] = useState<number | null>(null);
   // Helyzetfüggő módosítók (fortély-bónuszok) külön picker popupban - a képzettségpróba mintájára.
   const [szitNyitva, setSzitNyitva] = useState(false);
   const [összetettNyitva, setÖsszetettNyitva] = useState(false);
   // Státuszok (§42 gyűjtő, statusz-proba.ts): Előny/Hátrány + automatikus kudarc erre a Tulajdonságpróbára. Alkategóriás
   // státusz (Érzékvesztés: Látás) csak a választott érzékre hat - Érzékenység-próbánál érzék-chip sor, mint a Képzettségpróbán.
-  const érzékek = próbaÉrzékek(aktívStátuszok, statuszDefs, esemenyek, null, '', tulajdonságNév);
-  const [érzék, setÉrzék] = useVálasztottÉrzék(érzékek.érintett);
-  const státuszEH = calcStátuszTulajdonságPróbaEH(aktívStátuszok, statuszDefs, esemenyek, tulajdonságNév, érzék);
-  // A felszerelés-túlterhelés + a státuszok Hátránya a dobás alap EH-ja (a KM felülírhatja).
+  // null = automatic (the first affected sense), undefined = off by hand.
+  const [érzékKézi, setÉrzék] = useState<string | undefined | null>(null);
   // Helyzetfüggő státusz-sorok (szituációs): alapból ki, a lista alatt kapcsolhatók.
   const [szitBe, szitVált] = useKapcsolóHalmaz();
-  const alapEH = clampEHSzint(felszEH + státuszEH.szint + szituációsSzint(státuszEH.szituációs, szitBe));
+  // The Felszerelés + státusz Hátrány is the roll's base E/H (the GM can override it).
   const [ehKézi, setEhKézi] = useState<number | null>(null);
-  const ehSzint = ehKézi ?? alapEH;
-  // Source list under the E/H stepper (same as the Támadó dobás): Felszerelés túlterhelés + státuszok
-  const ehForrások: DobásHatás[] = [...(felszNemHarcol ? [] : felszerelésEHForrás(felszEH)), ...státuszEHForrások(státuszEH.források)];
   const [összetettDb, setÖsszetettDb] = useState(0);
   const [ellenpróba, setEllenpróba] = useState(false);
 
+  // The rules part - shared with the headless sim (engine/proba/proba-allapot.ts).
+  const { bónusz, bázis: érték, érzékek, érzék, státuszEH, ehForrásSzint: alapEH, ehSzint, ehForrások, ismeretlen, kész, vanCélszám, lehetetlen, biztosSiker } =
+    tulajdonságPróbaÁllapot(
+      { tulajdonságNév, érték: tulÉrték, felszEH, felszNemHarcol, fortélyBónuszok, aktívStátuszok, statuszDefs, esemenyek, próba },
+      { bónuszBe, nehézség, ellenpróba, összetettDb, ehKézi, érzék: érzékKézi, szitBe },
+    );
+
   const d = useProbaDobas({ bázis: érték, ehSzint, kocka: p.kocka, nehézség, összetettDb, másodlagosLevonás: p.másodlagos_levonás });
-  const ismeretlen = nehézség === -1;
-  const kész = ellenpróba || nehézség !== null;
-  const vanCélszám = !ellenpróba && !ismeretlen && nehézség !== null;
-  const lehetetlen = vanCélszám && probaLehetetlen(érték, p.kocka, nehézség);
-  const biztosSiker = vanCélszám && !lehetetlen && probaBiztosSiker(érték, nehézség);
   const label = tulLabel(tulajdonságNév);
   const { váltás } = d;
 

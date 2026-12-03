@@ -79,6 +79,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `harc/ve-csokkentes-calc.ts` | Sikertelen támadás VÉ csökkentése (Fegyverviszony bázis + k20P; taktika override/flat; fortély flat) - §5.3/§13.1 |
 | `proba/kepzettseg-proba-calc.ts` | Képzettségpróba tiszta kalkuláció (célszámok, kiterjesztés statikus módosító, szituációs módosítók, enyhítés) |
 | `proba/proba-common.ts` | Próba közös logika (konstansok.próba-vezérelt: lehetetlen/biztos siker, siker-felirat, helyettesítés, összetett próbák; E/H forrás-sorok: `státuszEHForrások`, `felszerelésEHForrás`) |
+| `proba/proba-allapot.ts` | Tulajdonság- és Képzettségpróba állapota a választásokból (`tulajdonságPróbaÁllapot`, `képzettségPróbaÁllapot`), kontextus karakterből (`…PróbaKontextus`, `próbaMódosítóTáblák`), dobás + kiértékelés (`próbaDobás`) - a próba-popupok és a `sim/` közös szabálylogikája |
 | `proba/proba-forrasok.ts` | A próbák fortély-forrásai karakterre bontva (Tulajdonságok fül + Próba-hub közös): próba-bónuszok tulajdonságonként / képzettségenként, próba-enyhítések |
 | `taktika/helyzet-helpers.ts` | Helyzet elérhetőség, `helyzetFelvéve` (felvétel session-logikája: kizárt helyzetek, taktika-tiltás, tiltott fegyverfogás), min fegyverhossz, infó szöveg |
 | `taktika/taktika-helpers.ts` | Taktika módosító-formázás + fok-bővítés (getTaktikaMods, getExtraFokok, formatFokMods) |
@@ -87,7 +88,8 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `reactive-parse.ts` | Formula parser: evalFormula, aggregate resolverek (sum, lookup, stb.) |
 | `types.ts` | Mentett karakter: Karakter, Session (+ `SessionBoolKulcs`), Fortely / Kepzettseg / példány-típusok, `DEFAULT_*`, `UndoPatch` / `UndoEntry` |
 | `data-types.ts` | Játékadat (GameData és a táblák típusai): FortelySummary, TaktikaEntry, HarciHelyzetEntry, KonstansokRaw, `FegyverAlap` / `TavfegyverAlap` / `TavharcSzorzok`, `SP_NINCS` stb. |
-| `data-loader.ts` | fetchJson runtime adatbetöltés |
+| `data-loader.ts` | fetchJson runtime adatbetöltés (a táblalista: `game-data-fajlok.ts`) |
+| `game-data-fajlok.ts` | A GameData táblafájl-listája + összeállítás - a böngésző (`data-loader.ts`) és a Node (`sim/load-gamedata.ts`) betöltő közös forrása |
 | `fortely-mods.ts` | calcFortelyMods - burkoló az `effekt.ts` gyűjtő fölött (fortély + alapeset → célonkénti Record) |
 | `effekt.ts` | Egységes effekt-modell (§42 3. fázis): `gyűjtFortélyEffektek`, `gyűjtTaktikaEffektek` (taktikánként + VÉ-plafon korrekciós sor), `gyűjtHelyzetEffektek`, `gyűjtStátuszEffektek`, `értékCélra`, `arányÖsszeg`, `kockaSzint` (E/H nettó szint); a harci dobás-hatások (`combat-roll-info.ts`) és a próba-státusz (`statusz-proba.ts`) is ebből; regressziós snapshot: `effekt.regresszio.test.ts`; a `calcFortelyMods` / `calcTaktikaMods` ennek burkolói |
 | `azonosito.ts` | Fortély/képzettség azonosítás (séma v3): `képzKulcs` / `bontKépzKulcs` (`<id>/<elem>`), `fortélyNév` / `képzettségNév` / `harcmodorNév` (id → megjelenített név), `képzettségSzint`; konstansok `HARCMODOR_ID`, `TRADÍCIÓ_ID`, `EGYEDI_FORTÉLY_ID` |
@@ -99,7 +101,9 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `url-share.ts` | Karakter URL export/import (deflate+base64url) + `extractHashFromText` |
 | `version-check.ts` | Elavult HTML felismerés → egyszeri cache-kerülő újratöltés (§30b) |
 | `checkpoint-utils.ts` | Karakter verziók (checkpoint): snapshot, create, restore (truncate/append), delete - §31b |
-| `dice.ts` | Kockadobás: rollDie(sides), rollK20/K10, `rollElőnyHátrányDie(szint, sides)` + `rollElőnyHátrányK20`, `előnyHátrányLabel`, `kockaBontás` (bontás-szöveg), `clampEHSzint` (E/H szint [-2,+2]) |
+| `harc/talalat.ts` | Két fél közti harc-feloldás (§44): VÉ könyvelés (`véVáltozás` - a Harc fül VÉ gombja is, `véRegeneráció`), túldobás SP, SFÉ - Átütés, jelleg → rubrika, fegyverviszony |
+| `harc/tamadas-allapot.ts` | Támadó / Sebzés popup + sim közös része: `támadóMód` (mód-delta), `sebzésAlapElőny`, `páncélSpDelta` (mátrix + cél_páncél extrák), `karakterPáncélosztály` |
+| `dice.ts` | Kockadobás: `Kocka` típus (injektálható kockaforrás: seed / kötelező értékek), rollDie(sides), rollK20/K10, `rollElőnyHátrányDie(szint, sides, kocka?)` + `rollElőnyHátrányK20`, `előnyHátrányLabel`, `kockaBontás` (bontás-szöveg), `clampEHSzint` (E/H szint [-2,+2]) |
 | `file-ops.ts` | Save/Load/Duplicate |
 | `validate.ts` | Karakter validáció |
 | `statusz-proba.ts` | Státusz → Képzettségpróba Előny/Hátrány kalkuláció (a `gyűjtStátuszEffektek`-ből; próba-cél = `esemenyek.yaml` `csoport: próba`); `próbaÉrzékek`: alkategóriás státusz (Érzékvesztés) érzék-választó opciói |
@@ -108,6 +112,18 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `utils.ts` | evaluateFeltétel, describeKepChange, `interpolateFokDef` (taktika fok-extrapoláció), `ideaDelta` (§16 Idea-delta), `buildPajzsFegyverNév` |
 | `extrak-info-calc.ts` | Fegyver-extrák (fegyver_extrak.json) futásidejű állapot-kiértékelése (aktív/inaktív/KM) az "Extrák" gombhoz (§42 info-szelet, pure fn). Aktív-jelzés: harci_helyzet/taktika/fortély/státusz/aktor/forgatás/cél_páncél feltételek + aktív manőverhez kapcsolt hatás-al-feltétel ("manőver:<id>") |
 | `extrak-effekt.ts` | Egységes effekt-precedencia (§42.3: override (bázis-csere)→additív→szorzó→max_limit, FLOOR) pure motor + aktívHatásokCélra (csak teljesült feltételű hatások) + hiányzóInfósExtrák (KM-warning, hiányos korreláció). Bekötve: Sebzés popup SP-delta, VÉ-csökkentés warning |
+
+### Headless sim (`sim/`) - spec: `sim_spec.md`
+
+| Fájl | Felelősség |
+|------|------------|
+| `cli.ts` | CLI belépési pont (`run` / `step` / `replay` / `allapot`), bundle: `scripts/build-sim.mjs` → `dist-sim/sim.mjs` |
+| `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció |
+| `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
+| `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
+| `kocka.ts` | Lépésenkénti seedelt kockaforrás (mulberry32) + kötelező dobások, `SimHiba` |
+| `load-gamedata.ts` | GameData Node-ból (fs) - a vitest is ezt használja (`__tests__/load-gamedata.ts`) |
+| `golden.test.ts`, `__golden__/` | Golden naplók visszajátszása (regressziós kapu) + bemenet-ellenőrzés tesztek |
 
 ### Hooks (`hooks/`)
 | Hook | Felelősség |
@@ -388,8 +404,9 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `AGENTS.md` | AI irányelvek, build, konvenciók | Mindig (rövid) |
 | `MAP.md` | Kódtérkép (ez a fájl) | Navigációhoz |
 | `DEVSTATE.md` | Backlog, TODO, állapot | Státusz áttekintéshez |
-| `engine_spec.md` | Kalkulációs formulák (§1-§43) | Engine logika módosításkor |
+| `engine_spec.md` | Kalkulációs formulák (§1-§44) | Engine logika módosításkor |
 | `gui_spec.md` | UI viselkedés, screen-ek, stílusok | UI módosításkor |
+| `sim_spec.md` | Headless sim interfész: forgatókönyv, lépések, napló, CLI, golden naplók | Headless teszt, teszter AI futtatás, sim bővítés |
 | `harcszimulacio.spec.md` | Önhordó harcrendszer spec tesztharc szimulációhoz (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, ambiguitás-regiszter, önteszt) | Szabály-hangolás, tesztharc, balance vizsgálat |
 
 ## Refaktor naplók (`web/karakter/refactorlog/`)

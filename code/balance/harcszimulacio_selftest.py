@@ -95,8 +95,9 @@ TE, VE, SP, SFE, EP, KE, OSZL, ENYH, REGEN = 47, 60, 11, A['SFÉ'], 40, 19, 10, 
 
 
 class H:
-    def __init__(s, oldal): s.oldal, s.used, s.vf, s.vs, s.el = oldal, 0, 0, 0, True
-    ve = property(lambda s: max(0, VE - s.vf - s.vs))
+    # Egy VÉ-csökkenés számláló: a találat VÉ csökkenése is ideiglenes, regenerálódik (KM, 2026-12-03).
+    def __init__(s, oldal): s.oldal, s.used, s.vc, s.el = oldal, 0, 0, True
+    ve = property(lambda s: max(0, VE - s.vc))
     te = property(lambda s: TE + te_lev(s_kat(s.used, OSZL), ENYH))
 
 
@@ -104,7 +105,7 @@ def kuzdelem(n_a, n_b, max_kor=40):
     A_ = [H(0) for _ in range(n_a)]; B_ = [H(1) for _ in range(n_b)]
     for kor in range(1, max_kor + 1):
         for h in A_ + B_:
-            if h.el: h.vf = max(0, h.vf - REGEN)
+            if h.el: h.vc = max(0, h.vc - REGEN)
         for h in sorted([x for x in A_ + B_ if x.el], key=lambda x: -(KE + d20())):
             if not h.el: continue
             ell = [x for x in (B_ if h.oldal == 0 else A_) if x.el]
@@ -115,10 +116,10 @@ def kuzdelem(n_a, n_b, max_kor=40):
                 bon = tul_bonusz(h.te + r - c.ve)
                 sr = elony(sebzes_elony(r))
                 c.used += max(0, sr + SP + bon - SFE)
-                c.vs += 3
+                c.vc += 3
                 if c.used >= EP: c.el = False
             else:
-                c.vf += 1 + k20P(r)        # §13.1 LEZÁRVA: k20P, közös kocka olvasat
+                c.vc += 1 + k20P(r)        # §13.1 LEZÁRVA: k20P, közös kocka olvasat
         if not any(x.el for x in A_): return 'B', kor
         if not any(x.el for x in B_): return 'A', kor
     return 'D', max_kor
@@ -131,8 +132,8 @@ print('\n=== STATISZTIKAI ÁLLÍTÁSOK (%d futás) ===' % N)
 r11 = [kuzdelem(1, 1) for _ in range(N)]
 aw = sum(1 for x in r11 if x[0] == 'A') / N
 h11 = mean(x[1] for x in r11)
-ok = abs(aw - 0.5) < 0.02 and abs(h11 - 3.65) < 0.15
-print(f"  {'✔' if ok else '✘ HIBA'}  B1  1:1 → A győz {aw:.1%} (elvárt 50%), hossz {h11:.2f} kör (elvárt 3,65)")
+ok = abs(aw - 0.5) < 0.02 and abs(h11 - 3.81) < 0.15   # 3,65 → 3,81: a találat VÉ-je is regenerálódik (2026-12-03)
+print(f"  {'✔' if ok else '✘ HIBA'}  B1  1:1 → A győz {aw:.1%} (elvárt 50%), hossz {h11:.2f} kör (elvárt 3,81)")
 fail += not ok
 
 r13 = [kuzdelem(1, 3) for _ in range(N)]

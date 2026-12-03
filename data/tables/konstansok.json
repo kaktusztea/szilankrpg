@@ -1000,6 +1000,22 @@
     "fegyverelőny": 2
   },
   "vé_csökkenés_találatnál": 3,
+  "harc_feloldás": {
+    "fegyverviszony_küszöb": 2,
+    "túldobás_lépcső": 5,
+    "túldobás_SP": 3,
+    "győzelmi_vé": 3,
+    "s4_próba": {
+      "képzettség": "fájdalomtűrés",
+      "tulajdonság": "edzettség",
+      "nehézség": 12,
+      "kudarc_státusz": "eszmélet (3)"
+    },
+    "haldoklás_próba": {
+      "tulajdonság": "edzettség",
+      "nehézség": 5
+    }
+  },
   "fegyver_erő_követelmény_hátrány": -1,
   "skálázható_taktika_max_fok": [
     {

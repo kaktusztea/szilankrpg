@@ -62,10 +62,10 @@ class H:
         p = prof or dict(te=REF_TE, ve=REF_VE, sp=REF_SP, sfe=REF_SFE, ep=REF_EP)
         s.te0, s.ve0, s.sp, s.sfe = p['te'], p['ve'], p['sp'], p['sfe']
         s.ep, s.valos_ep, s.sebz = p['ep'], p['ep'], 0
-        s.used, s.vf, s.vs, s.el = 0, 0, 0, True
+        s.used, s.vc, s.el = 0, 0, True  # egy VÉ-csökkenés számláló: a találat VÉ-je is ideiglenes (KM, 2026-12-03)
         s.oszl = max(1, p['ep'] // 4)
         s.fok, s.kizokkent = (1, False) if lazas else (0, True)
-    ve = property(lambda s: max(0, s.ve0 - s.vf - s.vs))
+    ve = property(lambda s: max(0, s.ve0 - s.vc))
     te = property(lambda s: s.te0 + te_lev(s_kat(s.used, s.oszl), ENYH))
 
 
@@ -75,11 +75,11 @@ def tamad(h, c):
         bon = 3 * ((h.te + r - c.ve) // 5)
         sr = elony(sebzes_elony(r) + h.sebz)
         seb = max(0, sr + h.sp + bon - c.sfe)
-        c.used += seb; c.vs += 3
+        c.used += seb; c.vc += 3
         if c.used >= c.ep: c.el = False
         return seb
     else:
-        c.vf += 1 + k20P(r); return 0
+        c.vc += 1 + k20P(r); return 0
 
 
 def celpont(h, sajat, ellen):
@@ -103,7 +103,7 @@ def kuzdelem(keszlet, fix, cél, sajat_prof, ellen_prof, n_sajat=3, n_ellen=3, m
             laz.te0 = REF_TE + dTE; laz.sp = REF_SP + dSP
             laz.sebz = dSEBZ; laz.ep = laz.valos_ep + vEP
         for h in sajat + ellen:
-            if h.el: h.vf = max(0, h.vf - REGEN)
+            if h.el: h.vc = max(0, h.vc - REGEN)
         for h in sorted([x for x in sajat + ellen if x.el], key=lambda x: -(KE + d20())):
             if not h.el: continue
             s_oldal = sajat if h.oldal == 0 else ellen

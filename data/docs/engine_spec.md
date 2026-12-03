@@ -4500,3 +4500,49 @@ fegyver_ár = ár_alap × alapanyag_ár_szorzó[anyag] × ár_szorzó_idea[idea]
 - `ár_alap = null` (fixed fegyver, nincs ár-modell: Garott, hárítók, Kopják, pajzsok) → ár null
   (a chip nem jelenít árat). Ismeretlen anyag/idea → 1 (trust boundary: localStorage elavult lehet).
 - Az alapanyag ár-szorzók azonosak a páncél alapanyag-szorzóival + a "Fa" alapanyaggal.
+
+---
+
+## §44 Harc-feloldás két fél között (headless sim)
+
+A webapp egy-karakteres lap: a találat eldöntése, a VÉ csökkentés és a seb felvitele az ellenfél lapjára ott kézi.
+A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapot.ts` függvényeiben él; ma a headless sim
+(`sim/harc.ts`, `sim_spec.md`) használja. Konstansok: `konstansok.yaml → harc_feloldás`.
+
+### 44.1 VÉ könyvelés (`véVáltozás`, `véRegeneráció`)
+
+- Egy számláló: `Session.vé_csökkenés`. A találat VÉ csökkenése is ideiglenes, ugyanúgy regenerálódik és pihenéskor eltűnik,
+  mint a többi; az S2-S4 sebesülés-kategória nem okoz VÉ csökkenést (KM pontosítás, 2026-12-03 - l. DEVSTATE md-ellentmondás).
+- Csökkenésnél a „VÉ veszteség duplázódik" szorzó (helyzet / státusz) és a `maxVéCsökk` plafon él - ugyanaz, mint a Harc fül
+  VÉ gombjánál (`useVeCsokkenes`, amely ezt hívja).
+- Regeneráció (md/064_02_09): `vé_csökkenés = MAX(0, vé_csökkenés - r)`. Forrás: fortély `vé_regeneráció` (flat) +
+  `vé_regeneráció_előző_kör` × az előző körben elvesztett (fáradás-) VÉ (Harcos elme 3. fok, Teljes Védekezés feltétellel).
+- Győzelmi szabály: `harc_feloldás.győzelmi_vé` (3) visszanyerés.
+
+### 44.2 Támadás feloldása
+
+1. Támadó: `harcFejlécÉrtékek` (aktív fegyver TÉ / SP / módok), `támadóMód` (mód-delta), `collectDobásInfo` (E/H).
+   Teljes Védekezés → nincs támadás; Fárasztás → a taktika VÉ csökkentése (`taktikaVéCsökkentésÁllapot`), dobás nélkül.
+2. `TÉ + k20 ≥ védő aktuális VÉ` (`harcFejlécÉrtékek(védő).aktívVÉ`) → találat (md/064_02_04).
+3. Elhibázott: `calcVéCsökkentés(fegyverviszony, k20, vé_csökkentés_alap, taktika szorzó, helyzet flat)`; a fegyverviszony a két
+   aktív fegyver fegyverhosszából, `harc_feloldás.fegyverviszony_küszöb` (2) kategóriától (`fegyverviszony`).
+4. Találat: túldobás `FLOOR((tá - vé) / 5) × 3` SP (`túldobásSP`); Sebzésdobás E/H = `sebzésAlapElőny` (k20 16-19/20,
+   másodlagos mód -1) + sebzés-hatások, clamp ±2; SP = k20 + mód SP + `páncélSpDelta` (a védő páncélosztálya:
+   `karakterPáncélosztály`) + túldobás; `végső = MAX(0, SP - MAX(0, SFÉ - Átütés))`.
+5. A védőn: ÉP rubrikák (`applySeb`, jelleg → S/V/Z), `vé_csökkenés_találatnál` (3); haldokló (minden rubrika
+   telve) vagy stabilizált karakter újabb sebtől meghal (md/061_03); automatikus Sérült státusz.
+6. S4-be lépés (és minden további seb S4-ben): `harc_feloldás.s4_próba` képzettségpróba a próba-feloldóval (§37); kudarc →
+   `kudarc_státusz` (Eszmélet (3) Ájulás).
+7. Harcképtelenné vált cél: fortély `bónusz_támadás` (Kaszabolás: max db / kör) soron kívüli támadás; több-támadás levonás
+   (`-3`) akkor is, ha a támadónak 1 támadása van.
+
+### 44.3 Kör (md/063_01, md/064_02_01)
+
+Kör eleje: regeneráció. Kezdeményezés: `KÉ + k20` csökkenő sorrend (egyenlő = egyidejű), `letilt ké_dobás` → utolsó.
+Támadási sor: mindenki 1. támadása KÉ-sorrendben, aztán a 2., ... A harcképtelen harcos sorra kerülő támadása kimarad.
+Haldoklás-próba: `harc_feloldás.haldoklás_próba` Tulajdonságpróba (Edzettség vs 5); a Haldoklás státusz próba-tiltása erre nem
+vonatkozik. ⚠ md/061_03 „Nehézség: 5 (Átlagos)": a Tulajdonságpróba skálán az 5 = Nehéz, az Átlagos = 4 - KM döntés kell.
+
+Nem modellezett (KM / későbbi): Hátulról támadás pajzs-VÉ, Közrefogás fegyverviszony-csökkentés, Lovas harc fegyverhossz,
+lénykategória különbség, Roham lejárata, Teljes Védekezést alkalmazó elszenvedett `1 + k20P` (spec §13.9), Harci láz S4-mentesség,
+Elpusztíthatatlan, bunyó FP, vérzés, gyengébb kéz.

@@ -757,6 +757,20 @@ vé_csökkentés_alap:
 # mindig ennyivel csökken (akkor is, ha a páncél minden SP-t felfogott).
 vé_csökkenés_találatnál: 3
 
+# Harc-feloldás (a headless sim és a jövőbeli ellenfél-nézet közös számítása, engine/harc/talalat.ts).
+harc_feloldás:
+  # harcszimulacio.spec §5.2: Fegyverelőny / Fegyverhátrány ennyi fegyverhossz-kategória különbségtől (alatta Fegyverazonosság).
+  fegyverviszony_küszöb: 2
+  # md/064_02_04 "Többszörös találat": minden teljes `túldobás_lépcső` túldobás után `túldobás_SP` SP, felső limit nélkül.
+  túldobás_lépcső: 5
+  túldobás_SP: 3
+  # md/064_02_09 "Győzelmi szabály": hasonló tudású / erősebb ellenfél legyőzésekor visszanyert VÉ.
+  győzelmi_vé: 3
+  # md/061_04 "S4 kategóriás fájdalomtűrés": S4-be lépéskor (és utána minden sebesüléskor) képzettségpróba; kudarc → ájulás.
+  s4_próba: { képzettség: "fájdalomtűrés", tulajdonság: "edzettség", nehézség: 12, kudarc_státusz: "eszmélet (3)" }
+  # md/061_03 "Haldoklás": Tulajdonságpróba (az md "5 (Átlagos)"-t ír; a Tulajdonságpróba skálán az 5 a "Nehéz"); kudarc → halál.
+  haldoklás_próba: { tulajdonság: "edzettség", nehézség: 5 }
+
 # md/064_02_06_erobonusz_erolimit.md "Fegyverek Erő követelménye": ha a karakter Ereje
 # a fegyver (súly-kategóriájának) erő_követelmény mezője alatt van, Hátrány-N a Támadó dobásra.
 # (fegyverek_v2.json → fegyver.erő_követelmény, l. STUDY.fegyvergenerator_v2 "Erő-követelmény mechanika")

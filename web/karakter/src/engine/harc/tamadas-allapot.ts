@@ -1,0 +1,55 @@
+import type { Karakter, Session } from '../types';
+import type { FegyverExtraDef, Páncélosztály, SebzésjellegPáncélMátrix } from '../data-types';
+import type { ExtraKontextus } from '../extrak-info-calc';
+import type { FegyverResultMód } from './types';
+import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
+import { célPáncélKategória, sebzésElőnyK20ból, sebzésPáncélDelta } from './combat-roll-info';
+
+/**
+ * A Támadó dobás és a Sebzésdobás összerakó számítása - a `TamadoDobasPopup` / `SebzesPopup` és a headless sim
+ * (`sim/harc.ts`) közös része. A dobás-hatások gyűjtése: `collectDobásInfo`; a fejléc-értékek: `harcFejlécÉrtékek`.
+ */
+
+/**
+ * A választott fegyvermód dobás-értékei. A `té` / `sp` az ELSŐDLEGES mód már korrigált (taktika, levonás) értéke;
+ * más módnál a nyers mód-értékek közti delta adódik hozzá, így a korrekciók megmaradnak.
+ */
+export function támadóMód(módok: FegyverResultMód[] | undefined, módIndex: number, té: number, sp: number, átütés?: number) {
+  const elsődleges = módok?.find(m => m.sebzéstípus === 'elsődleges') ?? módok?.[0];
+  const mód = módok?.[módIndex];
+  return {
+    mód,
+    elsődleges,
+    té: té + (mód && elsődleges ? mód.TÉ - elsődleges.TÉ : 0),
+    sp: sp + (mód && elsődleges ? mód.SP - elsődleges.SP : 0),
+    átütés: mód?.Átütés ?? átütés,
+    sebzéstípus: mód?.sebzéstípus ?? 'elsődleges' as const,
+  };
+}
+
+/** A Sebzésdobás alap Előnye a Támadó dobásból: k20 16-19 / 20, és másodlagos sebzéstípusnál Hátrány−1. */
+export function sebzésAlapElőny(téK20: number, sebzéstípus: 'elsődleges' | 'másodlagos'): number {
+  return sebzésElőnyK20ból(téK20) + (sebzéstípus === 'másodlagos' ? -1 : 0);
+}
+
+/**
+ * Az ellenfél páncélosztályától függő SP-delta: (1) sebzésjelleg × páncél mátrix + (2) az aktív `SP`-célú
+ * fegyver-extrák a `cél_páncél` kategóriával kiegészített kontextusban (§42.3 additív rész).
+ */
+export function páncélSpDelta(
+  páncélMátrix: SebzésjellegPáncélMátrix | undefined, jelleg: string | undefined, páncél: Páncélosztály | null,
+  fegyverExtrák: { id: string }[] | undefined, extraDefs: Record<string, FegyverExtraDef> | undefined, extraKontextus: ExtraKontextus | undefined,
+) {
+  const kontextus: ExtraKontextus | undefined = extraKontextus && {
+    ...extraKontextus,
+    célPáncélKategória: páncél ? célPáncélKategória(páncél) : undefined,
+  };
+  const mátrixDelta = páncél && páncélMátrix ? sebzésPáncélDelta(páncélMátrix, jelleg, páncél) : 0;
+  const extraDelta = alkalmazEffektek(0, kontextus ? aktívHatásokCélra(fegyverExtrák, extraDefs, kontextus, 'SP') : []);
+  return { kontextus, mátrixDelta, extraDelta, delta: mátrixDelta + extraDelta };
+}
+
+/** Egy karakter páncélosztálya a mátrixhoz: a viselt páncél struktúrájából, páncél nélkül `csupasz`. */
+export function karakterPáncélosztály(k: Karakter, session: Session, páncélMátrix: SebzésjellegPáncélMátrix): Páncélosztály {
+  return (session.aktív_páncél && k.páncél.alap && páncélMátrix.struktúra_osztály[k.páncél.alap]) || 'csupasz';
+}

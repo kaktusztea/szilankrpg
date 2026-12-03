@@ -76,8 +76,8 @@ class Harcos:
     def __init__(s, base_te, base_ve, sp, sfe, ep, valos_ep, sebz=0):
         s.base_te, s.base_ve, s.sp, s.sfe = base_te, base_ve, sp, sfe
         s.ep, s.valos_ep, s.sebz = ep, valos_ep, sebz
-        s.used, s.vf, s.vs, s.el = 0, 0, 0, True
-    ve = property(lambda s: max(0, s.base_ve - s.vf - s.vs))
+        s.used, s.vc, s.el = 0, 0, True  # egy VÉ-csökkenés számláló: a találat VÉ-je is ideiglenes (KM, 2026-12-03)
+    ve = property(lambda s: max(0, s.base_ve - s.vc))
     te = property(lambda s: s.base_te + te_lev(s_kat(s.used, OSZL), ENYH))
 
 
@@ -87,11 +87,11 @@ def tamad(h, c):
         bon = 3 * ((h.te + r - c.ve) // 5)
         sr = elony(sebzes_elony(r) + h.sebz)
         c.used += max(0, sr + h.sp + bon - c.sfe)
-        c.vs += 3
+        c.vc += 3
         if c.used >= c.ep:
             c.el = False
     else:
-        c.vf += 1 + k20P(r)
+        c.vc += 1 + k20P(r)
 
 
 def kuzdelem(keszlet, fix, cél, max_kor=40):
@@ -110,7 +110,7 @@ def kuzdelem(keszlet, fix, cél, max_kor=40):
         laz.ep = laz.valos_ep + vEP
         for h in (laz, ref):
             if h.el:
-                h.vf = max(0, h.vf - REGEN)
+                h.vc = max(0, h.vc - REGEN)
         for h in sorted([laz, ref], key=lambda x: -(KE + d20())):
             if not h.el:
                 continue

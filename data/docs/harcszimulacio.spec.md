@@ -26,7 +26,7 @@ Egy szimulátornak ezt a 6 lépést kell megvalósítania, ebben a sorrendben:
 
 | Szabály | Miért |
 |---|---|
-| A `VÉ` csökkenést **két külön könyvelésben** tartsd: `vé_fáradás` és `vé_seb` | A regeneráció csak a fáradást adja vissza (§5.4). Egy összevont számláló CSENDBEN hibás eredményt ad. |
+| A `VÉ` csökkenés **egy számláló** (`vé_csökkenés`): a találat `VÉ:-3`-ja is ideiglenes, ugyanúgy regenerálódik | KM pontosítás 2026-12-03 (§5.4); az `S2`-`S4` kategória nem okoz VÉ csökkenést (csak `TÉ` levonást, §5.5) |
 | A `Fegyverelőny/Fegyverhátrány` **páronkénti** állapot, nem harcosonkénti | 1:N felállásban minden támadó–védő párra külön kell számolni (§5.2) |
 | A `TÉ` levonás a sebesülésből **minden támadásra újraszámolandó** | A kategóriaváltás körön belül is megtörténhet |
 | Minden dobás `k20`, kivéve a manőver ellenpróbát (`k10`) és a tulajdonságpróbát (`k6`) | §4 |
@@ -125,8 +125,7 @@ harcos:
   állapot:
     ép_használt: int                      # bejelölt rubrikák száma (ÉP + FP együtt)
     fp_rubrikák: int                      # ezekből mennyi FP
-    vé_fáradás: int                       # REGENERÁLHATÓ VÉ csökkenés
-    vé_seb: int                           # sebből származó, NEM regenerálható
+    vé_csökkenés: int                     # VÉ csökkenés (sikertelen támadás, találat, taktika) - mind regenerálható
     él: bool
     haldoklik: bool
     stabilizált: bool
@@ -442,8 +441,7 @@ VÉ_aktuális(védő) =
             + fogás_VÉ(védő)                          # pajzs / hárító, §3.12
             + helyzet_VÉ(védő)                         # pl. Takarásban +5
             + taktika_VÉ(védő)                         # §7, CLAMP ±10
-            - állapot.vé_fáradás
-            - állapot.vé_seb )
+            - állapot.vé_csökkenés )
 ```
 
 ⚠ A taktikák összesített `VÉ` eltolása **`±10`-re clampelt** (`taktika_vé_eltolás_limit`).
@@ -483,7 +481,7 @@ sikertelen_támadás_VÉ_csökkentés(támadó, védő):
     # Halmozás (2026-10-16): oldalon belül a LEGNAGYOBB szorzó számít (több védő oldali
     # duplázó együtt is csak ×2); a támadó és a védő oldal szorzódik → plafon ×4 (engine_spec §42.3).
 
-    védő.állapot.vé_fáradás += alap                   # ← FÁRADÁS könyvelés
+    védő.állapot.vé_csökkenés += alap
 ```
 
 **Lénykategória skála** (méretkülönbség bónusz): 1 Bögöly · 2 Erdőpille · 3 Goblin/Gnóm ·
@@ -494,7 +492,7 @@ a nagyobb lény javára.
 
 ```
 találat_VÉ_csökkentés(védő):
-    védő.állapot.vé_seb += 3        # ← SEB könyvelés, akkor is ha az SFÉ mindent felfogott
+    védő.állapot.vé_csökkenés += 3  # akkor is, ha az SFÉ mindent felfogott; ugyanúgy regenerálódik, mint a többi
 ```
 
 #### ⚠ NE „javítsd" a 3-at - szándékosan konzervatív
@@ -523,20 +521,20 @@ miatt meredeken), tehát a halálozási ütem gyorsul.
 kör_eleji_regeneráció(harcos):
     r = harcos_elme_fok(harcos)              # 1.fok → 1,  2.fok → 2
     ha 3.fok ÉS folyamatos Teljes Védekezés:
-        r = 2 + (az előző körben elvesztett teljes vé_fáradás)
-    harcos.állapot.vé_fáradás = MAX(0, harcos.állapot.vé_fáradás - r)
-    # a vé_seb SOHA nem regenerálódik harc közben
+        r = 2 + (az előző körben elvesztett teljes VÉ)
+    harcos.állapot.vé_csökkenés = MAX(0, harcos.állapot.vé_csökkenés - r)
+    # nincs külön seb-VÉ: a találatból eredő csökkenés is regenerálódik (KM, 2026-12-03)
 ```
 
 Egyéb VÉ visszanyerés:
 
 | Forrás | Hatás |
 |---|---|
-| **Győzelmi szabály** | Hasonló vagy erősebb ellenfél legyőzésekor `vé_fáradás -= 3` |
+| **Győzelmi szabály** | Hasonló vagy erősebb ellenfél legyőzésekor `vé_csökkenés -= 3` |
 | Harcos elme 1/2/3 | kör elején 1 / 2 / 2+előző kör vesztesége |
-| Élőholt | minden kör elején `vé_fáradás = 0` (a `vé_seb` megmarad) |
+| Élőholt | minden kör elején `vé_csökkenés = 0` |
 | Szörny 2. kategória | ua. mint élőholt |
-| Szörny 3. kategória (pl. vámpír) | `vé_seb` is regenerálódik a regenerált ÉP arányában |
+| Szörny 3. kategória (pl. vámpír) | ua. mint élőholt, és az `ÉP` is regenerálódik |
 | Teljes pihenés (1 kör, fenyegetésmentes) | teljes VÉ visszaáll |
 
 ### 5.5 Sebesülésből származó TÉ levonás
@@ -559,7 +557,7 @@ fordíthatja pozitívba.
 
 | Forrás | Hatás |
 |---|---|
-| `Plusz támadás` taktika | a választás pillanatában `vé_fáradás += 3` |
+| `Plusz támadás` taktika | a választás pillanatában `vé_csökkenés += 3` |
 | `Teljes Védekezés` taktikát alkalmazó **maga szenved el** | `1 + k20P` az ellenfelei minden támadásától, fegyverhossz-viszonytól **függetlenül** (a Fárasztó taktika bónuszuk megmarad) - §13.9 |
 | Sikertelen manőver | ugyanannyi, mint egy sima sikertelen támadás - **akkor is, ha a manővernek nincs Végrehajtás fázisa**, tehát nem volt támadódobás (§13.1) |
 | Sikertelen **Megakasztás** (M fázis, az ellenfél extra támadása) | ❗ **NEM** okoz VÉ csökkentést (explicit kivétel, `md/066_04`) |
@@ -648,7 +646,7 @@ akció_feloldás(támadó, védő, tám_index):
         v = 3                                          # a taktika alapértéke (2026-09-10: 2 → 3)
         HA támadónak van "Fárasztás" fortélya:  v += 1
         HA fegyverviszony(támadó, védő) == "fegyverelőny":  v += 1
-        védő.állapot.vé_fáradás += v
+        védő.állapot.vé_csökkenés += v
         return                                         # NINCS támadódobás, NINCS sebzés
 
     HA "Teljes Védekezés" aktív a támadón:
@@ -698,7 +696,7 @@ akció_feloldás(támadó, védő, tám_index):
         +1 soron kívüli bónusz támadás egy közeli ellenfélre
         támadó.állapot.kaszabolás_használt_körben = true
     HA védő meghalt ÉS hasonló/erősebb volt:
-        támadó.állapot.vé_fáradás = MAX(0, ... - 3)        # Győzelmi szabály
+        támadó.állapot.vé_csökkenés = MAX(0, ... - 3)      # Győzelmi szabály
 ```
 
 #### 6.5.1 Sebzés jelleg és íves bónusz
@@ -964,7 +962,7 @@ kihagyható szabály - ellenőrizd.
 
 | Fortély | Hatás | Szimulációs teendő |
 |---|---|---|
-| **Harcos elme** | 1.fok: kör elején +1 VÉ · 2.fok: +2 VÉ · 3.fok: +2 és az előző körben elvesztett teljes VÉ (folyamatos Teljes Védekezés mellett). Sebből származó VÉ csökkenésre nem hat | §5.4 regeneráció |
+| **Harcos elme** | 1.fok: kör elején +1 VÉ · 2.fok: +2 VÉ · 3.fok: +2 és az előző körben elvesztett teljes VÉ (folyamatos Teljes Védekezés mellett) | §5.4 regeneráció |
 | **Fárasztás** | Fárasztó taktikánál `+1` extra VÉ csökkentés. ❌ Zúzásban. Közelharc harcmodorban csak szintén Közelharcban küzdő ellenfél ellen | §6.5 A) ág |
 | **Kaszabolás** | 1.fok: harcképtelenné tett ellenfél után +1 soron kívüli támadás közeli ellenfélre, max 1×/kör | §6.5 G) ág |
 | **Elpusztíthatatlan** | 1.fok: 1 ÉP · 2.fok: 2 ÉP fordítható FP-vé sebesüléskor | §6.6 |
@@ -1045,7 +1043,7 @@ Hangolási tesztekhez ez a javasolt neutrális beállítás:
 2 db REF-A klón, "Kard, lovag", egyfegyveres, páncél aktív, pajzs nélkül
 → mindkettő: TÉ 47, VÉ 60, SP+11, SFÉ 3, ÉP 40, KÉ 19, 1 támadás/kör
 → Fegyverazonosság (azonos fegyver)  →  sikertelen támadás VÉ csökk = 1 + k20P
-→ Harcos elme 1 aktív  →  kör elején +1 VÉ (csak fáradásból)
+→ Harcos elme 1 aktív  →  kör elején +1 VÉ
 → nincs taktika, nincs harci helyzet, nincs státusz
 ```
 
@@ -1055,10 +1053,10 @@ Ellenőrző jellemzők ehhez a felálláshoz (20 000 futás, ±0,5 % tolerancia)
 |---|---|
 | Találati esély az 1. körben (VÉ 60 vs TÉ 47) | k20 ≥ 13 → **40 %** |
 | Átlagos sebzés találatonként (SFÉ 3, túldobás nélkül) | 10,5 + 11 − 3 ≈ **18,5 ÉP** |
-| 1:1 harc hossza | **≈ 3,65 kör** |
+| 1:1 harc hossza | **≈ 3,8 kör** |
 | 1:1 győzelmi arány | **50 / 50 %** |
 | 1:2 - a magányos győzelmi aránya | **≈ 1 %**, ≈ 2,5 kör |
-| 1:3 - a magányos győzelmi aránya | **≈ 0 %**, ≈ 1,8 kör |
+| 1:3 - a magányos győzelmi aránya | **≈ 0 %**, ≈ 1,7 kör |
 
 ### 11.3 REF-C - "Tank" (hosszú harc kikényszerítése)
 
@@ -1287,7 +1285,7 @@ A12  computeVÉ(base=10, bónusz=0, taktika=-5, csökk=50) == 0    # alsó clamp
 ### Statisztikai (20 000 futás, ±0,5 % / ±0,1 kör)
 
 ```
-B1   REF-B 1:1, mindkettő támad   →  győzelem 50/50 %,  hossz ≈ 3,65 kör
+B1   REF-B 1:1, mindkettő támad   →  győzelem 50/50 %,  hossz ≈ 3,81 kör
 B2   REF-B 1:3, mindenki támad    →  a magányos ≈ 0 %,  hossz ≈ 1,7 kör
 B3   E[sebzés | találat, SFÉ 3, túldobás 0]            ≈ 18,5
 B4   P(találat | VÉ 60, TÉ 47, éh 0)                   == 0,40 pontosan
@@ -1330,6 +1328,7 @@ javítani kell, kérj rá külön döntést.
 
 | Dátum | Változás |
 |---|---|
+| 2026-12-03 | **Egy VÉ-csökkenés számláló** (KM pontosítás): a találat `VÉ:-3`-ja is ideiglenes, ugyanúgy regenerálódik és pihenéskor eltűnik; az `S2`-`S4` nem okoz VÉ csökkenést. A `vé_fáradás` / `vé_seb` kettős könyvelés megszűnt (§0, §2, §5.1, §5.3, §5.4, §5.6, §6.5, §10, §11.2). Az md (`harcos_elme`, `064_02_09`) és a Python szimulátorok (`harcszimulacio_selftest.py`, `harcszimulator.py`) igazítva. Mért hatás: REF-B 1:1 hossz 3,65 → 3,81 kör (B1 elvárás frissítve), 1:2 ≈1 % / 2,5 kör és 1:3 ≈0 % / 1,7 kör változatlan; a fegyvergenerátor tükör-harca 4,81 → 5,02 kör. |
 | 2026-10-26 | **REF-A/REF-B páncél SFÉ 5 → 3.** A tesztkarakter (`data/karakter/test_karakter2.json`) páncél-Ideája 3 → 1 lett (a lánc/sodrony `idea_plusz_minusz: 1` korlátja miatt a 3 érvénytelen volt). Az önteszt a szabályhoz igazodik: A7 SFÉ==3; a REF-B SFÉ-je mostantól a REF-A páncéljából jön (nem beégetett); B1 hossz ≈3,65, B2 hossz ≈1,7, B3 ≈18,5, 1:2 ≈1 % / 2,5 kör (20 000 futásból mérve). Egyúttal a fortély-lookup id-alapú lett (séma v3). |
 | 2026-10-02 | **Ambiguitás-regiszter teljes revalidálás.** A "nyitott" tételek újraellenőrzése a jelenlegi kód/data ellen: a 2 (Fárasztás VÉ data layer), 5 (golden Kard lovag cím), 7 (`1+k20P` jelentése), 8 (fegyver Idea), 10 (MK sorpár) ELAVULT → LEZÁRVA (a v2 fegyvermigráció + a k20P/VÉ-csökkentés szabálydöntés megoldotta, a regiszter nem frissült). 3 javítva (§21.1 Teljes Védekezés +6→+8). **Egyedül a 9. tétel maradt valóban nyitott** (Fegyver/Pajzs + Páncél akadályoztatása státuszok hiányoznak a `statuszok.yaml`-ból). |
 | 2026-10-02 | **Ambiguitás-regiszter 4. tétel LEZÁRVA: pajzs TÉ büntetés.** Az `engine_spec.md` a nem létező `pajzs_TÉ_büntetés` / `pajzs_TÉ_mérséklés` konstansokra hivatkozott; javítva a tényleges `pajzs_hatások[méret][fok]` 2D táblára (szabálykönyv: `pajzshasznalat.md` mátrix, Alapeset -3/-6/-9 ... 3.fok 0/0/0). Érintett engine_spec §-ok: §6, §13, §27, §22.10. Spec-only változás (kód/data már helyes volt). |

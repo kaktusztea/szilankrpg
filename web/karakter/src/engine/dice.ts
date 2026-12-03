@@ -1,5 +1,8 @@
 /** Dice rolling - single source of randomness for combat rolls. */
 
+/** A die source: `sides` faces → integer in [1, sides]. Injectable so the headless sim can seed / force rolls. */
+export type Kocka = (sides: number) => number;
+
 /** Roll a single die with `sides` faces → integer in [1, sides]. */
 export function rollDie(sides: number): number {
   return Math.floor(Math.random() * sides) + 1;
@@ -49,9 +52,9 @@ export function clampEHSzint(szint: number): number {
   return Math.max(EH_SZINT_MIN, Math.min(EH_SZINT_MAX, szint));
 }
 
-export function rollElőnyHátrányDie(szint: number, sides: number): ProbaDobás {
+export function rollElőnyHátrányDie(szint: number, sides: number, kocka: Kocka = rollDie): ProbaDobás {
   const count = Math.abs(szint) + 1;
-  const rolls = Array.from({ length: count }, () => rollDie(sides));
+  const rolls = Array.from({ length: count }, () => kocka(sides));
   const eredmény = szint < 0 ? Math.min(...rolls) : Math.max(...rolls);
   return { rolls, eredmény };
 }

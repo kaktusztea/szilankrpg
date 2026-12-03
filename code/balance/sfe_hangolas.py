@@ -63,12 +63,12 @@ class Harcos:
         s.KÉ, s.Átütés, s.jelleg, s.struktura, s.enyh = KÉ, Átütés, jelleg, struktura, enyh
         s.támadások = támadások
         s.oszl = max(1, ÉP // 4)
-        s.used = 0; s.vf = 0; s.vs = 0; s.el = True
+        s.used = 0; s.vc = 0; s.el = True  # egy VÉ-csökkenés számláló: a találat VÉ-je is ideiglenes (KM, 2026-12-03)
         s.fegyverviszony = fegyverviszony  # +1 fegyverelőny / -1 fegyverhátrány a másik oldalhoz képest
 
     @property
     def ve(s):
-        return max(0, s.VÉ0 - s.vf - s.vs)
+        return max(0, s.VÉ0 - s.vc)
 
     @property
     def s_kat(s):
@@ -100,16 +100,16 @@ def kuzdelem(mk_a, mk_b, helyzet_a=0, helyzet_b=0, max_kor=60):
             jb = jelleg_bonusz(h.jelleg, c.struktura)
             sfe = max(0, c.SFÉ - h.Átütés)
             c.used += max(0, sr + h.SP + bon + jb - sfe)
-            c.vs += 3
+            c.vc += 3
             if c.used >= c.ÉP:
                 c.el = False
         else:
-            c.vf += {1: 2, 0: 1, -1: 0}[h.fegyverviszony] + k20P(r)
+            c.vc += {1: 2, 0: 1, -1: 0}[h.fegyverviszony] + k20P(r)
 
     for kor in range(1, max_kor + 1):
         for h in A_ + B_:
             if h.el:
-                h.vf = max(0, h.vf - 1)  # Harcos elme 1 alapeset regeneráció
+                h.vc = max(0, h.vc - 1)  # Harcos elme 1 alapeset regeneráció
         rend = sorted([x for x in A_ + B_ if x.el], key=lambda x: -(x.KÉ + d20()))
         max_tam = max((x.támadások for x in rend), default=1)
         for i in range(1, max_tam + 1):

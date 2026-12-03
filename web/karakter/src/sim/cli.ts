@@ -1,0 +1,98 @@
+/**
+ * Headless sim CLI - JSON in, JSON out (for tester AIs and scripts). Build: `npm run sim:build` → dist-sim/sim.mjs.
+ *
+ *   node sim.mjs run     <forgatókönyv.json> <lépések.json> [--naplo napló.json]
+ *   node sim.mjs step    <forgatókönyv.json> [--naplo napló.json]   one JSON step per stdin line → one JSON result line;
+ *                                                                   an existing --naplo is replayed first (resume)
+ *   node sim.mjs replay  <forgatókönyv.json> <napló.json>            exit 1 if the current rules give a different result
+ *   node sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [--harcos id]
+ *                                                                   world after N entries; --harcos: that karakter JSON (webapp-importable)
+ * Common: --data <repo data/ folder> (default: next to the bundle, ../../../data).
+ */
+import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { dirname, resolve } from 'path';
+import { fileURLToPath } from 'url';
+import { createInterface } from 'readline';
+import type { GameData } from '../engine/data-loader';
+import { loadGameDataSync } from './load-gamedata';
+import { SimHiba } from './kocka';
+import { forgatókönyvFájl, harcos, type Világ } from './vilag';
+import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
+
+const olvasJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
+const ki = (x: unknown) => process.stdout.write(JSON.stringify(x, null, 2) + '\n');
+
+function opció(args: string[], név: string): string | undefined {
+  const i = args.indexOf(név);
+  if (i < 0) return undefined;
+  const v = args[i + 1];
+  if (v === undefined) throw new SimHiba(`${név}: érték hiányzik`);
+  args.splice(i, 2);
+  return v;
+}
+
+/** Fast-forward a world through a journal (its dice forced). Throws if the current rules disagree. */
+function előreteker(világ: Világ, napló: NaplóBejegyzés[], data: GameData): Világ {
+  for (const b of napló) világ = végrehajt(világ, b.lépés, b.n, data, b.dobások.map(d => d.érték)).világ;
+  return világ;
+}
+
+async function main(argv: string[]): Promise<number> {
+  const args = [...argv];
+  const dataRoot = opció(args, '--data') ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../data');
+  const naplóÚt = opció(args, '--naplo');
+  const lépésN = opció(args, '--lepes');
+  const harcosId = opció(args, '--harcos');
+  const [parancs, fkÚt, másik] = args;
+  if (!parancs || !fkÚt) throw new SimHiba('használat: run | step | replay | allapot <forgatókönyv.json> ... (l. cli.ts fejléc)');
+  const data = loadGameDataSync(dataRoot);
+  const kezdő = forgatókönyvFájl(fkÚt, data);
+
+  switch (parancs) {
+    case 'run': {
+      if (!másik) throw new SimHiba('run: lépések.json kell');
+      const lépések = olvasJson(másik) as Lépés[];
+      if (!Array.isArray(lépések)) throw new SimHiba('lépések.json: tömb kell');
+      const { napló } = futtat(kezdő, lépések, data);
+      if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
+      ki(napló);
+      return 0;
+    }
+    case 'step': {
+      const napló: NaplóBejegyzés[] = naplóÚt && existsSync(naplóÚt) ? olvasJson(naplóÚt) as NaplóBejegyzés[] : [];
+      let világ = előreteker(kezdő, napló, data);
+      for await (const sor of createInterface({ input: process.stdin })) {
+        if (!sor.trim()) continue;
+        try {
+          const r = végrehajt(világ, JSON.parse(sor) as Lépés, napló.length, data);
+          világ = r.világ;
+          napló.push(r.bejegyzés);
+          if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
+          process.stdout.write(JSON.stringify(r.bejegyzés) + '\n');
+        } catch (e) {
+          if (!(e instanceof SimHiba) && !(e instanceof SyntaxError)) throw e;
+          process.stdout.write(JSON.stringify({ hiba: e.message }) + '\n');
+        }
+      }
+      return 0;
+    }
+    case 'replay': {
+      if (!másik) throw new SimHiba('replay: napló.json kell');
+      const eltérések = visszajátszik(kezdő, olvasJson(másik) as NaplóBejegyzés[], data);
+      ki({ rendben: eltérések.length === 0, eltérések });
+      return eltérések.length === 0 ? 0 : 1;
+    }
+    case 'allapot': {
+      const napló = másik ? olvasJson(másik) as NaplóBejegyzés[] : [];
+      const világ = előreteker(kezdő, lépésN === undefined ? napló : napló.slice(0, Number(lépésN)), data);
+      ki(harcosId ? harcos(világ, harcosId).karakter : világ);
+      return 0;
+    }
+    default: throw new SimHiba(`ismeretlen parancs: "${parancs}"`);
+  }
+}
+
+main(process.argv.slice(2)).then(code => { process.exitCode = code; }, (e: unknown) => {
+  process.stderr.write(JSON.stringify({ hiba: e instanceof Error ? e.message : String(e) }) + '\n');
+  process.exitCode = e instanceof SimHiba ? 2 : 3;
+});

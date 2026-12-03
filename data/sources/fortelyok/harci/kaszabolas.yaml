@@ -30,7 +30,8 @@ fokok:
   hatástext:
   - text: "Ha harcképtelenné teszel valakit: +1 soron kívüli bónusz támadás közeli ellenfél ellen."
   - text: "Egy körben legfeljebb 1x alkalmazható."
-  módosítók: ""
+  módosítók:
+  - { cél: "bónusz_támadás", érték: 1, mód: "flat" }
 - fok: 2
   követelménytext:
     - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 8.szint"
@@ -41,4 +42,5 @@ fokok:
   hatástext:
   - text: "Ha harcképtelenné teszel valakit: +1 soron kívüli bónusz támadás közeli ellenfél ellen."
   - text: "Egy körben legfeljebb 2x alkalmazható."
-  módosítók: ""
+  módosítók:
+  - { cél: "bónusz_támadás", érték: 2, mód: "flat" }

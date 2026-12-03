@@ -38,8 +38,9 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/engine/**/*.ts'],
-    ignores: ['src/engine/**/*.test.ts'],
+    // sim/ (headless sim) is built on engine/ only, like engine/ itself.
+    files: ['src/engine/**/*.ts', 'src/sim/**/*.ts'],
+    ignores: ['src/engine/**/*.test.ts', 'src/sim/**/*.test.ts'],
     rules: { 'no-restricted-imports': ['error', engineNoComponents] },
   },
   ...tabBlocks,

@@ -1,0 +1,9 @@
+{
+  "seed": 20261203,
+  "kör": 0,
+  "leírás": "F1 golden: Tulajdonság- és Képzettségpróba minden extrával (összetett, ellenpróba, rejtett célszám, E/H, kiterjesztés, helyzetfüggő, helyettesítés, vállalás, képzetlen, státusz-hatások, érzék, tiltás).",
+  "környezet": {},
+  "harcosok": [
+    { "id": "teszt", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" }
+  ]
+}

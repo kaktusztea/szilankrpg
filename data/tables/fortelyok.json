@@ -3771,7 +3771,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Minden kör elején visszanyersz: 1 VÉ (kivéve ami sebesülésből)."
+          "Minden kör elején visszanyersz: 1 VÉ."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 6.szint"
@@ -3789,13 +3789,19 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "vé_regeneráció",
+            "érték": 1,
+            "mód": "flat"
+          }
+        ],
         "próba_enyhítések": []
       },
       {
         "fok": 2,
         "hatás": [
-          "Minden kör elején visszanyersz: 2 VÉ (kivéve ami sebesülésből)."
+          "Minden kör elején visszanyersz: 2 VÉ."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 9.szint"
@@ -3813,7 +3819,13 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "vé_regeneráció",
+            "érték": 2,
+            "mód": "flat"
+          }
+        ],
         "próba_enyhítések": []
       },
       {
@@ -3837,7 +3849,19 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "vé_regeneráció",
+            "érték": 2,
+            "mód": "flat"
+          },
+          {
+            "cél": "vé_regeneráció_előző_kör",
+            "érték": 1,
+            "mód": "flat",
+            "feltétel": "taktika:teljes_védekezés"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],
@@ -4033,7 +4057,13 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "bónusz_támadás",
+            "érték": 1,
+            "mód": "flat"
+          }
+        ],
         "próba_enyhítések": []
       },
       {
@@ -4058,7 +4088,13 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "bónusz_támadás",
+            "érték": 2,
+            "mód": "flat"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],

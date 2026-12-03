@@ -5,11 +5,8 @@ import type { GameData } from '../engine/data-loader';
 import { képzKulcs } from '../engine/azonosito';
 import { PopupOverlay } from './PopupOverlay';
 import { ProbaDispatcher, type ProbaCél } from './ProbaDispatcher';
-import { buildFortélyFokok } from '../engine/proba/kepzettseg-proba-calc';
 import { getDisplayName } from './tulajdonsagok/helpers';
-import { felszerelésMax, felszerelésTerhelés, felszerelésHátrány } from '../engine/felszereles';
 import './ProbaHub.css';
-import { fortélyBónuszokTulajdonságonként, fortélyBónuszokKépzettségenként, próbaEnyhítésekKépzettségenként } from '../engine/proba/proba-forrasok';
 
 /** Die-type label next to a section header (same look as the Képzettség row roll button). */
 function KockaChip({ kocka }: { kocka: number }) {
@@ -46,23 +43,11 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
     return () => mo.disconnect();
   }, [aktív]);
 
-  // --- Próba-adatok összeállítása (a TulajdonsagokScreen logikájával egyezően) ---
-  const fortélyFokok = useMemo(() => buildFortélyFokok(karakter.fortélyok), [karakter.fortélyok]);
-  const felszHátrány = useMemo(
-    () => felszerelésHátrány(felszerelésTerhelés(karakter, data), felszerelésMax(karakter, data), data),
-    [karakter, data],
-  );
-  const négáltKulcsok = useMemo(() => new Set(karakter.kiterjesztés_negálva ?? []), [karakter.kiterjesztés_negálva]);
+  // The próba context itself is built by the dispatcher (engine/proba/proba-allapot.ts - shared with the headless sim).
   const többszörösNevek = useMemo(
     () => new Set(data.fortelySummaries.filter(d => d.többszörös_típus !== '').map(d => d.id)),
     [data.fortelySummaries],
   );
-
-  const fortélyBónuszByTul = useMemo(() => fortélyBónuszokTulajdonságonként(karakter, data), [karakter, data]);
-
-  const fortélyBónuszByKép = useMemo(() => fortélyBónuszokKépzettségenként(karakter, data), [karakter, data]);
-
-  const próbaEnyhítésekByKép = useMemo(() => próbaEnyhítésekKépzettségenként(karakter.fortélyok, data), [karakter.fortélyok, data]);
 
   // Skill chips: the taken skills; for an NJK (GM mode) also every rollable skill not taken (untrained roll).
   const képzettségChipek = useMemo(() => {
@@ -144,13 +129,7 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
           cél={cél}
           data={data}
           karakter={karakter}
-          fortélyFokok={fortélyFokok}
-          felszHátrány={felszHátrány}
-          négáltKulcsok={négáltKulcsok}
           többszörösNevek={többszörösNevek}
-          fortélyBónuszByTul={fortélyBónuszByTul}
-          fortélyBónuszByKép={fortélyBónuszByKép}
-          próbaEnyhítésekByKép={próbaEnyhítésekByKép}
           onClose={() => { setCél(null); setHubNyitva(false); }}
         />
       )}

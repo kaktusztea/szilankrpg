@@ -44,10 +44,10 @@ class Harcos:
         self.oldal, self.base_te, self.base_ve = oldal, te, ve
         self.sp, self.sfe, self.ep, self.valos_ep = sp, sfe, ep, valos_ep
         self.sebz_elony = sebz_elony
-        self.used, self.vf, self.vs, self.el = 0, 0, 0, True
+        self.used, self.vc, self.el = 0, 0, True  # egy VÉ-csökkenés számláló: a találat VÉ-je is ideiglenes (KM, 2026-12-03)
 
     @property
-    def ve(self): return max(0, self.base_ve - self.vf - self.vs)
+    def ve(self): return max(0, self.base_ve - self.vc)
 
     @property
     def te(self): return self.base_te + te_lev(s_kat(self.used, OSZL), ENYH)
@@ -62,7 +62,7 @@ def kuzdelem(mk_lazas, max_kor=40):
     for _kor in range(1, max_kor + 1):
         for h in A_ + B_:
             if h.el:
-                h.vf = max(0, h.vf - REGEN)
+                h.vc = max(0, h.vc - REGEN)
         for h in sorted([x for x in A_ + B_ if x.el], key=lambda x: -(KE + d20())):
             if not h.el:
                 continue
@@ -75,11 +75,11 @@ def kuzdelem(mk_lazas, max_kor=40):
                 bon = 3 * ((h.te + r - c.ve) // 5)
                 sr = elony(sebzes_elony(r) + h.sebz_elony)
                 c.used += max(0, sr + h.sp + bon - c.sfe)
-                c.vs += 3
+                c.vc += 3
                 if c.used >= c.ep:
                     c.el = False
             else:
-                c.vf += 1 + k20P(r)
+                c.vc += 1 + k20P(r)
         if not lazas.el:
             return 'REF', _kor, lazas
         if not ref.el:

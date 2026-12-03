@@ -95,6 +95,11 @@ export function calcStátuszTulajdonságPróbaEH(
   return calcEH(aktívStátuszok, statuszDefs, esemenyek, { tulajdonság }, érzék);
 }
 
+/** Sum of the toggled-on situational rows (added to the E/H level before clamping). */
+export function szituációsSzint(lista: SzituációsEH[], be: ReadonlySet<string>): number {
+  return lista.reduce((s, x) => s + (be.has(x.kulcs) ? x.érték : 0), 0);
+}
+
 /**
  * A próbát érintő alkategóriás státusz-hatások érzékei (`érintett`) és a választható érzékek (`opciók`: az
  * érintett státuszok összes alkategóriája). Üres `érintett` → nincs érzék-választás a próbán.

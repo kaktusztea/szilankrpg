@@ -30,6 +30,15 @@ események:
   - id: "vé_csökkentés"
     név: "VÉ csökkentés (okozott)"
     csoport: "harci"
+  - id: "vé_regeneráció"
+    név: "VÉ regeneráció kör elején"
+    csoport: "harci"
+  - id: "vé_regeneráció_előző_kör"
+    név: "VÉ regeneráció kör elején: az előző körben elvesztett VÉ arányában (érték = arány)"
+    csoport: "harci"
+  - id: "bónusz_támadás"
+    név: "Soron kívüli bónusz támadás harcképtelenné tett ellenfél után (érték = max db / kör)"
+    csoport: "harci"
 
   # --- Próbák ---
   - id: "tulajdonságpróba"

@@ -15,7 +15,8 @@
     "build:fast": "tsc --noEmit && vite build",
     "build:changed": "vitest run --changed HEAD~1 && tsc --noEmit && vite build",
     "postbuild": "mkdir -p dist/data/tables dist/data/karakter && cp ../../data/tables/*.json dist/data/tables/ && cp ../../data/rules.json dist/data/ && cp ../../data/karakter/*.json dist/data/karakter/",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sim:build": "node scripts/build-sim.mjs"
   },
   "dependencies": {
     "jsqr": "^1.4.0",

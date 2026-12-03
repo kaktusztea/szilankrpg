@@ -57,15 +57,6 @@ export function useProbaDobas({ bázis, ehSzint, kocka, nehézség, összetettDb
   };
 }
 
-/**
- * Used sense for the státusz Hatások (alkategóriás státusz, Érzékvesztés: Látás): `null` = automatic (the first
- * affected sense, follows a Tulajdonság change), `undefined` = switched off by hand.
- */
-export function useVálasztottÉrzék(érintett: string[]) {
-  const [kézi, setÉrzék] = useState<string | undefined | null>(null);
-  return [kézi === null ? érintett[0] : kézi, setÉrzék] as const;
-}
-
 /** On/off set of the situational (`szituációs`) E/H rows - all off by default. */
 export function useKapcsolóHalmaz() {
   const [be, setBe] = useState<ReadonlySet<string>>(new Set());

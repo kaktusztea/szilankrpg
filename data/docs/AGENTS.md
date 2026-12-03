@@ -15,6 +15,7 @@ npm run build    # generate_tables.py + vitest + tsc + eslint (csak hiba) + vite
 npm run lint     # eslint (figyelmeztetésekkel) + knip (nem használt fájl / export / függőség)
 npm run test:gates  # data/gen build-gate-ek pozitív + negatív tesztje (a prebuild is futtatja)
 npm run dev      # localhost:5173
+npm run sim:build   # headless sim CLI → dist-sim/sim.mjs (sim_spec.md)
 ```
 
 Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DEVSTATE) módosításakor NEM.
@@ -54,6 +55,7 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
 ### Rétegek és modulhatárok (ESLint-tel őrizve, `web/karakter/eslint.config.js`)
 - `engine/` = tiszta számítás (React és `components/` import nélkül). Al-mappák: `engine/harc/` (Harc számoló réteg),
   `engine/proba/` (próba-logika), `engine/taktika/` (taktika / helyzet logika).
+- `sim/` = headless szimuláció (Node): csak `engine/`-re épül (ESLint-tel őrizve, mint az `engine/`). Spec: `sim_spec.md`.
 - `components/<fül>/` (`aktiv`, `harc`, `harcertekek`, `tavharc`, `tulajdonsagok`, `misztikus`, `fortelyok`, `hatterek`):
   egy fül UI-ja + a CSAK ahhoz tartozó számítás. Fül nem importál másik fület (és az `overlays/`-t sem).
 - Ami több fülön kell: logika → `engine/`; UI → `components/` gyökér, `components/common/`, `components/dobas/`
@@ -67,6 +69,9 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
   és NEM kézi `toLowerCase()`-összevetés. A nevek kis/nagybetű-függetlenek, az id-k pontosak.
 - Session-szerkesztő komponens propjai: `components/session-props.ts` `SessionProps` (+ `PushUndo` / `SetSession` az `engine/types.ts`-ben),
   nem a mezők újrafelsorolása. A k20 dobás-popupok közös részei: `components/dobas/K20Reszek.tsx`; a próba popupoké: `tulajdonsagok/ProbaReszek.tsx`.
+- **Sim szinkron (hook)**: dobás- / próba- / harc-feloldás szabálylogikája az `engine/`-be kerül, és a popup + a `sim/` is
+  azt hívja (minta: `engine/proba/proba-allapot.ts`) - popupba új szabálylogikát NE írj. Ha a webapp működése változik,
+  a `sim/` lépéseit és a golden naplókat (`src/sim/__golden__/`) is igazítsd; a `golden.test.ts` bukása ezt jelzi.
 - Új kódban játékszabály-entitás (taktika, helyzet, esemény) NEVE / id-je nem kerül kódba viselkedés-kapcsolóként: a data hordozza egy
   mezőben (pl. taktika `támadódobás`, esemény `csoport: próba`), a kód azt olvassa. Régi kivételek: `refactorlog/2026-11-25.md`.
 
@@ -131,5 +136,6 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 | Komponens | `gui_spec.md` + `components/{screen}/` |
 | Fortély/képzettség | `engine_spec.md §16/§25` + `data/sources/fortelyok/` |
 | **Szabály-hangolás / balance / tesztharc** | `harcszimulacio.spec.md` - önhordó harcrendszer spec (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, referencia statblokkok, ambiguitás-regiszter). Önteszt: `python3 code/balance/harcszimulacio_selftest.py` |
+| **Headless teszt / sim** | `sim_spec.md` - forgatókönyv, lépések, napló, CLI, golden naplók |
 | Új feature | Releváns `features/*.md` ha létezik |
 | Refaktor / halott kód / duplikáció | `web/karakter/refactorlog/*.md` (korábbi refaktorok tanulságai + kipróbált detektáló scriptek) |

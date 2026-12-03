@@ -9,6 +9,7 @@
 
 - [Nyitott tételek (áttekintés)](#nyitott-tételek-áttekintés)
 - [Fegyverek: hangolás és utómunka](#fegyverek-hangolás-és-utómunka-) 🚧
+- [Headless sim](#headless-sim-) 🚧
 - [Good to have](#good-to-have-) 💡
 - [Fontos adatmodell összefoglaló](#fontos-adatmodell-összefoglaló)
 - [Szabálykönyv (md/) konvenciók, tanulságok](#szabálykönyv-md-konvenciók-tanulságok)
@@ -17,6 +18,7 @@
 ## Nyitott tételek (áttekintés)
 
 - **Fegyverek: hangolás és utómunka** - paraméter-hangolási javaslat (jóváhagyásra vár), `raw`→`final`, custom fegyver
+- **Headless sim** - F1 (próbák) + F2 (közelharci kör) kész; F3 szituációk (md/150), F4 manőver / távharc / Monte Carlo, hiányzó harci szabályok
 - **Good to have** 💡 - Harc alakzatban (§28), Méreggenerátor (§39), Manőver popup konstansok → `konstansok.yaml`, ellenfél statblokk nézet (nem sürgős)
 
 ---
@@ -88,6 +90,26 @@ Szilánk-specifikus fegyverek (Slan, Mara-sequor, Pugoss, Ramiera, Emrelin, Mene
 - `fegyverek.yaml` módosítás → az `update_fegyvertablazat.yml` workflow (önteszt-kapu + `md_fegyvertablak_sync.py`) újragenerálja a `md/068_0x` táblákat; lokálisan is futtatható.
 - Változik a `data/tables/fegyverek_v2.json` → `npm run build` (vitest is); az érintett fegyverekre épülő golden tesztek frissítendők.
 - A balansz-önteszt regressziós elvárásait (`teszt.elvart`) egyik javaslat sem érinti.
+
+---
+## Headless sim 🚧
+
+Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `engine/` közös szabálylogikája
+(a popupok is azt hívják). Döntéshozó: a teszter AI (`step` mód). Teszter-futások naplói repón kívül.
+
+- [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.3 vége): Hátulról támadás pajzs-VÉ, Közrefogás,
+  Lovas harc fegyverhossz, lénykategória-különbség, Roham lejárata (első oda-vissza csapás), Teljes Védekezést alkalmazó
+  elszenvedett `1 + k20P` (spec §13.9), Harci láz S4-mentesség, Elpusztíthatatlan, bunyó FP, vérzés, gyengébb kéz.
+  Mindegyikhez előbb adat (helyzet / taktika / fortély hatás) kell - ma szöveges vagy KM-döntés.
+- [ ] **md/061_03 Haldoklás nehézsége**: „5 (Átlagos)", de a Tulajdonságpróba skálán 5 = Nehéz, Átlagos = 4. A sim az 5-öt
+  használja (`konstansok.harc_feloldás.haldoklás_próba`) - KM döntés, az md javítandó.
+- [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
+  már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája F4-ben.
+- [ ] **F3 szituációk** (md/150, 47 fájl): forgatókönyv-sablonok + a nehézség-táblák `helyzetfüggő_módosítók` formátumba.
+- [ ] **F4**: manőver, távharc (CÉ, Lövéskitérés), Monte Carlo statisztika, beépített döntési stratégiák, a Python
+  harcszimulátor (`code/fegyvergenerator/harcszimulator.py`) összevetése a TS motorral; opcionális MCP wrapper.
+- [ ] A próba-popup dobás-sorrendje (`useProbaDobas` + Vállalás k6) és a `próbaDobás` ma párhuzamos: a szabály közös
+  (`proba-common`), a kocka-sorrend nem. Ha a popup kockázása változik, a `próbaDobás`-t is igazítsd.
 
 ---
 ## Good to have 💡
@@ -211,6 +233,7 @@ A natív Linux fájlrendszeren (`/repo/github/szilank.code/`) a teljes build ~30
 | `npm run build:changed` | Elérhető, de nem használjuk (git-based teszt szűrés) | ~10s |
 | `npm run test` | Csak tesztek futtatása (build nélkül) | ~5s |
 | `npm run test:changed` | Elérhető, de nem használjuk | ~2s |
+| `npm run sim:build` | Headless sim CLI bundle → `dist-sim/sim.mjs` (`sim_spec.md`; vite API, a projekt vite.config nélkül) | ~3s |
 | `npm run generate` | YAML→JSON generálás (skip ha nincs változás) | ~0.5s / ~3s |
 
 Inkrementális működés:

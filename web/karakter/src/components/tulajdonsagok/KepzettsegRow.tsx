@@ -1,6 +1,7 @@
 import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
 import { képzKulcs } from '../../engine/azonosito';
+import { próbaMódosítóTáblák } from '../../engine/proba/proba-allapot';
 import type { KepzettsegRowProps } from './types';
 import { KepzettsegDetails } from '../KepzettsegDetails';
 import { GridPickerPopup } from './popups';
@@ -71,8 +72,7 @@ export function KepzettsegRow({
           aktívStátuszok={aktívStátuszok}
           statuszDefs={statuszDefs}
           esemenyek={esemenyek}
-          módosítóTáblák={[...(def.helyzetfüggő_módosítók || []),
-            ...(fortélyBónuszok?.length ? [{ kategória: 'Fortélyok', mód: 'multi' as const, sorok: fortélyBónuszok }] : [])]}
+          módosítóTáblák={próbaMódosítóTáblák(def, fortélyBónuszok)}
           próbaEnyhítések={próbaEnyhítések}
           dobásKomment={def.dobás_komment || []}
           felszEH={felszEH}

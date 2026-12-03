@@ -1,0 +1,68 @@
+import { describe, it, expect } from 'vitest';
+import { readdirSync, readFileSync } from 'fs';
+import { resolve } from 'path';
+import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { forgatókönyvFájl, kezdőVilág } from './vilag';
+import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
+import { SimHiba } from './kocka';
+
+/**
+ * Golden journals (__golden__/<név>.naplo.json): the current rules must give the same result for every step.
+ * A failure means the webapp's behaviour changed: check it, then regenerate (`node dist-sim/sim.mjs run
+ * <forgatókönyv> <lépések> --naplo <napló>`, see data/docs/sim_spec.md).
+ */
+const data = loadGameDataSync();
+const DIR = resolve(__dirname, '__golden__');
+const nevek = readdirSync(DIR).filter(f => f.endsWith('.naplo.json')).map(f => f.replace('.naplo.json', ''));
+
+describe('sim golden naplók', () => {
+  it('van legalább egy', () => expect(nevek.length).toBeGreaterThan(0));
+  for (const név of nevek) {
+    it(név, () => {
+      const kezdő = forgatókönyvFájl(resolve(DIR, `${név}.forgatokonyv.json`), data);
+      const napló = JSON.parse(readFileSync(resolve(DIR, `${név}.naplo.json`), 'utf-8')) as NaplóBejegyzés[];
+      expect(visszajátszik(kezdő, napló, data)).toEqual([]);
+      // The steps file is the source of the journal: running it again gives the same journal (seeded dice).
+      const lépések = JSON.parse(readFileSync(resolve(DIR, `${név}.lepesek.json`), 'utf-8')) as Lépés[];
+      expect(futtat(kezdő, lépések, data).napló).toEqual(napló);
+    });
+  }
+});
+
+describe('sim bemenet-ellenőrzés', () => {
+  const világ = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: data.testKarakter }] }, data);
+  const hiba = (l: unknown, kényszer?: number[]) => () => végrehajt(világ, l as Lépés, 0, data, kényszer);
+
+  it('elgépelt mező', () => expect(hiba({ lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő', nehézság: 8 })).toThrow(SimHiba));
+  it('ismeretlen lépés / harcos / tulajdonság / képzettség', () => {
+    expect(hiba({ lépés: 'repül' })).toThrow(SimHiba);
+    expect(hiba({ lépés: 'tulajdonságpróba', ki: 'b', tulajdonság: 'erő', nehézség: 8 })).toThrow(SimHiba);
+    expect(hiba({ lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'szépség', nehézség: 8 })).toThrow(SimHiba);
+    expect(hiba({ lépés: 'képzettségpróba', ki: 'a', képzettség: 'nincs_ilyen', tulajdonság: 'erő', nehézség: 8 })).toThrow(SimHiba);
+  });
+  it('célszám és ellenpróba: pontosan egy', () => {
+    expect(hiba({ lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő' })).toThrow(SimHiba);
+    expect(hiba({ lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő', nehézség: 8, ellenpróba: true })).toThrow(SimHiba);
+  });
+  it('kényszerített dobás a kocka tartományán kívül', () => {
+    expect(hiba({ lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő', nehézség: 8 }, [7])).toThrow(SimHiba);
+  });
+  it('automatikus státusz: betöltéskor felkerül, kézi törlés megmarad, forrás-változásra újra', () => {
+    // test_karakter2: metal armour → Akadály → Fizikai (1), like the app's useAkadalyStatusz.
+    expect(világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');
+    const kézi = végrehajt(világ, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_státuszok', érték: [] }, 0, data);
+    expect(kézi.világ.harcosok[0].karakter.session.aktív_státuszok).toEqual([]);
+    // Akadály off (not travelling, md/010_03_07) → source 0, then on again → re-applied.
+    const felsz = data.testKarakter.felszerelés;
+    const nyugton = végrehajt(kézi.világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: { ...felsz, úton: false } }, 1, data);
+    const vissza = végrehajt(nyugton.világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: felsz }, 2, data);
+    expect(vissza.világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');
+    expect(vissza.bejegyzés.változás.at(-1)?.ok).toBe('auto: fizikai');
+  });
+  it('beállít: csak létező mező', () => {
+    expect(hiba({ lépés: 'beállít', ki: 'a', mező: 'session.nincs', érték: 1 })).toThrow(SimHiba);
+    const r = végrehajt(világ, { lépés: 'beállít', ki: 'a', mező: 'tulajdonságok.erő', érték: 5 }, 0, data);
+    expect(r.világ.harcosok[0].karakter.tulajdonságok.erő).toBe(5);
+    expect(világ.harcosok[0].karakter.tulajdonságok.erő).toBe(data.testKarakter.tulajdonságok.erő); // input not mutated
+  });
+});

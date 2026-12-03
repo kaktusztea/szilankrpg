@@ -8,11 +8,11 @@ import { ManualDicePicker } from './ManualDicePicker';
 import { rollElőnyHátrányK20, kockaBontás, type ProbaDobás, clampEHSzint } from '../../engine/dice';
 import { MegjegyzesLista, BontasNyil, kéziDobás } from './K20Reszek';
 import type { DobásHatás, DobásMegjegyzés, SpBónusz } from '../../engine/harc/combat-roll-info';
-import { netElőnySzint, sebzésPáncélDelta, célPáncélKategória, sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
+import { netElőnySzint, sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
+import { páncélSpDelta } from '../../engine/harc/tamadas-allapot';
 import type { Páncélosztály, SebzésjellegPáncélMátrix, FegyverExtraDef } from '../../engine/data-types';
 import { ExtrakInfo } from './ExtrakInfo';
 import type { ExtraKontextus } from '../../engine/extrak-info-calc';
-import { aktívHatásokCélra, alkalmazEffektek } from '../../engine/extrak-effekt';
 import { SP_NINCS } from '../../engine/data-types';
 import './dobas.css';
 
@@ -103,19 +103,12 @@ export function SebzesPopup({ sp, defaultElőny, téK20, sebzéstípus, jelleg, 
 
   // Az „Extrák" gomb + effekt-motor kontextusa a választott ellenfél-páncél kategóriájával
   // kiegészítve (a cél_páncél feltételes extrák - pl. panceltalant/kopjas_roham - így teljesülnek).
-  const extraKontextusPáncéllal: ExtraKontextus | undefined = extraKontextus && {
-    ...extraKontextus,
-    célPáncélKategória: páncél ? célPáncélKategória(páncél) : undefined,
-  };
 
   // Ellenfél-páncéltól függő SP-delta: (1) sebzésjelleg×páncél mátrix + (2) az aktív SP-célú extrák
   // (§42.3 additív rész) - a teljes korreláció (ellenfél páncél) ismeretében, l. extrak-effekt.ts.
-  const mátrixDelta = páncél && páncélMátrix ? sebzésPáncélDelta(páncélMátrix, jelleg, páncél) : 0;
-  const spHatások = extraKontextusPáncéllal
-    ? aktívHatásokCélra(fegyverExtrák, extraDefs, extraKontextusPáncéllal, 'SP')
-    : [];
-  const extraDelta = alkalmazEffektek(0, spHatások);
-  const páncélDelta = mátrixDelta + extraDelta;
+  // Shared with the headless sim: engine/harc/tamadas-allapot.ts.
+  const { kontextus: extraKontextusPáncéllal, delta: páncélDelta } =
+    páncélSpDelta(páncélMátrix, jelleg, páncél, fegyverExtrák, extraDefs, extraKontextus);
   const effektívSp = sp + páncélDelta;
   // A páncélválasztó kötelező (STUDY 3g): amíg jelen van a mátrix, de nincs választva
   // páncélosztály, a dobás blokkolva (rossz SP-eredményt adna a mátrix-lookup nélkül).

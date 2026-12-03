@@ -291,8 +291,7 @@ class Harcos:
         sz = profil_szarmaztatott(self.profil, self.mod)
         self.szarmaztatott = sz
         self.ep_hasznalt = 0
-        self.ve_faradas = 0
-        self.ve_seb = 0
+        self.ve_csokkenes = 0     # egy számláló: a találat VÉ csökkenése is ideiglenes (KM, 2026-12-03)
         self.el = True
         self.roham_elhasznalt = False
 
@@ -364,7 +363,7 @@ class Harcos:
         tm = self.taktika_mod()
         hh = self.helyzet_hatas("VÉ")   # pl. Takarásban → VÉ +5, Láthatatlan → VÉ +5/+10 (flat)
         ve = self.szarmaztatott["VE"] + tm.get("ve", 0) + hh.get("flat", 0)
-        ve -= self.ve_faradas + self.ve_seb
+        ve -= self.ve_csokkenes
         if self.helyzet == "belharci_helyzet":
             if self.belharc_fegyver_tiltva():
                 ve = 0
@@ -380,7 +379,7 @@ class Harcos:
         return max(1, n)
 
     def kor_eleji_regeneracio(self, regen=1):
-        self.ve_faradas = max(0, self.ve_faradas - regen)
+        self.ve_csokkenes = max(0, self.ve_csokkenes - regen)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -420,11 +419,11 @@ def sikertelen_tamadas_ve_csokkentes(tamado: Harcos, vedo: Harcos, te_k20):
         if not tamado.roham_elhasznalt:
             tamado.roham_elhasznalt = True
 
-    vedo.ve_faradas += alap
+    vedo.ve_csokkenes += alap
 
 
 def talalat_ve_csokkentes(vedo: Harcos):
-    vedo.ve_seb += 3
+    vedo.ve_csokkenes += 3
 
 
 def jelleg_bonusz(mod: FegyverMod, pancel_oszaly):
@@ -439,7 +438,7 @@ def akcio_feloldas(tamado: Harcos, vedo: Harcos, pancel_oszaly, tobbszoros_tamad
             v += 1
         # Helyzet VÉ-csökkentés (pl. Meglepetés +2) - ugyanaz a hatás, mint a normál támadásnál.
         v += tamado.helyzet_hatas("vé_csökkentés").get("flat", 0)
-        vedo.ve_faradas += v
+        vedo.ve_csokkenes += v
         return "fárasztás", 0
 
     if tamado.taktika in NEM_TAMAD_TAKTIKAK:

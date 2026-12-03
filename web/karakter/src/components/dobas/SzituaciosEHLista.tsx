@@ -26,7 +26,3 @@ export function SzituaciosEHLista({ lista, be, onVált }: {
   );
 }
 
-/** Sum of the toggled-on situational rows (added to the E/H level before clamping). */
-export function szituációsSzint(lista: SzituációsEH[], be: ReadonlySet<string>): number {
-  return lista.reduce((s, x) => s + (be.has(x.kulcs) ? x.érték : 0), 0);
-}
