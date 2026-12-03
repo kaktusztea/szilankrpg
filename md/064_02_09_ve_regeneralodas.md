@@ -34,12 +34,9 @@ Lásd a fortély leírását.
 ```
 Élőholt VÉ visszaáll
 minden kör elején
-
-(kivéve ÉP okozta VÉ
-csökkenések)
 ```
 
-Mivel nem fáradnak szellemileg, legfeljebb ideiglenes hátrányba kerülnek, ezért az élőholtak `VÉ`-je **minden** kör elején visszaáll eredeti értékére, kivéve azok a `VÉ` csökkenések, amelyek `ÉP` sebből adódtak.
+Mivel nem fáradnak szellemileg, legfeljebb ideiglenes hátrányba kerülnek, ezért az élőholtak `VÉ`-je **minden** kör elején visszaáll eredeti értékére.
 
 ---
 
@@ -50,8 +47,8 @@ A fenti kreatúrák közül több is képes harc közben `Védő Értékének` r
 Ezt az alábbi kategóriákra bontottuk:
 
 - `1.` [Harcos elme](fortelyok.harci/harcos_elme.md) fortély valamelyik fokával azonos hatás
-- `2.` Teljes VÉ regeneráció: minden kör elején visszaáll a teljes `VÉ`, kivéve az `ÉP` sebből kapott `VÉ` levonás
-- `3.` `ÉP` is regenerálódik (pl. vámpír). Ekkor a `2.` ponton túl az `ÉP`-ből kapott `VÉ` levonást is visszakapja minden kör elején. Nyilván csak annyi `ÉP` után, amennyi regenerálódott.
+- `2.` Teljes VÉ regeneráció: minden kör elején visszaáll a teljes `VÉ`.
+- `3.` `ÉP` is regenerálódik (pl. vámpír). Nyilván csak annyi `ÉP` után, amennyi regenerálódott.
 - `4.` Életerő regeneráló varázslatok, zónák. Például Nekromancia varázslat zóna, ahol az élőholtak folyamatosan regenerálódnak (`ÉP` és `VÉ`) valamilyen mértékben.
 
 ---

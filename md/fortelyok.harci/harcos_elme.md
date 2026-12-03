@@ -12,7 +12,6 @@ A harc ritmusát fenntartva, elméd erejének hála kevésbé merít ki a harc s
 
 ```
 Visszanyersz: 1 VÉ
-  Kivéve ami sebesülésből
 ```
 
 <br />
@@ -27,7 +26,6 @@ Visszanyersz: 1 VÉ
 
 ```
 Visszanyersz: 2 VÉ
-  Kivéve ami sebesülésből
 ```
 
 ---
