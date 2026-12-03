@@ -2,7 +2,7 @@ import { Ikon } from '../common/Ikon';
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import type { HarcBaseProps } from './types';
 import type { SebzésRubrika } from '../../engine/types';
-import { harcFejlécÉrtékek } from '../../engine/harc/harc-fejlec-calc';
+import { harcFejlécÉrtékek, fortélyCélérték } from '../../engine/harc/harc-fejlec-calc';
 import { useHint } from '../../hooks/useHint';
 import { HarcHeader } from './HarcHeader';
 import { HarcFegyverTable } from './HarcFegyverTable';
@@ -53,7 +53,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
   const [sebCount, setSebCount] = useState(0);
 
   // Fejléc-harcértékek: közös számítás (az NJK switcher is ezt mutatja) - harc-fejlec-calc.ts
-  const { hc, téLevonás, ctx, aktívTÉ, aktívVÉ, aktívSP } = harcFejlécÉrtékek(data, karakter, session, sebCount);
+  const { hc, téLevonás, aktívTÉ, aktívVÉ, aktívSP, sebző } = harcFejlécÉrtékek(data, karakter, session, sebCount);
   const { hint, showHint } = useHint();
 
   const { véFlash, changeVé, véSzorzóInfo, setVéSzorzóInfo } = useVéCsökkenés(session, setSession, pushUndo, hc.véVeszSzorzó, hc.maxVéCsökk);
@@ -125,8 +125,8 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
   }, [onNavigate]);
 
   const hasFt = karakter.képzettségek.some(kp => kp.id === FÁJDALOMTŰRÉS_ID);
-  // A kézben lévő fegyver definíciója (Támadó / Manőver popup: extrák + dobás-hatások); a dobás-info csak nyitott popupnál számol.
-  const aktívFegyverDef = ctx ? lookupFegyver(data.fegyverek, ctx.result.fegyver_név) : undefined;
+  // A kézben lévő (a sebzést adó) fegyver definíciója (Támadó / Manőver popup: extrák + dobás-hatások); Gyengébb kéz → bal kéz.
+  const aktívFegyverDef = sebző ? lookupFegyver(data.fegyverek, sebző.fegyver_név) : undefined;
   const dobásInfo = () => collectDobásInfo(session, karakter, data, aktívFegyverDef, hc.feltételTeljesül);
 
   return (
@@ -193,6 +193,8 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           onNavigate={hasFt ? handleNavigateToFt : undefined}
           sebzések={session.sebzések}
           onSebzésekChange={handleSebzésekChange}
+          fpCsere={fortélyCélérték(data, karakter, 'seb_fp_csere', session)}
+          fpCsereMin={data.konstansok.harc_feloldás.elpusztíthatatlan_min_seb}
           gameMode={gameMode}
         />
       </div>
@@ -237,9 +239,9 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
         <TamadoDobasPopup
           té={aktívTÉ}
           sp={aktívSP ?? 0}
-          átütés={ctx?.result.Átütés ?? 0}
-          módok={ctx?.result.módok}
-          fegyverNév={ctx?.result.fegyver_név}
+          átütés={sebző?.Átütés ?? 0}
+          módok={sebző?.módok}
+          fegyverNév={sebző?.fegyver_név}
           páncélMátrix={data.sebzésjellegPáncélMátrix}
           fegyverExtrák={aktívFegyverDef?.extrák}
           extraDefs={data.fegyverExtrák}

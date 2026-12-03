@@ -1,0 +1,18 @@
+{
+  "seed": 20261205,
+  "kör": 0,
+  "leírás": "F2 golden: szabályok a pár között - automatikus Fegyverelőny, Közrefogás, Fárasztás Fegyverelőnyben, Hátulról támadás (pajzs-VÉ), Teljes Védekezés elszenvedett VÉ, Gyengébb kéz (bal kéz sebez), lénykategória-különbség, bunyó (Puszta kéz FP), kézi seb (SFÉ, Elpusztíthatatlan), Roham lejárata.",
+  "környezet": {},
+  "harcosok": [
+    {
+      "id": "a",
+      "oldal": 0,
+      "karakter": "../../../../../data/karakter/test_karakter2.json"
+    },
+    {
+      "id": "b",
+      "oldal": 1,
+      "karakter": "../../../../../data/karakter/test_karakter3.json"
+    }
+  ]
+}

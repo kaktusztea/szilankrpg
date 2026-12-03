@@ -4543,6 +4543,19 @@ Támadási sor: mindenki 1. támadása KÉ-sorrendben, aztán a 2., ... A harck�
 Haldoklás-próba: `harc_feloldás.haldoklás_próba` Tulajdonságpróba (Edzettség vs 5); a Haldoklás státusz próba-tiltása erre nem
 vonatkozik. ⚠ md/061_03 „Nehézség: 5 (Átlagos)": a Tulajdonságpróba skálán az 5 = Nehéz, az Átlagos = 4 - KM döntés kell.
 
-Nem modellezett (KM / későbbi): Hátulról támadás pajzs-VÉ, Közrefogás fegyverviszony-csökkentés, Lovas harc fegyverhossz,
-lénykategória különbség, Roham lejárata, Teljes Védekezést alkalmazó elszenvedett `1 + k20P` (spec §13.9), Harci láz S4-mentesség,
-Elpusztíthatatlan, bunyó FP, vérzés, gyengébb kéz.
+### 44.4 Pár-szabályok (adatból)
+
+| Szabály | Adat | Hatás a feloldásban |
+|---|---|---|
+| Fegyverelőny / Fegyverhátrány | a két fegyverhossz + fortély `fegyverhossz` (Lovas / Léglovas harc +2, a helyzetben) | a pár helyzete a támadás idejére (session nélkül) - pl. Fárasztás +1 |
+| Közrefogás (a védőn) | helyzet `letilt ellenfél_fegyverelőny` | a támadó Fegyverelőnye → Fegyverazonosság |
+| Hátulról támadás | helyzet `letilt ellenfél_pajzs_vé` | a védő VÉ-jéből a pajzs / hárító bónusz (`veBónusz`) kiesik |
+| Teljes Védekezés (a védőn) | taktika `override elszenvedett_vé_csökkentés_alap` (1) | elhibázott támadás VÉ csökkentése `1 + k20P`, fegyverviszonytól függetlenül |
+| Lények méret különbsége | faj `méret_kategória` (1-7; `faj_meret.json`), alap `harc_feloldás.alap_méret_kategória` | elhibázott támadásnál +1 / kategória a nagyobbnak, a helyzet-bónuszokkal együtt max +3 |
+| Gyengébb kéz | helyzet `letilt ügyesebb_kéz_sebzés` | kétkezesben a bal kéz fegyvere sebez (`harcFejlécÉrtékek().sebző`) - app és sim |
+| Elpusztíthatatlan | fortély `seb_fp_csere` (1 / 2) | ≥ 3 ÉP-s sebnél N ÉP FP-ként (`applySebFpCserével`) - app és sim |
+| Bunyó | `harc_feloldás.bunyó` (fegyverek, `fp_ép_arány` 5) | FP sebzés, sebzésenként minden 5. FP 1 valós ÉP |
+| Roham / Öngyilkos roham | taktika `lejárat: első_csere` | a támadó első csapása megnyitja, a cél visszacsapása (vagy a kör vége) lezárja: a taktika lekerül |
+
+Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), Öngyilkos roham
+„1x / küzdelem", élőholt / szörny VÉ- és ÉP-regeneráció, vérzés ütemezése (KM; kézi `seb` lépéssel).

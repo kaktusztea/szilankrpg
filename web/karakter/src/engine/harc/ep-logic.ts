@@ -45,6 +45,16 @@ export function applySeb(rubrikák: Rubrika[], típus: SebTípus, érték: numbe
   return result;
 }
 
+/**
+ * Sebesülés Elpusztíthatatlan fortéllyal (md/fortelyok.harci/elpusztithatatlan): legfeljebb `fpCsere` ÉP FP-vé alakul,
+ * ha a seb legalább `minSeb` ÉP. A valós rész előbb kerül fel (az az FP-ket írja felül), az FP utána.
+ */
+export function applySebFpCserével(rubrikák: Rubrika[], típus: SebTípus, érték: number, fpCsere: number, minSeb: number): { rubrikák: Rubrika[]; csere: number } {
+  const csere = típus !== 'FP' && érték >= minSeb ? Math.min(Math.max(0, fpCsere), érték) : 0;
+  const valós = applySeb(rubrikák, típus, érték - csere);
+  return { rubrikák: csere ? applySeb(valós, 'FP', csere) : valós, csere };
+}
+
 export function applyGyógy(rubrikák: Rubrika[], típusSzűrő: 'FP' | 'ÉP', érték: number): Rubrika[] {
   const result = [...rubrikák];
   let maradék = érték;

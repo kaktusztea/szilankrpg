@@ -2,13 +2,13 @@ import type { GameData } from '../engine/data-loader';
 import type { Karakter, Session } from '../engine/types';
 import { SP_NINCS } from '../engine/data-types';
 import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice';
-import { lookupFegyver } from '../engine/lookup';
-import { gyűjtFortélyEffektek, értékCélra } from '../engine/effekt';
+import { helyzetDefId, lookupFegyver, taktikaDef } from '../engine/lookup';
+import { gyűjtHelyzetEffektek, gyűjtTaktikaEffektek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
-import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { harcFejlécÉrtékek, fortélyCélérték } from '../engine/harc/harc-fejlec-calc';
 import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint } from '../engine/harc/combat-roll-info';
-import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot } from '../engine/harc/ve-csokkentes-calc';
-import { applySeb, buildRubrikák, toSebzések } from '../engine/harc/ep-logic';
+import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
+import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
 import { aktuálisSFÉ, fegyverviszony, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
@@ -45,26 +45,31 @@ export interface TámadásLépés {
   /** Static bonus on the Támadó dobás / on the damage. */
   kézi?: number;
   sebzésKézi?: number;
+  /** Elpusztíthatatlan fortély ÉP → FP átalakítás a célon (alap: igen; false = nem élnek vele). */
+  elpusztíthatatlan?: boolean;
   dobások?: number[];
 }
+/** Kézi seb: vérzés, zuhanás, égés, mágia (md/064_02_08) - `sfé`: a viselt páncél SFÉ-je levonódik. */
+export interface SebLépés { lépés: 'seb'; ki: string; érték: number; típus: SebTípus; sfé?: boolean; elpusztíthatatlan?: boolean; dobások?: number[] }
 export interface PasszLépés { lépés: 'passz'; ki: string }
 export interface GyőzelmiLépés { lépés: 'győzelmi_szabály'; ki: string }
 export interface HaldoklásPróbaLépés { lépés: 'haldoklás_próba'; ki: string; dobások?: number[] }
 export interface StabilizálLépés { lépés: 'stabilizál'; ki: string }
 
-export type HarcLépés = KörElejeLépés | KezdeményezésLépés | TámadásLépés | PasszLépés | GyőzelmiLépés | HaldoklásPróbaLépés | StabilizálLépés;
+export type HarcLépés = KörElejeLépés | KezdeményezésLépés | TámadásLépés | SebLépés | PasszLépés | GyőzelmiLépés | HaldoklásPróbaLépés | StabilizálLépés;
 
 export const HARC_KULCSOK: Record<HarcLépés['lépés'], string[]> = {
   kör_eleje: ['lépés'],
   kezdeményezés: ['lépés', 'résztvevők', 'eh', 'kézi', 'dobások'],
-  támadás: ['lépés', 'ki', 'cél', 'mód', 'eh', 'sebzésEh', 'kézi', 'sebzésKézi', 'dobások'],
+  támadás: ['lépés', 'ki', 'cél', 'mód', 'eh', 'sebzésEh', 'kézi', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
+  seb: ['lépés', 'ki', 'érték', 'típus', 'sfé', 'elpusztíthatatlan', 'dobások'],
   passz: ['lépés', 'ki'],
   győzelmi_szabály: ['lépés', 'ki'],
   haldoklás_próba: ['lépés', 'ki', 'dobások'],
   stabilizál: ['lépés', 'ki'],
 };
 
-const ÜRES_HARC: HarcÁllapot = { sorrend: [], sor: [], bónuszHasznált: {}, körVeszteség: {}, előzőKörVeszteség: {} };
+const ÜRES_HARC: HarcÁllapot = { sorrend: [], sor: [], bónuszHasznált: {}, körVeszteség: {}, előzőKörVeszteség: {}, csere: {} };
 
 function cserél(v: Világ, id: string, f: (h: Harcos) => Harcos): Világ {
   return { ...v, harcosok: v.harcosok.map(h => (h.id === id ? f(h) : h)) };
@@ -84,10 +89,6 @@ function harcképtelen(h: Harcos, data: GameData): boolean {
   return harcképtelenForrások(h.karakter.session, h.karakter, data, hc.feltételTeljesül).length > 0;
 }
 
-function fortélyÉrték(k: Karakter, data: GameData, cél: string): number {
-  const hc = harcFejlécÉrtékek(data, k).hc;
-  return értékCélra(gyűjtFortélyEffektek(k, k.session, data, hc.extraKontextus.aktívFeltételek, hc.feltételTeljesül), cél);
-}
 
 // ---------------------------------------------------------------- kör eleje, kezdeményezés
 
@@ -98,7 +99,7 @@ export function körEleje(v: Világ, data: GameData) {
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
-    const r = fortélyÉrték(h.karakter, data, 'vé_regeneráció') + fortélyÉrték(h.karakter, data, 'vé_regeneráció_előző_kör') * (előző[h.id] ?? 0);
+    const r = fortélyCélérték(data, h.karakter, 'vé_regeneráció') + fortélyCélérték(data, h.karakter, 'vé_regeneráció_előző_kör') * (előző[h.id] ?? 0);
     if (r <= 0) continue;
     const { session, visszanyert } = véRegeneráció(h.karakter.session, r);
     if (visszanyert) { regeneráció[h.id] = visszanyert; új = cserél(új, h.id, x => sessionCsere(x, session)); }
@@ -164,31 +165,40 @@ export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka:
   if (harcképtelen(t, data)) throw new SimHiba(`${l.ki} harcképtelen (passz)`);
   const { tétel, maradék, kimaradt } = sorbólKövetkező(v, l.ki, data);
   let világ: Világ = v.harc ? { ...v, harc: { ...v.harc, sor: maradék } } : v;
+  const kf = data.konstansok.harc_feloldás;
 
-  const tk = t.karakter;
+  // Fegyverviszony a pár között (md/064_02_03, harcszimulacio.spec §5.2): fegyverhossz + fortély (Lovas harc: +2);
+  // a védő Közrefogás helyzete (`letilt ellenfél_fegyverelőny`) a támadó Fegyverelőnyét semlegesíti.
+  const t0 = harcFejlécÉrtékek(data, t.karakter);
+  const c0 = harcFejlécÉrtékek(data, c.karakter);
+  if (!t0.ctx) throw new SimHiba(`${l.ki}: nincs aktív fegyver`);
+  if (!c0.ctx) throw new SimHiba(`${l.cél}: a VÉ nem számolható (nincs aktív fegyver)`);
+  let fv = fegyverviszony(fegyverhossz(t0), fegyverhossz(c0), kf.fegyverviszony_küszöb);
+  const közrefogva = helyzetLetilt(c.karakter.session, data, 'ellenfél_fegyverelőny');
+  if (fv === 'fegyverelőny' && közrefogva) fv = 'fegyverazonosság';
+  // The pair's Fegyverelőny / Fegyverhátrány helyzet (in the app a manual toggle) - for this attack only, not saved.
+  const tk = { ...t.karakter, session: párHelyzet(t.karakter.session, fv, data) };
+  const ck = { ...c.karakter, session: párHelyzet(c.karakter.session, fv === 'fegyverelőny' ? 'fegyverhátrány' : fv === 'fegyverhátrány' ? 'fegyverelőny' : fv, data) };
   const th = harcFejlécÉrtékek(data, tk);
-  if (th.aktívTÉ == null || !th.ctx) throw new SimHiba(`${l.ki}: nincs aktív fegyver`);
-  const ch = harcFejlécÉrtékek(data, c.karakter);
+  const ch = harcFejlécÉrtékek(data, ck);
+  if (th.aktívTÉ == null || !th.ctx || !th.sebző) throw new SimHiba(`${l.ki}: nincs aktív fegyver`);
   if (ch.aktívVÉ == null || !ch.ctx) throw new SimHiba(`${l.cél}: a VÉ nem számolható (nincs aktív fegyver)`);
   const taktika = taktikaVéCsökkentésÁllapot(data, tk, tk.session, th.hc.feltételTeljesül, th.hc.helyzetVéCsökkentés);
   if (taktika.teljesVédekezésDef) throw new SimHiba(`${l.ki}: Teljes Védekezés taktika - nem támad (passz)`);
-  const kf = data.konstansok.harc_feloldás;
-  const fh = th.ctx.result.fegyverhossz;
-  const fv = fegyverviszony(fh, ch.ctx.result.fegyverhossz, kf.fegyverviszony_küszöb);
-  const alap = { támadó: l.ki, cél: l.cél, sorTétel: tétel ?? null, kimaradt, fegyver: th.ctx.result.fegyver_név, fegyverviszony: fv };
+  const alap = { támadó: l.ki, cél: l.cél, sorTétel: tétel ?? null, kimaradt, fegyver: th.ctx.result.fegyver_név, fegyverviszony: fv, ...(közrefogva ? { közrefogva: true } : {}) };
 
   // Fárasztás (md/065_02): no Támadó dobás - a fixed VÉ csökkentés on the target.
   if (taktika.fárasztásEredmény) {
     const r = véVáltozás(c.karakter.session, taktika.fárasztásEredmény.végső, ch.hc.véVeszSzorzó, ch.hc.maxVéCsökk);
     világ = cserél(világ, l.cél, x => sessionCsere(x, r.session));
-    világ = veszteség(világ, l.cél, r.diff);
+    világ = rohamCsere(veszteség(világ, l.cél, r.diff), l.ki, l.cél, data);
     return { világ, eredmény: { ...alap, kimenet: 'fárasztás', véCsökkentés: r.diff } };
   }
 
-  // Támadó dobás (TamadoDobasPopup)
-  const mód = támadóMód(th.ctx.result.módok, l.mód ?? 0, th.aktívTÉ, th.aktívSP ?? 0, th.ctx.result.Átütés);
-  if ((l.mód ?? 0) > 0 && !mód.mód) throw new SimHiba(`mód: 0..${(th.ctx.result.módok?.length ?? 1) - 1}`);
-  const fegyverDef = lookupFegyver(data.fegyverek, th.ctx.result.fegyver_név);
+  // Támadó dobás (TamadoDobasPopup); a sebzést adó fegyver kétkezesben a Gyengébb kéz helyzettől függ (th.sebző).
+  const mód = támadóMód(th.sebző.módok, l.mód ?? 0, th.aktívTÉ, th.aktívSP ?? 0, th.sebző.Átütés);
+  if ((l.mód ?? 0) > 0 && !mód.mód) throw new SimHiba(`mód: 0..${(th.sebző.módok?.length ?? 1) - 1}`);
+  const fegyverDef = lookupFegyver(data.fegyverek, th.sebző.fegyver_név);
   const info = collectDobásInfo(tk.session, tk, data, fegyverDef, th.hc.feltételTeljesül);
   const eh = l.eh ?? netElőnySzint(info.téHatások);
   if (Math.abs(eh) > 2 || Math.abs(l.sebzésEh ?? 0) > 2) throw new SimHiba('eh / sebzésEh: -2..+2');
@@ -196,22 +206,28 @@ export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka:
   const bónuszLevonás = tétel?.bónusz && th.ctx.result.támadások < 2 ? data.konstansok.több_támadás_TÉ_levonás : 0;
   const téDobás = rollElőnyHátrányDie(eh, 20, kocka);
   const támadóÉrték = mód.té + bónuszLevonás + (l.kézi ?? 0) + téDobás.eredmény;
-  const vé = ch.aktívVÉ;
+  // Hátulról támadás (`letilt ellenfél_pajzs_vé`): the target's shield / parrying weapon VÉ does not count.
+  const pajzsNélkül = helyzetLetilt(tk.session, data, 'ellenfél_pajzs_vé');
+  const vé = pajzsNélkül ? Math.max(0, ch.aktívVÉ - ch.ctx.veBónusz) : ch.aktívVÉ;
   const dobásRész = {
-    ...alap, mód: { index: l.mód ?? 0, jelleg: mód.mód?.jelleg, sebzéstípus: mód.sebzéstípus },
-    módok: th.ctx.result.módok.map(m => ({ jelleg: m.jelleg, sebzéstípus: m.sebzéstípus, TÉ: m.TÉ, SP: m.SP })),
+    ...alap, mód: { index: l.mód ?? 0, fegyver: th.sebző.fegyver_név, jelleg: mód.mód?.jelleg, sebzéstípus: mód.sebzéstípus },
+    módok: th.sebző.módok.map(m => ({ jelleg: m.jelleg, sebzéstípus: m.sebzéstípus, TÉ: m.TÉ, SP: m.SP })),
     té: mód.té + bónuszLevonás, téEh: eh, téHatások: info.téHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`),
-    téDobás, támadóÉrték, védőVÉ: vé,
+    téDobás, támadóÉrték, védőVÉ: vé, ...(pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
   };
 
   if (támadóÉrték < vé) {
-    // Sikertelen támadás → VÉ csökkentés (md/064_02_03): fegyverviszony + k20P (+ helyzet bónusz) × taktika szorzó.
-    const flat = th.hc.helyzetVéCsökkentés.reduce((s, h) => s + h.érték, 0);
-    const vc = calcVéCsökkentés(fv, téDobás.eredmény, data.konstansok.vé_csökkentés_alap, taktika.véCsökkentésSzorzó, flat);
+    // Sikertelen támadás → VÉ csökkentés (md/064_02_03): fegyverviszony + k20P (+ helyzet / méretkülönbség bónusz, max +3)
+    // × taktika szorzó. A védő Teljes Védekezése (`override elszenvedett_vé_csökkentés_alap`): fegyverviszonytól független alap.
+    const méretBónusz = Math.max(0, méret(t.karakter, data) - méret(c.karakter, data));
+    const flat = Math.min(data.konstansok.vé_csökkentés_bónusz_max, th.hc.helyzetVéCsökkentés.reduce((s, h) => s + h.érték, 0) + méretBónusz);
+    const tvAlap = taktikaOverride(ck, data, ch.hc.feltételTeljesül, 'elszenvedett_vé_csökkentés_alap');
+    const alapTábla = tvAlap == null ? data.konstansok.vé_csökkentés_alap : { fegyverhátrány: tvAlap, fegyverazonosság: tvAlap, fegyverelőny: tvAlap };
+    const vc = calcVéCsökkentés(fv, téDobás.eredmény, alapTábla, taktika.véCsökkentésSzorzó, flat);
     const r = véVáltozás(c.karakter.session, vc.végső, ch.hc.véVeszSzorzó, ch.hc.maxVéCsökk);
     világ = cserél(világ, l.cél, x => sessionCsere(x, r.session));
-    világ = veszteség(világ, l.cél, r.diff);
-    return { világ, eredmény: { ...dobásRész, kimenet: 'nem_talált', véCsökkentés: { ...vc, tényleges: r.diff } } };
+    világ = rohamCsere(veszteség(világ, l.cél, r.diff), l.ki, l.cél, data);
+    return { világ, eredmény: { ...dobásRész, kimenet: 'nem_talált', véCsökkentés: { ...vc, méretBónusz, ...(tvAlap != null ? { teljesVédekezés: true } : {}), tényleges: r.diff } } };
   }
 
   // Találat (md/064_02_04, _07): túldobás, Sebzésdobás, páncél mátrix + extrák, SFÉ - Átütés → ÉP, VÉ -3.
@@ -230,21 +246,79 @@ export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka:
     végsőSP = Math.max(0, sp - sfé);
     sebzés = { sebzésEh: sebEh, sebzésDobás: sebDobás, alapSP: mód.sp, túldobásSP: túl, páncélosztály: páncél, páncélDelta: pd.delta, sp, sfé, átütés: mód.átütés ?? 0, végsőSP };
   }
+  // Bunyó (konstansok.harc_feloldás.bunyó): FP sebzés, minden `fp_ép_arány`. FP 1 valós ÉP.
+  const bunyó = kf.bunyó.fegyverek.includes(th.sebző.fegyver_név);
+  const seb = sebAlkalmaz(világ, l.cél, végsőSP, bunyó ? 'FP' : sebTípus(mód.mód?.jelleg), data, kocka,
+    { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó });
+  világ = rohamCsere(seb.világ, l.ki, l.cél, data);
 
-  // Apply on the target: wounds (rubrikák), VÉ -3 from the hit, death of a dying / stabilised one.
+  // Became out of the fight: Kaszabolás bonus attack, Győzelmi szabály hint (the tester decides: md/064_02_09).
+  let bónuszTámadás = false;
+  if (seb.harcképtelenné && világ.harc) {
+    const max = fortélyCélérték(data, t.karakter, 'bónusz_támadás');
+    const használt = világ.harc.bónuszHasznált[l.ki] ?? 0;
+    if (használt < max) {
+      bónuszTámadás = true;
+      világ = { ...világ, harc: { ...világ.harc, sor: [{ ki: l.ki, index: 0, bónusz: true }, ...világ.harc.sor], bónuszHasznált: { ...világ.harc.bónuszHasznált, [l.ki]: használt + 1 } } };
+    }
+  }
+  if (seb.harcképtelenné) seb.események.push('győzelmi_szabály alkalmazható (hasonló tudású / erősebb ellenfél esetén)');
+  return { világ, eredmény: { ...dobásRész, kimenet: 'talált', ...sebzés, ...seb.eredmény, bónuszTámadás, események: seb.események } };
+}
+
+/** Kézi seb (vérzés, zuhanás, égés, mágia - md/064_02_08): ugyanaz a feldolgozás, mint a találaté, VÉ -3 nélkül. */
+export function sebLépés(v: Világ, l: SebLépés, data: GameData, kocka: Kocka) {
+  const h = harcos(v, l.ki);
+  if (h.halott) throw new SimHiba(`${l.ki} halott`);
+  if (!Number.isInteger(l.érték) || l.érték < 0) throw new SimHiba('érték: nem negatív egész');
+  if (!['S', 'V', 'Z', 'FP'].includes(l.típus)) throw new SimHiba('típus: S / V / Z / FP');
+  const sfé = l.sfé ? harcFejlécÉrtékek(data, h.karakter).hc.sfé_fizikai : 0;
+  const végsőSP = Math.max(0, l.érték - sfé);
+  const r = sebAlkalmaz(v, l.ki, végsőSP, l.típus, data, kocka, { véTalálat: false, elpusztíthatatlan: l.elpusztíthatatlan, bunyó: false });
+  return { világ: r.világ, eredmény: { érték: l.érték, sfé, végsőSP, ...r.eredmény, események: r.események } };
+}
+
+/**
+ * Seb a célon: ÉP rubrikák (Elpusztíthatatlan: ÉP → FP; bunyó: FP + minden 5. FP 1 ÉP), találatnál VÉ -3, haldokló /
+ * stabilizált halála, automatikus Sérült, S4 próba (md/061_04: S4-be lépéskor és minden további sebnél S4-ben).
+ */
+function sebAlkalmaz(
+  v: Világ, id: string, végsőSP: number, típus: SebTípus, data: GameData, kocka: Kocka,
+  o: { véTalálat: boolean; elpusztíthatatlan?: boolean; bunyó: boolean },
+) {
+  const c = harcos(v, id);
+  const kf = data.konstansok.harc_feloldás;
   const cK = c.karakter;
+  const ch = harcFejlécÉrtékek(data, cK);
   const voltHaldokló = haldoklik(cK, data);
   const voltHarcképtelen = harcképtelen(c, data);
-  const rubrikák = buildRubrikák(cK.session.sebzések ?? [], ch.hc.épValue);
-  const sebzések = végsőSP > 0 ? toSebzések(applySeb(rubrikák, sebTípus(mód.mód?.jelleg), végsőSP)) : cK.session.sebzések;
-  const r = véVáltozás({ ...cK.session, sebzések }, data.konstansok.vé_csökkenés_találatnál, ch.hc.véVeszSzorzó, ch.hc.maxVéCsökk);
-  let célH: Harcos = { ...c, karakter: { ...cK, session: r.session } };
-  // md/061_03: further damage on a dying (or stabilised) character kills.
-  if (végsőSP > 0 && (voltHaldokló || c.stabilizált)) célH = { ...célH, halott: true };
+  let rubrikák = buildRubrikák(cK.session.sebzések ?? [], ch.hc.épValue);
+  let fpCsere = 0;
+  let bunyóÉP = 0;
+  if (végsőSP > 0 && o.bunyó) {
+    bunyóÉP = Math.floor(végsőSP / kf.bunyó.fp_ép_arány);
+    rubrikák = applySeb(applySeb(rubrikák, 'Z', bunyóÉP), 'FP', végsőSP - bunyóÉP);
+  } else if (végsőSP > 0) {
+    const max = o.elpusztíthatatlan === false ? 0 : fortélyCélérték(data, cK, 'seb_fp_csere');
+    const r = applySebFpCserével(rubrikák, típus, végsőSP, max, kf.elpusztíthatatlan_min_seb);
+    rubrikák = r.rubrikák;
+    fpCsere = r.csere;
+  }
+  // Real (non-FP) damage kills a dying / stabilised character (md/061_03).
+  const valós = típus === 'FP' && !o.bunyó ? 0 : végsőSP - fpCsere - (o.bunyó ? végsőSP - bunyóÉP : 0);
+  let session: Session = { ...cK.session, sebzések: toSebzések(rubrikák) };
+  let véCsökkenés = 0;
+  if (o.véTalálat) {
+    const r = véVáltozás(session, data.konstansok.vé_csökkenés_találatnál, ch.hc.véVeszSzorzó, ch.hc.maxVéCsökk);
+    session = r.session;
+    véCsökkenés = r.diff;
+  }
+  let célH: Harcos = { ...c, karakter: { ...cK, session } };
+  if (valós > 0 && (voltHaldokló || c.stabilizált)) célH = { ...célH, halott: true };
   // The Sérült státusz now (before the S4 próba, which is rolled in the new state) - idempotent with the step's auto pass.
   célH = { ...célH, karakter: autoStátuszok(célH.karakter, data, autoStátuszCélok(cK, data)).karakter };
 
-  // md/061_04 S4: entering S4 (and every further wound there) → Fájdalomtűrés + Edzettség vs 12; failure → Ájulás.
+  // shortcut: Harci láz 2. fokozattól nincs S4 próba (md) - a Harci láz fokozat nincs modellezve; a teszter `beállít`-tal kezeli.
   let s4: unknown = null;
   const ch2 = harcFejlécÉrtékek(data, célH.karakter).hc;
   const seb = buildRubrikák(célH.karakter.session.sebzések ?? [], ch2.épValue).filter(x => x.típus !== '').length;
@@ -253,26 +327,70 @@ export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka:
     s4 = p.eredmény;
     if (p.kudarc) célH = { ...célH, karakter: státuszBe(célH.karakter, kf.s4_próba.kudarc_státusz) };
   }
-  világ = cserél(világ, l.cél, () => célH);
-
-  // Became out of the fight: Kaszabolás bonus attack, Győzelmi szabály hint (the tester decides: md/064_02_09).
+  const világ = cserél(v, id, () => célH);
   const események: string[] = [];
-  let bónuszTámadás = false;
-  if (!voltHarcképtelen && harcképtelen(célH, data)) {
-    események.push(célH.halott ? `${l.cél} meghalt` : `${l.cél} harcképtelen`);
-    if (világ.harc) {
-      const max = fortélyÉrték(tk, data, 'bónusz_támadás');
-      const használt = világ.harc.bónuszHasznált[l.ki] ?? 0;
-      if (használt < max) {
-        bónuszTámadás = true;
-        világ = { ...világ, harc: { ...világ.harc, sor: [{ ki: l.ki, index: 0, bónusz: true }, ...világ.harc.sor], bónuszHasznált: { ...világ.harc.bónuszHasznált, [l.ki]: használt + 1 } } };
-      }
-    }
-    események.push('győzelmi_szabály alkalmazható (hasonló tudású / erősebb ellenfél esetén)');
-  } else if (célH.halott && !c.halott) események.push(`${l.cél} meghalt`);
-  else if (!voltHaldokló && haldoklik(célH.karakter, data)) események.push(`${l.cél} haldoklik`);
+  const harcképtelenné = !voltHarcképtelen && harcképtelen(célH, data);
+  if (harcképtelenné) események.push(célH.halott ? `${id} meghalt` : `${id} harcképtelen`);
+  else if (célH.halott && !c.halott) események.push(`${id} meghalt`);
+  else if (!voltHaldokló && haldoklik(célH.karakter, data)) események.push(`${id} haldoklik`);
+  return {
+    világ, harcképtelenné, események,
+    eredmény: { véCsökkenés, s4Próba: s4, ...(fpCsere ? { elpusztíthatatlanFP: fpCsere } : {}), ...(o.bunyó && végsőSP > 0 ? { bunyó: { fp: végsőSP - bunyóÉP, ép: bunyóÉP } } : {}) },
+  };
+}
 
-  return { világ, eredmény: { ...dobásRész, kimenet: 'talált', ...sebzés, véCsökkenés: r.diff, s4Próba: s4, bónuszTámadás, események } };
+/** Fegyverhossz a fegyverviszonyhoz: az aktív fegyver + a fortély `fegyverhossz` módosítói (Lovas / Léglovas harc +2). */
+function fegyverhossz(h: ReturnType<typeof harcFejlécÉrtékek>): number {
+  const r = h.ctx!.result;
+  return r.fegyverhossz + (r.fortély?.['fegyverhossz'] ?? h.hc.fortelyMods['fegyverhossz'] ?? 0);
+}
+
+/** Egy saját oldali harci helyzet hatás `letilt <cél>`-t ad-e (Hátulról támadás, Közrefogás, ...). */
+function helyzetLetilt(s: Session, data: GameData, cél: string): boolean {
+  return gyűjtHelyzetEffektek(s, data).some(e => e.mód === 'letilt' && e.cél === cél);
+}
+
+/** A pár Fegyverelőny / Fegyverhátrány helyzete erre a támadásra (a kézi ilyen helyzet helyett). */
+function párHelyzet(s: Session, fv: Fegyverviszony, data: GameData): Session {
+  const nevek = (['fegyverelőny', 'fegyverhátrány'] as const).map(id => helyzetDefId(data, id)?.név).filter((n): n is string => !!n);
+  const név = fv === 'fegyverazonosság' ? undefined : helyzetDefId(data, fv)?.név;
+  return { ...s, aktív_helyzetek: [...s.aktív_helyzetek.filter(h => !nevek.includes(h)), ...(név ? [név] : [])] };
+}
+
+/** Egy taktika `override` hatásának értéke a célra (pl. Teljes Védekezés: elszenvedett VÉ csökkentés alapja), vagy null. */
+function taktikaOverride(k: Karakter, data: GameData, feltételTeljesül: (f: unknown) => boolean, cél: string): number | null {
+  const e = gyűjtTaktikaEffektek(k.session, data, k, feltételTeljesül).find(x => x.cél === cél && x.mód === 'override');
+  return typeof e?.érték === 'number' ? e.érték : null;
+}
+
+/** Lénykategória a fajból (data.fajMéret), különben az alapérték (4 = Ember). */
+function méret(k: Karakter, data: GameData): number {
+  return data.fajMéret[k.hátterek.faj ?? ''] ?? data.konstansok.harc_feloldás.alap_méret_kategória;
+}
+
+/**
+ * Roham / Öngyilkos roham (`lejárat: első_csere`): az első oda-vissza csapás után lejár. A támadó első csapása
+ * megnyitja a cserét; a cél visszacsapása lezárja (a támadó taktikája lekerül). Kör végén a nyitott cserék is lezárulnak.
+ */
+function rohamCsere(v: Világ, ki: string, cél: string, data: GameData): Világ {
+  if (!v.harc) return v;
+  const csere = { ...v.harc.csere };
+  let új = v;
+  if (csere[cél] === ki) { új = lejáróTaktikaLe(új, cél, data); delete csere[cél]; }
+  else if (!csere[ki] && harcos(új, ki).karakter.session.aktív_taktikák.some(t => taktikaDef(data, t.név)?.lejárat === 'első_csere')) csere[ki] = cél;
+  return { ...új, harc: { ...új.harc!, csere } };
+}
+
+export function rohamLejár(v: Világ, data: GameData): Világ {
+  if (!v.harc) return v;
+  let új = v;
+  for (const id of Object.keys(v.harc.csere)) új = lejáróTaktikaLe(új, id, data);
+  return { ...új, harc: { ...új.harc!, csere: {} } };
+}
+
+function lejáróTaktikaLe(v: Világ, id: string, data: GameData): Világ {
+  return cserél(v, id, h => sessionCsere(h, { ...h.karakter.session,
+    aktív_taktikák: h.karakter.session.aktív_taktikák.filter(t => taktikaDef(data, t.név)?.lejárat !== 'első_csere') }));
 }
 
 function veszteség(v: Világ, id: string, diff: number): Világ {

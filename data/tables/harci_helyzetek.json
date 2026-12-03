@@ -417,8 +417,8 @@
         "cél": "té_dobás"
       },
       {
-        "mód": "szöveges",
-        "cél": "vé_veszteség",
+        "mód": "letilt",
+        "cél": "ellenfél_pajzs_vé",
         "megjegyzés": "Pajzs VÉ nem számít"
       }
     ],
@@ -503,7 +503,13 @@
         "text": "Példa: két tőrös közrefog egy lándzsást - a lándzsás Fegyverelőny helyzetből Fegyverazonosság helyzetbe kerül."
       }
     ],
-    "hatások": [],
+    "hatások": [
+      {
+        "mód": "letilt",
+        "cél": "ellenfél_fegyverelőny",
+        "megjegyzés": "Semlegesíti ellenfél Fegyverelőnyét → Fegyverazonosság"
+      }
+    ],
     "id": "közrefogás",
     "csoport": "semleges",
     "rejtett": false,
@@ -973,6 +979,11 @@
         "mód": "hátrány",
         "érték": -1,
         "cél": "cé_dobás"
+      },
+      {
+        "mód": "letilt",
+        "cél": "ügyesebb_kéz_sebzés",
+        "megjegyzés": "Kétkezes harcban a gyengébb kéz fegyvere sebez (md/065_05)"
       }
     ],
     "id": "gyengébb_kéz",

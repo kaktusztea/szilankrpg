@@ -159,6 +159,7 @@
       "fegyverviszony": "fegyverazonosság",
       "mód": {
         "index": 0,
+        "fegyver": "Kard, lovag + Tőr",
         "jelleg": "vágó-egyenes",
         "sebzéstípus": "elsődleges"
       },
@@ -190,6 +191,7 @@
         "szorzó": 1,
         "flat": 0,
         "végső": 1,
+        "méretBónusz": 0,
         "tényleges": 1
       }
     },
@@ -244,6 +246,7 @@
       "fegyverviszony": "fegyverazonosság",
       "mód": {
         "index": 0,
+        "fegyver": "Kard, lovag + Tőr",
         "jelleg": "vágó-egyenes",
         "sebzéstípus": "elsődleges"
       },
@@ -301,6 +304,7 @@
         "összeg": 18,
         "siker": true
       },
+      "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
       "események": []
     },
@@ -546,8 +550,8 @@
             "sorszám": 4
           },
           {
-            "típus": "V",
-            "sorszám": 4
+            "típus": "FP",
+            "sorszám": 3
           }
         ]
       },
@@ -742,6 +746,7 @@
       "fegyverviszony": "fegyverazonosság",
       "mód": {
         "index": 0,
+        "fegyver": "Kard, lovag + Tőr",
         "jelleg": "vágó-egyenes",
         "sebzéstípus": "elsődleges"
       },
@@ -783,6 +788,7 @@
       "végsőSP": 23,
       "véCsökkenés": 3,
       "s4Próba": null,
+      "elpusztíthatatlanFP": 1,
       "bónuszTámadás": true,
       "események": [
         "a harcképtelen",
@@ -949,8 +955,8 @@
             "sorszám": 4
           },
           {
-            "típus": "V",
-            "sorszám": 4
+            "típus": "FP",
+            "sorszám": 3
           }
         ],
         "utána": [
@@ -1104,15 +1110,15 @@
           },
           {
             "típus": "V",
-            "sorszám": 4
+            "sorszám": 5
           },
           {
             "típus": "V",
-            "sorszám": 3
+            "sorszám": 5
           },
           {
             "típus": "V",
-            "sorszám": 3
+            "sorszám": 5
           }
         ]
       },
@@ -1399,6 +1405,7 @@
       "fegyverviszony": "fegyverazonosság",
       "mód": {
         "index": 0,
+        "fegyver": "Kard, lovag + Tőr",
         "jelleg": "vágó-egyenes",
         "sebzéstípus": "elsődleges"
       },
@@ -1441,6 +1448,7 @@
       "végsőSP": 35,
       "véCsökkenés": 3,
       "s4Próba": null,
+      "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
       "események": [
         "a meghalt"

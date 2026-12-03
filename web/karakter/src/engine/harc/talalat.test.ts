@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { véVáltozás, véRegeneráció, túldobásSP, aktuálisSFÉ, sebTípus, fegyverviszony } from './talalat';
 import { DEFAULT_SESSION } from '../types';
+import { applySebFpCserével, buildRubrikák } from './ep-logic';
 
 const k = { fegyverviszony_küszöb: 2, túldobás_lépcső: 5, túldobás_SP: 3, győzelmi_vé: 3,
   s4_próba: { képzettség: 'fájdalomtűrés', tulajdonság: 'edzettség', nehézség: 12, kudarc_státusz: 'eszmélet (3)' },
@@ -27,5 +28,13 @@ describe('talalat', () => {
     expect([aktuálisSFÉ(8, 3), aktuálisSFÉ(2, 4)]).toEqual([5, 0]);
     expect(['zúzó', 'szúró', 'vágó-íves', undefined].map(sebTípus)).toEqual(['Z', 'S', 'V', 'V']);
     expect([fegyverviszony(5, 3, 2), fegyverviszony(4, 3, 2), fegyverviszony(1, 3, 2)]).toEqual(['fegyverelőny', 'fegyverazonosság', 'fegyverhátrány']);
+  });
+  it('Elpusztíthatatlan: legfeljebb N ÉP → FP, csak ≥ min ÉP-s sebnél; a valós rész kerül fel előbb', () => {
+    const üres = buildRubrikák([], 12);
+    const r = applySebFpCserével(üres, 'V', 5, 2, 3);
+    expect(r.csere).toBe(2);
+    expect(r.rubrikák.map(x => x.típus).join('')).toBe('VVVFPFP');
+    expect(applySebFpCserével(üres, 'V', 2, 2, 3).csere).toBe(0);    // 1-2 ÉP-s seb: valós
+    expect(applySebFpCserével(üres, 'FP', 5, 2, 3).csere).toBe(0);   // FP sebnél nincs mit átalakítani
   });
 });

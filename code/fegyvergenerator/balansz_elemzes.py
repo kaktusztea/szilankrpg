@@ -101,7 +101,7 @@ def fut_matrix(n=250, gyors=False):
                 tukor_arany, tukor_hossz = meres_tukor(fnev, mod, panc, n, ai, seed)
                 tulero_arany, tulero_hossz = meres_tulero(fnev, mod, panc, n, ai, seed + 1)
                 sorok.append(dict(
-                    fegyver=fnev, kategoria=mod.kategoria, pengehossz=mod.pengehossz,
+                    fegyver=fnev, kategoria=mod.kategoria, fegyverhossz=mod.fegyverhossz,
                     sp_fix=mod.sp, te=mod.te, ve=mod.ve, sebesseg=mod.sebesseg,
                     pancel=panc, ai="igen" if ai else "nem",
                     tukor_gyozelem=round(tukor_arany, 4), tukor_kor=round(tukor_hossz, 2),
@@ -129,23 +129,23 @@ def konkluziok(sorok):
         if r["ai"] != "igen":
             continue
         key = r["fegyver"]
-        per_fegyver.setdefault(key, dict(tukor=[], tulero=[], kategoria=r["kategoria"], pengehossz=r["pengehossz"]))
+        per_fegyver.setdefault(key, dict(tukor=[], tulero=[], kategoria=r["kategoria"], fegyverhossz=r["fegyverhossz"]))
         per_fegyver[key]["tukor"].append(r["tukor_gyozelem"])
         per_fegyver[key]["tulero"].append(r["tulero_1v3_gyozelem"])
 
     agg = []
     for fnev, d in per_fegyver.items():
         agg.append(dict(
-            fegyver=fnev, kategoria=d["kategoria"], pengehossz=d["pengehossz"],
+            fegyver=fnev, kategoria=d["kategoria"], fegyverhossz=d["fegyverhossz"],
             tukor_atlag=mean(d["tukor"]), tukor_min=min(d["tukor"]), tukor_max=max(d["tukor"]),
             tulero_atlag=mean(d["tulero"]),
         ))
     agg.sort(key=lambda x: -x["tukor_atlag"])
 
     print("\n=== KONKLÚZIÓ - fegyverek AI-val mért tükör-győzelmi átlaga (Kard, hosszú ellen, 5 páncélosztály) ===")
-    print(f"  {'fegyver':<28s} {'kat.':<12s} {'Ph':>4s} {'tükör átlag':>12s} {'  min':>6s} {'  max':>6s} {'1v3 átlag':>10s}")
+    print(f"  {'fegyver':<28s} {'kat.':<12s} {'Fh':>4s} {'tükör átlag':>12s} {'  min':>6s} {'  max':>6s} {'1v3 átlag':>10s}")
     for r in agg:
-        print(f"  {r['fegyver']:<28s} {r['kategoria']:<12s} {r['pengehossz']:>4} "
+        print(f"  {r['fegyver']:<28s} {r['kategoria']:<12s} {r['fegyverhossz']:>4} "
               f"{r['tukor_atlag']:>11.1%} {r['tukor_min']:>6.1%} {r['tukor_max']:>6.1%} {r['tulero_atlag']:>9.1%}")
 
     print("\n=== GYANÚSAN ERŐS (tükör átlag > 65%, minden páncélban legalább 55%) ===")

@@ -1,4 +1,4 @@
-"""fajok/*.yaml → fajok.json, faj_tulajdonsag_keretek.json, faj_fortelyok.json"""
+"""fajok/*.yaml → fajok.json, faj_tulajdonsag_keretek.json, faj_meret.json, faj_fortelyok.json"""
 
 import os
 
@@ -12,6 +12,7 @@ def generate_fajok():
     fdir = os.path.join(SOURCES_DIR, 'fajok')
     names = []
     keretek = {}
+    meret = {}
     faj_fortelyok = {}   # faj → {fortély-id: max_fok} (érzék + ajánlott) - a `faj` követelmény-típus forrása
     errors = []
     required_tul = set(tulajdonsag_sorrend(load_yaml(os.path.join(SOURCES_DIR, 'konstansok.yaml'))))
@@ -29,6 +30,9 @@ def generate_fajok():
             if missing: errors.append(f"{ctx}: hiányzó tulajdonság keretek: {missing}")
         names.append(data['név'])
         keretek[data['név']] = tk
+        mk = data.get('méret_kategória')
+        if not isinstance(mk, int) or not 1 <= mk <= 7: errors.append(f"{ctx}: méret_kategória 1-7 egész kell (kapott: {mk!r})")
+        meret[data['név']] = mk
         ff = {}
         for e in (data.get('érzék_fortélyok') or []) + (data.get('ajánlott_fortélyok') or []):
             if e.get('név'): ff[e['név']] = max(ff.get(e['név'], 0), e.get('max_fok', 0))
@@ -36,4 +40,5 @@ def generate_fajok():
     hibak_kilep("Faj validációs hibák", errors)
     write_json('fajok.json', names)
     write_json('faj_tulajdonsag_keretek.json', keretek)
+    write_json('faj_meret.json', meret)
     write_json('faj_fortelyok.json', faj_fortelyok)

@@ -34,6 +34,8 @@ export interface HarcÁllapot {
   /** Fáradás-VÉ lost in this / the previous round (Harcos elme 3. fok). */
   körVeszteség: Record<string, number>;
   előzőKörVeszteség: Record<string, number>;
+  /** Open Roham exchanges (`lejárat: első_csere`): attacker → target, closed by the target's counter-attack or kör_vége. */
+  csere: Record<string, string>;
 }
 
 /** The whole scene state. */

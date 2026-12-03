@@ -1014,7 +1014,15 @@
     "haldoklás_próba": {
       "tulajdonság": "edzettség",
       "nehézség": 5
-    }
+    },
+    "elpusztíthatatlan_min_seb": 3,
+    "bunyó": {
+      "fegyverek": [
+        "Puszta kéz"
+      ],
+      "fp_ép_arány": 5
+    },
+    "alap_méret_kategória": 4
   },
   "fegyver_erő_követelmény_hátrány": -1,
   "skálázható_taktika_max_fok": [

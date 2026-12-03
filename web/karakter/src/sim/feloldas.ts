@@ -9,7 +9,7 @@ import {
 } from '../engine/proba/proba-allapot';
 import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
 import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
-import { HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, stabilizál, támadás, type HarcLépés } from './harc';
+import { HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
  * Lépések (one action of the tester) and their resolution: (világ, lépés, kocka) → új világ + napló-bejegyzés.
@@ -116,18 +116,20 @@ export function végrehajt(
     case 'kör_vége':
       // Attacks not taken are lost (md/063_01: one Akció per round); the losses stay for the next kör_eleje.
       eredmény = világ.harc?.sor.length ? { kimaradtTámadások: világ.harc.sor } : null;
-      új = { ...világ, kör: világ.kör + 1, ...(világ.harc ? { harc: { ...világ.harc, sor: [] } } : {}) };
+      új = rohamLejár({ ...világ, kör: világ.kör + 1, ...(világ.harc ? { harc: { ...világ.harc, sor: [] } } : {}) }, data);
       változás = [{ mező: 'kör', előtte: világ.kör, utána: új.kör }];
       break;
     case 'kör_eleje': ({ világ: új, eredmény } = körEleje(világ, data)); break;
     case 'kezdeményezés': ({ világ: új, eredmény } = kezdeményezés(világ, lépés, data, kocka)); break;
     case 'támadás': ({ világ: új, eredmény } = támadás(világ, lépés, data, kocka)); break;
+    case 'seb': ({ világ: új, eredmény } = sebLépés(világ, lépés, data, kocka)); break;
     case 'passz': ({ világ: új, eredmény } = passz(világ, lépés, data)); break;
     case 'győzelmi_szabály': ({ világ: új, eredmény } = győzelmi(világ, lépés, data)); break;
     case 'haldoklás_próba': ({ világ: új, eredmény } = haldoklásPróba(világ, lépés, data, kocka)); break;
     case 'stabilizál': ({ világ: új, eredmény } = stabilizál(világ, lépés, data)); break;
   }
   if (lépés.lépés in HARC_KULCSOK) változás = különbség(világ, új);
+  else if (lépés.lépés === 'kör_vége') változás = [...változás, ...különbség(világ, új)];
   ({ világ: új, változás } = autoStátuszLépés(világ, új, változás, data));
   return { világ: új, bejegyzés: { n, kör: világ.kör, lépés: naplóLépés as Lépés, dobások, eredmény, változás } };
 }

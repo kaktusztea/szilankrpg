@@ -94,7 +94,8 @@ Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `ses
 |---|---|---|
 | `kör_eleje` | - | VÉ regeneráció (Harcos elme), a kör-állapot törlése |
 | `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{ id: szám }`), `dobások?` | KÉ + k20 mindenkinek (a résztvevők sorrendjében dob), csökkenő sorrend, támadási sor (mindenki 1. támadása, aztán 2., ...) |
-| `támadás` | `ki`, `cél`, `mód?` (index), `eh?`, `sebzésEh?`, `kézi?`, `sebzésKézi?`, `dobások?` | TÉ dobás → a cél aktuális VÉ-je ellen; elhibázva VÉ csökkentés a célon; találatnál Sebzésdobás, SFÉ, ÉP, VÉ -3, S4 próba, haldoklás / halál, Kaszabolás bónusz támadás |
+| `támadás` | `ki`, `cél`, `mód?` (index), `eh?`, `sebzésEh?`, `kézi?`, `sebzésKézi?`, `elpusztíthatatlan?` (a célon, alap: igen), `dobások?` | TÉ dobás → a cél aktuális VÉ-je ellen; elhibázva VÉ csökkentés a célon; találatnál Sebzésdobás, SFÉ, ÉP, VÉ -3, S4 próba, haldoklás / halál, Kaszabolás bónusz támadás |
+| `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?` (a viselt páncél SFÉ-je levonódik), `elpusztíthatatlan?`, `dobások?` | kézi seb (vérzés, zuhanás, égés, mágia): mint a találat sebe (ÉP, S4 próba, haldoklás), VÉ -3 nélkül |
 | `passz` | `ki` | a soron következő támadását kihagyja (Kaszabolás bónuszt is) |
 | `haldoklás_próba` | `ki`, `dobások?` | Edzettség vs 5; kudarc → halott |
 | `stabilizál` | `ki` | a haldokló stabilizált (a Kirurgia próbát a teszter dobja `képzettségpróba`-val) |
@@ -106,7 +107,11 @@ Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `ses
 - A `támadás` eredménye: `kimenet` (`talált` / `nem_talált` / `fárasztás`), `té`, `téDobás`, `támadóÉrték`, `védőVÉ`,
   `fegyverviszony`, `véCsökkentés` (bontással), `sebzésDobás`, `alapSP`, `túldobásSP`, `páncélosztály`, `páncélDelta`, `sp`,
   `sfé`, `végsőSP`, `véCsökkenés`, `s4Próba`, `bónuszTámadás`, `események` (pl. harcképtelen, Győzelmi szabály alkalmazható),
-  `módok` (a választható fegyvermódok).
+  `módok` (a választható fegyvermódok), `mód.fegyver` (a sebző fegyver: Gyengébb kéznél a bal kéz), `közrefogva`,
+  `pajzsVÉNemSzámít` (Hátulról támadás), `véCsökkentés.méretBónusz` / `.teljesVédekezés`, `elpusztíthatatlanFP`, `bunyó` (`fp` / `ép`).
+- Pár-szabályok (engine_spec §44.4): a Fegyverelőny / Fegyverhátrány helyzetet a sim a támadás idejére maga állítja (a kézi
+  ilyen helyzetet felülírja); a Roham / Öngyilkos roham a cél visszacsapása után (vagy kör végén) lekerül a támadóról - a
+  naplóban `session.aktív_taktikák` változásként. A lénykategória a faj `méret_kategória`-jából jön (`beállít hátterek.faj`).
 - Harcos-szintű állapot a napló `változás` soraiban: `session.*` mezők, `halott`, `stabilizált`. VÉ: `session.vé_csökkenés`
   (egy számláló: a találat VÉ csökkenése is ideiglenes).
 

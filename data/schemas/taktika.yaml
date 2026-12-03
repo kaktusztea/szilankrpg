@@ -30,6 +30,7 @@ taktikák:
     # A taktika kizárja a rendes Támadó dobást (a Harc fül TÉ chipje és a Támadó dobás popup ehhez igazodik):
     # "vé_csökkentés" = a TÉ chip a VÉ csökkentés popupot nyitja (Fárasztás); "nincs" = nem támad, csak info (Teljes Védekezés).
     támadódobás: ""            # opcionális, enum: "vé_csökkentés" | "nincs"
+    lejárat: ""                # opcionális, enum: "első_csere" - a taktika az első oda-vissza csapás után lejár (Roham; headless sim)
     # Megkötések: kontextuális feltételek a taktika alkalmazhatóságára
     # típus: "harci_helyzet" | "harcmodor" | "szituáció" | "támadások" | "többes_harc" | "per_küzdelem"
     # mód: "tiltott" | "szükséges" | "min" | "max"

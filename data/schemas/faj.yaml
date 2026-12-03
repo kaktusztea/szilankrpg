@@ -3,6 +3,7 @@ schema_version: 1
 
 név: ""
 leírás: ""
+méret_kategória: 4              # lénykategória 1-7 (md/065_03 "Lények méret különbsége": 1 Bögöly … 4 Ember / Törpe / Ork … 7 Sárkány)
 tulajdonság_keretek:
   erő: [-5, 5]
   edzettség: [-5, 5]

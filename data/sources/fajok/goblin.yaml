@@ -3,6 +3,7 @@ schema_version: 1
 
 név: "Goblin"
 leírás: ""
+méret_kategória: 3           # lénykategória 1-7 (md/065_03 "Lények méret különbsége")
 tulajdonság_keretek:
   erő: [-5, 2]
   edzettség: [-2, 3]

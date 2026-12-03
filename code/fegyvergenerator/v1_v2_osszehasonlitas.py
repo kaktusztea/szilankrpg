@@ -79,7 +79,7 @@ def load_new():
         elsodleges = next((m for m in r["módok"] if m["sebzéstípus"] == "elsődleges"), r["módok"][0])
         out[r["név"]] = dict(
             nev=r["név"], te=elsodleges["TÉ"], ve=elsodleges["VÉ"], sp=elsodleges["SP"],
-            sebesseg=elsodleges["Sebesség"], pengehossz=r["fegyverhossz"],
+            sebesseg=elsodleges["Sebesség"], fegyverhossz=r["fegyverhossz"],
             kategoria=r["kategória"], atutes=elsodleges["Átütés"], forgatas=elsodleges["Forgatás"],
         )
     return out

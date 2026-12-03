@@ -162,14 +162,13 @@ def probal_manover(mid, harcos, ellenfel, mp_fok, helyzetfuggo_mod=0, mp_ellenfe
 # Helyzet-felmérés - mit "lát" a harcos a döntéshez
 # ─────────────────────────────────────────────────────────────────────────────
 
-def fegyver_kategoria_hossz(mod: "S.FegyverMod"):
-    """Durva 'rövid/hosszú' besorolás a pengehossz-becslésből (l. adapter docstring)."""
-    return mod.pengehossz
+# Taktikai AI heurisztika (nem szabály): a régi 1,5 pengehossz-különbség megfelelője fegyverhossz-kategóriában (2026-12-03).
+BELHARC_KEZDEMENYEZES_KULONBSEG = 3
 
 
 def belharcos_fegyver(mod: "S.FegyverMod"):
     """'Belharcba kerülés' manőver követelménye: rövid, Közelharc-kategóriájú fegyver."""
-    return mod.pengehossz <= 0.5 and mod.kategoria == "közelharci"
+    return mod.fegyverhossz <= S.BELHARC_MAX_HOSSZ and mod.kategoria == "közelharci"
 
 
 def helyzet_felmeres(harcos: "S.Harcos", csapatok):
@@ -179,7 +178,7 @@ def helyzet_felmeres(harcos: "S.Harcos", csapatok):
     cel = S.celvalasztas(harcos, csapatok)
     return dict(
         cel=cel,
-        pengehossz_kulonbseg=(cel.mod.pengehossz - harcos.mod.pengehossz) if cel else 0,
+        fegyverhossz_kulonbseg=(cel.mod.fegyverhossz - harcos.mod.fegyverhossz) if cel else 0,
         fegyverviszony=S.fegyverviszony(harcos, cel) if cel else "fegyverazonosság",
         sajat_ep_arany=1 - harcos.ep_hasznalt / harcos.ep,
         cel_ep_arany=(1 - cel.ep_hasznalt / cel.ep) if cel else 1.0,
@@ -236,7 +235,7 @@ def mogekerules_helyzetfuggo_mod(ctx):
 def ellenfel_mp_counter_dontes(cel: "S.Harcos", mid):
     """Visszaadja, a célpont hány MP-t fektet be counter-ként (0..2)."""
     veszelyesseg = 0.3   # alap, kis eséllyel mindig résen van
-    if mid == "belharcba_kerülés" and cel.mod.pengehossz > 0:
+    if mid == "belharcba_kerülés" and cel.mod.fegyverhossz > S.BELHARC_MAX_HOSSZ:
         veszelyesseg = 0.8   # hosszú fegyveresnek katasztrofális, ha belharcba kerül
     if mid == "mögékerülés":
         veszelyesseg = 0.5
@@ -271,7 +270,8 @@ def dontesi_szabalyok(harcos: "S.Harcos", ctx):
     szabalyok = []
 
     # --- Manőverek (a bővített MANOVER_NEHEZSEG katalógusból, l. modul-fej) ---
-    if (ctx["pengehossz_kulonbseg"] >= 1.5 and belharcos_fegyver(harcos.mod)
+    # Heurisztika: legalább BELHARC_KEZDEMENYEZES_KULONBSEG kategóriával hosszabb fegyver ellen éri meg belharcba kerülni.
+    if (ctx["fegyverhossz_kulonbseg"] >= BELHARC_KEZDEMENYEZES_KULONBSEG and belharcos_fegyver(harcos.mod)
             and manover_kovetelmeny_teljesul("belharcba_kerülés", harcos, ctx["cel"])):
         szabalyok.append(("belharcba_kerülés", 3.0))
 

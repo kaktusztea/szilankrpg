@@ -6,17 +6,19 @@ import { SEB_TÍPUSOK, SEB_ALAP_MAX, SEB_BŐVÍTETT_MAX, type SebTípus } from '
 const SEB_TÍPUS_FELIRAT: Record<string, string> = { S: 'szúró', V: 'vágó', Z: 'zúzó', FP: 'fájdalom' };
 
 /** Sebesülés dialógus: típus + érték választás → onConfirm. */
-export function SebDialog({ onConfirm }: { onConfirm: (t: SebTípus, v: number) => void }) {
+export function SebDialog({ onConfirm, fpCsere = 0 }: { onConfirm: (t: SebTípus, v: number, fpCsere: boolean) => void; fpCsere?: number }) {
   const [típus, setTípus] = useState<SebTípus | ''>('');
   const [érték, setÉrték] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
+  // Elpusztíthatatlan fortély: on by default ("forgatható át" - the player may decline).
+  const [csere, setCsere] = useState(true);
 
   function handleTípus(t: SebTípus) {
-    if (érték !== null) { onConfirm(t, érték); } else { setTípus(t); }
+    if (érték !== null) { onConfirm(t, érték, csere); } else { setTípus(t); }
   }
 
   function handleÉrték(n: number) {
-    if (típus) { onConfirm(típus as SebTípus, n); } else { setÉrték(n); }
+    if (típus) { onConfirm(típus as SebTípus, n, csere); } else { setÉrték(n); }
   }
 
   return (
@@ -30,6 +32,13 @@ export function SebDialog({ onConfirm }: { onConfirm: (t: SebTípus, v: number) 
           </button>
         ))}
       </div>
+      {fpCsere > 0 && (
+        <div className="seb-dialog-tipusok">
+          <button type="button" className={`seb-dialog-tipus${csere ? ' active' : ''}`} aria-pressed={csere} onClick={() => setCsere(v => !v)}>
+            <b>{fpCsere} ÉP → FP</b><span>Elpusztíthatatlan</span>
+          </button>
+        </div>
+      )}
       <div className="kep-szint-grid">
         {Array.from({ length: SEB_ALAP_MAX }, (_, i) => i + 1).map(n => (
           <button key={n} className={`fort-fok-btn ${érték === n ? 'active' : ''}`} onClick={() => handleÉrték(n)}>{n}</button>

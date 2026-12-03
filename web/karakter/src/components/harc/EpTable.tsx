@@ -1,7 +1,7 @@
 import { Ikon } from '../common/Ikon';
 import { useState, useEffect, useCallback } from 'react';
 import type { SebzésRubrika } from '../../engine/types';
-import { buildRubrikák, toSebzések, applySeb, applyGyógy } from '../../engine/harc/ep-logic';
+import { buildRubrikák, toSebzések, applySeb, applySebFpCserével, applyGyógy } from '../../engine/harc/ep-logic';
 import { useEscapeClose } from '../../hooks/useEscapeClose';
 import { SebDialog, GyógyDialog } from './EpDialogs';
 import { DialogPortal } from './DialogPortal';
@@ -17,9 +17,12 @@ interface Props {
   sebzések: SebzésRubrika[];
   onSebzésekChange: (sebzések: SebzésRubrika[], leírás: string) => void;
   gameMode?: boolean;
+  /** Elpusztíthatatlan fortély: ennyi ÉP alakulhat FP-vé egy legalább `fpCsereMin` ÉP-s sebnél (0 = nincs). */
+  fpCsere?: number;
+  fpCsereMin?: number;
 }
 
-export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0, téLevonások, onNavigate, sebzések, onSebzésekChange, gameMode }: Props) {
+export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0, téLevonások, onNavigate, sebzések, onSebzésekChange, gameMode, fpCsere = 0, fpCsereMin = 0 }: Props) {
   const oszlopMéret = ÉP / kategóriák;
   const összRubrika = ÉP;
 
@@ -33,9 +36,11 @@ export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0,
   const closeAll = useCallback(() => { setShowSebDialog(false); setShowGyógyDialog(false); setShowResetConfirm(false); }, []);
   useEscapeClose(hasPopup, closeAll);
 
-  function sebesülés(típus: Parameters<typeof applySeb>[1], érték: number) {
-    const label = típus === 'FP' ? `Sebesülés: ${érték} FP` : `Sebesülés: ${érték} ÉP (${típus})`;
-    onSebzésekChange(toSebzések(applySeb(rubrikák, típus, érték)), label);
+  function sebesülés(típus: Parameters<typeof applySeb>[1], érték: number, fpCsereBe: boolean) {
+    // Elpusztíthatatlan: part of the wound becomes FP (engine/harc/ep-logic.ts, shared with the headless sim).
+    const r = applySebFpCserével(rubrikák, típus, érték, fpCsereBe ? fpCsere : 0, fpCsereMin);
+    const label = típus === 'FP' ? `Sebesülés: ${érték} FP` : `Sebesülés: ${érték} ÉP (${típus})${r.csere ? ` - Elpusztíthatatlan: ${r.csere} → FP` : ''}`;
+    onSebzésekChange(toSebzések(r.rubrikák), label);
     setShowSebDialog(false);
   }
 
@@ -94,7 +99,7 @@ export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0,
 
       {showSebDialog && (
         <DialogPortal onClose={() => setShowSebDialog(false)}>
-          <SebDialog onConfirm={sebesülés} />
+          <SebDialog onConfirm={sebesülés} fpCsere={fpCsere} />
         </DialogPortal>
       )}
       {showGyógyDialog && (

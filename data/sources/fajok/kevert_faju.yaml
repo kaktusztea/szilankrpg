@@ -3,6 +3,7 @@ schema_version: 1
 
 név: "Kevert fajú"
 leírás: ""
+méret_kategória: 4           # lénykategória 1-7 (FELTÉTELEZÉS (az md nem adja meg) - KM pontosítsa)
 tulajdonság_keretek:
   erő: [-5, 5]
   edzettség: [-5, 5]

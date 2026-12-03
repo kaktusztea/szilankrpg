@@ -138,6 +138,8 @@ export interface TaktikaEntry {
   megjegyzés?: string;
   /** A taktika kizárja a rendes Támadó dobást: `vé_csökkentés` = a TÉ chip a VÉ csökkentést nyitja (Fárasztás), `nincs` = nem támad (Teljes Védekezés). */
   támadódobás?: 'vé_csökkentés' | 'nincs';
+  /** `első_csere`: a taktika az első oda-vissza csapás után lejár (Roham; headless sim). */
+  lejárat?: 'első_csere';
   megkötések?: TaktikaMegkötés[];
   kombó_mód: string;
   kombó_lista: string[];
@@ -352,6 +354,9 @@ export interface KonstansokRaw {
     győzelmi_vé: number;
     s4_próba: { képzettség: string; tulajdonság: string; nehézség: number; kudarc_státusz: string };
     haldoklás_próba: { tulajdonság: string; nehézség: number };
+    elpusztíthatatlan_min_seb: number;
+    bunyó: { fegyverek: string[]; fp_ép_arány: number };
+    alap_méret_kategória: number;
   };
   fegyver_erő_követelmény_hátrány: number;
   skálázható_taktika_max_fok: { szint: number; max_fok: number }[];
@@ -433,6 +438,8 @@ export interface GameData {
   kiterjesztesek: Record<string, KiterjesztesEntry[]>;
   fajNevek: string[];
   fajKeretek: Record<string, Record<string, [number, number]>>;
+  /** Faj → lénykategória (1-7, md/065_03 Lények méret különbsége). */
+  fajMéret: Record<string, number>;
   /** faj → {fortély név: max fok} (érzék + ajánlott fortélyok) - a `faj` követelmény-típushoz. */
   fajFortélyok: Record<string, Record<string, number>>;
   primerFortelyok: string[];

@@ -5,6 +5,8 @@ import { calcFtEnyhites } from './pancel-calc';
 import { buildRubrikák } from './ep-logic';
 import { computeTÉ, computeVÉ } from './shared';
 import { resolveAktívFegyverContext } from './aktiv-fegyver-ctx';
+import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, értékCélra } from '../effekt';
+import { lookupFegyver } from '../lookup';
 
 /**
  * A Harc fül fejléc-harcértékei (KÉ, aktív fegyver TÉ / VÉ) - EGY számítás: a Harc fül és az NJK switcher
@@ -23,7 +25,18 @@ export function harcFejlécÉrtékek(data: GameData, karakter: Karakter, session
   const többTámTÉ = data.konstansok.több_támadás_TÉ_levonás;
   const aktívTÉ = ctx ? computeTÉ(ctx.result.TÉ, téLevonás, hc.taktikaMods['TÉ'], ctx.téExtra, ctx.result.támadások, többTámTÉ) : null;
   const aktívVÉ = ctx ? computeVÉ(ctx.result.VÉ, ctx.veBónusz, hc.taktikaMods['VÉ'] + hc.helyzetMods.VÉ, session.vé_csökkenés) : null;
+  // md/065_05: in kétkezes harc the dominant hand's weapon deals the damage - unless attacking with the weaker hand
+  // (Gyengébb kéz helyzet: `letilt ügyesebb_kéz_sebzés`): then the left hand's weapon (SP, Átütés, módok).
+  const gyengébbKéz = !!hc.kétkezesResult && gyűjtHelyzetEffektek(session, data).some(e => e.mód === 'letilt' && e.cél === 'ügyesebb_kéz_sebzés');
+  const balNév = gyengébbKéz ? lookupFegyver(data.fegyverek, karakter.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '')?.név : undefined;
+  const sebző = (balNév && hc.fegyverResults.find(r => r.fegyver_név === balNév)) || ctx?.result;
   // result.SP excludes tactic SP (the weapon table adds it separately); the roll needs it included.
-  const aktívSP = ctx ? ctx.result.SP + hc.taktikaMods['SP'] : null;
-  return { hc, ké: hc.ké, téLevonás, ctx, aktívTÉ, aktívVÉ, aktívSP };
+  const aktívSP = sebző ? sebző.SP + hc.taktikaMods['SP'] : null;
+  return { hc, ké: hc.ké, téLevonás, ctx, aktívTÉ, aktívVÉ, aktívSP, sebző };
+}
+
+/** A karakter fortély-módosítóinak összege egy célra (pl. `seb_fp_csere`, `vé_regeneráció`), az aktuális harci kontextusban. */
+export function fortélyCélérték(data: GameData, karakter: Karakter, cél: string, session: Session = karakter.session): number {
+  const hc = calcHarcComputed(data, karakter, session);
+  return értékCélra(gyűjtFortélyEffektek(karakter, session, data, hc.extraKontextus.aktívFeltételek, hc.feltételTeljesül), cél);
 }

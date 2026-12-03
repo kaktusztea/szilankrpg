@@ -91,6 +91,7 @@ taktikák:
   hatások:
   - { mód: "szorzó", érték: 2, cél: "vé_csökkentés", megjegyzés: "VÉ csökkentés dupla", feltétel: "" }
   megjegyzés: "Max 1x/küzdelem. Első oda-vissza csapás. VÉ csökk 2x."
+  lejárat: "első_csere"
   megkötések:
   - típus: "harcmodor"
     mód: "tiltott"
@@ -128,6 +129,7 @@ taktikák:
   hatások:
   - { mód: "szorzó", érték: 2, cél: "vé_csökkentés", megjegyzés: "VÉ csökkentés dupla", feltétel: "" }
   megjegyzés: "Első oda-vissza csapás. VÉ csökk 2x."
+  lejárat: "első_csere"
   megkötések:
   - típus: "harcmodor"
     mód: "tiltott"
@@ -219,6 +221,8 @@ taktikák:
   fokozatos: false
   módosítók:
     VÉ: 8
+  hatások:
+  - { mód: "override", érték: 1, cél: "elszenvedett_vé_csökkentés_alap", megjegyzés: "Ellenfeled VÉ csökkentése: 1+k20P (fegyverviszonytól függetlenül)", feltétel: "" }
   megjegyzés: "Nem támadsz, hátrálsz. Ellenfeled VÉ csökkentése: 1+k20P."
   támadódobás: "nincs"
   kombó_mód: "whitelist"

@@ -464,6 +464,8 @@ Fejléc: `<h2>🗡️ Harc</h2>`
       a sebzés-EREDMÉNYNÉL (és mellé kattintva) minden bezárul, a TÉ + SP együtt kerül a `té_dobások`-ba (2026-11-07).
       Közelharci találatnál a bejegyzés a fix VÉ csökkenést is viszi (`konstansok.vé_csökkenés_találatnál` = 3, md/064_02_07; "nem sebez" fegyvernél is; sebzésdobás ELŐTTI mellé-kattintásnál semmi nem rögzül), és a Sebzés popup kiírja: `VÉ −3`. Távharcban (Célzó dobás → Sebzés) ugyanez a `VÉ −3` felirat látszik (a távharcnak nincs `té_dobások` bejegyzése).
       A Célzó dobás Sebzés popupja ugyanígy (dobás előtt vissza a Célzó dobáshoz, eredménynél mindent zár).
+    - Sebző fegyver: kétkezes harcban az ügyesebb kéz fegyvere (a kétkezes sor), **Gyengébb kéz** harci helyzetnél (`letilt
+      ügyesebb_kéz_sebzés`, md/065_05) a bal kéz fegyvere: annak SP-je, Átütése, módjai és extrái (`harcFejlécÉrtékek().sebző`).
     - Komponensek: `TamadoDobasPopup.tsx`, `SebzesPopup.tsx`, `ElonyLepteto.tsx`, `ForrasLista.tsx`, `ManualDicePicker.tsx`, `KeziBonuszBtn.tsx` (kézi Statikus bónusz, közös mindhárom dobás-popupnak), `ExtrakInfo.tsx`, `combat-roll-info.ts`
   - VÉ label: warning/sárga szín (azonos a VÉ csökkenés box színével)
   - TÉ értékek: dinamikusan csökkennek sebesülés kategória TÉ levonással
@@ -510,6 +512,10 @@ Fejléc: `<h2>🗡️ Harc</h2>`
     - Típus gombok: S, V, Z, FP (kerek, aktív=zöld) - kezdetben egyik sincs kiválasztva
     - Érték gombok: 1-15 (alapból látható, 5 oszlop grid) + ▾ lenyitó → 16-40 (rejtett)
     - Mindkettő kiválasztva → azonnal bezárul és érvényre lép. Nincs OK/Mégse.
+    - **Elpusztíthatatlan** fortéllyal (fortély `seb_fp_csere` módosító): külön kapcsoló chip „N ÉP → FP" (alapból BE; a játékos
+      élhet vele, nem kötelező). Legalább `harc_feloldás.elpusztíthatatlan_min_seb` (3) ÉP-s, nem FP sebnél legfeljebb N ÉP FP-ként
+      kerül fel (a valós rész előbb, az FP utána) - `applySebFpCserével` (engine/harc/ep-logic.ts, a headless sim is ezt hívja).
+      A visszavonás-felirat: „Sebesülés: X ÉP (V) - Elpusztíthatatlan: N → FP".
   - **💚 Gyógyulás overlay popup**:
     - Típus gombok: ÉP, FP (kerek, aktív=zöld, disabled ha az adott típusból nincs seb)
     - Ha csak egy típusú seb van → auto-select (nem kell választani)

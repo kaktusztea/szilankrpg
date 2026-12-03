@@ -3,6 +3,7 @@ schema_version: 1
 
 név: "Udvari ork"
 leírás: ""
+méret_kategória: 4           # lénykategória 1-7 (md/065_03 "Lények méret különbsége")
 tulajdonság_keretek:
   erő: [-1, 6]
   edzettség: [-1, 5]

@@ -111,13 +111,12 @@ def sebesules_te_levonas(kat, ft_enyhites):
 # Fegyvergenerátor-adapter: generátor módok[] → spec-kompatibilis "fegyver mód"
 # ─────────────────────────────────────────────────────────────────────────────
 
-# fegyverhossz kategória → durva "Pengehossz" (fegyverviszony §5.2). A generátor
-# fegyverhossz kat. (0..12) egy MÁS skála, mint a régi 0/0.5/1/1.5/2/3/4/5 pengehossz -
-# ez a leképezés BECSLÉS (nincs 1:1 kanonikus megfeleltetés), csak a fegyverviszony
-# elő/hátrány irányához kell, ne kezeld pontos fizikai mértékként.
-_FEGYVERHOSSZ_TO_PENGEHOSSZ = {
-    0: 0, 1: 0, 2: 0.5, 3: 1, 4: 1, 5: 1.5, 6: 1.5, 7: 2, 8: 2, 9: 3, 10: 3, 11: 4, 12: 5,
-}
+# Fegyverviszony (md/065_03_04, engine_spec §44): Fegyverelőny / Fegyverhátrány ennyi fegyverhossz-kategória különbségtől.
+FEGYVERVISZONY_KUSZOB = _load_table("konstansok.json")["harc_feloldás"]["fegyverviszony_küszöb"]
+# Belharcos fegyver: a Belharci helyzet `belharc_fegyverhossz` tiltásának határa (harci_helyzetek.yaml - max 1 kategória).
+BELHARC_MAX_HOSSZ = next(
+    f["érték"] for h in _load_table("harci_helyzetek.json") if h["név"] == "Belharci helyzet"
+    for t in h.get("tiltások") or [] if t["id"] == "belharc_fegyverhossz" for f in t["feltétel"])
 
 KATEGORIA_TO_HARCMODOR = {
     "közelharci": "Közelharc", "kardvívó": "Kardvívás", "romboló": "Rombolás",
@@ -143,7 +142,6 @@ class FegyverMod:
     atutes: int
     jelleg: str          # a generátor sebzésjelleg-neve (zúzó/szúró/vágó-egyenes/vágó-íves)
     erolimit: int
-    pengehossz: float
     sebzes_hatrany: int   # 0 = elsődleges, -1 = másodlagos (Hátrány-1 sebzésdobásra)
     fegyverhossz: int = 0        # kanonikus fegyverhossz-kategória (0..12) - a belharc tiltás-keret forrása
     extrak: tuple = ()           # a fegyver extra-id-jei (pl. pancelszuras_belharcban) - belharc kivételekhez
@@ -167,7 +165,6 @@ def generator_fegyverek(ero=2):
                 nev=rec["név"], kategoria=rec["kategória"],
                 te=m["TE"], ve=m["VE"], sp=m["SP"], sebesseg=m["SEB"], atutes=m["AT"],
                 jelleg=m["tipus"], erolimit=m["erőbónusz_limit"],
-                pengehossz=_FEGYVERHOSSZ_TO_PENGEHOSSZ[f.hossz],
                 sebzes_hatrany=m["sebzes_hatrany"],
                 fegyverhossz=f.hossz,
                 extrak=tuple(rec.get("extrak", [])),
@@ -337,7 +334,7 @@ class Harcos:
         if self.helyzet != "belharci_helyzet":
             return False
         páncélszúró = "pancelszuras_belharcban" in self.mod.extrak
-        hossz_tiltva = self.mod.fegyverhossz > 1 and not páncélszúró
+        hossz_tiltva = self.mod.fegyverhossz > BELHARC_MAX_HOSSZ and not páncélszúró
         nem_közelharc = KATEGORIA_TO_HARCMODOR.get(self.mod.kategoria, "") != "Közelharc"
         return hossz_tiltva or nem_közelharc
 
@@ -387,10 +384,10 @@ class Harcos:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def fegyverviszony(tamado: Harcos, vedo: Harcos):
-    d = tamado.mod.pengehossz - vedo.mod.pengehossz
-    if d >= 1:
+    d = tamado.mod.fegyverhossz - vedo.mod.fegyverhossz
+    if d >= FEGYVERVISZONY_KUSZOB:
         return "fegyverelőny"
-    if d <= -1:
+    if d <= -FEGYVERVISZONY_KUSZOB:
         return "fegyverhátrány"
     return "fegyverazonosság"
 
