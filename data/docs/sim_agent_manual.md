@@ -1,0 +1,316 @@
+# Szilánk RPG headless sim - kézikönyv AI agenteknek
+
+Ez a kézikönyv annak szól, aki (AI agent vagy script) a Szilánk RPG szabályrendszerét a webapp GUI-ja nélkül akarja
+lejátszani: próbákat, szituációkat, közelharcot, manővert, távharcot, teljes csatát. A részletes mező-referencia a repóban:
+`data/docs/sim_spec.md`. Ez a dokumentum a *használatot* írja le.
+
+---
+
+## 1. Mi ez, és mire jó
+
+- A sim a webapp **saját szabálymotorját** hívja (`web/karakter/src/engine/`), nem egy újraírt modellt. Amit a sim kiszámol,
+  azt mutatná a webapp popupja is ugyanabban a helyzetben.
+- **Eseménynapló-alapú**: van egy kiinduló állapot (forgatókönyv) és lépések sora. Minden lépés eredménye egy napló-bejegyzés.
+  Bármely pillanat állapota = kiinduló állapot + napló eddigi része.
+- **Determinisztikus**: a kockák a forgatókönyv `seed`-jéből és a lépés sorszámából jönnek. Ugyanaz a forgatókönyv +
+  ugyanazok a lépések = ugyanaz a napló. Kockát kézzel is megadhatsz (`dobások`), ha egy konkrét esetet akarsz vizsgálni.
+- **Szigorú**: elgépelt mező, ismeretlen id, szabálytalan lépés → érthető hibaüzenet, nem csendes alapérték.
+  A hibaüzenet többnyire megmondja a lehetséges értékeket is. Olvasd el, mielőtt újrapróbálod.
+
+Három jellegzetes használat:
+
+| Cél | Eszköz |
+|---|---|
+| Egy szabály / helyzet kipróbálása, lépésről lépésre | `step` (JSONL párbeszéd) |
+| Egy harcos irányítása egy teljes csatában, a többit a beépített AI viszi | `auto --strategia <id>=kulso` |
+| Előre megírt lépéssor lejátszása, regresszió | `run`, `replay` |
+
+---
+
+## 2. Előkészítés
+
+```bash
+cd web/karakter
+npm run sim:build          # → dist-sim/sim.mjs (önálló Node ESM, ~3 s)
+```
+
+- Futtatás: `node dist-sim/sim.mjs <parancs> ...` a `web/karakter` mappából.
+- A játékadatot a repó `data/` mappájából olvassa (`--data <útvonal>` felülírja).
+- Kimenet: JSON a stdout-on. Hiba: `{"hiba": "..."}` (a `step` / `auto` párbeszédben a stdout-on, egyébként a stderr-en),
+  kilépési kód 2 = bemenet-hiba, 3 = belső hiba.
+- A saját futásaid naplóit **ne a repóba** írd (a repóban csak a golden naplók élnek: `src/sim/__golden__/`).
+
+---
+
+## 3. A forgatókönyv (kiinduló állapot)
+
+```json
+{
+  "seed": 1234,
+  "kör": 0,
+  "leírás": "Szabad szöveg: mi a helyzet (a sim nem értelmezi, neked szól)",
+  "környezet": {},
+  "harcosok": [
+    { "id": "a", "oldal": 0, "karakter": "../../data/karakter/test_karakter2.json" },
+    { "id": "b", "oldal": 1, "karakter": { "...": "beágyazott karakter JSON" } }
+  ]
+}
+```
+
+- `karakter`: a webapp karakter-JSON-ja (export a webappból), útvonalként (a forgatókönyv fájlhoz képest) vagy beágyazva.
+  Betöltéskor a webapp validálója ellenőrzi.
+- `oldal`: csapat. Az `auto` addig harcol, amíg egy oldalon marad harcképes harcos.
+- A harcos futásidejű állapota a karakter `session` mezője: sebek, VÉ-csökkenés, taktikák, harci helyzetek, státuszok.
+  Ezt a lépések változtatják. Ha a harc előtt mást akarsz (pl. tiszta lap), a karakter JSON-ban állítsd be, vagy egy
+  `beállít` lépéssel.
+- Automatikus státuszok (mint az appban): Akadály → Fizikai, ÉP → Sérült. Ezeket a sim maga teszi fel.
+
+---
+
+## 4. Parancsok
+
+| Parancs | Mire |
+|---|---|
+| `run <fk> <lépések.json> [--naplo n.json]` | Egy lépés-tömb lejátszása; a teljes naplót kiírja. Az első hibás lépésnél megáll (a hiba megmondja, hányadik). |
+| `step <fk> [--naplo n.json]` | Párbeszéd: stdin soronként egy JSON lépés, stdout soronként egy napló-bejegyzés (vagy `{"hiba"}`). `--naplo`-val folytatható: a meglévő naplót előbb visszajátssza. |
+| `auto <fk> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor N] [--naplo n.json]` | Teljes csata. A `kulso` harcosokról kérdez (6. fejezet). |
+| `nezet <fk> [n.json]` | Tömör jelenet-nézet (a napló végén): kör, ki következik, folyamatban lévő manőver, harcosonként a döntéshez kellő adatok. |
+| `allapot <fk> <n.json> [--lepes N] [--harcos id]` | A teljes világ (vagy egy karakter JSON-ja) N lépés után. A karakter JSON a webappba betölthető. |
+| `replay <fk> <n.json>` | Egy napló újrajátszása a mai szabályokkal; kilépési kód 1, ha más jön ki. |
+
+Egylépéses hívás (minden alkalommal új folyamat, az állapot a naplófájlban él):
+
+```bash
+echo '{"lépés":"kör_eleje"}' | node dist-sim/sim.mjs step f.json --naplo /tmp/n.json
+```
+
+---
+
+## 5. Lépések - gyors referencia
+
+Minden lépés egy JSON objektum `lépés` mezővel. Közös opcionális mező: `dobások` (kockaértékek dobás-sorrendben; a többit a
+seed dobja). Az összes mező: `sim_spec.md`.
+
+### 5.1 Állapot
+
+| Lépés | Példa |
+|---|---|
+| `beállít` | `{"lépés":"beállít","ki":"a","mező":"session.aktív_taktikák","érték":[{"név":"Támadó","fok":2}]}` |
+
+Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `session.aktív_taktikák` (`[{név, fok?}]`),
+`session.aktív_helyzetek` (helyzetnevek), `session.aktív_státuszok` (pl. `"vérző (1)"`), `session.aktív_fegyver_index`,
+`session.aktív_távfegyver_index`, `session.fegyverfogás` (`egyfegyveres` / `fegyver_pajzs` / `fegyver_hárító` / `kétkezes`),
+`fegyverek`, `távfegyverek`, `tulajdonságok.<név>`.
+
+### 5.2 Próbák
+
+```json
+{"lépés":"tulajdonságpróba","ki":"a","tulajdonság":"erő","nehézság_ELGÉPELVE":5}     → hiba: ismeretlen mező
+{"lépés":"tulajdonságpróba","ki":"a","tulajdonság":"erő","nehézség":5}
+{"lépés":"képzettségpróba","ki":"a","képzettség":"akrobatika","tulajdonság":"ügyesség","nehézség":12,"eh":1}
+{"lépés":"képzettségpróba","ki":"a","képzettség":"észlelés","tulajdonság":"érzékenység","ellenpróba":true}
+```
+
+- Pontosan egy kell: `nehézség` (-1 = rejtett célszám) vagy `ellenpróba: true`.
+- Opciók: `eh` (-2..+2, kézi Előny/Hátrány), `módosító` (KM dobásmódosító), `összetett`, `kiterjesztések`, `helyzetfüggő`,
+  `vállalás`, `szituációs`, `érzék`, `fortélyBónuszok`. Az eredmény felsorolja a választható opciókat
+  (`módosítóTáblák`, `kiterjesztőFortélyok`, `fortélyBónuszok`, `szituációs`, `érzékOpciók`) - ezekből építsd a következő lépést.
+- Eredmény: `kimenet` (`dobás` / `lehetetlen` / `biztos_siker` / `tiltott`), `bázis`, `célszám`, `összeg`, `siker`, `felirat`.
+
+### 5.3 Szituációk (md/150) és ellenpróba
+
+```json
+{"lépés":"szituáció","szituáció":"eses_magasbol","ki":"a","tulajdonság":"edzettség","sor":3,"módosítók":["susnya","bőrvért+"]}
+{"lépés":"szituáció","szituáció":"lopakodas_rejtozes_es_eszlelese","ki":"a","tulajdonság":"ügyesség",
+ "ellenfél":{"ki":"b","módosítók":["aktív észlelés"]}}
+{"lépés":"ellenpróba","próbázó":{"lépés":"tulajdonságpróba","ki":"a","tulajdonság":"gyorsaság"},
+ "ellenfél":{"lépés":"tulajdonságpróba","ki":"b","tulajdonság":"gyorsaság"},"darab":3}
+```
+
+- A szituációk listája, ágai, nehézség-táblái és módosítói: `data/tables/szituaciok.json`. Rossz `ág` / `sor` / módosítónév
+  esetén a hiba felsorolja a lehetőségeket.
+- Ellenpróba döntetlen: `győztes: null` - a hatás is döntetlen; ha indokolt, kérj újabb ellenpróbát.
+- 15 szituációnak nincs gépi próbája (szöveges, vagy harci mechanika): a hiba ezt jelzi; ilyenkor a harci lépéseket használd.
+
+### 5.4 Közelharc
+
+| Lépés | Mezők |
+|---|---|
+| `kör_eleje` | - (VÉ regeneráció, a kör-állapot törlése) |
+| `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{id: szám}`), `távharc?` (id-k, akik ebben a körben lőnek) |
+| `támadás` | `ki`, `cél`, `mód?` (fegyvermód index), `eh?`, `kézi?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?` |
+| `passz` | `ki` |
+| `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?`, `elpusztíthatatlan?` (zuhanás, vérzés, égés...) |
+| `haldoklás_próba` / `stabilizál` / `győzelmi_szabály` | `ki` |
+| `kör_vége` | - (a le nem adott támadások elvesznek) |
+
+- Kezdeményezés után **sorrend van**: csak a soron következő harcos léphet (`támadás` / `passz` / `manőver` / `lövés`).
+  A hiba megmondja, ki következik. Kezdeményezés nélkül a támadás szabad (egyedi teszt).
+- A pár-szabályokat (Fegyverelőny / -hátrány, Közrefogás, Hátulról támadás pajzs nélkül, Roham lejárat, méretkülönbség)
+  a sim maga alkalmazza a támadás idejére.
+
+### 5.5 Manőver (fázisonként)
+
+```json
+{"lépés":"manőver","ki":"a","cél":"b","manőver":"lefegyverzés","mp":2,"ellenMp":1,"követelmény":"mind"}
+{"lépés":"manőver_fázis"}
+{"lépés":"manőver_fázis"}
+```
+
+- A `manőver` elindítja (elhasználja `ki` támadását, max 1 / kör). Az MP-t **előre** kell megadni (max 4 / védő max 2,
+  a maradék keretből). A követelmények közül, amit a gép nem tud eldönteni, ahhoz `követelmény` kell (a hiba felsorolja őket).
+- Utána fázisonként egy `manőver_fázis` (Megakasztás / Végrehajtás / Ellenpróba). Közben más harci lépés hiba.
+  `manőver_megszakít`: elveti, az MP megmarad.
+- Siker után a gépi hatás (pl. Földön fekve, Belharci helyzet, fix ÉP seb) automatikus (`gépiHatás`), a többi szöveges hatást
+  (`hatás`) neked kell `beállít`-tal alkalmazni, ha számít.
+- A manőverek listája, fázisai, nehézsége, követelményei: `data/tables/manoverek.json`, vagy a `nezet` `manőverek` mezője.
+
+### 5.6 Távharc
+
+```json
+{"lépés":"kezdeményezés","távharc":["a"]}
+{"lépés":"lövés","ki":"a","cél":"b","távolság":25,"szorzók":{"célpont_mozgás":3,"szél":1},"kitérés":"íjak"}
+{"lépés":"területlövés","lövészek":["a","c"],"célpontok":["b","d"],"íj":"Rövid íj","távolság":60,"pajzs":{"b":"közepes"}}
+```
+
+- A lövész aktív távfegyverével lő (`session.aktív_távfegyver_index`). Kezdeményezésnél a `távharc` listán szereplők a
+  távfegyver ütemében kapnak sorhelyet, és azokon csak lőhetnek.
+- Szorzó-id-k: `data/tables/tavharc_szorzok.json`. `kitérés`: a cél Lövéskitérése, a bejövő fegyver kategóriája
+  (`nem_alkalmas_tárgyak`, `korlátosan_alkalmas`, `dobófegyverek`, `íjak`, `nyílpuskák`).
+- Nyílpuska: lövés után a következő kör újratöltés (nincs támadás), hacsak a fortély nem enyhíti.
+- `páros: true`: Páros, kétkezes hajítás (hajítófegyver, 2 dobás Hátrány-1-gyel).
+
+---
+
+## 6. Teljes csata külső irányítóként (`auto` + `kulso`)
+
+Ez a fő mód egy intelligens agentnek: te irányítod a saját harcosod(at), a többit a beépített `taktikai_ai` (vagy egy másik
+agent). A sim viszi a kör menetét, a sorrendet, a manőver-fázisokat, a haldoklás-próbákat.
+
+```bash
+node dist-sim/sim.mjs auto csata.json --strategia b=kulso --naplo /tmp/csata.naplo.json
+```
+
+A protokoll soronként egy JSON:
+
+- **stdout → te**: `{"kérdés": {"fajta": "...", "ki": "b", "jelenet": {...}, "hiba": "..."?}}`
+- **te → stdin**: a válasz egy sorban.
+- A harc végén az utolsó stdout sor: `{"eredmény": {"győztes": 0, "kör": 4, "lépések": 34, "harcosok": [...]}}`
+  (`győztes`: a győztes oldal, vagy `null`: döntetlen / körlimit).
+
+### 6.1 A kérdések és a válaszok
+
+| `fajta` | Mikor | Válasz |
+|---|---|---|
+| `kör` | Minden kör elején, a kezdeményezés előtt | `{"lépések": [ ...csak beállít / próba, csak a saját harcosodra ], "távharc": true?}` - pl. taktikaváltás: `{"lépések":[{"lépés":"beállít","ki":"b","mező":"session.aktív_taktikák","érték":[{"név":"Védő","fok":1}]}]}`; semmi: `{}` |
+| `támadás` | A harcosod sorhelyén | **Egy** lépés a te harcosodtól: `támadás`, `lövés` (ha `távharc`-ot jelentettél), `manőver`, `passz`, `területlövés`. A manőver fázisait a sim lefuttatja. |
+| `ellenMp` | Egy manőver ellened, ha a támadó nem adta meg | Egy szám (0..2, a maradék MP-dből) |
+
+- **Hiba esetén** ugyanazt a kérdést kapod vissza `hiba` mezővel (pl. rossz célpont, szabálytalan manőver). Javítsd, és válaszolj újra.
+- Ha a te harcosod manőverezik egy szintén `kulso` védő ellen, add meg az `ellenMp`-t is a lépésben (különben hibát kapsz).
+- A `kör` kérdésnél a taktika a kezdeményezés előtt kerül fel, így a Kezdeményező taktika a KÉ-re is hat.
+
+### 6.2 A `jelenet` (amiből döntesz)
+
+```json
+{
+  "kör": 2,
+  "következő": {"ki": "b", "index": 1},
+  "manőver": null,
+  "harcosok": [
+    {"id": "a", "oldal": 0, "halott": false, "harcképtelen": false, "haldoklik": false, "stabilizált": false,
+     "ÉP": {"max": 40, "maradék": 27}, "TÉ": 52, "VÉ": 61, "KÉ": 19, "fegyver": "Kard, lovag", "fegyverhossz": 3,
+     "támadások": 2, "vé_csökkenés": 6, "manőverPont": 4,
+     "taktikák": [{"név": "Támadó", "fok": 1}], "helyzetek": ["Hátulról támadás"], "státuszok": ["sérült (1)"],
+     "manőverek": [{"id": "lefegyverzés", "nehézség": 10, "fázisok": "V,E", "követelmény": "KM dönt"}]}
+  ]
+}
+```
+
+- `manőverek`: csak a nem tiltott manőverek; `követelmény`: `teljesül` / `normál hiány` (Hátrány-2 az Ellenpróbán) /
+  `KM dönt` (neked kell `követelmény`-t adni a `manőver` lépésben - légy őszinte: ha a narratív feltétel nem áll fenn, `erős`).
+- `TÉ` / `VÉ`: a mostani, minden módosítóval (taktika, helyzet, VÉ-csökkenés). A VÉ a támadások ellen számít.
+- Részletesebb adat: `allapot --harcos <id>` (a teljes karakter JSON).
+
+### 6.3 Mintapárbeszéd
+
+```text
+← {"kérdés":{"fajta":"kör","ki":"b","jelenet":{...}}}
+→ {"lépések":[{"lépés":"beállít","ki":"b","mező":"session.aktív_taktikák","érték":[{"név":"Védő","fok":1}]}]}
+← {"kérdés":{"fajta":"ellenMp","ki":"b","manőver":"földrevitel","támadó":"a","jelenet":{...}}}
+→ 2
+← {"kérdés":{"fajta":"támadás","ki":"b","jelenet":{...}}}
+→ {"lépés":"támadás","ki":"b","cél":"c"}
+← {"kérdés":{"fajta":"támadás","ki":"b","hiba":"c halott","jelenet":{...}}}
+→ {"lépés":"támadás","ki":"b","cél":"a"}
+...
+← {"eredmény":{"győztes":1,"kör":5,"lépések":41,"harcosok":[...]}}
+```
+
+### 6.4 Utána
+
+- A `--naplo` fájl minden lépést és eredményt tartalmaz (kockákkal). Ebből elemezheted a harcot, vagy `replay`-jel
+  ellenőrizheted, és `allapot --lepes N`-nel bármelyik pillanatot visszanézheted.
+- Ugyanez a forgatókönyv más `seed`-del más kockákat ad - egy stratégia értékeléséhez több seeden futtass.
+
+---
+
+## 7. A beépített `taktikai_ai` (az ellenfeled)
+
+A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert kihasználható:
+
+- Kör elején **súlyozott véletlennel** dönt: taktikaváltás (állapotfüggő súlyok: jó ÉP-nél Támadó, rossznál Védő / Teljes
+  Védekezés, rohamot egyszer egy harcban) VAGY egy manőver (Belharcba kerülés, ha legalább 3 kategóriával rövidebb, belharcos
+  fegyvere van; Mögékerülés túlerőben; földrevitelek; Felállás, ha a földön fekszik).
+- Célpont: mindig a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél.
+- Ellen-MP: véletlenszerű, a manőver veszélyessége szerint.
+- Csak közelharcban dönt (távharci és lovas döntést nem hoz). Teljes Védekezésben passzol.
+
+---
+
+## 8. Tippek, buktatók
+
+- **Olvasd a hibaüzenetet.** Szinte mindig felsorolja a helyes értékeket (lehetséges ágak, sorindexek, id-k, ki következik).
+- **Id-k és nevek**: a játékadat `data/tables/*.json`-ban (manőverek, szituációk, taktikák, harci helyzetek, fegyverek,
+  távfegyverek, szorzók). A taktikát és a helyzetet a `session`-ben **név** szerint kell megadni (`"Támadó"`, `"Földön fekve"`),
+  a manővert és a szituációt **id** szerint (`"lefegyverzés"`, `"eses_magasbol"`).
+- **Egy lépés = egy döntés.** Ne próbálj „előre” több harcost léptetni: a sorrendet a sim tartja.
+- **A kocka nem a tiéd.** A `dobások` mezővel kényszeríthetsz kockát, de egy játszma értékeléséhez ne tedd - az torzít.
+  Kényszerített kockát what-if vizsgálatra használj (pl. „mi lett volna, ha 20-at dob").
+- **Narratív feltételek** (KM-döntés): ahol a sim `követelmény`-t vagy `beállít`-ot kér, ott te vagy a KM. Légy
+  következetes: ha nincs hely kitérni, ne jelents Lövéskitérést.
+- **Haldoklás**: `auto` a harc végén (és `--haldoklas-kor N`-nél N körönként) dobat. Kézi futásnál neked kell
+  `haldoklás_próba` / `stabilizál` lépést adni.
+
+---
+
+## 9. Amit a sim (még) nem modellez
+
+- Mozgás, pozíció, távolság-változás a térben (a `távolság` minden lövésnél a te bemeneted).
+- Harci láz fokozatai, Öngyilkos roham „1x / küzdelem” korlátja, élőholt / szörny regeneráció.
+- Lovas harc döntései, csatamágia (md/076).
+- Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):
+  ezek a `hatás` szövegben vannak, `beállít`-tal alkalmazhatók.
+- A „Lövész nyúl a fegyveréért” kezdeményezés-módosítói (kézzel: `kezdeményezés` `kézi` / `eh`).
+
+Ha egy szabályt hibásnak vagy hiányosnak találsz, a naplórészlettel (forgatókönyv + lépések) jelezd: így pontosan
+reprodukálható.
+
+---
+
+## 10. Kapcsolat a webappal
+
+A sim **nem a futó webappot hívja**: külön Node-folyamat, ugyanazzal a szabálykóddal (`web/karakter/src/engine/`) és
+játékadattal (`data/tables/*.json`), mint az app. Ezért számol ugyanúgy, de futás közben nincs kapcsolat köztük.
+
+Adatcsere karakter JSON-nal, mindkét irányban:
+
+- **App → sim**: a webappban egy karakter egyedi mentése (`<név>_<tsz>tsz.json`) változtatás nélkül mehet a forgatókönyv
+  `karakter` mezőjébe (útvonalként). A mentés extra mezői (`mentés_dátum`, `_undo`) nem zavarnak.
+- **Sim → app**: `node dist-sim/sim.mjs allapot <fk> <napló> --harcos <id> > karakter.json` - a karakter a napló végén (vagy
+  `--lepes N` után), sebekkel, VÉ-csökkenéssel, státuszokkal, taktikákkal. Az app fájlbetöltésével visszatölthető, és a
+  webappban folytatható a játék.
+
+Programból (Node / TS, a CLI nélkül) ugyanez elérhető a `web/karakter/src/sim/` moduljaiból: `forgatókönyvFájl` /
+`kezdőVilág` (vilag.ts), `végrehajt`, `futtat`, `visszajátszik` (feloldas.ts), `autoHarc` (generátor: kérdés-válasz),
+`autoFuttat` (auto.ts), `jelenet` (strategia.ts).

@@ -3,7 +3,7 @@
 > Cél: komplett próbák, (később) harcok és hatás-mechanizmusok lejátszása GUI nélkül, külső teszter AI vagy
 > script vezérlésével, a webapp SAJÁT szabálymotorjával (nem újraírt szabályokkal).
 > Kód: `web/karakter/src/sim/`. Állapot: F1 (Tulajdonság- és Képzettségpróba) + F2 (közelharci kör). Ütemterv: DEVSTATE „Headless sim”.
-> A harc szabálylogikája: engine_spec §44.
+> A harc szabálylogikája: engine_spec §44. Használati kézikönyv AI agenteknek / scripteknek: `sim_agent_manual.md`.
 
 ## Elv
 
@@ -161,6 +161,31 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
 |---|---|---|
 | `lövés` | `ki`, `cél`, `távolság` (m) (a `kezdeményezés` `távharc` sorhelyén, vagy sor nélkül), `szorzók?` (`{ célpont_mozgás?, lövész_mozgás?, célpont_méret?, észlelhetőség?, szél? }`: id a `tavharc_szorzok.json`-ból; elhagyva a Távharc fül alapja), `kitérés?` (a cél Lövéskitérése: a bejövő fegyver kategóriája, `konstansok.lövéskitérés` kulcs), `páros?` (Páros, kétkezes hajítás, md/073: csak hajítófegyver; 2 Célzó dobás, mindkettő Hátrány-1, külön sebzés, 1 támadás; eredmény: `lövések`), `eh?`, `kézi?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?`, `dobások?` | Elhasználja `ki` következő (`táv`) támadását; nincs több-támadás levonás (md/070). Nyílpuska újratöltés nélkül: a következő kör újratöltés. Kitérés (md/073): Akrobatika + Gyorsaság + fortély + k10 vs a kategória + táv célszáma (a legtávolabbi sáv a határ fölött); siker → `kitért` (a lövés elvész), kudarc → célpont mozgás „Sikertelenül szándékosan kitérő cél". Célzó dobás: CÉ (+ Idea, fortély, taktika, helyzet) + k20 (E/H: `cé_dobás` források) vs VÉ = szorzók összege × cella (cella = táv / Osztó ↑; negatív összegnél cella - |összeg|). Elhibázva: nincs VÉ csökkentés. Találat: Sebzésdobás k20 (Előny a CÉ k20-ból + `sebzés` források) + táv-SP (alap + Erőbónusz + Mesterfegyver) + páncél mátrix / extrák - SFÉ (Átütés) → ÉP, VÉ -3. |
 | `területlövés` | `lövészek`, `célpontok` (diszjunkt), `íj` (a csapat egy íja, Íjászat harcmodorú távfegyver), `távolság`, `pajzs?` (`{ id: kicsi \| közepes \| nagy }`), `elpusztíthatatlan?`, `dobások?` | Területlövés (md/077), csak íjjal. K = a lövészek Íjászat-szintjének átlaga. Célszám = 10 + ⌊táv / 20⌋ - ⌊K / 3⌋ - lövészek száma + pajzs (3 / 6 / 9). Minden célpont k20-at dob: eléri → 1 találat, minden további +3 → +1. Minden lövész egy `táv` támadását elhasználja (ha van sor). Sebzés találatonként (md/077 „Sebzés"): k20 + az íj SP-je + a lövészek átlagos Erőbónusza ↓ (az íj limitjéig) + átlagos Mesterfegyver SP ↓ (az adott íjra) + páncél mátrix - SFÉ (Átütés) → ÉP, VÉ -3; eredmény: `sp`, célpontonként `sebek`. |
+
+## Automatikus harc, stratégia, külső irányító (F4c)
+
+`node dist-sim/sim.mjs auto <forgatókönyv> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor 0] [--naplo n.json]`
+
+- Kör: `kör_eleje` → döntések → `kezdeményezés` → a támadási sor végig → `kör_vége`, amíg egy oldal marad (harcképes) vagy
+  `--max-kor`. A végén (és `--haldoklas-kor N`: N körönként) a haldoklók Haldoklás-próbát dobnak (md/061_03 „2 percenként":
+  a kör hossza nem rögzített, md/063_01). Utolsó stdout sor: `{ eredmény: { győztes (oldal | null), kör, lépések, harcosok } }`.
+- Minden döntés közönséges lépés (`beállít` taktika, `manőver` + automatikus `manőver_fázis`, `támadás`, `passz`,
+  `haldoklás_próba`): a `--naplo` visszajátszható, golden napló is lehet.
+- **`taktikai_ai`** (`sim/strategia.ts`): a `code/fegyvergenerator/taktikai_ai.py` portja. Kör elején súlyozott véletlen:
+  taktikaváltás (az összes közelharci taktika, állapotfüggő súlyok) VAGY manőver-terv (Belharcba kerülés, Belharcból
+  kibontakozás, Mögékerülés, Földrevitel, Gáncsolás, Átdobás, Lábkirántás, Felállás, Rávetődés x2) - a manőver az első
+  saját támadás helyén. Célpont: a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél. Ellen-MP: súlyozott
+  véletlen (Python `ellenfel_mp_counter_dontes`). A Python közelítései helyett: követelmény = engine (a KM-döntést a Python
+  feltétel adja), MP = a valódi keret (max), helyzetfüggő = a manőver táblájának legközelebbi sora (Erő-különbség, Túlerő).
+  Teljes Védekezésben passz. Csak közelharc (mint a Python). A véletlen a forgatókönyv seedjéből: determinisztikus.
+- **`kulso`** (AI agent / script): stdout soronként `{ kérdés: { fajta, ki, jelenet, hiba? } }`, stdin soronként a válasz:
+  - `kör` (kör elején, a kezdeményezés előtt): `{ "lépések": [ ...beállít / próba a saját harcosra ], "távharc": true? }`;
+  - `támadás` (a harcos sorhelyén): egy lépés (`támadás`, `lövés`, `manőver` - `ellenMp`-vel, ha a védő is külső -, `passz`,
+    `területlövés`); a manőver fázisai automatikusan futnak;
+  - `ellenMp` (egy manőver ellene, ha a támadó nem adta meg): egy szám.
+  Szabálytalan válasz: ugyanaz a kérdés `hiba`-val. A `jelenet` tömör nézet: kör, a sor eleje, a folyamatban lévő manőver,
+  harcosonként ÉP, TÉ / VÉ / KÉ, fegyver, fegyverhossz, támadásszám, MP, taktikák, helyzetek, státuszok, a nem tiltott
+  manőverek a követelmény-állapotukkal. Ugyanez: `node dist-sim/sim.mjs nezet <forgatókönyv> [napló]`.
 
 ## Napló-bejegyzés
 

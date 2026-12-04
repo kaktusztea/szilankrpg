@@ -7,6 +7,10 @@
  *   node sim.mjs replay  <forgatókönyv.json> <napló.json>            exit 1 if the current rules give a different result
  *   node sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [--harcos id]
  *                                                                   world after N entries; --harcos: that karakter JSON (webapp-importable)
+ *   node sim.mjs auto    <forgatókönyv.json> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor 0] [--naplo napló.json]
+ *                                                                   automatic fight; a `kulso` harcos: one JSON question per stdout line,
+ *                                                                   one JSON answer per stdin line (sim/auto.ts); last line: the result
+ *   node sim.mjs nezet   <forgatókönyv.json> [napló.json]           compact scene view for an agent (sim/strategia.ts jelenet)
  * Common: --data <repo data/ folder> (default: next to the bundle, ../../../data).
  */
 import { readFileSync, writeFileSync, existsSync } from 'fs';
@@ -15,6 +19,8 @@ import { fileURLToPath } from 'url';
 import { createInterface } from 'readline';
 import type { GameData } from '../engine/data-loader';
 import { loadGameDataSync } from './load-gamedata';
+import { autoHarc, type Irányító, type Válasz } from './auto';
+import { jelenet } from './strategia';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
@@ -43,6 +49,9 @@ async function main(argv: string[]): Promise<number> {
   const naplóÚt = opció(args, '--naplo');
   const lépésN = opció(args, '--lepes');
   const harcosId = opció(args, '--harcos');
+  const stratégia = opció(args, '--strategia');
+  const maxKör = opció(args, '--max-kor');
+  const haldoklásKör = opció(args, '--haldoklas-kor');
   const [parancs, fkÚt, másik] = args;
   if (!parancs || !fkÚt) throw new SimHiba('használat: run | step | replay | allapot <forgatókönyv.json> ... (l. cli.ts fejléc)');
   const data = loadGameDataSync(dataRoot);
@@ -86,6 +95,34 @@ async function main(argv: string[]): Promise<number> {
       const napló = másik ? olvasJson(másik) as NaplóBejegyzés[] : [];
       const világ = előreteker(kezdő, lépésN === undefined ? napló : napló.slice(0, Number(lépésN)), data);
       ki(harcosId ? harcos(világ, harcosId).karakter : világ);
+      return 0;
+    }
+    case 'auto': {
+      const irányítás = Object.fromEntries((stratégia ?? '').split(',').filter(Boolean).map(x => {
+        const [id, s] = x.split('=');
+        if (s !== 'taktikai_ai' && s !== 'kulso') throw new SimHiba(`--strategia ${x}: taktikai_ai / kulso`);
+        harcos(kezdő, id);
+        return [id, s as Irányító];
+      }));
+      const it = autoHarc(kezdő, data, { irányítás, maxKör: maxKör ? Number(maxKör) : undefined, haldoklásKör: haldoklásKör ? Number(haldoklásKör) : undefined });
+      let r = it.next();
+      const sorok = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
+      while (!r.done) {
+        process.stdout.write(JSON.stringify({ kérdés: r.value }) + '\n');
+        const sor = await sorok.next();
+        if (sor.done) throw new SimHiba('auto: a külső irányító nem válaszolt (stdin vége)');
+        let válasz: Válasz;
+        try { válasz = JSON.parse(sor.value) as Válasz; } catch { válasz = null as unknown as Válasz; }
+        r = it.next(válasz);
+      }
+      const { világ, napló, győztes, kör } = r.value;
+      if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
+      process.stdout.write(JSON.stringify({ eredmény: { győztes, kör, lépések: napló.length, harcosok: jelenet(világ, data).harcosok.map(h => ({ id: h.id, oldal: h.oldal, halott: h.halott, harcképtelen: h.harcképtelen, ÉP: h.ÉP })) } }) + '\n');
+      return 0;
+    }
+    case 'nezet': {
+      const napló = másik ? olvasJson(másik) as NaplóBejegyzés[] : [];
+      ki(jelenet(előreteker(kezdő, napló, data), data));
       return 0;
     }
     default: throw new SimHiba(`ismeretlen parancs: "${parancs}"`);

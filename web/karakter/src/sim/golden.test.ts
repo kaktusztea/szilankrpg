@@ -5,6 +5,7 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { forgatókönyvFájl, kezdőVilág } from './vilag';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
+import { autoFuttat, autoHarc } from './auto';
 import { clampEHSzint } from '../engine/dice';
 import { collectCéDobásInfo, netElőnySzint } from '../engine/harc/combat-roll-info';
 import { távTámadások } from './tavharc';
@@ -218,5 +219,48 @@ describe('sim páros hajítás (md/073), területlövés (md/077)', () => {
     const e = r.bejegyzés.eredmény as { sp: { íj: number; erőBónusz: number; mfBónusz: number; összesen: number }; célpontok: { találat: number; sebek: unknown[] }[] };
     expect(e.sp.összesen).toBe(e.sp.íj + e.sp.erőBónusz + e.sp.mfBónusz);
     expect(e.célpontok[0].sebek.length).toBe(e.célpontok[0].találat);
+  });
+});
+
+describe('sim auto (F4c): taktikai_ai (a Python taktikai_ai.py portja) + külső irányító', () => {
+  /** A clean fighter: no wounds / situations / tactics, one weapon. */
+  const harcosK = (fegyver: string) => {
+    const k = structuredClone(data.testKarakter);
+    k.fegyverek = [{ ...k.fegyverek[0], alap: fegyver, név: '' }];
+    k.session = { ...k.session, sebzések: [], aktív_helyzetek: [], aktív_taktikák: [], vé_csökkenés: 0, fegyverfogás: 'egyfegyveres', aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1 };
+    return k;
+  };
+  const világ = (seed: number) => kezdőVilág({ seed, kör: 0, környezet: {}, harcosok: [
+    { id: 'kés', oldal: 0, karakter: harcosK('Kés') }, { id: 'pika', oldal: 1, karakter: harcosK('Pika, keskeny hegyű') }] }, data);
+
+  it('determinisztikus és visszajátszható; egy oldal marad (vagy max kör)', () => {
+    const a = autoFuttat(világ(42), data, { maxKör: 30 });
+    const b = autoFuttat(világ(42), data, { maxKör: 30 });
+    expect(a.napló).toEqual(b.napló);
+    expect(visszajátszik(világ(42), a.napló, data)).toEqual([]);
+    expect(a.győztes === null || [0, 1].includes(a.győztes)).toBe(true);
+  });
+  it('Python selftest mintája: a rövid, belharcos fegyveres pika ellen Belharcba kerülést próbál', () => {
+    const próbált = [1, 2, 3, 4, 5, 6, 7, 8].some(seed => autoFuttat(világ(seed), data, { maxKör: 10 }).napló
+      .some(b => b.lépés.lépés === 'manőver' && (b.lépés as { manőver: string; ki: string }).manőver === 'belharcba_kerülés' && (b.lépés as { ki: string }).ki === 'kés'));
+    expect(próbált).toBe(true);
+  });
+  it('külső irányító: kérdések (kör, támadás), hibás válasz → ugyanaz a kérdés hibával', () => {
+    const it = autoHarc(világ(9), data, { irányítás: { kés: 'kulso' }, maxKör: 2 });
+    let r = it.next();
+    expect(r.done).toBe(false);
+    const fajták: string[] = [];
+    let hibásVolt = false;
+    while (!r.done) {
+      const k = r.value;
+      fajták.push(k.fajta);
+      if (k.fajta === 'kör') r = it.next({ lépések: [] });
+      else if (k.fajta === 'támadás' && !hibásVolt) { hibásVolt = true; r = it.next({ lépés: 'támadás', ki: 'pika', cél: 'kés' } as Lépés); expect(r.done || r.value.hiba).toBeTruthy(); }
+      else if (k.fajta === 'támadás') r = it.next({ lépés: 'támadás', ki: 'kés', cél: 'pika' } as Lépés);
+      else r = it.next(0);
+    }
+    expect(fajták).toContain('kör');
+    expect(fajták).toContain('támadás');
+    expect(r.value.kör).toBeGreaterThan(0);
   });
 });

@@ -72,6 +72,7 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
 - **Sim szinkron (hook)**: dobás- / próba- / harc-feloldás szabálylogikája az `engine/`-be kerül, és a popup + a `sim/` is
   azt hívja (minta: `engine/proba/proba-allapot.ts`) - popupba új szabálylogikát NE írj. Ha a webapp működése változik,
   a `sim/` lépéseit és a golden naplókat (`src/sim/__golden__/`) is igazítsd; a `golden.test.ts` bukása ezt jelzi.
+  Sim-interfész változásnál (lépés, mező, CLI, `kulso` protokoll) a `sim_spec.md` mellett a `sim_agent_manual.md` is.
 - Új kódban játékszabály-entitás (taktika, helyzet, esemény) NEVE / id-je nem kerül kódba viselkedés-kapcsolóként: a data hordozza egy
   mezőben (pl. taktika `támadódobás`, esemény `csoport: próba`), a kód azt olvassa. Régi kivételek: `refactorlog/2026-11-25.md`.
 
@@ -136,6 +137,6 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 | Komponens | `gui_spec.md` + `components/{screen}/` |
 | Fortély/képzettség | `engine_spec.md §16/§25` + `data/sources/fortelyok/` |
 | **Szabály-hangolás / balance / tesztharc** | `harcszimulacio.spec.md` - önhordó harcrendszer spec (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, referencia statblokkok, ambiguitás-regiszter). Önteszt: `python3 code/balance/harcszimulacio_selftest.py` |
-| **Headless teszt / sim** | `sim_spec.md` - forgatókönyv, lépések, napló, CLI, golden naplók |
+| **Headless teszt / sim** | `sim_spec.md` - forgatókönyv, lépések, napló, CLI, golden naplók; `sim_agent_manual.md` - használati kézikönyv AI agenteknek |
 | Új feature | Releváns `features/*.md` ha létezik |
 | Refaktor / halott kód / duplikáció | `web/karakter/refactorlog/*.md` (korábbi refaktorok tanulságai + kipróbált detektáló scriptek) |

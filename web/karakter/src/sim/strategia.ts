@@ -1,0 +1,270 @@
+import type { GameData } from '../engine/data-loader';
+import type { Karakter } from '../engine/types';
+import { lookupFegyver } from '../engine/lookup';
+import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { buildRubrikák } from '../engine/harc/ep-logic';
+import { fegyverviszony } from '../engine/harc/talalat';
+import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
+import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
+import { fegyverhossz, haldoklik, harcképtelen } from './harc';
+import { harcos, type Harcos, type Világ } from './vilag';
+import type { Lépés } from './feloldas';
+import type { ManőverLépés } from './manover';
+
+/**
+ * Built-in decision maker: a port of the Python `code/fegyvergenerator/taktikai_ai.py` (2026-12-04). At the start of every
+ * round a weighted random choice: change taktika OR plan a manőver; target: the able opponent with the least ÉP, then the
+ * lowest VÉ; the victim's counter MP is weighted random too. The situation is read from the real sim state (instead of the
+ * Python model's approximations: requirements = engine, MP = the real pool, helyzetfüggő = the manőver's own table).
+ * Melee only (as the Python AI). Decisions are steps (`beállít`, `manőver`), so a run is replayable.
+ */
+
+export type Rnd = () => number;
+
+/** Python: BELHARC_KEZDEMENYEZES_KULONBSEG - heuristic, not a rule (fegyverhossz categories). */
+const BELHARC_KEZDEMÉNYEZÉS_KÜLÖNBSÉG = 3;
+const BELHARCI = 'Belharci helyzet';
+const HÁTULRÓL = 'Hátulról támadás';
+const FÖLDÖN = 'Földön fekve';
+const ORVTÁMADÁS = 'Orvtámadás';
+
+/** Per-fight memory (Python: `roham_elhasznalt`). */
+export interface AiEmlék { rohamHasznált: Set<string> }
+
+interface Helyzet {
+  cél: string | null;
+  fegyverhosszKülönbség: number;
+  fegyverviszony: Fegyverviszony;
+  sajátÉpArány: number;
+  célÉpArány: number;
+  /** Positive: the opponents outnumber the harcos. */
+  túlerőEllene: number;
+  belharcban: boolean;
+  erőKülönbség: number;
+  többszörösTámadás: boolean;
+  rohamElérhető: boolean;
+  harcmodorSzint: number;
+}
+
+const helyzetek = (k: Karakter) => k.session.aktív_helyzetek;
+const harcképes = (v: Világ, data: GameData) => v.harcosok.filter(h => !harcképtelen(h, data));
+
+/** Remaining ÉP share (1 = unhurt) from the wound boxes. */
+function épArány(k: Karakter, data: GameData): number {
+  const ép = harcFejlécÉrtékek(data, k).hc.épValue;
+  if (ép <= 0) return 0;
+  const telt = buildRubrikák(k.session.sebzések ?? [], ép).filter(r => r.típus !== '').length;
+  return Math.max(0, 1 - telt / ép);
+}
+
+/** Python `celvalasztas`: the able opponent with the least remaining ÉP, then the lowest VÉ. */
+export function célválasztás(v: Világ, id: string, data: GameData): string | null {
+  const én = harcos(v, id);
+  const jelöltek = harcképes(v, data).filter(h => h.oldal !== én.oldal).map(h => {
+    const hc = harcFejlécÉrtékek(data, h.karakter);
+    return { id: h.id, ép: épArány(h.karakter, data) * hc.hc.épValue, vé: hc.aktívVÉ ?? 0 };
+  });
+  jelöltek.sort((a, b) => a.ép - b.ép || a.vé - b.vé);
+  return jelöltek[0]?.id ?? null;
+}
+
+function belharcMaxHossz(data: GameData): number {
+  const t = data.harciHelyzetek.find(h => h.név === BELHARCI)?.tiltások?.find(x => x.id === 'belharc_fegyverhossz');
+  return Number(t?.feltétel?.[0]?.érték ?? 1);
+}
+
+function fegyverKategória(k: Karakter, data: GameData): string | undefined {
+  return lookupFegyver(data.fegyverek, harcFejlécÉrtékek(data, k).ctx?.result.fegyver_név ?? '')?.kategória;
+}
+
+/** Python `belharcos_fegyver`: short (Belharci helyzet limit) Közelharc-category weapon. */
+function belharcosFegyver(k: Karakter, data: GameData): boolean {
+  const h = harcFejlécÉrtékek(data, k);
+  return !!h.ctx && fegyverhossz(h) <= belharcMaxHossz(data) && fegyverKategória(k, data) === 'közelharci';
+}
+
+function taktikaNév(data: GameData, id: string): string {
+  return data.taktikak.find(t => t.id === id)?.név ?? id;
+}
+
+/** Python `helyzet_felmeres`. */
+function helyzetFelmérés(v: Világ, id: string, data: GameData, emlék: AiEmlék): Helyzet {
+  const én = harcos(v, id);
+  const k = én.karakter;
+  const cél = célválasztás(v, id, data);
+  const ck = cél ? harcos(v, cél).karakter : null;
+  const th = harcFejlécÉrtékek(data, k);
+  const ch = ck ? harcFejlécÉrtékek(data, ck) : null;
+  const élők = harcképes(v, data);
+  const küszöb = data.konstansok.harc_feloldás.fegyverviszony_küszöb;
+  const mindkettő = !!ch?.ctx && !!th.ctx;
+  return {
+    cél,
+    fegyverhosszKülönbség: mindkettő ? fegyverhossz(ch!) - fegyverhossz(th) : 0,
+    fegyverviszony: mindkettő ? fegyverviszony(fegyverhossz(th), fegyverhossz(ch!), küszöb) : 'fegyverazonosság',
+    sajátÉpArány: épArány(k, data),
+    célÉpArány: ck ? épArány(ck, data) : 1,
+    túlerőEllene: élők.filter(h => h.oldal !== én.oldal).length - élők.filter(h => h.oldal === én.oldal).length,
+    belharcban: helyzetek(k).includes(BELHARCI),
+    erőKülönbség: ck ? k.tulajdonságok.erő - ck.tulajdonságok.erő : 0,
+    többszörösTámadás: (th.ctx?.result.támadások ?? 1) >= 2,
+    rohamElérhető: !emlék.rohamHasznált.has(id),
+    harcmodorSzint: th.ctx?.result.hk_harcmodor ?? 0,
+  };
+}
+
+/** Python `manover_kovetelmeny_teljesul`: the candidate filter (and the KM's answer where the engine cannot decide). */
+function pythonFeltétel(mid: string, v: Világ, id: string, cél: string, data: GameData, hm: number): boolean {
+  const k = harcos(v, id).karakter;
+  const ck = harcos(v, cél).karakter;
+  const célNemFekszik = !helyzetek(ck).includes(FÖLDÖN);
+  switch (mid) {
+    case 'belharcba_kerülés': return belharcosFegyver(k, data) && !helyzetek(k).includes(BELHARCI);
+    case 'belharcból_kibontakozás': return helyzetek(k).includes(BELHARCI);
+    case 'mögékerülés': return !helyzetek(k).includes(HÁTULRÓL);
+    case 'rávetődés_hátulról_észrevétlenül': return helyzetek(k).includes(ORVTÁMADÁS);
+    case 'rávetődés_hátulról_egyszerűen': return helyzetek(k).includes(HÁTULRÓL);
+    case 'földrevitel': return hm >= 5 && célNemFekszik;
+    case 'gáncsolás': return hm >= 5 && helyzetek(k).includes(BELHARCI) && célNemFekszik;
+    case 'átdobás': return helyzetek(k).includes(BELHARCI) && célNemFekszik;
+    case 'lábkirántás_szálfegyverrel': return fegyverKategória(k, data) === 'lándzsavívó' && célNemFekszik;
+    case 'felállás_földről': return helyzetek(k).includes(FÖLDÖN);
+    default: return false;
+  }
+}
+
+type ManőverTáblák = GameData['manoverek'][number]['helyzetfüggő_módosítók'];
+
+/**
+ * Python `*_helyzetfuggo_mod`: Erő difference (Belharc körülmények / Erő különbség) and outnumbering (Túlerő) as the
+ * nearest row of the manőver's own table. The Python value is on the Célszám (- = easier), the sim table on the roll.
+ */
+function szituációs(mid: string, táblák: ManőverTáblák, data: GameData, belharcos: boolean, h: Helyzet): Pick<ManőverLépés, 'szituációs'> {
+  const arány = Math.abs(h.túlerőEllene) + 1;
+  const python = mid === 'mögékerülés'
+    ? { kat: /túlerő/i, mod: arány >= 4 ? -4 : arány === 3 ? -2 : 0 }
+    : ['belharcba_kerülés', 'földrevitel', 'gáncsolás', 'átdobás', 'pajzzsal_felöklelés'].includes(mid)
+      ? { kat: /belharc körülmények|erő különbség/i, mod: h.erőKülönbség > 0 ? -3 : h.erőKülönbség < 0 ? 3 : 0 }
+      : null;
+  if (!python || python.mod === 0) return {};
+  const t = szitTáblákMódszerint(táblák, 'aktív', data, belharcos).find(x => python.kat.test(x.kategória) && x.mód !== 'multi');
+  const cél = -python.mod;
+  const sorok = (t?.sorok ?? []).map((s, i) => ({ i, é: s.érték })).filter(s => Math.sign(s.é) === Math.sign(cél));
+  if (!t || !sorok.length) return {};
+  sorok.sort((a, b) => Math.abs(a.é - cél) - Math.abs(b.é - cél));
+  return { szituációs: { aktív: { [t.kategória]: sorok[0].i } } };
+}
+
+/** The manőver as a step (max MP), or null when the engine says an Erős requirement is missing. */
+function manőverLépés(mid: string, v: Világ, id: string, cél: string, data: GameData, h: Helyzet): ManőverLépés | null {
+  const def = data.manoverek.find(m => m.id === mid);
+  if (!def) return null;
+  const k = harcos(v, id).karakter;
+  const köv = követelményÁllapot(def.követelmények ?? [], k, data, k.session, aktívFegyverInfo(k, k.session, data));
+  if (köv.erősHiány) return null;
+  const követelmény = !def.követelmények?.length || köv.kezdőDöntés !== 'pending' ? undefined : köv.normálHiány ? 'normál' as const : 'mind' as const;
+  return {
+    lépés: 'manőver', ki: id, cél, manőver: mid, mp: manőverMaxMP(k, k.session, data, 'aktív'),
+    ...(követelmény ? { követelmény } : {}), ...szituációs(def.id, def.helyzetfüggő_módosítók, data, def.típus === 'belharcos', h),
+  };
+}
+
+/** Python `dontesi_szabalyok`: (action, weight) pairs available now. */
+function szabályok(v: Világ, id: string, data: GameData, h: Helyzet): [string, number][] {
+  const sz: [string, number][] = [];
+  const m = (mid: string, w: number) => { if (h.cél && pythonFeltétel(mid, v, id, h.cél, data, h.harcmodorSzint)) sz.push([`manőver:${mid}`, w]); };
+  if (h.fegyverhosszKülönbség >= BELHARC_KEZDEMÉNYEZÉS_KÜLÖNBSÉG) m('belharcba_kerülés', 3.0);
+  if (h.belharcban && h.sajátÉpArány < 0.4) m('belharcból_kibontakozás', 2.5);
+  if (h.túlerőEllene >= 1) m('mögékerülés', 1.5);
+  m('felállás_földről', 5.0);
+  for (const mid of ['földrevitel', 'gáncsolás', 'átdobás', 'lábkirántás_szálfegyverrel']) m(mid, 1.0);
+  for (const mid of ['rávetődés_hátulról_észrevétlenül', 'rávetődés_hátulról_egyszerűen']) m(mid, 2.0);
+  if (!h.belharcban) {
+    if (h.rohamElérhető && h.fegyverviszony !== 'fegyverhátrány') sz.push(['taktika:roham', 1.2]);
+    if (h.rohamElérhető && h.sajátÉpArány > 0.6 && h.célÉpArány < 0.35) sz.push(['taktika:öngyilkos_roham', 1.8]);
+    if (h.fegyverviszony !== 'fegyverhátrány') sz.push(['taktika:fárasztás', 0.6]);
+    sz.push(['taktika:kezdeményező:1', 0.8]);
+    if (h.sajátÉpArány > 0.8) sz.push(['taktika:kiváró', 1.0]);
+    if (h.többszörösTámadás) sz.push(['taktika:plusz_támadás', 1.0]);
+    if (h.sajátÉpArány > 0.5) sz.push(['taktika:támadás_erőből:1', 1.0]);
+    if (h.sajátÉpArány < 0.5) sz.push(['taktika:visszafogott', 0.8]);
+    sz.push(['taktika:tettetés', 0.3]);
+    if (h.többszörösTámadás) sz.push(['taktika:1_támadás', 0.6]);
+    sz.push(['taktika:érintő', 0.2]);
+  }
+  if (h.sajátÉpArány < 0.3) sz.push(['taktika:teljes_védekezés', 3.0]);
+  else if (h.sajátÉpArány > 0.7 && !h.belharcban) sz.push(['taktika:támadó:1', 1.0], ['taktika:támadó:2', 0.5]);
+  else sz.push(['taktika:védő:1', 0.8]);
+  sz.push(['nincs_váltás', 1.0]);
+  return sz;
+}
+
+function súlyozott(sz: [string, number][], rnd: Rnd): string {
+  const össz = sz.reduce((s, [, w]) => s + w, 0);
+  let r = rnd() * össz;
+  for (const [a, w] of sz) { r -= w; if (r <= 0) return a; }
+  return sz[sz.length - 1][0];
+}
+
+/** A round's decision: steps to run now (taktika change) and an optional manőver for the harcos' first attack. */
+export interface KörDöntés { lépések: Lépés[]; manőver?: ManőverLépés; akció: string }
+
+/** Python `valassz_dontes` + `alkalmaz_dontes`. */
+export function aiKörDöntés(v: Világ, id: string, data: GameData, rnd: Rnd, emlék: AiEmlék): KörDöntés {
+  const h = helyzetFelmérés(v, id, data, emlék);
+  const akció = súlyozott(szabályok(v, id, data, h), rnd);
+  if (akció.startsWith('manőver:') && h.cél) {
+    const l = manőverLépés(akció.slice('manőver:'.length), v, id, h.cél, data, h);
+    return l ? { lépések: [], manőver: l, akció } : { lépések: [], akció: `${akció} (Erős követelmény hiányzik)` };
+  }
+  if (akció.startsWith('taktika:')) {
+    const [, tid, fok] = akció.split(':');
+    if (tid === 'roham' || tid === 'öngyilkos_roham') emlék.rohamHasznált.add(id);
+    const taktika = { név: taktikaNév(data, tid), ...(fok ? { fok: Number(fok) } : {}) };
+    return { lépések: [{ lépés: 'beállít', ki: id, mező: 'session.aktív_taktikák', érték: [taktika] }], akció };
+  }
+  return { lépések: [], akció };
+}
+
+/** Python `ellenfel_mp_counter_dontes`: the victim's counter MP (0..its max). */
+export function aiEllenMp(v: Világ, célId: string, mid: string, támadóId: string, data: GameData, rnd: Rnd): number {
+  const c = harcos(v, célId).karakter;
+  const kk = harcos(v, támadóId).karakter.session.aktív_helyzetek;
+  const max = manőverMaxMP(c, c.session, data, 'passzív', kk.includes('Meglepetés') || kk.includes(ORVTÁMADÁS));
+  if (max <= 0) return 0;
+  const ch = harcFejlécÉrtékek(data, c);
+  let veszély = 0.3;
+  if (mid === 'belharcba_kerülés' && ch.ctx && fegyverhossz(ch) > belharcMaxHossz(data)) veszély = 0.8;
+  if (mid === 'mögékerülés') veszély = 0.5;
+  const r = rnd();
+  if (r > veszély) return 0;
+  if (r > veszély / 2) return Math.max(1, Math.floor(max / 2));
+  return max;
+}
+
+// ---------------------------------------------------------------- nézet (for an AI agent)
+
+/** A compact view of one harcos for a decision (the full karakter JSON is too big for an agent). */
+function nézet(v: Világ, id: string, data: GameData) {
+  const h = harcos(v, id);
+  const k = h.karakter;
+  const hf = harcFejlécÉrtékek(data, k);
+  const ép = hf.hc.épValue;
+  return {
+    id, oldal: h.oldal, halott: !!h.halott, harcképtelen: harcképtelen(h, data), haldoklik: haldoklik(k, data), stabilizált: !!h.stabilizált,
+    ÉP: { max: ép, maradék: Math.round(épArány(k, data) * ép) },
+    TÉ: hf.aktívTÉ, VÉ: hf.aktívVÉ, KÉ: hf.hc.ké, fegyver: hf.ctx?.result.fegyver_név ?? null, fegyverhossz: hf.ctx ? fegyverhossz(hf) : null,
+    támadások: hf.ctx?.result.támadások ?? 0, vé_csökkenés: k.session.vé_csökkenés, manőverPont: manőverMaxMP(k, k.session, data, 'aktív'),
+    taktikák: k.session.aktív_taktikák, helyzetek: k.session.aktív_helyzetek, státuszok: k.session.aktív_státuszok,
+    manőverek: data.manoverek.filter(m => m.típus !== 'lovas').map(m => {
+      const köv = követelményÁllapot(m.követelmények ?? [], k, data, k.session, aktívFegyverInfo(k, k.session, data));
+      return { id: m.id, nehézség: m.nehézség, fázisok: m.fázisok,
+        követelmény: köv.erősHiány ? 'erős hiány' : köv.kezdőDöntés === 'pending' ? 'KM dönt' : köv.normálHiány ? 'normál hiány' : 'teljesül' };
+    }).filter(m => m.követelmény !== 'erős hiány'),
+  };
+}
+
+/** The whole scene for an agent: round, the attack queue head, every harcos' view. */
+export function jelenet(v: Világ, data: GameData) {
+  return { kör: v.kör, következő: v.harc?.sor[0] ?? null, manőver: v.harc?.manőver ?? null, harcosok: v.harcosok.map((h: Harcos) => nézet(v, h.id, data)) };
+}

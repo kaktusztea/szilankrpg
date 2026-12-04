@@ -122,6 +122,8 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció |
 | `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
 | `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
+| `strategia.ts` | `taktikai_ai` (a Python taktikai_ai.py portja: kör-döntés, célválasztás, ellen-MP) + `jelenet` / nézet az agentnek |
+| `auto.ts` | `autoHarc` (generátor: teljes harc, külső irányító kérdés-válasz), `autoFuttat` - `sim.mjs auto` |
 | `tavharc.ts` | `lövés`: szorzók, Lövéskitérés, Célzó dobás (CÉ + k20 vs szorzó × cella), sebzés (táv-SP) - md/07x, `engine/tavharc/` |
 | `manover.ts` | `manőver` (indítás: fázissor, követelmény, MP, helyzetfüggő) + `manőver_fázis` (M / V a közös `csapás`-sal, E: Manőver Alap + k10 vs Célszám) - md/066 |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
@@ -410,6 +412,7 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `engine_spec.md` | Kalkulációs formulák (§1-§44) | Engine logika módosításkor |
 | `gui_spec.md` | UI viselkedés, screen-ek, stílusok | UI módosításkor |
 | `sim_spec.md` | Headless sim interfész: forgatókönyv, lépések, napló, CLI, golden naplók | Headless teszt, teszter AI futtatás, sim bővítés |
+| `sim_agent_manual.md` | Headless sim kézikönyv AI agenteknek: parancsok, lépés-példák, `auto` + `kulso` protokoll, webapp-kapcsolat | Teszter AI / agent indítása |
 | `harcszimulacio.spec.md` | Önhordó harcrendszer spec tesztharc szimulációhoz (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, ambiguitás-regiszter, önteszt) | Szabály-hangolás, tesztharc, balance vizsgálat |
 
 ## Refaktor naplók (`web/karakter/refactorlog/`)

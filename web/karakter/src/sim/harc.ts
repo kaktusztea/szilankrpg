@@ -86,7 +86,7 @@ function cserél(v: Világ, id: string, f: (h: Harcos) => Harcos): Világ {
 const sessionCsere = (h: Harcos, session: Session): Harcos => ({ ...h, karakter: { ...h.karakter, session } });
 
 /** Every ÉP box filled = ÉP 0 → dying (md/061_03). */
-function haldoklik(k: Karakter, data: GameData): boolean {
+export function haldoklik(k: Karakter, data: GameData): boolean {
   const ép = harcFejlécÉrtékek(data, k).hc.épValue;
   return buildRubrikák(k.session.sebzések ?? [], ép).every(r => r.típus !== '');
 }
@@ -398,7 +398,7 @@ export function sebAlkalmaz(
 }
 
 /** Fegyverhossz a fegyverviszonyhoz: az aktív fegyver + a fortély `fegyverhossz` módosítói (Lovas / Léglovas harc +2). */
-function fegyverhossz(h: ReturnType<typeof harcFejlécÉrtékek>): number {
+export function fegyverhossz(h: ReturnType<typeof harcFejlécÉrtékek>): number {
   const r = h.ctx!.result;
   return r.fegyverhossz + (r.fortély?.['fegyverhossz'] ?? h.hc.fortelyMods['fegyverhossz'] ?? 0);
 }
