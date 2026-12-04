@@ -225,17 +225,38 @@ export function ManoverSzitPicker({ táblák, szitMods, setSzitMods, multiMods, 
 }
 
 /** MP-választó (0 … max), kiválasztás = bezárás. */
-export function ManoverMpPicker({ költött, max, onSelect, onClose }: { költött: number; max: number; onSelect: (n: number) => void; onClose: () => void }) {
+/**
+ * Manőver Pont step (right after picking aktív / passzív, md/066_02): max 4 (applier) / 2 (defender), at most the
+ * remaining pool. Decided → a one-line summary; it can be changed until the first phase result (`zárolt`).
+ */
+export function ManoverMpLepes({ mód, max, költött, kész, zárolt, onSelect, onSzerkeszt }: {
+  mód: 'aktív' | 'passzív'; max: number; költött: number; kész: boolean; zárolt: boolean;
+  onSelect: (n: number) => void; onSzerkeszt: () => void;
+}) {
+  if (kész) {
+    return (
+      <div className="manover-kov-lepes manover-fazis-done">
+        <button type="button" className="manover-kov-fejlec" disabled={zárolt} onClick={onSzerkeszt}
+          title={zárolt ? 'A dobások után nem változtatható' : 'Módosítás'}>
+          <span className="manover-fazis-label">Manőver Pont</span>
+          <span className="manover-kov-eredmeny">{költött === 0 ? '0' : `+${költött}`}</span>
+        </button>
+      </div>
+    );
+  }
   return (
-    <PopupOverlay onClose={onClose}>
-      <label className="kep-prompt-label-bold-mb">MP használata</label>
+    <div className="manover-kov-lepes">
+      <div className="manover-fazis-label">Manőver Pont</div>
+      <div className="manover-fazis-desc">
+        {mód === 'aktív' ? 'Az Ellenpróba dobásodhoz' : 'Az ellenfél Célszámához'} (max {max}). A manőver végén vonódik le, megszakításnál megmarad.
+      </div>
       <div className="kep-prompt-flex-fok">
         {Array.from({ length: max + 1 }, (_, n) => (
           <button type="button" key={n} className={`fort-fok-btn szin-taktika${költött === n ? ' active' : ''}`} aria-pressed={költött === n}
-            onClick={() => { onSelect(n); onClose(); }}>{n === 0 ? '0' : `+${n}`}</button>
+            onClick={() => onSelect(n)}>{n === 0 ? '0' : `+${n}`}</button>
         ))}
       </div>
-    </PopupOverlay>
+    </div>
   );
 }
 

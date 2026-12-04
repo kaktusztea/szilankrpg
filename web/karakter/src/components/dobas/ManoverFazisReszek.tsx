@@ -68,12 +68,12 @@ function KapszulaÉrték({ n }: { n: number }) {
  * Ellenpróba modifier pills (same look as the Támadó dobás pills): Helyzet (only if the manőver has
  * situational tables; flashes on mount) + MP (only if there is spendable MP). Nothing when neither applies.
  */
-export function ManoverKapszulak({ vanSzit, vanMp, szitÖsszeg, szitLehetetlen, szitImmunis, költöttMP, onSzit, onMp }: {
-  vanSzit: boolean; vanMp: boolean;
-  szitÖsszeg: number; szitLehetetlen: boolean; szitImmunis: boolean; költöttMP: number;
-  onSzit: () => void; onMp: () => void;
+export function ManoverKapszulak({ vanSzit, szitÖsszeg, szitLehetetlen, szitImmunis, onSzit }: {
+  vanSzit: boolean;
+  szitÖsszeg: number; szitLehetetlen: boolean; szitImmunis: boolean;
+  onSzit: () => void;
 }) {
-  if (!vanSzit && !vanMp) return null;
+  if (!vanSzit) return null;
   return (
     <div className="dobas-kapszulak manover-kapszulak">
       {vanSzit && (
@@ -82,11 +82,6 @@ export function ManoverKapszulak({ vanSzit, vanMp, szitÖsszeg, szitLehetetlen, 
             ? <span className="manover-szit-neg">letilt</span>
             : szitImmunis ? <span className="manover-szit-pos">immunis</span>
             : <KapszulaÉrték n={szitÖsszeg} />}
-        </button>
-      )}
-      {vanMp && (
-        <button type="button" className="dobas-kapszula" onClick={onMp}>
-          MP <KapszulaÉrték n={költöttMP} />
         </button>
       )}
     </div>

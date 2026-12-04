@@ -10,7 +10,7 @@ import {
 import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
 import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
-import { MANŐVER_KULCSOK, manőver, manőverFázis, type ManőverFázisLépés, type ManőverLépés } from './manover';
+import { MANŐVER_KULCSOK, manőver, manőverFázis, manőverMegszakít, type ManőverFázisLépés, type ManőverLépés, type ManőverMegszakítLépés } from './manover';
 import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
@@ -67,7 +67,7 @@ export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: str
 
 export interface KörVégeLépés { lépés: 'kör_vége' }
 
-export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | BeállítLépés | KörVégeLépés | HarcLépés;
+export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | ManőverMegszakítLépés | BeállítLépés | KörVégeLépés | HarcLépés;
 
 export interface Változás {
   harcos?: string;
@@ -127,6 +127,7 @@ export function végrehajt(
     case 'beállít': ({ világ: új, változás } = beállít(világ, lépés)); break;
     case 'manőver': ({ világ: új, eredmény } = manőver(világ, lépés, data)); break;
     case 'manőver_fázis': ({ világ: új, eredmény } = manőverFázis(világ, lépés, data, kocka)); break;
+    case 'manőver_megszakít': ({ világ: új, eredmény } = manőverMegszakít(világ)); break;
     case 'kör_vége':
       függőManőverHiba(világ);
       // Attacks not taken are lost (md/063_01: one Akció per round); the losses stay for the next kör_eleje.

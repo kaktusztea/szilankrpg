@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { PopupOverlay } from '../PopupOverlay';
@@ -20,7 +20,7 @@ import {
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
 } from '../../engine/harc/manover-dobas-calc';
 import {
-  ManoverDobasSor, ManoverKovetelmenyLepes, ManoverFazisChipek, ManoverVegeredmeny, ManoverSzitPicker, ManoverMpPicker, ManoverTePopup,
+  ManoverDobasSor, ManoverKovetelmenyLepes, ManoverFazisChipek, ManoverVegeredmeny, ManoverSzitPicker, ManoverMpLepes, ManoverTePopup,
   type Végeredmény,
 } from './ManoverDobasReszek';
 import { ManoverFejlecChip, ManoverFazisFejlec, ManoverKapszulak, EllenprobaParbaj } from './ManoverFazisReszek';
@@ -98,7 +98,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   // oldali táblák + globális módosítók (+ KM körülmény, belharcos manővernél nem); passzív: passzív-oldali táblák (fegyver-extrák, pl. Fegyvertörés-immunis).
   const módosítóTáblák = szitTáblákMódszerint(manőver.helyzetfüggő_módosítók, mód, data, manőver.típus === 'belharcos');
   // A popupon belül egyszerre legfeljebb egy al-popup nyitott (TÉ magyarázat / MP / Helyzetfüggő módosítók / VÉ csökkentés).
-  const [alPopup, setAlPopup] = useState<'té' | 'mp' | 'szit' | 'véCsökk' | 'ellenem' | null>(null);
+  const [alPopup, setAlPopup] = useState<'té' | 'szit' | 'véCsökk' | 'ellenem' | null>(null);
   // Outside click in the middle of the multi-phase flow asks first (accidental tap would lose the phases)
   const [megszakításKérdés, setMegszakításKérdés] = useState(false);
   const alZár = () => setAlPopup(null);
@@ -118,6 +118,9 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const isBelharcos = manőver.típus === 'belharcos';
   const mk = data.konstansok.manőver;
   const maxKölthető = manőverMaxMP(karakter, session, data, mód, ellenem !== 'nincs');
+  // MP step first (md/066_02: committed before the rolls); skipped when nothing can be spent.
+  const [mpVálasztva, setMpVálasztva] = useState(false);
+  const mpKész = maxKölthető === 0 || mpVálasztva;
 
   // 0. lépés: követelmények (CSAK aktív módban - az alkalmazóra vonatkoznak), egyszer kiértékelve.
   const követelmények = mód === 'aktív' ? (manőver.követelmények ?? []) : [];
@@ -140,7 +143,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
 
   // Find current active phase (first pending), but stop if manőver already failed.
   const manőverMárSikertelen = eredmények.some((e, i) => e !== 'pending' && !fázisSikeresM(i, e));
-  const aktívFázisIdx = (!követelményKész || követelményKudarc || manőverMárSikertelen || szitImmunis)
+  const aktívFázisIdx = (!mpKész || !követelményKész || követelményKudarc || manőverMárSikertelen || szitImmunis)
     ? -1 : eredmények.findIndex(e => e === 'pending');
   // Immunis weapon → the manőver fails at once (a success for the passive side).
   const végeredmény: Végeredmény = manőverVégeredmény(manőver, fázisok, eredmények,
@@ -171,6 +174,16 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     aktívManőver: manőver.id,
   };
 
+  // The MP is spent when the manőver is carried to its end (any outcome, at least one phase played);
+  // an interrupted flow (closed popup) keeps it. Once only.
+  const mpLevonva = useRef(false);
+  const vanLejátszottFázis = eredmények.some(e => e !== 'pending');
+  useEffect(() => {
+    if (végeredmény === 'folyamatban' || !vanLejátszottFázis || költöttMP === 0 || mpLevonva.current) return;
+    mpLevonva.current = true;
+    setSession(prev => ({ ...prev, manőver_pont_használt: prev.manőver_pont_használt + költöttMP }));
+  }, [végeredmény, vanLejátszottFázis, költöttMP, setSession]);
+
   /** Passzív "Ellenem" kapcsoló: a fázissor változik → a fázis-eredmények és az ellen-MP újraindul. */
   const fázisHaladás = eredmények.some(e => e !== 'pending') || vDobás != null || eDobás != null;
   function váltEllenem(v: EllenemHelyzet) {
@@ -178,14 +191,11 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     const h = { meglepetés: v === 'meglepetés', orvtámadás: v === 'orvtámadás' };
     setEredmények(könnyítettFázisok(nyersFázisok, mód, session, harcképtelen, h).map(() => 'pending'));
     setKöltöttMP(0);
+    setMpVálasztva(false);
   }
 
   function handleChip(igen: boolean) {
     if (aktívFázisIdx === -1) return;
-    // Deduct MP when Ellenpróba phase is resolved (regardless of outcome).
-    if (fázisok[aktívFázisIdx] === 'E' && költöttMP > 0) {
-      setSession(prev => ({ ...prev, manőver_pont_használt: prev.manőver_pont_használt + költöttMP }));
-    }
     const next = [...eredmények];
     next[aktívFázisIdx] = igen ? 'igen' : 'nem';
     setEredmények(next);
@@ -278,9 +288,9 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   }
 
   const kapszulák = (
-    <ManoverKapszulak vanSzit={módosítóTáblák.length > 0} vanMp={maxKölthető > 0}
-      szitÖsszeg={szitModÖsszeg} szitLehetetlen={szitLehetetlen} szitImmunis={szitImmunis} költöttMP={költöttMP}
-      onSzit={() => setAlPopup('szit')} onMp={() => setAlPopup('mp')} />
+    <ManoverKapszulak vanSzit={módosítóTáblák.length > 0}
+      szitÖsszeg={szitModÖsszeg} szitLehetetlen={szitLehetetlen} szitImmunis={szitImmunis}
+      onSzit={() => setAlPopup('szit')} />
   );
 
   function renderEllenpróba() {
@@ -386,7 +396,12 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
           </div>
         )}
 
-        {vanKövetelmény && (
+        {maxKölthető > 0 && (
+          <ManoverMpLepes mód={mód} max={maxKölthető} költött={költöttMP} kész={mpKész} zárolt={vanLejátszottFázis}
+            onSelect={n => { setKöltöttMP(n); setMpVálasztva(true); }} onSzerkeszt={() => setMpVálasztva(false)} />
+        )}
+
+        {mpKész && vanKövetelmény && (
           <ManoverKovetelmenyLepes követelmények={követelmények} állapot={kövÁllapot} data={data}
             döntés={követelményDöntés} setDöntés={setKövetelményDöntés} kész={követelményKész} />
         )}
@@ -426,14 +441,13 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     {megszakításKérdés && (
       <PopupOverlay onClose={() => setMegszakításKérdés(false)} centerText className="kep-prompt torles-megerosites">
         <label className="kep-prompt-label-bold">Megszakítod a manővert?</label>
-        <span className="overlay-desc-dim">Az eddigi fázisok eredménye elvész.</span>
+        <span className="overlay-desc-dim">Az eddigi fázisok eredménye elvész, a Manőver Pontok megmaradnak.</span>
         <div className="manover-megszakitas-gombok">
           <button type="button" className="he-field-btn" onClick={() => setMegszakításKérdés(false)}>Folytatás</button>
           <button type="button" className="btn-halvany-veszely" onClick={onClose}>Megszakítás</button>
         </div>
       </PopupOverlay>
     )}
-    {alPopup === 'mp' && <ManoverMpPicker költött={költöttMP} max={maxKölthető} onSelect={setKöltöttMP} onClose={alZár} />}
     {alPopup === 'ellenem' && (
       <PopupOverlay className="kep-prompt vallas-picker" onClose={alZár}>
         <label className="kep-prompt-label-bold-mb">Ellenem</label>

@@ -126,3 +126,19 @@ describe('sim manőver', () => {
     expect(r.bejegyzés.dobások).toEqual([]);
   });
 });
+
+describe('sim manőver: MP csak a végigvitt manővernél fogy', () => {
+  const világ = kezdőVilág({ seed: 5, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  const mp = (v: typeof világ, id: string) => v.harcosok.find(h => h.id === id)!.karakter.session.manőver_pont_használt;
+  const indít = { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'lefegyverzés', követelmény: 'mind', mp: 2, ellenMp: 1 };
+  it('megszakítva: megmarad', () => {
+    const v = futtat(világ, [indít, { lépés: 'manőver_megszakít' }] as Lépés[], data).világ;
+    expect([mp(v, 'a'), mp(v, 'b')]).toEqual([0, 0]);
+    expect(v.harc?.manőver).toBeUndefined();
+  });
+  it('a Végrehajtáson elbukva is levonódik (végigvitt flow)', () => {
+    const v = futtat(világ, [indít, { lépés: 'manőver_fázis', eh: 0, dobások: [1] }] as Lépés[], data).világ;
+    expect([mp(v, 'a'), mp(v, 'b')]).toEqual([2, 1]);
+  });
+});

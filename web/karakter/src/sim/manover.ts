@@ -49,10 +49,20 @@ export interface ManőverFázisLépés {
   dobások?: number[];
 }
 
+/** The manőver in progress is dropped: the MP is kept (the used-up attack and the manőver of the round are not given back). */
+export interface ManőverMegszakítLépés { lépés: 'manőver_megszakít' }
+
 export const MANŐVER_KULCSOK = {
   manőver: ['lépés', 'ki', 'cél', 'manőver', 'mp', 'ellenMp', 'követelmény', 'szituációs'],
   manőver_fázis: ['lépés', 'eh', 'kézi', 'mód', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
+  manőver_megszakít: ['lépés'],
 };
+
+export function manőverMegszakít(v: Világ) {
+  const m = v.harc?.manőver;
+  if (!m) throw new SimHiba('nincs folyamatban lévő manőver');
+  return { világ: { ...v, harc: { ...v.harc!, manőver: undefined } }, eredmény: { manőver: m.manőver, megszakítva: m.fázisok[m.eredmények.indexOf('pending')], mpMegmarad: { [m.ki]: m.mp, [m.cél]: m.ellenMp } } };
+}
 
 function manőverDef(data: GameData, id: string): ManoverEntry {
   const m = data.manoverek.find(x => x.id === id);
@@ -157,8 +167,6 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
     const alap = th.hc.manőverAlap + manőverEllenpróbaMódosító(m.mp, getBelharcFok(t), m.szitMod.aktív, belharcos, mk) + (l.kézi ?? 0);
     const többlet = ellenpróbaTöbblet(def, m.fázisok, m.eredmények);
     const célszám = def.nehézség + többlet + ch.hc.manőverAlap + manőverEllenpróbaMódosító(m.ellenMp, getBelharcFok(c), m.szitMod.passzív, belharcos, mk);
-    // MP is spent when the Ellenpróba is resolved, on both sides (like the popup).
-    világ = mpKöltés(mpKöltés(világ, m.ki, m.mp), m.cél, m.ellenMp);
     if (m.szitMod.lehetetlen) {
       eredmény = 'nem';
       részlet = { alap, célszám, lehetetlen: true };
@@ -186,6 +194,8 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   const eredmények = m.eredmények.map((e, j) => (j === i ? eredmény : e));
   const vég = manőverVégeredmény(def, m.fázisok, eredmények, { immunis: false, követelményDöntés: m.követelményDöntés, vanKövetelmény: false });
   if (vég === 'folyamatban') világ = { ...világ, harc: { ...világ.harc!, manőver: { ...m, eredmények } } };
+  // MP is spent when the manőver is carried to its end, on both sides (any outcome); `manőver_megszakít` keeps it.
+  else világ = mpKöltés(mpKöltés(világ, m.ki, m.mp), m.cél, m.ellenMp);
   const büntetve = vég === 'sikeres' && def.ellenpróba_bünteti && m.fázisok.some((f, j) => f === 'E' && eredmények[j] === 'nem');
   return {
     világ,

@@ -1033,6 +1033,12 @@
         "mező": "session.vé_csökkenés",
         "előtte": 0,
         "utána": 3
+      },
+      {
+        "harcos": "b",
+        "mező": "session.manőver_pont_használt",
+        "előtte": 1,
+        "utána": 2
       }
     ]
   }
