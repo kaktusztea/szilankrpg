@@ -225,7 +225,7 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 | Lépés | Mezők |
 |---|---|
 | `kör_eleje` | - (VÉ regeneráció, a kör-állapot törlése) |
-| `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{id: szám}`), `távharc?` (id-k, akik ebben a körben lőnek) |
+| `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{id: szám}`), `távharc?` (id-k, akik ebben a körben lőnek), `fegyverért?` (`[{"lövész":"b","támadó":"a","távolság":6,"hátrány":1}]`: a lövész nyúl a fegyveréért - a támadó KÉ −távolság, a lövész KÉ dobása Hátrány-1 / -2; md/150). Öngyilkos roham: legfeljebb 1x / küzdelem - a második bejelentés a kezdeményezésnél hiba. |
 | `támadás` | `ki`, `cél`, `mód?` (fegyvermód index), `eh?`, `kézi?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?` |
 | `passz` | `ki` |
 | `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?`, `elpusztíthatatlan?` (zuhanás, vérzés, égés...) |
@@ -381,7 +381,7 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 
 - Mozgás, pozíció, távolság-változás a térben (a `távolság` minden lövésnél a te bemeneted). A Közrefogás ezért közelítés
   („2+ ellenfél támadta”), nem valódi „két oldalról”.
-- Harci láz fokozatai, Öngyilkos roham „1x / küzdelem” korlátja. (Az élőholt / szörny regeneráció modellezett: a karakter
+- Harci láz fokozatai. (Az élőholt / szörny regeneráció modellezett: a karakter
   `lény_regeneráció` mezője, pl. `módosít: {"lény_regeneráció": {"vé_teljes": true, "ép": 1}}`; a Harcos elme-szerűhöz a fortély.)
 - Lovas harc döntései, csatamágia (md/076).
 - Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):

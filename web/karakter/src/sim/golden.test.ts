@@ -372,3 +372,23 @@ describe('sim lény-regeneráció (md/064_02_09, karakter.lény_regeneráció)',
     expect(() => lény({ vé_teljes: 'igen', ép: 0 })).toThrow(SimHiba);
   });
 });
+
+describe('sim kezdeményezés: per_küzdelem taktika-korlát, „Lövész nyúl a fegyveréért” (md/065_02, md/150)', () => {
+  const világ = kezdőVilág({ seed: 3, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  const öngyilkos = { lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték: [{ név: 'Öngyilkos roham' }] } as Lépés;
+  it('Öngyilkos roham: egyszer mehet, a második bejelentés (másik körben) hiba', () => {
+    const egyszer = futtat(tisztaVilág(világ, data), [öngyilkos, { lépés: 'kezdeményezés' }, { lépés: 'kör_vége' }, { lépés: 'kör_eleje' }], data).világ;
+    expect(egyszer.harc?.küzdelemTaktikák?.a?.['Öngyilkos roham']).toBe(1);
+    expect(() => futtat(egyszer, [öngyilkos, { lépés: 'kezdeményezés' }], data)).toThrow(/max 1x \/ küzdelem/);
+  });
+  it('fegyverért: a támadó KÉ-je − távolság, a lövész KÉ dobása Hátrány', () => {
+    const r = végrehajt(tisztaVilág(világ, data), { lépés: 'kezdeményezés', fegyverért: [{ lövész: 'b', támadó: 'a', távolság: 6, hátrány: 2 }] } as Lépés, 0, data);
+    const d = (r.bejegyzés.eredmény as { dobások: { id: string; kézi: number; eh: number }[] }).dobások;
+    const alap = végrehajt(tisztaVilág(világ, data), { lépés: 'kezdeményezés' }, 0, data);
+    const da = (alap.bejegyzés.eredmény as { dobások: { id: string; kézi: number; eh: number }[] }).dobások;
+    expect(d.find(x => x.id === 'a')!.kézi).toBe(da.find(x => x.id === 'a')!.kézi - 6);
+    expect(d.find(x => x.id === 'b')!.eh).toBe(Math.max(-2, da.find(x => x.id === 'b')!.eh - 2));
+    expect(() => végrehajt(világ, { lépés: 'kezdeményezés', fegyverért: [{ lövész: 'b', támadó: 'a', távolság: 6, hátrány: 3 }] } as Lépés, 0, data)).toThrow(SimHiba);
+  });
+});

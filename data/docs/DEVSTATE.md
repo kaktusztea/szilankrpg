@@ -99,8 +99,7 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
 vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Teszter-futások naplói repón kívül.
 
 - [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.4 vége): Harci láz (fokozat-lépkedés, TÉ/SP, extra
-  ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), Öngyilkos roham „1x / küzdelem", a „Lövész nyúl a fegyveréért” kezdeményezés-módosítói
-  (ma kézzel: `kezdeményezés` `kézi` / `eh`), csatamágia (md/076).
+  ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), csatamágia (md/076).
 - [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
   már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája még a komponensben.
 - [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 32/47 szituációnak van gépi próbája. Üres `próbák`

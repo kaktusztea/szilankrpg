@@ -1347,7 +1347,7 @@ Data layer mezők:
     Támadó: harci_helyzet/tiltott/Orvtámadás · Védő: …/Meglepetés, Orvtámadás · Támadás erőből: harcmodor/tiltott/Ostorharc
     1 támadás: támadások/min/2
     Kiértékelt típusok (taktika-megkotes.ts): harci_helyzet (tiltott/szükséges), harcmodor (tiltott), támadások (min),
-    távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1).
+    távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1; a webappban informatív, a headless sim érvényesíti, §44.4).
 
 ### 21.4 Manőverek
 
@@ -4562,5 +4562,8 @@ vonatkozik.
 kör elején - a sim `kör_eleje` lépése (a Harcos elme után) és a webapp Harc fül „Kör eleje” gombja. A Harcos elme-szerű (szörny 1.)
 regeneráció a fortéllyal; a zónák (szörny 4.) a KM-re (kézi `beállít` / `seb`).
 
-Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), Öngyilkos roham
-„1x / küzdelem", vérzés ütemezése (KM; kézi `seb` lépéssel).
+Öngyilkos roham „1x / küzdelem” (`per_küzdelem` megkötés): a sim kezdeményezéskor számolja és érvényesíti (a webappban - nincs
+„küzdelem” fogalom - informatív marad). „Lövész nyúl a fegyveréért” (md/150): a sim `kezdeményezés` `fegyverért` mezője.
+
+Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), vérzés ütemezése
+(KM; kézi `seb` lépéssel).

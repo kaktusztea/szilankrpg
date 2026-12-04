@@ -49,6 +49,8 @@ export interface HarcÁllapot {
   /** Melee attackers per target in this / the previous round (automatic Közrefogás, sim/harc.ts `közrefogott`). */
   támadók?: Record<string, string[]>;
   előzőTámadók?: Record<string, string[]>;
+  /** `per_küzdelem` taktika declarations so far (harcos → taktika név → count), kept across rounds (sim/harc.ts taktikaKorlát). */
+  küzdelemTaktikák?: Record<string, Record<string, number>>;
   /** Who used a manőver this round (md/066_03: max 1 / round). */
   manőverHasznált?: string[];
   /** The manőver in progress (one `manőver_fázis` step per phase; nothing else may happen meanwhile). */

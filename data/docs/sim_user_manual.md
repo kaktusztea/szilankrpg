@@ -93,9 +93,8 @@ A forgatókönyveket, csapatfájlokat és naplókat **ne a repóba** írasd, han
 | Csapatok | csapatfájl teljes karakterekkel, szereppel, NJK-fajtával (átlag NJK: 0 MP); keret-ellenőrzés (KP, tulajdonságpont, képzettség-szint, CM, HM) | `ellenoriz` |
 | Napló | mentés, visszajátszás (regresszió), állapot lekérése bármelyik lépés után, karakter export a webappba | |
 
-**Amit (még) nem modellez:** mozgás és pozíció a térben (a Közrefogás ezért közelítés), Harci láz, Öngyilkos roham
-„1x / küzdelem”, lovas harc döntései, csatamágia, a „Lövész nyúl a fegyveréért”
-kezdeményezés-módosítói, egyes manőverek feltételes hatásai (ezeket kézzel lehet beállítani).
+**Amit (még) nem modellez:** mozgás és pozíció a térben (a Közrefogás ezért közelítés), Harci láz, lovas harc
+döntései, csatamágia, egyes manőverek feltételes hatásai (ezeket kézzel lehet beállítani).
 
 ---
 
@@ -168,6 +167,9 @@ Az agent ilyenkor minden döntésnél megmutatja a helyzetet (ÉP, VÉ, taktiká
 ### 4.8 Manőver, távharc
 
 > „a” próbálja ki a Lefegyverzést „b” ellen 2 MP-vel; „b” 1 ellen-MP-t tesz. Fázisonként mutasd az eredményt.
+
+> „b” íjász, az íja a hátán; „a” kardos 6 méterről rátámad. Ki kezd? (Lövész nyúl a fegyveréért: „a” KÉ-je −6, „b”
+> Hátrány-1 a KÉ dobásra.) Utána a kör lejátszása.
 
 > „a” íjjal lő „b”-re 30 méterről, „b” fut. Mennyi a szorzó, a Célzó dobás, és talált-e? Utána Lövéskitérés-próbával is.
 

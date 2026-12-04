@@ -34,6 +34,9 @@ export interface KezdeményezésLépés {
   kézi?: Record<string, number>;
   /** Who fights with the active ranged weapon this round: their attacks = the ranged rate (md/078), `lövés` steps. */
   távharc?: string[];
+  /** md/150 „Lövész nyúl a fegyveréért, támad rá egy harcos”: the attacker's KÉ − distance (m), the shooter's KÉ roll
+   *  Hátrány-1 (small / medium weapon) or -2 (large) - the KM decides. */
+  fegyverért?: { lövész: string; támadó: string; távolság: number; hátrány: 1 | 2 }[];
   dobások?: number[];
 }
 export interface TámadásLépés {
@@ -63,7 +66,7 @@ export type HarcLépés = KörElejeLépés | KezdeményezésLépés | TámadásL
 
 export const HARC_KULCSOK: Record<HarcLépés['lépés'], string[]> = {
   kör_eleje: ['lépés'],
-  kezdeményezés: ['lépés', 'résztvevők', 'eh', 'kézi', 'távharc', 'dobások'],
+  kezdeményezés: ['lépés', 'résztvevők', 'eh', 'kézi', 'távharc', 'fegyverért', 'dobások'],
   támadás: ['lépés', 'ki', 'cél', 'mód', 'eh', 'sebzésEh', 'kézi', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
   seb: ['lépés', 'ki', 'érték', 'típus', 'sfé', 'elpusztíthatatlan', 'dobások'],
   passz: ['lépés', 'ki'],
@@ -108,7 +111,7 @@ export function körEleje(v: Világ, data: GameData) {
   const épRegeneráció: Record<string, number> = {};
   const fpRegeneráció: Record<string, number> = {};
   let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}),
-    ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}) } };
+    ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}), ...(v.harc?.küzdelemTaktikák ? { küzdelemTaktikák: v.harc.küzdelemTaktikák } : {}) } };
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
@@ -127,6 +130,16 @@ export function körEleje(v: Világ, data: GameData) {
 
 export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: GameData, kocka: Kocka) {
   const ids = l.résztvevők ?? v.harcosok.filter(h => !h.halott).map(h => h.id);
+  const küzdelemTaktikák = taktikaKorlát(v, ids, data);
+  // „Lövész nyúl a fegyveréért”: extra KÉ / Hátrány on top of the hand-set ones.
+  const fkézi: Record<string, number> = {};
+  const feh: Record<string, number> = {};
+  for (const f of l.fegyverért ?? []) {
+    if (!ids.includes(f.lövész) || !ids.includes(f.támadó)) throw new SimHiba('fegyverért: a lövész és a támadó is résztvevő legyen');
+    if (!(f.távolság >= 0) || (f.hátrány !== 1 && f.hátrány !== 2)) throw new SimHiba('fegyverért: távolság ≥ 0 (m), hátrány 1 (kicsi / közepes) vagy 2 (nagy lőfegyver)');
+    fkézi[f.támadó] = (fkézi[f.támadó] ?? 0) - f.távolság;
+    feh[f.lövész] = (feh[f.lövész] ?? 0) - f.hátrány;
+  }
   const dobások = ids.map(id => {
     const h = harcos(v, id);
     if (h.halott) throw new SimHiba(`${id} halott`);
@@ -135,10 +148,11 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
     const { kéHatások, automatikusKudarc } = collectKéDobásInfo(k.session, k, data, hc.feltételTeljesül);
     // md/081 Automatikus kudarc (KÉ dobás): no roll, acts last in the round.
     if (automatikusKudarc.length) return { id, ké: -Infinity, automatikusKudarc };
-    const eh = l.eh?.[id] ?? netElőnySzint(kéHatások);
-    if (Math.abs(eh) > 2) throw new SimHiba(`eh.${id}: -2..+2`);
+    if (Math.abs(l.eh?.[id] ?? 0) > 2) throw new SimHiba(`eh.${id}: -2..+2`);
+    const eh = clampEHSzint((l.eh?.[id] ?? netElőnySzint(kéHatások)) + (feh[id] ?? 0));
+    const kézi = (l.kézi?.[id] ?? 0) + (fkézi[id] ?? 0);
     const dobás = rollElőnyHátrányDie(eh, 20, kocka);
-    return { id, alap: hc.ké, kézi: l.kézi?.[id] ?? 0, eh, dobás, ké: hc.ké + (l.kézi?.[id] ?? 0) + dobás.eredmény };
+    return { id, alap: hc.ké, kézi, eh, dobás, ké: hc.ké + kézi + dobás.eredmény };
   });
   // Highest first; a tie stays in the given order and is marked simultaneous.
   const rendezett = [...dobások].sort((a, b) => b.ké - a.ké);
@@ -154,8 +168,28 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
   for (let i = 1; i <= Math.max(0, ...Object.values(támadások)); i++) {
     for (const s of sorrend) if (i <= támadások[s.id]) sor.push({ ki: s.id, index: i, ...(táv.has(s.id) ? { táv: true } : {}) });
   }
-  const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor };
-  return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor, ...(újratölt.length ? { újratölt } : {}) } };
+  const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor, ...(küzdelemTaktikák ? { küzdelemTaktikák } : {}) };
+  return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor,
+    ...(újratölt.length ? { újratölt } : {}), ...(l.fegyverért?.length ? { fegyverért: l.fegyverért } : {}) } };
+}
+
+/**
+ * `per_küzdelem` taktika limits (taktikak.yaml megkötés, e.g. Öngyilkos roham „Max 1x / küzdelem”, md/065_02): a taktika is
+ * declared before the kezdeményezés, so every kezdeményezés counts the active ones; over the limit → SimHiba.
+ * The fight = the scene (kept across rounds in `harc.küzdelemTaktikák`).
+ */
+function taktikaKorlát(v: Világ, ids: string[], data: GameData): Record<string, Record<string, number>> | undefined {
+  let számláló = v.harc?.küzdelemTaktikák;
+  for (const id of ids) {
+    for (const t of harcos(v, id).karakter.session.aktív_taktikák) {
+      const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
+      if (typeof max !== 'number') continue;
+      const db = (számláló?.[id]?.[t.név] ?? 0) + 1;
+      if (db > max) throw new SimHiba(`${id}: ${t.név} - max ${max}x / küzdelem (md/065_02)`);
+      számláló = { ...számláló, [id]: { ...számláló?.[id], [t.név]: db } };
+    }
+  }
+  return számláló;
 }
 
 /** The attack queue with dead / out-of-fight heads dropped (they lose their turn). */
