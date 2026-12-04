@@ -20,8 +20,6 @@ Vakharc harci helyzetben
   TÉ Hátrányodból
 ```
 
-→ [Láthatatlan ellenfél](../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
-
 <br />
 
 ### 2. fok
@@ -54,6 +52,8 @@ Láthatatlan ellenfél ellen
 1 fokot megszűntet
   Támadó TÉ Előnyéből
 ```
+
+→ [Láthatatlan ellenfél](../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
 
 Túlterhelt érzékek esetén is működik (túl erős fény, villódzás, hangorkán).
 
