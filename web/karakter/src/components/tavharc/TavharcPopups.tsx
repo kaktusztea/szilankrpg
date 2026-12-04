@@ -2,13 +2,13 @@ import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { IdeaSkala } from '../common/PickerComponents';
 import { lookupTávfegyver } from '../../engine/lookup';
-import { calcCÉBontás, getFortélyCÉ } from './helpers';
+import { calcCÉBontás, getFortélyCÉ } from '../../engine/tavharc/tavharc-calc';
 import { FORTÉLY_FOK_VALUES } from '../../ui-constants';
 import type { TavharcPopupState } from './types';
 import { PopupOverlay } from '../PopupOverlay';
 import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
 import { TávolságPicker } from './TavolsagPicker';
-import { getMfFok } from './mesterfegyver-calc';
+import { getMfFok } from '../../engine/tavharc/mesterfegyver-calc';
 
 interface Props {
   karakter: Karakter;

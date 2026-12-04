@@ -1,15 +1,40 @@
-import type { GameData } from '../../engine/data-loader';
-import { képzettségSzint, fortélyFok } from '../../engine/azonosito';
-import type { Karakter, Session } from '../../engine/types';
-import type { AlkalmatlanInfo, CÉBontás } from './types';
-import { buildAktívFeltételek } from '../../engine/feltetelek';
+import type { GameData } from '../data-loader';
+import { képzettségSzint, fortélyFok } from '../azonosito';
+import type { Karakter, Session } from '../types';
+import { buildAktívFeltételek } from '../feltetelek';
 import { getMfFok } from './mesterfegyver-calc';
-import { gyűjtFortélyEffektek, értékCélra } from '../../engine/effekt';
-import { helyzetDef, lookupTávfegyver, taktikaDef } from '../../engine/lookup';
-import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../../engine/data-types';
-import { SP_NINCS } from '../../engine/data-types';
+import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
+import { helyzetDef, lookupTávfegyver, taktikaDef } from '../lookup';
+import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
+import { SP_NINCS } from '../data-types';
 
 // --- Alkalmatlan fegyver info ---
+
+export interface AlkalmatlanInfo {
+  nevek: string[];
+  def: TavfegyverAlap | undefined;
+  alkalmiTárgyNév: string | null;
+  alkalmiTárgyDef: TavfegyverAlap | undefined;
+}
+
+/** CÉ részletes összetevők (Részletek box-hoz és kalkulációhoz) */
+export interface CÉBontás {
+  céAlap: number;
+  önuralom: number;
+  CM: number;
+  harcmodorCÉ: number;
+  harcmodorNév: string;
+  harcmodorSzint: number;
+  fegyverCÉ: number;
+  mfCÉ: number;
+  idea: number;
+  fortélyCÉ: number;
+  cé: number;
+  osztó: number;
+  isMágikus: boolean;
+  mágikusTulajdonságCÉ: number;
+}
+
 
 export function getAlkalmatlanInfo(k: Karakter, data: GameData): AlkalmatlanInfo {
   const nevek = k.fortélyok

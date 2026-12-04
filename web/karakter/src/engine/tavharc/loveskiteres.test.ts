@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import type { Karakter } from '../../engine/types';
+import type { Karakter } from '../types';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
-import { getAlkalmatlanInfo } from './helpers';
+import { getAlkalmatlanInfo } from './tavharc-calc';
 import { calcAkrobatikaÉrték, lövéskitérésEsély } from './loveskiteres-calc';
 
 const data = loadGameDataSync();

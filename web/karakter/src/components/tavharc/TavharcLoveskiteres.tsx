@@ -4,7 +4,7 @@ import type { GameData } from '../../engine/data-loader';
 import { PopupOverlay } from '../PopupOverlay';
 import { rollK10 } from '../../engine/dice';
 import { probaSiker } from '../../engine/proba/proba-common';
-import { calcAkrobatikaÉrték, lövéskitérésEsély as esély } from './loveskiteres-calc';
+import { calcAkrobatikaÉrték, lövéskitérésEsély as esély } from '../../engine/tavharc/loveskiteres-calc';
 
 interface Props {
   karakter: Karakter;

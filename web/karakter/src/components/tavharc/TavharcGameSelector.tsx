@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { távfegyverStatok } from './TavharcFegyverCard';
-import { calcÚjratöltésEnyhítés } from './helpers';
+import { calcÚjratöltésEnyhítés } from '../../engine/tavharc/tavharc-calc';
 import type { VirtuálisFegyver } from './types';
 import { PopupOverlay } from '../PopupOverlay';
 import { Ikon } from '../common/Ikon';

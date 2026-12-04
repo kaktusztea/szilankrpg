@@ -142,42 +142,42 @@ szituációk:
     fájl: "szituaciok/hajitas_alkalmatlan_fegyverrel.md"
     kapcsolódik: ["képzettség:távolsági_harcmodor/hajítás"]
     próbák: []
-    megjegyzés: "Távharci helyzet: Hajítás alkalmatlan fegyverrel - F4 (távharc)."
+    megjegyzés: "Távharci helyzet: Hajítás alkalmatlan fegyverrel (sim: beállít session.aktív_helyzetek + lövés)."
 
   - id: "hajitas_nem_dobasra_keszitett_targyakkal"
     név: "Hajítás nem dobásra készített tárgyakkal"
     fájl: "szituaciok/hajitas_nem_dobasra_keszitett_targyakkal.md"
     kapcsolódik: ["képzettség:távolsági_harcmodor/hajítás"]
     próbák: []
-    megjegyzés: "Harci helyzet: Hajítás nem dobásra készített tárgyakkal - F4 (távharc)."
+    megjegyzés: "Harci helyzet: Hajítás nem dobásra készített tárgyakkal (sim: beállít session.aktív_helyzetek + lövés)."
 
   - id: "harcolo_tomegbe_loves__egy_konkret_celra"
     név: "Harcoló tömegbe lövés - egy konkrét célra"
     fájl: "szituaciok/harcolo_tomegbe_loves__egy_konkret_celra.md"
     kapcsolódik: []
     próbák: []
-    megjegyzés: "Távharc: harcoló célpont VÉ szorzó +5x, elvétésnél a bárki jó szituáció - F4 (távharc)."
+    megjegyzés: "Távharc: harcoló célpont mozgás szorzó 5x (sim: lövés `szorzók.célpont_mozgás`: 5), elvétésnél a bárki jó szituáció."
 
   - id: "harcolo_tomegbe_loves__barki_jo_talalatnak"
     név: "Harcoló tömegbe lövés - bárki jó találatnak"
     fájl: "szituaciok/harcolo_tomegbe_loves__barki_jo_talalatnak.md"
     kapcsolódik: []
     próbák: []
-    megjegyzés: "Távharc: Mozgás szorzó 1x, Méret 0x, kit talál: k10 - F4 (távharc)."
+    megjegyzés: "Távharc: harcoló csoport mozgás szorzó (sim: lövés `szorzók.célpont_mozgás`: 6), Méret 0x; kit talál: k10 (a teszter dönt)."
 
   - id: "loveskiteres"
     név: "Lövéskitérés próba"
     fájl: "szituaciok/loveskiteres.md"
     kapcsolódik: ["képzettség:akrobatika"]
     próbák: []
-    megjegyzés: "Távharci taktika: Lövéskitérés - F4 (távharc)."
+    megjegyzés: "Távharci taktika: Lövéskitérés (sim: lövés lépés `kitérés`: a bejövő fegyver kategóriája)."
 
   - id: "loveskiteres_sikertelen"
     név: "Lövéskitérés sikertelen"
     fájl: "szituaciok/loveskiteres_sikertelen.md"
     kapcsolódik: ["képzettség:akrobatika"]
     próbák: []
-    megjegyzés: "Távharc: sikertelen Lövéskitérés után célpont VÉ szorzó +3x - F4 (távharc)."
+    megjegyzés: "Távharc: sikertelen Lövéskitérés után a célpont mozgás szorzója 3x (sim: lövés `kitérés`, automatikus)."
 
   - id: "lovesz_nyul_fegyvereert_tamad_ra_harcos"
     név: "Lövész nyúl a fegyveréért, támad rá egy harcos"

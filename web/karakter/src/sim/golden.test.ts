@@ -142,3 +142,24 @@ describe('sim manőver: MP csak a végigvitt manővernél fogy', () => {
     expect([mp(v, 'a'), mp(v, 'b')]).toEqual([2, 1]);
   });
 });
+
+describe('sim lövés', () => {
+  const világ = kezdőVilág({ seed: 2, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  const hiba = (l: unknown) => () => végrehajt(világ, l as Lépés, 0, data);
+  const alap = { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 10 };
+  it('hibás bemenet', () => {
+    expect(hiba({ ...alap, távolság: 0 })).toThrow(/távolság/);
+    expect(hiba({ ...alap, szorzók: { szél: 42 } })).toThrow(/szorzók\.szél/);
+    expect(hiba({ ...alap, szorzók: { hold: 1 } })).toThrow(/ismeretlen csoport/);
+    expect(hiba({ ...alap, kitérés: 'kövek' })).toThrow(/kitérés/);
+  });
+  it('cél VÉ = szorzók összege × cella (md/072), elhibázott lövés: nincs VÉ csökkentés', () => {
+    const r = végrehajt(világ, { ...alap, távolság: 9, szorzók: { célpont_mozgás: 3 }, eh: 0 } as unknown as Lépés, 0, data, [1]);
+    const e = r.bejegyzés.eredmény as { cella: number; szorzóÖsszeg: number; vé: number; kimenet: string; osztó: number };
+    expect(e.cella).toBe(Math.ceil(9 / e.osztó));
+    expect(e.vé).toBe(e.szorzóÖsszeg * e.cella);
+    expect(e.kimenet).toBe('nem_talált');
+    expect(r.bejegyzés.változás).toEqual([]);
+  });
+});

@@ -1,0 +1,6 @@
+[
+  {"lépés": "lövés", "ki": "a", "cél": "b", "távolság": 20, "eh": 0, "dobások": [12]},
+  {"lépés": "lövés", "ki": "a", "cél": "b", "távolság": 40, "szorzók": {"célpont_mozgás": 4, "célpont_méret": 5, "szél": 2}, "eh": 0, "dobások": [3]},
+  {"lépés": "lövés", "ki": "b", "cél": "a", "távolság": 28, "kitérés": "íjak", "dobások": [8]},
+  {"lépés": "lövés", "ki": "b", "cél": "a", "távolság": 8, "kitérés": "íjak", "dobások": [2]}
+]

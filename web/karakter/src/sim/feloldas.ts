@@ -11,6 +11,7 @@ import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
 import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
 import { MANŐVER_KULCSOK, manőver, manőverFázis, manőverMegszakít, type ManőverFázisLépés, type ManőverLépés, type ManőverMegszakítLépés } from './manover';
+import { TÁVHARC_KULCSOK, lövés, type LövésLépés } from './tavharc';
 import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
@@ -67,7 +68,7 @@ export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: str
 
 export interface KörVégeLépés { lépés: 'kör_vége' }
 
-export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | ManőverMegszakítLépés | BeállítLépés | KörVégeLépés | HarcLépés;
+export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | ManőverMegszakítLépés | LövésLépés | BeállítLépés | KörVégeLépés | HarcLépés;
 
 export interface Változás {
   harcos?: string;
@@ -96,6 +97,7 @@ const KULCSOK: Record<Lépés['lépés'], string[]> = {
   kör_vége: ['lépés'],
   ...SZITUÁCIÓ_KULCSOK,
   ...MANŐVER_KULCSOK,
+  ...TÁVHARC_KULCSOK,
   ...HARC_KULCSOK,
 };
 
@@ -127,6 +129,7 @@ export function végrehajt(
     case 'beállít': ({ világ: új, változás } = beállít(világ, lépés)); break;
     case 'manőver': ({ világ: új, eredmény } = manőver(világ, lépés, data)); break;
     case 'manőver_fázis': ({ világ: új, eredmény } = manőverFázis(világ, lépés, data, kocka)); break;
+    case 'lövés': ({ világ: új, eredmény } = lövés(világ, lépés, data, kocka)); break;
     case 'manőver_megszakít': ({ világ: új, eredmény } = manőverMegszakít(világ)); break;
     case 'kör_vége':
       függőManőverHiba(világ);
@@ -144,7 +147,7 @@ export function végrehajt(
     case 'haldoklás_próba': ({ világ: új, eredmény } = haldoklásPróba(világ, lépés, data, kocka)); break;
     case 'stabilizál': ({ világ: új, eredmény } = stabilizál(világ, lépés, data)); break;
   }
-  if (lépés.lépés in HARC_KULCSOK || lépés.lépés in MANŐVER_KULCSOK) változás = különbség(világ, új);
+  if (lépés.lépés in HARC_KULCSOK || lépés.lépés in MANŐVER_KULCSOK || lépés.lépés in TÁVHARC_KULCSOK) változás = különbség(világ, új);
   else if (lépés.lépés === 'kör_vége') változás = [...változás, ...különbség(világ, új)];
   ({ világ: új, változás } = autoStátuszLépés(világ, új, változás, data));
   return { világ: új, bejegyzés: { n, kör: világ.kör, lépés: naplóLépés as Lépés, dobások, eredmény, változás } };

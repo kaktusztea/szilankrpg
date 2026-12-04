@@ -1,8 +1,8 @@
 import { Ikon } from '../common/Ikon';
 import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
-import { calcCÉBontás, calcTámadásLabel, getFortélyCÉ, calcTávSP } from './helpers';
-import { getMfFok, mfKövetelményHiba, mfKövetelményText } from './mesterfegyver-calc';
+import { calcCÉBontás, calcTámadásLabel, getFortélyCÉ, calcTávSP } from '../../engine/tavharc/tavharc-calc';
+import { getMfFok, mfKövetelményHiba, mfKövetelményText } from '../../engine/tavharc/mesterfegyver-calc';
 import { lookupTávfegyver } from '../../engine/lookup';
 import { SP_NINCS } from '../../engine/data-types';
 import { FokPottyok } from '../common/FokPottyok';

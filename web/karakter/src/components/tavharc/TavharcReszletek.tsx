@@ -1,6 +1,6 @@
 import type { Karakter, PushUndo } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
-import type { CÉBontás } from './types';
+import type { CÉBontás } from '../../engine/tavharc/tavharc-calc';
 
 interface Props {
   bontás: CÉBontás;

@@ -803,7 +803,7 @@ formula:
        + idea_delta
 
 output: CÉ (karakter összesített Célzó Értéke az adott fegyverrel)
-impl: tavharc/helpers.ts → calcCÉBontás / calcCÉ (+ fortélyCÉ, §17.2); az idea_delta-t a hívó
+impl: engine/tavharc/tavharc-calc.ts → calcCÉBontás / calcCÉ (+ fortélyCÉ, §17.2); az idea_delta-t a hívó
       (TavharcFegyverCard / TavharcScreen) számolja.
 ```
 
@@ -905,7 +905,7 @@ támadások_száma = 1 + FLOOR(harckeret / fegyver_sebesség)
 Sebesség ≤ 0 (nyílpuskák: -1): támadások_száma = a fegyver alap címkéje (pl. "1/2 kör")
   "Nyílpuska újratöltés" helyzet aktív + "Nyílpuska újratöltés fejlesztése" fortély ≥1.fok: 1x
 harckeret ≤ 0: 1x
-impl: tavharc/helpers.ts → calcTámadásLabel, calcÚjratöltésEnyhítés
+impl: engine/tavharc/tavharc-calc.ts → calcTámadásLabel, calcÚjratöltésEnyhítés
 ```
 
 ### 17.5 Hatótáv
@@ -928,7 +928,7 @@ SP = fegyver.SP + Erőbónusz + MF.SP
   Fortély-SP: nincs (Orvtámadás távharcban nem végezhető; Pajzshasználat pajzs-kötött). Idea: csak CÉ (§17.7).
   SP_NINCS (-99) / mágikus: nyers érték, nincs kalkuláció.
 Többszörös találat sebzésbónusz: NINCS távharcban
-impl: tavharc/helpers.ts → calcTávSP (fegyverkártya, kalkulátor, Sebzés popup + „Statikus bónuszok" bontás)
+impl: engine/tavharc/tavharc-calc.ts → calcTávSP (fegyverkártya, kalkulátor, Sebzés popup + „Statikus bónuszok" bontás)
 ```
 
 ### 17.7 Távharc fül - webapp
@@ -1935,7 +1935,7 @@ Ellenőrzés logika:
 **Mesterfegyver követelmény - fegyver-specifikus harcmodor szűkítés:**
 
 A Mesterfegyver fortély yaml-ban a követelmény OR listában az összes közelharci harcmodor szerepel.
-A fegyverenkénti ellenőrzés (`engine/harc/harcertekek-helpers.ts → mfKövetelményHiba`, `tavharc/mesterfegyver-calc.ts →
+A fegyverenkénti ellenőrzés (`engine/harc/harcertekek-helpers.ts → mfKövetelményHiba`, `engine/tavharc/mesterfegyver-calc.ts →
 mfKövetelményHiba/Text`) azonban **nem az egész OR listát** vizsgálja, hanem **kizárólag az adott fegyverhez
 tartozó harcmodort** (a Fortélyok fül FortelyRow-ja csak a hiány-címkében nevezi meg a fegyver harcmodorát):
 - Közelharci fegyver: `fegyver.kategória` → `konstansok.fegyver_kategória_harcmodor[kategória]` lookup
@@ -4203,7 +4203,7 @@ note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: 
 | `hooks/njk-slots.ts` | Alap context (NJK switcher stat) | ÉP, KÉ |
 | `misztikus/MisztikusScreen.tsx` | Alap context | Aura |
 
-note: A távharc cella / cél_VÉ NEM reactive szabály - tavharc/helpers.ts (calcVÉ, calcSzorzóÖsszeg).
+note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc-calc.ts (calcVÉ, calcSzorzóÖsszeg).
 
 ### 41.9 Teljes szabálylista (57 db)
 
@@ -4414,7 +4414,7 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
   (`fortélyVéCsökkentésBővítések`, 2026-11-07); a taktika `vé_csökkentés` bázis (`calcTaktikaVéCsökkentésBázis`, csak a
   Fárasztás) és szorzó (`calcVéCsökkentésSzorzó`, taktikánként a forrás-felirathoz) a taktika `hatások`-át közvetlenül
   szűri - a precedenciát az `alkalmazEffektek` adja.
-- `tavharc/helpers.ts` `getFortélyCÉ`: a taktika és a taktika-feltételes fortély CÉ-bónusza a TÁVFEGYVER harcmodorától
+- `engine/tavharc/tavharc-calc.ts` `getFortélyCÉ`: a taktika és a taktika-feltételes fortély CÉ-bónusza a TÁVFEGYVER harcmodorától
   függ (`szűrő_harcmodorok`); a közös gyűjtőnek nincs távfegyver-kontextusa és a taktika-ága a CÉ-célt nem ismeri
   (bevezetve a CÉ-dobás hatás-listájába is bekerülne → dupla számolás). Ha harmadik ilyen forrás jön: a gyűjtő kapjon
   fegyver-kontextust.

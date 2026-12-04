@@ -153,6 +153,14 @@ Fázisonként külön lépés: a manőver állapota a világban él (`harc.manő
 | `manőver_fázis` | `eh?`, `kézi?`; M: `mód?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?`; `dobások?` | A soron következő fázis. **M**: a cselekvő (alap: az ellenfél, `fázis_cselekvő`) extra támadása, több-támadás levonás nélkül; találat = sebez is, hiba = nincs VÉ csökkentés. **V**: az alkalmazó TÉ + `végrehajtás_té_módosító` vs VÉ; találat nem sebez, hiba = VÉ csökkentés. **E**: Manőver Alap + MP + Belharcos fok × 2 (belharcos) + helyzetfüggő + k10 (E/H: Normál hiány -2 + `manőver_ellenpróba` források) vs Nehézség + Nagy siker többlet + ellenfél Manőver Alap + ellen-MP + belharcos fok + passzív helyzetfüggő. Vége: `végeredmény`; siker esetén a `manoverek.yaml` `gépi_hatás`-a alkalmazódik (harci helyzet be / ki, fix ÉP seb, a cél következő támadása elvész, halál; eredmény: `gépiHatás`), a `hatás` szöveg többi része a tesztré (pl. `beállít`), `ellenpróba_bünteti` rontott E-vel: `büntetve`. Az MP (mindkét oldal) a végigvitt manőver végén vonódik le, bármilyen eredménnyel. |
 | `manőver_megszakít` | - | A folyamatban lévő manőver elvetése: az MP megmarad (az elhasznált támadás és a kör manővere nem jár vissza). |
 
+### Távharc (F4b, md/07x)
+
+Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövész aktív távfegyvere (`session.aktív_távfegyver_index`).
+
+| Lépés | Mezők | Hatás |
+|---|---|---|
+| `lövés` | `ki`, `cél`, `távolság` (m), `szorzók?` (`{ célpont_mozgás?, lövész_mozgás?, célpont_méret?, észlelhetőség?, szél? }`: id a `tavharc_szorzok.json`-ból; elhagyva a Távharc fül alapja), `kitérés?` (a cél Lövéskitérése: a bejövő fegyver kategóriája, `konstansok.lövéskitérés` kulcs), `eh?`, `kézi?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?`, `dobások?` | Elhasználja `ki` következő támadását (a sor a közelharci támadásszámból épül - egyszerűsítés). Kitérés (md/073): Akrobatika + Gyorsaság + fortély + k10 vs a kategória + táv célszáma (a legtávolabbi sáv a határ fölött); siker → `kitért` (a lövés elvész), kudarc → célpont mozgás „Sikertelenül szándékosan kitérő cél". Célzó dobás: CÉ (+ Idea, fortély, taktika, helyzet) + k20 (E/H: `cé_dobás` források) vs VÉ = szorzók összege × cella (cella = táv / Osztó ↑; negatív összegnél cella - |összeg|). Elhibázva: nincs VÉ csökkentés. Találat: Sebzésdobás k20 (Előny a CÉ k20-ból + `sebzés` források) + táv-SP (alap + Erőbónusz + Mesterfegyver) + páncél mátrix / extrák - SFÉ (Átütés) → ÉP, VÉ -3. |
+
 ## Napló-bejegyzés
 
 ```json

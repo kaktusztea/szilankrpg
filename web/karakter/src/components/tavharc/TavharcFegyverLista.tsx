@@ -1,5 +1,5 @@
 import type { TavharcProps } from './types';
-import { getAlkalmatlanInfo, calcÚjratöltésEnyhítés } from './helpers';
+import { getAlkalmatlanInfo, calcÚjratöltésEnyhítés } from '../../engine/tavharc/tavharc-calc';
 import { TavharcFegyverCard } from './TavharcFegyverCard';
 import { MAX_FEGYVER_DARAB } from '../../ui-constants';
 import { lookupTávfegyver } from '../../engine/lookup';

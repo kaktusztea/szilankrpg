@@ -1,0 +1,10 @@
+{
+  "seed": 11,
+  "kör": 0,
+  "leírás": "F4b golden: távharc - Célzó dobás (CÉ + k20 vs szorzó × cella), szorzók, sebzés (Előny a CÉ k20-ból, táv-SP, SFÉ), Lövéskitérés (sikeres: a lövés elvész, sikertelen: kitérő cél szorzó), elhibázott lövés (nincs VÉ csökkentés).",
+  "környezet": {},
+  "harcosok": [
+    { "id": "a", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" },
+    { "id": "b", "oldal": 1, "karakter": "../../../../../data/karakter/test_karakter2.json" }
+  ]
+}

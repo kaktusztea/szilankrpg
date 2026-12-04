@@ -1,7 +1,7 @@
-import type { GameData } from '../../engine/data-loader';
-import { képzettségSzint, képzettségNév, TÁVOLSÁGI_HARCMODOR_ID } from '../../engine/azonosito';
-import type { Karakter } from '../../engine/types';
-import { fortélyDef, lookupTávfegyver } from '../../engine/lookup';
+import type { GameData } from '../data-loader';
+import { képzettségSzint, képzettségNév, TÁVOLSÁGI_HARCMODOR_ID } from '../azonosito';
+import type { Karakter } from '../types';
+import { fortélyDef, lookupTávfegyver } from '../lookup';
 
 // Távharc Mesterfegyver logika (fok + követelmény-ellenőrzés/-szöveg).
 // Kiemelve a tavharc/helpers.ts-ből (2026-09-30 refaktor, modularizáció).

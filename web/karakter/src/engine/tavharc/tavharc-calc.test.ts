@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import type { Karakter, Session } from '../../engine/types';
+import type { Karakter, Session } from '../types';
 import {
   calcCÉ, calcVÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
   type SzorzóState,
-} from './helpers';
-import type { TavharcSzorzok } from '../../engine/data-types';
+} from './tavharc-calc';
+import type { TavharcSzorzok } from '../data-types';
 
 describe('calcCÉ', () => {
   it('sums every input component', () => {

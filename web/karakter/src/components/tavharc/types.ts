@@ -1,5 +1,4 @@
 import type { Karakter, Kepzettseg } from '../../engine/types';
-import type { TavfegyverAlap } from '../../engine/data-types';
 import type { SessionProps } from '../session-props';
 
 export interface TavharcProps extends SessionProps {
@@ -15,31 +14,6 @@ export interface TavharcProps extends SessionProps {
 export interface VirtuálisFegyver {
   alap: string;
   locked: boolean;
-}
-
-export interface AlkalmatlanInfo {
-  nevek: string[];
-  def: TavfegyverAlap | undefined;
-  alkalmiTárgyNév: string | null;
-  alkalmiTárgyDef: TavfegyverAlap | undefined;
-}
-
-/** CÉ részletes összetevők (Részletek box-hoz és kalkulációhoz) */
-export interface CÉBontás {
-  céAlap: number;
-  önuralom: number;
-  CM: number;
-  harcmodorCÉ: number;
-  harcmodorNév: string;
-  harcmodorSzint: number;
-  fegyverCÉ: number;
-  mfCÉ: number;
-  idea: number;
-  fortélyCÉ: number;
-  cé: number;
-  osztó: number;
-  isMágikus: boolean;
-  mágikusTulajdonságCÉ: number;
 }
 
 /** Popup állapotok (TavharcScreen state csomagolás) */

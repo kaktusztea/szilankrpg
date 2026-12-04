@@ -79,6 +79,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `harc/ve-csokkentes-calc.ts` | Sikertelen támadás VÉ csökkentése (Fegyverviszony bázis + k20P; taktika override/flat; fortély flat) - §5.3/§13.1 |
 | `proba/kepzettseg-proba-calc.ts` | Képzettségpróba tiszta kalkuláció (célszámok, kiterjesztés statikus módosító, szituációs módosítók, enyhítés) |
 | `proba/proba-common.ts` | Próba közös logika (konstansok.próba-vezérelt: lehetetlen/biztos siker, siker-felirat, helyettesítés, összetett próbák; E/H forrás-sorok: `státuszEHForrások`, `felszerelésEHForrás`) |
+| `tavharc/tavharc-calc.ts`, `tavharc/loveskiteres-calc.ts`, `tavharc/mesterfegyver-calc.ts` | Távharc: CÉ bontás, szorzó-összeg, cél VÉ (szorzó × cella), támadásszám, újratöltés, táv-SP, Lövéskitérés (Akrobatika érték, célszám), Mesterfegyver - a Távharc fül és a `sim/` közös logikája |
 | `proba/proba-allapot.ts` | Tulajdonság- és Képzettségpróba állapota a választásokból (`tulajdonságPróbaÁllapot`, `képzettségPróbaÁllapot`), kontextus karakterből (`…PróbaKontextus`, `próbaMódosítóTáblák`), dobás + kiértékelés (`próbaDobás`) - a próba-popupok és a `sim/` közös szabálylogikája |
 | `proba/proba-forrasok.ts` | A próbák fortély-forrásai karakterre bontva (Tulajdonságok fül + Próba-hub közös): próba-bónuszok tulajdonságonként / képzettségenként, próba-enyhítések |
 | `taktika/helyzet-helpers.ts` | Helyzet elérhetőség, `helyzetFelvéve` (felvétel session-logikája: kizárt helyzetek, taktika-tiltás, tiltott fegyverfogás), min fegyverhossz, infó szöveg |
@@ -121,6 +122,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció |
 | `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
 | `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
+| `tavharc.ts` | `lövés`: szorzók, Lövéskitérés, Célzó dobás (CÉ + k20 vs szorzó × cella), sebzés (táv-SP) - md/07x, `engine/tavharc/` |
 | `manover.ts` | `manőver` (indítás: fázissor, követelmény, MP, helyzetfüggő) + `manőver_fázis` (M / V a közös `csapás`-sal, E: Manőver Alap + k10 vs Célszám) - md/066 |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
 | `kocka.ts` | Lépésenkénti seedelt kockaforrás (mulberry32) + kötelező dobások, `SimHiba` |
@@ -239,10 +241,9 @@ tavharc/                   Távharc fül (CÉ/VÉ kalkulátor)
   SzorzoPicker.tsx         Szorzó-összetevő picker (mozgás/méret/észlelhetőség/szél)
   TavolsagPicker.tsx       Távolság (méter) picker (hold-repeat)
   TavharcPopups.tsx        Távharc fül popup-dispatcher
-  helpers.ts               CÉ/harckeret/szorzó/VÉ/újratöltés számítás (a CÉ-mag)
-  mesterfegyver-calc.ts    Távharc Mesterfegyver fok + követelmény-ellenőrzés/-szöveg (getMfFok, mfKövetelményHiba/Text)
-  loveskiteres-calc.ts     Lövéskitérés pure logika (Osztó→kategória, hatótáv-gát, célszám, Akrobatika-érték, buildOpciók picker-lista)
   types.ts                 Távharc fül prop/state típusok
+  (a számolás: engine/tavharc/ - tavharc-calc.ts CÉ/harckeret/szorzó/VÉ/újratöltés/táv-SP, mesterfegyver-calc.ts,
+   loveskiteres-calc.ts; 2026-12-04 a sim miatt költözött az engine-be)
 
 tulajdonsagok/             Tulajdonságok + Képzettségek fül
   TulajdonsagokScreen.tsx  Fő screen (név, faj, kor, tulajdonságok, képzettségek)
@@ -428,7 +429,7 @@ A § szám stabil azonosító (nem sorrend); téma szerinti tartalomjegyzék: `e
 | 3 | ÉP | `rules.json` |
 | 4 | KÉ | `rules.json`, `harc-computed.ts` |
 | 5-6 | TÉ, VÉ | `fegyver-calc.ts`, `rules.json` |
-| 7 | CÉ | `tavharc/helpers.ts` |
+| 7 | CÉ | `engine/tavharc/tavharc-calc.ts` |
 | 8 | SP | `fegyver-calc.ts` |
 | 9 | Harckeret/támadások | `fegyver-calc.ts`, `rules.json` |
 | 10-11 | Páncél SFÉ/MGT | `pancel-calc.ts`, `rules.json` |
@@ -437,7 +438,7 @@ A § szám stabil azonosító (nem sorrend); téma szerinti tartalomjegyzék: `e
 | 14 | Manőver Pont | `rules.json` |
 | 15 | Felszerelés (keret/terhelés → próba-Hátrány) | `felszereles.ts`, `konstansok.yaml` |
 | 16 | Fortély módosítók | `fortely-mods.ts`, `alapeset.ts` |
-| 17 | Távharc | `tavharc/helpers.ts` |
+| 17 | Távharc | `engine/tavharc/tavharc-calc.ts` |
 | 18 | HM/CM limitek | `rules.json` |
 | 19 | Képzettség limitek | `rules.json` |
 | 20 | Faj hátterek | `fajok/*.yaml` |
