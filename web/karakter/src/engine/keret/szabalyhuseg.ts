@@ -5,10 +5,14 @@ import { HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID } from '../azonosito';
 import { calcMaxAszimmetria, calcMaxHM } from '../harc/harcertekek-helpers';
 import { calcKpDetails } from './kp-calc';
 import { képzettségLimitek } from './kepzettseg-limit';
+import { checkKövetelmények } from './fortely-kovetelmeny';
+import { EGYEDI_FORTÉLY_ID, fortélyNév } from '../azonosito';
+import { fortélyDef } from '../lookup';
 
 /**
  * Character creation limits (the editor's red warnings in one place): KP / primer keret, tulajdonság pont, tulajdonság
- * range (faj + absolute), képzettség max szint, CM, HM összeg (max HM), HM aszimmetria. Formulas from rules.json / konstansok, not recomputed.
+ * range (faj + absolute), képzettség max szint, CM, HM összeg (max HM), HM aszimmetria, fortély max fok és felvételi
+ * követelmények (as the Fortélyok fül row warning; equipment / usage conditions are not felvételi - checked on the Harc fül). Formulas from rules.json / konstansok, not recomputed.
  * Used by the editor (tulajdonság pont bar) and the sim (`ellenoriz`, generated teams).
  */
 
@@ -23,8 +27,13 @@ export function tulajdonságPontok(data: GameData, tulajdonságok: Tulajdonsagok
   };
 }
 
-/** One broken limit: `érték` is over `keret` (or under, for a tulajdonság minimum). */
-export interface KeretHiba { keret: string; érték: number; határ: number }
+/** One broken limit: `érték` is over `határ` (or under, for a tulajdonság minimum); a fortély requirement has `hiány` text instead. */
+export interface KeretHiba { keret: string; érték?: number; határ?: number; hiány?: string }
+
+/** One line for warnings / errors. */
+export function keretHibaSzöveg(h: KeretHiba): string {
+  return h.hiány ? `${h.keret}: ${h.hiány}` : `${h.keret} ${h.érték} (határ ${h.határ})`;
+}
 
 export function keretHibák(data: GameData, k: Karakter): KeretHiba[] {
   const hibák: KeretHiba[] = [];
@@ -52,5 +61,15 @@ export function keretHibák(data: GameData, k: Karakter): KeretHiba[] {
   if (k.HM_TÉ + k.HM_VÉ > maxHM) hibák.push({ keret: 'HM', érték: k.HM_TÉ + k.HM_VÉ, határ: maxHM });
   const aszim = calcMaxAszimmetria(data, k.tsz);
   if (Math.abs(k.HM_TÉ - k.HM_VÉ) > aszim) hibák.push({ keret: 'HM aszimmetria', érték: Math.abs(k.HM_TÉ - k.HM_VÉ), határ: aszim });
+  const fajFortélyok = data.fajFortélyok[k.hátterek?.faj ?? ''] ?? {};
+  for (const f of k.fortélyok) {
+    const def = f.id === EGYEDI_FORTÉLY_ID ? undefined : fortélyDef(data, f.id);
+    if (!def) continue;
+    const név = `fortély ${fortélyNév(f.id, data)}${f.elem ? ` - ${f.elem}` : ''}`;
+    if (f.fok > def.maxfok) hibák.push({ keret: `${név} fok`, érték: f.fok, határ: def.maxfok });
+    for (const hiány of checkKövetelmények(def.fokok.find(x => x.fok === f.fok), k.képzettségek, k.fortélyok, data, undefined, fajFortélyok, f.id)) {
+      hibák.push({ keret: név, hiány });
+    }
+  }
   return hibák;
 }

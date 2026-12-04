@@ -31,7 +31,7 @@ import { jelenet, keretJelentés } from './strategia';
 import { monteCarlo, tisztaVilág } from './montecarlo';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
-import { keretHibák } from '../engine/keret/szabalyhuseg';
+import { keretHibaSzöveg, keretHibák } from '../engine/keret/szabalyhuseg';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 
 const olvasJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -73,7 +73,7 @@ async function main(argv: string[]): Promise<number> {
   const betöltött = forgatókönyvFájl(fkÚt, data);
   const kezdő = tiszta ? tisztaVilág(betöltött, data) : betöltött;
   if (parancs !== 'ellenoriz') {
-    const hibák = betöltött.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${x.keret} ${x.érték} (határ ${x.határ})`));
+    const hibák = betöltött.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${keretHibaSzöveg(x)}`));
     if (hibák.length && szigorú) throw new SimHiba(`keret-túllépés (--szigoru): ${hibák.join('; ')}`);
     if (hibák.length) process.stderr.write(`figyelmeztetés - keret-túllépés (részletek: ellenoriz):\n  ${hibák.join('\n  ')}\n`);
   }

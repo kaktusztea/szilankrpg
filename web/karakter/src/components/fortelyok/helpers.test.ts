@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkKövetelmények } from './helpers';
+import { checkKövetelmények } from '../../engine/keret/fortely-kovetelmeny';
 import type { FortelyFokSummary } from '../../engine/data-loader';
 
 // Minimál fok-def gyártó a követelmények teszteléséhez.

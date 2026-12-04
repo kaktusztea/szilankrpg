@@ -10,7 +10,7 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc/harc-computed';
 import { calcKpDetails } from './keret/kp-calc';
 import { calcPrimerKp } from '../components/tulajdonsagok/primerKpCalc';
-import { checkKövetelmények } from '../components/fortelyok/helpers';
+import { checkKövetelmények } from './keret/fortely-kovetelmeny';
 import { fortélyPróbaBónuszok } from './effekt';
 import type { Karakter } from './types';
 import { fortélyNév, képzettségNév, képzKulcs } from './azonosito';

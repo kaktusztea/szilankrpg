@@ -71,7 +71,9 @@ node dist-sim/sim-mcp.mjs [--data <dir>]                              # MCP szer
   0. oldalon). A harcos `njk`: `""` / `átlag` (0 MP) / `erős` / `kalandozó` / `őrszem`; `szerep`: szabad szöveg (a
   `jelenet`-ben is).
 - **Karakteralkotási keretek** (`engine/keret/szabalyhuseg.ts` `keretHibák`, a szerkesztő piros jelzései): KP, primer keret,
-  tulajdonság pont, tulajdonság faj-határ, képzettség max szint, CM, HM összeg, HM aszimmetria. Betöltéskor figyelmeztetés a
+  tulajdonság pont, tulajdonság faj-határ, képzettség max szint, CM, HM összeg, HM aszimmetria, fortély max fok és felvételi
+  követelmények (képzettség, fortély, tiltó fortély, faj - a Fortélyok fül sor-jelzésével azonos, `keret/fortely-kovetelmeny.ts`;
+  a felszerelési / használati feltételek nem felvételiek). Betöltéskor figyelmeztetés a
   stderr-en, `--szigoru` mellett hiba; részletek: `ellenoriz`.
 
 ## Lépések

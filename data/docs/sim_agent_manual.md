@@ -125,6 +125,7 @@ parancsnok”):
 | CM | ≤ 2 × szint | 10 | 16 | 22 |
 | HM összeg | HM_TÉ + HM_VÉ ≤ harcmodor-szintek összege + harci fortély fokok (Mesterfegyver nélkül) + Alakzatharc | - | - | - |
 | HM aszimmetria | \|HM_TÉ - HM_VÉ\| ≤ ⌊szint / 2⌋ | 2 | 4 | 5 |
+| Fortély | fok ≤ a fortély max foka; az adott fok felvételi követelményei (`fortelyok.json` `fokok[].követelmények`: képzettség-szint, másik fortély, tiltó fortély, faji háttér) | - | - | - |
 
 - Költség: képzettség szintje szerint összesen (`data/tables/kepzettseg_kp.json`: 1:3, 2:4, 3:6, 4:9, 5:13, 6:18, 7:24, 8:31,
   9:38, 10:46, 11:55 ...), fortély fokonként 6 KP (néhány fortély eltér: `fortelyok.json` `kp_perfok`; a faji / ingyenes
@@ -164,7 +165,7 @@ anyanyelv: `nyelvek.json`. Kész minta-karakter: `data/karakter/test_karakter2.j
 | `nezet <fk> [n.json]` | Tömör jelenet-nézet (a napló végén): kör, ki következik, folyamatban lévő manőver, harcosonként a döntéshez kellő adatok. |
 | `allapot <fk> <n.json> [--lepes N] [--harcos id]` | A teljes világ (vagy egy karakter JSON-ja) N lépés után. A karakter JSON a webappba betölthető. |
 | `replay <fk> <n.json>` | Egy napló újrajátszása a mai szabályokkal; kilépési kód 1, ha más jön ki. |
-| `ellenoriz <csapat.json \| fk>` | Karakteralkotási keretek (KP, tulajdonság pont, képzettség szint, CM, HM összeg és aszimmetria, faj-határ) és fő harcértékek tagonként (3.1); kilépési kód 1 keret-túllépésnél. A többi parancs ezt csak figyelmezteti, `--szigoru`-val hiba. |
+| `ellenoriz <csapat.json \| fk>` | Karakteralkotási keretek (KP, tulajdonság pont, képzettség szint, CM, HM összeg és aszimmetria, faj-határ, fortély max fok és felvételi követelmények) és fő harcértékek tagonként (3.1); kilépési kód 1 keret-túllépésnél. A többi parancs ezt csak figyelmezteti, `--szigoru`-val hiba. |
 
 Egylépéses hívás (minden alkalommal új folyamat, az állapot a naplófájlban él):
 

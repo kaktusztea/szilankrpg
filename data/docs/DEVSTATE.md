@@ -108,7 +108,7 @@ vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Tesz
   kapjon `próbák`-at. A kitöltés KM-átnézése: a módosítók iránya (dobás / célszám) és a csoportok.
 - [ ] **Heterogén csapatok - maradék** (F4g, `sim_spec.md`): a Közrefogás pozíció nélküli közelítés („2+ ellenfél
   támadta”, `harc.ts közrefogott`); a beépített `taktikai_ai` célválasztása a Python-port (nincs saját közrefogó taktika -
-  a külső irányító dönt); az `ellenoriz` a fortély-előfeltételeket és a faji kötelező fortélyokat nem nézi; csapatharc
+  a külső irányító dönt); csapatharc
   összevetése a Python szimulátor csapatos forgatókönyveivel (az F4e csak párbajt mért).
 - [ ] A próba-popup dobás-sorrendje (`useProbaDobas` + Vállalás k6) és a `próbaDobás` ma párhuzamos: a szabály közös
   (`proba-common`), a kocka-sorrend nem. Ha a popup kockázása változik, a `próbaDobás`-t is igazítsd.

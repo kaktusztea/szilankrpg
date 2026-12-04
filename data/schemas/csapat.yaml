@@ -3,7 +3,8 @@
 # Heterogén csapat teljes karakterekkel: a sim forgatókönyve hivatkozik rá (`csapatok: [{ oldal, fájl }]`),
 # vagy magában is betölthető (minden tag a 0. oldalon). Betöltő: web/karakter/src/sim/vilag.ts `csapatHarcosok`.
 # Ellenőrzés: `node dist-sim/sim.mjs ellenoriz <csapat.json>` - karakteralkotási keretek (KP, tulajdonság pont,
-# képzettség szint, CM, HM összeg és aszimmetria, faj-határok) + a fő harcértékek tagonként.
+# képzettség szint, CM, HM összeg és aszimmetria, faj-határok, fortély max fok és felvételi követelmények) + a fő harcértékek
+# tagonként.
 # AI-generálás útmutató: data/docs/sim_agent_manual.md "Csapat generálása".
 # Ismeretlen mező = hiba (elgépelés-védelem), mint a forgatókönyv lépéseinél.
 schema_version: 1

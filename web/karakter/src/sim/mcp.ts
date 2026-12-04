@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import type { GameData } from '../engine/data-loader';
-import { keretHibák } from '../engine/keret/szabalyhuseg';
+import { keretHibaSzöveg, keretHibák } from '../engine/keret/szabalyhuseg';
 import { autoHarc, type AutoEredmény, type Irányító, type Kérdés, type Válasz } from './auto';
 import { végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
@@ -87,7 +87,7 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
     }
     return x as Record<string, Irányító>;
   };
-  const figyelmeztetések = (v: Világ) => v.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${x.keret} ${x.érték} (határ ${x.határ})`));
+  const figyelmeztetések = (v: Világ) => v.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${keretHibaSzöveg(x)}`));
   const harcLépés = (m: Munkamenet, r: IteratorResult<Kérdés, AutoEredmény>) => {
     if (!r.done) return { kérdés: r.value };
     m.harc = undefined;

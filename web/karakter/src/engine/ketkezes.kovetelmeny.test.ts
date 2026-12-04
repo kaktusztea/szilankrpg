@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { kétkezesKövetelményHiány } from './ketkezes';
-import { checkKövetelmények } from '../components/fortelyok/helpers';
+import { checkKövetelmények } from './keret/fortely-kovetelmeny';
 import type { Karakter } from './types';
 import { fortélyDef } from './lookup';
 
