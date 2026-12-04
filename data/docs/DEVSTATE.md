@@ -18,7 +18,7 @@
 ## Nyitott tételek (áttekintés)
 
 - **Fegyverek: hangolás és utómunka** - paraméter-hangolási javaslat (jóváhagyásra vár), `raw`→`final`, custom fegyver
-- **Headless sim** - F1-F4 kész (próbák, közelharc, szituációk, manőver, távharc, AI / külső irányító, Monte Carlo, heterogén csapatok, MCP szerver); hátra: böngészős ellenőrzés, nem modellezett harci szabályok, szituáció-maradék, csapat-maradék
+- **Headless sim** - F1-F4 kész (próbák, közelharc, szituációk, manőver, távharc, AI / külső irányító, Monte Carlo, heterogén csapatok, MCP szerver); hátra: nem modellezett harci szabályok, szituáció-maradék, csapat-maradék
 - **Good to have** 💡 - Harc alakzatban (§28), Méreggenerátor (§39), Manőver popup konstansok → `konstansok.yaml`, ellenfél statblokk nézet (nem sürgős)
 
 ---
@@ -98,10 +98,6 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
 (a popupok is azt hívják). Döntéshozó: a teszter AI (`step` / `auto` + `kulso`, MCP: `.mcp.json` → `sim-mcp-start.mjs`)
 vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Teszter-futások naplói repón kívül.
 
-- [ ] **Böngészős ellenőrzés a feature végén** (user döntés: a Playwright token-igényes, egyszer, a végén): régi / új összevetés a
-  Támadó, Sebzés, VÉ-csökkentés popupra és a VÉ gombokra (F2-ben átállítva: `tamadas-allapot.ts`, `véVáltozás`), a Manőver
-  popupra (F4a: MP-választás elöl, levonás csak a végigvitt manővernél, gépi hatás gomb) és a KP-sávra / Tulajdonságok fül
-  tulajdonságpont-sávjára (F4g: `engine/keret/`).
 - [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.4 vége): Harci láz (fokozat-lépkedés, TÉ/SP, extra
   ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), Öngyilkos roham „1x / küzdelem", élőholt / szörny VÉ- és
   ÉP-regeneráció (md/064_02_09 kategóriák - a lényhez nincs adatmező), a „Lövész nyúl a fegyveréért” kezdeményezés-módosítói
