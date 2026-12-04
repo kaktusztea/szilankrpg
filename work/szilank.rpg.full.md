@@ -15677,7 +15677,6 @@ A harc ritmusát fenntartva, elméd erejének hála kevésbé merít ki a harc s
 
 ```
 Visszanyersz: 1 VÉ
-  Kivéve ami sebesülésből
 ```
 
 <br />
@@ -15692,7 +15691,6 @@ Visszanyersz: 1 VÉ
 
 ```
 Visszanyersz: 2 VÉ
-  Kivéve ami sebesülésből
 ```
 
 ---
@@ -21516,7 +21514,7 @@ A Támadó Érték szimbolizálja a harcos azon tulajdonságát, hogy az adott f
 
 ### Védő Érték (`VÉ`)
 
-A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képességét, hogy mennyire hatásosan képes elhárítani, elkerülni az ellene intézett csapásokat. Értéke nem mondható állandónak, hisz a harci helyzettől függően változik, ráadásul kihat rá a testi, szellemi fáradtság (lásd [VÉ csökkenés](064_02_03_vedo_ertek_csokkentese.md)) és persze a [sebesülés](061_03_sebesules.md) is.
+A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képességét, hogy mennyire hatásosan képes elhárítani, elkerülni az ellene intézett csapásokat. Értéke nem mondható állandónak, hisz a harci helyzettől függően változik, ráadásul kihat rá a testi, szellemi fáradtság (lásd [VÉ csökkenés](064_02_03_vedo_ertek_csokkentese.md)) és persze a [sebesülés](064_02_07_sebzes.md#vé-csökkenés-találatnál) is.
 
 ```
 🗡️ Védő Érték meghatározása
@@ -22663,6 +22661,8 @@ VÉ: -3
 
 Akkor is, ha volt `ÉP` seb és akkor is ha nem, mert a páncél felfogott mindent `SP`-t.
 
+Ez is ideiglenes hatás, nem válik el a többi VÉ-csökkenéstől - [pihenéssel szintén regenerálódik](064_02_09_ve_regeneralodas.md).
+
 <br />
 
 ---
@@ -22880,12 +22880,9 @@ Lásd a fortély leírását.
 ```
 Élőholt VÉ visszaáll
 minden kör elején
-
-(kivéve ÉP okozta VÉ
-csökkenések)
 ```
 
-Mivel nem fáradnak szellemileg, legfeljebb ideiglenes hátrányba kerülnek, ezért az élőholtak `VÉ`-je **minden** kör elején visszaáll eredeti értékére, kivéve azok a `VÉ` csökkenések, amelyek `ÉP` sebből adódtak.
+Mivel nem fáradnak szellemileg, legfeljebb ideiglenes hátrányba kerülnek, ezért az élőholtak `VÉ`-je **minden** kör elején visszaáll eredeti értékére.
 
 ---
 
@@ -22896,8 +22893,8 @@ A fenti kreatúrák közül több is képes harc közben `Védő Értékének` r
 Ezt az alábbi kategóriákra bontottuk:
 
 - `1.` [Harcos elme](fortelyok.harci/harcos_elme.md) fortély valamelyik fokával azonos hatás
-- `2.` Teljes VÉ regeneráció: minden kör elején visszaáll a teljes `VÉ`, kivéve az `ÉP` sebből kapott `VÉ` levonás
-- `3.` `ÉP` is regenerálódik (pl. vámpír). Ekkor a `2.` ponton túl az `ÉP`-ből kapott `VÉ` levonást is visszakapja minden kör elején. Nyilván csak annyi `ÉP` után, amennyi regenerálódott.
+- `2.` Teljes VÉ regeneráció: minden kör elején visszaáll a teljes `VÉ`.
+- `3.` `ÉP` is regenerálódik (pl. vámpír). Nyilván csak annyi `ÉP` után, amennyi regenerálódott.
 - `4.` Életerő regeneráló varázslatok, zónák. Például Nekromancia varázslat zóna, ahol az élőholtak folyamatosan regenerálódnak (`ÉP` és `VÉ`) valamilyen mértékben.
 
 ---
@@ -26773,7 +26770,7 @@ Fegyverméretre +2 bónusz
 Minimum fegyverméret: 3
 ```
 
-A hátas hatása miatt úgy vesszük, mintha `1` pengével hosszabb fegyverrel harcolnál.
+A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverrel harcolnál.
 
 🗡️  [Lovas harc](fortelyok.harci/lovas_harc.md) fortély, [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély határozza meg a bónuszokat
 
