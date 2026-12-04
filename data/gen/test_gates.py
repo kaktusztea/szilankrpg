@@ -97,6 +97,14 @@ class AktivFulGates(unittest.TestCase):
         t = copy.deepcopy(self.A.taktikak); t[0]['támadódobás'] = 'nincs_ilyen'
         bukik(self, validate_aktiv_ful, t, self.A.helyzetek, [], self.A.manoverek, self.A.effekt_modok)
 
+    def test_manover_gepi_hatas_ismeretlen_helyzet_bukik(self):
+        m = copy.deepcopy(self.A.manoverek); m[0]['gépi_hatás'] = [{'típus': 'helyzet_be', 'kire': 'cél', 'érték': 'Nincs ilyen'}]
+        bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
+
+    def test_manover_gepi_hatas_rossz_seb_bukik(self):
+        m = copy.deepcopy(self.A.manoverek); m[0]['gépi_hatás'] = [{'típus': 'seb', 'kire': 'cél', 'érték': 3, 'seb_típus': 'X'}]
+        bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
+
     def test_taktika_ismeretlen_lejarat_bukik(self):
         t = copy.deepcopy(self.A.taktikak); t[0]['lejárat'] = 'nincs_ilyen'
         bukik(self, validate_aktiv_ful, t, self.A.helyzetek, [], self.A.manoverek, self.A.effekt_modok)

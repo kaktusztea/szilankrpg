@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény } from '../../engine/harc/manover-dobas-calc';
+import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '../../engine/harc/manover-dobas-calc';
 import type { FázisEredmény } from '../../engine/harc/manover-dobas-calc';
 
 describe('parseFázisok', () => {
@@ -139,5 +139,18 @@ describe('Ellenpróba oldalak (md/066_04, 066_08_01 Lefegyverzés példa)', () =
     expect(manőverVégeredmény(m, ['M', 'E'], ['igen', 'pending'], o)).toBe('sikertelen');   // the opponent's Megakasztás hit
     expect(manőverVégeredmény(m, ['V', 'E'], ['pending', 'pending'], { ...o, immunis: true })).toBe('sikertelen');
     expect(manőverVégeredmény(m, ['V', 'E'], ['pending', 'pending'], { ...o, vanKövetelmény: true, követelményDöntés: 'pending' })).toBe('folyamatban');
+  });
+});
+
+describe('gépiHelyzetVáltozás (manoverek.yaml gépi_hatás, popup gomb + sim)', () => {
+  const h = [
+    { típus: 'helyzet_be' as const, kire: 'ki' as const, érték: 'Belharci helyzet' },
+    { típus: 'helyzet_be' as const, kire: 'cél' as const, érték: 'Belharci helyzet' },
+    { típus: 'helyzet_ki' as const, kire: 'ki' as const, érték: 'Földön fekve' },
+    { típus: 'seb' as const, kire: 'cél' as const, érték: 5, seb_típus: 'Z' as const },
+  ];
+  it('csak a saját oldal helyzetei; meglévőt nem duplikál, hiányzót nem vesz le', () => {
+    expect(gépiHelyzetVáltozás(h, 'ki', ['Földön fekve'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: ['+ Belharci helyzet', '- Földön fekve'] });
+    expect(gépiHelyzetVáltozás(h, 'cél', ['Belharci helyzet'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: [] });
   });
 });

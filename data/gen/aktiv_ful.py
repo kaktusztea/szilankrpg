@@ -86,6 +86,7 @@ def generate_aktiv_ful():
         m.setdefault('ellenpróba_bünteti', False)
         m.setdefault('megakasztás_túldobás', None)
         m.setdefault('végrehajtás_té_módosító', _manover_konst['végrehajtás_TÉ_standard'])
+        m.setdefault('gépi_hatás', [])
 
     write_json('taktikak.json', taktikak)
     write_json('harci_helyzetek.json', helyzetek)

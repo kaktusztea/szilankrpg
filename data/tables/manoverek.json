@@ -43,7 +43,8 @@
     "követelmények": [],
     "fázis_cselekvő": {},
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Áttörés",
@@ -108,7 +109,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Csonkolás (kéz)",
@@ -173,7 +175,8 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
-    "megakasztás_túldobás": null
+    "megakasztás_túldobás": null,
+    "gépi_hatás": []
   },
   {
     "név": "Csonkolás (láb)",
@@ -238,7 +241,8 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
-    "megakasztás_túldobás": null
+    "megakasztás_túldobás": null,
+    "gépi_hatás": []
   },
   {
     "név": "Ellenfél elfogása",
@@ -269,7 +273,8 @@
     "követelmények": [],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
-    "megakasztás_túldobás": null
+    "megakasztás_túldobás": null,
+    "gépi_hatás": []
   },
   {
     "név": "Fegyvertörés",
@@ -347,7 +352,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Felállás földről",
@@ -363,6 +369,13 @@
       ]
     },
     "id": "felállás_földről",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_ki",
+        "kire": "ki",
+        "érték": "Földön fekve"
+      }
+    ],
     "helyzetfüggő_módosítók": [],
     "követelmények": [],
     "fázis_info": {
@@ -418,7 +431,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Földrevitel",
@@ -436,6 +450,13 @@
       ]
     },
     "id": "földrevitel",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Földön fekve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -544,7 +565,8 @@
     "követelmények": [],
     "fázis_cselekvő": {},
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Lábkirántás szálfegyverrel",
@@ -562,6 +584,13 @@
       ]
     },
     "id": "lábkirántás_szálfegyverrel",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Földön fekve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -644,7 +673,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Lánccsapdából szabadítás",
@@ -669,7 +699,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Lefegyverzés",
@@ -752,7 +783,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Leütés hátulról",
@@ -816,7 +848,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Mesterjel",
@@ -832,6 +865,14 @@
       ]
     },
     "id": "mesterjel",
+    "gépi_hatás": [
+      {
+        "típus": "seb",
+        "kire": "cél",
+        "érték": 1,
+        "seb_típus": "V"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -901,6 +942,13 @@
       ]
     },
     "id": "mögékerülés",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Hátulról támadás"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -951,6 +999,13 @@
       ]
     },
     "id": "pajzzsal_felöklelés",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Földön fekve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -1050,7 +1105,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Precíz támadás",
@@ -1122,7 +1178,8 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
-    "megakasztás_túldobás": null
+    "megakasztás_túldobás": null,
+    "gépi_hatás": []
   },
   {
     "név": "Rávetődés hátulról - észrevétlenül",
@@ -1138,6 +1195,23 @@
       ]
     },
     "id": "rávetődés_hátulról_észrevétlenül",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Hátulról támadás"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -1169,6 +1243,23 @@
       ]
     },
     "id": "rávetődés_hátulról_egyszerűen",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Hátulról támadás"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -1200,6 +1291,12 @@
       ]
     },
     "id": "távoltartás",
+    "gépi_hatás": [
+      {
+        "típus": "támadás_vesztés",
+        "kire": "cél"
+      }
+    ],
     "fázis_cselekvő": {
       "M": "én"
     },
@@ -1322,7 +1419,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Véreztetés (1)",
@@ -1387,7 +1485,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Véreztetés (2)",
@@ -1452,7 +1551,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Átdobás",
@@ -1468,6 +1568,13 @@
       ]
     },
     "id": "átdobás",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Földön fekve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -1525,6 +1632,18 @@
       ]
     },
     "id": "belharcba_kerülés",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Belharci helyzet"
+      }
+    ],
     "fázis_info": {
       "aktív": {
         "E": "Nagy siker (+4 túldobás): sebző Megakasztás ellenére is sikerül - mindenképp dobj Ellenpróbát."
@@ -1612,6 +1731,18 @@
       ]
     },
     "id": "belharcból_kibontakozás",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_ki",
+        "kire": "ki",
+        "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Belharci helyzet"
+      }
+    ],
     "fázis_info": {
       "aktív": {
         "E": "Ha belharcban sebzel, bármilyen dobás nélkül automatikusan kibontakozol."
@@ -1674,6 +1805,18 @@
       ]
     },
     "id": "feszítés_leszorítás",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Leszorítva - harcol"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "ki",
+        "érték": "Helyhez kötve"
+      }
+    ],
     "fázis_info": {
       "aktív": {
         "E": "Fenntartás: az áldozat körönként Fájdalomtűrés + Önuralom próbát dob (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzet."
@@ -1734,6 +1877,18 @@
       ]
     },
     "id": "leszorításból_kijövetel",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_ki",
+        "kire": "ki",
+        "érték": "Leszorítva - harcol"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Helyhez kötve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -1793,6 +1948,13 @@
       ]
     },
     "id": "gáncsolás",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Földön fekve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -1853,6 +2015,14 @@
       ]
     },
     "id": "kéztörés",
+    "gépi_hatás": [
+      {
+        "típus": "seb",
+        "kire": "cél",
+        "érték": 7,
+        "seb_típus": "Z"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -1907,6 +2077,14 @@
       ]
     },
     "id": "lábtörés",
+    "gépi_hatás": [
+      {
+        "típus": "seb",
+        "kire": "cél",
+        "érték": 9,
+        "seb_típus": "Z"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -1961,6 +2139,14 @@
       ]
     },
     "id": "lefejelés",
+    "gépi_hatás": [
+      {
+        "típus": "seb",
+        "kire": "cél",
+        "érték": 5,
+        "seb_típus": "Z"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -2065,7 +2251,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Nyaktörés",
@@ -2083,6 +2270,12 @@
       ]
     },
     "id": "nyaktörés",
+    "gépi_hatás": [
+      {
+        "típus": "halál",
+        "kire": "cél"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -2180,7 +2373,8 @@
     "helyzetfüggő_módosítók": [],
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Lóhátról lerántás",
@@ -2202,6 +2396,13 @@
       ]
     },
     "id": "lóhátról_lerántás",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Földön fekve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "erős",
@@ -2257,7 +2458,8 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   },
   {
     "név": "Lovas megakasztása",
@@ -2320,6 +2522,7 @@
     ],
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5
+    "végrehajtás_té_módosító": 5,
+    "gépi_hatás": []
   }
 ]

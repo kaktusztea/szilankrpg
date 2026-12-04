@@ -5,7 +5,7 @@
 import { HARCMODOR_ID, képzettségSzint, fortélyFok, képzettségNév, fortélyNév } from '../azonosito';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
-import type { ModositoTabla, ManoverKövetelmény } from '../data-types';
+import type { ModositoTabla, ManoverKövetelmény, ManoverGépiHatás } from '../data-types';
 import { harcmodorÖsszeg, buildPajzsFegyverNév } from '../utils';
 import { elsődlegesMód } from './fegyver-calc';
 import { calcSzitModÖsszeg } from '../proba/kepzettseg-proba-calc';
@@ -64,6 +64,7 @@ export interface ManőverDef {
   típus: string;
   hatás: { aktív: string[]; passzív: string[] };
   végrehajtás_té_módosító: number;
+  gépi_hatás?: ManoverGépiHatás[];
   követelmények: ManoverKövetelmény[];
   helyzetfüggő_módosítók: ModositoTabla[];
 }
@@ -600,4 +601,22 @@ export function manőverVégeredmény(
   if (eredmények.some((e, i) => e !== 'pending' && !sikeres(i, e))) return 'sikertelen';
   if (eredmények.includes('pending')) return 'folyamatban';
   return 'sikeres';
+}
+
+/**
+ * The harci helyzet changes of a successful manőver's `gépi_hatás` on one side (`kire`: the applier `ki` or the
+ * target `cél`): the new `aktív_helyzetek` + the changes as "+ név" / "- név". Same for the popup button and the sim.
+ */
+export function gépiHelyzetVáltozás(
+  hatások: ManoverGépiHatás[], kire: 'ki' | 'cél', helyzetek: string[],
+): { helyzetek: string[]; változás: string[] } {
+  let új = helyzetek;
+  const változás: string[] = [];
+  for (const h of hatások) {
+    if (h.kire !== kire || (h.típus !== 'helyzet_be' && h.típus !== 'helyzet_ki')) continue;
+    const név = String(h.érték);
+    if (h.típus === 'helyzet_be' && !új.includes(név)) { új = [...új, név]; változás.push(`+ ${név}`); }
+    if (h.típus === 'helyzet_ki' && új.includes(név)) { új = új.filter(n => n !== név); változás.push(`- ${név}`); }
+  }
+  return { helyzetek: új, változás };
 }

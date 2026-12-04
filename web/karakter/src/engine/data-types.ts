@@ -191,6 +191,8 @@ export interface ManoverEntry {
   /** Hatás-szövegek a dobó szemszögéből: aktív (én hajtom végre) / passzív (ellenem). */
   hatás: { aktív: string[]; passzív: string[] };
   végrehajtás_té_módosító: number;
+  /** Machine effects of a successful manőver (headless sim); the `hatás` text stays for the KM. */
+  gépi_hatás: ManoverGépiHatás[];
   követelmények: ManoverKövetelmény[];
   helyzetfüggő_módosítók: ModositoTabla[];
 }
@@ -571,4 +573,13 @@ export interface SzituációDef {
   kapcsolódik: string[];
   próbák: SzituációPróba[];
   megjegyzés?: string;
+}
+
+/** manoverek.yaml `gépi_hatás`: harci helyzet on / off, a fixed ÉP wound, the target's next attack lost, death. */
+export interface ManoverGépiHatás {
+  típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'támadás_vesztés' | 'halál';
+  kire: 'ki' | 'cél';
+  /** Harci helyzet name / ÉP. */
+  érték?: string | number;
+  seb_típus?: 'S' | 'V' | 'Z' | 'FP';
 }

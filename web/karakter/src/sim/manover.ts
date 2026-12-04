@@ -5,13 +5,13 @@ import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice
 import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
 import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
-  aktívFegyverInfo, ellenpróbaTöbblet, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot,
+  aktívFegyverInfo, ellenpróbaTöbblet, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot,
   manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP, manőverVégeredmény, parseFázisok, szitModKezdőÁllapot,
   szitModÁllapot, szitTáblákMódszerint,
 } from '../engine/harc/manover-dobas-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type ManőverFolyamat, type Világ } from './vilag';
-import { csapás, harcképtelen, párEllenőrzés, sorbólKövetkező } from './harc';
+import { csapás, harcképtelen, párEllenőrzés, sebAlkalmaz, sorbólKövetkező } from './harc';
 
 /**
  * Manőver (md/066_03-04): `manőver` starts it (choices committed before the rolls: MP, requirements, helyzetfüggő
@@ -196,6 +196,8 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   if (vég === 'folyamatban') világ = { ...világ, harc: { ...világ.harc!, manőver: { ...m, eredmények } } };
   // MP is spent when the manőver is carried to its end, on both sides (any outcome); `manőver_megszakít` keeps it.
   else világ = mpKöltés(mpKöltés(világ, m.ki, m.mp), m.cél, m.ellenMp);
+  let gépi: string[] = [];
+  if (vég === 'sikeres') ({ világ, alkalmazott: gépi } = gépiHatások(világ, m, def, data, kocka));
   const büntetve = vég === 'sikeres' && def.ellenpróba_bünteti && m.fázisok.some((f, j) => f === 'E' && eredmények[j] === 'nem');
   return {
     világ,
@@ -203,8 +205,8 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
       manőver: def.id, fázis, eredmény, ...részlet, végeredmény: vég,
       ...(vég === 'folyamatban' ? { következő: m.fázisok[i + 1] } : {}),
       ...(büntetve ? { büntetve: true } : {}),
-      // Text effects (manoverek.yaml `hatás`): the tester applies them (e.g. `beállít` a harci helyzetet).
-      ...(vég === 'sikeres' ? { hatás: def.hatás } : {}),
+      // `gépi_hatás` is applied here; the rest of the `hatás` text is the tester's (e.g. `beállít`).
+      ...(vég === 'sikeres' ? { hatás: def.hatás, gépiHatás: gépi } : {}),
     },
   };
 }
@@ -214,4 +216,41 @@ function mpKöltés(v: Világ, id: string, mp: number): Világ {
   return { ...v, harcosok: v.harcosok.map(h => (h.id === id
     ? { ...h, karakter: { ...h.karakter, session: { ...h.karakter.session, manőver_pont_használt: h.karakter.session.manőver_pont_használt + mp } } }
     : h)) };
+}
+
+/** manoverek.yaml `gépi_hatás` of a successful manőver: harci helyzet on / off, fixed wound, lost next attack, death. */
+function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, data: GameData, kocka: Kocka): { világ: Világ; alkalmazott: string[] } {
+  let világ = v;
+  const alkalmazott: string[] = [];
+  for (const h of def.gépi_hatás ?? []) {
+    const id = h.kire === 'ki' ? m.ki : m.cél;
+    switch (h.típus) {
+      case 'helyzet_be':
+      case 'helyzet_ki': {
+        const x = világ.harcosok.find(y => y.id === id)!;
+        const r = gépiHelyzetVáltozás([h], h.kire, x.karakter.session.aktív_helyzetek);
+        világ = { ...világ, harcosok: világ.harcosok.map(y => (y.id === id ? { ...y, karakter: { ...y.karakter, session: { ...y.karakter.session, aktív_helyzetek: r.helyzetek } } } : y)) };
+        alkalmazott.push(...r.változás.map(v => `${id}: ${v}`));
+        break;
+      }
+      case 'seb': {
+        const r = sebAlkalmaz(világ, id, Number(h.érték), h.seb_típus ?? 'Z', data, kocka, { véTalálat: false, bunyó: false });
+        világ = r.világ;
+        alkalmazott.push(`${id}: ${h.érték} ÉP seb (${h.seb_típus})${r.események.length ? ` - ${r.események.join(', ')}` : ''}`);
+        break;
+      }
+      case 'támadás_vesztés': {
+        const sor = világ.harc?.sor ?? [];
+        const i = sor.findIndex(t => t.ki === id);
+        if (i >= 0) világ = { ...világ, harc: { ...világ.harc!, sor: sor.filter((_, j) => j !== i) } };
+        alkalmazott.push(i >= 0 ? `${id}: elveszti a következő támadását` : `${id}: nincs több támadása ebben a körben (a KM vezeti a következőre)`);
+        break;
+      }
+      case 'halál':
+        világ = { ...világ, harcosok: világ.harcosok.map(x => (x.id === id ? { ...x, halott: true } : x)) };
+        alkalmazott.push(`${id}: meghal`);
+        break;
+    }
+  }
+  return { világ, alkalmazott };
 }

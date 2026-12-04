@@ -160,6 +160,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                 errors.append(f"{ctx} fegyver_override.módosítók[{j}]: cél TÉ/VÉ/SP + alcél 'felszerelés:fegyver' kell (kapott {m.get('cél')!r}, {m.get('alcél')!r})")
     # Manőverek
     valid_tipus = {'általános', 'belharcos', 'lovas'}
+    helyzet_nevek = {h.get('név') for h in helyzetek}
     for i, m in enumerate(manoverek):
         ctx = f"manőverek[{i}] ({m.get('név', '?')})"
         if not m.get('név'): errors.append(f"{ctx}: hiányzó 'név'")
@@ -168,6 +169,17 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if not isinstance(m.get('nehézség'), (int, float)): errors.append(f"{ctx}: 'nehézség' nem szám")
         if not m.get('fázisok'): errors.append(f"{ctx}: hiányzó 'fázisok'")
         if not m.get('hatás'): errors.append(f"{ctx}: hiányzó 'hatás'")
+        for gh in m.get('gépi_hatás') or []:
+            t = gh.get('típus')
+            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus'} or gh.get('kire') not in ('ki', 'cél'):
+                errors.append(f"{ctx}: gépi_hatás {{típus, kire: ki|cél, érték?, seb_típus?}} kell: {gh}")
+            elif t in ('helyzet_be', 'helyzet_ki'):
+                if gh.get('érték') not in helyzet_nevek: errors.append(f"{ctx}: gépi_hatás ismeretlen harci helyzet: {gh.get('érték')!r}")
+            elif t == 'seb':
+                if not isinstance(gh.get('érték'), int) or gh.get('seb_típus') not in ('S', 'V', 'Z', 'FP'):
+                    errors.append(f"{ctx}: gépi_hatás seb: érték (egész ÉP) + seb_típus S/V/Z/FP kell: {gh}")
+            elif t not in ('támadás_vesztés', 'halál'):
+                errors.append(f"{ctx}: gépi_hatás ismeretlen típus: {t!r}")
     # ID egyediség
     taktika_ids = [t.get('id') for t in taktikak if t.get('id')]
     helyzet_ids = [h.get('id') for h in helyzetek if h.get('id')]

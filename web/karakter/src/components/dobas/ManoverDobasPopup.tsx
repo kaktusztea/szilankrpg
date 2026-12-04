@@ -16,7 +16,7 @@ import type { ProbaDobás } from '../../engine/dice';
 import {
   type Mód, type FázisEredmény, type ManőverDef, type KövetelményDöntés,
   követelményÁllapot, ellenpróbaTöbblet, parseFázisok, könnyítettFázisok, helyzetKönnyítés, aktívFegyverInfo,
-  getBelharcFok, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, rontottVFázis,
+  getBelharcFok, gépiHelyzetVáltozás, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, rontottVFázis,
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
 } from '../../engine/harc/manover-dobas-calc';
 import {
@@ -183,6 +183,16 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     mpLevonva.current = true;
     setSession(prev => ({ ...prev, manőver_pont_használt: prev.manőver_pont_használt + költöttMP }));
   }, [végeredmény, vanLejátszottFázis, költöttMP, setSession]);
+
+  // Successful manőver: the own side's harci helyzet changes of `gépi_hatás` (aktív = applier, passzív = target) by a button.
+  const sajátHelyzet = gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], mód === 'aktív' ? 'ki' : 'cél', session.aktív_helyzetek);
+  const [helyzetAlkalmazva, setHelyzetAlkalmazva] = useState(false);
+  const helyzetGomb = (végeredmény === 'sikeres' && sajátHelyzet.változás.length > 0) || helyzetAlkalmazva ? (
+    <button type="button" className="manover-ve-csokk-btn" disabled={helyzetAlkalmazva}
+      onClick={() => { setSession(prev => ({ ...prev, aktív_helyzetek: gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], mód === 'aktív' ? 'ki' : 'cél', prev.aktív_helyzetek).helyzetek })); setHelyzetAlkalmazva(true); }}>
+      {helyzetAlkalmazva ? 'Harci helyzet beállítva' : `Harci helyzet: ${sajátHelyzet.változás.join(', ')}`}
+    </button>
+  ) : undefined;
 
   /** Passzív "Ellenem" kapcsoló: a fázissor változik → a fázis-eredmények és az ellen-MP újraindul. */
   const fázisHaladás = eredmények.some(e => e !== 'pending') || vDobás != null || eDobás != null;
@@ -429,7 +439,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
                   <span className="manover-ve-csokk-hint"> × {véCsökkentésSzorzó}{véCsökkentésSzorzóForrás ? ` (${véCsökkentésSzorzóForrás})` : ''}</span>
                 )}
               </button>
-            ) : undefined} />
+            ) : helyzetGomb} />
         )}
       </div>
     </PopupOverlay>

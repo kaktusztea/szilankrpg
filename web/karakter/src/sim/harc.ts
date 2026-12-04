@@ -330,7 +330,7 @@ export function sebLépés(v: Világ, l: SebLépés, data: GameData, kocka: Kock
  * Seb a célon: ÉP rubrikák (Elpusztíthatatlan: ÉP → FP; bunyó: FP + minden 5. FP 1 ÉP), találatnál VÉ -3, haldokló /
  * stabilizált halála, automatikus Sérült, S4 próba (md/061_04: S4-be lépéskor és minden további sebnél S4-ben).
  */
-function sebAlkalmaz(
+export function sebAlkalmaz(
   v: Világ, id: string, végsőSP: number, típus: SebTípus, data: GameData, kocka: Kocka,
   o: { véTalálat: boolean; elpusztíthatatlan?: boolean; bunyó: boolean },
 ) {
