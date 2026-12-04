@@ -391,7 +391,7 @@ export function fejlécChip(mód: Mód, aktFázis: 'M' | 'V' | 'E' | null, fázi
   return 'TÉ';
 }
 
-export function calcManőverPont(karakter: Karakter, data: GameData): number {
+function calcManőverPont(karakter: Karakter, data: GameData): number {
   const { tsz } = karakter;
   const harcmodorNevek = [...new Set(Object.values(data.konstansok.fegyver_kategória_harcmodor) as string[])];
   const összeg = harcmodorÖsszeg(karakter, harcmodorNevek);
