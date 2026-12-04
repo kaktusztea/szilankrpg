@@ -54,12 +54,12 @@ Először jelöljük be a valós sebesülés okozta `ÉP`-ket, majd utána az `F
 ```
 Edzettség Tulajdonságpróba
 
-Nehézség: 5 (Átlagos)
+Nehézség: 4 (Átlagos)
 ```
 
 Ha a karakter `ÉP` értéke `0`-ra zuhan, akkor haldokolni kezd és a [Sérült - Haldoklás](082_statuszok.md#%EF%B8%8F-s%C3%A9r%C3%BClt-3-haldokl%C3%A1s) Státuszt kapja. Ha további sebet kap, meghal.
 
-Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (5)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
+Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
 
 #### Haldokló stabilizálása
 
