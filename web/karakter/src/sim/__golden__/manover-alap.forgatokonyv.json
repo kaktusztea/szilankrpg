@@ -1,0 +1,10 @@
+{
+  "seed": 7,
+  "kör": 0,
+  "leírás": "F4a golden: manőverek fázisonként - Lefegyverzés (V,E, MP és ellen-MP, a Végrehajtás nem sebez), Belharcba kerülés (M,E: a Megakasztás sebez, Nagy siker többlet), Kibontakozás (E, ellenpróba_bünteti), Meglepetés (nincs M, nincs ellen-MP).",
+  "környezet": {},
+  "harcosok": [
+    { "id": "a", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" },
+    { "id": "b", "oldal": 1, "karakter": "../../../../../data/karakter/test_karakter2.json" }
+  ]
+}

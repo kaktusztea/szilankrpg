@@ -142,6 +142,16 @@ Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `ses
 - Harcos-szintű állapot a napló `változás` soraiban: `session.*` mezők, `halott`, `stabilizált`. VÉ: `session.vé_csökkenés`
   (egy számláló: a találat VÉ csökkenése is ideiglenes).
 
+### Manőver (F4a, md/066_03-04)
+
+Fázisonként külön lépés: a manőver állapota a világban él (`harc.manőver`), amíg be nem fejeződik, más harci lépés
+(támadás, passz, manőver, kör_eleje, kör_vége) hiba. Szabálylogika: `engine/harc/manover-dobas-calc.ts` (a popup is ezt hívja).
+
+| Lépés | Mezők | Hatás |
+|---|---|---|
+| `manőver` | `ki`, `cél`, `manőver` (id), `mp?`, `ellenMp?`, `követelmény?` (`mind` / `normál` / `erős`), `szituációs?` (`{aktív?, passzív?}`: `{ kategória: sorindex \| [sorindexek] }`, -1 = egyik sem) | Elhasználja `ki` támadását (mint a `támadás`), max 1 / kör. Fázissor: az alkalmazó Meglepetése (nincs M) / Orvtámadása (csak E), harcképtelen cél: csak E. Követelmény: a gép dönt, amit tud; a többihez `követelmény` kell (gépi hiánnyal ellentétes döntés hiba). MP: max 4 / 2 a keretből, Meglepetés / Orvtámadás alatt nincs ellen-MP. Helyzetfüggő: az auto-kezdőállapot (feltétel), a lépés felülírja. Erős hiány / immunis fegyver: azonnal `sikertelen`. |
+| `manőver_fázis` | `eh?`, `kézi?`; M: `mód?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?`; `dobások?` | A soron következő fázis. **M**: a cselekvő (alap: az ellenfél, `fázis_cselekvő`) extra támadása, több-támadás levonás nélkül; találat = sebez is, hiba = nincs VÉ csökkentés. **V**: az alkalmazó TÉ + `végrehajtás_té_módosító` vs VÉ; találat nem sebez, hiba = VÉ csökkentés. **E**: Manőver Alap + MP + Belharcos fok × 2 (belharcos) + helyzetfüggő + k10 (E/H: Normál hiány -2 + `manőver_ellenpróba` források) vs Nehézség + Nagy siker többlet + ellenfél Manőver Alap + ellen-MP + belharcos fok + passzív helyzetfüggő; az MP itt költődik mindkét oldalon. Vége: `végeredmény`, siker esetén a `hatás` szövege (a teszter alkalmazza, pl. `beállít` harci helyzet), `ellenpróba_bünteti` rontott E-vel: `büntetve`. |
+
 ## Napló-bejegyzés
 
 ```json

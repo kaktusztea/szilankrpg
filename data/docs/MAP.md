@@ -121,6 +121,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció |
 | `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
 | `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
+| `manover.ts` | `manőver` (indítás: fázissor, követelmény, MP, helyzetfüggő) + `manőver_fázis` (M / V a közös `csapás`-sal, E: Manőver Alap + k10 vs Célszám) - md/066 |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
 | `kocka.ts` | Lépésenkénti seedelt kockaforrás (mulberry32) + kötelező dobások, `SimHiba` |
 | `load-gamedata.ts` | GameData Node-ból (fs) - a vitest is ezt használja (`__tests__/load-gamedata.ts`) |

@@ -10,7 +10,8 @@ import {
 import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
 import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
-import { HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
+import { MANŐVER_KULCSOK, manőver, manőverFázis, type ManőverFázisLépés, type ManőverLépés } from './manover';
+import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
  * Lépések (one action of the tester) and their resolution: (világ, lépés, kocka) → új világ + napló-bejegyzés.
@@ -66,7 +67,7 @@ export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: str
 
 export interface KörVégeLépés { lépés: 'kör_vége' }
 
-export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | BeállítLépés | KörVégeLépés | HarcLépés;
+export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | BeállítLépés | KörVégeLépés | HarcLépés;
 
 export interface Változás {
   harcos?: string;
@@ -94,6 +95,7 @@ const KULCSOK: Record<Lépés['lépés'], string[]> = {
   beállít: ['lépés', 'ki', 'mező', 'érték'],
   kör_vége: ['lépés'],
   ...SZITUÁCIÓ_KULCSOK,
+  ...MANŐVER_KULCSOK,
   ...HARC_KULCSOK,
 };
 
@@ -123,7 +125,10 @@ export function végrehajt(
     case 'szituáció': eredmény = szituáció(lépés, data, futtatPróba); break;
     case 'ellenpróba': eredmény = ellenpróba(lépés, futtatPróba); break;
     case 'beállít': ({ világ: új, változás } = beállít(világ, lépés)); break;
+    case 'manőver': ({ világ: új, eredmény } = manőver(világ, lépés, data)); break;
+    case 'manőver_fázis': ({ világ: új, eredmény } = manőverFázis(világ, lépés, data, kocka)); break;
     case 'kör_vége':
+      függőManőverHiba(világ);
       // Attacks not taken are lost (md/063_01: one Akció per round); the losses stay for the next kör_eleje.
       eredmény = világ.harc?.sor.length ? { kimaradtTámadások: világ.harc.sor } : null;
       új = rohamLejár({ ...világ, kör: világ.kör + 1, ...(világ.harc ? { harc: { ...világ.harc, sor: [] } } : {}) }, data);
@@ -138,7 +143,7 @@ export function végrehajt(
     case 'haldoklás_próba': ({ világ: új, eredmény } = haldoklásPróba(világ, lépés, data, kocka)); break;
     case 'stabilizál': ({ világ: új, eredmény } = stabilizál(világ, lépés, data)); break;
   }
-  if (lépés.lépés in HARC_KULCSOK) változás = különbség(világ, új);
+  if (lépés.lépés in HARC_KULCSOK || lépés.lépés in MANŐVER_KULCSOK) változás = különbség(világ, új);
   else if (lépés.lépés === 'kör_vége') változás = [...változás, ...különbség(világ, új)];
   ({ világ: új, változás } = autoStátuszLépés(világ, új, változás, data));
   return { világ: új, bejegyzés: { n, kör: világ.kör, lépés: naplóLépés as Lépés, dobások, eredmény, változás } };

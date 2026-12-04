@@ -36,6 +36,25 @@ export interface HarcÁllapot {
   előzőKörVeszteség: Record<string, number>;
   /** Open Roham exchanges (`lejárat: első_csere`): attacker → target, closed by the target's counter-attack or kör_vége. */
   csere: Record<string, string>;
+  /** Who used a manőver this round (md/066_03: max 1 / round). */
+  manőverHasznált?: string[];
+  /** The manőver in progress (one `manőver_fázis` step per phase; nothing else may happen meanwhile). */
+  manőver?: ManőverFolyamat;
+}
+
+/** A manőver between its phases (sim/manover.ts). */
+export interface ManőverFolyamat {
+  ki: string;
+  cél: string;
+  manőver: string;
+  fázisok: ('M' | 'V' | 'E')[];
+  eredmények: ('pending' | 'igen' | 'nem')[];
+  /** Spent MP: applier (max 4) / defender (max 2) - committed before the rolls (md/066_02). */
+  mp: number;
+  ellenMp: number;
+  /** Helyzetfüggő módosító sums (applier: on its roll, defender: on the Célszám) + the sentinels. */
+  szitMod: { aktív: number; passzív: number; lehetetlen: boolean };
+  követelményDöntés: 'mind' | 'normál';
 }
 
 /** The whole scene state. */

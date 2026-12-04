@@ -1,0 +1,18 @@
+[
+  {"lépés": "kör_eleje"},
+  {"lépés": "kezdeményezés"},
+  {"lépés": "manőver", "ki": "a", "cél": "b", "manőver": "lefegyverzés", "mp": 2, "ellenMp": 1, "követelmény": "mind"},
+  {"lépés": "manőver_fázis"},
+  {"lépés": "manőver_fázis"},
+  {"lépés": "manőver", "ki": "b", "cél": "a", "manőver": "belharcba_kerülés", "követelmény": "mind"},
+  {"lépés": "manőver_fázis"},
+  {"lépés": "manőver_fázis"},
+  {"lépés": "kör_vége"},
+  {"lépés": "kör_eleje"},
+  {"lépés": "kezdeményezés"},
+  {"lépés": "manőver", "ki": "a", "cél": "b", "manőver": "kibontakozás", "követelmény": "mind"},
+  {"lépés": "manőver_fázis", "dobások": [1]},
+  {"lépés": "beállít", "ki": "b", "mező": "session.aktív_helyzetek", "érték": ["Meglepetés"]},
+  {"lépés": "manőver", "ki": "b", "cél": "a", "manőver": "áttörés", "mp": 1},
+  {"lépés": "manőver_fázis"}
+]

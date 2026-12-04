@@ -15,7 +15,7 @@
       "képzettség:harcmodor/közelharc"
     ],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba: Belharcba kerülés / Belharcból kibontakozás manőver - F4."
+    "megjegyzés": "Nincs saját próba: Belharcba kerülés / Belharcból kibontakozás manőver (sim: manőver belharcba_kerülés / belharcból_kibontakozás)."
   },
   {
     "id": "fegyverrantas",
@@ -265,7 +265,7 @@
             }
           ]
         },
-        "megjegyzés": "Előfeltétel: társ sikeres Terelés manővere (F4). A lopakodás módosítói (hangzavar +3, látótéren kívül +6, testközelbe -9) a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő); az md szerint az ellenfél aktívan észlel. Siker: Orvtámadás harci helyzet. Mögékerülés után nincs Orvtámadás, Körkörös harc ellen harc közben sem."
+        "megjegyzés": "Előfeltétel: társ sikeres Terelés manővere (sim: manőver terelés). A lopakodás módosítói (hangzavar +3, látótéren kívül +6, testközelbe -9) a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő); az md szerint az ellenfél aktívan észlel. Siker: Orvtámadás harci helyzet. Mögékerülés után nincs Orvtámadás, Körkörös harc ellen harc közben sem."
       }
     ]
   },
@@ -275,7 +275,7 @@
     "fájl": "szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba: Meglepetés harci helyzet + Támadó taktika + Precíz támadás manőver - F4 (manőver)."
+    "megjegyzés": "Nincs saját próba: Meglepetés harci helyzet + Támadó taktika + Precíz támadás manőver (sim: manőver precíz_támadás + manőver_fázis)."
   },
   {
     "id": "hajitas_alkalmatlan_fegyverrel",
@@ -1305,7 +1305,7 @@
             "gyorsaság"
           ]
         },
-        "megjegyzés": "Sprint fortély bónusz, MGT: KM (sim: módosító). Menekülés harcból: Kibontakozás manőver (F4)."
+        "megjegyzés": "Sprint fortély bónusz, MGT: KM (sim: módosító). Menekülés harcból: Kibontakozás manőver (sim: manőver kibontakozás)."
       },
       {
         "id": "üldözés",
@@ -1486,7 +1486,7 @@
       "fortély:úszás"
     ],
     "próbák": [],
-    "megjegyzés": "Nincs próba: 1 + Edzettség perc (Gyöngyhalász bónusz). Víz alatti harc: Feszítés, Leszorítás manőver (F4), fele idő után fulladás."
+    "megjegyzés": "Nincs próba: 1 + Edzettség perc (Gyöngyhalász bónusz). Víz alatti harc: Feszítés, Leszorítás manőver (sim: manőver feszítés_leszorítás), fele idő után fulladás."
   },
   {
     "id": "csapda_hatatalanitas_szabotalas",

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc, ellenpróbaTöbblet } from '../../engine/harc/manover-dobas-calc';
+import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény } from '../../engine/harc/manover-dobas-calc';
 import type { FázisEredmény } from '../../engine/harc/manover-dobas-calc';
 
 describe('parseFázisok', () => {
@@ -111,5 +111,33 @@ describe('Nagy siker: megakasztás_túldobás (md/066_06 Belharcba kerülés)', 
     expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['pending', 'pending'])).toBe(0);
     expect(ellenpróbaTöbblet(belharcba, ['E'], ['pending'])).toBe(0);   // Meglepetés: nincs M
     expect(ellenpróbaTöbblet(sima, ['M', 'E'], ['igen', 'pending'])).toBe(0);
+  });
+});
+
+describe('Ellenpróba oldalak (md/066_04, 066_08_01 Lefegyverzés példa)', () => {
+  const mk = { max_mp_támadó: 4, max_mp_védő: 2, belharc_fok_szorzó: 2 } as Parameters<typeof manőverEllenpróbaMódosító>[4];
+  it('példa: Rühes 4 + k10 vs 13 (ellen MA 3 + Nehézség 10); 4 MP: 8 + k10; ellen 2 MP: célszám 15', () => {
+    expect(4 + manőverEllenpróbaMódosító(0, 0, 0, false, mk)).toBe(4);
+    expect(3 + 10 + manőverEllenpróbaMódosító(0, 0, 0, false, mk)).toBe(13);
+    expect(4 + manőverEllenpróbaMódosító(4, 0, 0, false, mk)).toBe(8);
+    expect(3 + 10 + manőverEllenpróbaMódosító(2, 0, 0, false, mk)).toBe(15);
+  });
+  it('Belharcos fok csak belharcos manővernél (+2 / fok)', () => {
+    expect(manőverEllenpróbaMódosító(1, 2, -3, true, mk)).toBe(1 + 4 - 3);
+    expect(manőverEllenpróbaMódosító(1, 2, -3, false, mk)).toBe(1 - 3);
+  });
+  it('Normál követelmény-hiány: Hátrány-2 forrás', () => {
+    expect(manőverEllenpróbaForrások('normál', []).map(h => h.érték)).toEqual([-2]);
+    expect(manőverEllenpróbaForrások('mind', [])).toEqual([]);
+  });
+  it('végeredmény: immunis / Erős hiány azonnal sikertelen, pending követelmény folyamatban', () => {
+    const m = { ellenpróba_bünteti: false, fázis_cselekvő: {}, megakasztás_túldobás: null };
+    const o = { immunis: false, követelményDöntés: 'mind' as const, vanKövetelmény: false };
+    expect(manőverVégeredmény(m, ['V', 'E'], ['igen', 'igen'], o)).toBe('sikeres');
+    expect(manőverVégeredmény(m, ['V', 'E'], ['igen', 'pending'], o)).toBe('folyamatban');
+    expect(manőverVégeredmény(m, ['V', 'E'], ['nem', 'pending'], o)).toBe('sikertelen');
+    expect(manőverVégeredmény(m, ['M', 'E'], ['igen', 'pending'], o)).toBe('sikertelen');   // the opponent's Megakasztás hit
+    expect(manőverVégeredmény(m, ['V', 'E'], ['pending', 'pending'], { ...o, immunis: true })).toBe('sikertelen');
+    expect(manőverVégeredmény(m, ['V', 'E'], ['pending', 'pending'], { ...o, vanKövetelmény: true, követelményDöntés: 'pending' })).toBe('folyamatban');
   });
 });

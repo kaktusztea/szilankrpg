@@ -16,7 +16,7 @@ import type { ProbaDobás } from '../../engine/dice';
 import {
   type Mód, type FázisEredmény, type ManőverDef, type KövetelményDöntés,
   követelményÁllapot, ellenpróbaTöbblet, parseFázisok, könnyítettFázisok, helyzetKönnyítés, aktívFegyverInfo,
-  calcManőverPont, getBelharcFok, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, rontottVFázis,
+  getBelharcFok, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, rontottVFázis,
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
 } from '../../engine/harc/manover-dobas-calc';
 import {
@@ -29,8 +29,6 @@ import './dobas.css';
 /** Kockák: Végrehajtás = támadó dobás (k20), Ellenpróba = k10 (§066). */
 const VÉGREHAJTÁS_KOCKA = 20;
 const ELLENPRÓBA_KOCKA = 10;
-/** Normál követelmény-hiány: Hátrány-2 az Ellenpróbán (md/066_04). */
-const ELLENPRÓBA_NORMÁL_HIÁNY_EH = -2;
 
 interface Props {
   manőver: ManőverDef;
@@ -116,14 +114,10 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const { összeg: szitModÖsszeg, lehetetlen: szitLehetetlen, immunis: szitImmunis, immunisLeírás } =
     szitModÁllapot(módosítóTáblák, szitMods, multiMods, data);
 
-  const manőverPont = calcManőverPont(karakter, data);
-  const aktMP = Math.max(0, manőverPont - session.manőver_pont_használt);
   const belharcFok = getBelharcFok(karakter);
   const isBelharcos = manőver.típus === 'belharcos';
   const mk = data.konstansok.manőver;
-  const maxKölthető = mód === 'aktív' ? Math.min(aktMP, mk.max_mp_támadó)
-    : ellenem !== 'nincs' ? 0 : Math.min(aktMP, mk.max_mp_védő);
-  const belharcBónusz = isBelharcos ? belharcFok * mk.belharc_fok_szorzó : 0;
+  const maxKölthető = manőverMaxMP(karakter, session, data, mód, ellenem !== 'nincs');
 
   // 0. lépés: követelmények (CSAK aktív módban - az alkalmazóra vonatkoznak), egyszer kiértékelve.
   const követelmények = mód === 'aktív' ? (manőver.követelmények ?? []) : [];
@@ -136,12 +130,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const követelményKudarc = követelményDöntés === 'erős';
   // Hátrány-2 az Ellenpróbán, ha a döntés "normál" (Normál hiány).
   // + the own E/H sources (státusz); summed with sign, clamp [-2,+2] (md/081).
-  const ellenpróbaForrások: DobásHatás[] = mód !== 'aktív' ? [] : [
-    ...(követelményDöntés === 'normál'
-      ? [{ forrás: 'Követelmény hiány (Normál)', cél: 'manőver_ellenpróba' as const, operátor: 'hátrány' as const, érték: ELLENPRÓBA_NORMÁL_HIÁNY_EH }]
-      : []),
-    ...ellenpróbaHatások,
-  ];
+  const ellenpróbaForrások: DobásHatás[] = mód !== 'aktív' ? [] : manőverEllenpróbaForrások(követelményDöntés, ellenpróbaHatások);
   const ellenpróbaSzint = netElőnySzint(ellenpróbaForrások);
 
   const fázisSikeresM = (i: number, e: FázisEredmény) => manőverFázisSikeres(fázisok[i], e, manőver);
@@ -153,13 +142,9 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const manőverMárSikertelen = eredmények.some((e, i) => e !== 'pending' && !fázisSikeresM(i, e));
   const aktívFázisIdx = (!követelményKész || követelményKudarc || manőverMárSikertelen || szitImmunis)
     ? -1 : eredmények.findIndex(e => e === 'pending');
-  const végeredmény: Végeredmény =
-    szitImmunis ? 'sikertelen'   // a fegyver immunis → a manőver sikertelen (a passzív félnek siker), azonnal
-    : követelményKudarc ? 'sikertelen'
-    : !követelményKész ? 'folyamatban'
-    : manőverMárSikertelen ? 'sikertelen'
-    : eredmények.includes('pending') ? 'folyamatban'
-    : eredmények.every((e, i) => fázisSikeresM(i, e)) ? 'sikeres' : 'sikertelen';
+  // Immunis weapon → the manőver fails at once (a success for the passive side).
+  const végeredmény: Végeredmény = manőverVégeredmény(manőver, fázisok, eredmények,
+    { immunis: szitImmunis, követelményDöntés, vanKövetelmény });
   // Anything done in the flow yet (a phase result, a roll, spent MP, a requirement decision) - only then an outside click asks.
   const vanHaladás = eredmények.some(e => e !== 'pending') || vDobás != null || eDobás != null || költöttMP > 0
     || követelményDöntés !== kövÁllapot.kezdőDöntés;
@@ -249,7 +234,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   /** Rolled Végrehajtás total (aktív): final TÉ + k20. */
   const vÖsszeg = téVégső != null && vDobás ? téVégső + vDobás.eredmény : null;
   /** Ellenpróba modifiers (MP + belharc + situational): aktív → added to my roll, passzív → to the opponent's target. */
-  const ellenpróbaMódosító = költöttMP + belharcBónusz + szitModÖsszeg;
+  const ellenpróbaMódosító = manőverEllenpróbaMódosító(költöttMP, belharcFok, szitModÖsszeg, isBelharcos, mk);
   /** Aktív Ellenpróba roll base (Manőver Alap + modifiers), without the k10. */
   const ellenpróbaAlap = manőverAlap + ellenpróbaMódosító;
 

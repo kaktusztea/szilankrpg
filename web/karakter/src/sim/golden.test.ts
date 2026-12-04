@@ -98,3 +98,31 @@ describe('sim szituáció / ellenpróba', () => {
     expect((fut(l, [4, 3]).bejegyzés.eredmény as { győztes: unknown }).győztes).toBe('próbázó');
   });
 });
+
+describe('sim manőver', () => {
+  const világ = kezdőVilág({ seed: 3, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  const lép = (v: typeof világ, ls: unknown[]) => futtat(v, ls as Lépés[], data).világ;
+  const indít = { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'lefegyverzés', követelmény: 'mind' };
+
+  it('folyamatban lévő manőver mellett más harci lépés hiba; max 1 manőver / kör', () => {
+    const v = lép(világ, [indít]);
+    expect(() => lép(v, [{ lépés: 'támadás', ki: 'b', cél: 'a' }])).toThrow(/manőver_fázis/);
+    expect(() => lép(v, [{ lépés: 'kör_vége' }])).toThrow(/manőver_fázis/);
+    const kész = lép(v, [{ lépés: 'manőver_fázis', eh: 0, dobások: [1] }]);   // V misses → over
+    expect(kész.harc?.manőver).toBeUndefined();
+    expect(() => lép(kész, [indít])).toThrow(/max 1/);
+  });
+  it('MP keret, Meglepetésben nincs ellen-MP, a pending követelmény KM-döntést kér', () => {
+    expect(() => lép(világ, [{ ...indít, mp: 9 }])).toThrow(/mp: 0\.\./);
+    const meglepett = lép(világ, [{ lépés: 'beállít', ki: 'a', mező: 'session.aktív_helyzetek', érték: ['Meglepetés'] }]);
+    expect(() => lép(meglepett, [{ ...indít, ellenMp: 1 }])).toThrow(/nincs ellen-MP/);
+    const { követelmény: _, ...kérdés } = indít;
+    expect(() => lép(világ, [kérdés])).toThrow(/követelmény kell/);
+  });
+  it('Erős követelmény hiánya: azonnal sikertelen, nincs dobás, a támadás elhasználódik', () => {
+    const r = végrehajt(világ, { ...indít, követelmény: 'erős' } as unknown as Lépés, 0, data);
+    expect((r.bejegyzés.eredmény as { végeredmény: string }).végeredmény).toBe('sikertelen');
+    expect(r.bejegyzés.dobások).toEqual([]);
+  });
+});

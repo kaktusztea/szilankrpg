@@ -12,6 +12,7 @@ import { calcSzitModÖsszeg } from '../proba/kepzettseg-proba-calc';
 import { buildAktívFeltételek } from '../feltetelek';
 import { lookupFegyver } from '../lookup';
 import { evalRule } from '../reactive';
+import type { DobásHatás } from './combat-roll-info';
 
 /** Harci helyzetek (nevek), amelyek Aktív módban könnyítik a manővert (§066_03). */
 const MEGLEPETÉS = 'Meglepetés';
@@ -552,4 +553,51 @@ export function rontottVFázis(
   if (mód !== 'aktív' || !vanVDobás) return false;
   const i = fázisok.indexOf('V');
   return i >= 0 && eredmények[i] === 'nem';
+}
+
+/** Normál requirement missing: Hátrány-2 on the Ellenpróba (md/066_04). */
+const ELLENPRÓBA_NORMÁL_HIÁNY_EH = -2;
+
+/** The applier's Ellenpróba E/H sources: Normál requirement miss + the own `manőver_ellenpróba` sources (popup + sim). */
+export function manőverEllenpróbaForrások(döntés: KövetelményDöntés, hatások: DobásHatás[]): DobásHatás[] {
+  return [
+    ...(döntés === 'normál'
+      ? [{ forrás: 'Követelmény hiány (Normál)', cél: 'manőver_ellenpróba' as const, operátor: 'hátrány' as const, érték: ELLENPRÓBA_NORMÁL_HIÁNY_EH }]
+      : []),
+    ...hatások,
+  ];
+}
+
+/**
+ * One side's Ellenpróba modifier (md/066_04): MP + Belharcos fok × szorzó (belharcos manővernél) + helyzetfüggő.
+ * The applier adds it to its roll (Manőver Alap + k10), the defender to the Célszám (its Manőver Alap + Nehézség).
+ */
+export function manőverEllenpróbaMódosító(
+  mp: number, belharcFok: number, szitModÖsszeg: number, belharcos: boolean, mk: GameData['konstansok']['manőver'],
+): number {
+  return mp + (belharcos ? belharcFok * mk.belharc_fok_szorzó : 0) + szitModÖsszeg;
+}
+
+/** Spendable MP (md/066_02): the remaining pool, max 4 (applier) / 2 (defender); 0 for a Meglepett / Orvtámadott victim. */
+export function manőverMaxMP(
+  karakter: Karakter, session: Session, data: GameData, mód: Mód, nincsEllenMP = false,
+): number {
+  const mk = data.konstansok.manőver;
+  const akt = Math.max(0, calcManőverPont(karakter, data) - session.manőver_pont_használt);
+  return mód === 'aktív' ? Math.min(akt, mk.max_mp_támadó) : nincsEllenMP ? 0 : Math.min(akt, mk.max_mp_védő);
+}
+
+export type ManőverVégeredmény = 'folyamatban' | 'sikeres' | 'sikertelen';
+
+/** The manőver's outcome from the phase results (md/066_03: every needed phase succeeds). */
+export function manőverVégeredmény(
+  manőver: Pick<ManőverDef, 'ellenpróba_bünteti' | 'fázis_cselekvő' | 'megakasztás_túldobás'>,
+  fázisok: ('M' | 'V' | 'E')[], eredmények: FázisEredmény[], o: { immunis: boolean; követelményDöntés: KövetelményDöntés; vanKövetelmény: boolean },
+): ManőverVégeredmény {
+  const sikeres = (i: number, e: FázisEredmény) => manőverFázisSikeres(fázisok[i], e, manőver);
+  if (o.immunis || o.követelményDöntés === 'erős') return 'sikertelen';
+  if (o.vanKövetelmény && o.követelményDöntés === 'pending') return 'folyamatban';
+  if (eredmények.some((e, i) => e !== 'pending' && !sikeres(i, e))) return 'sikertelen';
+  if (eredmények.includes('pending')) return 'folyamatban';
+  return 'sikeres';
 }

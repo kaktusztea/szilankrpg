@@ -107,7 +107,7 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
 - [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 32/47 szituációnak van gépi próbája. Üres `próbák`
   (`megjegyzés`-sel): 13 harci / távharc szituáció (manőver, távharc, kezdeményezés-módosító kell: F4), Víz alatt bírni,
   Humán tudományos ismeretek (nincs próba). A kitöltés KM-átnézése: a módosítók iránya (dobás / célszám) és a csoportok.
-- [ ] **F4**: manőver, távharc (CÉ, Lövéskitérés), Monte Carlo statisztika, beépített döntési stratégiák, a Python
+- [ ] **F4** (terv: `<ai>/work/headless-sim-terv.md`): F4a manőver kész (`sim/manover.ts`, golden `manover-alap`). Hátra: távharc (CÉ, Lövéskitérés), Monte Carlo statisztika, beépített döntési stratégiák, a Python
   harcszimulátor (`code/fegyvergenerator/harcszimulator.py`) összevetése a TS motorral; opcionális MCP wrapper.
 - [ ] A próba-popup dobás-sorrendje (`useProbaDobas` + Vállalás k6) és a `próbaDobás` ma párhuzamos: a szabály közös
   (`proba-common`), a kocka-sorrend nem. Ha a popup kockázása változik, a `próbaDobás`-t is igazítsd.
