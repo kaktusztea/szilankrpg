@@ -354,3 +354,21 @@ describe('sim csapatfájl (data/schemas/csapat.yaml)', () => {
     expect(próba({ ...alap, tagok: [{ id: 'a', karakter: k }, { id: 'a', karakter: k }] })).toThrow(SimHiba);
   });
 });
+
+describe('sim lény-regeneráció (md/064_02_09, karakter.lény_regeneráció)', () => {
+  const lény = (r: Record<string, unknown>) => kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [
+    { id: 'z', oldal: 0, karakter: data.testKarakter, módosít: { 'lény_regeneráció': r, 'session.vé_csökkenés': 14 } }] }, data);
+  it('élőholt: kör elején a VÉ teljesen visszaáll; vámpír: ÉP / kör is', () => {
+    const élőholt = végrehajt(lény({ vé_teljes: true, ép: 0 }), { lépés: 'kör_eleje' }, 0, data);
+    expect(harcos(élőholt.világ, 'z').karakter.session.vé_csökkenés).toBe(0);
+    expect((élőholt.bejegyzés.eredmény as { regeneráció: Record<string, number> }).regeneráció.z).toBe(14);
+    const vámpír = lény({ vé_teljes: true, ép: 2 });
+    const sebek = (v: Világ) => harcos(v, 'z').karakter.session.sebzések.length;
+    const r = végrehajt(vámpír, { lépés: 'kör_eleje' }, 0, data);
+    expect((r.bejegyzés.eredmény as { épRegeneráció: Record<string, number> }).épRegeneráció.z).toBe(2);
+    expect(sebek(r.világ)).toBe(sebek(vámpír) - 2);
+  });
+  it('hibás érték: betöltési hiba', () => {
+    expect(() => lény({ vé_teljes: 'igen', ép: 0 })).toThrow(SimHiba);
+  });
+});

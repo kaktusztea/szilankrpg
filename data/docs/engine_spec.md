@@ -4558,5 +4558,9 @@ vonatkozik.
 | Bunyó | `harc_feloldás.bunyó` (fegyverek, `fp_ép_arány` 5) | FP sebzés, sebzésenként minden 5. FP 1 valós ÉP |
 | Roham / Öngyilkos roham | taktika `lejárat: első_csere` | a támadó első csapása megnyitja, a cél visszacsapása (vagy a kör vége) lezárja: a taktika lekerül |
 
+Élőholt / szörny regeneráció (md/064_02_09): `karakter.lény_regeneráció` (`vé_teljes`, `ép`), `lényRegeneráció` (`harc/talalat.ts`)
+kör elején - a sim `kör_eleje` lépése (a Harcos elme után) és a webapp Harc fül „Kör eleje” gombja. A Harcos elme-szerű (szörny 1.)
+regeneráció a fortéllyal; a zónák (szörny 4.) a KM-re (kézi `beállít` / `seb`).
+
 Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), Öngyilkos roham
-„1x / küzdelem", élőholt / szörny VÉ- és ÉP-regeneráció, vérzés ütemezése (KM; kézi `seb` lépéssel).
+„1x / küzdelem", vérzés ütemezése (KM; kézi `seb` lépéssel).

@@ -9,7 +9,7 @@ import { harcFejlécÉrtékek, fortélyCélérték } from '../engine/harc/harc-f
 import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
-import { aktuálisSFÉ, fegyverviszony, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
+import { aktuálisSFÉ, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
@@ -105,17 +105,24 @@ export function körEleje(v: Világ, data: GameData) {
   függőManőverHiba(v);
   const előző = v.harc?.körVeszteség ?? {};
   const regeneráció: Record<string, number> = {};
+  const épRegeneráció: Record<string, number> = {};
+  const fpRegeneráció: Record<string, number> = {};
   let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}),
     ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}) } };
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
     const r = fortélyCélérték(data, h.karakter, 'vé_regeneráció') + fortélyCélérték(data, h.karakter, 'vé_regeneráció_előző_kör') * (előző[h.id] ?? 0);
-    if (r <= 0) continue;
-    const { session, visszanyert } = véRegeneráció(h.karakter.session, r);
-    if (visszanyert) { regeneráció[h.id] = visszanyert; új = cserél(új, h.id, x => sessionCsere(x, session)); }
+    const fortély = véRegeneráció(h.karakter.session, r);
+    // Élőholt / szörny (md/064_02_09, karakter.lény_regeneráció): teljes VÉ, ÉP / kör - after Harcos elme.
+    const lény = lényRegeneráció(fortély.session, h.karakter.lény_regeneráció, harcFejlécÉrtékek(data, h.karakter).hc.épValue);
+    if (fortély.visszanyert + lény.vé) regeneráció[h.id] = fortély.visszanyert + lény.vé;
+    if (lény.ép) épRegeneráció[h.id] = lény.ép;
+    if (lény.fp) fpRegeneráció[h.id] = lény.fp;
+    if (fortély.visszanyert || lény.vé || lény.ép || lény.fp) új = cserél(új, h.id, x => sessionCsere(x, lény.session));
   }
-  return { világ: új, eredmény: { regeneráció } };
+  return { világ: új, eredmény: { regeneráció, ...(Object.keys(épRegeneráció).length ? { épRegeneráció } : {}),
+    ...(Object.keys(fpRegeneráció).length ? { fpRegeneráció } : {}) } };
 }
 
 export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: GameData, kocka: Kocka) {

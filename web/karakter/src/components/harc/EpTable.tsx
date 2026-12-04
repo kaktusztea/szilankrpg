@@ -20,9 +20,12 @@ interface Props {
   /** Elpusztíthatatlan fortély: ennyi ÉP alakulhat FP-vé egy legalább `fpCsereMin` ÉP-s sebnél (0 = nincs). */
   fpCsere?: number;
   fpCsereMin?: number;
+  /** Élőholt / szörny regeneráció (karakter.lény_regeneráció): a „Kör eleje” gomb; hiánya = nincs gomb. */
+  onKörEleje?: () => void;
+  körElejeTiltva?: boolean;
 }
 
-export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0, téLevonások, onNavigate, sebzések, onSebzésekChange, gameMode, fpCsere = 0, fpCsereMin = 0 }: Props) {
+export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0, téLevonások, onNavigate, sebzések, onSebzésekChange, gameMode, fpCsere = 0, fpCsereMin = 0, onKörEleje, körElejeTiltva }: Props) {
   const oszlopMéret = ÉP / kategóriák;
   const összRubrika = ÉP;
 
@@ -70,6 +73,7 @@ export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0,
         <button className="btn-reset" title="ÉP reset" aria-label="ÉP reset" disabled={!gameMode || kitöltött === 0} onClick={() => setShowResetConfirm(true)}><Ikon név="reset" /></button>
         <button className="btn-seb" disabled={!gameMode || (kitöltött === összRubrika && rubrikák.every(r => r.típus !== 'FP'))} onClick={() => setShowSebDialog(true)}><Ikon név="manőver" /> Seb</button>
         <button className="btn-heal" disabled={!gameMode || kitöltött === 0} onClick={() => setShowGyógyDialog(true)}><Ikon név="gyógy" /> Gyógy</button>
+        {onKörEleje && <button className="btn-kor-eleje" title="Kör eleje: regeneráció (élőholt / szörny)" disabled={!gameMode || körElejeTiltva} onClick={onKörEleje}><Ikon név="frissít" /> Kör eleje</button>}
       </div>
 
       <div className="ep-grid">

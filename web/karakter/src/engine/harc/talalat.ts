@@ -1,4 +1,5 @@
-import type { Session } from '../types';
+import type { LényRegeneráció, Session } from '../types';
+import { applyGyógy, buildRubrikák, toSebzések } from './ep-logic';
 import type { KonstansokRaw } from '../data-types';
 import type { SebTípus } from './ep-logic';
 import type { Fegyverviszony } from './ve-csokkentes-calc';
@@ -25,6 +26,22 @@ export function véVáltozás(
 export function véRegeneráció(s: Session, r: number): { session: Session; visszanyert: number } {
   const új = Math.max(0, s.vé_csökkenés - Math.max(0, r));
   return { session: { ...s, vé_csökkenés: új }, visszanyert: s.vé_csökkenés - új };
+}
+
+/**
+ * Élőholt / szörny regeneráció kör elején (md/064_02_09): `vé_teljes` → a VÉ-csökkenés 0; `ép` → ennyi seb gyógyul
+ * (a Gyógy gomb logikájával): mindig előbb az ÉP sebek, ha azok elfogytak, a maradék az FP sebekből.
+ * A webapp „Kör eleje” gombja és a sim `kör_eleje` lépése közös része.
+ */
+export function lényRegeneráció(s: Session, r: LényRegeneráció | undefined, épValue: number): { session: Session; vé: number; ép: number; fp: number } {
+  if (!r) return { session: s, vé: 0, ép: 0, fp: 0 };
+  const vé = r.vé_teljes ? s.vé_csökkenés : 0;
+  const előtte = buildRubrikák(s.sebzések ?? [], épValue);
+  const db = (x: typeof előtte, fp: boolean) => x.filter(y => y.típus !== '' && (y.típus === 'FP') === fp).length;
+  const ép = Math.min(Math.max(0, r.ép), db(előtte, false));
+  const fp = Math.min(Math.max(0, r.ép) - ép, db(előtte, true));
+  const utána = applyGyógy(applyGyógy(előtte, 'ÉP', ép), 'FP', fp);
+  return { session: { ...s, vé_csökkenés: s.vé_csökkenés - vé, ...(ép + fp ? { sebzések: toSebzések(utána) } : {}) }, vé, ép, fp };
 }
 
 /** md/064_02_04 Többszörös találat: minden teljes lépcső (5) túldobás után +3 SP, felső limit nélkül. */

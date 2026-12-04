@@ -99,8 +99,7 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
 vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Teszter-futások naplói repón kívül.
 
 - [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.4 vége): Harci láz (fokozat-lépkedés, TÉ/SP, extra
-  ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), Öngyilkos roham „1x / küzdelem", élőholt / szörny VÉ- és
-  ÉP-regeneráció (md/064_02_09 kategóriák - a lényhez nincs adatmező), a „Lövész nyúl a fegyveréért” kezdeményezés-módosítói
+  ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), Öngyilkos roham „1x / küzdelem", a „Lövész nyúl a fegyveréért” kezdeményezés-módosítói
   (ma kézzel: `kezdeményezés` `kézi` / `eh`), csatamágia (md/076).
 - [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
   már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája még a komponensben.
@@ -165,6 +164,7 @@ Egy KM-nézet, ahol megadható az ellenfél statblokkja (páncélosztály, SFÉ,
 - `checkpoints[]`: kiemelt karakter verziók (snapshot-alapú, → engine_spec §31b)
 - Multi-slot localStorage: `szilank_char_{uid}`, max 16 slot, ebből max 10 NJK (`ui-constants.ts`: `MAX_KARAKTER_DB`, `MAX_NJK_DB`)
 - Template / teszt karakterek: `data/karakter/` (`empty_karakter.json`, `test_karakter2.json` = single source of truth, `test_karakter3.json`)
+- Élőholt / szörny regeneráció (md/064_02_09): opcionális `lény_regeneráció: { vé_teljes, ép }` (a Harc fülön az ÉP-tábla alatti accordionban állítható, alkalmazás: Harc fül „Kör eleje” gomb, ill. a sim `kör_eleje`)
 - Karakteralkotási keretek egy helyen: `engine/keret/` (`calcKpDetails`, `képzettségLimitek`, `tulajdonságPontok`, `keretHibák` - KP, primer, tulajdonság pont, faj-határ, képzettség szint, CM, HM összeg / aszimmetria); a KpBar, a Tulajdonságok fül és a sim `ellenoriz` közös forrása
 - Csapatfájl (headless sim): `data/schemas/csapat.yaml` - teljes karakterek szereppel és NJK-fajtával (`átlag` = 0 MP), a forgatókönyv `csapatok` mezője hivatkozik rá
 - Tulajdonság-kategóriák (md/010_05_01_00): egyetlen forrás a `konstansok.yaml` → `tulajdonság_kategóriák` (`fizikai` / `szellemi`); ebből derivált a `tulajdonság_sorrend` (`konstansok.json`) és a `fizikai_próba` / `szellemi_próba` Tulajdonság-listája (`gen/tulajdonsag.py`, build-gate: átfedés nélkül fedi le a 8 Tulajdonságot). Kivétel: `url-share.ts` `TULAJ_ORDER` (link-formátum, teszt őrzi az egyezést)

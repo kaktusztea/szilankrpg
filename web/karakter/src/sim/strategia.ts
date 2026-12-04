@@ -255,7 +255,8 @@ function nézet(v: Világ, id: string, data: GameData) {
   const hf = harcFejlécÉrtékek(data, k);
   const ép = hf.hc.épValue;
   return {
-    id, oldal: h.oldal, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}), név: k.név, tsz: k.tsz, halott: !!h.halott, harcképtelen: harcképtelen(h, data), haldoklik: haldoklik(k, data), stabilizált: !!h.stabilizált,
+    id, oldal: h.oldal, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}), név: k.név, tsz: k.tsz,
+    ...(k.lény_regeneráció?.vé_teljes || k.lény_regeneráció?.ép ? { lényRegeneráció: k.lény_regeneráció } : {}), halott: !!h.halott, harcképtelen: harcképtelen(h, data), haldoklik: haldoklik(k, data), stabilizált: !!h.stabilizált,
     // Közrefogás: who attacked it in melee this round (a 2nd attacker neutralizes its Fegyverelőny - sim/harc.ts közrefogott).
     közrefogva: közrefogott(v, id, data), támadói: v.harc?.támadók?.[id] ?? [],
     ÉP: { max: ép, maradék: Math.round(épArány(k, data) * ép) },

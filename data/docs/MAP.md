@@ -106,7 +106,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `url-share.ts` | Karakter URL export/import (deflate+base64url) + `extractHashFromText` |
 | `version-check.ts` | Elavult HTML felismerés → egyszeri cache-kerülő újratöltés (§30b) |
 | `checkpoint-utils.ts` | Karakter verziók (checkpoint): snapshot, create, restore (truncate/append), delete - §31b |
-| `harc/talalat.ts` | Két fél közti harc-feloldás (§44): VÉ könyvelés (`véVáltozás` - a Harc fül VÉ gombja is, `véRegeneráció`), túldobás SP, SFÉ - Átütés, jelleg → rubrika, fegyverviszony |
+| `harc/talalat.ts` | Két fél közti harc-feloldás (§44): VÉ könyvelés (`véVáltozás` - a Harc fül VÉ gombja is, `véRegeneráció`, `lényRegeneráció` - élőholt / szörny, a Harc fül „Kör eleje” gombja és a sim `kör_eleje`), túldobás SP, SFÉ - Átütés, jelleg → rubrika, fegyverviszony |
 | `harc/tamadas-allapot.ts` | Támadó / Sebzés popup + sim közös része: `támadóMód` (mód-delta), `sebzésAlapElőny`, `páncélSpDelta` (mátrix + cél_páncél extrák), `karakterPáncélosztály` |
 | `dice.ts` | Kockadobás: `Kocka` típus (injektálható kockaforrás: seed / kötelező értékek), rollDie(sides), rollK20/K10, `rollElőnyHátrányDie(szint, sides, kocka?)` + `rollElőnyHátrányK20`, `előnyHátrányLabel`, `kockaBontás` (bontás-szöveg), `clampEHSzint` (E/H szint [-2,+2]) |
 | `file-ops.ts` | Save/Load/Duplicate |
@@ -218,6 +218,7 @@ harc/                      Harc fül (harcértékek, ÉP, fegyvertábla)
   HarcReszletek.tsx        Részletes értékek box (aktív fegyver harcérték bontás megjelenítés)
   VeSzorzoInfoPopup.tsx    VÉ csökkentés szorzó/bázis infó popup
   EpTable.tsx              ÉP sebesülés tábla (S1-S4)
+  RegeneracioSection.tsx   Regeneráció (élőholt, szörny) accordion az ÉP tábla alatt (minden karakternél, beállítás nélkül összecsukva); `karakter.lény_regeneráció` (az ÉP tábla „Kör eleje” gombja alkalmazza)
   EpDialogs.tsx            Seb/Gyógy dialógusok (explicit click handler)
   HarcFegyverTable.tsx     Fegyver harcértékek tábla (a fegyver-név oszlop kattintható → FegyverInfoPopup)
   FegyverInfoPopup.tsx     Fegyver infó overlay (harcértékek aktoronként elsődleges/másodlagos jelzéssel, extrák, anyag, Idea, harcmodor szint)

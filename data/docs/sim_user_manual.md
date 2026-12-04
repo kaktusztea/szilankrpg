@@ -89,11 +89,12 @@ A forgatókönyveket, csapatfájlokat és naplókat **ne a repóba** írasd, han
 | Távharc | lövés (szorzók, Lövéskitérés, Célzó dobás), lövésszám, nyílpuska-újratöltés, Páros hajítás, Területlövés | md/07x |
 | Automatikus harc | körök végig, amíg egy oldal marad; minden harcost a beépített AI, egy egyszerű „mindig támad” irányító, vagy te (az agenten keresztül) irányít | |
 | Monte Carlo | N harc egymás utáni seedekkel: győzelmi arány, körszám, harcosonkénti és oldalankénti túlélés, döntések gyakorisága | hívásonként max. 500 harc |
+| Lények | élőholt / szörny regeneráció kör elején: teljes VÉ, ÉP / kör (a karakter `lény_regeneráció` mezője; a webappban a Harc fülön, az ÉP-tábla alatti „Regeneráció” lenyitóban állítható) | md/064_02_09 |
 | Csapatok | csapatfájl teljes karakterekkel, szereppel, NJK-fajtával (átlag NJK: 0 MP); keret-ellenőrzés (KP, tulajdonságpont, képzettség-szint, CM, HM) | `ellenoriz` |
 | Napló | mentés, visszajátszás (regresszió), állapot lekérése bármelyik lépés után, karakter export a webappba | |
 
 **Amit (még) nem modellez:** mozgás és pozíció a térben (a Közrefogás ezért közelítés), Harci láz, Öngyilkos roham
-„1x / küzdelem”, élőholt / szörny regeneráció, lovas harc döntései, csatamágia, a „Lövész nyúl a fegyveréért”
+„1x / küzdelem”, lovas harc döntései, csatamágia, a „Lövész nyúl a fegyveréért”
 kezdeményezés-módosítói, egyes manőverek feltételes hatásai (ezeket kézzel lehet beállítani).
 
 ---

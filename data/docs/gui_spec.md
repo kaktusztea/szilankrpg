@@ -498,6 +498,22 @@ Fejléc: `<h2>🗡️ Harc</h2>`
     - S2 pozíció: ÉP reset gomb (`reset` ikon, keret és háttér nélkül, 22px, centered; disabled ha nincs seb, megerősítő popup: „Sebek törlése" cím + „Mind a N kitöltött rubrika kiürül. A visszavonás listából visszahozható." + halvány, piros keretes „Törlés" gomb (`reset` ikon, fakó piros felirat, `.btn-halvany-veszely` - mint a VÉ visszaállítás); mégse = mellé kopp / Escape)
     - S3 pozíció: `⚔️ Seb` gomb (overlay popup, disabled ha minden rubrika ÉP sebekkel betelt)
     - S4 pozíció: `💚 Gyógy` gomb (overlay popup, disabled ha nincs seb)
+    - **Kör eleje** gomb (`frissít` ikon, saját sor a gombok alatt, teljes szélességben, `.btn-kor-eleje`): csak ha a
+      karakternek be van állítva élőholt / szörny regenerációja (`lény_regeneráció`, l. lent „Regeneráció”). Egy kopp = a kör eleji
+      hatás (md/064_02_09): `vé_teljes` → a VÉ-csökkenés 0, `ép` → ennyi seb gyógyul (a Gyógy gomb logikájával): előbb az ÉP
+      sebek, ha azok elfogytak, a maradék az FP sebekből; undo-címke: „Kör eleje: regeneráció VÉ +X ÉP +Y FP +Z”. Disabled, ha nincs mit visszaadni; Szerk módban is disabled.
+      Logika: `engine/harc/talalat.ts lényRegeneráció` (a headless sim `kör_eleje` lépése is ezt hívja).
+- **Regeneráció (élőholt, szörny)** - minden karakternél (JK / NJK), az ÉP táblázat alatt, ugyanabban a dobozban, vékony
+  elválasztó vonallal (`harc/RegeneracioSection.tsx`):
+  - Accordion: fejléc-sor `lenyit` / `jobbra` nyíllal + „Regeneráció” + halvány „élőholt, szörny” alcím. Alapból
+    összecsukva, ha nincs beállítva (VÉ: Nem és ÉP / kör: 0), egyébként nyitva; a nyitott állapot karakterenként (`key={uid}`).
+    Játék módba váltáskor beállítás nélkül mindig becsukódik (Szerk módban nyitva hagyva is); beállítva nyitva marad
+  - Tartalom: két mező-gomb egy sorban, a fegyverfogás-sor `.aktiv-field-btn` mintájára (kis nagybetűs címke + érték):
+    „VÉ KÖR ELEJÉN”: Teljes / Nem kapcsoló (`.aktiv-field-toggle`, bekapcsolva zöld; élőholt, szörny 2. kategória);
+    „ÉP / KÖR”: −/+ léptető az érték két oldalán, 0-tól (szörny 3. kategória, pl. vámpír)
+  - Szerk módban szerkeszthető, Játék módban read-only (kapcsoló nem kattintható, léptető gombok nélkül); undo-címke: „Regeneráció: …”
+  - Mentés: `karakter.lény_regeneráció` (opcionális; ha mindkettő ki / 0, a mező törlődik). A Harcos elme-szerű (szörny 1.)
+    regenerációhoz a fortélyt kell felvenni. Alkalmazás: a fenti „Kör eleje” gomb.
   - 4 oszlop (S1-S4), mindegyikben ÉP/4 db rubrika
   - Oszlop footer: TÉ levonás értékek - **Fájdalomtűrés képzettség szint alapján enyhítve** (konstansok.fájdalomtűrés_enyhítés táblából)
     - Dupla kopp a TÉ footer-en → navigál a Tul/Képz fülre, scroll a Fájdalomtűrés képzettséghez (ha felvéve)

@@ -186,7 +186,12 @@ export interface Karakter {
    * (a KM dönti el, a *kapcsolódó* spec_elem van-e felvéve - gépileg nem tudható). Opcionális.
    */
   kiterjesztés_negálva?: string[];
+  /** Élőholt / szörny regeneráció kör elején (md/064_02_09). Opcionális: hiánya = nincs. */
+  lény_regeneráció?: LényRegeneráció;
 }
+
+/** md/064_02_09: `vé_teljes` - a VÉ minden kör elején teljesen visszaáll (élőholt, szörny 2.); `ép` - ennyi ÉP / kör (szörny 3.). */
+export interface LényRegeneráció { vé_teljes: boolean; ép: number }
 
 /**
  * Tárolt/mentett karakter: a `Karakter` + az undo stack, ahogy a localStorage-ban

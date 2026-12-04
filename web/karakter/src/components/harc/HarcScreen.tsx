@@ -9,10 +9,12 @@ import { HarcFegyverTable } from './HarcFegyverTable';
 import { FegyverInfoPopup } from './FegyverInfoPopup';
 import { HarcPopups } from './HarcPopups';
 import { EpTable } from './EpTable';
+import { RegeneracioSection } from './RegeneracioSection';
 import { HarcReszletek } from './HarcReszletek';
 import { HarcFegyverSection } from './HarcFegyverSection';
 import { HarcFegyverfogas } from './HarcFegyverfogas';
 import { calcFtEnyhites as calcFtEnyhítés } from '../../engine/harc/pancel-calc';
+import { lényRegeneráció } from '../../engine/harc/talalat';
 import { pushDobás, pushTéDobás } from './DobasPopup';
 import { KeDobasPopup } from './KeDobasPopup';
 import { TamadoDobasPopup } from './TamadoDobasPopup';
@@ -116,6 +118,15 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
     setSession(prev => ({ ...prev, sebzések }));
   }, [setSession, pushUndo, session]);
 
+  // Élőholt / szörny regeneráció (md/064_02_09): one tap = the round-start effect (shared with the sim's kör_eleje).
+  const lényReg = karakter.lény_regeneráció;
+  const körEleje = lényRegeneráció(session, lényReg, hc.épValue);
+  const handleKörEleje = useCallback(() => {
+    const r = lényRegeneráció(session, lényReg, hc.épValue);
+    pushUndo(`Kör eleje: regeneráció${r.vé ? ` VÉ +${r.vé}` : ''}${r.ép ? ` ÉP +${r.ép}` : ''}${r.fp ? ` FP +${r.fp}` : ''}`, [{ field: 'session', prev: session }]);
+    setSession(prev => lényRegeneráció(prev, lényReg, hc.épValue).session);
+  }, [session, lényReg, hc.épValue, pushUndo, setSession]);
+
   const handleNavigateToFt = useCallback(() => {
     onNavigate?.('tulajdonsagok');
     // WORKAROUND: tab-render-delay - 200ms wait for tab transition to complete before scrolling
@@ -196,7 +207,9 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           fpCsere={fortélyCélérték(data, karakter, 'seb_fp_csere', session)}
           fpCsereMin={data.konstansok.harc_feloldás.elpusztíthatatlan_min_seb}
           gameMode={gameMode}
+          {...(lényReg?.vé_teljes || lényReg?.ép ? { onKörEleje: handleKörEleje, körElejeTiltva: !körEleje.vé && !körEleje.ép && !körEleje.fp } : {})}
         />
+        {setKarakter && <RegeneracioSection key={karakter.uid} karakter={karakter} setKarakter={setKarakter} pushUndo={pushUndo} gameMode={!!gameMode} />}
       </div>
 
       <HarcReszletek

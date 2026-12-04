@@ -107,6 +107,10 @@ checkpoints:                    # Kiemelt verziók (snapshot-alapú verzióköve
     dátum: ""                   # ISO timestamp
     snapshot: {}                # Full state snapshot (session, checkpoints, uid, id_leíró nélkül)
 
+lény_regeneráció:               # opcionális - élőholt / szörny regeneráció kör elején (md/064_02_09); hiánya = nincs
+  vé_teljes: false              # a VÉ minden kör elején teljesen visszaáll (élőholt, szörny 2. kategória)
+  ép: 0                         # ennyi ÉP regenerálódik körönként (szörny 3. kategória, pl. vámpír)
+
 kiterjesztés_negálva: []        # opcionális - kiterjesztő fortély manuális teljesül/nem felülbírálás; kulcs: "képzettségNév|fortélyNév"; jelenlét = auto-kiértékelés negálva (csak többszörös fortélyokra)
 
 # ============================================================

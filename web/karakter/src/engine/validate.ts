@@ -126,5 +126,10 @@ export function validateKarakterData(k: Karakter, data: GameData): string | null
     }
   }
 
+  const reg = k.lény_regeneráció;
+  if (reg !== undefined && (typeof reg?.vé_teljes !== 'boolean' || !Number.isInteger(reg?.ép) || reg.ép < 0)) {
+    errors.push('Hibás lény_regeneráció: { vé_teljes: true/false, ép: nem negatív egész } kell');
+  }
+
   return errors.length > 0 ? errors.join('; ') : null;
 }

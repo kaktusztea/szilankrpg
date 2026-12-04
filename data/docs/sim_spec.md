@@ -141,7 +141,7 @@ működik. Lövés nem számít támadónak. A `jelenet` harcosonként mutatja: 
 
 | Lépés | Mezők | Mit csinál |
 |---|---|---|
-| `kör_eleje` | - | VÉ regeneráció (Harcos elme), a kör-állapot törlése |
+| `kör_eleje` | - | VÉ regeneráció (Harcos elme), majd a lény-regeneráció (`karakter.lény_regeneráció`: `vé_teljes` → a VÉ-csökkenés 0, `ép` → ennyi seb gyógyul, előbb az ÉP, a maradék az FP sebekből; md/064_02_09; eredmény: `regeneráció`, `épRegeneráció`, `fpRegeneráció`), a kör-állapot törlése |
 | `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{ id: szám }`), `távharc?` (id-k), `dobások?` | KÉ + k20 mindenkinek (a résztvevők sorrendjében dob), csökkenő sorrend, támadási sor (mindenki 1. támadása, aztán 2., ...). `távharc`: ezek a harcosok a körben az aktív távfegyverükkel harcolnak - a támadásszám a távfegyver üteme (md/078: 1 + ⌊(távolsági harcmodor + Gyorsaság) / Sebesség⌋, nyílpuska: 1, újratöltéssel), a sorhelyeik `táv` jelölésűek (csak `lövés`). Nyílpuska-lövés utáni kör: 0 támadás (újratöltés, md/075; eredmény: `újratölt`). |
 | `támadás` | `ki`, `cél`, `mód?` (index), `eh?`, `sebzésEh?`, `kézi?`, `sebzésKézi?`, `elpusztíthatatlan?` (a célon, alap: igen), `dobások?` | TÉ dobás → a cél aktuális VÉ-je ellen; elhibázva VÉ csökkentés a célon; találatnál Sebzésdobás, SFÉ, ÉP, VÉ -3, S4 próba, haldoklás / halál, Kaszabolás bónusz támadás |
 | `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?` (a viselt páncél SFÉ-je levonódik), `elpusztíthatatlan?`, `dobások?` | kézi seb (vérzés, zuhanás, égés, mágia): mint a találat sebe (ÉP, S4 próba, haldoklás), VÉ -3 nélkül |

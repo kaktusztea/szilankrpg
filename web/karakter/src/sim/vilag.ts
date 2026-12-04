@@ -153,6 +153,8 @@ export function kezdőVilág(f: Forgatókönyv, data: GameData): Világ {
     // The app merges the default session on load (older saves); the template changes come before the checks.
     const k = structuredClone(h.karakter);
     k.session = { ...DEFAULT_SESSION, ...k.session };
+    // Optional karakter field: present (as "none") so a scenario's `módosít` can set it.
+    k.lény_regeneráció ??= { vé_teljes: false, ép: 0 };
     for (const [mező, érték] of Object.entries(módosít ?? {})) {
       try { mezőÍr(k, mező, érték); } catch (e) { throw new SimHiba(`${h.id}: módosít: ${(e as Error).message}`); }
     }

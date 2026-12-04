@@ -381,7 +381,8 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 
 - Mozgás, pozíció, távolság-változás a térben (a `távolság` minden lövésnél a te bemeneted). A Közrefogás ezért közelítés
   („2+ ellenfél támadta”), nem valódi „két oldalról”.
-- Harci láz fokozatai, Öngyilkos roham „1x / küzdelem” korlátja, élőholt / szörny regeneráció.
+- Harci láz fokozatai, Öngyilkos roham „1x / küzdelem” korlátja. (Az élőholt / szörny regeneráció modellezett: a karakter
+  `lény_regeneráció` mezője, pl. `módosít: {"lény_regeneráció": {"vé_teljes": true, "ép": 1}}`; a Harcos elme-szerűhöz a fortély.)
 - Lovas harc döntései, csatamágia (md/076).
 - Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):
   ezek a `hatás` szövegben vannak, `beállít`-tal alkalmazhatók.
