@@ -18,7 +18,7 @@
 ## Nyitott tételek (áttekintés)
 
 - **Fegyverek: hangolás és utómunka** - paraméter-hangolási javaslat (jóváhagyásra vár), `raw`→`final`, custom fegyver
-- **Headless sim** - F1 (próbák) + F2 (közelharci kör) + F3 (szituációk, md/150) kész; F4 manőver / távharc / Monte Carlo, hiányzó harci szabályok
+- **Headless sim** - F1-F4 kész (próbák, közelharc, szituációk, manőver, távharc, AI / külső irányító, Monte Carlo, heterogén csapatok, MCP szerver); hátra: böngészős ellenőrzés, nem modellezett harci szabályok, szituáció-maradék, csapat-maradék
 - **Good to have** 💡 - Harc alakzatban (§28), Méreggenerátor (§39), Manőver popup konstansok → `konstansok.yaml`, ellenfél statblokk nézet (nem sürgős)
 
 ---
@@ -95,19 +95,27 @@ Szilánk-specifikus fegyverek (Slan, Mara-sequor, Pugoss, Ramiera, Emrelin, Mene
 ## Headless sim 🚧
 
 Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `engine/` közös szabálylogikája
-(a popupok is azt hívják). Döntéshozó: a teszter AI (`step` mód). Teszter-futások naplói repón kívül.
+(a popupok is azt hívják). Döntéshozó: a teszter AI (`step` / `auto` + `kulso`, MCP: `.mcp.json` → `sim-mcp-start.mjs`)
+vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Teszter-futások naplói repón kívül.
 
 - [ ] **Böngészős ellenőrzés a feature végén** (user döntés: a Playwright token-igényes, egyszer, a végén): régi / új összevetés a
-  Támadó, Sebzés, VÉ-csökkentés popupra és a VÉ gombokra (F2-ben átállítva: `tamadas-allapot.ts`, `véVáltozás`).
+  Támadó, Sebzés, VÉ-csökkentés popupra és a VÉ gombokra (F2-ben átállítva: `tamadas-allapot.ts`, `véVáltozás`), a Manőver
+  popupra (F4a: MP-választás elöl, levonás csak a végigvitt manővernél, gépi hatás gomb) és a KP-sávra / Tulajdonságok fül
+  tulajdonságpont-sávjára (F4g: `engine/keret/`).
 - [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.4 vége): Harci láz (fokozat-lépkedés, TÉ/SP, extra
   ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), Öngyilkos roham „1x / küzdelem", élőholt / szörny VÉ- és
-  ÉP-regeneráció (md/064_02_09 kategóriák - a lényhez nincs adatmező).
+  ÉP-regeneráció (md/064_02_09 kategóriák - a lényhez nincs adatmező), a „Lövész nyúl a fegyveréért” kezdeményezés-módosítói
+  (ma kézzel: `kezdeményezés` `kézi` / `eh`), csatamágia (md/076).
 - [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
-  már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája F4-ben.
+  már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája még a komponensben.
 - [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 32/47 szituációnak van gépi próbája. Üres `próbák`
-  (`megjegyzés`-sel): 13 harci / távharc szituáció (manőver, távharc, kezdeményezés-módosító kell: F4), Víz alatt bírni,
-  Humán tudományos ismeretek (nincs próba). A kitöltés KM-átnézése: a módosítók iránya (dobás / célszám) és a csoportok.
-- [ ] **F4** (terv: `<ai>/work/headless-sim-terv.md`): F4a manőver kész (`sim/manover.ts`, golden `manover-alap`, gépi hatás: `manoverek.yaml gépi_hatás`; a feltételes hatások és a fegyver elvesztése szöveg), F4b távharc kész (`sim/tavharc.ts`, `engine/tavharc/`, golden `tavharc-alap`, lövésszám, nyílpuska-újratöltés, Páros hajítás, Területlövés), F4c stratégia kész (`sim/strategia.ts` taktikai_ai, `sim/auto.ts` + `sim.mjs auto` / `nezet`, külső irányító), F4d Monte Carlo kész (`sim/montecarlo.ts`, `sim.mjs monte`, `--tiszta`). F4e összevetés kész (`egyszeru` irányító; riport: a harc-feloldás egyezik a Python `kuzdelem`-mel; nem fedett: statblokk-levezetés, több támadás, taktikai AI). Hátra: F4f MCP wrapper.
+  (`megjegyzés`-sel): 13 harci / távharc szituáció, Víz alatt bírni, Humán tudományos ismeretek (nincs próba). A harciak
+  gépi próbája az F4 után már összerakható (manőver, lövés, Lövéskitérés, kezdeményezés lépések) - külön döntés, melyik
+  kapjon `próbák`-at. A kitöltés KM-átnézése: a módosítók iránya (dobás / célszám) és a csoportok.
+- [ ] **Heterogén csapatok - maradék** (F4g, `sim_spec.md`): a Közrefogás pozíció nélküli közelítés („2+ ellenfél
+  támadta”, `harc.ts közrefogott`); a beépített `taktikai_ai` célválasztása a Python-port (nincs saját közrefogó taktika -
+  a külső irányító dönt); az `ellenoriz` a fortély-előfeltételeket és a faji kötelező fortélyokat nem nézi; csapatharc
+  összevetése a Python szimulátor csapatos forgatókönyveivel (az F4e csak párbajt mért).
 - [ ] A próba-popup dobás-sorrendje (`useProbaDobas` + Vállalás k6) és a `próbaDobás` ma párhuzamos: a szabály közös
   (`proba-common`), a kocka-sorrend nem. Ha a popup kockázása változik, a `próbaDobás`-t is igazítsd.
 
@@ -161,6 +169,8 @@ Egy KM-nézet, ahol megadható az ellenfél statblokkja (páncélosztály, SFÉ,
 - `checkpoints[]`: kiemelt karakter verziók (snapshot-alapú, → engine_spec §31b)
 - Multi-slot localStorage: `szilank_char_{uid}`, max 16 slot, ebből max 10 NJK (`ui-constants.ts`: `MAX_KARAKTER_DB`, `MAX_NJK_DB`)
 - Template / teszt karakterek: `data/karakter/` (`empty_karakter.json`, `test_karakter2.json` = single source of truth, `test_karakter3.json`)
+- Karakteralkotási keretek egy helyen: `engine/keret/` (`calcKpDetails`, `képzettségLimitek`, `tulajdonságPontok`, `keretHibák` - KP, primer, tulajdonság pont, faj-határ, képzettség szint, CM, HM összeg / aszimmetria); a KpBar, a Tulajdonságok fül és a sim `ellenoriz` közös forrása
+- Csapatfájl (headless sim): `data/schemas/csapat.yaml` - teljes karakterek szereppel és NJK-fajtával (`átlag` = 0 MP), a forgatókönyv `csapatok` mezője hivatkozik rá
 - Tulajdonság-kategóriák (md/010_05_01_00): egyetlen forrás a `konstansok.yaml` → `tulajdonság_kategóriák` (`fizikai` / `szellemi`); ebből derivált a `tulajdonság_sorrend` (`konstansok.json`) és a `fizikai_próba` / `szellemi_próba` Tulajdonság-listája (`gen/tulajdonsag.py`, build-gate: átfedés nélkül fedi le a 8 Tulajdonságot). Kivétel: `url-share.ts` `TULAJ_ORDER` (link-formátum, teszt őrzi az egyezést)
 
 ### Képzettségek
@@ -233,7 +243,7 @@ A natív Linux fájlrendszeren (`/repo/github/szilank.code/`) a teljes build ~30
 | `npm run build:changed` | Elérhető, de nem használjuk (git-based teszt szűrés) | ~10s |
 | `npm run test` | Csak tesztek futtatása (build nélkül) | ~5s |
 | `npm run test:changed` | Elérhető, de nem használjuk | ~2s |
-| `npm run sim:build` | Headless sim CLI bundle → `dist-sim/sim.mjs` (`sim_spec.md`; vite API, a projekt vite.config nélkül) | ~3s |
+| `npm run sim:build` | Headless sim bundle → `dist-sim/sim.mjs` (CLI) + `dist-sim/sim-mcp.mjs` (MCP szerver; a `.mcp.json` indítója maga buildel) (`sim_spec.md`; vite API, a projekt vite.config nélkül) | ~3s |
 | `npm run generate` | YAML→JSON generálás (skip ha nincs változás) | ~0.5s / ~3s |
 
 Inkrementális működés:
@@ -268,7 +278,8 @@ Ellenőrző-minták (effekt / dobás-UI jellegű változáshoz - bővíthető):
 - **Sebzés popup „Statikus bónuszok"** (`fegyverSpBónuszok` + `spBónuszok`): Erőbónusz (min(Erő, mód Erőlimit)); „Mesterfegyver - <fegyver>" csak a megjelölt fegyverrel a kézben; Pajzshasználat csak pajzzsal; Roham / (Lég)Lovas roham taktika SP-je; Támadás erőből magas fok SP-je „Támadás erőből (N)" felirattal; Orgyilkos SP Orvtámadásban. Mód-váltás másodlagosra → az Erőbónusz a másodlagos mód Erőlimitje szerint. **Kulcs-ellenőrzés: az összesített SP (alap + bónuszok) = a fegyvertábla SP-je** (+ taktika SP), a bontás csak szétosztja (Roham: tábla `11+5` → popup `6+10`; a popup SP-je a `harcFejlécÉrtékek().aktívSP`, unit: `harc-fejlec-calc.test.ts`). Kétkezes harcnál a jobb kéz MF-je.
 - **Támadás-korlát** (`harc-computed.ts`, `támadások_száma` max_limit): a teszt-karakter páncélban 1 támadású (MGT) → páncél le + Gyorsaság 10 → 3-4 „Tám"; `Félelem (2)` → minden fegyversor 1 (a több-támadás TÉ-levonás is eltűnik).
 - **CÉ dobás popup** (Távharc): Alkalmatlan tárgyak / fegyver hajítása + a megfelelő helyzet → CÉ / Sebzés enyhít; Kitartott célzás megjegyzés csak illő harcmodorú távfegyverrel. Kézi „Statikus bónuszok" gomb mint a Támadó dobásnál.
-- **Manőver dobás popup** (Harc fül ⚔️ / Próba-hub, `dobas/ManoverDobasPopup.tsx`): a TÉ E/H szint a taktika / helyzet / státusz / fortély hatásokból, mint a Támadó popupban. Fázis-tudatos fejléc-chip: V/E fázisban `TÉ: <nyers> (+<Végrehajtás-bónusz>)` bontva, Megakasztás (M) fázisban és passzív módban `VÉ`; a bontott fejléc-TÉ + a bónusz = a Végrehajtás-fázis TÉ-chip értéke. Kézi „Statikus bónuszok" a Végrehajtás fázisban; Extrák gomb a manőver-módhoz igazított kontextussal. Passzív módban az „Ellenem" kapszula (Alap / Meglepetés / Orvtámadás): fázisszűkítés + nincs ellen-MP, az első fázis-eredmény után eltűnik / zárolt.
+- **Manőver dobás popup** (Harc fül ⚔️ / Próba-hub, `dobas/ManoverDobasPopup.tsx`): a TÉ E/H szint a taktika / helyzet / státusz / fortély hatásokból, mint a Támadó popupban. Fázis-tudatos fejléc-chip: V/E fázisban `TÉ: <nyers> (+<Végrehajtás-bónusz>)` bontva, Megakasztás (M) fázisban és passzív módban `VÉ`; a bontott fejléc-TÉ + a bónusz = a Végrehajtás-fázis TÉ-chip értéke. Kézi „Statikus bónuszok" a Végrehajtás fázisban; Extrák gomb a manőver-módhoz igazított kontextussal. Passzív módban az „Ellenem" kapszula (Alap / Meglepetés / Orvtámadás): fázisszűkítés + nincs ellen-MP, az első fázis-eredmény után eltűnik / zárolt. MP (F4a): az aktív / passzív választás után külön MP-lépés (aktív max 4, passzív max 2, legfeljebb a karakter aktuális MP-je); a levonás csak a végigvitt manőver végén történik - félbehagyott popupnál az MP nem fogy. Sikeres manővernél a `gépi_hatás` harci helyzete gombbal kapcsolható be.
+- **KP-sáv és tulajdonságpont-sáv** (F4g, `engine/keret/`): a „Maradt KP” / „Primer keret” és a Tulajdonságok fül „Tulajdonság pontok: x/y” értéke változatlan (a teszt-karakteren KP 2 maradt, primer 0, tulajdonság pont 68/69); túlköltésnél piros.
 - **VÉ plafon** (±`taktika_vé_eltolás_limit` = 10): érvényes taktika-kombóval böngészőben NEM érhető el (legnagyobb: Teljes Védekezés +8 egyedül - üres whitelist; legkisebb: Kezdeményező + Támadó −9). A „Taktika VÉ-plafon" korrekciós sort csak a unit teszt fedi (`taktika-calc.test.ts`, limit=6). Teljes Védekezés egyedül: VÉ +8.
 
 ---
