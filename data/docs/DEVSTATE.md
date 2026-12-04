@@ -102,10 +102,6 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
 - [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.4 vége): Harci láz (fokozat-lépkedés, TÉ/SP, extra
   ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), Öngyilkos roham „1x / küzdelem", élőholt / szörny VÉ- és
   ÉP-regeneráció (md/064_02_09 kategóriák - a lényhez nincs adatmező).
-- [ ] **Faj lénykategória - feltételezett értékek**: az md (065_03 „Lények méret különbsége") csak az Ember, Törpe, Ork (4), Goblin,
-  Gnóm (3), Erdőpille (2) méretét adja. A többi faj `méret_kategória: 4` feltételezés (a yaml-ban megjelölve): Amund, Anatyda,
-  Buzzgoblin, Dzsenn, Elar, Elf, Feenhar, Gyíklény, Homano, Homoki elf, Kevert fajú, Khal, Kineta, Kobold, Kyr, Saskaharcos,
-  Tűzkobold. KM pontosítás kell.
 - [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
   már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája F4-ben.
 - [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 32/47 szituációnak van gépi próbája. Üres `próbák`

@@ -91,7 +91,7 @@ describe('sim szituáció / ellenpróba', () => {
     expect(alap.célszám).toBe(12);
     expect(kő.bázis).toBe(alap.bázis - 3);
   });
-  it('ellenpróba: döntetlen = győztes null (az md nem ad szabályt)', () => {
+  it('ellenpróba: döntetlen = győztes null (a hatás is döntetlen)', () => {
     const l = { lépés: 'ellenpróba', próbázó: { lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő' },
       ellenfél: { lépés: 'tulajdonságpróba', ki: 'b', tulajdonság: 'erő' } };
     expect((fut(l, [3, 3]).bejegyzés.eredmény as { győztes: unknown }).győztes).toBeNull();

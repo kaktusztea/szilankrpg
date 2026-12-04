@@ -135,7 +135,7 @@ function érték(r: PróbaEredmény): number {
   return r.siker ? Infinity : -Infinity;
 }
 
-/** Opposed rolls (`darab` rounds, odd). The md gives no tie rule: a tie is `győztes: null` (the KM decides). */
+/** Opposed rolls (`darab` rounds, odd). Tie: `győztes: null` - the effect is a tie too, the KM may order a new ellenpróba (md/030_06_01 "Döntetlen ellenpróba"). */
 function összevet(a: PróbaLépés, b: PróbaLépés, darab: number | undefined, futtatPróba: FuttatPróba) {
   const db = darab ?? 1;
   if (!Number.isInteger(db) || db < 1 || db > 9 || db % 2 === 0) throw new SimHiba('darab: páratlan, 1..9');

@@ -106,8 +106,8 @@ képzettség / fortély "Kapcsolódó szituációk" linkjeit (`kapcsolódik`).
 
 `ellenpróba`: `{ próbázó, ellenfél, darab? }` - két próba-lépés (`tulajdonságpróba` / `képzettségpróba`, `nehézség` /
 `ellenpróba` / `dobások` nélkül). Eredmény: `{ próbázó, ellenfél, győztes }`, `darab > 1`-nél `{ körök, győztes }`.
-A nagyobb összeg nyer; Biztos siker minden dobást ver, tiltott / Lehetetlen mindenkinek kikap. Döntetlen: `győztes: null`
-(az md nem ad szabályt - a KM dönt). Összetett ellenpróba: a több megnyert kör nyer (md/030_06_01).
+A nagyobb összeg nyer; Biztos siker minden dobást ver, tiltott / Lehetetlen mindenkinek kikap. Döntetlen: `győztes: null` -
+a hatás is döntetlen, a KM indokolt esetben újabb ellenpróbát rendelhet el (md/030_06_01 "Döntetlen ellenpróba"; a teszter: új lépés). Összetett ellenpróba: a több megnyert kör nyer (md/030_06_01).
 
 Nincs gépi próbája (üres `próbák`, `szituáció` lépésre hiba): a csak szöveges szituációknak, és amihez F4-es
 harci / távharc mechanika kell.

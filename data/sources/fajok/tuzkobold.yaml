@@ -3,7 +3,7 @@ schema_version: 1
 
 név: "Tűzkobold"
 leírás: ""
-méret_kategória: 4           # lénykategória 1-7 (FELTÉTELEZÉS (az md nem adja meg) - KM pontosítsa)
+méret_kategória: 4           # lénykategória 1-7 (az md nem adja meg; KM döntés 2026-12-04: egyelőre 4)
 tulajdonság_keretek:
   erő: [-5, 5]
   edzettség: [-5, 5]
