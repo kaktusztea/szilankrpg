@@ -20,7 +20,7 @@ import { extraFeltételTeljesül } from './extrak-info-calc';
 import { clampEHSzint } from './dice';
 import { lookupFegyver, fortélyDef, helyzetDef, státuszDef, taktikaDef } from './lookup';
 import { parseStátusz, státuszCímke, alkategóriaKitölt } from './statusz';
-import type { FegyverAlap } from './data-types';
+import type { FegyverAlap, HarciHelyzetEntry } from './data-types';
 
 type EffektForrásTípus = 'fortély' | 'alapeset' | 'taktika' | 'helyzet' | 'státusz';
 
@@ -171,12 +171,19 @@ export function gyűjtTaktikaEffektek(
   return ki;
 }
 
+/** Az aktív harci helyzetek, a másik aktív helyzet által nullázottak nélkül (`nullázza_helyzetek`: Vakharc → Láthatatlan, md/065_03_01). */
+export function hatóHelyzetek(session: Pick<Session, 'aktív_helyzetek'>, data: GameData): HarciHelyzetEntry[] {
+  const defek = session.aktív_helyzetek.map(név => helyzetDef(data, név)).filter(d => d !== undefined);
+  const nullázott = new Set(defek.flatMap(d => d.nullázza_helyzetek ?? []));
+  return defek.filter(d => !nullázott.has(d.id));
+}
+
 /** Az aktív harci helyzetek `hatások[]`-a közös alakban (saját oldali hatások: pl. Takarásban VÉ +5, Meglepetés vé_csökkentés +2). */
 export function gyűjtHelyzetEffektek(session: Session, data: GameData): Effekt[] {
   const ki: Effekt[] = [];
-  for (const név of session.aktív_helyzetek) {
-    const def = helyzetDef(data, név);
-    for (const h of def?.hatások ?? []) {
+  for (const def of hatóHelyzetek(session, data)) {
+    const név = def.név;
+    for (const h of def.hatások ?? []) {
       ki.push({ cél: h.cél, ...(h.alcél ? { alcél: h.alcél } : {}), mód: h.mód, érték: h.érték,
         ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), forrás: { típus: 'helyzet', név } });
     }

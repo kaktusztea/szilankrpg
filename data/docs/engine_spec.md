@@ -1252,7 +1252,7 @@ Harci helyzetek speciális Státuszok, amelyek Hatásokat okoznak (080_hatasok_e
 Feltétel kulcs: `harci_helyzet:id`. Az Aktív fülön kiválaszthatók (picker overlay, csoportosítva).
 
 Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (40 helyzet)
-Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, kizár_helyzetek[], tiltott_fegyverfogások[], fegyver_override (opcionális)
+Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], fegyver_override (opcionális)
 
 Picker csoportok (csoport mező): "pozitív" (zöld `#4caf50`), "semleges" (narancs `#ff9800`), "negatív" (piros `#f44336`), "távharc"
 Rejtett elemek (rejtett: true): nem jelennek meg a picker-ben (automatikus/levezetett).
@@ -1337,8 +1337,11 @@ Data layer mezők:
     Pl. Orvtámadás → ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
     Többfokú helyzetek: kölcsönösen kizárják egymást (blokkolt_1/2_*, leszorítva_1/2_*, vakharc_1/2_*, tűz_ruhán_1/2_*,
     láthatatlan_1/2_*, fegyverrántás_a/b_*, hajítás_*, ellenfél_beszorított / _hosszú_fegyverrel)
+    (A `nullázza_helyzetek` más: a nullázott helyzet aktív marad, l. lent.)
     Id-konvenció párokra: `<alap>_<1|2>_<alnév>` ha fokozat, `<alap>_<a|b>_<alnév>` ha csak sorrend
     (a picker csoporton belül id szerint rendez).
+  nullázza_helyzetek: string[] - id-k. Amíg ez a helyzet aktív, a felsoroltak `hatások[]`-a nem él (`effekt.ts hatóHelyzetek`).
+    Vakharc sötétben → mindkét Láthatatlan; félhomályban → csak a részleges (md/065_03_01). A Vakharc Hátránya megmarad.
   Taktika megkötések (taktikak.yaml → megkötések[]):
     Fárasztás: harci_helyzet/tiltott/Fegyverhátrány,
               harci_helyzet/tiltott/Láthatatlan - részlegesen,
@@ -4552,6 +4555,9 @@ vonatkozik.
 | Fegyverelőny / Fegyverhátrány | a két fegyverhossz + fortély `fegyverhossz` (Lovas / Léglovas harc +2, a helyzetben) | a pár helyzete a támadás idejére (session nélkül) - pl. Fárasztás +1 |
 | Közrefogás (a védőn) | helyzet `letilt ellenfél_fegyverelőny` | a támadó Fegyverelőnye → Fegyverazonosság |
 | Hátulról támadás | helyzet `letilt ellenfél_pajzs_vé` | a védő VÉ-jéből a pajzs / hárító bónusz (`veBónusz`) kiesik |
+| Láthatatlan célpont | helyzet `letilt ellenfél_fárasztás` | Fárasztó taktikával nem támadható (hiba); nullázott Láthatatlannál igen |
+| Vakharc fejlesztése 3. (a védőn) | fortély `hátrány ellenfél_té_dobás`, feltétel `ellenfél_harci_helyzet:<id>` | a láthatatlan támadó TÉ Előnye -1; csak sim, a webappban kézi |
+| Orvtámadás | helyzet `letilt ellenfél_fegyveres_vé` | a védő VÉ-je puszta kézzel, pajzs nélkül (a fegyverviszony a valódi fegyverekből); a támadás / manőver után a helyzet lekerül a támadóról (`orvtámadásLe`) |
 | Teljes Védekezés (a védőn) | taktika `override elszenvedett_vé_csökkentés_alap` (1) | elhibázott támadás VÉ csökkentése `1 + k20P`, fegyverviszonytól függetlenül |
 | Lények méret különbsége | faj `méret_kategória` (1-7; `faj_meret.json`), alap `harc_feloldás.alap_méret_kategória` | elhibázott támadásnál +1 / kategória a nagyobbnak, a helyzet-bónuszokkal együtt max +3 |
 | Gyengébb kéz | helyzet `letilt ügyesebb_kéz_sebzés` | kétkezesben a bal kéz fegyvere sebez (`harcFejlécÉrtékek().sebző`) - app és sim |

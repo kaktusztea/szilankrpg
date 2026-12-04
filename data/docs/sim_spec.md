@@ -161,7 +161,7 @@ működik. Lövés nem számít támadónak. A `jelenet` harcosonként mutatja: 
   `fegyverviszony`, `véCsökkentés` (bontással), `sebzésDobás`, `alapSP`, `túldobásSP`, `páncélosztály`, `páncélDelta`, `sp`,
   `sfé`, `végsőSP`, `véCsökkenés`, `s4Próba`, `bónuszTámadás`, `események` (pl. harcképtelen, Győzelmi szabály alkalmazható),
   `módok` (a választható fegyvermódok), `mód.fegyver` (a sebző fegyver: Gyengébb kéznél a bal kéz), `közrefogva`,
-  `pajzsVÉNemSzámít` (Hátulról támadás), `véCsökkentés.méretBónusz` / `.teljesVédekezés`, `elpusztíthatatlanFP`, `bunyó` (`fp` / `ép`).
+  `pajzsVÉNemSzámít` (Hátulról támadás), `pusztakezesVÉ` + `fegyveresVÉ` (Orvtámadás: a `védőVÉ` puszta kézzel, pajzs nélkül), `véCsökkentés.méretBónusz` / `.teljesVédekezés`, `elpusztíthatatlanFP`, `bunyó` (`fp` / `ép`).
 - Pár-szabályok (engine_spec §44.4): a Fegyverelőny / Fegyverhátrány helyzetet a sim a támadás idejére maga állítja (a kézi
   ilyen helyzetet felülírja); a Roham / Öngyilkos roham a cél visszacsapása után (vagy kör végén) lekerül a támadóról - a
   naplóban `session.aktív_taktikák` változásként. A lénykategória a faj `méret_kategória`-jából jön (`beállít hátterek.faj`).

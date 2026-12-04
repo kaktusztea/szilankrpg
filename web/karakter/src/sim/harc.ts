@@ -3,10 +3,10 @@ import type { Karakter, Session } from '../engine/types';
 import { SP_NINCS } from '../engine/data-types';
 import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice';
 import { helyzetDefId, lookupFegyver, taktikaDef } from '../engine/lookup';
-import { gyűjtHelyzetEffektek, gyűjtTaktikaEffektek } from '../engine/effekt';
+import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
 import { harcFejlécÉrtékek, fortélyCélérték } from '../engine/harc/harc-fejlec-calc';
-import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint } from '../engine/harc/combat-roll-info';
+import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint, type DobásHatás } from '../engine/harc/combat-roll-info';
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
 import { aktuálisSFÉ, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
@@ -222,7 +222,7 @@ export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka:
   if (tétel?.táv) throw new SimHiba(`${l.ki} ebben a körben távharcol (kezdeményezés \`távharc\`): lövés`);
   const világ: Világ = v.harc ? { ...v, harc: { ...v.harc, sor: maradék } } : v;
   const r = csapás(világ, l.ki, l.cél, { ...l, fajta: 'támadás', tétel: tétel ?? null, kimaradt }, data, kocka);
-  return { világ: r.világ, eredmény: r.eredmény };
+  return { világ: orvtámadásLe(r.világ, l.ki, data), eredmény: r.eredmény };
 }
 
 export function párEllenőrzés(v: Világ, ki: string, cél: string, data: GameData) {
@@ -284,6 +284,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   }
   // Fárasztás (md/065_02): no Támadó dobás - a fixed VÉ csökkentés on the target.
   if (taktika.fárasztásEredmény && l.fajta === 'támadás') {
+    if (fárasztásTiltott(c.karakter, data)) throw new SimHiba(`${cél}: Láthatatlan ellenfél ellen a Fárasztó taktika nem alkalmazható (md/065_02)`);
     const r = véVáltozás(c.karakter.session, taktika.fárasztásEredmény.végső, ch.hc.véVeszSzorzó, ch.hc.maxVéCsökk);
     világ = cserél(világ, cél, x => sessionCsere(x, r.session));
     világ = rohamCsere(veszteség(világ, cél, r.diff), ki, cél, data);
@@ -295,7 +296,8 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   if ((l.mód ?? 0) > 0 && !mód.mód) throw new SimHiba(`mód: 0..${(th.sebző.módok?.length ?? 1) - 1}`);
   const fegyverDef = lookupFegyver(data.fegyverek, th.sebző.fegyver_név);
   const info = collectDobásInfo(tk.session, tk, data, fegyverDef, th.hc.feltételTeljesül);
-  const eh = l.eh ?? netElőnySzint(info.téHatások);
+  const téHatások = [...info.téHatások, ...védőTéHatások(ck, tk.session, data)];
+  const eh = l.eh ?? netElőnySzint(téHatások);
   if (Math.abs(eh) > 2 || Math.abs(l.sebzésEh ?? 0) > 2) throw new SimHiba('eh / sebzésEh: -2..+2');
   // Kaszabolás bonus attack: the usual -3 always applies (already in the TÉ when there are 2+ attacks).
   const levonás = data.konstansok.több_támadás_TÉ_levonás;
@@ -307,12 +309,14 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   const támadóÉrték = mód.té + bónuszLevonás + (l.kézi ?? 0) + téDobás.eredmény;
   // Hátulról támadás (`letilt ellenfél_pajzs_vé`): the target's shield / parrying weapon VÉ does not count.
   const pajzsNélkül = helyzetLetilt(tk.session, data, 'ellenfél_pajzs_vé');
-  const vé = pajzsNélkül ? Math.max(0, ch.aktívVÉ - ch.ctx.veBónusz) : ch.aktívVÉ;
+  // Orvtámadás (`letilt ellenfél_fegyveres_vé`): the victim's bare-handed VÉ; only the VÉ, the Fegyverviszony stays.
+  const pusztakezes = helyzetLetilt(tk.session, data, 'ellenfél_fegyveres_vé') ? pusztakezesVÉ(ck, data) : null;
+  const vé = pusztakezes ?? (pajzsNélkül ? Math.max(0, ch.aktívVÉ - ch.ctx.veBónusz) : ch.aktívVÉ);
   const dobásRész = {
     ...alap, mód: { index: l.mód ?? 0, fegyver: th.sebző.fegyver_név, jelleg: mód.mód?.jelleg, sebzéstípus: mód.sebzéstípus },
     módok: th.sebző.módok.map(m => ({ jelleg: m.jelleg, sebzéstípus: m.sebzéstípus, TÉ: m.TÉ, SP: m.SP })),
-    té: mód.té + bónuszLevonás, téEh: eh, téHatások: info.téHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`),
-    téDobás, támadóÉrték, védőVÉ: vé, ...(pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
+    té: mód.té + bónuszLevonás, téEh: eh, téHatások: téHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`),
+    téDobás, támadóÉrték, védőVÉ: vé, ...(pusztakezes != null ? { pusztakezesVÉ: true, fegyveresVÉ: ch.aktívVÉ } : pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
   };
 
   if (támadóÉrték < vé && l.fajta === 'megakasztás') {
@@ -466,6 +470,32 @@ export function közrefogott(v: Világ, id: string, data: GameData, plusz?: stri
 /** Egy saját oldali harci helyzet hatás `letilt <cél>`-t ad-e (Hátulról támadás, Közrefogás, ...). */
 function helyzetLetilt(s: Session, data: GameData, cél: string): boolean {
   return gyűjtHelyzetEffektek(s, data).some(e => e.mód === 'letilt' && e.cél === cél);
+}
+
+/** The harcos' VÉ with bare hands, without shield / second weapon (md/065_03_01 Orvtámadás). */
+function pusztakezesVÉ(k: Karakter, data: GameData): number | null {
+  return harcFejlécÉrtékek(data, k, { ...k.session, aktív_fegyver_index: -1, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'egyfegyveres', aktív_pajzs: false }).aktívVÉ;
+}
+
+/** Orvtámadás is for the 1st attack only (md/065_03_01): off once the attack (or the manőver in its place) is done. */
+export function orvtámadásLe(v: Világ, id: string, data: GameData): Világ {
+  const név = helyzetDefId(data, 'orvtámadás')?.név;
+  const s = harcos(v, id).karakter.session;
+  if (!név || !s.aktív_helyzetek.includes(név)) return v;
+  return cserél(v, id, h => sessionCsere(h, { ...h.karakter.session, aktív_helyzetek: h.karakter.session.aktív_helyzetek.filter(x => x !== név) }));
+}
+
+/** Fárasztó taktika cannot be used against this target (Láthatatlan, unless a Vakharc nullifies it). */
+export function fárasztásTiltott(cél: Karakter, data: GameData): boolean {
+  return helyzetLetilt(cél.session, data, 'ellenfél_fárasztás');
+}
+
+/** The target's fortély effects on the attacker's Támadó dobás (Vakharc fejlesztése 3: Láthatatlan attacker, Előny -1). */
+function védőTéHatások(védő: Karakter, támadó: Session, data: GameData): DobásHatás[] {
+  const ellenfél = new Set(hatóHelyzetek(támadó, data).map(h => `ellenfél_harci_helyzet:${h.id}`));
+  return gyűjtFortélyEffektek(védő, védő.session, data, new Set(), f => typeof f === 'string' && ellenfél.has(f))
+    .filter(e => e.cél === 'ellenfél_té_dobás')
+    .map(e => ({ forrás: `Ellenfél: ${e.forrás.név}`, cél: 'té_dobás', operátor: e.mód as DobásHatás['operátor'], érték: e.érték ?? 0 }));
 }
 
 /** A pár Fegyverelőny / Fegyverhátrány helyzete erre a támadásra (a kézi ilyen helyzet helyett). */

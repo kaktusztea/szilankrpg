@@ -31,13 +31,37 @@ fokok:
   követelmények: ""
   hatástext:
   - text: "Vakharc harci helyzetben: 1 fokot megszüntet TÉ Hátrányodból."
-  módosítók: ""
+  módosítók:
+  - cél: "té_dobás"
+    érték: 1
+    mód: "enyhít"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:vakharc_1_félhomályban"
+  - cél: "té_dobás"
+    érték: 1
+    mód: "enyhít"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:vakharc_2_sötétben"
 - fok: 2
   követelménytext: []
   követelmények: ""
   hatástext:
   - text: "Vakharc harci helyzetben: 2 fokot megszüntet TÉ Hátrányodból."
-  módosítók: ""
+  módosítók:
+  - cél: "té_dobás"
+    érték: 1
+    mód: "enyhít"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:vakharc_1_félhomályban"
+  - cél: "té_dobás"
+    érték: 2
+    mód: "enyhít"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:vakharc_2_sötétben"
 - fok: 3
   követelménytext: []
   követelmények: ""
@@ -45,4 +69,28 @@ fokok:
   - text: "Vakharc harci helyzetben: 2 fokot megszüntet TÉ Hátrányodból."
   - text: "Láthatatlan ellenfél ellen: 1 fokot megszüntet Támadó TÉ Előnyéből."
   - text: "Túlterhelt érzékek esetén is működik."
-  módosítók: ""
+  módosítók:
+  - cél: "té_dobás"
+    érték: 1
+    mód: "enyhít"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:vakharc_1_félhomályban"
+  - cél: "té_dobás"
+    érték: 2
+    mód: "enyhít"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:vakharc_2_sötétben"
+  - cél: "ellenfél_té_dobás"
+    érték: -1
+    mód: "hátrány"
+    forrás: ""
+    arány: 0
+    feltétel: "ellenfél_harci_helyzet:láthatatlan_1_részlegesen"
+  - cél: "ellenfél_té_dobás"
+    érték: -1
+    mód: "hátrány"
+    forrás: ""
+    arány: 0
+    feltétel: "ellenfél_harci_helyzet:láthatatlan_2_teljesen"

@@ -226,7 +226,7 @@
       "képzettség:lopakodás_rejtőzés"
     ],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba. Sim: harci helyzetek (beállít session.aktív_helyzetek: Orvtámadás, Láthatatlan, Vakharc) + támadás. Sötétben a láthatatlan harcolóra is csak a Vakharc kerüljön: a Láthatatlan bónuszait a sim nem nullázza. Orvtámadásnál az áldozat pusztakezes VÉ-je nem automatikus: session.aktív_fegyver_index: -1, session.fegyverfogás: egyfegyveres, session.aktív_pajzs: false, a támadás után vissza. Érzékelhetetlenség: lopakodas_rejtozes_es_eszlelese szituáció."
+    "megjegyzés": "Nincs saját próba. Sim: harci helyzetek (beállít session.aktív_helyzetek: Orvtámadás, Láthatatlan, Vakharc) + támadás. A Vakharc nullázza a Láthatatlan bónuszait (sötétben mindkettőt, félhomályban a részlegest). Mindenkire a saját látásának megfelelő Vakharc kerüljön: Infralátás / Ultralátás 1. fok sötétben félhomály, Ultralátás 2. foktól (Infralátás 2. fok hőkép-eltéréssel) semmi. Orvtámadásnál az áldozat VÉ-je magától pusztakezes, és a helyzet az 1. támadás után lekerül. Érzékelhetetlenség: lopakodas_rejtozes_es_eszlelese szituáció."
   },
   {
     "id": "orvtamadas_harcon_kivul",

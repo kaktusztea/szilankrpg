@@ -11,6 +11,7 @@ import { SimHiba } from './kocka';
 import { autoFuttat, autoHarc } from './auto';
 import { monteCarlo, tisztaVilág } from './montecarlo';
 import { clampEHSzint } from '../engine/dice';
+import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
 import { collectCéDobásInfo, netElőnySzint } from '../engine/harc/combat-roll-info';
 import { távTámadások } from './tavharc';
 
@@ -271,6 +272,68 @@ describe('sim auto (F4c): taktikai_ai (a Python taktikai_ai.py portja) + külső
     expect(fajták).toContain('kör');
     expect(fajták).toContain('támadás');
     expect(r.value.kör).toBeGreaterThan(0);
+  });
+});
+
+describe('sim Láthatatlan ellenfél (md/065_02, 065_03_01)', () => {
+  const T = 'Láthatatlan - teljesen', S = 'Vakharc - sötétben';
+  const világ = (a: { helyzet?: string[]; taktika?: string }, b: { helyzet?: string[]; fok?: number }) => {
+    const alap = (helyzet: string[] = [], taktika?: string) => {
+      const k = structuredClone(data.testKarakter);
+      k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: helyzet, aktív_taktikák: taktika ? [{ név: taktika }] : [] };
+      return k;
+    };
+    const bk = alap(b.helyzet);
+    if (b.fok) bk.fortélyok = [...bk.fortélyok, { ...bk.fortélyok[0], id: 'vakharc_fejlesztése', fok: b.fok, elem: undefined }];
+    return kezdőVilág({ seed: 5, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: alap(a.helyzet, a.taktika) }, { id: 'b', oldal: 1, karakter: bk }] }, data);
+  };
+  const csap = (v: Világ) => végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b' }, 0, data).bejegyzés.eredmény as { téEh: number; kimenet: string };
+
+  it('Vakharc fejlesztése 3 a védőn: a láthatatlan támadó Előnyéből -1; 2. fok és nem látható ok nélkül semmi', () => {
+    expect([2, 3].map(fok => csap(világ({ helyzet: [T] }, { fok })).téEh)).toEqual([2, 1]);
+    expect(csap(világ({}, { fok: 3 })).téEh).toBe(0);
+    expect(csap(világ({ helyzet: [T, S] }, { fok: 3 })).téEh).toBe(-2);
+  });
+  it('Fárasztó taktika láthatatlan célra tiltott, a Vakharc által nullázottra nem; a beépített AI leveszi', () => {
+    const név = data.taktikak.find(t => t.id === 'fárasztás')!.név;
+    expect(() => csap(világ({ taktika: név }, { helyzet: [T] }))).toThrow(SimHiba);
+    expect(csap(világ({ taktika: név }, { helyzet: [T, S] })).kimenet).toBe('fárasztás');
+    const r = autoFuttat(világ({ taktika: név }, { helyzet: [T] }), data, { irányítás: { a: 'egyszeru', b: 'egyszeru' }, maxKör: 2 });
+    expect(r.napló.some(b => b.lépés.lépés === 'támadás' && b.lépés.ki === 'a')).toBe(true);
+  });
+});
+
+describe('sim Orvtámadás (md/065_03_01)', () => {
+  const O = 'Orvtámadás';
+  const világ = (taktikák: { név: string }[] = []) => {
+    const k = structuredClone(data.testKarakter);
+    k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: [], aktív_taktikák: taktikák, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'fegyver_pajzs', aktív_pajzs: true };
+    return kezdőVilág({ seed: 5, kör: 0, környezet: {}, harcosok: [
+      { id: 'a', oldal: 0, karakter: { ...k, session: { ...k.session, aktív_helyzetek: [O, 'Magasabbról'] } } }, { id: 'b', oldal: 1, karakter: k }] }, data);
+  };
+  const helyzetek = (v: Világ) => harcos(v, 'a').karakter.session.aktív_helyzetek;
+  type E = { védőVÉ: number; fegyveresVÉ?: number; fegyverviszony: string; téEh: number };
+
+  it('az áldozat VÉ-je puszta kézzel, pajzs nélkül; csak az 1. támadásra; az áldozat felszerelése nem változik', () => {
+    const v = világ();
+    const e1 = végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b' }, 0, data, [1, 1]);
+    const e2 = végrehajt(v, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_helyzetek', érték: [] }, 0, data);
+    const normál = végrehajt(e2.világ, { lépés: 'támadás', ki: 'a', cél: 'b' }, 1, data, [1]).bejegyzés.eredmény as unknown as E;
+    const orv = e1.bejegyzés.eredmény as unknown as E;
+    // Same result as taking the victim's weapon and shield away by hand.
+    const kézi = structuredClone(harcos(v, 'b').karakter);
+    kézi.session = { ...kézi.session, aktív_fegyver_index: -1, fegyverfogás: 'egyfegyveres', aktív_pajzs: false };
+    expect(orv.védőVÉ).toBe(harcFejlécÉrtékek(data, kézi).aktívVÉ);
+    expect(orv.védőVÉ).toBeLessThan(normál.védőVÉ);
+    expect([orv.fegyveresVÉ, orv.fegyverviszony, normál.fegyveresVÉ]).toEqual([normál.védőVÉ, normál.fegyverviszony, undefined]);
+    expect(helyzetek(e1.világ)).toEqual(['Magasabbról']);
+    expect(harcos(e1.világ, 'b').karakter.session.aktív_fegyver_index).toBe(0);
+  });
+  it('manőver: a végéig él, utána (sikertelenül, megszakítva is) lekerül', () => {
+    const indul = végrehajt(világ(), { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás', követelmény: 'mind' }, 0, data).világ;
+    expect(helyzetek(indul)).toContain(O);
+    expect(helyzetek(végrehajt(indul, { lépés: 'manőver_fázis' }, 1, data, [1]).világ)).not.toContain(O);
+    expect(helyzetek(végrehajt(indul, { lépés: 'manőver_megszakít' }, 1, data).világ)).not.toContain(O);
   });
 });
 

@@ -5,6 +5,7 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc/harc-computed';
 import type { Karakter, Session } from './types';
 import { gyűjtStátuszEffektek } from './effekt';
+import { collectDobásInfo, netElőnySzint } from './harc/combat-roll-info';
 
 /** Helyzet-hatások saját oldali alkalmazása (§42 4a) - valós adat, teszt-karakter. */
 describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bővítésbe', () => {
@@ -26,6 +27,19 @@ describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bőví
     expect(hc(['Láthatatlan - teljesen', 'Meglepetés']).helyzetVéCsökkentés).toEqual([
       { forrás: 'Láthatatlan - teljesen', érték: 2 }, { forrás: 'Meglepetés', érték: 2 }, { forrás: 'Bónusz max +3', érték: -1 }]);
     expect(hc(['Láthatatlan - részlegesen', 'Meglepetés']).helyzetVéCsökkentés.reduce((s, h) => s + h.érték, 0)).toBe(3);
+  });
+
+  it('Vakharc nullázza a Láthatatlant (md/065_03_01): sötétben mindkettőt, félhomályban csak a részlegeset; a Hátrány marad', () => {
+    const té = (helyzetek: string[], fok = 0) => {
+      const session = { ...k.session, aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek: helyzetek } as Session;
+      const kf = { ...k, session, fortélyok: fok ? [{ id: 'vakharc_fejlesztése', fok }] : [] } as Karakter;
+      return netElőnySzint(collectDobásInfo(session, kf, data).téHatások);
+    };
+    const R = 'Láthatatlan - részlegesen', T = 'Láthatatlan - teljesen', F = 'Vakharc - félhomályban', S = 'Vakharc - sötétben';
+    const kép = (h: string[]) => [té(h), hc(h).helyzetMods.VÉ, hc(h).helyzetVéCsökkentés.length];
+    expect([[R], [T], [R, F], [T, F], [R, S], [S, T]].map(kép)).toEqual([[1, 5, 1], [2, 10, 1], [-1, 0, 0], [1, 10, 1], [-2, 0, 0], [-2, 0, 0]]);
+    // Vakharc fejlesztése: never turns the Hátrány into Előny.
+    expect([0, 1, 2, 3].map(fok => [té([F], fok), té([S], fok), té([], fok)])).toEqual([[-1, -2, 0], [0, -1, 0], [0, 0, 0], [0, 0, 0]]);
   });
 
   it('Takarásban: VÉ +5; Meglepetés: csak VÉ-csökkentés +2; helyzet nélkül semmi', () => {

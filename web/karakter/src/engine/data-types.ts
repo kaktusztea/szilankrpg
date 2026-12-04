@@ -158,6 +158,8 @@ export interface HarciHelyzetEntry {
   tiltja_taktikákat?: boolean;
   tiltott_fegyverfogások?: string[];
   kizár_helyzetek?: string[];
+  /** Helyzet ids whose `hatások` do not apply while this one is active (Vakharc → Láthatatlan). */
+  nullázza_helyzetek?: string[];
   hatások?: StatuszHatas[];
   /** ⚠ megjegyzés a dobás-popupban, amíg a helyzet aktív: dobás-cél (esemény-id) → szöveg (pl. `ké_dobás`). */
   megjegyzés_dobásra?: Record<string, string>;

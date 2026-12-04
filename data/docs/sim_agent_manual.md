@@ -236,7 +236,7 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 
 - Kezdeményezés után **sorrend van**: csak a soron következő harcos léphet (`támadás` / `passz` / `manőver` / `lövés`).
   A hiba megmondja, ki következik. Kezdeményezés nélkül a támadás szabad (egyedi teszt).
-- A pár-szabályokat (Fegyverelőny / -hátrány, Közrefogás, Hátulról támadás pajzs nélkül, Roham lejárat, méretkülönbség)
+- A pár-szabályokat (Fegyverelőny / -hátrány, Közrefogás, Hátulról támadás pajzs nélkül, Orvtámadás: pusztakezes VÉ, csak az 1. támadásra, Roham lejárat, méretkülönbség)
   a sim maga alkalmazza a támadás idejére. A **Közrefogást** csapatharcban automatikusan is: akit ebben vagy az előző
   körben 2+ ellenfél támadott közelharcban, annak a Fegyverelőnye semleges. Ezt te is kihasználhatod: két rövid fegyveres
   ugyanarra a hosszú fegyveresre (a `jelenet`-ben: `közrefogva`, `támadói`).
@@ -388,8 +388,9 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 - Lovas harc döntései, csatamágia (md/076).
 - Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):
   ezek a `hatás` szövegben vannak, `beállít`-tal alkalmazhatók.
-- Láthatatlan + Vakharc: a Láthatatlan bónuszait a Vakharc nem nullázza (sötétben csak a Vakharcot kapcsold be).
-- Orvtámadás: az áldozat pusztakezes VÉ-je nem automatikus (vedd le a fegyverét és a pajzsát `beállít`-tal).
+- Látás: a Vakharc helyzetet te állítod, harcosonként a saját látása szerint. Infralátás / Ultralátás 1. fok sötétben: `Vakharc -
+  félhomályban`; Ultralátás 2+ (Infralátás 2, ha van hőkép-eltérés): nincs Vakharc helyzet. A Láthatatlan nullázása és a Vakharc
+  fejlesztése automatikus. Ha a láthatatlant valamely érzékkel meglátják (1-2 fok Előny elvész): KM-döntés, `eh`.
 - Precíz támadás: siker után nincs sebzésdobás (`seb` lépés). Pajzsrongáló / Pajzsbénító: a Pajzs-VÉ nem csökken.
 - Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: a fortélya nélkül nem választható.
 

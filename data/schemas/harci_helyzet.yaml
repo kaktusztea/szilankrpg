@@ -10,6 +10,7 @@ harci_helyzetek:
     hatások: []                # kötelező, lista (strukturált hatások, üres ha nem gépesített)
     tiltja_taktikákat: false   # opcionális, bool (ha true: összes taktika disabled amíg aktív)
     kizár_helyzetek: []        # opcionális, lista (ezen helyzetek nem adhatók hozzá amíg ez aktív)
+    nullázza_helyzetek: []     # opcionális, lista (ezen helyzetek `hatások[]`-a nem él, amíg ez aktív; a helyzet maga aktív marad)
     tiltott_fegyverfogások: [] # opcionális, lista (ezen fegyverfogások disabled amíg ez a helyzet aktív)
     csoport: ""                # kötelező, "játékos" | "km" - picker csoportosítás
     rejtett: false             # opcionális, bool (ha true: nem jelenik meg a picker-ben, automatikus)

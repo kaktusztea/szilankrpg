@@ -2,7 +2,7 @@ import type { GameData } from '../engine/data-loader';
 import { SimHiba, mulberry32 } from './kocka';
 import { harcos, type Világ } from './vilag';
 import { végrehajt, type Lépés, type NaplóBejegyzés } from './feloldas';
-import { haldoklik, harcképtelen } from './harc';
+import { fárasztásTiltott, haldoklik, harcképtelen } from './harc';
 import type { ManőverLépés } from './manover';
 import { aiEllenMp, aiKörDöntés, célválasztás, jelenet, type AiEmlék } from './strategia';
 
@@ -51,6 +51,7 @@ export interface AutoEredmény {
 }
 
 const TELJES_VÉDEKEZÉS = 'teljes_védekezés';
+const FÁRASZTÁS = 'fárasztás';
 
 export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): Generator<Kérdés, AutoEredmény, Válasz> {
   let világ = kezdő;
@@ -60,6 +61,7 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
   const irányító = (id: string): Irányító => o.irányítás?.[id] ?? 'taktikai_ai';
   const maxKör = o.maxKör ?? 40;
   const tvNév = data.taktikak.find(t => t.id === TELJES_VÉDEKEZÉS)?.név;
+  const fárasztóNév = data.taktikak.find(t => t.id === FÁRASZTÁS)?.név;
 
   const lép = (l: Lépés) => {
     const r = végrehajt(világ, l, (o.kezdőN ?? 0) + napló.length, data);
@@ -151,6 +153,10 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
       if (tvNév && k.session.aktív_taktikák.some(t => t.név === tvNév)) { lép({ lépés: 'passz', ki }); continue; }
       if (terv && !harcképtelen(harcos(világ, terv.cél), data)) {
         try { yield* akció(terv); continue; } catch (e) { if (!(e instanceof SimHiba)) throw e; }
+      }
+      // Fárasztó (the only taktika then, changeable mid-round) is not allowed against a Láthatatlan target.
+      if (cél && k.session.aktív_taktikák.some(t => t.név === fárasztóNév) && fárasztásTiltott(harcos(világ, cél).karakter, data)) {
+        lép({ lépés: 'beállít', ki, mező: 'session.aktív_taktikák', érték: [] });
       }
       lép(cél ? { lépés: 'támadás', ki, cél } : { lépés: 'passz', ki });
     }

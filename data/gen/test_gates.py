@@ -285,6 +285,11 @@ class AktivFulGates(unittest.TestCase):
         x[0]['feltétel'] = (x[0].get('feltétel') or []) + [{'típus': 'harci_helyzet', 'id': 'nincs_ilyen_helyzet'}]
         bukik(self, validate_effekt_hivatkozasok, self.A.helyzetek, x, self.A.statuszok)
 
+    def test_nullazza_helyzetek_ismeretlen_helyzet_bukik(self):
+        h = copy.deepcopy(self.A.helyzetek)
+        next(x for x in h if x.get('nullázza_helyzetek'))['nullázza_helyzetek'].append('nincs_ilyen_helyzet')
+        bukik(self, validate_effekt_hivatkozasok, h, self.A.extrak, self.A.statuszok)
+
     def test_aktiv_ful_ismeretlen_taktika_mod_bukik(self):
         t = copy.deepcopy(self.A.taktikak)
         next(x for x in t if x.get('hatások'))['hatások'][0]['mód'] = 'nincs_ilyen_mód'

@@ -79,6 +79,8 @@ def validate_effekt_hivatkozasok(helyzetek, extrak, statuszok=()):
         if pre == 'tiltás' and val not in tiltasok: errors.append(f"{hely}: ismeretlen tiltás '{val}'")
         if pre == 'ellenfél_harci_helyzet' and val not in helyzet_ids: errors.append(f"{hely}: ismeretlen harci helyzet '{val}'")
     for h in helyzetek:
+        for x in h.get('nullázza_helyzetek') or []:
+            if x not in helyzet_ids: errors.append(f"harci_helyzetek ({h.get('név')}) nullázza_helyzetek: ismeretlen harci helyzet '{x}'")
         for p in (h.get('fegyver_override') or {}).get('feltétel') or []:
             ref(p.get('forrás'), f"harci_helyzetek ({h.get('név')}) fegyver_override")
     for e in extrak:

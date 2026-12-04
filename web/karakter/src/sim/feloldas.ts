@@ -131,7 +131,7 @@ export function végrehajt(
     case 'manőver_fázis': ({ világ: új, eredmény } = manőverFázis(világ, lépés, data, kocka)); break;
     case 'lövés': ({ világ: új, eredmény } = lövés(világ, lépés, data, kocka)); break;
     case 'területlövés': ({ világ: új, eredmény } = területlövés(világ, lépés, data, kocka)); break;
-    case 'manőver_megszakít': ({ világ: új, eredmény } = manőverMegszakít(világ)); break;
+    case 'manőver_megszakít': ({ világ: új, eredmény } = manőverMegszakít(világ, data)); break;
     case 'kör_vége':
       függőManőverHiba(világ);
       // Attacks not taken are lost (md/063_01: one Akció per round); the losses stay for the next kör_eleje.

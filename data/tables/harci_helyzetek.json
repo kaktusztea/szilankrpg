@@ -527,7 +527,7 @@
         "text": "Látással csak részben vagy érzékelhető. Példa: részben láthatatlanul, de kontúrjaid felfedezhetőek, VAGY hallható vagy."
       },
       {
-        "text": "Vakharc - félhomályban nullázza bónuszaidat, mert az ellenfél is rosszabbul lát."
+        "text": "Vakharc - félhomályban és Vakharc - sötétben nullázza bónuszaidat, mert te is rosszabbul látsz."
       },
       {
         "text": "Fárasztó Taktika NEM alkalmazható Láthatatlan ellenfél ellen."
@@ -549,6 +549,10 @@
         "mód": "flat",
         "érték": 5,
         "cél": "VÉ"
+      },
+      {
+        "mód": "letilt",
+        "cél": "ellenfél_fárasztás"
       }
     ],
     "id": "láthatatlan_1_részlegesen",
@@ -593,6 +597,10 @@
         "mód": "flat",
         "érték": 10,
         "cél": "VÉ"
+      },
+      {
+        "mód": "letilt",
+        "cél": "ellenfél_fárasztás"
       }
     ],
     "id": "láthatatlan_2_teljesen",
@@ -886,6 +894,10 @@
         "mód": "előny",
         "érték": 2,
         "cél": "té_dobás"
+      },
+      {
+        "mód": "letilt",
+        "cél": "ellenfél_fegyveres_vé"
       }
     ],
     "tiltja_taktikákat": true,
@@ -1015,6 +1027,9 @@
     "kizár_helyzetek": [
       "vakharc_2_sötétben"
     ],
+    "nullázza_helyzetek": [
+      "láthatatlan_1_részlegesen"
+    ],
     "feltétel_kulcs": "harci_helyzet:vakharc_1_félhomályban"
   },
   {
@@ -1038,6 +1053,10 @@
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
       "vakharc_1_félhomályban"
+    ],
+    "nullázza_helyzetek": [
+      "láthatatlan_1_részlegesen",
+      "láthatatlan_2_teljesen"
     ],
     "feltétel_kulcs": "harci_helyzet:vakharc_2_sötétben"
   },
