@@ -1,12 +1,14 @@
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import { lookupFegyver } from '../engine/lookup';
-import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { fortélyCélérték, harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { karakterPáncélosztály } from '../engine/harc/tamadas-allapot';
+import { képzettségSzint } from '../engine/azonosito';
 import { buildRubrikák } from '../engine/harc/ep-logic';
 import { fegyverviszony } from '../engine/harc/talalat';
 import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
-import { fegyverhossz, haldoklik, harcképtelen } from './harc';
+import { fegyverhossz, haldoklik, harcképtelen, közrefogott } from './harc';
 import { harcos, type Harcos, type Világ } from './vilag';
 import type { Lépés } from './feloldas';
 import type { ManőverLépés } from './manover';
@@ -251,10 +253,16 @@ function nézet(v: Világ, id: string, data: GameData) {
   const hf = harcFejlécÉrtékek(data, k);
   const ép = hf.hc.épValue;
   return {
-    id, oldal: h.oldal, halott: !!h.halott, harcképtelen: harcképtelen(h, data), haldoklik: haldoklik(k, data), stabilizált: !!h.stabilizált,
+    id, oldal: h.oldal, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}), név: k.név, tsz: k.tsz, halott: !!h.halott, harcképtelen: harcképtelen(h, data), haldoklik: haldoklik(k, data), stabilizált: !!h.stabilizált,
+    // Közrefogás: who attacked it in melee this round (a 2nd attacker neutralizes its Fegyverelőny - sim/harc.ts közrefogott).
+    közrefogva: közrefogott(v, id, data), támadói: v.harc?.támadók?.[id] ?? [],
     ÉP: { max: ép, maradék: Math.round(épArány(k, data) * ép) },
     TÉ: hf.aktívTÉ, VÉ: hf.aktívVÉ, KÉ: hf.hc.ké, fegyver: hf.ctx?.result.fegyver_név ?? null, fegyverhossz: hf.ctx ? fegyverhossz(hf) : null,
-    támadások: hf.ctx?.result.támadások ?? 0, vé_csökkenés: k.session.vé_csökkenés, manőverPont: manőverMaxMP(k, k.session, data, 'aktív'),
+    támadások: hf.ctx?.result.támadások ?? 0, SP: hf.aktívSP ?? null, átütés: hf.sebző?.Átütés ?? 0,
+    sebzésjelleg: hf.sebző?.módok?.[0]?.jelleg ?? null, SFÉ: hf.hc.sfé_fizikai,
+    páncélosztály: karakterPáncélosztály(k, k.session, data.sebzésjellegPáncélMátrix),
+    véRegeneráció: fortélyCélérték(data, k, 'vé_regeneráció'), fájdalomtűrés: képzettségSzint(k.képzettségek, 'fájdalomtűrés'),
+    vé_csökkenés: k.session.vé_csökkenés, manőverPont: manőverMaxMP(k, k.session, data, 'aktív'),
     taktikák: k.session.aktív_taktikák, helyzetek: k.session.aktív_helyzetek, státuszok: k.session.aktív_státuszok,
     manőverek: data.manoverek.filter(m => m.típus !== 'lovas').map(m => {
       const köv = követelményÁllapot(m.követelmények ?? [], k, data, k.session, aktívFegyverInfo(k, k.session, data));

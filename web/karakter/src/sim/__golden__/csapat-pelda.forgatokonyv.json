@@ -1,0 +1,8 @@
+{
+  "seed": 1,
+  "kör": 0,
+  "leírás": "F4g: csapatfájl a forgatókönyvben (oldal 1) + egy harcos közvetlenül (oldal 0).",
+  "környezet": {},
+  "harcosok": [{ "id": "betolakodó", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" }],
+  "csapatok": [{ "oldal": 1, "fájl": "pelda.csapat.json" }]
+}

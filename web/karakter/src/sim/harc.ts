@@ -105,7 +105,8 @@ export function körEleje(v: Világ, data: GameData) {
   függőManőverHiba(v);
   const előző = v.harc?.körVeszteség ?? {};
   const regeneráció: Record<string, number> = {};
-  let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}) } };
+  let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}),
+    ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}) } };
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
@@ -210,14 +211,21 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   const kf = data.konstansok.harc_feloldás;
 
   // Fegyverviszony a pár között (md/064_02_03, harcszimulacio.spec §5.2): fegyverhossz + fortély (Lovas harc: +2);
-  // a védő Közrefogás helyzete (`letilt ellenfél_fegyverelőny`) a támadó Fegyverelőnyét semlegesíti.
+  // a védő Közrefogás helyzete (`letilt ellenfél_fegyverelőny`) a támadó Fegyverelőnyét semlegesíti. Automatikus
+  // Közrefogás (md/065_03_02): a közrefogott harcos Fegyverelőnye semleges - ha ő támad, és ha őt támadják.
   const t0 = harcFejlécÉrtékek(data, t.karakter);
   const c0 = harcFejlécÉrtékek(data, c.karakter);
   if (!t0.ctx) throw new SimHiba(`${ki}: nincs aktív fegyver`);
   if (!c0.ctx) throw new SimHiba(`${cél}: a VÉ nem számolható (nincs aktív fegyver)`);
   let fv = fegyverviszony(fegyverhossz(t0), fegyverhossz(c0), kf.fegyverviszony_küszöb);
-  const közrefogva = helyzetLetilt(c.karakter.session, data, 'ellenfél_fegyverelőny');
-  if (fv === 'fegyverelőny' && közrefogva) fv = 'fegyverazonosság';
+  const kézi = helyzetLetilt(c.karakter.session, data, 'ellenfél_fegyverelőny');
+  const auto = (fv === 'fegyverelőny' && közrefogott(v, ki, data)) || (fv === 'fegyverhátrány' && közrefogott(v, cél, data, ki));
+  const közrefogva = kézi || auto;
+  if ((fv === 'fegyverelőny' && kézi) || auto) fv = 'fegyverazonosság';
+  if (világ.harc) {
+    const eddig = világ.harc.támadók?.[cél] ?? [];
+    if (!eddig.includes(ki)) világ = { ...világ, harc: { ...világ.harc, támadók: { ...világ.harc.támadók, [cél]: [...eddig, ki] } } };
+  }
   // The pair's Fegyverelőny / Fegyverhátrány helyzet (in the app a manual toggle) - for this attack only, not saved.
   const tk = { ...t.karakter, session: párHelyzet(t.karakter.session, fv, data) };
   const ck = { ...c.karakter, session: párHelyzet(c.karakter.session, fv === 'fegyverelőny' ? 'fegyverhátrány' : fv === 'fegyverhátrány' ? 'fegyverelőny' : fv, data) };
@@ -401,6 +409,17 @@ export function sebAlkalmaz(
 export function fegyverhossz(h: ReturnType<typeof harcFejlécÉrtékek>): number {
   const r = h.ctx!.result;
   return r.fegyverhossz + (r.fortély?.['fegyverhossz'] ?? h.hc.fortelyMods['fegyverhossz'] ?? 0);
+}
+
+/**
+ * Automatic Közrefogás (md/065_03_02): `id` is attacked in melee by 2+ able opponents in this or the previous round
+ * (`plusz`: the attacker of the current blow counts too).
+ * shortcut: no positions - "attacked by 2+" stands for "from two sides"; a map position model would replace it.
+ */
+export function közrefogott(v: Világ, id: string, data: GameData, plusz?: string): boolean {
+  const ők = new Set([...(v.harc?.támadók?.[id] ?? []), ...(v.harc?.előzőTámadók?.[id] ?? []), ...(plusz ? [plusz] : [])]);
+  const én = harcos(v, id);
+  return [...ők].filter(x => { const h = harcos(v, x); return h.oldal !== én.oldal && !harcképtelen(h, data); }).length >= 2;
 }
 
 /** Egy saját oldali harci helyzet hatás `letilt <cél>`-t ad-e (Hátulról támadás, Közrefogás, ...). */

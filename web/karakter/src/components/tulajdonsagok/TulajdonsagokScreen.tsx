@@ -13,7 +13,7 @@ import { TulajdonsagokPopups, INITIAL_POPUP_STATE, type PopupState } from './Tul
 import { PrimerKpBox } from './PrimerKpBox';
 import { ElotortenetOverlay } from './ElotortenetOverlay';
 import { useEscapeClose } from '../../hooks/useEscapeClose';
-import { képzettségLimitek } from './kepzettseg-limit';
+import { képzettségLimitek } from '../../engine/keret/kepzettseg-limit';
 import { felszerelésMax, felszerelésTerhelés, felszerelésHátrány } from '../../engine/felszereles';
 import './TulajdonsagokScreen.css';
 import { fortélyBónuszokTulajdonságonként, fortélyBónuszokKépzettségenként, próbaEnyhítésekKépzettségenként } from '../../engine/proba/proba-forrasok';

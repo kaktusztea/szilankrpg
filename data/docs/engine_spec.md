@@ -991,7 +991,7 @@ reactive rules.json:
 
 note: A Mesterfegyver fortély fokai NEM számítanak a max_HM-be.
       A harci_fortélyok ArrayContext-ben {fok, is_mesterfegyver} record-ok vannak.
-      alakzatharc_szint: a KP/HM számításban (kp-calc.ts) a valós szint; a per-fegyver
+      alakzatharc_szint: a KP/HM számításban (engine/keret/kp-calc.ts) a valós szint; a per-fegyver
       kalkulációban (fegyver-calc.ts) 0 - ott a max_HM nem kell.
       HM szerkesztés: Harcértékek fülön (enforce: HM_TÉ+HM_VÉ ≤ max_HM).
       CM szerkesztés: Távharc fülön (enforce: CM ≤ max_CM).
@@ -4191,7 +4191,7 @@ Végső kiértékelés: `new Function(...)` - biztonságos (nincs user input a f
 
 | Hívó | Mit épít | Mire használja |
 |------|----------|---------------|
-| `components/kp-calc.ts` (calcKpDetails, App.tsx-ből) | Teljes buildContext + buildArrayContext (összes tömb) | KP, primer keret, tulajdonság pont keret, max_HM, max_CM, ÉP |
+| `engine/keret/kp-calc.ts` (calcKpDetails, KpBar + `keret/szabalyhuseg.ts`) | Teljes buildContext + buildArrayContext (összes tömb) | KP, primer keret, tulajdonság pont keret, max_HM, max_CM, ÉP |
 | `engine/harc/harc-computed.ts` | buildContext + páncél lookupArrays + stringCtx | Páncél SFÉ/MGT, merevvért, lefedettség, KÉ, manőver alap/pont |
 
 note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: alap / fémalapanyag / kidolgozottság / méret_illeszkedés)
@@ -4199,7 +4199,8 @@ note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: 
 | `engine/harc/fegyver-calc.ts` | Per-fegyver × per-mód buildContext (fegyver-specifikus extras) | TÉ, VÉ, SP, harckeret, támadások |
 | `engine/harc/harcertekek-helpers.ts` (calcMaxAszimmetria) | Alap context (tsz) | max_HM_aszimmetria |
 | `engine/harc/pancel-calc.ts` (calcPancelValues, a Harcértékek fülről) | Páncél context + lookupArrays + stringCtx | páncél SFÉ/MGT/ár kijelzés |
-| `tulajdonsagok/kepzettseg-limit.ts` | Alap context | képzettség max szint (§19) |
+| `engine/keret/kepzettseg-limit.ts` | Alap context | képzettség max szint (§19) |
+| `engine/keret/szabalyhuseg.ts` (tulajdonságPontok) | Alap context (tsz) | tulajdonság pont keret (Tulajdonságok fül fejléc, sim `ellenoriz`) |
 | `hooks/njk-slots.ts` | Alap context (NJK switcher stat) | ÉP, KÉ |
 | `misztikus/MisztikusScreen.tsx` | Alap context | Aura |
 

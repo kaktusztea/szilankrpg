@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
-import { calcKpDetails } from './kp-calc';
+import { calcKpDetails } from '../engine/keret/kp-calc';
 import { KpInfoPopup } from './KpInfoPopup';
 import { PopupOverlay } from './PopupOverlay';
 import './KpBar.css';

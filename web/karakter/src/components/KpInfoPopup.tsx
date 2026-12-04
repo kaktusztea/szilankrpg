@@ -1,4 +1,4 @@
-import type { KpDetails } from './kp-calc';
+import type { KpDetails } from '../engine/keret/kp-calc';
 
 interface Props {
   kp: KpDetails;

@@ -86,6 +86,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `taktika/taktika-helpers.ts` | Taktika módosító-formázás + fok-bővítés (getTaktikaMods, getExtraFokok, formatFokMods) |
 | `taktika/kotelezo-taktika.ts` | `kötelezőTaktikák` / `kötelezőTaktikaKényszer` / `kötelezőTaktikaOka`: a státuszok `taktika_kötelező` Hatásából automatikusan aktív, zárolt taktikák (`MAX` fok feloldása, kikényszerítés; §21.1) |
 | `taktika/taktika-megkotes.ts` | Taktika megkötés-kiértékelés: `taktikaTiltásOka` az egyetlen szabálylista (session/fegyver/harcmodor/támadás/távfegyver + kombó), `isTaktikaAllowed` = nincs tiltás oka |
+| `keret/kp-calc.ts`, `keret/kepzettseg-limit.ts`, `keret/szabalyhuseg.ts` | Karakteralkotási keretek: KP bontás (`calcKpDetails`, §1), képzettség max szint (§19), `tulajdonságPontok`, `keretHibák` (KP / primer / tulajdonság pont / tulajdonság faj-határ / képzettség szint / CM / HM összeg / HM aszimmetria - a szerkesztő piros jelzései egy listában) - a KpBar, a Tulajdonságok fül és a `sim/` (`ellenoriz`) közös logikája |
 | `reactive-parse.ts` | Formula parser: evalFormula, aggregate resolverek (sum, lookup, stb.) |
 | `types.ts` | Mentett karakter: Karakter, Session (+ `SessionBoolKulcs`), Fortely / Kepzettseg / példány-típusok, `DEFAULT_*`, `UndoPatch` / `UndoEntry` |
 | `data-types.ts` | Játékadat (GameData és a táblák típusai): FortelySummary, TaktikaEntry, HarciHelyzetEntry, KonstansokRaw, `FegyverAlap` / `TavfegyverAlap` / `TavharcSzorzok`, `SP_NINCS` stb. |
@@ -118,8 +119,8 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 
 | Fájl | Felelősség |
 |------|------------|
-| `cli.ts` | CLI belépési pont (`run` / `step` / `replay` / `allapot`), bundle: `scripts/build-sim.mjs` → `dist-sim/sim.mjs` |
-| `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció |
+| `cli.ts` | CLI belépési pont (`run` / `step` / `replay` / `allapot` / `auto` / `nezet` / `monte` / `ellenoriz`), bundle: `scripts/build-sim.mjs` → `dist-sim/sim.mjs` |
+| `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció (`módosít`, `njk`), csapatfájl (`csapatHarcosok`, `data/schemas/csapat.yaml`) |
 | `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
 | `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
 | `strategia.ts` | `taktikai_ai` (a Python taktikai_ai.py portja: kör-döntés, célválasztás, ellen-MP) + `jelenet` / nézet az agentnek |
@@ -183,7 +184,6 @@ SlotList.tsx / SlotRow.tsx   Karaktertár lista + egy slot sor
 CheckpointBanner.tsx       Aktív checkpoint (verzió-nézet) jelző sáv
 DeleteConfirmPopup.tsx     Általános törlés-megerősítő popup
 MdLink.tsx                 🔗 GitHub szabályrendszer link (REPO_BASE + md anchor)
-kp-calc.ts                 KP bontás kalkuláció (calcKpDetails - reactive engine wrapper, §1)
 karakter-setters.ts        Karakter mező-setter factory-k (undo-wrapped)
 fegyver-groups.ts          Fegyver kategória-csoportosítás (dropdown rendezés)
 formatters.tsx             Szöveg-formázók (fmtCode, md-inline → ReactNode)
@@ -260,7 +260,6 @@ tulajdonsagok/             Tulajdonságok + Képzettségek fül
   useProbaDobas.ts         Próba dobás-állapot hook (sima / összetett, automatikus / kézi) + `useVálasztottÉrzék`, `useKapcsolóHalmaz` (szituációs E/H sorok) - mindkét próba popup
   ProbaReszek.tsx          Próba popupok közös UI-részei (fejléc, Extrák sor/gomb, Összetett chip + picker, Ellenpróba választó, érzék-sor, összegző, dobás-sor, eredmény-blokk)
   KepzettsegProbaPickers.tsx Képzettségpróba alpickerei (kiterjesztés, helyzetfüggő módosítók, infó)
-  kepzettseg-limit.ts      Képzettség max szint a rules.json-ból (§19)
   KepzettsegProbaPopup.tsx   Képzettségpróba dobás popup (Játék mód, k10)
   PrimerKpBox.tsx          Primer KP bontás doboz (fül alja)
   primerKpCalc.ts          Primer KP bontás kalkuláció (calcPrimerKp, KpDetail)

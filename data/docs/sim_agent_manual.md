@@ -52,14 +52,20 @@ npm run sim:build          # → dist-sim/sim.mjs (önálló Node ESM, ~3 s)
   "környezet": {},
   "harcosok": [
     { "id": "a", "oldal": 0, "karakter": "../../data/karakter/test_karakter2.json" },
-    { "id": "b", "oldal": 1, "karakter": { "...": "beágyazott karakter JSON" } }
+    { "id": "b", "oldal": 1, "karakter": { "...": "beágyazott karakter JSON" } },
+    { "id": "c", "oldal": 1, "karakter": "../../data/karakter/test_karakter2.json", "njk": "átlag",
+      "módosít": { "fegyverek.0.alap": "Lándzsa, átlagos", "tulajdonságok.erő": 4 } }
   ]
 }
 ```
 
 - `karakter`: a webapp karakter-JSON-ja (export a webappból), útvonalként (a forgatókönyv fájlhoz képest) vagy beágyazva.
   Betöltéskor a webapp validálója ellenőrzi.
-- `oldal`: csapat. Az `auto` addig harcol, amíg egy oldalon marad harcképes harcos.
+- `módosít`: heterogén csapat egy karakterfájlból - `{ "mező.útvonal": érték }` a karakter létező mezőire (mint a
+  `beállít`; tömbindex is). Elgépelt mező = hiba. A validáció a módosítás után fut.
+- `njk: "átlag"`: Átlag NJK, 0 Manőver Pont (md/066_02).
+- `oldal`: csapat. Az `auto` addig harcol, amíg egy oldalon marad harcképes harcos. Tetszőleges létszám, oldalanként
+  különböző karakterekkel.
 - A harcos futásidejű állapota a karakter `session` mezője: sebek, VÉ-csökkenés, taktikák, harci helyzetek, státuszok.
   Ezt a lépések változtatják. Ha a harc előtt mást akarsz (pl. tiszta lap), a karakter JSON-ban állítsd be, vagy egy
   `beállít` lépéssel.
@@ -67,17 +73,78 @@ npm run sim:build          # → dist-sim/sim.mjs (önálló Node ESM, ~3 s)
 
 ---
 
+### 3.1 Csapatfájl és csapat generálása
+
+Heterogén csapat teljes karakterekkel: `*.csapat.json`, séma: `data/schemas/csapat.yaml`. A forgatókönyv hivatkozik rá,
+és a `harcosok` mellett is állhat:
+
+```json
+{ "seed": 1, "kör": 0, "környezet": {},
+  "csapatok": [{ "oldal": 0, "fájl": "kalozok.csapat.json" }, { "oldal": 1, "fájl": "varosorok.csapat.json" }] }
+```
+
+```json
+{ "schema_version": 1, "név": "Városőrség, kikötői őrjárat", "kérés": "6-8. szintű városőrök vegyes fegyverzettel ...",
+  "tagok": [
+    { "id": "parancsnok", "szerep": "őrkapitány", "njk": "erős", "karakter": { "...": "teljes karakter JSON (v3)" } },
+    { "id": "őr-1", "szerep": "alabárdos", "njk": "átlag", "karakter": { "...": "..." } }
+  ] }
+```
+
+A csapatfájl magában is futtatható (minden tag a 0. oldalon) - így ellenőrizhető.
+
+**Munkamenet** (pl. „két csapat: 5-9. szintű kalózok, ill. 6-8. szintű városőrök vegyes fegyverzettel és egy 11. szintű
+parancsnok”):
+
+1. Tervezd meg a tagokat: szint, szerep, fegyver, páncél, NJK-fajta (a legénység jellemzően `átlag`, a vezető `erős` /
+   `kalandozó`).
+2. Minden tag karaktere a `data/karakter/empty_karakter.json` mezőkészletével készül (minden mező kötelező, `schema_version: 3`,
+   egyedi `uid`). Töltsd ki: `tsz`, `hátterek.faj`, `tulajdonságok`, `HM_TÉ` / `HM_VÉ` / `CM`, `képzettségek`, `fortélyok`,
+   `fegyverek` / `távfegyverek` / `páncél` / `pajzs`, és a `session` harcra kész része (`aktív_fegyver_index`,
+   `fegyverfogás`, `aktív_pajzs`, `aktív_páncél`). Az előtörténet, napló, jegyzetek maradhatnak üresek.
+3. `node dist-sim/sim.mjs ellenoriz <csapat.json>`: tagonként a keretek (`KP`, `primer`, `tulajdonságPont`: elköltött / keret),
+   a `hibák` és a fő harcértékek (ÉP, KÉ, TÉ, VÉ, SP, MP). Exit 1, ha van keret-túllépés. Javíts, amíg tiszta (vagy - ha a
+   túllépés szándékos, pl. különleges NJK - hagyd, de írd a `leírás`-ba).
+4. Forgatókönyv a két csapattal, `monte --tiszta`. A többi parancs a keret-túllépést csak figyelmezteti (stderr),
+   `--szigoru` mellett hiba.
+
+**Keretek** (rules.json / konstansok; a webapp szerkesztője ugyanezt jelzi pirossal):
+
+| Keret | Képlet | 5. szint | 8. szint | 11. szint |
+|---|---|---|---|---|
+| KP (fő) | szint × (50 + Intelligencia) | 250 | 400 | 550 |
+| KP (szekunder, csak nem primer képzettségre) | szint × (20 + Emlékezet) | 100 | 160 | 220 |
+| Tulajdonság pont | 64 + ⌊szint / 2⌋; érték → pont: -5:0 ... 0:5, 1:6, 2:8, 3:11, 4:15, 5:20 | 66 | 68 | 69 |
+| Képzettség max szint | primer (és harcmodor): szint; szekunder: szint + 3 (max 15) | 5 / 8 | 8 / 11 | 11 / 14 |
+| CM | ≤ 2 × szint | 10 | 16 | 22 |
+| HM összeg | HM_TÉ + HM_VÉ ≤ harcmodor-szintek összege + harci fortély fokok (Mesterfegyver nélkül) + Alakzatharc | - | - | - |
+| HM aszimmetria | \|HM_TÉ - HM_VÉ\| ≤ ⌊szint / 2⌋ | 2 | 4 | 5 |
+
+- Költség: képzettség szintje szerint összesen (`data/tables/kepzettseg_kp.json`: 1:3, 2:4, 3:6, 4:9, 5:13, 6:18, 7:24, 8:31,
+  9:38, 10:46, 11:55 ...), fortély fokonként 6 KP (néhány fortély eltér: `fortelyok.json` `kp_perfok`; a faji / ingyenes
+  fortélyok 0), HM és CM pontonként 6 KP. A tulajdonság értéke a faj keretén belül (`faj_tulajdonsag_keretek.json`).
+- Egy harcos KP-jának zöme a harcmodor (a fegyver kategóriájáé: `konstansok.json` `fegyver_kategória_harcmodor`, pl.
+  kardvívó → `harcmodor` / `kardvívás`), a HM és a harci fortélyok (Mesterfegyver a fegyverre, Merevvértviselet a fém
+  páncélhoz, Pajzshasználat, Harckeret növelés, Kaszabolás...). A maradék mehet a szerephez illő képzettségekre.
+
+**Azonosítók** (pontosan így, különben a betöltés hibát ad): fegyver `alap` = `data/tables/fegyverek_v2.json` `név`;
+távfegyver: `tavfegyverek_v2.json`; képzettség `id` (+ `elem` a `többszörös` listából; harcmodor elem kisbetűvel):
+`kepzettsegek.json`; fortély `id` (+ `elem`, pl. a Mesterfegyver a fegyver neve): `fortelyok.json`; faj: `fajok.json`;
+páncél `alap`: `konstansok.json` `páncél_struktúrák` (posztó, fegyverkabát, bőr, lánc/sodrony, pikkely, lemez);
+anyanyelv: `nyelvek.json`. Kész minta-karakter: `data/karakter/test_karakter2.json` (10. szint).
+
 ## 4. Parancsok
 
 | Parancs | Mire |
 |---|---|
 | `run <fk> <lépések.json> [--naplo n.json]` | Egy lépés-tömb lejátszása; a teljes naplót kiírja. Az első hibás lépésnél megáll (a hiba megmondja, hányadik). |
 | `step <fk> [--naplo n.json]` | Párbeszéd: stdin soronként egy JSON lépés, stdout soronként egy napló-bejegyzés (vagy `{"hiba"}`). `--naplo`-val folytatható: a meglévő naplót előbb visszajátssza. |
-| `auto <fk> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor N] [--naplo n.json]` | Teljes csata. A `kulso` harcosokról kérdez (6. fejezet). |
+| `auto <fk> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor N] [--naplo n.json]` | Teljes csata. Irányítók: `taktikai_ai` (beépített AI), `egyszeru` (döntés nélkül mindig támad), `kulso` (rólad kérdez, 6. fejezet). |
 | `monte <fk> [--n 1000] [--seed-tol 1] [--max-kor 40] [--tiszta] [--naplo-seed S --naplo n.json]` | Monte Carlo: N automatikus harc (beállított `taktikai_ai`), statisztika (győzelmi arány, körszám, túlélés, döntések gyakorisága). |
 | `nezet <fk> [n.json]` | Tömör jelenet-nézet (a napló végén): kör, ki következik, folyamatban lévő manőver, harcosonként a döntéshez kellő adatok. |
 | `allapot <fk> <n.json> [--lepes N] [--harcos id]` | A teljes világ (vagy egy karakter JSON-ja) N lépés után. A karakter JSON a webappba betölthető. |
 | `replay <fk> <n.json>` | Egy napló újrajátszása a mai szabályokkal; kilépési kód 1, ha más jön ki. |
+| `ellenoriz <csapat.json \| fk>` | Karakteralkotási keretek (KP, tulajdonság pont, képzettség szint, CM, HM összeg és aszimmetria, faj-határ) és fő harcértékek tagonként (3.1); kilépési kód 1 keret-túllépésnél. A többi parancs ezt csak figyelmezteti, `--szigoru`-val hiba. |
 
 Egylépéses hívás (minden alkalommal új folyamat, az állapot a naplófájlban él):
 
@@ -148,7 +215,9 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 - Kezdeményezés után **sorrend van**: csak a soron következő harcos léphet (`támadás` / `passz` / `manőver` / `lövés`).
   A hiba megmondja, ki következik. Kezdeményezés nélkül a támadás szabad (egyedi teszt).
 - A pár-szabályokat (Fegyverelőny / -hátrány, Közrefogás, Hátulról támadás pajzs nélkül, Roham lejárat, méretkülönbség)
-  a sim maga alkalmazza a támadás idejére.
+  a sim maga alkalmazza a támadás idejére. A **Közrefogást** csapatharcban automatikusan is: akit ebben vagy az előző
+  körben 2+ ellenfél támadott közelharcban, annak a Fegyverelőnye semleges. Ezt te is kihasználhatod: két rövid fegyveres
+  ugyanarra a hosszú fegyveresre (a `jelenet`-ben: `közrefogva`, `támadói`).
 
 ### 5.5 Manőver (fázisonként)
 
@@ -221,7 +290,8 @@ A protokoll soronként egy JSON:
   "harcosok": [
     {"id": "a", "oldal": 0, "halott": false, "harcképtelen": false, "haldoklik": false, "stabilizált": false,
      "ÉP": {"max": 40, "maradék": 27}, "TÉ": 52, "VÉ": 61, "KÉ": 19, "fegyver": "Kard, lovag", "fegyverhossz": 3,
-     "támadások": 2, "vé_csökkenés": 6, "manőverPont": 4,
+     "támadások": 2, "SP": 11, "átütés": 0, "sebzésjelleg": "vágó-egyenes", "SFÉ": 3, "páncélosztály": "lanc",
+     "véRegeneráció": 1, "fájdalomtűrés": 7, "vé_csökkenés": 6, "manőverPont": 4,
      "taktikák": [{"név": "Támadó", "fok": 1}], "helyzetek": ["Hátulról támadás"], "státuszok": ["sérült (1)"],
      "manőverek": [{"id": "lefegyverzés", "nehézség": 10, "fázisok": "V,E", "követelmény": "KM dönt"}]}
   ]
@@ -230,6 +300,7 @@ A protokoll soronként egy JSON:
 
 - `manőverek`: csak a nem tiltott manőverek; `követelmény`: `teljesül` / `normál hiány` (Hátrány-2 az Ellenpróbán) /
   `KM dönt` (neked kell `követelmény`-t adni a `manőver` lépésben - légy őszinte: ha a narratív feltétel nem áll fenn, `erős`).
+- `közrefogva` / `támadói`: Közrefogás (lásd 5.4) - ki támadta közelharcban ebben a körben.
 - `TÉ` / `VÉ`: a mostani, minden módosítóval (taktika, helyzet, VÉ-csökkenés). A VÉ a támadások ellen számít.
 - Részletesebb adat: `allapot --harcos <id>` (a teljes karakter JSON).
 
@@ -288,7 +359,8 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 
 ## 9. Amit a sim (még) nem modellez
 
-- Mozgás, pozíció, távolság-változás a térben (a `távolság` minden lövésnél a te bemeneted).
+- Mozgás, pozíció, távolság-változás a térben (a `távolság` minden lövésnél a te bemeneted). A Közrefogás ezért közelítés
+  („2+ ellenfél támadta”), nem valódi „két oldalról”.
 - Harci láz fokozatai, Öngyilkos roham „1x / küzdelem” korlátja, élőholt / szörny regeneráció.
 - Lovas harc döntései, csatamágia (md/076).
 - Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "név": "Minta őrjárat",
+  "leírás": "F4g csapat-minta: egy őrmester (saját MP) és egy átlag NJK őr, a test_karakter2 sablonból.",
+  "kérés": "Két városőr: egy őrmester és egy közlegény.",
+  "tagok": [
+    { "id": "őrmester", "szerep": "parancsnok", "njk": "erős", "karakter": "../../../../../data/karakter/test_karakter2.json" },
+    { "id": "őr", "szerep": "közlegény", "njk": "átlag", "karakter": "../../../../../data/karakter/test_karakter2.json" }
+  ]
+}

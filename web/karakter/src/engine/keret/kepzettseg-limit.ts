@@ -1,5 +1,5 @@
-import type { GameData } from '../../engine/data-loader';
-import { evaluate, buildContext } from '../../engine/reactive';
+import type { GameData } from '../data-loader';
+import { evaluate, buildContext } from '../reactive';
 
 /** Képzettség szint limitek (engine_spec §19) - a rules.json-ból, NEM újraszámolva. */
 export interface KépzettségLimitek {

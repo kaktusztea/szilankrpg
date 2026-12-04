@@ -1,8 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'fs';
-import { resolve } from 'path';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join, resolve } from 'path';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
-import { forgatókönyvFájl, kezdőVilág } from './vilag';
+import { forgatókönyvFájl, harcos, kezdőVilág, type Világ } from './vilag';
+import { jelenet } from './strategia';
+import { manőverMaxMP } from '../engine/harc/manover-dobas-calc';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
 import { autoFuttat, autoHarc } from './auto';
@@ -246,6 +249,11 @@ describe('sim auto (F4c): taktikai_ai (a Python taktikai_ai.py portja) + külső
       .some(b => b.lépés.lépés === 'manőver' && (b.lépés as { manőver: string; ki: string }).manőver === 'belharcba_kerülés' && (b.lépés as { ki: string }).ki === 'kés'));
     expect(próbált).toBe(true);
   });
+  it('egyszeru: nincs döntés (taktika, manőver), csak támadás / passz', () => {
+    const r = autoFuttat(világ(3), data, { irányítás: { kés: 'egyszeru', pika: 'egyszeru' }, maxKör: 10 });
+    expect(r.napló.some(b => ['beállít', 'manőver'].includes(b.lépés.lépés))).toBe(false);
+    expect(r.napló.some(b => b.lépés.lépés === 'támadás')).toBe(true);
+  });
   it('külső irányító: kérdések (kör, támadás), hibás válasz → ugyanaz a kérdés hibával', () => {
     const it = autoHarc(világ(9), data, { irányítás: { kés: 'kulso' }, maxKör: 2 });
     let r = it.next();
@@ -282,5 +290,67 @@ describe('sim Monte Carlo (F4d)', () => {
     expect(Object.values(a.győzelem).reduce((x, y) => x + y, 0)).toBeCloseTo(1);
     const h = a.harcosok.a;
     expect(h.túlélt + h.harcképtelen + h.haldoklik + h.halott).toBeCloseTo(1);
+  });
+});
+
+describe('sim heterogén csapat (F4g): sablon + módosít, átlag NJK, automatikus Közrefogás, oldalstatisztika', () => {
+  const kétkezes = { 'fegyverek.0.alap': 'Kard, kétkezes' };
+  const világ = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 0, karakter: data.testKarakter, njk: 'átlag' },
+    { id: 'x', oldal: 1, karakter: data.testKarakter, módosít: kétkezes }] }, data);
+  it('módosít: csak létező mező, a sablon nem változik', () => {
+    expect(világ.harcosok[2].karakter.fegyverek[0].alap).toBe('Kard, kétkezes');
+    expect(data.testKarakter.fegyverek[0].alap).toBe('Kard, lovag');
+    expect(() => kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [
+      { id: 'a', oldal: 0, karakter: data.testKarakter, módosít: { 'tulajdonságok.szépség': 3 } }] }, data)).toThrow(SimHiba);
+  });
+  it('átlag NJK: 0 MP, a tiszta világban is', () => {
+    const b = (v: Világ) => v.harcosok[1].karakter;
+    expect(manőverMaxMP(b(világ), b(világ).session, data, 'aktív')).toBe(0);
+    expect(manőverMaxMP(világ.harcosok[0].karakter, világ.harcosok[0].karakter.session, data, 'aktív')).toBeGreaterThan(0);
+    const t = tisztaVilág(világ, data);
+    expect(manőverMaxMP(b(t), b(t).session, data, 'aktív')).toBe(0);
+  });
+  it('Közrefogás: a második támadótól semleges a közrefogott Fegyverelőnye (támad / támadják), a kör után is', () => {
+    const r = futtat(tisztaVilág(világ, data), [
+      { lépés: 'kör_eleje' },
+      // dobások [1]: misses - no Kaszabolás bonus attack in between
+      { lépés: 'támadás', ki: 'a', cél: 'x', dobások: [1] }, { lépés: 'támadás', ki: 'b', cél: 'x', dobások: [1] },
+      { lépés: 'támadás', ki: 'x', cél: 'a', dobások: [1] },
+      { lépés: 'kör_vége' }, { lépés: 'kör_eleje' }, { lépés: 'támadás', ki: 'x', cél: 'b', dobások: [1] },
+    ] as Lépés[], data);
+    const fv = r.napló.filter(b => b.lépés.lépés === 'támadás').map(b => (b.eredmény as { fegyverviszony: string }).fegyverviszony);
+    expect(fv).toEqual(['fegyverhátrány', 'fegyverazonosság', 'fegyverazonosság', 'fegyverazonosság']);
+    expect(jelenet(r.világ, data).harcosok.find(h => h.id === 'x')?.közrefogva).toBe(true);
+  });
+  it('monte: oldalankénti összesítés', () => {
+    const m = monteCarlo(tisztaVilág(világ, data), data, { n: 3, maxKör: 15 });
+    expect(m.oldalak['0'].létszám).toBe(2);
+    expect(m.oldalak['1'].átlagTalpon + m.oldalak['1'].átlagKiesett).toBeCloseTo(1);
+  });
+});
+
+describe('sim csapatfájl (data/schemas/csapat.yaml)', () => {
+  it('forgatókönyv csapatok + harcosok: oldal, szerep, njk; átlag NJK 0 MP', () => {
+    const v = forgatókönyvFájl(resolve(DIR, 'csapat-pelda.forgatokonyv.json'), data);
+    expect(v.harcosok.map(h => [h.id, h.oldal, h.szerep ?? null, h.njk ?? null])).toEqual([
+      ['betolakodó', 0, null, null], ['őrmester', 1, 'parancsnok', 'erős'], ['őr', 1, 'közlegény', 'átlag']]);
+    const mp = (id: string) => { const k = harcos(v, id).karakter; return manőverMaxMP(k, k.session, data, 'aktív'); };
+    expect(mp('őr')).toBe(0);
+    expect(mp('őrmester')).toBeGreaterThan(0);
+  });
+  it('a csapatfájl magában is betölthető (oldal 0)', () => {
+    expect(forgatókönyvFájl(resolve(DIR, 'pelda.csapat.json'), data).harcosok.map(h => h.oldal)).toEqual([0, 0]);
+  });
+  it('hibás csapatfájl: elgépelt mező, rossz njk, ismétlődő id', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'csapat-'));
+    const k = resolve(__dirname, '../../../../data/karakter/test_karakter2.json');
+    const próba = (cs: unknown) => { const p = join(dir, 'x.csapat.json'); writeFileSync(p, JSON.stringify(cs)); return () => forgatókönyvFájl(p, data); };
+    const alap = { schema_version: 1, név: 'x', tagok: [{ id: 'a', karakter: k }] };
+    expect(próba(alap)).not.toThrow();
+    expect(próba({ ...alap, tagokk: [] })).toThrow(SimHiba);
+    expect(próba({ ...alap, tagok: [{ id: 'a', karakter: k, szerepp: 'x' }] })).toThrow(SimHiba);
+    expect(próba({ ...alap, tagok: [{ id: 'a', karakter: k, njk: 'gyenge' }] })).toThrow(SimHiba);
+    expect(próba({ ...alap, tagok: [{ id: 'a', karakter: k }, { id: 'a', karakter: k }] })).toThrow(SimHiba);
   });
 });

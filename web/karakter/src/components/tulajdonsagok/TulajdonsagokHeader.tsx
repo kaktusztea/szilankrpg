@@ -5,6 +5,7 @@ import type { GameData } from '../../engine/data-loader';
 import type { Tulajdonsagok } from '../../engine/types';
 import { TulajdonsagCell } from './TulajdonsagCell';
 import { fizikaiTulajdonság, type FelszerelésHátrány } from '../../engine/felszereles';
+import { tulajdonságPontok } from '../../engine/keret/szabalyhuseg';
 
 interface Props {
   data: GameData;
@@ -120,9 +121,7 @@ export function TulajdonsagokHeader({
 
       {/* Tulajdonság pont bar */}
       {!gameMode && (() => {
-        const pontTábla = data.konstansok.tulajdonság_pontok as Record<string, number>;
-        const keret = data.konstansok.arányok.tulajdonság_pont_alap + Math.floor(tsz / 2);
-        const elköltött = TULAJDONSAG_NEVEK.reduce((s, key) => s + (pontTábla[String(tulajdonságok[key])] ?? 0), 0);
+        const { elköltött, keret } = tulajdonságPontok(data, tulajdonságok, tsz);
         const maradék = keret - elköltött;
         return (
           <div className={`tul-pont-bar tul-pont-bar-styled${maradék < 0 ? ' he-error' : ''}`}>

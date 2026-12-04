@@ -5,7 +5,7 @@ import type { KepzettsegDef, KiterjesztesEntry } from '../../engine/data-loader'
 import type { EsemenyEntry, PróbaEnyhítés, PróbaKonstansok, StatuszEntry } from '../../engine/data-types';
 import type { Tulajdonsagok } from '../../engine/types';
 import type { KepzettsegSlot } from './types';
-import type { KépzettségLimitek } from './kepzettseg-limit';
+import type { KépzettségLimitek } from '../../engine/keret/kepzettseg-limit';
 import { KepzettsegRow } from './KepzettsegRow';
 import { KepzettsegPickerOverlay } from './KepzettsegPickerOverlay';
 import { getDisplayName, getAvailableNames, getKepzettsegekForCsoport, sortKepzettsegSlotok } from './helpers';

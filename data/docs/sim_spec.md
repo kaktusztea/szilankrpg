@@ -25,6 +25,7 @@ node dist-sim/sim.mjs run     <forgatókönyv.json> <lépések.json> [--naplo na
 node dist-sim/sim.mjs step    <forgatókönyv.json> [--naplo napló.json]    # JSONL: soronként 1 lépés be, 1 bejegyzés ki
 node dist-sim/sim.mjs replay  <forgatókönyv.json> <napló.json>            # exit 1, ha a mai szabály mást ad
 node dist-sim/sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [--harcos id]
+node dist-sim/sim.mjs ellenoriz <csapat.json | forgatókönyv.json>     # keretek + harcértékek tagonként; exit 1 keret-túllépésnél
 ```
 
 - `step --naplo`: a meglévő naplót előbb visszajátssza (folytatás), minden lépés után kiírja. Így egy AI lépésenként
@@ -45,7 +46,9 @@ node dist-sim/sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [-
   "szituáció": "eses_magasbol",
   "környezet": {},
   "harcosok": [
-    { "id": "teszt", "oldal": 0, "pozíció": null, "karakter": "../../data/karakter/test_karakter2.json" }
+    { "id": "teszt", "oldal": 0, "pozíció": null, "karakter": "../../data/karakter/test_karakter2.json" },
+    { "id": "tőrös", "oldal": 1, "karakter": "../../data/karakter/test_karakter2.json", "njk": "átlag",
+      "módosít": { "fegyverek.0.alap": "Tőr", "tulajdonságok.erő": 1 } }
   ]
 }
 ```
@@ -56,7 +59,19 @@ node dist-sim/sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [-
 - **Automatikus státuszok** (mint az appban a `useAkadalyStatusz` / `useSérültStátusz` hook): Akadály → Fizikai, ÉP → Sérült.
   Betöltéskor felkerülnek; lépés után csak akkor alkalmazódnak újra, ha a forrás célszintje változott - így a kézi
   státusz-módosítás (pl. `beállít`) megmarad, mint az appban. A naplóban külön `változás` sor, `"ok": "auto: fizikai"`.
+- `módosít` (F4g, heterogén csapat egy sablonból): `{ "mező.útvonal": érték }` a karakter (sablon) egy-egy létező mezőjére,
+  mint a `beállít` lépés (tömbindex is: `fegyverek.0.alap`); új mezőt nem vesz fel. A validáció a módosítás után fut.
+- `njk: "átlag"`: Átlag NJK, 0 MP (md/066_02 „NJK Manőver Pontok”; a `--tiszta` után is). Nélküle a karakter saját MP-je
+  (JK, illetve Erős / Kalandozó / Őrszem NJK).
 - `oldal`: csapat-index. `pozíció`, `környezet`, `szituáció`: a sim ma még nem értelmezi (F2 / F3), csak hordozza.
+- `csapatok` (F4g): `[{ "oldal": 0, "fájl": "kalozok.csapat.json" }]` - csapatfájlok (`data/schemas/csapat.yaml`: név,
+  leírás?, kérés?, tagok: `id`, `szerep?`, `njk?`, `karakter` (teljes karakter JSON vagy útvonal)), a `harcosok` után
+  hozzáfűzve; az id-k együtt is egyediek. Ismeretlen mező = hiba. Egy csapatfájl magában is forgatókönyv (minden tag a
+  0. oldalon). A harcos `njk`: `""` / `átlag` (0 MP) / `erős` / `kalandozó` / `őrszem`; `szerep`: szabad szöveg (a
+  `jelenet`-ben is).
+- **Karakteralkotási keretek** (`engine/keret/szabalyhuseg.ts` `keretHibák`, a szerkesztő piros jelzései): KP, primer keret,
+  tulajdonság pont, tulajdonság faj-határ, képzettség max szint, CM, HM összeg, HM aszimmetria. Betöltéskor figyelmeztetés a
+  stderr-en, `--szigoru` mellett hiba; részletek: `ellenoriz`.
 
 ## Lépések
 
@@ -116,6 +131,12 @@ harci / távharc mechanika kell.
 
 A döntéseket (ki kit támad, milyen taktikával, passzol-e) a teszter hozza; a sim a szabályt és a sorrendet tartja be.
 Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `session.aktív_helyzetek`, ...).
+
+**Automatikus Közrefogás** (F4g, md/065_03_02): pozíció nincs, ezért közelítés - közrefogott, akit ebben vagy az előző
+körben 2+ különböző, harcképes ellenfél támadott közelharcban (`harc.támadók` / `előzőTámadók`; a folyó támadás támadója
+is számít). A közrefogott harcos Fegyverelőnye semleges: ha ő támad Fegyverelőnyből, és ha őt Fegyverhátrányból támadják,
+mindkettő Fegyverazonosság (eredmény: `közrefogva: true`). A kézi `Közrefogás` helyzet (a közrefogó oldalán) változatlanul
+működik. Lövés nem számít támadónak. A `jelenet` harcosonként mutatja: `közrefogva`, `támadói`.
 
 | Lépés | Mezők | Mit csinál |
 |---|---|---|
@@ -178,26 +199,30 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   véletlen (Python `ellenfel_mp_counter_dontes`). A Python közelítései helyett: követelmény = engine (a KM-döntést a Python
   feltétel adja), MP = a valódi keret (max), helyzetfüggő = a manőver táblájának legközelebbi sora (Erő-különbség, Túlerő).
   Teljes Védekezésben passz. Csak közelharc (mint a Python). A véletlen a forgatókönyv seedjéből: determinisztikus.
+- **`egyszeru`**: nincs döntés (taktika, manőver), mindig a választott célt (`taktikai_ai` célválasztás) támadja, Teljes
+  Védekezésben passz - a Python `harcszimulator.kuzdelem` megfelelője (F4e összevetés).
 - **`kulso`** (AI agent / script): stdout soronként `{ kérdés: { fajta, ki, jelenet, hiba? } }`, stdin soronként a válasz:
   - `kör` (kör elején, a kezdeményezés előtt): `{ "lépések": [ ...beállít / próba a saját harcosra ], "távharc": true? }`;
   - `támadás` (a harcos sorhelyén): egy lépés (`támadás`, `lövés`, `manőver` - `ellenMp`-vel, ha a védő is külső -, `passz`,
     `területlövés`); a manőver fázisai automatikusan futnak;
   - `ellenMp` (egy manőver ellene, ha a támadó nem adta meg): egy szám.
   Szabálytalan válasz: ugyanaz a kérdés `hiba`-val. A `jelenet` tömör nézet: kör, a sor eleje, a folyamatban lévő manőver,
-  harcosonként ÉP, TÉ / VÉ / KÉ, fegyver, fegyverhossz, támadásszám, MP, taktikák, helyzetek, státuszok, a nem tiltott
+  harcosonként ÉP, TÉ / VÉ / KÉ, fegyver, fegyverhossz, támadásszám, SP, Átütés, sebzésjelleg, SFÉ, páncélosztály, VÉ
+  regeneráció, Fájdalomtűrés szint, MP, taktikák, helyzetek, státuszok, a nem tiltott
   manőverek a követelmény-állapotukkal. Ugyanez: `node dist-sim/sim.mjs nezet <forgatókönyv> [napló]`.
 
 ## Monte Carlo (F4d)
 
 `node dist-sim/sim.mjs monte <forgatókönyv> [--n 1000] [--seed-tol 1] [--max-kor 40] [--haldoklas-kor 0] [--tiszta] [--naplo-seed S --naplo n.json]`
 
-- N automatikus harc (`auto`, mindenki `taktikai_ai`) egymást követő seedekkel (`seed-tol`, `seed-tol + 1`, ...): determinisztikus.
+- N automatikus harc (`auto`; `--strategia` `taktikai_ai` / `egyszeru`, alap: `taktikai_ai`) egymást követő seedekkel (`seed-tol`, `seed-tol + 1`, ...): determinisztikus.
 - Kimenet (stdout JSON): `győzelem` (oldalanként + `döntetlen` arány), `körök` (átlag, medián, min, max, eloszlás), harcosonként
   `túlélt` / `harcképtelen` / `haldoklik` / `halott` arány és `átlagÉpArány` (a halott 0), `döntések` (taktikák darabszáma,
-  manőverenként próba / siker / sikerArány). A stderr-en rövid, olvasható összefoglaló. `--naplo-seed`: az adott seedű futás naplója.
+  manőverenként próba / siker / sikerArány), `oldalak` (oldalanként `létszám`, `átlagTalpon`, `átlagKiesett`, `átlagÉpArány`
+  a tagokra). A stderr-en rövid, olvasható összefoglaló. `--naplo-seed`: az adott seedű futás naplója.
 - `--tiszta` (`auto` és `monte`): minden harcos seb, VÉ-csökkenés, helyzet, taktika, státusz és MP-használat nélkül indul (az
   automatikus státuszok visszakerülnek), a fegyverválasztás marad - így a karakterek döntenek, nem az elmentett állapotuk.
-- Sebesség: ~0,13 s / harc (két harcos, ~5 kör) - 1000 harc ~2 perc.
+- Sebesség: ~0,13 s / harc (két harcos, ~5 kör) - 1000 harc ~2 perc; 3 a 2 ellen ~0,3 s / harc.
 
 ## Napló-bejegyzés
 

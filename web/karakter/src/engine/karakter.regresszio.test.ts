@@ -8,7 +8,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc/harc-computed';
-import { calcKpDetails } from '../components/kp-calc';
+import { calcKpDetails } from './keret/kp-calc';
 import { calcPrimerKp } from '../components/tulajdonsagok/primerKpCalc';
 import { checkKövetelmények } from '../components/fortelyok/helpers';
 import { fortélyPróbaBónuszok } from './effekt';

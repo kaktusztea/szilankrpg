@@ -1,0 +1,24 @@
+---
+# Szilánk RPG - Csapat séma (`*.csapat.json`, a headless sim bemenete)
+# Heterogén csapat teljes karakterekkel: a sim forgatókönyve hivatkozik rá (`csapatok: [{ oldal, fájl }]`),
+# vagy magában is betölthető (minden tag a 0. oldalon). Betöltő: web/karakter/src/sim/vilag.ts `csapatHarcosok`.
+# Ellenőrzés: `node dist-sim/sim.mjs ellenoriz <csapat.json>` - karakteralkotási keretek (KP, tulajdonság pont,
+# képzettség szint, CM, HM összeg és aszimmetria, faj-határok) + a fő harcértékek tagonként.
+# AI-generálás útmutató: data/docs/sim_agent_manual.md "Csapat generálása".
+# Ismeretlen mező = hiba (elgépelés-védelem), mint a forgatókönyv lépéseinél.
+schema_version: 1
+
+név: ""                       # a csapat neve (pl. "A Fekete Sirály legénysége")
+leírás: ""                    # opcionális, szabad szöveg (összetétel, felszerelés, kontextus)
+kérés: ""                     # opcionális: a szöveges kérés, amiből a csapat készült (visszakövethetőség)
+
+tagok:                        # legalább 1 tag
+  - id: ""                    # egyedi az egész forgatókönyvben (= a sim harcos id-je); rövid, pl. "kalóz-3", "parancsnok"
+    szerep: ""                # opcionális, szabad szöveg: "kapitány", "íjász", "közlegény" (riport / agent nézet; a sim nem értelmezi)
+    njk: ""                   # opcionális: "" (JK) | átlag | erős | kalandozó | őrszem (md/066_02 "NJK Manőver Pontok":
+                              # az átlag NJK-nak 0 MP; a többinek a karakter saját MP-je). A karakter `jk` mezője ettől független.
+    karakter: {}              # teljes karakter JSON (data/schemas/karakter.yaml, schema_version 3), vagy útvonal egy
+                              # karakter JSON-ra a csapatfájlhoz képest. A betöltés a webapp validálóját futtatja
+                              # (kötelező mezők, létező fegyver / képzettség / fortély / faj); a `session` hiányzó mezői
+                              # alapértéket kapnak. Harcra kész állapot: `session.aktív_fegyver_index`, `fegyverfogás`,
+                              # `aktív_pajzs`, `aktív_páncél` a kívánt fegyverzetre állítva.

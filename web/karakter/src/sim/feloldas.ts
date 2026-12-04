@@ -8,7 +8,7 @@ import {
   próbaDobás, type PróbaDobásParam,
 } from '../engine/proba/proba-allapot';
 import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
-import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
+import { autoStátuszCélok, autoStátuszok, harcos, mezőÍr, type Világ } from './vilag';
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
 import { MANŐVER_KULCSOK, manőver, manőverFázis, manőverMegszakít, type ManőverFázisLépés, type ManőverLépés, type ManőverMegszakítLépés } from './manover';
 import { TÁVHARC_KULCSOK, lövés, területlövés, type LövésLépés, type TerületlövésLépés } from './tavharc';
@@ -321,19 +321,9 @@ function kimenet(
 // ---------------------------------------------------------------- állapot
 
 function beállít(világ: Világ, l: BeállítLépés): { világ: Világ; változás: Változás[] } {
-  const út = l.mező.split('.');
-  const h = harcos(világ, l.ki);
-  const karakter = structuredClone(h.karakter);
-  let szülő = karakter as unknown as Record<string, unknown>;
-  for (const kulcs of út.slice(0, -1)) {
-    const köv = szülő[kulcs];
-    if (!köv || typeof köv !== 'object') throw new SimHiba(`beállít: nincs ilyen mező: "${l.mező}"`);
-    szülő = köv as Record<string, unknown>;
-  }
-  const utolsó = út[út.length - 1];
-  if (!(utolsó in szülő)) throw new SimHiba(`beállít: nincs ilyen mező: "${l.mező}" (új mezőt nem vesz fel)`);
-  const előtte = szülő[utolsó];
-  szülő[utolsó] = structuredClone(l.érték);
+  const karakter = structuredClone(harcos(világ, l.ki).karakter);
+  let előtte: unknown;
+  try { előtte = mezőÍr(karakter, l.mező, l.érték); } catch (e) { throw new SimHiba(`beállít: ${(e as Error).message}`); }
   return {
     világ: { ...világ, harcosok: világ.harcosok.map(x => (x.id === l.ki ? { ...x, karakter } : x)) },
     változás: [{ harcos: l.ki, mező: l.mező, előtte, utána: l.érték }],

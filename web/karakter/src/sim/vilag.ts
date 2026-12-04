@@ -7,6 +7,7 @@ import { akadályÁllapot } from '../engine/felszereles';
 import { calcHarcComputed } from '../engine/harc/harc-computed';
 import { buildRubrikák, calcSérültFok } from '../engine/harc/ep-logic';
 import { autoStátuszSession } from '../engine/statusz';
+import { calcManőverPont } from '../engine/harc/manover-dobas-calc';
 import { SimHiba } from './kocka';
 
 /** A participant: a working copy of a karakter (its `session` is the live state) + its place in the scene. */
@@ -21,7 +22,14 @@ export interface Harcos {
   halott?: boolean;
   /** Haldoklóként stabilizálva: nem kell haldoklás-próba, de minden további seb megöli (md/061_03). */
   stabilizált?: boolean;
+  /** NJK kind (md/066_02 "NJK Manőver Pontok"): `átlag` has 0 MP; the others (and a JK) the karakter's own MP. */
+  njk?: NjkFajta;
+  /** Free text from the team file ("parancsnok", "íjász") - for reports and agents, the sim does not interpret it. */
+  szerep?: string;
 }
+
+export type NjkFajta = '' | 'átlag' | 'erős' | 'kalandozó' | 'őrszem';
+const NJK_FAJTÁK: readonly string[] = ['', 'átlag', 'erős', 'kalandozó', 'őrszem'];
 
 /** The running combat round (sim/harc.ts). */
 export interface HarcÁllapot {
@@ -38,6 +46,9 @@ export interface HarcÁllapot {
   csere: Record<string, string>;
   /** Round of the last reloading shot (nyílpuska, md/075): the next round is spent reloading. Kept across rounds. */
   újratöltés?: Record<string, number>;
+  /** Melee attackers per target in this / the previous round (automatic Közrefogás, sim/harc.ts `közrefogott`). */
+  támadók?: Record<string, string[]>;
+  előzőTámadók?: Record<string, string[]>;
   /** Who used a manőver this round (md/066_03: max 1 / round). */
   manőverHasznált?: string[];
   /** The manőver in progress (one `manőver_fázis` step per phase; nothing else may happen meanwhile). */
@@ -73,24 +84,85 @@ export interface Világ {
   harc?: HarcÁllapot;
 }
 
-/** scenario.json: a Világ, where a harcos `karakter` may also be a path (resolved by the caller, e.g. the CLI). */
-export type Forgatókönyv = Omit<Világ, 'harcosok' | 'harc'> & { harcosok: (Omit<Harcos, 'karakter'> & { karakter: Karakter | string })[] };
+/**
+ * scenario.json: a Világ, where a harcos `karakter` may also be a path (resolved by the caller, e.g. the CLI) and
+ * `módosít` changes that template per harcos: `{ "mező.útvonal": érték }` like the `beállít` step (existing fields only),
+ * e.g. `{"tulajdonságok.erő": 5, "fegyverek.0.név": "Kard, rövid"}` - so one karakter file gives a mixed team.
+ */
+export type Forgatókönyv = Omit<Világ, 'harcosok' | 'harc'> & {
+  harcosok: (Omit<Harcos, 'karakter'> & { karakter: Karakter | string; módosít?: Record<string, unknown> })[];
+};
+
+/** A team file (`*.csapat.json`, data/schemas/csapat.yaml): full karakters with their role and NJK kind. */
+export interface Csapat {
+  schema_version: 1;
+  név: string;
+  leírás?: string;
+  /** The text request the team was generated from (traceability). */
+  kérés?: string;
+  tagok: { id: string; szerep?: string; njk?: NjkFajta; karakter: Karakter | string }[];
+}
+
+const CSAPAT_KULCSOK = new Set(['schema_version', 'név', 'leírás', 'kérés', 'tagok']);
+const TAG_KULCSOK = new Set(['id', 'szerep', 'njk', 'karakter']);
+
+/** A team file's members as harcosok of `oldal` (trust boundary: AI-generated files); karakter paths relative to the file. */
+export function csapatHarcosok(út: string, oldal: number): Forgatókönyv['harcosok'] {
+  const cs = JSON.parse(readFileSync(út, 'utf-8')) as Csapat;
+  const hiba = (m: string) => new SimHiba(`csapat ${út}: ${m}`);
+  if (cs?.schema_version !== 1) throw hiba('schema_version: 1 kell');
+  const rossz = Object.keys(cs).filter(k => !CSAPAT_KULCSOK.has(k));
+  if (rossz.length) throw hiba(`ismeretlen mező: ${rossz.join(', ')}`);
+  if (typeof cs.név !== 'string' || !Array.isArray(cs.tagok) || !cs.tagok.length) throw hiba('név (szöveg) és nem üres tagok tömb kell');
+  return cs.tagok.map(t => {
+    const r = Object.keys(t ?? {}).filter(k => !TAG_KULCSOK.has(k));
+    if (r.length) throw hiba(`${t?.id}: ismeretlen mező: ${r.join(', ')}`);
+    if (typeof t.id !== 'string' || !t.id) throw hiba('tag id: nem üres szöveg kell');
+    if (t.njk !== undefined && !NJK_FAJTÁK.includes(t.njk)) throw hiba(`${t.id}: njk: ${NJK_FAJTÁK.map(x => `"${x}"`).join(' / ')}`);
+    if (t.karakter === null || (typeof t.karakter !== 'object' && typeof t.karakter !== 'string')) throw hiba(`${t.id}: karakter: objektum vagy útvonal kell`);
+    const karakter = typeof t.karakter === 'string' ? JSON.parse(readFileSync(resolve(dirname(út), t.karakter), 'utf-8')) as Karakter : t.karakter;
+    return { id: t.id, oldal, ...(t.szerep ? { szerep: t.szerep } : {}), ...(t.njk ? { njk: t.njk } : {}), karakter };
+  });
+}
+
+/** Set an existing field by a dot path (array indexes too); returns the old value. Never adds a field (typo guard). */
+export function mezőÍr(gyökér: object, mező: string, érték: unknown): unknown {
+  const út = mező.split('.');
+  let szülő = gyökér as Record<string, unknown>;
+  for (const kulcs of út.slice(0, -1)) {
+    const köv = szülő[kulcs];
+    if (!köv || typeof köv !== 'object') throw new SimHiba(`nincs ilyen mező: "${mező}"`);
+    szülő = köv as Record<string, unknown>;
+  }
+  const utolsó = út[út.length - 1];
+  if (!(utolsó in szülő)) throw new SimHiba(`nincs ilyen mező: "${mező}" (új mezőt nem vesz fel)`);
+  const előtte = szülő[utolsó];
+  szülő[utolsó] = structuredClone(érték);
+  return előtte;
+}
 
 /** Check a resolved scenario (trust boundary: files written by testers / AIs) and return its starting Világ. */
 export function kezdőVilág(f: Forgatókönyv, data: GameData): Világ {
   if (!Number.isInteger(f.seed)) throw new SimHiba('seed: egész szám kell');
   const idk = new Set<string>();
-  const harcosok = f.harcosok.map(h => {
+  const harcosok = f.harcosok.map(({ módosít, ...h }) => {
     if (!h.id || idk.has(h.id)) throw new SimHiba(`harcos id hiányzik vagy ismétlődik: "${h.id}"`);
     idk.add(h.id);
     if (typeof h.karakter === 'string') throw new SimHiba(`${h.id}: a karakter útvonal nincs feloldva (${h.karakter})`);
-    const v = validateKarakter(h.karakter);
-    if (!v.valid) throw new SimHiba(`${h.id}: érvénytelen karakter: ${v.missing.join(', ')}`);
-    const adatHiba = validateKarakterData(h.karakter, data);
-    if (adatHiba) throw new SimHiba(`${h.id}: ${adatHiba}`);
-    // The app merges the default session on load (older saves) and applies the automatic státuszok (mount effect).
+    if (h.njk !== undefined && !NJK_FAJTÁK.includes(h.njk)) throw new SimHiba(`${h.id}: njk: ${NJK_FAJTÁK.map(x => `"${x}"`).join(' / ')}`);
+    // The app merges the default session on load (older saves); the template changes come before the checks.
     const k = structuredClone(h.karakter);
-    return { ...h, karakter: autoStátuszok({ ...k, session: { ...DEFAULT_SESSION, ...k.session } }, data).karakter };
+    k.session = { ...DEFAULT_SESSION, ...k.session };
+    for (const [mező, érték] of Object.entries(módosít ?? {})) {
+      try { mezőÍr(k, mező, érték); } catch (e) { throw new SimHiba(`${h.id}: módosít: ${(e as Error).message}`); }
+    }
+    const v = validateKarakter(k);
+    if (!v.valid) throw new SimHiba(`${h.id}: érvénytelen karakter: ${v.missing.join(', ')}`);
+    const adatHiba = validateKarakterData(k, data);
+    if (adatHiba) throw new SimHiba(`${h.id}: ${adatHiba}`);
+    if (h.njk === 'átlag') k.session.manőver_pont_használt = calcManőverPont(k, data);
+    // ... and applies the automatic státuszok (mount effect).
+    return { ...h, karakter: autoStátuszok(k, data).karakter };
   });
   return { seed: f.seed, kör: f.kör ?? 0, leírás: f.leírás, szituáció: f.szituáció, környezet: f.környezet ?? {}, harcosok };
 }
@@ -101,15 +173,23 @@ export function harcos(v: Világ, id: string): Harcos {
   return h;
 }
 
-/** Scenario file → starting world; a string `karakter` is a path relative to the scenario file. */
+/**
+ * Scenario file → starting world; a string `karakter` is a path relative to the scenario file. `csapatok`:
+ * `[{ oldal, fájl }]` team files (added after `harcosok`). A team file itself is also accepted (its members on side 0).
+ */
 export function forgatókönyvFájl(út: string, data: GameData): Világ {
   const olvas = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
-  const f = olvas(út) as Forgatókönyv;
-  if (!Array.isArray(f?.harcosok)) throw new SimHiba('forgatókönyv: harcosok tömb kell');
-  return kezdőVilág({
-    ...f,
-    harcosok: f.harcosok.map(h => (typeof h.karakter === 'string' ? { ...h, karakter: olvas(resolve(dirname(út), h.karakter)) as Karakter } : h)),
-  }, data);
+  const nyers = olvas(út) as Forgatókönyv & { csapatok?: { oldal: number; fájl: string }[]; tagok?: unknown };
+  const f = nyers.tagok ? { seed: 1, kör: 0, környezet: {}, harcosok: csapatHarcosok(út, 0) } as Forgatókönyv : nyers;
+  if (f.harcosok !== undefined && !Array.isArray(f.harcosok)) throw new SimHiba('forgatókönyv: harcosok tömb kell');
+  if (nyers.csapatok !== undefined && !Array.isArray(nyers.csapatok)) throw new SimHiba('forgatókönyv: csapatok tömb kell');
+  const csapatból = (nyers.tagok ? [] : nyers.csapatok ?? []).flatMap(c => {
+    if (!Number.isInteger(c?.oldal) || typeof c?.fájl !== 'string') throw new SimHiba('csapatok: { oldal: egész, fájl: útvonal } kell');
+    return csapatHarcosok(resolve(dirname(út), c.fájl), c.oldal);
+  });
+  const harcosok = [...(f.harcosok ?? []).map(h => (typeof h.karakter === 'string' ? { ...h, karakter: olvas(resolve(dirname(út), h.karakter)) as Karakter } : h)), ...csapatból];
+  if (!harcosok.length) throw new SimHiba('forgatókönyv: harcosok és / vagy csapatok kell');
+  return kezdőVilág({ ...(nyers.tagok ? f : nyers), harcosok }, data);
 }
 
 /** Target levels of the automatic státusz sources: Akadály → Fizikai (App `useAkadalyStatusz`), ÉP → Sérült (`useSérültStátusz`). */

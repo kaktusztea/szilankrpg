@@ -1,8 +1,8 @@
-import type { GameData } from '../engine/data-loader';
-import { HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID, képzettségSzint } from '../engine/azonosito';
-import type { Karakter } from '../engine/types';
-import { evaluate, buildContext, buildArrayContext } from '../engine/reactive';
-import { harcmodorÖsszeg as calcHarcmodorÖsszeg } from '../engine/utils';
+import type { GameData } from '../data-loader';
+import { HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID, képzettségSzint } from '../azonosito';
+import type { Karakter } from '../types';
+import { evaluate, buildContext, buildArrayContext } from '../reactive';
+import { harcmodorÖsszeg as calcHarcmodorÖsszeg } from '../utils';
 
 export interface KpDetails {
   maradékKp: number;

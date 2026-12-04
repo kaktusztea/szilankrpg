@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import type { GameData } from '../engine/data-loader';
+import type { GameData } from '../data-loader';
 import { calcKpDetails, type KpDetails } from './kp-calc';
-import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 let data: GameData;
 beforeAll(() => { data = loadGameDataSync(); });

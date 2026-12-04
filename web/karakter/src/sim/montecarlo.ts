@@ -19,7 +19,7 @@ export function tisztaVilág(v: Világ, data: GameData): Világ {
   const tiszta = (k: Karakter): Karakter => ({
     ...k, session: { ...k.session, ...Object.fromEntries(HARCI_ÁLLAPOT.map(m => [m, structuredClone(DEFAULT_SESSION[m])])) },
   });
-  return kezdőVilág({ ...v, harcosok: v.harcosok.map(h => ({ id: h.id, oldal: h.oldal, karakter: tiszta(h.karakter) })) }, data);
+  return kezdőVilág({ ...v, harcosok: v.harcosok.map(h => ({ id: h.id, oldal: h.oldal, njk: h.njk, szerep: h.szerep, karakter: tiszta(h.karakter) })) }, data);
 }
 
 export interface MonteOpció extends AutoOpció {
@@ -43,6 +43,9 @@ export function monteCarlo(kezdő: Világ, data: GameData, o: MonteOpció) {
   const győzelem: Record<string, number> = {};
   const körök: number[] = [];
   const harcosok = Object.fromEntries(kezdő.harcosok.map(h => [h.id, { oldal: h.oldal, túlélt: 0, harcképtelen: 0, haldoklik: 0, halott: 0, épArány: 0 }]));
+  // Per side: members, total able at the end (sum over runs), ÉP share of the members (sum).
+  const oldalak: Record<number, { létszám: number; talpon: number; épArány: number }> = {};
+  for (const h of kezdő.harcosok) (oldalak[h.oldal] ??= { létszám: 0, talpon: 0, épArány: 0 }).létszám++;
   const taktikák: Record<string, number> = {};
   const manőverek: Record<string, { próba: number; siker: number }> = {};
 
@@ -60,6 +63,9 @@ export function monteCarlo(kezdő: Világ, data: GameData, o: MonteOpció) {
       else if (harcképtelen(h, data)) s.harcképtelen++;
       else s.túlélt++;
       s.épArány += h.halott ? 0 : épArány(h.karakter, data);
+      const o = oldalak[h.oldal];
+      if (!harcképtelen(h, data)) o.talpon++;
+      o.épArány += h.halott ? 0 : épArány(h.karakter, data);
     }
     for (const b of r.napló) {
       const l = b.lépés as { lépés: string; mező?: string; érték?: { név: string; fok?: number }[]; manőver?: string };
@@ -77,6 +83,9 @@ export function monteCarlo(kezdő: Világ, data: GameData, o: MonteOpció) {
     n: o.n, seedTól, maxKör: o.maxKör ?? 40,
     győzelem: Object.fromEntries(Object.entries(győzelem).map(([k, v]) => [k, arány(v)])),
     körök: eloszlás(körök),
+    oldalak: Object.fromEntries(Object.entries(oldalak).map(([oid, s]) => [oid, {
+      létszám: s.létszám, átlagTalpon: arány(s.talpon), átlagKiesett: kerek(s.létszám - s.talpon / o.n), átlagÉpArány: kerek(s.épArány / s.létszám / o.n),
+    }])),
     harcosok: Object.fromEntries(Object.entries(harcosok).map(([id, s]) => [id, {
       oldal: s.oldal, túlélt: arány(s.túlélt), harcképtelen: arány(s.harcképtelen), haldoklik: arány(s.haldoklik), halott: arány(s.halott),
       átlagÉpArány: arány(s.épArány),

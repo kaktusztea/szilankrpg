@@ -16,7 +16,8 @@ import { aiEllenMp, aiKörDöntés, célválasztás, jelenet, type AiEmlék } fr
  * fixed round count, md/063_01).
  */
 
-export type Irányító = 'taktikai_ai' | 'kulso';
+/** `egyszeru`: no decisions - always attacks the chosen target (like the Python `harcszimulator.kuzdelem`, for F4e). */
+export type Irányító = 'taktikai_ai' | 'egyszeru' | 'kulso';
 
 export interface AutoOpció {
   /** Controller per harcos id; missing = taktikai_ai. */
@@ -84,6 +85,7 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
   /** The defender's counter MP: by its controller (the agent gets asked). */
   function* ellenMp(l: ManőverLépés): Generator<Kérdés, number, Válasz> {
     if (l.ellenMp !== undefined) return l.ellenMp;
+    if (irányító(l.cél) === 'egyszeru') return 0;
     if (irányító(l.cél) === 'taktikai_ai') return aiEllenMp(világ, l.cél, l.manőver, l.ki, data, rnd);
     let mp = 0;
     yield* kérdez({ fajta: 'ellenMp', ki: l.cél, manőver: l.manőver, támadó: l.ki, jelenet: jelenet(világ, data) }, v => {
@@ -106,6 +108,7 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
     const távharc: string[] = [];
     for (const h of világ.harcosok) {
       if (harcképtelen(h, data)) continue;
+      if (irányító(h.id) === 'egyszeru') continue;
       if (irányító(h.id) === 'taktikai_ai') {
         const d = aiKörDöntés(világ, h.id, data, rnd, emlék);
         d.lépések.forEach(lép);
