@@ -187,6 +187,18 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   harcosonként ÉP, TÉ / VÉ / KÉ, fegyver, fegyverhossz, támadásszám, MP, taktikák, helyzetek, státuszok, a nem tiltott
   manőverek a követelmény-állapotukkal. Ugyanez: `node dist-sim/sim.mjs nezet <forgatókönyv> [napló]`.
 
+## Monte Carlo (F4d)
+
+`node dist-sim/sim.mjs monte <forgatókönyv> [--n 1000] [--seed-tol 1] [--max-kor 40] [--haldoklas-kor 0] [--tiszta] [--naplo-seed S --naplo n.json]`
+
+- N automatikus harc (`auto`, mindenki `taktikai_ai`) egymást követő seedekkel (`seed-tol`, `seed-tol + 1`, ...): determinisztikus.
+- Kimenet (stdout JSON): `győzelem` (oldalanként + `döntetlen` arány), `körök` (átlag, medián, min, max, eloszlás), harcosonként
+  `túlélt` / `harcképtelen` / `haldoklik` / `halott` arány és `átlagÉpArány` (a halott 0), `döntések` (taktikák darabszáma,
+  manőverenként próba / siker / sikerArány). A stderr-en rövid, olvasható összefoglaló. `--naplo-seed`: az adott seedű futás naplója.
+- `--tiszta` (`auto` és `monte`): minden harcos seb, VÉ-csökkenés, helyzet, taktika, státusz és MP-használat nélkül indul (az
+  automatikus státuszok visszakerülnek), a fegyverválasztás marad - így a karakterek döntenek, nem az elmentett állapotuk.
+- Sebesség: ~0,13 s / harc (két harcos, ~5 kör) - 1000 harc ~2 perc.
+
 ## Napló-bejegyzés
 
 ```json

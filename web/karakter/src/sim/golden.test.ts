@@ -6,6 +6,7 @@ import { forgatókönyvFájl, kezdőVilág } from './vilag';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
 import { autoFuttat, autoHarc } from './auto';
+import { monteCarlo, tisztaVilág } from './montecarlo';
 import { clampEHSzint } from '../engine/dice';
 import { collectCéDobásInfo, netElőnySzint } from '../engine/harc/combat-roll-info';
 import { távTámadások } from './tavharc';
@@ -262,5 +263,24 @@ describe('sim auto (F4c): taktikai_ai (a Python taktikai_ai.py portja) + külső
     expect(fajták).toContain('kör');
     expect(fajták).toContain('támadás');
     expect(r.value.kör).toBeGreaterThan(0);
+  });
+});
+
+describe('sim Monte Carlo (F4d)', () => {
+  const világ = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  it('tiszta: seb, helyzet, taktika, VÉ-csökkenés nélkül indul, a fegyverválasztás marad', () => {
+    const t = tisztaVilág(világ, data);
+    const s = t.harcosok[0].karakter.session;
+    expect([s.sebzések, s.aktív_helyzetek, s.aktív_taktikák, s.vé_csökkenés]).toEqual([[], [], [], 0]);
+    expect(s.fegyverfogás).toBe(data.testKarakter.session.fegyverfogás);
+  });
+  it('determinisztikus; az arányok összege 1', () => {
+    const o = { n: 3, seedTól: 5, maxKör: 15 };
+    const a = monteCarlo(tisztaVilág(világ, data), data, o);
+    expect(monteCarlo(tisztaVilág(világ, data), data, o)).toEqual(a);
+    expect(Object.values(a.győzelem).reduce((x, y) => x + y, 0)).toBeCloseTo(1);
+    const h = a.harcosok.a;
+    expect(h.túlélt + h.harcképtelen + h.haldoklik + h.halott).toBeCloseTo(1);
   });
 });

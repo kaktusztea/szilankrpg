@@ -124,6 +124,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
 | `strategia.ts` | `taktikai_ai` (a Python taktikai_ai.py portja: kör-döntés, célválasztás, ellen-MP) + `jelenet` / nézet az agentnek |
 | `auto.ts` | `autoHarc` (generátor: teljes harc, külső irányító kérdés-válasz), `autoFuttat` - `sim.mjs auto` |
+| `montecarlo.ts` | `monteCarlo` (N `autoFuttat` egymást követő seedekkel, statisztika), `tisztaVilág` (`--tiszta`) - `sim.mjs monte` |
 | `tavharc.ts` | `lövés`: szorzók, Lövéskitérés, Célzó dobás (CÉ + k20 vs szorzó × cella), sebzés (táv-SP) - md/07x, `engine/tavharc/` |
 | `manover.ts` | `manőver` (indítás: fázissor, követelmény, MP, helyzetfüggő) + `manőver_fázis` (M / V a közös `csapás`-sal, E: Manőver Alap + k10 vs Célszám) - md/066 |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |

@@ -50,7 +50,7 @@ const helyzetek = (k: Karakter) => k.session.aktív_helyzetek;
 const harcképes = (v: Világ, data: GameData) => v.harcosok.filter(h => !harcképtelen(h, data));
 
 /** Remaining ÉP share (1 = unhurt) from the wound boxes. */
-function épArány(k: Karakter, data: GameData): number {
+export function épArány(k: Karakter, data: GameData): number {
   const ép = harcFejlécÉrtékek(data, k).hc.épValue;
   if (ép <= 0) return 0;
   const telt = buildRubrikák(k.session.sebzések ?? [], ép).filter(r => r.típus !== '').length;

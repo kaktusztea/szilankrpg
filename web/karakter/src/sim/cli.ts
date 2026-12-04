@@ -11,6 +11,9 @@
  *                                                                   automatic fight; a `kulso` harcos: one JSON question per stdout line,
  *                                                                   one JSON answer per stdin line (sim/auto.ts); last line: the result
  *   node sim.mjs nezet   <forgatókönyv.json> [napló.json]           compact scene view for an agent (sim/strategia.ts jelenet)
+ *   node sim.mjs monte   <forgatókönyv.json> [--n 1000] [--seed-tol 1] [--max-kor 40] [--haldoklas-kor 0]
+ *                        [--naplo-seed S --naplo napló.json]          Monte Carlo: N automatic fights (taktikai_ai), statistics
+ *   --tiszta (auto, monte): every harcos starts unhurt, no situations / tactics / státuszok (sim/montecarlo.ts tisztaVilág)
  * Common: --data <repo data/ folder> (default: next to the bundle, ../../../data).
  */
 import { readFileSync, writeFileSync, existsSync } from 'fs';
@@ -21,6 +24,7 @@ import type { GameData } from '../engine/data-loader';
 import { loadGameDataSync } from './load-gamedata';
 import { autoHarc, type Irányító, type Válasz } from './auto';
 import { jelenet } from './strategia';
+import { monteCarlo, tisztaVilág } from './montecarlo';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
@@ -52,10 +56,17 @@ async function main(argv: string[]): Promise<number> {
   const stratégia = opció(args, '--strategia');
   const maxKör = opció(args, '--max-kor');
   const haldoklásKör = opció(args, '--haldoklas-kor');
+  const n = opció(args, '--n');
+  const seedTól = opció(args, '--seed-tol');
+  const naplóSeed = opció(args, '--naplo-seed');
+  const tisztaI = args.indexOf('--tiszta');
+  const tiszta = tisztaI >= 0;
+  if (tiszta) args.splice(tisztaI, 1);
   const [parancs, fkÚt, másik] = args;
   if (!parancs || !fkÚt) throw new SimHiba('használat: run | step | replay | allapot <forgatókönyv.json> ... (l. cli.ts fejléc)');
   const data = loadGameDataSync(dataRoot);
-  const kezdő = forgatókönyvFájl(fkÚt, data);
+  const betöltött = forgatókönyvFájl(fkÚt, data);
+  const kezdő = tiszta ? tisztaVilág(betöltött, data) : betöltött;
 
   switch (parancs) {
     case 'run': {
@@ -118,6 +129,22 @@ async function main(argv: string[]): Promise<number> {
       const { világ, napló, győztes, kör } = r.value;
       if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
       process.stdout.write(JSON.stringify({ eredmény: { győztes, kör, lépések: napló.length, harcosok: jelenet(világ, data).harcosok.map(h => ({ id: h.id, oldal: h.oldal, halott: h.halott, harcképtelen: h.harcképtelen, ÉP: h.ÉP })) } }) + '\n');
+      return 0;
+    }
+    case 'monte': {
+      if (stratégia && /kulso/.test(stratégia)) throw new SimHiba('monte: csak taktikai_ai (külső irányító: auto)');
+      if (naplóSeed !== undefined && !naplóÚt) throw new SimHiba('--naplo-seed mellé --naplo kell');
+      const darab = n ? Number(n) : 1000;
+      if (!Number.isInteger(darab) || darab < 1) throw new SimHiba('--n: pozitív egész');
+      const eredmény = monteCarlo(kezdő, data, {
+        n: darab, seedTól: seedTól ? Number(seedTól) : undefined,
+        maxKör: maxKör ? Number(maxKör) : undefined, haldoklásKör: haldoklásKör ? Number(haldoklásKör) : undefined,
+        futásonként: (seed, r) => { if (naplóÚt && String(seed) === naplóSeed) writeFileSync(naplóÚt, JSON.stringify(r.napló, null, 2) + '\n'); },
+      });
+      const sor = (x: Record<string, number>) => Object.entries(x).map(([k, v]) => `${k} ${(v * 100).toFixed(1)}%`).join(', ');
+      process.stderr.write(`${eredmény.n} harc - győzelem: ${sor(eredmény.győzelem)}; kör: átlag ${eredmény.körök.átlag}, medián ${eredmény.körök.medián}\n`
+        + Object.entries(eredmény.harcosok).map(([id, h]) => `  ${id} (oldal ${h.oldal}): túlélt ${(h.túlélt * 100).toFixed(1)}%, halott ${(h.halott * 100).toFixed(1)}%, átl. ÉP ${(h.átlagÉpArány * 100).toFixed(0)}%`).join('\n') + '\n');
+      ki(eredmény);
       return 0;
     }
     case 'nezet': {

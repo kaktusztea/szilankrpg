@@ -74,6 +74,7 @@ npm run sim:build          # → dist-sim/sim.mjs (önálló Node ESM, ~3 s)
 | `run <fk> <lépések.json> [--naplo n.json]` | Egy lépés-tömb lejátszása; a teljes naplót kiírja. Az első hibás lépésnél megáll (a hiba megmondja, hányadik). |
 | `step <fk> [--naplo n.json]` | Párbeszéd: stdin soronként egy JSON lépés, stdout soronként egy napló-bejegyzés (vagy `{"hiba"}`). `--naplo`-val folytatható: a meglévő naplót előbb visszajátssza. |
 | `auto <fk> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor N] [--naplo n.json]` | Teljes csata. A `kulso` harcosokról kérdez (6. fejezet). |
+| `monte <fk> [--n 1000] [--seed-tol 1] [--max-kor 40] [--tiszta] [--naplo-seed S --naplo n.json]` | Monte Carlo: N automatikus harc (beállított `taktikai_ai`), statisztika (győzelmi arány, körszám, túlélés, döntések gyakorisága). |
 | `nezet <fk> [n.json]` | Tömör jelenet-nézet (a napló végén): kör, ki következik, folyamatban lévő manőver, harcosonként a döntéshez kellő adatok. |
 | `allapot <fk> <n.json> [--lepes N] [--harcos id]` | A teljes világ (vagy egy karakter JSON-ja) N lépés után. A karakter JSON a webappba betölthető. |
 | `replay <fk> <n.json>` | Egy napló újrajátszása a mai szabályokkal; kilépési kód 1, ha más jön ki. |
@@ -252,6 +253,7 @@ A protokoll soronként egy JSON:
 - A `--naplo` fájl minden lépést és eredményt tartalmaz (kockákkal). Ebből elemezheted a harcot, vagy `replay`-jel
   ellenőrizheted, és `allapot --lepes N`-nel bármelyik pillanatot visszanézheted.
 - Ugyanez a forgatókönyv más `seed`-del más kockákat ad - egy stratégia értékeléséhez több seeden futtass.
+- `--tiszta` (`auto`, `monte`): a harcosok seb, helyzet, taktika, státusz nélkül indulnak (a mentett állapot nem számít).
 
 ---
 
