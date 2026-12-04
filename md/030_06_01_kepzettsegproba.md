@@ -12,6 +12,7 @@ A felvett képzettségeket gyakran próbára is tesszük, sokszor a komfortzón�
 - [Siker/Kudarc mértéke](#sikerkudarc-mértéke)
 - [Próba képzetlenül](#próba-képzetlenül)
 - [Összetett képzettségpróba](#összetett-képzettségpróba)
+- [Döntetlen ellenpróba](#döntetlen-ellenpróba)
 - [Összetett ellenpróba](#összetett-ellenpróba)
 - [Helyettesítés](#helyettesítés)
 - [Sérülés hatása képzettségpróbára](#sérülés-hatása-képzettségpróbára)
@@ -250,6 +251,14 @@ Tehát a próbák:
 ```
 
 Hasonló szituáció: [Mászás képzettségpróbára összetett példa](szituaciok/maszas_osszetett_pelda.md)
+
+<br />
+
+---
+
+## Döntetlen ellenpróba
+
+Ha az ellenpróbában a két fél által dobott értékek egyenlően, a végeredmény döntetlen. Ekkor egyik fél sem kerekedik felül és a KM is így meséli le a szituációt. Ha szükséges, a KM új ellenpróbát rendelhet el.
 
 <br />
 
