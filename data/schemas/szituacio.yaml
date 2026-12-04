@@ -17,6 +17,7 @@ próba:
   név: ""                      # kötelező
   képzettség: ""               # opcionális, képzettség-kulcs ("akrobatika", "harcmodor/közelharc"); hiány = tulajdonságpróba
   tulajdonság: []              # kötelező, választható tulajdonságok (Tulajdonsagok kulcsai)
+  forrás: ""                   # opcionális, md/-hez relatív út: a próba számai itt vannak, nem a szituáció md-jében (gate)
   # Nehézség-tábla: [{érték, feltétel}]. Hiány + ellenpróba hiánya = a KM adja meg (sim: `nehézség` a lépésben).
   nehézség: []                 # opcionális
   ellenpróba: {}               # opcionális, a másik fél próbája (lásd `ellenpróba` gyökér); nehézséggel együtt nem

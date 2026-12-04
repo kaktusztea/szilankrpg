@@ -4,7 +4,7 @@ import type { Karakter, Session } from '../types';
 import { buildAktívFeltételek } from '../feltetelek';
 import { getMfFok } from './mesterfegyver-calc';
 import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
-import { helyzetDef, lookupTávfegyver, taktikaDef } from '../lookup';
+import { helyzetDef, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
 import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
 import { SP_NINCS } from '../data-types';
 
@@ -63,7 +63,11 @@ export function getAktívTfDef(
 
   const alkStartIdx = k.távfegyverek.length;
   const alkEndIdx = alkStartIdx + alkalmatlan.nevek.length;
-  if (idx >= alkStartIdx && idx < alkEndIdx) return alkalmatlan.def;
+  if (idx >= alkStartIdx && idx < alkEndIdx) {
+    // md/074 Hajítás alkalmatlan fegyverrel: the weapon's own SP (primary mode) - 5; the def's SP is that -5.
+    const sp = lookupFegyver(data.fegyverek, alkalmatlan.nevek[idx - alkStartIdx])?.módok[0]?.SP;
+    return alkalmatlan.def && { ...alkalmatlan.def, SP: alkalmatlan.def.SP + (sp === undefined || sp === SP_NINCS ? 0 : sp) };
+  }
   if (idx === alkEndIdx && alkalmatlan.alkalmiTárgyDef) return alkalmatlan.alkalmiTárgyDef;
   return undefined;
 }

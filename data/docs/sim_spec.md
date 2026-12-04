@@ -107,7 +107,8 @@ egyválasztós / többválasztós tábla; a táblák az eredmény `módosítóT�
 ### Szituációk és ellenpróba (F3, md/150)
 
 Adat: `data/sources/szituaciok.yaml` (séma: `schemas/szituacio.yaml`) - az md/szituaciok gépi kivonata; az md az éles
-forrás, a gate (`gen/szituaciok.py`) a yaml nehézség- és módosító-értékeit az md-ben keresi. Ugyanez a fájl adja a
+forrás, a gate (`gen/szituaciok.py`) a yaml nehézség- és módosító-értékeit az md-ben
+(a próba `forrás` md-jében, ha van) keresi. Ugyanez a fájl adja a
 képzettség / fortély "Kapcsolódó szituációk" linkjeit (`kapcsolódik`).
 
 `szituáció`: `{ szituáció, ág?, ki, tulajdonság?, sor? | nehézség?, módosítók?, ellenfél?, darab?, + próba-opciók }`
@@ -127,8 +128,9 @@ képzettség / fortély "Kapcsolódó szituációk" linkjeit (`kapcsolódik`).
 A nagyobb összeg nyer; Biztos siker minden dobást ver, tiltott / Lehetetlen mindenkinek kikap. Döntetlen: `győztes: null` -
 a hatás is döntetlen, a KM indokolt esetben újabb ellenpróbát rendelhet el (md/030_06_01 "Döntetlen ellenpróba"; a teszter: új lépés). Összetett ellenpróba: a több megnyert kör nyer (md/030_06_01).
 
-Nincs gépi próbája (üres `próbák`, `szituáció` lépésre hiba): a csak szöveges szituációknak, és amihez F4-es
-harci / távharc mechanika kell.
+Nincs gépi próbája (üres `próbák`, `szituáció` lépésre hiba): 14 / 47 szituáció. A harciak a meglévő lépésekkel játszhatók
+le (`manőver`, `támadás`, `lövés`, `kezdeményezés`): a recept a szituáció `megjegyzés`-e (a hibaüzenet is kiírja), lejátszva:
+`szituacio-harci` golden.
 
 ### Közelharc (F2, engine_spec §44)
 

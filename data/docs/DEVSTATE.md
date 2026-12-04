@@ -102,10 +102,12 @@ vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Tesz
   ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), csatamágia (md/076).
 - [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
   már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája még a komponensben.
-- [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 32/47 szituációnak van gépi próbája. Üres `próbák`
-  (`megjegyzés`-sel): 13 harci / távharc szituáció, Víz alatt bírni, Humán tudományos ismeretek (nincs próba). A harciak
-  gépi próbája az F4 után már összerakható (manőver, lövés, Lövéskitérés, kezdeményezés lépések) - külön döntés, melyik
-  kapjon `próbák`-at. A kitöltés KM-átnézése: a módosítók iránya (dobás / célszám) és a csoportok.
+- [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 33/47 szituációnak van gépi próbája, a harci / távharc
+  szituációknak lépés-receptje (`megjegyzés`, golden: `szituacio-harci`). A kitöltés KM-átnézése: a módosítók iránya
+  (dobás / célszám) és a csoportok.
+- [ ] **Harci szituációk - motor-hiányok** (a receptek kézi pótlást írnak elő):
+  - Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: fortély nélkül nem választható (a webappban sem).
+  - Láthatatlan + Vakharc nullázás, Orvtámadás áldozatának pusztakezes VÉ-je, Precíz támadás sebzése, Pajzsrongáló / Pajzsbénító.
 - [ ] **Heterogén csapatok - maradék** (F4g, `sim_spec.md`): a Közrefogás pozíció nélküli közelítés („2+ ellenfél
   támadta”, `harc.ts közrefogott`); a beépített `taktikai_ai` célválasztása a Python-port (nincs saját közrefogó taktika -
   a külső irányító dönt); csapatharc

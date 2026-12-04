@@ -1,0 +1,10 @@
+{
+  "seed": 20261205,
+  "kör": 0,
+  "leírás": "md/150 harci szituációk receptjei (szituaciok.yaml megjegyzés): Fegyverrántás (próba, KÉ), ajtóstul, belharc be / Feszítés / ki, Precíz támadás Meglepetésből, Vakharc / Láthatatlan / Orvtámadás, harcoló tömegbe lövés, Lövéskitérés, alkalmatlan hajítások, lövész a fegyveréért nyúl.",
+  "környezet": {},
+  "harcosok": [
+    { "id": "a", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" },
+    { "id": "b", "oldal": 1, "karakter": "../../../../../data/karakter/test_karakter2.json" }
+  ]
+}

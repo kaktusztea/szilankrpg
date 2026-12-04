@@ -219,7 +219,8 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 - A szituációk listája, ágai, nehézség-táblái és módosítói: `data/tables/szituaciok.json`. Rossz `ág` / `sor` / módosítónév
   esetén a hiba felsorolja a lehetőségeket.
 - Ellenpróba döntetlen: `győztes: null` - a hatás is döntetlen; ha indokolt, kérj újabb ellenpróbát.
-- 15 szituációnak nincs gépi próbája (szöveges, vagy harci mechanika): a hiba ezt jelzi; ilyenkor a harci lépéseket használd.
+- 14 szituációnak nincs gépi próbája (szöveges, vagy harci mechanika): a hiba kiírja a `megjegyzés`-t, a harciaknál ez a recept
+  (melyik harci lépés, milyen mezőkkel). Lejátszott példák: `web/karakter/src/sim/__golden__/szituacio-harci.lepesek.json`.
 
 ### 5.4 Közelharc
 
@@ -387,7 +388,10 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 - Lovas harc döntései, csatamágia (md/076).
 - Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):
   ezek a `hatás` szövegben vannak, `beállít`-tal alkalmazhatók.
-- A „Lövész nyúl a fegyveréért” kezdeményezés-módosítói (kézzel: `kezdeményezés` `kézi` / `eh`).
+- Láthatatlan + Vakharc: a Láthatatlan bónuszait a Vakharc nem nullázza (sötétben csak a Vakharcot kapcsold be).
+- Orvtámadás: az áldozat pusztakezes VÉ-je nem automatikus (vedd le a fegyverét és a pajzsát `beállít`-tal).
+- Precíz támadás: siker után nincs sebzésdobás (`seb` lépés). Pajzsrongáló / Pajzsbénító: a Pajzs-VÉ nem csökken.
+- Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: a fortélya nélkül nem választható.
 
 Ha egy szabályt hibásnak vagy hiányosnak találsz, a naplórészlettel (forgatókönyv + lépések) jelezd: így pontosan
 reprodukálható.

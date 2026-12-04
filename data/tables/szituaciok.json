@@ -5,7 +5,7 @@
     "fájl": "szituaciok/ajtostul_tamadni.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba: fegyvertelen TÉ + Meglepetés vs fegyvertelen VÉ - közelharci támadás lépés (Meglepetés harci helyzet)."
+    "megjegyzés": "Nincs saját próba. Sim: mindkét fél puszta kézzel (beállít session.aktív_fegyver_index: -1, session.fegyverfogás: egyfegyveres, session.aktív_pajzs: false), a támadón Meglepetés (session.aktív_helyzetek), majd támadás."
   },
   {
     "id": "belharc_folyamata",
@@ -15,15 +15,32 @@
       "képzettség:harcmodor/közelharc"
     ],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba: Belharcba kerülés / Belharcból kibontakozás manőver (sim: manőver belharcba_kerülés / belharcból_kibontakozás)."
+    "megjegyzés": "Nincs saját próba. Sim: manőver belharcba_kerülés / belharcból_kibontakozás + fázisonként manőver_fázis; a Belharci helyzet automatikusan fel- és lekerül."
   },
   {
     "id": "fegyverrantas",
     "név": "Fegyverrántás",
     "fájl": "szituaciok/fegyverrantas.md",
     "kapcsolódik": [],
-    "próbák": [],
-    "megjegyzés": "Nincs próba: a Fegyverrántás harci helyzetei (md/065_03_02) és fortélya - F4."
+    "próbák": [
+      {
+        "id": "kör_közben",
+        "név": "Fegyverrántás kör közben, Akció után",
+        "forrás": "065_03_02_semleges_helyzetek.md",
+        "képzettség": "harcmodor",
+        "tulajdonság": [
+          "gyorsaság"
+        ],
+        "nehézség": [
+          {
+            "érték": 12,
+            "feltétel": "kör közben, akció után"
+          }
+        ],
+        "megjegyzés": "Harcmodor: a karakteré (sim: képzettség: harcmodor/<elem>). Fegyverméret Hátránya + Fegyverrántás fortély Előnye összevonva: sim eh. Sikertelen: puszta kézzel védekezik a kör végéig."
+      }
+    ],
+    "megjegyzés": "Kör elején: sim Fegyverrántás váratlanul / Fegyverrántás meglepetésből helyzet (session.aktív_helyzetek) + kezdeményezés. A fegyverméret Hátránya az eh mezőben megy; az eh felülírja a számolt E/H-t, ezért a fortély Előnyével összevont nettó érték kell. A kezdeményezés következményét (puszta kéz, ki támad először) a teszter alkalmazza."
   },
   {
     "id": "harci_jartassag_felmerese",
@@ -198,7 +215,7 @@
     "fájl": "szituaciok/pajzs_artalmatlanitasa.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Nincs próba: Pajzsrongáló / Pajzsbénító fegyver extra - F4."
+    "megjegyzés": "Nincs próba: Pajzsrongáló / Pajzsbénító fegyver extra. A Pajzs-VÉ csökkenését a sim nem modellezi (nincs mezője); a Pajzsbénító Blokkolt helyzete beállít-tal feltehető (session.aktív_helyzetek)."
   },
   {
     "id": "vakharc_sotetben_lathatatlanul",
@@ -209,7 +226,7 @@
       "képzettség:lopakodás_rejtőzés"
     ],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba: harci helyzetek (Orvtámadás, Láthatatlan, Vakharc) - sim: beállít session.harci_helyzetek. Érzékelhetetlenség: lopakodas_rejtozes_es_eszlelese szituáció."
+    "megjegyzés": "Nincs saját próba. Sim: harci helyzetek (beállít session.aktív_helyzetek: Orvtámadás, Láthatatlan, Vakharc) + támadás. Sötétben a láthatatlan harcolóra is csak a Vakharc kerüljön: a Láthatatlan bónuszait a sim nem nullázza. Orvtámadásnál az áldozat pusztakezes VÉ-je nem automatikus: session.aktív_fegyver_index: -1, session.fegyverfogás: egyfegyveres, session.aktív_pajzs: false, a támadás után vissza. Érzékelhetetlenség: lopakodas_rejtozes_es_eszlelese szituáció."
   },
   {
     "id": "orvtamadas_harcon_kivul",
@@ -275,7 +292,7 @@
     "fájl": "szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba: Meglepetés harci helyzet + Támadó taktika + Precíz támadás manőver (sim: manőver precíz_támadás + manőver_fázis)."
+    "megjegyzés": "Nincs saját próba. Sim: Meglepetés helyzet + Támadó taktika (fok 3) + manőver precíz_támadás + fázisonként manőver_fázis (V, E). A V fázisban nincs +5 TÉ (md/066_05). Siker után a sim nem dob sebzést: seb lépés kell."
   },
   {
     "id": "hajitas_alkalmatlan_fegyverrel",
@@ -285,7 +302,7 @@
       "képzettség:távolsági_harcmodor/hajítás"
     ],
     "próbák": [],
-    "megjegyzés": "Távharci helyzet: Hajítás alkalmatlan fegyverrel (sim: beállít session.aktív_helyzetek + lövés)."
+    "megjegyzés": "Nincs saját próba. Sim: Hajítás alkalmatlan fegyverrel helyzet (session.aktív_helyzetek) + lövés. Az aktív távfegyver (session.aktív_távfegyver_index) a saját távfegyverek utáni sorszám; a fortély nélkül nem választható. SP: a fegyver elsődleges módjának SP-je - 5 (automatikus)."
   },
   {
     "id": "hajitas_nem_dobasra_keszitett_targyakkal",
@@ -295,7 +312,7 @@
       "képzettség:távolsági_harcmodor/hajítás"
     ],
     "próbák": [],
-    "megjegyzés": "Harci helyzet: Hajítás nem dobásra készített tárgyakkal (sim: beállít session.aktív_helyzetek + lövés)."
+    "megjegyzés": "Nincs saját próba. Sim: Hajítás nem dobásra készített tárgyakkal helyzet (session.aktív_helyzetek) + lövés. Az aktív távfegyver (session.aktív_távfegyver_index) a saját távfegyverek utáni sorszám; a fortély nélkül nem választható."
   },
   {
     "id": "harcolo_tomegbe_loves__egy_konkret_celra",
@@ -303,7 +320,7 @@
     "fájl": "szituaciok/harcolo_tomegbe_loves__egy_konkret_celra.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Távharc: harcoló célpont mozgás szorzó 5x (sim: lövés `szorzók.célpont_mozgás`: 5), elvétésnél a bárki jó szituáció."
+    "megjegyzés": "Nincs saját próba. Sim: lövés szorzók.célpont_mozgás: 5 (5x). Elvétésnél új lövés a bárki jó szituáció szerint, ugyanazzal a kockával (dobások)."
   },
   {
     "id": "harcolo_tomegbe_loves__barki_jo_talalatnak",
@@ -311,7 +328,7 @@
     "fájl": "szituaciok/harcolo_tomegbe_loves__barki_jo_talalatnak.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Távharc: harcoló csoport mozgás szorzó (sim: lövés `szorzók.célpont_mozgás`: 6), Méret 0x; kit talál: k10 (a teszter dönt)."
+    "megjegyzés": "Nincs saját próba. Sim: lövés szorzók.célpont_mozgás: 6 (2x), Méret 0x (alapérték). Kit talál: k10, a teszter dobja, és az ő id-je a lövés célja."
   },
   {
     "id": "loveskiteres",
@@ -321,7 +338,7 @@
       "képzettség:akrobatika"
     ],
     "próbák": [],
-    "megjegyzés": "Távharci taktika: Lövéskitérés (sim: lövés lépés `kitérés`: a bejövő fegyver kategóriája)."
+    "megjegyzés": "Próbája a lövés lépés része (Akrobatika + Gyorsaság, célszámok: konstansok.yaml lövéskitérés). Sim: lövés kitérés: a bejövő fegyver kategóriája (nem_alkalmas_tárgyak, korlátosan_alkalmas, dobófegyverek, íjak, nyílpuskák)."
   },
   {
     "id": "loveskiteres_sikertelen",
@@ -331,7 +348,7 @@
       "képzettség:akrobatika"
     ],
     "próbák": [],
-    "megjegyzés": "Távharc: sikertelen Lövéskitérés után a célpont mozgás szorzója 3x (sim: lövés `kitérés`, automatikus)."
+    "megjegyzés": "Nincs saját próba. Sim: a lövés kitérés mezője automatikusan kezeli: sikertelen Lövéskitérés után 3x célpont mozgás szorzó, majd Célzó dobás."
   },
   {
     "id": "lovesz_nyul_fegyvereert_tamad_ra_harcos",
@@ -339,7 +356,7 @@
     "fájl": "szituaciok/lovesz_nyul_fegyvereert_tamad_ra_harcos.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Kezdeményezés: a támadó KÉ - távolság (m), a lövész KÉ dobása Hátrány-1 / -2 (fegyver mérete, KM) - F4 (kezdeményezés módosítók)."
+    "megjegyzés": "Nincs saját próba. Sim: kezdeményezés távharc: [lövész], fegyverért: [{ lövész, támadó, távolság, hátrány }]; hátrány 1: kicsi / közepes, 2: nagy lőfegyver (KM dönt)."
   },
   {
     "id": "allapot_felmeres_masik_elfszabasu",
@@ -1486,7 +1503,7 @@
       "fortély:úszás"
     ],
     "próbák": [],
-    "megjegyzés": "Nincs próba: 1 + Edzettség perc (Gyöngyhalász bónusz). Víz alatti harc: Feszítés, Leszorítás manőver (sim: manőver feszítés_leszorítás), fele idő után fulladás."
+    "megjegyzés": "Nincs próba: 1 + Edzettség perc (Gyöngyhalász: 1 + 2x Edzettség). Víz alatti harc: Feszítés, Leszorítás (sim: Belharci helyzetben manőver feszítés_leszorítás + manőver_fázis), fele idő után fulladás (a teszter számolja)."
   },
   {
     "id": "csapda_hatatalanitas_szabotalas",

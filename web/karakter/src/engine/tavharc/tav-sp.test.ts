@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
-import { calcTávSP } from './tavharc-calc';
+import { calcTávSP, getAktívTfDef, getAlkalmatlanInfo } from './tavharc-calc';
 import { type Karakter } from '../types';
 import { SP_NINCS } from '../data-types';
 
@@ -43,5 +43,24 @@ describe('calcTávSP', () => {
   it('nem sebző (SP_NINCS) és mágikus: változatlan nyers érték, bontás nélkül', () => {
     expect(calcTávSP(k(5), data, def('Bola'), 'Bola').sp).toBe(SP_NINCS);
     expect(calcTávSP(k(5), data, def('Mágiatáv I'), 'Mágiatáv I')).toEqual({ sp: 0, bónuszok: [] });
+  });
+});
+
+describe('getAktívTfDef - hajítás alkalmatlan fegyverrel / tárggyal (md/074)', () => {
+  const sp = (elem: string, eltolás = 0) => {
+    const x = { ...alap, fortélyok: [
+      { id: 'alkalmatlan_fegyver_hajítása', elem, fok: 1 }, { id: 'alkalmatlan_tárgyak_hajítása', elem: '', fok: 1 },
+    ] } as Karakter;
+    return getAktívTfDef(x, { ...x.session, aktív_távfegyver_index: x.távfegyverek.length + eltolás }, data, getAlkalmatlanInfo(x, data))?.SP;
+  };
+
+  it('a fegyver elsődleges módjának SP-je - 5', () => {
+    for (const név of ['Kard, lovag', 'Kard, hosszú']) {
+      expect(sp(név)).toBe(data.fegyverek.find(f => f.név === név)!.módok[0].SP - 5);
+    }
+  });
+  it('alkalmi tárgy és ismeretlen fegyver: -5', () => {
+    expect(sp('Kard, lovag', 1)).toBe(-5);
+    expect(sp('Nincs ilyen')).toBe(-5);
   });
 });

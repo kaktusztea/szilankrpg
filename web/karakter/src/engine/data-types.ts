@@ -559,6 +559,8 @@ export interface SzituációPróbaFél {
 export interface SzituációPróba extends SzituációPróbaFél {
   id: string;
   név: string;
+  /** md file of the numbers when not the szituáció's own (build gate only). */
+  forrás?: string;
   /** Target table; missing (and no ellenpróba) = the KM sets it. */
   nehézség?: { érték: number; feltétel: string }[];
   ellenpróba?: SzituációPróbaFél;

@@ -1,6 +1,6 @@
 """szituaciok.yaml → szituaciok.json (+ a képzettség / fortély "Kapcsolódó szituációk" mapping).
 
-Az md (md/szituaciok/*.md) az éles forrás: a gate csak azt nézi, hogy a yaml számai szerepelnek-e az md-ben.
+Az md (md/szituaciok/*.md, vagy a próba `forrás` md-je) az éles forrás: a gate csak azt nézi, hogy a yaml számai szerepelnek-e az md-ben.
 """
 
 import os
@@ -71,12 +71,20 @@ def szituacio_hibak(src=SOURCES_DIR, md_dir=MD_DIR):
             hibak.append(f"{ctx}: nem létező md fájl: '{sz['fájl']}'")
             continue
         with open(ut, encoding='utf-8') as fh:
-            md = fh.read()
+            szituacio_md = fh.read()
         pidk = [p.get('id') for p in sz['próbák']]
         if len(set(pidk)) != len(pidk): hibak.append(f"{ctx}: ismétlődő próba-id")
         validate_schema('szituacio', sz['próbák'], ctx, root_key='próba')
         for p in sz['próbák']:
             pctx = f"{ctx} próba {p['id']}"
+            md = szituacio_md
+            if p.get('forrás'):
+                ut = os.path.join(md_dir, p['forrás'])
+                if not os.path.isfile(ut):
+                    hibak.append(f"{pctx}: nem létező forrás md: '{p['forrás']}'")
+                    continue
+                with open(ut, encoding='utf-8') as fh:
+                    md = fh.read()
             hibak += _proba_hibak(pctx, p, md, kepz_ref_hiba)
             hibak += _modosito_hibak(pctx, p.get('módosítók'), md, bool(p.get('ellenpróba')))
             if p.get('nehézség') and p.get('ellenpróba'):

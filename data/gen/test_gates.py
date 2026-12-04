@@ -394,6 +394,12 @@ class SzituacioGate(unittest.TestCase):
     def test_md_ben_nem_szereplo_modosito_bukik(self):
         self.assertTrue(self._hibak(lambda d: d['koteltanc']['próbák'][0]['módosítók'][0].update(érték=-4)))
 
+    def test_proba_forras_md(self):
+        p = lambda d: d['fegyverrantas']['próbák'][0]
+        self.assertTrue(self._hibak(lambda d: p(d)['nehézség'][0].update(érték=22)))
+        self.assertTrue(self._hibak(lambda d: p(d).pop('forrás')))
+        self.assertTrue(self._hibak(lambda d: p(d).update(forrás='nincs_ilyen.md')))
+
     def test_ismeretlen_kepzettseg_es_tulajdonsag_bukik(self):
         self.assertTrue(self._hibak(lambda d: d['koteltanc']['próbák'][0].update(képzettség='nincs_ilyen')))
         self.assertTrue(self._hibak(lambda d: d['pialas']['próbák'][0].update(tulajdonság=['erőnlét'])))

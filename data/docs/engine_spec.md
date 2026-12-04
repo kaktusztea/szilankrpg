@@ -950,7 +950,8 @@ CÉ formula:
     Csak "CÉ" célú módosítók, ahol feltétel ∈ aktívFeltételek (session.aktív_helyzetek → feltétel_kulcs).
 
 Virtuális fegyverek (nem a távfegyverek[] tömben, fortélyból származtatottak):
-  - "Alkalmatlan fegyver hajítása" fortély (spec_típus: "fegyver") → per spec_elem, "🔆 Nem dobásra" def
+  - "Alkalmatlan fegyver hajítása" fortély (spec_típus: "fegyver") → per spec_elem, "🔆 Nem dobásra" def,
+    SP = a fegyver elsődleges módjának SP-je - 5 (md/074)
   - "Alkalmatlan tárgyak hajítása" fortély → "Alkalmi tárgy", "🔆 Nem dobásra" def (2.foknál Osztó=2)
 
 CM szerkesztő: a Távharc fülön (szerkesztő módban), max = tsz × arányok.max_cm_perszint
