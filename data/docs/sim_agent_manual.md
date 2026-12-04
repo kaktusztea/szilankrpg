@@ -123,6 +123,20 @@ parancsnok”):
 - Költség: képzettség szintje szerint összesen (`data/tables/kepzettseg_kp.json`: 1:3, 2:4, 3:6, 4:9, 5:13, 6:18, 7:24, 8:31,
   9:38, 10:46, 11:55 ...), fortély fokonként 6 KP (néhány fortély eltér: `fortelyok.json` `kp_perfok`; a faji / ingyenes
   fortélyok 0), HM és CM pontonként 6 KP. A tulajdonság értéke a faj keretén belül (`faj_tulajdonsag_keretek.json`).
+- **Képzettségek és fortélyok a harcon kívülre is**: a csapatot szituációkban is tesztelni fogják (md/150, `szituáció`
+  lépés), ezért minden tag kapjon a szerepéhez illő képzettségeket és nem harci fortélyokat, és a KP-keretet közel
+  teljesen költse el (az `ellenoriz` `KP` sora: elköltött / keret). A szituációk leggyakoribb próbái: Akrobatika, Észlelés,
+  Lopakodás-rejtőzés, Emberismeret, Befolyásolás, Nyomozás, Mászás, Úszás (fortély) - a teljes kapcsolat a
+  `data/tables/szituaciok.json` `kapcsolódik` mezőjében. Példa-szerepek: kalóz (Akrobatika, Mászás, Hajózás, Lopás,
+  Úszás, Csomózás), városőr (Észlelés, Nyomozás, Emberismeret, Alakzatharc, Városi jártasság, Keresés-rejtés, Éber alvó).
+  A primer képzettség a szintig, a nem primer szint + 3-ig emelhető; a nem primerek a szekunder KP-ból is fizethetők.
+- **Kiterjesztő fortélyok**: a tag képzettségeit kiterjesztő fortélyokat is vegye fel (`fortelyok.json` `kiterjeszti_normál` /
+  `kiterjeszti_erős`; pl. Észlelés: Keresés-rejtés; Nyomozás: Kihallgatás, Jogismeret, Helyismeret; Lopás: Bűvészet;
+  Befolyásolás / Emberismeret: Alkudozás, Szónoklás, Hazudozás, Megfélemlítés; Hajózás: Térképészet; Hadászat: Stratégia,
+  Hadtáp). A próba `kiterjesztések` opciója ezeket kéri (md/030_08_01): a fortély nélkül a normál kiterjesztés -3, az erős
+  nem kísérelhető meg (`tiltott`), 1. fokon 0, 2. fokon +2. A `szabad` csoportú fortélyokból szintenként egy ingyenes
+  (a szint számáig), a többi fokonként 6 KP; a harci (pl. Vezető) a primer keretbe számít. Többszörös fortélynál `elem` kell
+  (Helyismeret: terület, pl. "Erion"; Titkos szervezet: a szervezet neve; Hátas: a faj).
 - Egy harcos KP-jának zöme a harcmodor (a fegyver kategóriájáé: `konstansok.json` `fegyver_kategória_harcmodor`, pl.
   kardvívó → `harcmodor` / `kardvívás`), a HM és a harci fortélyok (Mesterfegyver a fegyverre, Merevvértviselet a fém
   páncélhoz, Pajzshasználat, Harckeret növelés, Kaszabolás...). A maradék mehet a szerephez illő képzettségekre.
