@@ -49,6 +49,8 @@ Ezt az alábbi kategóriákra bontottuk:
 - `1.` [Harcos elme](fortelyok.harci/harcos_elme.md) fortély valamelyik fokával azonos hatás
 - `2.` Teljes VÉ regeneráció: minden kör elején visszaáll a teljes `VÉ`.
 - `3.` `ÉP` is regenerálódik (pl. vámpír). Nyilván csak annyi `ÉP` után, amennyi regenerálódott.
+  - A lény minden kör elején a rá jellemző számú `ÉP` sebet regenerálja (például `2 ÉP / kör`).
+  - Előbb mindig az `ÉP` sebek gyógyulnak be. Ha már csak `FP` seb van, akkor azok gyógyulnak ugyanolyan ütemben.
 - `4.` Életerő regeneráló varázslatok, zónák. Például Nekromancia varázslat zóna, ahol az élőholtak folyamatosan regenerálódnak (`ÉP` és `VÉ`) valamilyen mértékben.
 
 ---
