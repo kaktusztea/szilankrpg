@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "szilank-sim": {
+      "command": "node",
+      "args": ["web/karakter/scripts/sim-mcp-start.mjs"]
+    }
+  }
+}

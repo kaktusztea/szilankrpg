@@ -20,6 +20,9 @@ data/
                              common.hibak_kilep (gate-kimenet + SystemExit), hivatkozas.id_hivatkozasi_hibak /
                              manover_ref_hibak; test_gates.py (gate-ek pozitív + negatív tesztje, `npm run test:gates`)
 web/karakter/                React app gyökere
+web/karakter/dist-sim/       Headless sim bundle (gitignore): sim.mjs (CLI), sim-mcp.mjs (MCP szerver) - `npm run sim:build`
+.mcp.json                    MCP szerver konfiguráció (szilank-sim → web/karakter/scripts/sim-mcp-start.mjs: Node / node_modules
+                             ellenőrzés, build, szerver; hiánynál magyarázó tartalék-szerver) - Claude Code és más MCP-kliensek
 web/karakter/refactorlog/    Refaktor naplók (ÉÉÉÉ-HH-NN.md): elvégzett műveletek, okok, csapdák
 code/                        Python scriptek (generate.markdown.py + lib/JinjaHandler.py - md fejezet-generálás)
   fegyvergenerator/          Fegyvergenerátor v2 (a json_export + validátorok a webapp build-gate része, a többi tervezői eszköz):
@@ -120,10 +123,11 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | Fájl | Felelősség |
 |------|------------|
 | `cli.ts` | CLI belépési pont (`run` / `step` / `replay` / `allapot` / `auto` / `nezet` / `monte` / `ellenoriz`), bundle: `scripts/build-sim.mjs` → `dist-sim/sim.mjs` |
+| `mcp.ts`, `mcp-main.ts` | MCP szerver (F4f): JSON-RPC kezelő SDK nélkül (`mcpKezelő`: eszközök, munkamenetek) + stdio ciklus → `dist-sim/sim-mcp.mjs`; indító: `scripts/sim-mcp-start.mjs` (repó gyökér `.mcp.json`); teszt: `mcp.test.ts` |
 | `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció (`módosít`, `njk`), csapatfájl (`csapatHarcosok`, `data/schemas/csapat.yaml`) |
 | `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
 | `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
-| `strategia.ts` | `taktikai_ai` (a Python taktikai_ai.py portja: kör-döntés, célválasztás, ellen-MP) + `jelenet` / nézet az agentnek |
+| `strategia.ts` | `taktikai_ai` (a Python taktikai_ai.py portja: kör-döntés, célválasztás, ellen-MP) + `jelenet` / nézet az agentnek + `keretJelentés` (`ellenoriz`) |
 | `auto.ts` | `autoHarc` (generátor: teljes harc, külső irányító kérdés-válasz), `autoFuttat` - `sim.mjs auto` |
 | `montecarlo.ts` | `monteCarlo` (N `autoFuttat` egymást követő seedekkel, statisztika), `tisztaVilág` (`--tiszta`) - `sim.mjs monte` |
 | `tavharc.ts` | `lövés`: szorzók, Lövéskitérés, Célzó dobás (CÉ + k20 vs szorzó × cella), sebzés (táv-SP) - md/07x, `engine/tavharc/` |

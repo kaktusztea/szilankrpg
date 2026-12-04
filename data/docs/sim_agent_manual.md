@@ -31,8 +31,13 @@ Három jellegzetes használat:
 
 ```bash
 cd web/karakter
-npm run sim:build          # → dist-sim/sim.mjs (önálló Node ESM, ~3 s)
+npm run sim:build          # → dist-sim/sim.mjs (CLI) + dist-sim/sim-mcp.mjs (MCP szerver), Node ESM, ~3 s
 ```
+
+- **MCP-n keresztül** (ha az agented MCP-kliens, pl. Claude Code a repóban): a repó gyökerében lévő `.mcp.json` felajánlja a
+  `szilank-sim` szervert (indításkor maga buildel). Ilyenkor nem kell parancssor: l. 11. fejezet.
+- **Friss clone után** előbb: `cd web/karakter && npm ci` (Node ≥ 20). Enélkül az MCP szerver helyett csak egy
+  `szilank_sim_nem_elerheto` eszköz jelenik meg, a leírásában az okkal és a teendővel.
 
 - Futtatás: `node dist-sim/sim.mjs <parancs> ...` a `web/karakter` mappából.
 - A játékadatot a repó `data/` mappájából olvassa (`--data <útvonal>` felülírja).
@@ -402,3 +407,36 @@ Adatcsere karakter JSON-nal, mindkét irányban:
 Programból (Node / TS, a CLI nélkül) ugyanez elérhető a `web/karakter/src/sim/` moduljaiból: `forgatókönyvFájl` /
 `kezdőVilág` (vilag.ts), `végrehajt`, `futtat`, `visszajátszik` (feloldas.ts), `autoHarc` (generátor: kérdés-válasz),
 `autoFuttat` (auto.ts), `jelenet` (strategia.ts).
+
+---
+
+## 11. MCP-n keresztül (eszközhívások)
+
+A `szilank-sim` MCP szerver ugyanazt tudja, mint a CLI, de eszközhívásként, és a világot munkamenetben tartja (nem kell
+naplófájlon át folytatni). Indítás: a repó gyökeréből a `.mcp.json` szerint; kézzel:
+
+```json
+{ "mcpServers": { "szilank-sim": { "command": "node", "args": ["web/karakter/scripts/sim-mcp-start.mjs"] } } }
+```
+
+(a munkakönyvtár a repó gyökere legyen; az indító buildel, majd elindítja a `dist-sim/sim-mcp.mjs`-t). Az útvonalak a
+munkakönyvtárhoz képest értendők. Ha a `tools/list`-ben csak a `szilank_sim_nem_elerheto` eszköz van, a szerver nem
+indult: a leírása megmondja, miért (hiányzó `node_modules`, régi Node, build-hiba) - szólj a felhasználónak, vagy ha
+engedélyt kapsz, futtasd a teendőt, majd kérd a szerver újraindítását.
+
+Tipikus menetek:
+
+- **Kézi lépések**: `betolt {fajl}` → `munkamenet` + `jelenet` → `lepes {munkamenet, lepes}` lépésenként (a lépések az
+  5. fejezet szerint) → `nezet` / `allapot` → `naplo_mentes`. Hibás lépésre `isError` + `{hiba}`, az állapot nem változik.
+- **Teljes csata, te irányítasz egy-két harcost**: `betolt` → `harc_indit {munkamenet, iranyitas: {"a": "kulso"}}` →
+  `{kérdés}` (fajta: `kör` / `támadás` / `ellenMp`, `jelenet`-tel, mint a 6. fejezetben) → `harc_valasz {munkamenet, valasz}`
+  → ... → `{eredmény}`. A válaszok formája a 6.1 szerint (kör: `{}` vagy `{"lépések": [...], "távharc": true}`; támadás:
+  egy lépés a kérdezett harcostól; ellenMp: szám).
+- **Statisztika**: `monte {fajl, n, tiszta: true}` (n legfeljebb 500 hívásonként; többet `seed_tol`-lal részletekben, pl.
+  1, 501, 1001...). Nagy csapatoknál (6 a 6 ellen ~1 s / harc) kisebb n-nel kezdj, mert a kliens hosszú hívásnál
+  időtúllépésbe futhat.
+- **Generált csapat ellenőrzése**: `ellenoriz {fajl: "<csapat.json>"}` (3.1).
+- **Regresszió**: `replay {fajl, naplo, tiszta?}` - ha a munkamenet `tiszta: true`-val indult, itt is add meg.
+
+A munkamenetek a szerver leállásával elvesznek: ami fontos, azt mentsd (`naplo_mentes`), és a repón kívülre.
+

@@ -26,6 +26,7 @@ node dist-sim/sim.mjs step    <forgatókönyv.json> [--naplo napló.json]    # J
 node dist-sim/sim.mjs replay  <forgatókönyv.json> <napló.json>            # exit 1, ha a mai szabály mást ad
 node dist-sim/sim.mjs allapot <forgatókönyv.json> <napló.json> [--lepes N] [--harcos id]
 node dist-sim/sim.mjs ellenoriz <csapat.json | forgatókönyv.json>     # keretek + harcértékek tagonként; exit 1 keret-túllépésnél
+node dist-sim/sim-mcp.mjs [--data <dir>]                              # MCP szerver (stdio), l. "MCP szerver (F4f)"
 ```
 
 - `step --naplo`: a meglévő naplót előbb visszajátssza (folytatás), minden lépés után kiírja. Így egy AI lépésenként
@@ -223,6 +224,38 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
 - `--tiszta` (`auto` és `monte`): minden harcos seb, VÉ-csökkenés, helyzet, taktika, státusz és MP-használat nélkül indul (az
   automatikus státuszok visszakerülnek), a fegyverválasztás marad - így a karakterek döntenek, nem az elmentett állapotuk.
 - Sebesség: ~0,13 s / harc (két harcos, ~5 kör) - 1000 harc ~2 perc; 3 a 2 ellen ~0,3 s / harc.
+
+## MCP szerver (F4f)
+
+`web/karakter/src/sim/mcp.ts` (kezelő) + `mcp-main.ts` (stdio ciklus) → `dist-sim/sim-mcp.mjs`. JSON-RPC 2.0, soronként
+egy üzenet (MCP stdio transport), SDK nélkül: `initialize` (a kliens protokollverzióját adja vissza), `ping`, `tools/list`,
+`tools/call`; értesítésre nincs válasz. A stdout-on csak JSON-RPC megy. Konfiguráció: a repó gyökerében `.mcp.json`
+(`szilank-sim`: `node web/karakter/scripts/sim-mcp-start.mjs`, munkakönyvtár: a repó gyökere - a fájl-útvonalak ehhez
+képest értendők). Az indító (függőség nélkül) ellenőrzi a Node verziót (≥ 20) és a `web/karakter/node_modules`-t, buildel
+(`build-sim.mjs`, kimenete a stderr-re), majd betölti a szervert. Ha valami hiányzik vagy a build elbukik, egy minimális
+szerver indul egyetlen `szilank_sim_nem_elerheto` eszközzel, amelynek leírása (és az `initialize` `instructions`-a) az okot
+és a teendőt adja (pl. friss clone: `cd web/karakter && npm ci`) - így az agent látja, mi a baj.
+
+| Eszköz | Argumentumok | Vissza |
+|---|---|---|
+| `betolt` | `fajl` (forgatókönyv / csapatfájl), `tiszta?` | `munkamenet` id, `figyelmeztetések` (keret-túllépés), `jelenet` |
+| `lepes` | `munkamenet`, `lepes` (egy lépés) | napló-bejegyzés |
+| `nezet` | `munkamenet` | `jelenet` |
+| `allapot` | `munkamenet`, `harcos?` | a világ / a karakter JSON |
+| `naplo_mentes` | `munkamenet`, `fajl` | `{ fájl, bejegyzések }` |
+| `harc_indit` | `munkamenet`, `iranyitas?` (`{ id: taktikai_ai \| egyszeru \| kulso }`), `max_kor?`, `haldoklas_kor?` | `{ kérdés }` (mint az `auto` `kulso` kérdése) vagy `{ eredmény }` |
+| `harc_valasz` | `munkamenet`, `valasz` | a következő `{ kérdés }` vagy `{ eredmény }` |
+| `monte` | `fajl`, `n?` (alap 100, max 500), `seed_tol?`, `tiszta?`, `iranyitas?`, `max_kor?`, `haldoklas_kor?` | mint a CLI `monte` |
+| `ellenoriz` | `fajl` | mint a CLI `ellenoriz` |
+| `replay` | `fajl`, `naplo`, `tiszta?` | `{ rendben, eltérések }` |
+
+- Munkamenet: betöltött világ + napló a szerverfolyamat memóriájában (leállással elveszik; ami kell: `naplo_mentes`).
+  A `harc_indit` a munkamenet állapotából indul, a harc lépései a munkamenet naplójához fűződnek (folytatólagos `n`);
+  futó harc alatt `lepes` nem megy.
+- Szabály- / bemenet-hiba (`SimHiba`, rossz JSON, hiányzó fájl): eszköz-eredmény `isError: true`, `{ "hiba": ... }` -
+  az agent javíthat és újrapróbálhat. Ismeretlen metódus: JSON-RPC -32601, parse hiba -32700, belső hiba -32603.
+- Teszt: `src/sim/mcp.test.ts` (a kezelő közvetlen hívásával: lifecycle, lépés, külső irányítós harc + napló-visszajátszás,
+  ellenőrzés, monte korlát).
 
 ## Napló-bejegyzés
 

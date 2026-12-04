@@ -27,12 +27,11 @@ import { createInterface } from 'readline';
 import type { GameData } from '../engine/data-loader';
 import { loadGameDataSync } from './load-gamedata';
 import { autoHarc, type Irányító, type Válasz } from './auto';
-import { jelenet } from './strategia';
+import { jelenet, keretJelentés } from './strategia';
 import { monteCarlo, tisztaVilág } from './montecarlo';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
-import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
-import { calcKpDetails } from '../engine/keret/kp-calc';
+import { keretHibák } from '../engine/keret/szabalyhuseg';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 
 const olvasJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -45,23 +44,6 @@ function opció(args: string[], név: string): string | undefined {
   if (v === undefined) throw new SimHiba(`${név}: érték hiányzik`);
   args.splice(i, 2);
   return v;
-}
-
-/** `ellenoriz`: creation limits and the main combat values per harcos (for checking generated teams). */
-function keretJelentés(világ: Világ, data: GameData) {
-  const nézetek = jelenet(világ, data).harcosok;
-  return világ.harcosok.map(h => {
-    const k = h.karakter;
-    const kp = calcKpDetails(data, k);
-    const tp = tulajdonságPontok(data, k.tulajdonságok, k.tsz);
-    const n = nézetek.find(x => x.id === h.id)!;
-    return {
-      id: h.id, oldal: h.oldal, név: k.név, tsz: k.tsz, faj: k.hátterek?.faj, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}),
-      keretek: { KP: `${kp.elköltöttKp}/${kp.elköltöttKp + kp.maradékKp}`, primer: `${kp.primerKöltés}/${kp.primerKöltés + kp.primerMaradt}`, tulajdonságPont: `${tp.elköltött}/${tp.keret}` },
-      hibák: keretHibák(data, k),
-      harc: { ÉP: n.ÉP.max, KÉ: n.KÉ, TÉ: n.TÉ, VÉ: n.VÉ, SP: n.SP, fegyver: n.fegyver, támadások: n.támadások, páncélosztály: n.páncélosztály, SFÉ: n.SFÉ, MP: n.manőverPont },
-    };
-  });
 }
 
 /** Fast-forward a world through a journal (its dice forced). Throws if the current rules disagree. */

@@ -24,6 +24,8 @@ export interface AutoOpció {
   irányítás?: Record<string, Irányító>;
   maxKör?: number;
   haldoklásKör?: number;
+  /** Journal index of the first step (a fight continuing an existing journal, e.g. an MCP session). */
+  kezdőN?: number;
 }
 
 type Jelenet = ReturnType<typeof jelenet>;
@@ -60,7 +62,7 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
   const tvNév = data.taktikak.find(t => t.id === TELJES_VÉDEKEZÉS)?.név;
 
   const lép = (l: Lépés) => {
-    const r = végrehajt(világ, l, napló.length, data);
+    const r = végrehajt(világ, l, (o.kezdőN ?? 0) + napló.length, data);
     világ = r.világ;
     napló.push(r.bejegyzés);
   };

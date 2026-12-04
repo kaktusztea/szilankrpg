@@ -10,6 +10,8 @@ import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
 import { fegyverhossz, haldoklik, harcképtelen, közrefogott } from './harc';
 import { harcos, type Harcos, type Világ } from './vilag';
+import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
+import { calcKpDetails } from '../engine/keret/kp-calc';
 import type { Lépés } from './feloldas';
 import type { ManőverLépés } from './manover';
 
@@ -275,4 +277,21 @@ function nézet(v: Világ, id: string, data: GameData) {
 /** The whole scene for an agent: round, the attack queue head, every harcos' view. */
 export function jelenet(v: Világ, data: GameData) {
   return { kör: v.kör, következő: v.harc?.sor[0] ?? null, manőver: v.harc?.manőver ?? null, harcosok: v.harcosok.map((h: Harcos) => nézet(v, h.id, data)) };
+}
+
+/** `ellenoriz`: creation limits and the main combat values per harcos (for checking generated teams). */
+export function keretJelentés(világ: Világ, data: GameData) {
+  const nézetek = jelenet(világ, data).harcosok;
+  return világ.harcosok.map(h => {
+    const k = h.karakter;
+    const kp = calcKpDetails(data, k);
+    const tp = tulajdonságPontok(data, k.tulajdonságok, k.tsz);
+    const n = nézetek.find(x => x.id === h.id)!;
+    return {
+      id: h.id, oldal: h.oldal, név: k.név, tsz: k.tsz, faj: k.hátterek?.faj, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}),
+      keretek: { KP: `${kp.elköltöttKp}/${kp.elköltöttKp + kp.maradékKp}`, primer: `${kp.primerKöltés}/${kp.primerKöltés + kp.primerMaradt}`, tulajdonságPont: `${tp.elköltött}/${tp.keret}` },
+      hibák: keretHibák(data, k),
+      harc: { ÉP: n.ÉP.max, KÉ: n.KÉ, TÉ: n.TÉ, VÉ: n.VÉ, SP: n.SP, fegyver: n.fegyver, támadások: n.támadások, páncélosztály: n.páncélosztály, SFÉ: n.SFÉ, MP: n.manőverPont },
+    };
+  });
 }
