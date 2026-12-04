@@ -10,7 +10,6 @@
 
 - **Meglepetés**: `Előny+1` erre a Támadó dobásra
 - `TÉ:+3` a **Támadó taktikából**
-- `TÉ:+5`, ami a szokásos bónusz a Manőverek Végrehajtás fázisánál
 
 ### Manőver **Ellenpróba** fázisa
 

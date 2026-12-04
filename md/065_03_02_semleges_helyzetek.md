@@ -110,7 +110,7 @@ Hátrány-2: Csatabárd méretű
 **Harcmodor képzettségpróbát** dobsz fegyverméret módosítókkal (KM dönt).
 
 ```
-Harcmodor képzettségpróba
+Harcmodor + Gyorsaság képzettségpróba
  Célszám: 12
 
 alapdobás: Tőr méretű
