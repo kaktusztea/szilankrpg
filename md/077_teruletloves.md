@@ -32,6 +32,17 @@ Minden +3-mal túldobott Célszám:
   +1 találatot kap az adott célpont
 ```
 
+### Sebzés
+
+A támadó csapat egységes íjtípust választ, minden találat ezzel sebez.
+
+```
+Sebzés találatonként =
+  + Választott íj sebzése
+  + Lövészek átlagos Erőbónusza ↓
+  + Lövészek átlagos Mesterfegyver bónusza ↓
+```
+
 ---
 
 🔗 [Távharc fegyverek](078_tavharc_fegyverek.md) →
