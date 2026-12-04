@@ -66,3 +66,35 @@ describe('sim bemenet-ellenőrzés', () => {
     expect(világ.harcosok[0].karakter.tulajdonságok.erő).toBe(data.testKarakter.tulajdonságok.erő); // input not mutated
   });
 });
+
+describe('sim szituáció / ellenpróba', () => {
+  const világ = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  const fut = (l: unknown, kényszer?: number[]) => végrehajt(világ, l as Lépés, 0, data, kényszer);
+  const hiba = (l: unknown) => () => fut(l);
+
+  it('hibás bemenet', () => {
+    expect(hiba({ lépés: 'szituáció', szituáció: 'nincs', ki: 'a' })).toThrow(SimHiba);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', sor: 0 })).toThrow(/tulajdonság kell/);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség' })).toThrow(/sor kell/);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 0, módosítók: ['kő', 'susnya'] })).toThrow(/talaj/);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'pialas', ki: 'a' })).toThrow(/ág kell/);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'pialas', ág: 'asztal_alá', ki: 'a' })).toThrow(/ellenfél kell/);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'ajtostul_tamadni', ki: 'a' })).toThrow(/nincs gépi próbája/);
+    expect(hiba({ lépés: 'szituáció', szituáció: 'koteltanc', ki: 'a', tulajdonság: 'ügyesség', sor: 0, nehézég: 3 })).toThrow(SimHiba);
+    expect(hiba({ lépés: 'ellenpróba', próbázó: { lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő' },
+      ellenfél: { lépés: 'tulajdonságpróba', ki: 'b', tulajdonság: 'erő' }, darab: 2 })).toThrow(/páratlan/);
+  });
+  it('a módosító a bázisba kerül, a táblából jön a célszám', () => {
+    const alap = fut({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 5 }, [5]).bejegyzés.eredmény as Record<string, number>;
+    const kő = fut({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 5, módosítók: ['kő'] }, [5]).bejegyzés.eredmény as Record<string, number>;
+    expect(alap.célszám).toBe(12);
+    expect(kő.bázis).toBe(alap.bázis - 3);
+  });
+  it('ellenpróba: döntetlen = győztes null (az md nem ad szabályt)', () => {
+    const l = { lépés: 'ellenpróba', próbázó: { lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő' },
+      ellenfél: { lépés: 'tulajdonságpróba', ki: 'b', tulajdonság: 'erő' } };
+    expect((fut(l, [3, 3]).bejegyzés.eredmény as { győztes: unknown }).győztes).toBeNull();
+    expect((fut(l, [4, 3]).bejegyzés.eredmény as { győztes: unknown }).győztes).toBe('próbázó');
+  });
+});

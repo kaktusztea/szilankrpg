@@ -9,6 +9,7 @@ import {
 } from '../engine/proba/proba-allapot';
 import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
 import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
+import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
 import { HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
@@ -27,6 +28,8 @@ interface PróbaLépésKözös {
   összetett?: number;
   /** Hand-set Előny/Hátrány level (-2..+2); omitted = from the sources. */
   eh?: number;
+  /** Dobásmódosító added to the roll (KM's call, or a szituáció's named modifiers). */
+  módosító?: number;
   /** Sense for an alkategóriás státusz: omitted = automatic, null = none. */
   érzék?: string | null;
   /** Toggled-on situational státusz rows (the `szituációs[].kulcs` of the result). */
@@ -63,7 +66,7 @@ export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: str
 
 export interface KörVégeLépés { lépés: 'kör_vége' }
 
-export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | BeállítLépés | KörVégeLépés | HarcLépés;
+export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | BeállítLépés | KörVégeLépés | HarcLépés;
 
 export interface Változás {
   harcos?: string;
@@ -83,13 +86,14 @@ export interface NaplóBejegyzés {
   változás: Változás[];
 }
 
-const KÖZÖS_KULCSOK = ['lépés', 'ki', 'nehézség', 'ellenpróba', 'összetett', 'eh', 'érzék', 'szituációs', 'dobások'];
+const KÖZÖS_KULCSOK = ['lépés', 'ki', 'nehézség', 'ellenpróba', 'összetett', 'eh', 'módosító', 'érzék', 'szituációs', 'dobások'];
 /** Allowed keys per step type: a typo in a tester's step must fail loudly, not be ignored. */
 const KULCSOK: Record<Lépés['lépés'], string[]> = {
   tulajdonságpróba: [...KÖZÖS_KULCSOK, 'tulajdonság', 'fortélyBónuszok'],
   képzettségpróba: [...KÖZÖS_KULCSOK, 'képzettség', 'tulajdonság', 'kiterjesztések', 'helyzetfüggő', 'helyettesítés', 'vállalás', 'fizikai'],
   beállít: ['lépés', 'ki', 'mező', 'érték'],
   kör_vége: ['lépés'],
+  ...SZITUÁCIÓ_KULCSOK,
   ...HARC_KULCSOK,
 };
 
@@ -100,18 +104,24 @@ const KULCSOK: Record<Lépés['lépés'], string[]> = {
 export function végrehajt(
   világ: Világ, lépés: Lépés, n: number, data: GameData, kényszer?: number[],
 ): { világ: Világ; bejegyzés: NaplóBejegyzés } {
-  const engedett = KULCSOK[lépés?.lépés];
-  if (!engedett) throw new SimHiba(`ismeretlen lépés: "${(lépés as { lépés?: unknown } | null)?.lépés}" (${Object.keys(KULCSOK).join(', ')})`);
-  const idegen = Object.keys(lépés).filter(k => !engedett.includes(k));
-  if (idegen.length) throw new SimHiba(`${lépés.lépés}: ismeretlen mező: ${idegen.join(', ')} (lehet: ${engedett.join(', ')})`);
+  kulcsEllenőrzés(lépés);
   const { dobások: sajátKényszer, ...naplóLépés } = lépés as Lépés & { dobások?: number[] };
   const { kocka, dobások } = lépésKocka(világ.seed, n, kényszer ?? sajátKényszer);
   let új = világ;
   let eredmény: unknown = null;
   let változás: Változás[] = [];
+  // Sub-próbák of a szituáció / ellenpróba: the same key check and logic as a plain próba step.
+  const futtatPróba = (p: PróbaLépés): PróbaEredmény => {
+    kulcsEllenőrzés(p as unknown as Lépés);
+    return (p.lépés === 'tulajdonságpróba'
+      ? tulajdonságpróba(világ, p as unknown as TulajdonságpróbaLépés, data, kocka)
+      : képzettségpróba(világ, p as unknown as KépzettségpróbaLépés, data, kocka)) as PróbaEredmény;
+  };
   switch (lépés.lépés) {
     case 'tulajdonságpróba': eredmény = tulajdonságpróba(világ, lépés, data, kocka); break;
     case 'képzettségpróba': eredmény = képzettségpróba(világ, lépés, data, kocka); break;
+    case 'szituáció': eredmény = szituáció(lépés, data, futtatPróba); break;
+    case 'ellenpróba': eredmény = ellenpróba(lépés, futtatPróba); break;
     case 'beállít': ({ világ: új, változás } = beállít(világ, lépés)); break;
     case 'kör_vége':
       // Attacks not taken are lost (md/063_01: one Akció per round); the losses stay for the next kör_eleje.
@@ -132,6 +142,14 @@ export function végrehajt(
   else if (lépés.lépés === 'kör_vége') változás = [...változás, ...különbség(világ, új)];
   ({ világ: új, változás } = autoStátuszLépés(világ, új, változás, data));
   return { világ: új, bejegyzés: { n, kör: világ.kör, lépés: naplóLépés as Lépés, dobások, eredmény, változás } };
+}
+
+/** A typo in a tester's step must fail loudly, not be ignored. */
+function kulcsEllenőrzés(lépés: Lépés) {
+  const engedett = KULCSOK[lépés?.lépés];
+  if (!engedett) throw new SimHiba(`ismeretlen lépés: "${(lépés as { lépés?: unknown } | null)?.lépés}" (${Object.keys(KULCSOK).join(', ')})`);
+  const idegen = Object.keys(lépés).filter(k => !engedett.includes(k));
+  if (idegen.length) throw new SimHiba(`${lépés.lépés}: ismeretlen mező: ${idegen.join(', ')} (lehet: ${engedett.join(', ')})`);
 }
 
 /** Changed session fields and halott / stabilizált flags of every harcos (combat steps touch several). */
@@ -177,7 +195,7 @@ function tulajdonságpróba(világ: Világ, l: TulajdonságpróbaLépés, data: 
     bónuszBe[i] = true;
   }
   const v = közösVálasztás(l, data);
-  const á = tulajdonságPróbaÁllapot(c, { ...v, bónuszBe });
+  const á = tulajdonságPróbaÁllapot(c, { ...v, bónuszBe, módosító: l.módosító });
   szituációsEllenőrzés(l, á.státuszEH.szituációs);
   érzékEllenőrzés(l, á.érzékek.opciók);
   const p = data.konstansok.próba.tulajdonság;
@@ -226,7 +244,7 @@ function képzettségpróba(világ: Világ, l: KépzettségpróbaLépés, data: 
   const vállalás = l.vállalás ?? 0;
   const á = képzettségPróbaÁllapot(c, {
     ...v, tulajdonság: l.tulajdonság as keyof Tulajdonsagok, kiterjesztések, szitMods, multiMods,
-    helyettesítés: l.helyettesítés ?? null, vállalás, fizikaiKépzetlen: l.fizikai ?? false,
+    helyettesítés: l.helyettesítés ?? null, vállalás, fizikaiKépzetlen: l.fizikai ?? false, módosító: l.módosító,
   });
   if (vállalás < 0 || vállalás > á.maxVállalás || (vállalás > 0 && v.összetettDb > 0)) {
     throw new SimHiba(`vállalás: 0..${á.maxVállalás}, összetett próbával nem`);

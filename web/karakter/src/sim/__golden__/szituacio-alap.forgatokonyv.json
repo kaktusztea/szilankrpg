@@ -1,0 +1,10 @@
+{
+  "seed": 20261205,
+  "kör": 0,
+  "leírás": "F3 golden: md/150 szituációk - nehézség-tábla (sor), csoportos dobásmódosítók, választható tulajdonság, KM-nehézség, szituációs ellenpróba (ellenfél módosítóval), összetett ellenpróba (darab), általános ellenpróba lépés, harcmodor-elem, célszám-módosító (nehézségre).",
+  "környezet": {},
+  "harcosok": [
+    { "id": "a", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" },
+    { "id": "b", "oldal": 1, "karakter": "../../../../../data/karakter/test_karakter2.json" }
+  ]
+}

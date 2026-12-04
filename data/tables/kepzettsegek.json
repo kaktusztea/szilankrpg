@@ -43,6 +43,18 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
+        "név": "Hátasról leesés",
+        "fájl": "szituaciok/hatasrol_leeses.md"
+      },
+      {
+        "név": "Lövéskitérés próba",
+        "fájl": "szituaciok/loveskiteres.md"
+      },
+      {
+        "név": "Lövéskitérés sikertelen",
+        "fájl": "szituaciok/loveskiteres_sikertelen.md"
+      },
+      {
         "név": "Elugrani lovaskocsi elől",
         "fájl": "szituaciok/elugrani_lovaskocsi_elol.md"
       },
@@ -51,24 +63,12 @@
         "fájl": "szituaciok/eses_magasbol.md"
       },
       {
-        "név": "Hátasról leesés",
-        "fájl": "szituaciok/hatasrol_leeses.md"
-      },
-      {
         "név": "Kötéltánc",
         "fájl": "szituaciok/koteltanc.md"
       },
       {
         "név": "Ugrás magasba / távolba",
         "fájl": "szituaciok/ugras_magasba_tavolba.md"
-      },
-      {
-        "név": "Lövéskitérés sikertelen",
-        "fájl": "szituaciok/loveskiteres_sikertelen.md"
-      },
-      {
-        "név": "Lövéskitérés próba",
-        "fájl": "szituaciok/loveskiteres.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -470,6 +470,10 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
+        "név": "Állat, bestia idomítása",
+        "fájl": "szituaciok/allat_bestia_idomitasa.md"
+      },
+      {
         "név": "Befolyásolás módszerei",
         "fájl": "szituaciok/befolyasolas_modszerei.md"
       },
@@ -480,10 +484,6 @@
       {
         "név": "Információszerzés valakitől",
         "fájl": "szituaciok/informacioszerzes_valakitol.md"
-      },
-      {
-        "név": "Állat, bestia idomítása",
-        "fájl": "szituaciok/allat_bestia_idomitasa.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -661,20 +661,20 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Befolyásolás módszerei",
-        "fájl": "szituaciok/befolyasolas_modszerei.md"
-      },
-      {
-        "név": "Információszerzés valakitől",
-        "fájl": "szituaciok/informacioszerzes_valakitol.md"
-      },
-      {
         "név": "Állapot felmérés: másik elfszabású",
         "fájl": "szituaciok/allapot_felmeres_masik_elfszabasu.md"
       },
       {
+        "név": "Befolyásolás módszerei",
+        "fájl": "szituaciok/befolyasolas_modszerei.md"
+      },
+      {
         "név": "Énekléssel bájolás",
         "fájl": "szituaciok/eneklessel_bajolas.md"
+      },
+      {
+        "név": "Információszerzés valakitől",
+        "fájl": "szituaciok/informacioszerzes_valakitol.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -716,12 +716,12 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Humán tudományos ismeretek",
-        "fájl": "szituaciok/human_tudomanyos_ismeretek.md"
-      },
-      {
         "név": "Ismerem ezt a nevet? Mit tudhatok róla?",
         "fájl": "szituaciok/ismerem_mit_tudhatok_rola.md"
+      },
+      {
+        "név": "Humán tudományos ismeretek",
+        "fájl": "szituaciok/human_tudomanyos_ismeretek.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -816,20 +816,8 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Érzékelés, Aktív/Passzív Észlelés",
-        "fájl": "szituaciok/erzekeles_eszleles_aktiv_passziv.md"
-      },
-      {
-        "név": "Lopakodás/rejtőzés és észlelése",
-        "fájl": "szituaciok/lopakodas_rejtozes_es_eszlelese.md"
-      },
-      {
-        "név": "Meglopni, kirabolni valakit",
-        "fájl": "szituaciok/lopas_kirablas.md"
-      },
-      {
-        "név": "Nyomok észrevétele - városban",
-        "fájl": "szituaciok/nyomok_nyomkovetes_varos.md"
+        "név": "Vakharc, sötétben, láthatatlanul",
+        "fájl": "szituaciok/vakharc_sotetben_lathatatlanul.md"
       },
       {
         "név": "Orvtámadás - harcon kívül",
@@ -840,8 +828,20 @@
         "fájl": "szituaciok/orvtamadas_harcolo_ellenfelre.md"
       },
       {
-        "név": "Vakharc, sötétben, láthatatlanul",
-        "fájl": "szituaciok/vakharc_sotetben_lathatatlanul.md"
+        "név": "Érzékelés, Aktív/Passzív Észlelés",
+        "fájl": "szituaciok/erzekeles_eszleles_aktiv_passziv.md"
+      },
+      {
+        "név": "Lopakodás/rejtőzés és észlelése",
+        "fájl": "szituaciok/lopakodas_rejtozes_es_eszlelese.md"
+      },
+      {
+        "név": "Nyomok észrevétele - városban",
+        "fájl": "szituaciok/nyomok_nyomkovetes_varos.md"
+      },
+      {
+        "név": "Meglopni, kirabolni valakit",
+        "fájl": "szituaciok/lopas_kirablas.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -1565,12 +1565,12 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Hamisítás és felismerése",
-        "fájl": "szituaciok/hamisitas_es_felismerese.md"
-      },
-      {
         "név": "Ételt készíteni",
         "fájl": "szituaciok/etelt_kesziteni.md"
+      },
+      {
+        "név": "Hamisítás és felismerése",
+        "fájl": "szituaciok/hamisitas_es_felismerese.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -1665,12 +1665,12 @@
         "fájl": "szituaciok/nyomok_nyomkovetes_varos.md"
       },
       {
-        "név": "Térkép készítése, értelmezése",
-        "fájl": "szituaciok/terkep_keszitese_ertelmezes.md"
-      },
-      {
         "név": "Csapda hatástalanítás, szabotálás",
         "fájl": "szituaciok/csapda_hatatalanitas_szabotalas.md"
+      },
+      {
+        "név": "Térkép készítése, értelmezése",
+        "fájl": "szituaciok/terkep_keszitese_ertelmezes.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -1988,12 +1988,8 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Lopakodás/rejtőzés és észlelése",
-        "fájl": "szituaciok/lopakodas_rejtozes_es_eszlelese.md"
-      },
-      {
-        "név": "Meglopni, kirabolni valakit",
-        "fájl": "szituaciok/lopas_kirablas.md"
+        "név": "Vakharc, sötétben, láthatatlanul",
+        "fájl": "szituaciok/vakharc_sotetben_lathatatlanul.md"
       },
       {
         "név": "Orvtámadás - harcon kívül",
@@ -2004,8 +2000,12 @@
         "fájl": "szituaciok/orvtamadas_harcolo_ellenfelre.md"
       },
       {
-        "név": "Vakharc, sötétben, láthatatlanul",
-        "fájl": "szituaciok/vakharc_sotetben_lathatatlanul.md"
+        "név": "Lopakodás/rejtőzés és észlelése",
+        "fájl": "szituaciok/lopakodas_rejtozes_es_eszlelese.md"
+      },
+      {
+        "név": "Meglopni, kirabolni valakit",
+        "fájl": "szituaciok/lopas_kirablas.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -2222,12 +2222,12 @@
     ],
     "kapcsolódó_szituációk": [
       {
-        "név": "Mászás képzettségpróbára összetett példa",
-        "fájl": "szituaciok/maszas_osszetett_pelda.md"
-      },
-      {
         "név": "Esés magasból",
         "fájl": "szituaciok/eses_magasbol.md"
+      },
+      {
+        "név": "Mászás képzettségpróbára összetett példa",
+        "fájl": "szituaciok/maszas_osszetett_pelda.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -2360,12 +2360,12 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Humán tudományos ismeretek",
-        "fájl": "szituaciok/human_tudomanyos_ismeretek.md"
-      },
-      {
         "név": "Rokon nyelv értelmezése",
         "fájl": "szituaciok/rokon_nyelv_ertelmezese.md"
+      },
+      {
+        "név": "Humán tudományos ismeretek",
+        "fájl": "szituaciok/human_tudomanyos_ismeretek.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},
@@ -2451,16 +2451,16 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
-        "név": "Érzékelés, Aktív/Passzív Észlelés",
-        "fájl": "szituaciok/erzekeles_eszleles_aktiv_passziv.md"
-      },
-      {
         "név": "Információszerzés valakitől",
         "fájl": "szituaciok/informacioszerzes_valakitol.md"
       },
       {
         "név": "Ismerem ezt a nevet? Mit tudhatok róla?",
         "fájl": "szituaciok/ismerem_mit_tudhatok_rola.md"
+      },
+      {
+        "név": "Érzékelés, Aktív/Passzív Észlelés",
+        "fájl": "szituaciok/erzekeles_eszleles_aktiv_passziv.md"
       },
       {
         "név": "Nyomok észrevétele - városban",
@@ -2667,16 +2667,16 @@
     "dobás_komment": [],
     "kapcsolódó_szituációk": [
       {
+        "név": "Állapot felmérés: állat szándékai",
+        "fájl": "szituaciok/allapot_felmeres_allat_szandekai.md"
+      },
+      {
         "név": "Érzékelés, Aktív/Passzív Észlelés",
         "fájl": "szituaciok/erzekeles_eszleles_aktiv_passziv.md"
       },
       {
         "név": "Nyomok észrevétele - természetben",
         "fájl": "szituaciok/nyomok_nyomkovetes_termeszet.md"
-      },
-      {
-        "név": "Állapot felmérés: állat szándékai",
-        "fájl": "szituaciok/allapot_felmeres_allat_szandekai.md"
       }
     ],
     "kapcsolódó_szituációk_elem": {},

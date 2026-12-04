@@ -768,8 +768,8 @@ harc_feloldás:
   győzelmi_vé: 3
   # md/061_04 "S4 kategóriás fájdalomtűrés": S4-be lépéskor (és utána minden sebesüléskor) képzettségpróba; kudarc → ájulás.
   s4_próba: { képzettség: "fájdalomtűrés", tulajdonság: "edzettség", nehézség: 12, kudarc_státusz: "eszmélet (3)" }
-  # md/061_03 "Haldoklás": Tulajdonságpróba (az md "5 (Átlagos)"-t ír; a Tulajdonságpróba skálán az 5 a "Nehéz"); kudarc → halál.
-  haldoklás_próba: { tulajdonság: "edzettség", nehézség: 5 }
+  # md/061_03 "Haldoklás": Edzettség Tulajdonságpróba, Átlagos (4); kudarc → halál.
+  haldoklás_próba: { tulajdonság: "edzettség", nehézség: 4 }
   # md/fortelyok.harci/elpusztithatatlan: az ÉP → FP átalakítás ekkora sebtől használható.
   elpusztíthatatlan_min_seb: 3
   # Bunyó (harcszimulacio.spec §6.6, md/061_02): ezek a fegyverek FP-t sebeznek; sebzésenként minden `fp_ép_arány`. FP 1 valós ÉP.

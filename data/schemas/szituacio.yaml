@@ -1,0 +1,31 @@
+---
+# Schema: szituaciok.yaml (md/150_szituaciok.md + md/szituaciok/*.md gépi kivonata)
+# Az md az éles forrás; a yaml ehhez igazodik (gate: a nehézség- és módosító-értékek szerepelnek az md-ben).
+# Gyökér: szituációk (lista). A `próba` és `ellenpróba` gyökér a beágyazott elemek sémája.
+
+szituációk:
+  - id: ""                     # kötelező, egyedi (= az md fájl neve kiterjesztés nélkül)
+    név: ""                    # kötelező, rövid név (a képzettség / fortély "Kapcsolódó szituációk" linkjei)
+    fájl: ""                   # kötelező, md/ könyvtárhoz relatív útvonal
+    kapcsolódik: []            # kötelező, lista: "képzettség:<id>", "képzettség:<id>/<elem>" vagy "fortély:<id>" (a régi szituacio_mapping)
+    próbák: []                 # kötelező, lista (üres: csak szöveges, vagy F4-es harci / távharc mechanika kell hozzá)
+    megjegyzés: ""             # opcionális, string
+
+# Egy próba-ág. Képzettség nélkül tulajdonságpróba.
+próba:
+  id: ""                       # kötelező, a szituáción belül egyedi (sim lépés `ág` mezője)
+  név: ""                      # kötelező
+  képzettség: ""               # opcionális, képzettség-kulcs ("akrobatika", "harcmodor/közelharc"); hiány = tulajdonságpróba
+  tulajdonság: []              # kötelező, választható tulajdonságok (Tulajdonsagok kulcsai)
+  # Nehézség-tábla: [{érték, feltétel}]. Hiány + ellenpróba hiánya = a KM adja meg (sim: `nehézség` a lépésben).
+  nehézség: []                 # opcionális
+  ellenpróba: {}               # opcionális, a másik fél próbája (lásd `ellenpróba` gyökér); nehézséggel együtt nem
+  # Dobásmódosítók: [{név, érték, csoport, nehézségre}]. Egy `csoport`-ból legfeljebb egy választható (pl. Talaj jellege).
+  # `nehézségre: true`: célszám-módosító (az md "célszám módosító"-ja), a nehézséghez adódik; ellenpróbánál nem.
+  módosítók: []                # opcionális
+  megjegyzés: ""               # opcionális
+
+ellenpróba:
+  képzettség: ""               # opcionális, hiány = tulajdonság-ellenpróba
+  tulajdonság: []              # kötelező
+  módosítók: []                # opcionális, mint a próbánál

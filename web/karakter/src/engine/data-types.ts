@@ -79,7 +79,7 @@ export interface FortelyFokSummary {
 }
 
 export interface FortelySummary {
-  /** Kapcsolódó szituációk (szituacio_mapping.yaml `fortély:<id>`). */
+  /** Kapcsolódó szituációk (szituaciok.yaml `kapcsolódik: fortély:<id>`). */
   kapcsolódó_szituációk?: { név: string; fájl: string }[];
   /** Stabil fortély-azonosító (átnevezéskor nem változik) - a hivatkozások célja (2026-10-17). */
   id: string;
@@ -440,6 +440,8 @@ export interface GameData {
   fajKeretek: Record<string, Record<string, [number, number]>>;
   /** Faj → lénykategória (1-7, md/065_03 Lények méret különbsége). */
   fajMéret: Record<string, number>;
+  /** md/150 szituációk gépi kivonata (szituaciok.yaml) - a headless sim `szituáció` lépése. */
+  szituációk: SzituációDef[];
   /** faj → {fortély név: max fok} (érzék + ajánlott fortélyok) - a `faj` követelmény-típushoz. */
   fajFortélyok: Record<string, Record<string, number>>;
   primerFortelyok: string[];
@@ -539,4 +541,34 @@ export interface TavfegyverAlap {
   idea_default: number;
   extrák: string[];
   megjegyzés: string;
+}
+
+/** Dobásmódosító of a szituáció (or with `nehézségre`: added to the target); at most one per `csoport`. */
+export interface SzituációMódosító { név: string; érték: number; csoport?: string; nehézségre?: boolean }
+
+/** One side's próba in a szituáció: no `képzettség` → tulajdonságpróba. */
+export interface SzituációPróbaFél {
+  képzettség?: string;
+  /** Selectable tulajdonságok. */
+  tulajdonság: string[];
+  módosítók?: SzituációMódosító[];
+}
+
+export interface SzituációPróba extends SzituációPróbaFél {
+  id: string;
+  név: string;
+  /** Target table; missing (and no ellenpróba) = the KM sets it. */
+  nehézség?: { érték: number; feltétel: string }[];
+  ellenpróba?: SzituációPróbaFél;
+  megjegyzés?: string;
+}
+
+/** szituaciok.yaml entry (schemas/szituacio.yaml). */
+export interface SzituációDef {
+  id: string;
+  név: string;
+  fájl: string;
+  kapcsolódik: string[];
+  próbák: SzituációPróba[];
+  megjegyzés?: string;
 }

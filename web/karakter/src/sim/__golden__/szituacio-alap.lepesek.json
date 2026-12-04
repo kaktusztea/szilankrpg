@@ -1,0 +1,14 @@
+[
+  {"lépés": "szituáció", "szituáció": "elugrani_lovaskocsi_elol", "ki": "a", "sor": 2},
+  {"lépés": "szituáció", "szituáció": "eses_magasbol", "ki": "a", "sor": 3, "tulajdonság": "edzettség", "módosítók": ["susnya", "bőrvért+"]},
+  {"lépés": "szituáció", "szituáció": "koteltanc", "ki": "b", "sor": 0, "tulajdonság": "ügyesség", "módosítók": ["erős szél", "halálos magasságban"], "eh": 1},
+  {"lépés": "szituáció", "szituáció": "terkep_keszitese_ertelmezes", "ki": "a", "nehézség": 12},
+  {"lépés": "szituáció", "szituáció": "lopakodas_rejtozes_es_eszlelese", "ki": "a", "tulajdonság": "ügyesség", "ellenfél": {"ki": "b", "módosítók": ["aktív észlelés"]}},
+  {"lépés": "szituáció", "szituáció": "pialas", "ág": "asztal_alá", "ki": "a", "ellenfél": {"ki": "b"}, "darab": 3},
+  {"lépés": "szituáció", "szituáció": "pialas", "ág": "hányás_nélkül", "ki": "b", "nehézség": 7, "módosító": -1},
+  {"lépés": "ellenpróba", "próbázó": {"lépés": "tulajdonságpróba", "ki": "a", "tulajdonság": "gyorsaság"}, "ellenfél": {"lépés": "képzettségpróba", "ki": "b", "képzettség": "akrobatika", "tulajdonság": "gyorsaság"}, "dobások": [5, 5]},
+  {"lépés": "szituáció", "szituáció": "allapot_felmeres_masik_elfszabasu", "ág": "harcmodor", "ki": "a", "képzettség": "harcmodor/kardvívás", "sor": 0},
+  {"lépés": "szituáció", "szituáció": "nyomok_nyomkovetes_varos", "ág": "észrevétel", "ki": "b", "nehézség": 12, "módosítók": ["kapkodós, időnyomás"]},
+  {"lépés": "szituáció", "szituáció": "ugras_magasba_tavolba", "ág": "távolba", "ki": "a", "tulajdonság": "ügyesség", "sor": 1, "módosítók": ["helyből ugrás", "merev páncél"]},
+  {"lépés": "szituáció", "szituáció": "lopas_kirablas", "ki": "a", "ellenfél": {"ki": "b", "tulajdonság": "intelligencia", "módosítók": ["aktív észlelés"]}}
+]

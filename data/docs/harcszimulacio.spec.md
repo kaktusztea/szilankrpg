@@ -754,7 +754,7 @@ sebzés_alkalmazása(védő, sp, típus):     # típus: S | V | Z | FP
 - `Elpusztíthatatlan` fortély: 1.fok → 1 ÉP, 2.fok → 2 ÉP fordítható FP-vé sebesüléskor
 
 **Haldoklás**: `ÉP == 0` → `Sérült (3) - Haldoklás` státusz, harcképtelen. 2 percenként
-`Edzettség` tulajdonságpróba `Átlagos (5)` ellen; kudarc → halál. Stabilizálás:
+`Edzettség` tulajdonságpróba `Átlagos (4)` ellen; kudarc → halál. Stabilizálás:
 `Sebgyógyítás`/`Gyógyítás` képzettségpróba `9` ellen. Stabilizált karaktert bármely
 további sebzés azonnal megöl.
 

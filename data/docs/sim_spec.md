@@ -68,6 +68,7 @@ Közös próba-mezők (Tulajdonság- és Képzettségpróba):
 | `nehézség` | célszám; `-1` = rejtett (csak az összeg) - VAGY `ellenpróba: true` (pontosan az egyik kell) |
 | `összetett` | Összetett próba másodlagos dobásainak száma (0-`összetett_max_másodlagos`; ellenpróbával nem) |
 | `eh` | kézi Előny/Hátrány szint (-2..+2); elhagyva a forrásokból |
+| `módosító` | dobásmódosító (KM döntése), a bázishoz adódik (Lehetetlen / Biztos siker is ezzel számol) |
 | `érzék` | alkategóriás státuszhoz (Érzékvesztés): elhagyva automatikus (az első érintett), `null` = egyik sem |
 | `szituációs` | bekapcsolt helyzetfüggő státusz-sorok kulcsai (az eredmény `szituációs[].kulcs`-ából) |
 | `dobások` | kötelező kockaértékek dobás-sorrendben (E/H-nál minden kocka külön; a többit a seed dobja) |
@@ -85,6 +86,32 @@ egyválasztós / többválasztós tábla; a táblák az eredmény `módosítóT�
 
 `kör_vége`: kör számláló +1; a le nem adott támadások elvesznek (eredmény: `kimaradtTámadások`).
 
+### Szituációk és ellenpróba (F3, md/150)
+
+Adat: `data/sources/szituaciok.yaml` (séma: `schemas/szituacio.yaml`) - az md/szituaciok gépi kivonata; az md az éles
+forrás, a gate (`gen/szituaciok.py`) a yaml nehézség- és módosító-értékeit az md-ben keresi. Ugyanez a fájl adja a
+képzettség / fortély "Kapcsolódó szituációk" linkjeit (`kapcsolódik`).
+
+`szituáció`: `{ szituáció, ág?, ki, tulajdonság?, sor? | nehézség?, módosítók?, ellenfél?, darab?, + próba-opciók }`
+- `ág`: a szituáció próba-ágának id-je (egy ágnál elhagyható); `tulajdonság`: ha az ág többet kínál; `képzettség`: ha az ág
+  csak az alapot adja ("harcmodor" → `harcmodor/kardvívás`), az elem.
+- `sor`: a nehézség-tábla sorindexe; tábla nélküli ágnál `nehézség` (a KM adja).
+- `módosítók`: az ág nevesített dobásmódosítói (egy `csoport`-ból egy), összegük a próba `módosító`-ja; a `nehézségre`
+  jelölésűek (az md célszám-módosítói) a nehézséghez adódnak (az eredmény `nehézség.érték`-e a tábla-érték marad).
+- Ellenpróbás ágnál `ellenfél: { ki, tulajdonság?, módosítók?, + próba-opciók }`, `darab`: összetett ellenpróba (páratlan, 1-9).
+- Próba-opciók (mindkét félnél): `eh`, `érzék`, `szituációs`, `összetett`, `kiterjesztések`, `helyzetfüggő`, `helyettesítés`,
+  `vállalás`, `fizikai`, `fortélyBónuszok`, `módosító` - a próba-lépés ellenőrzésével.
+- Eredmény: `szituáció`, `ág`, `nehézség` (`{érték, feltétel}`) / ellenpróbánál `módosítók: {próbázó, ellenfél}` + a próba
+  eredménye, ill. az ellenpróba eredménye.
+
+`ellenpróba`: `{ próbázó, ellenfél, darab? }` - két próba-lépés (`tulajdonságpróba` / `képzettségpróba`, `nehézség` /
+`ellenpróba` / `dobások` nélkül). Eredmény: `{ próbázó, ellenfél, győztes }`, `darab > 1`-nél `{ körök, győztes }`.
+A nagyobb összeg nyer; Biztos siker minden dobást ver, tiltott / Lehetetlen mindenkinek kikap. Döntetlen: `győztes: null`
+(az md nem ad szabályt - a KM dönt). Összetett ellenpróba: a több megnyert kör nyer (md/030_06_01).
+
+Nincs gépi próbája (üres `próbák`, `szituáció` lépésre hiba): a csak szöveges szituációknak, és amihez F4-es
+harci / távharc mechanika kell.
+
 ### Közelharc (F2, engine_spec §44)
 
 A döntéseket (ki kit támad, milyen taktikával, passzol-e) a teszter hozza; a sim a szabályt és a sorrendet tartja be.
@@ -97,7 +124,7 @@ Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `ses
 | `támadás` | `ki`, `cél`, `mód?` (index), `eh?`, `sebzésEh?`, `kézi?`, `sebzésKézi?`, `elpusztíthatatlan?` (a célon, alap: igen), `dobások?` | TÉ dobás → a cél aktuális VÉ-je ellen; elhibázva VÉ csökkentés a célon; találatnál Sebzésdobás, SFÉ, ÉP, VÉ -3, S4 próba, haldoklás / halál, Kaszabolás bónusz támadás |
 | `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?` (a viselt páncél SFÉ-je levonódik), `elpusztíthatatlan?`, `dobások?` | kézi seb (vérzés, zuhanás, égés, mágia): mint a találat sebe (ÉP, S4 próba, haldoklás), VÉ -3 nélkül |
 | `passz` | `ki` | a soron következő támadását kihagyja (Kaszabolás bónuszt is) |
-| `haldoklás_próba` | `ki`, `dobások?` | Edzettség vs 5; kudarc → halott |
+| `haldoklás_próba` | `ki`, `dobások?` | Edzettség vs 4 (Átlagos); kudarc → halott |
 | `stabilizál` | `ki` | a haldokló stabilizált (a Kirurgia próbát a teszter dobja `képzettségpróba`-val) |
 | `győzelmi_szabály` | `ki` | +3 VÉ vissza (a „hasonló tudású / erősebb" ellenfelet a teszter ítéli meg) |
 

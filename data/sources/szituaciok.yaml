@@ -1,0 +1,759 @@
+# Szituációk (md/150_szituaciok.md) gépi kivonata - az md az éles forrás. Séma: schemas/szituacio.yaml
+
+szituációk:
+  - id: "ajtostul_tamadni"
+    név: "Ajtóstul nekirontani a túloldalról benyitó ellenfélnek"
+    fájl: "szituaciok/ajtostul_tamadni.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Nincs saját próba: fegyvertelen TÉ + Meglepetés vs fegyvertelen VÉ - közelharci támadás lépés (Meglepetés harci helyzet)."
+
+  - id: "belharc_folyamata"
+    név: "Belharc folyamata"
+    fájl: "szituaciok/belharc_folyamata.md"
+    kapcsolódik: ["képzettség:harcmodor/közelharc"]
+    próbák: []
+    megjegyzés: "Nincs saját próba: Belharcba kerülés / Belharcból kibontakozás manőver - F4."
+
+  - id: "fegyverrantas"
+    név: "Fegyverrántás"
+    fájl: "szituaciok/fegyverrantas.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Nincs próba: a Fegyverrántás harci helyzetei (md/065_03_02) és fortélya - F4."
+
+  - id: "harci_jartassag_felmerese"
+    név: "Harci jártasság felmérése"
+    fájl: "szituaciok/harci_jartassag_felmerese.md"
+    kapcsolódik: ["képzettség:harcmodor"]
+    próbák:
+      - id: "felmérés"
+        név: "Harci jártasság felmérése"
+        képzettség: "harcmodor"
+        tulajdonság: ["érzékenység"]
+        nehézség:
+          - { érték: 9, feltétel: "jobb / gyengébb nálam?" }
+          - { érték: 9, feltétel: "sebesült az ellenfél?" }
+          - { érték: 12, feltétel: "ki a gyenge láncszem?" }
+          - { érték: 12, feltétel: "mennyire képzett az ellenfél?" }
+          - { érték: 12, feltétel: "mesterfegyver fortély a kezében tartott fegyverre?" }
+          - { érték: 15, feltétel: "harci fortélyok felmérése" }
+        módosítók:
+          - { név: "harc előtt", érték: -6, csoport: "harc ideje" }
+          - { név: "1 kör harc után", érték: -3, csoport: "harc ideje" }
+          - { név: "2 kör harc után", érték: 0, csoport: "harc ideje" }
+        megjegyzés: "Harcmodor: a karakteré (sim: képzettség: harcmodor/<elem>)."
+
+  - id: "hatasrol_leeses"
+    név: "Hátasról leesés"
+    fájl: "szituaciok/hatasrol_leeses.md"
+    kapcsolódik: ["képzettség:akrobatika", "képzettség:lovaglás"]
+    próbák:
+      - id: "fennmaradás"
+        név: "Sebesülés után fennmaradni"
+        képzettség: "lovaglás"
+        tulajdonság: ["önuralom"]
+        nehézség:   # a kapott seb (ÉP)
+          - { érték: 9, feltétel: "6-10 ÉP" }
+          - { érték: 12, feltétel: "11-15 ÉP" }
+          - { érték: 15, feltétel: "15+ ÉP" }
+        megjegyzés: "Sikertelen: leesik, jön a leesés ág."
+      - id: "leesés"
+        név: "Leestél hátasról"
+        képzettség: "akrobatika"
+        tulajdonság: ["ügyesség"]
+        nehézség:   # a hátas mozgása
+          - { érték: 9, feltétel: "áll, lassú" }
+          - { érték: 15, feltétel: "üget" }
+          - { érték: 18, feltétel: "vágtázik" }
+        módosítók:
+          - { név: "kő", érték: -3, csoport: "talaj" }
+          - { név: "susnya", érték: 3, csoport: "talaj" }
+          - { név: "hó/széna", érték: 6, csoport: "talaj" }
+          - { név: "bőrvért+", érték: -3, csoport: "páncél" }
+          - { név: "merevvértek", érték: -6, csoport: "páncél" }
+        megjegyzés: "Légi hátasról: MAX(ez, Esés magasból nehézsége) - sim: a nagyobb ág / sor. Sebződés (rontott: k20+0/5/15 SP, sikeres: k20-10 SP): seb lépés."
+
+  - id: "ki_mozdul_elsonek"
+    név: "Ki mozdul elsőnek?"
+    fájl: "szituaciok/ki_mozdul_elsonek.md"
+    kapcsolódik: []
+    próbák:
+      - id: "nem_harci"
+        név: "Nem harci cselekedet"
+        tulajdonság: ["gyorsaság"]
+        ellenpróba:
+          tulajdonság: ["gyorsaság"]
+        megjegyzés: "Sprint fortély bónusz, közelebb a célhoz: helyzetfüggő bónusz (érték nélkül, sim: módosító). Harci cselekedet: kezdeményezés lépés."
+
+  - id: "pajzs_artalmatlanitasa"
+    név: "Pajzs ártalmatlanítása"
+    fájl: "szituaciok/pajzs_artalmatlanitasa.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Nincs próba: Pajzsrongáló / Pajzsbénító fegyver extra - F4."
+
+  - id: "vakharc_sotetben_lathatatlanul"
+    név: "Vakharc, sötétben, láthatatlanul"
+    fájl: "szituaciok/vakharc_sotetben_lathatatlanul.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:lopakodás_rejtőzés"]
+    próbák: []
+    megjegyzés: "Nincs saját próba: harci helyzetek (Orvtámadás, Láthatatlan, Vakharc) - sim: beállít session.harci_helyzetek. Érzékelhetetlenség: lopakodas_rejtozes_es_eszlelese szituáció."
+
+  - id: "orvtamadas_harcon_kivul"
+    név: "Orvtámadás - harcon kívül"
+    fájl: "szituaciok/orvtamadas_harcon_kivul.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:lopakodás_rejtőzés"]
+    próbák:
+      - id: "lopakodás"
+        név: "Lopakodás a célpont mögé"
+        képzettség: "lopakodás_rejtőzés"
+        tulajdonság: ["ügyesség"]
+        ellenpróba:
+          képzettség: "észlelés"
+          tulajdonság: ["érzékenység"]
+        megjegyzés: "Az md szerint az ellenfél passzívan észlel (+0). A lopakodás módosítói a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő, pl. Távolság: testközelbe -9). Siker: Orvtámadás harci helyzet; testközelben sikertelen: Hátulról támadás. Összetett ellenpróba: KM (sim: darab)."
+
+  - id: "orvtamadas_harcolo_ellenfelre"
+    név: "Orvtámadás - harcoló ellenfélre"
+    fájl: "szituaciok/orvtamadas_harcolo_ellenfelre.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:lopakodás_rejtőzés"]
+    próbák:
+      - id: "lopakodás"
+        név: "Lopakodás harcoló célpont mögé"
+        képzettség: "lopakodás_rejtőzés"
+        tulajdonság: ["ügyesség"]
+        ellenpróba:
+          képzettség: "észlelés"
+          tulajdonság: ["érzékenység"]
+          módosítók:
+            - { név: "aktív észlelés", érték: 3 }
+        megjegyzés: "Előfeltétel: társ sikeres Terelés manővere (F4). A lopakodás módosítói (hangzavar +3, látótéren kívül +6, testközelbe -9) a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő); az md szerint az ellenfél aktívan észlel. Siker: Orvtámadás harci helyzet. Mögékerülés után nincs Orvtámadás, Körkörös harc ellen harc közben sem."
+
+  - id: "meglepetesbol_pontra_tamadas_max_te_taktikaval"
+    név: "Precíz támadás, Meglepetésből, max TÉ taktikával"
+    fájl: "szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Nincs saját próba: Meglepetés harci helyzet + Támadó taktika + Precíz támadás manőver - F4 (manőver)."
+
+  - id: "hajitas_alkalmatlan_fegyverrel"
+    név: "Hajítás alkalmatlan fegyverrel"
+    fájl: "szituaciok/hajitas_alkalmatlan_fegyverrel.md"
+    kapcsolódik: ["képzettség:távolsági_harcmodor/hajítás"]
+    próbák: []
+    megjegyzés: "Távharci helyzet: Hajítás alkalmatlan fegyverrel - F4 (távharc)."
+
+  - id: "hajitas_nem_dobasra_keszitett_targyakkal"
+    név: "Hajítás nem dobásra készített tárgyakkal"
+    fájl: "szituaciok/hajitas_nem_dobasra_keszitett_targyakkal.md"
+    kapcsolódik: ["képzettség:távolsági_harcmodor/hajítás"]
+    próbák: []
+    megjegyzés: "Harci helyzet: Hajítás nem dobásra készített tárgyakkal - F4 (távharc)."
+
+  - id: "harcolo_tomegbe_loves__egy_konkret_celra"
+    név: "Harcoló tömegbe lövés - egy konkrét célra"
+    fájl: "szituaciok/harcolo_tomegbe_loves__egy_konkret_celra.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Távharc: harcoló célpont VÉ szorzó +5x, elvétésnél a bárki jó szituáció - F4 (távharc)."
+
+  - id: "harcolo_tomegbe_loves__barki_jo_talalatnak"
+    név: "Harcoló tömegbe lövés - bárki jó találatnak"
+    fájl: "szituaciok/harcolo_tomegbe_loves__barki_jo_talalatnak.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Távharc: Mozgás szorzó 1x, Méret 0x, kit talál: k10 - F4 (távharc)."
+
+  - id: "loveskiteres"
+    név: "Lövéskitérés próba"
+    fájl: "szituaciok/loveskiteres.md"
+    kapcsolódik: ["képzettség:akrobatika"]
+    próbák: []
+    megjegyzés: "Távharci taktika: Lövéskitérés - F4 (távharc)."
+
+  - id: "loveskiteres_sikertelen"
+    név: "Lövéskitérés sikertelen"
+    fájl: "szituaciok/loveskiteres_sikertelen.md"
+    kapcsolódik: ["képzettség:akrobatika"]
+    próbák: []
+    megjegyzés: "Távharc: sikertelen Lövéskitérés után célpont VÉ szorzó +3x - F4 (távharc)."
+
+  - id: "lovesz_nyul_fegyvereert_tamad_ra_harcos"
+    név: "Lövész nyúl a fegyveréért, támad rá egy harcos"
+    fájl: "szituaciok/lovesz_nyul_fegyvereert_tamad_ra_harcos.md"
+    kapcsolódik: []
+    próbák: []
+    megjegyzés: "Kezdeményezés: a támadó KÉ - távolság (m), a lövész KÉ dobása Hátrány-1 / -2 (fegyver mérete, KM) - F4 (kezdeményezés módosítók)."
+
+  - id: "allapot_felmeres_masik_elfszabasu"
+    név: "Állapot felmérés: másik elfszabású"
+    fájl: "szituaciok/allapot_felmeres_masik_elfszabasu.md"
+    kapcsolódik: ["képzettség:emberismeret", "képzettség:harcmodor"]
+    próbák:
+      - id: "emberismeret"
+        név: "Állapot felmérése (Emberismeret)"
+        képzettség: "emberismeret"
+        tulajdonság: ["intelligencia"]
+        nehézség:
+          - { érték: 9, feltétel: "alap" }
+      - id: "harcmodor"
+        név: "Harci helyzet felmérése (legmagasabb Harcmodor)"
+        képzettség: "harcmodor"
+        tulajdonság: ["intelligencia"]
+        nehézség:
+          - { érték: 9, feltétel: "alap" }
+        megjegyzés: "A karakter legmagasabb harcmodora (sim: képzettség: harcmodor/<elem>)."
+
+  - id: "allapot_felmeres_allat_szandekai"
+    név: "Állapot felmérés: állat szándékai"
+    fájl: "szituaciok/allapot_felmeres_allat_szandekai.md"
+    kapcsolódik: ["képzettség:természetjárás"]
+    próbák:
+      - id: "állat"
+        név: "Állat szándékainak felmérése"
+        képzettség: "természetjárás"
+        tulajdonság: ["intelligencia"]
+        nehézség:
+          - { érték: 9, feltétel: "alap" }
+
+  - id: "allat_bestia_idomitasa"
+    név: "Állat, bestia idomítása"
+    fájl: "szituaciok/allat_bestia_idomitasa.md"
+    kapcsolódik: ["képzettség:befolyásolás"]
+    próbák:
+      - id: "idomítás"
+        név: "Idomítás"
+        képzettség: "befolyásolás"
+        tulajdonság: ["érzékenység"]
+        nehézség:
+          - { érték: 6, feltétel: "könnyű: alap parancsok, első bizalom" }
+          - { érték: 9, feltétel: "átlagos: hozatás, betörés, felszerelés" }
+          - { érték: 12, feltétel: "nehéz: őrző / harci parancs, vad állat bizalma" }
+          - { érték: 15, feltétel: "nagyon nehéz: veszélyes helyzet, több állat, exotikus" }
+          - { érték: 18, feltétel: "rendkívül nehéz: mentálfonál kell" }
+          - { érték: 21, feltétel: "emberfeletti: mentálfonál kell" }
+        megjegyzés: "Erős kiterjesztés: Háziállatok idomítása / Vadállat idomítása (nélküle nem dobhat)."
+
+  - id: "befolyasolas_modszerei"
+    név: "Befolyásolás módszerei"
+    fájl: "szituaciok/befolyasolas_modszerei.md"
+    kapcsolódik: ["képzettség:befolyásolás", "képzettség:emberismeret"]
+    próbák:
+      - id: "átverés"
+        név: "Átverés, hazudozás"
+        képzettség: "befolyásolás"
+        tulajdonság: ["intelligencia"]
+        ellenpróba:
+          képzettség: "emberismeret"
+          tulajdonság: ["intelligencia"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Hazudozás. Az előadásért KM extra (sim: módosító)."
+      - id: "csábítás_erő"
+        név: "Csábítás: erős, izmos barbár"
+        képzettség: "befolyásolás"
+        tulajdonság: ["erő"]
+        ellenpróba:
+          képzettség: "emberismeret"
+          tulajdonság: ["önuralom"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Csábítás."
+      - id: "csábítás_bájolás"
+        név: "Csábítás: igéző bájolás"
+        képzettség: "befolyásolás"
+        tulajdonság: ["érzékenység"]
+        ellenpróba:
+          képzettség: "emberismeret"
+          tulajdonság: ["önuralom"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Csábítás. Szépség -3..+3: KM (sim: módosító)."
+      - id: "megfélemlítés"
+        név: "Megfélemlítés"
+        képzettség: "befolyásolás"
+        tulajdonság: ["intelligencia", "érzékenység"]
+        ellenpróba:
+          képzettség: "emberismeret"
+          tulajdonság: ["önuralom"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Megfélemlítés. Helyzetfüggő: Erő-különbség (KM, sim: módosító)."
+
+  - id: "beszed_szajrol_olvasasa"
+    név: "Beszéd szájról olvasása"
+    fájl: "szituaciok/beszed_szajrol_olvasasa.md"
+    kapcsolódik: []
+    próbák:
+      - id: "szájról"
+        név: "Szájról olvasás"
+        tulajdonság: ["érzékenység"]
+        nehézség:
+          - { érték: 7, feltétel: "átlagos táv, jó látási viszonyok" }
+        módosítók:
+          - { név: "nagyobb távolság", érték: -1, csoport: "láthatóság" }
+          - { név: "nehezen kivehető / enyhe köd", érték: -2, csoport: "láthatóság" }
+          - { név: "éppen kivehető / rossz látás", érték: -3, csoport: "láthatóság" }
+        megjegyzés: "A Szájról olvasás fortély +3-a a fortély adatából jön (sim: fortélyBónuszok). -3 fölött lehetetlen."
+
+  - id: "eneklessel_bajolas"
+    név: "Énekléssel bájolás"
+    fájl: "szituaciok/eneklessel_bajolas.md"
+    kapcsolódik: ["képzettség:befolyásolás", "képzettség:előadóművészet", "képzettség:emberismeret"]
+    próbák:
+      - id: "elbájolás"
+        név: "Énekkel elbájolni"
+        képzettség: "előadóművészet"
+        tulajdonság: ["érzékenység"]
+        nehézség:
+          - { érték: 9, feltétel: "KM döntése (alacsonyabb)" }
+          - { érték: 12, feltétel: "KM döntése (magasabb)" }
+        megjegyzés: "Erős kiterjesztés: Éneklés."
+      - id: "csábítás"
+        név: "Csábítás énekkel"
+        képzettség: "befolyásolás"
+        tulajdonság: ["intelligencia"]
+        ellenpróba:
+          képzettség: "emberismeret"
+          tulajdonság: ["önuralom"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Csábítás."
+
+  - id: "etelt_kesziteni"
+    név: "Ételt készíteni"
+    fájl: "szituaciok/etelt_kesziteni.md"
+    kapcsolódik: ["képzettség:kézművesség"]
+    próbák:
+      - id: "étel"
+        név: "Ételt készíteni"
+        képzettség: "kézművesség"
+        tulajdonság: ["emlékezet"]
+        megjegyzés: "Nehézség: KM (minimális alapanyag: alacsony, képzetlenül is; különösen finom: közepes / magas). Kiterjesztés: Kézműves: Szakács."
+
+  - id: "informacioszerzes_valakitol"
+    név: "Információszerzés valakitől"
+    fájl: "szituaciok/informacioszerzes_valakitol.md"
+    kapcsolódik: ["képzettség:befolyásolás", "képzettség:emberismeret", "képzettség:nyomozás"]
+    próbák:
+      - id: "kihallgatás"
+        név: "Kihallgatás"
+        képzettség: "nyomozás"
+        tulajdonság: ["intelligencia", "érzékenység"]
+        ellenpróba:
+          képzettség: "emberismeret"
+          tulajdonság: ["önuralom"]
+        módosítók:
+          - { név: "sikeres megfélemlítés után", érték: 2 }
+        megjegyzés: "Kiterjesztés: Kihallgatás (kihallgatott: Kihallgatás vagy Hazudozás). Sikeres Megfélemlítés után a kihallgatónak +2. Gyakran összetett (sim: darab)."
+
+  - id: "ismerem_mit_tudhatok_rola"
+    név: "Ismerem ezt a nevet? Mit tudhatok róla?"
+    fájl: "szituaciok/ismerem_mit_tudhatok_rola.md"
+    kapcsolódik: ["képzettség:lexikum", "képzettség:nyomozás", "képzettség:városi_jártasság", "képzettség:etikett"]
+    próbák:
+      - id: "régi_idők"
+        név: "Régi idők híres / hírhedt alakja"
+        képzettség: "lexikum"
+        tulajdonság: ["emlékezet"]
+        megjegyzés: "Nehézség: KM. Erős kiterjesztés: Történelemismeret."
+      - id: "alvilág_városi"
+        név: "Alvilági alak (Városi jártasság)"
+        képzettség: "városi_jártasság"
+        tulajdonság: ["emlékezet"]
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Helyismeret (bűnszervezetnél: Titkos szervezet)."
+      - id: "alvilág_nyomozás"
+        név: "Alvilági alak (Nyomozás)"
+        képzettség: "nyomozás"
+        tulajdonság: ["emlékezet"]
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Helyismeret (bűnszervezetnél: Titkos szervezet)."
+      - id: "nemesi"
+        név: "Nemesi körökből ismert személy"
+        képzettség: "etikett"
+        tulajdonság: ["emlékezet"]
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Helyismeret (nem mindig szükséges)."
+
+  - id: "pialas"
+    név: "Piálás"
+    fájl: "szituaciok/pialas.md"
+    kapcsolódik: []
+    próbák:
+      - id: "asztal_alá"
+        név: "Egymás asztal alá ivása"
+        tulajdonság: ["edzettség"]
+        ellenpróba:
+          tulajdonság: ["edzettség"]
+      - id: "hányás_nélkül"
+        név: "Pia bírása hányás nélkül"
+        tulajdonság: ["edzettség"]
+        megjegyzés: "Az md ellenpróbát ír, a részegség mértékével emelkedő Nehézséggel: a KM adja a nehézséget."
+
+  - id: "rokon_nyelv_ertelmezese"
+    név: "Rokon nyelv értelmezése"
+    fájl: "szituaciok/rokon_nyelv_ertelmezese.md"
+    kapcsolódik: ["képzettség:nyelvtanulás"]
+    próbák:
+      - id: "rokon_nyelv"
+        név: "Rokon nyelv értelmezése"
+        képzettség: "nyelvtanulás"
+        tulajdonság: ["intelligencia"]
+        nehézség:
+          - { érték: 12, feltétel: "alap" }
+
+  - id: "erzekeles_eszleles_aktiv_passziv"
+    név: "Érzékelés, Aktív/Passzív Észlelés"
+    fájl: "szituaciok/erzekeles_eszleles_aktiv_passziv.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:nyomozás", "képzettség:természetjárás"]
+    próbák:
+      - id: "észlelés"
+        név: "Érzékek, észlelés"
+        képzettség: "észlelés"
+        tulajdonság: ["érzékenység"]
+        módosítók:
+          - { név: "aktív észlelés", érték: 3 }
+        megjegyzés: "Nehézség: KM. Passzív észlelés: módosító nélkül."
+      - id: "értelmezés"
+        név: "Az észrevett értelmezése"
+        képzettség: "nyomozás"
+        tulajdonság: ["intelligencia"]
+        megjegyzés: "Nehézség: KM."
+
+  - id: "lopakodas_rejtozes_es_eszlelese"
+    név: "Lopakodás/rejtőzés és észlelése"
+    fájl: "szituaciok/lopakodas_rejtozes_es_eszlelese.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:lopakodás_rejtőzés"]
+    próbák:
+      - id: "lopakodás"
+        név: "Lopakodás / rejtőzés vs. Észlelés"
+        képzettség: "lopakodás_rejtőzés"
+        tulajdonság: ["ügyesség", "önuralom"]
+        módosítók:
+          - { név: "időnyomás (menekülés közben)", érték: -3 }
+        ellenpróba:
+          képzettség: "észlelés"
+          tulajdonság: ["érzékenység"]
+          módosítók:
+            - { név: "aktív észlelés", érték: 3 }
+            - { név: "csoport elől bújás", érték: 3 }
+
+  - id: "nyomok_nyomkovetes_termeszet"
+    név: "Nyomok észrevétele - természetben"
+    fájl: "szituaciok/nyomok_nyomkovetes_termeszet.md"
+    kapcsolódik: ["képzettség:természetjárás"]
+    próbák:
+      - id: "keresés"
+        név: "Nyomok aktív keresése"
+        képzettség: "természetjárás"
+        tulajdonság: ["érzékenység"]
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Keresés/rejtés + Tájtípus. Emberentúli szaglás: szagnyomon vizuális nyom nélkül is dobhat."
+      - id: "követés"
+        név: "Nyomok követése"
+        képzettség: "természetjárás"
+        tulajdonság: ["érzékenység", "intelligencia"]
+        megjegyzés: "Nehézség: KM. Összetett képzettségpróba (sim: összetett). Kiterjesztés: Nyomolvasás/eltűntetés + Tájtípus."
+      - id: "leplezett"
+        név: "Leplezett nyomok követése"
+        képzettség: "természetjárás"
+        tulajdonság: ["érzékenység"]
+        ellenpróba:
+          képzettség: "természetjárás"
+          tulajdonság: ["intelligencia"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Nyomolvasás/eltűntetés + Tájtípus."
+      - id: "értelmezés"
+        név: "Nyomok értelmezése"
+        képzettség: "természetjárás"
+        tulajdonság: ["intelligencia"]
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Nyomolvasás/eltűntetés + Tájtípus."
+
+  - id: "nyomok_nyomkovetes_varos"
+    név: "Nyomok észrevétele - városban"
+    fájl: "szituaciok/nyomok_nyomkovetes_varos.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:kvantikum", "képzettség:nyomozás"]
+    próbák:
+      - id: "észrevétel"
+        név: "Nyomok észrevétele"
+        képzettség: "észlelés"
+        tulajdonság: ["érzékenység"]
+        módosítók:
+          - { név: "kapkodós, időnyomás", érték: 3, csoport: "idő", nehézségre: true }
+          - { név: "ráérős", érték: -3, csoport: "idő", nehézségre: true }
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Keresés/rejtés."
+      - id: "értelmezés"
+        név: "Nyomok értelmezése"
+        képzettség: "nyomozás"
+        tulajdonság: ["intelligencia"]
+        módosítók:
+          - { név: "kapkodós, időnyomás", érték: 3, csoport: "idő", nehézségre: true }
+          - { név: "ráérős", érték: -3, csoport: "idő", nehézségre: true }
+        megjegyzés: "Nehézség: KM. Kiterjesztés (egy): Heraldika, Jogismeret, Pénzügyek, Rejtjelfejtő."
+      - id: "rejtett"
+        név: "Rejtett nyomok, tárgyak elrejtése / megtalálása"
+        képzettség: "észlelés"
+        tulajdonság: ["érzékenység"]
+        ellenpróba:
+          képzettség: "észlelés"
+          tulajdonság: ["intelligencia"]
+        megjegyzés: "A kereső dob, a rejtő az ellenfél. Kiterjesztés: Keresés/rejtés; szituációs módosító: KM."
+
+  - id: "lopas_kirablas"
+    név: "Meglopni, kirabolni valakit"
+    fájl: "szituaciok/lopas_kirablas.md"
+    kapcsolódik: ["képzettség:észlelés", "képzettség:lopakodás_rejtőzés", "képzettség:lopás"]
+    próbák:
+      - id: "lopás"
+        név: "Meglopni, kirabolni"
+        képzettség: "lopás"
+        tulajdonság: ["ügyesség"]
+        ellenpróba:
+          képzettség: "észlelés"
+          tulajdonság: ["érzékenység", "intelligencia"]
+          módosítók:
+            - { név: "aktív észlelés", érték: 3 }
+        megjegyzés: "A lopás módosítói a képzettség helyzetfüggő táblájából (sim: helyzetfüggő {Körülmény: [sorok]}), pl. a példa zsúfolt piaca = Zajos, zsibongó környezet +3."
+
+  - id: "elugrani_lovaskocsi_elol"
+    név: "Elugrani lovaskocsi elől"
+    fájl: "szituaciok/elugrani_lovaskocsi_elol.md"
+    kapcsolódik: ["képzettség:akrobatika"]
+    próbák:
+      - id: "elugrás"
+        név: "Elugrás"
+        képzettség: "akrobatika"
+        tulajdonság: ["gyorsaság"]
+        nehézség:   # távolság az észlelés pillanatában
+          - { érték: 21, feltétel: "1 m" }
+          - { érték: 18, feltétel: "2 m" }
+          - { érték: 15, feltétel: "3 m" }
+          - { érték: 12, feltétel: "4 m" }
+          - { érték: 9, feltétel: "5 m" }
+          - { érték: 6, feltétel: "6 m" }
+
+  - id: "eses_magasbol"
+    név: "Esés magasból"
+    fájl: "szituaciok/eses_magasbol.md"
+    kapcsolódik: ["képzettség:akrobatika", "képzettség:mászás"]
+    próbák:
+      - id: "esés"
+        név: "Esés magasból"
+        képzettség: "akrobatika"
+        tulajdonság: ["ügyesség", "edzettség"]
+        nehézség:
+          - { érték: 5, feltétel: "1 m" }
+          - { érték: 6, feltétel: "2 m" }
+          - { érték: 8, feltétel: "3 m" }
+          - { érték: 9, feltétel: "4 m" }
+          - { érték: 11, feltétel: "5 m" }
+          - { érték: 12, feltétel: "6 m" }
+          - { érték: 15, feltétel: "7 m" }
+          - { érték: 16, feltétel: "8 m" }
+          - { érték: 17, feltétel: "9 m" }
+          - { érték: 18, feltétel: "10 m" }
+          - { érték: 19, feltétel: "11 m" }
+          - { érték: 21, feltétel: "12 m" }
+          - { érték: 23, feltétel: "13 m" }
+          - { érték: 25, feltétel: "14 m" }
+          - { érték: 27, feltétel: "15 m" }
+          - { érték: 30, feltétel: "16 m" }
+        módosítók:
+          - { név: "kő", érték: -3, csoport: "talaj" }
+          - { név: "susnya", érték: 3, csoport: "talaj" }
+          - { név: "hó/széna", érték: 6, csoport: "talaj" }
+          - { név: "bőrvért+", érték: -3, csoport: "páncél" }
+          - { név: "merevvértek", érték: -6, csoport: "páncél" }
+
+  - id: "kotel_csaklya_feldobasa_fal_mellett"
+    név: "Kötél/csáklya feldobása a fal mellett"
+    fájl: "szituaciok/kotel_csaklya_feldobasa_fal_mellett.md"
+    kapcsolódik: []
+    próbák:
+      - id: "ügyesség"
+        név: "Feldobás (Ügyesség)"
+        tulajdonság: ["ügyesség"]
+        nehézség:
+          - { érték: 5, feltétel: "alap" }
+      - id: "erő"
+        név: "Feldobás (Erő)"
+        tulajdonság: ["erő"]
+        nehézség:
+          - { érték: 4, feltétel: "alap" }
+
+  - id: "koteltanc"
+    név: "Kötéltánc"
+    fájl: "szituaciok/koteltanc.md"
+    kapcsolódik: ["képzettség:akrobatika"]
+    próbák:
+      - id: "kötéltánc"
+        név: "Kötéltánc"
+        képzettség: "akrobatika"
+        tulajdonság: ["önuralom", "ügyesség"]
+        nehézség:
+          - { érték: 6, feltétel: "alap" }
+        módosítók:
+          - { név: "átlagos szél", érték: -3, csoport: "szél" }
+          - { név: "erős szél", érték: -6, csoport: "szél" }
+          - { név: "halálos magasságban", érték: -3 }
+
+  - id: "maszas_osszetett_pelda"
+    név: "Mászás képzettségpróbára összetett példa"
+    fájl: "szituaciok/maszas_osszetett_pelda.md"
+    kapcsolódik: ["képzettség:mászás"]
+    próbák:
+      - id: "mászás"
+        név: "Mászás összetett képzettségpróba (példa)"
+        képzettség: "mászás"
+        tulajdonság: ["ügyesség", "edzettség", "erő"]
+        nehézség:
+          - { érték: 15, feltétel: "nagyon nehéz (a példa áthajlása)" }
+        megjegyzés: "A példa: összetett: 1 (15, majd 12). Rontás után mentődobás (mentődobás ág)."
+      - id: "pánik"
+        név: "Önuralom próba pánik ellen"
+        tulajdonság: ["önuralom"]
+        nehézség:
+          - { érték: 5, feltétel: "nehéz" }
+      - id: "mentődobás"
+        név: "Mentődobás rontott próba után"
+        képzettség: "mászás"
+        tulajdonság: ["ügyesség", "edzettség", "erő"]
+        módosítók:
+          - { név: "mentődobás", érték: -3 }
+        megjegyzés: "Nehézség: a rontott próbáé (KM). Vállalással a -3 kioltható (sim: vállalás)."
+
+  - id: "menekules_uldozes_futas"
+    név: "Menekülés, Üldözés, Futás"
+    fájl: "szituaciok/menekules_uldozes_futas.md"
+    kapcsolódik: []
+    próbák:
+      - id: "rövidtáv"
+        név: "Futás rövidtáv"
+        tulajdonság: ["gyorsaság"]
+        ellenpróba:
+          tulajdonság: ["gyorsaság"]
+        megjegyzés: "Sprint fortély bónusz, MGT: KM (sim: módosító). Menekülés harcból: Kibontakozás manőver (F4)."
+      - id: "üldözés"
+        név: "Futás hosszabb üldözés"
+        tulajdonság: ["gyorsaság", "edzettség"]
+        ellenpróba:
+          tulajdonság: ["gyorsaság", "edzettség"]
+        megjegyzés: "Felváltva Gyorsaság / Edzettség ellenpróbák; a távolság (KM) üldöző nyerésre -1, üldözött nyerésre +1, 0: utolérte. A távolságot a teszter vezeti."
+
+  - id: "ugras_magasba_tavolba"
+    név: "Ugrás magasba / távolba"
+    fájl: "szituaciok/ugras_magasba_tavolba.md"
+    kapcsolódik: ["képzettség:akrobatika"]
+    próbák:
+      - id: "magasba"
+        név: "Ugrás magasba"
+        képzettség: "akrobatika"
+        tulajdonság: ["ügyesség", "edzettség"]
+        nehézség:
+          - { érték: 6, feltétel: "1 m" }
+          - { érték: 9, feltétel: "1,5 m" }
+          - { érték: 12, feltétel: "2 m" }
+          - { érték: 15, feltétel: "2,5 m" }
+          - { érték: 18, feltétel: "3 m" }
+          - { érték: 21, feltétel: "4 m" }
+        módosítók:
+          - { név: "falon felfutva", érték: 3, csoport: "nekifutás" }
+          - { név: "elégtelen hely nekifutásra", érték: -3, csoport: "nekifutás" }
+          - { név: "helyből ugrás", érték: -6, csoport: "nekifutás" }
+          - { név: "felszerelés súlyos", érték: -3, csoport: "felszerelés" }
+          - { név: "felszerelés nagyon súlyos", érték: -6, csoport: "felszerelés" }
+          - { név: "hajlékony páncél", érték: -3, csoport: "páncél" }
+          - { név: "merev páncél", érték: -6, csoport: "páncél" }
+      - id: "távolba"
+        név: "Ugrás távolba"
+        képzettség: "akrobatika"
+        tulajdonság: ["ügyesség", "edzettség"]
+        nehézség:
+          - { érték: 6, feltétel: "2 m" }
+          - { érték: 9, feltétel: "4 m" }
+          - { érték: 12, feltétel: "6 m" }
+          - { érték: 15, feltétel: "8 m" }
+          - { érték: 18, feltétel: "9 m (világcsúcs)" }
+          - { érték: 21, feltétel: "11 m" }
+        módosítók:
+          - { név: "falon felfutva", érték: 3, csoport: "nekifutás" }
+          - { név: "elégtelen hely nekifutásra", érték: -3, csoport: "nekifutás" }
+          - { név: "helyből ugrás", érték: -6, csoport: "nekifutás" }
+          - { név: "felszerelés súlyos", érték: -3, csoport: "felszerelés" }
+          - { név: "felszerelés nagyon súlyos", érték: -6, csoport: "felszerelés" }
+          - { név: "hajlékony páncél", érték: -3, csoport: "páncél" }
+          - { név: "merev páncél", érték: -6, csoport: "páncél" }
+
+  - id: "viz_alatt_birni_harcolni"
+    név: "Víz alatt bírni"
+    fájl: "szituaciok/viz_alatt_birni_harcolni.md"
+    kapcsolódik: ["fortély:úszás"]
+    próbák: []
+    megjegyzés: "Nincs próba: 1 + Edzettség perc (Gyöngyhalász bónusz). Víz alatti harc: Feszítés, Leszorítás manőver (F4), fele idő után fulladás."
+
+  - id: "csapda_hatatalanitas_szabotalas"
+    név: "Csapda hatástalanítás, szabotálás"
+    fájl: "szituaciok/csapda_hatatalanitas_szabotalas.md"
+    kapcsolódik: ["képzettség:csapdaállítás", "képzettség:kvantikum"]
+    próbák:
+      - id: "hagyományos"
+        név: "Hagyományos csapda hatástalanítása"
+        képzettség: "csapdaállítás"
+        tulajdonság: ["intelligencia", "ügyesség", "emlékezet"]
+        megjegyzés: "Nehézség: KM, a csapda komplexitása szerint (max a készítő Csapdaállítás próbájának Nehézsége)."
+      - id: "mechanikus"
+        név: "Mechanikus csapda hatástalanítása"
+        képzettség: "csapdaállítás"
+        tulajdonság: ["intelligencia", "ügyesség", "emlékezet"]
+        megjegyzés: "Nehézség: KM, a csapda komplexitása szerint (max a készítő Csapdaállítás próbájának Nehézsége). Erős kiterjesztés: Mechanika (2)."
+      - id: "szabotálás"
+        név: "Mechanikus szerkezet szabotálása"
+        képzettség: "kvantikum"
+        tulajdonság: ["intelligencia", "ügyesség", "emlékezet"]
+        megjegyzés: "Nehézség: KM, a csapda komplexitása szerint (max a készítő Csapdaállítás próbájának Nehézsége). Erős kiterjesztés: Mechanika (2)."
+
+  - id: "hamisitas_es_felismerese"
+    név: "Hamisítás és felismerése"
+    fájl: "szituaciok/hamisitas_es_felismerese.md"
+    kapcsolódik: ["képzettség:kézművesség", "képzettség:művészetismeret", "képzettség:képzőművészet", "képzettség:értékbecslés"]
+    próbák:
+      - id: "műtárgy"
+        név: "Műtárgy hamisítása vs. felismerése"
+        képzettség: "képzőművészet"
+        tulajdonság: ["érzékenység"]
+        ellenpróba:
+          képzettség: "értékbecslés"
+          tulajdonság: ["intelligencia"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Hamisítás, Kultúrkör; valamelyikre: Festészet / Kalligráfia / Szobrászat."
+      - id: "művészeti"
+        név: "Szélesebb művészeti kör"
+        képzettség: "képzőművészet"
+        tulajdonság: ["érzékenység"]
+        ellenpróba:
+          képzettség: "művészetismeret"
+          tulajdonság: ["intelligencia"]
+        megjegyzés: "Kiterjesztés mindkét félnél: Hamisítás (normál), Kultúrkör (erős); valamelyikre: Festészet / Kalligráfia / Szobrászat (erős)."
+      - id: "szakma"
+        név: "Adott szakma terméke"
+        képzettség: "kézművesség"
+        tulajdonság: ["erő", "edzettség", "ügyesség", "gyorsaság", "intelligencia", "emlékezet", "önuralom", "érzékenység"]
+        ellenpróba:
+          képzettség: "kézművesség"
+          tulajdonság: ["erő", "edzettség", "ügyesség", "gyorsaság", "intelligencia", "emlékezet", "önuralom", "érzékenység"]
+        megjegyzés: "Tulajdonság: a szakma szerint (KM). Kiterjesztés mindkét félnél: Hamisítás."
+
+  - id: "human_tudomanyos_ismeretek"
+    név: "Humán tudományos ismeretek"
+    fájl: "szituaciok/human_tudomanyos_ismeretek.md"
+    kapcsolódik: ["képzettség:lexikum", "képzettség:etikett", "képzettség:művészetismeret", "képzettség:nyelvtanulás"]
+    próbák: []
+    megjegyzés: "Nincs konkrét próba: Etikett, Lexikum, Művészetismeret, Nyelvtanulás a kiterjesztő fortélyaikkal, KM nehézséggel (sim: képzettségpróba lépés)."
+
+  - id: "targy_jelkep_eredetenek_felismerese"
+    név: "Tárgy, jelkép valódiságának és eredetének felismerése"
+    fájl: "szituaciok/targy_jelkep_eredetenek_felismerese.md"
+    kapcsolódik: ["képzettség:lexikum"]
+    próbák:
+      - id: "jelkép"
+        név: "Tárgy, jelkép felismerése"
+        képzettség: "lexikum"
+        tulajdonság: ["emlékezet"]
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Heraldika."
+
+  - id: "terkep_keszitese_ertelmezes"
+    név: "Térkép készítése, értelmezése"
+    fájl: "szituaciok/terkep_keszitese_ertelmezes.md"
+    kapcsolódik: ["képzettség:kvantikum"]
+    próbák:
+      - id: "térkép"
+        név: "Térkép készítése, olvasása"
+        képzettség: "kvantikum"
+        tulajdonság: ["önuralom"]
+        megjegyzés: "Nehézség: a térkép bonyolultsága alapján a KM adja. Kiterjesztés: Helyismeret, Térképészet."

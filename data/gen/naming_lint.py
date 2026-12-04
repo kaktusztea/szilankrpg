@@ -7,7 +7,7 @@ tokenek csupa kisbetűsek. Mozaikszó+szó összetétel megengedett (pl. `SP_ove
 `TÉ_büntetés_csökkentés`, `HM_TÉ`), mert minden futam külön csupa-nagy vagy csupa-kicsi.
 
 KIVÉTELEK (proper entitás-nevek - jogosan Nagy-kezdőbetűsek, mint a fegyver-/faj-nevek):
-  - NAME_KEYED_FILES : a TOP-LEVEL mapping-kulcsaik entitás-nevek (pl. szituacio_mapping.yaml
+  - NAME_KEYED_FILES : a TOP-LEVEL mapping-kulcsaik entitás-nevek (pl. a régi szituacio_mapping.yaml
                        → képzettség-nevek). A gyökér szinten a kulcs-ellenőrzés kimarad.
   - NAME_VALUE_KEYS  : értékük entitás-név / megjelenítendő szöveg (kat, név…) → érték NEM ellenőrzött.
   - PREFIXED_VALUE_KEYS: 'prefix:név' referenciák (cél/feltétel) → csak a PREFIX-részt ellenőrizzük
@@ -30,7 +30,7 @@ def _runs_ok(s: str) -> bool:
 
 
 # TOP-LEVEL kulcsaik entitás-nevek → a gyökér szintű kulcs-ellenőrzés kimarad
-NAME_KEYED_FILES = set()   # szituacio_mapping.yaml kulcsai 2026-10-17 óta "prefix:id" (nem nevek)
+NAME_KEYED_FILES = set()   # a szituáció-kapcsolatok 2026-10-17 óta "prefix:id" (nem nevek)
 
 # Értékük entitás-név / megjelenítendő szöveg → az érték NEM ellenőrzött
 NAME_VALUE_KEYS = {"név", "nev", "alapnév", "kat", "fájl", "spec_elem", "spec_típus"}

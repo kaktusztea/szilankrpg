@@ -429,7 +429,7 @@ function S4Próba(k: Karakter, data: GameData, kocka: Kocka) {
 
 // ---------------------------------------------------------------- haldoklás, Győzelmi szabály
 
-/** md/061_03 Haldoklás: Edzettség Tulajdonságpróba vs 5, kudarc → halál. Rolled although Haldoklás bans próbák - it IS the dying roll. */
+/** md/061_03 Haldoklás: Edzettség Tulajdonságpróba vs 4 (Átlagos), kudarc → halál. Rolled although Haldoklás bans próbák - it IS the dying roll. */
 export function haldoklásPróba(v: Világ, l: HaldoklásPróbaLépés, data: GameData, kocka: Kocka) {
   const h = harcos(v, l.ki);
   if (h.halott || h.stabilizált || !haldoklik(h.karakter, data)) throw new SimHiba(`${l.ki} nem haldoklik (vagy stabilizált / halott)`);

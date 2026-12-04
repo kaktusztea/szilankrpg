@@ -4540,8 +4540,8 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
 
 Kör eleje: regeneráció. Kezdeményezés: `KÉ + k20` csökkenő sorrend (egyenlő = egyidejű), `letilt ké_dobás` → utolsó.
 Támadási sor: mindenki 1. támadása KÉ-sorrendben, aztán a 2., ... A harcképtelen harcos sorra kerülő támadása kimarad.
-Haldoklás-próba: `harc_feloldás.haldoklás_próba` Tulajdonságpróba (Edzettség vs 5); a Haldoklás státusz próba-tiltása erre nem
-vonatkozik. ⚠ md/061_03 „Nehézség: 5 (Átlagos)": a Tulajdonságpróba skálán az 5 = Nehéz, az Átlagos = 4 - KM döntés kell.
+Haldoklás-próba: `harc_feloldás.haldoklás_próba` Tulajdonságpróba (Edzettség vs 4, Átlagos); a Haldoklás státusz próba-tiltása erre nem
+vonatkozik.
 
 ### 44.4 Pár-szabályok (adatból)
 

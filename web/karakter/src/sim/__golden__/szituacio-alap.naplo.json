@@ -1,0 +1,1580 @@
+[
+  {
+    "n": 0,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "elugrani_lovaskocsi_elol",
+      "ki": "a",
+      "sor": 2
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 6
+      }
+    ],
+    "eredmény": {
+      "szituáció": "elugrani_lovaskocsi_elol",
+      "ág": "elugrás",
+      "nehézség": {
+        "érték": 15,
+        "feltétel": "3 m"
+      },
+      "módosítók": [],
+      "próba": "képzettség",
+      "képzettség": "akrobatika",
+      "tulajdonság": "gyorsaság",
+      "szint": 3,
+      "képzetlen": false,
+      "effSzint": 3,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [
+        {
+          "kategória": "Körülmény",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": -6,
+              "leírás": "Csúszós talaj"
+            },
+            {
+              "érték": 0,
+              "leírás": "Normál talaj"
+            }
+          ]
+        },
+        {
+          "kategória": "Asszisztencia",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 3,
+              "leírás": "segítség(3)"
+            },
+            {
+              "érték": 6,
+              "leírás": "segítség(6)"
+            }
+          ]
+        }
+      ],
+      "kiterjesztőFortélyok": [],
+      "bázis": 6,
+      "célszám": 15,
+      "ellenpróba": false,
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "dobás",
+      "dobás": {
+        "rolls": [
+          6
+        ],
+        "eredmény": 6
+      },
+      "összeg": 12,
+      "siker": false,
+      "felirat": "Sikertelen",
+      "összetett": null,
+      "vállalás": null
+    },
+    "változás": []
+  },
+  {
+    "n": 1,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "eses_magasbol",
+      "ki": "a",
+      "sor": 3,
+      "tulajdonság": "edzettség",
+      "módosítók": [
+        "susnya",
+        "bőrvért+"
+      ]
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 4
+      }
+    ],
+    "eredmény": {
+      "szituáció": "eses_magasbol",
+      "ág": "esés",
+      "nehézség": {
+        "érték": 9,
+        "feltétel": "4 m"
+      },
+      "módosítók": [
+        {
+          "név": "susnya",
+          "érték": 3,
+          "csoport": "talaj"
+        },
+        {
+          "név": "bőrvért+",
+          "érték": -3,
+          "csoport": "páncél"
+        }
+      ],
+      "próba": "képzettség",
+      "képzettség": "akrobatika",
+      "tulajdonság": "edzettség",
+      "szint": 3,
+      "képzetlen": false,
+      "effSzint": 3,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [
+        {
+          "kategória": "Körülmény",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": -6,
+              "leírás": "Csúszós talaj"
+            },
+            {
+              "érték": 0,
+              "leírás": "Normál talaj"
+            }
+          ]
+        },
+        {
+          "kategória": "Asszisztencia",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 3,
+              "leírás": "segítség(3)"
+            },
+            {
+              "érték": 6,
+              "leírás": "segítség(6)"
+            }
+          ]
+        }
+      ],
+      "kiterjesztőFortélyok": [],
+      "bázis": 6,
+      "célszám": 9,
+      "ellenpróba": false,
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "dobás",
+      "dobás": {
+        "rolls": [
+          4
+        ],
+        "eredmény": 4
+      },
+      "összeg": 10,
+      "siker": true,
+      "felirat": "Siker",
+      "összetett": null,
+      "vállalás": null
+    },
+    "változás": []
+  },
+  {
+    "n": 2,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "koteltanc",
+      "ki": "b",
+      "sor": 0,
+      "tulajdonság": "ügyesség",
+      "módosítók": [
+        "erős szél",
+        "halálos magasságban"
+      ],
+      "eh": 1
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 9
+      },
+      {
+        "kocka": 10,
+        "érték": 7
+      }
+    ],
+    "eredmény": {
+      "szituáció": "koteltanc",
+      "ág": "kötéltánc",
+      "nehézség": {
+        "érték": 6,
+        "feltétel": "alap"
+      },
+      "módosítók": [
+        {
+          "név": "erős szél",
+          "érték": -6,
+          "csoport": "szél"
+        },
+        {
+          "név": "halálos magasságban",
+          "érték": -3
+        }
+      ],
+      "próba": "képzettség",
+      "képzettség": "akrobatika",
+      "tulajdonság": "ügyesség",
+      "szint": 3,
+      "képzetlen": false,
+      "effSzint": 3,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [
+        {
+          "kategória": "Körülmény",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": -6,
+              "leírás": "Csúszós talaj"
+            },
+            {
+              "érték": 0,
+              "leírás": "Normál talaj"
+            }
+          ]
+        },
+        {
+          "kategória": "Asszisztencia",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 3,
+              "leírás": "segítség(3)"
+            },
+            {
+              "érték": 6,
+              "leírás": "segítség(6)"
+            }
+          ]
+        }
+      ],
+      "kiterjesztőFortélyok": [],
+      "bázis": -3,
+      "célszám": 6,
+      "ellenpróba": false,
+      "ehSzint": 1,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "dobás",
+      "dobás": {
+        "rolls": [
+          9,
+          7
+        ],
+        "eredmény": 9
+      },
+      "összeg": 6,
+      "siker": true,
+      "felirat": "Siker",
+      "összetett": null,
+      "vállalás": null
+    },
+    "változás": []
+  },
+  {
+    "n": 3,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "terkep_keszitese_ertelmezes",
+      "ki": "a",
+      "nehézség": 12
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 1
+      },
+      {
+        "kocka": 10,
+        "érték": 7
+      }
+    ],
+    "eredmény": {
+      "szituáció": "terkep_keszitese_ertelmezes",
+      "ág": "térkép",
+      "nehézség": {
+        "érték": 12,
+        "feltétel": null
+      },
+      "módosítók": [],
+      "próba": "képzettség",
+      "képzettség": "kvantikum",
+      "tulajdonság": "önuralom",
+      "szint": 5,
+      "képzetlen": false,
+      "effSzint": 5,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [
+        {
+          "kategória": "Körülmény",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": -3,
+              "leírás": "Kapkodó munka"
+            },
+            {
+              "érték": 0,
+              "leírás": "Normális kutatás"
+            }
+          ]
+        }
+      ],
+      "kiterjesztőFortélyok": [
+        "asztrológia",
+        "gazdálkodás",
+        "mechanika",
+        "pénzügyek",
+        "rejtjelfejtő",
+        "térképészet",
+        "építészet"
+      ],
+      "bázis": 7,
+      "célszám": 12,
+      "ellenpróba": false,
+      "ehSzint": -1,
+      "ehForrásSzint": -1,
+      "ehForrások": [
+        "Fizikai (Fáradtság, Fejfájás): -1"
+      ],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "dobás",
+      "dobás": {
+        "rolls": [
+          1,
+          7
+        ],
+        "eredmény": 1
+      },
+      "összeg": 8,
+      "siker": false,
+      "felirat": "Sikertelen",
+      "összetett": null,
+      "vállalás": null
+    },
+    "változás": []
+  },
+  {
+    "n": 4,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "lopakodas_rejtozes_es_eszlelese",
+      "ki": "a",
+      "tulajdonság": "ügyesség",
+      "ellenfél": {
+        "ki": "b",
+        "módosítók": [
+          "aktív észlelés"
+        ]
+      }
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 2
+      },
+      {
+        "kocka": 10,
+        "érték": 8
+      },
+      {
+        "kocka": 10,
+        "érték": 3
+      }
+    ],
+    "eredmény": {
+      "szituáció": "lopakodas_rejtozes_es_eszlelese",
+      "ág": "lopakodás",
+      "módosítók": {
+        "próbázó": [],
+        "ellenfél": [
+          {
+            "név": "aktív észlelés",
+            "érték": 3
+          }
+        ]
+      },
+      "próbázó": {
+        "próba": "képzettség",
+        "képzettség": "lopakodás_rejtőzés",
+        "tulajdonság": "ügyesség",
+        "szint": 0,
+        "képzetlen": true,
+        "effSzint": 0,
+        "kiterjesztésMód": 0,
+        "helyzetfüggő": 0,
+        "képzetlenBüntetés": 3,
+        "módosítóTáblák": [
+          {
+            "kategória": "Láthatóság",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Világosban, éles kontúrral válsz el a háttértől"
+              },
+              {
+                "érték": -3,
+                "leírás": "Háttértől elütő ruházatban"
+              },
+              {
+                "érték": 0,
+                "leírás": "Átlagos nappali fény, ruhád nem üt el"
+              },
+              {
+                "érték": 3,
+                "leírás": "Szürkület, félhomály"
+              },
+              {
+                "érték": 6,
+                "leírás": "Vaksötét / Láthatatlan"
+              }
+            ]
+          },
+          {
+            "kategória": "Látótér",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "lopakodó a látótérben van"
+              },
+              {
+                "érték": 0,
+                "leírás": "lopakodó az észlelő látásának perifériáján"
+              },
+              {
+                "érték": 6,
+                "leírás": "lopakodó az észlelő látókörén kívül"
+              }
+            ]
+          },
+          {
+            "kategória": "Mozgás",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Gyors haladás"
+              },
+              {
+                "érték": 0,
+                "leírás": "Megfontolt haladás"
+              }
+            ]
+          },
+          {
+            "kategória": "Zajok",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Csörgő ruha, fémpáncél"
+              },
+              {
+                "érték": -3,
+                "leírás": "Süket csend, nyikorgós ruha"
+              },
+              {
+                "érték": 0,
+                "leírás": "Gyenge alapzaj"
+              },
+              {
+                "érték": 3,
+                "leírás": "Közepesen zajos környezet"
+              },
+              {
+                "érték": 3,
+                "leírás": "Hangzavar (hallással észlelhetetlen)"
+              }
+            ]
+          },
+          {
+            "kategória": "Környezet",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Nyílt tér fedezék nélkül"
+              },
+              {
+                "érték": 0,
+                "leírás": "Néhány rejtekhely, fedezék"
+              },
+              {
+                "érték": 6,
+                "leírás": "Zsúfolt, rengeteg fedezék"
+              }
+            ]
+          },
+          {
+            "kategória": "Távolság",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -9,
+                "leírás": "Testközelbe; Orvtámadás"
+              },
+              {
+                "érték": -6,
+                "leírás": "1-5 méter; Meglepetés"
+              },
+              {
+                "érték": -3,
+                "leírás": "6-9 méter"
+              },
+              {
+                "érték": 0,
+                "leírás": "10-15 méter"
+              },
+              {
+                "érték": 3,
+                "leírás": "16-20 méter"
+              },
+              {
+                "érték": 6,
+                "leírás": "20-30 méter"
+              }
+            ]
+          },
+          {
+            "kategória": "Asszisztencia",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": 3,
+                "leírás": "segítség(3)"
+              },
+              {
+                "érték": 6,
+                "leírás": "segítség(6)"
+              }
+            ]
+          }
+        ],
+        "kiterjesztőFortélyok": [
+          "tájtípus_barlangi",
+          "tájtípus_dzsungel",
+          "tájtípus_erdős",
+          "tájtípus_jégmezők",
+          "tájtípus_magaslati",
+          "tájtípus_mocsaras",
+          "tájtípus_puszta",
+          "tájtípus_sivatagi"
+        ],
+        "bázis": 3,
+        "célszám": null,
+        "ellenpróba": true,
+        "ehSzint": 0,
+        "ehForrásSzint": 0,
+        "ehForrások": [],
+        "érzék": null,
+        "érzékOpciók": [],
+        "szituációs": [],
+        "kimenet": "dobás",
+        "dobás": {
+          "rolls": [
+            2
+          ],
+          "eredmény": 2
+        },
+        "összeg": 5,
+        "siker": null,
+        "felirat": null,
+        "összetett": null,
+        "vállalás": null
+      },
+      "ellenfél": {
+        "próba": "képzettség",
+        "képzettség": "észlelés",
+        "tulajdonság": "érzékenység",
+        "szint": 6,
+        "képzetlen": false,
+        "effSzint": 6,
+        "kiterjesztésMód": 0,
+        "helyzetfüggő": 0,
+        "képzetlenBüntetés": 0,
+        "módosítóTáblák": [
+          {
+            "kategória": "Keresés",
+            "mód": "multi",
+            "sorok": [
+              {
+                "érték": -3,
+                "leírás": "Gyorsan, nyomás alatt keresni"
+              },
+              {
+                "érték": 3,
+                "leírás": "Aktív, koncentrált keresés"
+              }
+            ]
+          },
+          {
+            "kategória": "Zavaró körülmények",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Nagyon zavaró"
+              },
+              {
+                "érték": -3,
+                "leírás": "Enyhén zavaró"
+              },
+              {
+                "érték": 0,
+                "leírás": "Normál körülmények"
+              }
+            ]
+          },
+          {
+            "kategória": "Fortélyok",
+            "mód": "multi",
+            "sorok": [
+              {
+                "érték": 2,
+                "leírás": "Éber alvó (1): Észlelés próba alvás közben"
+              }
+            ]
+          }
+        ],
+        "kiterjesztőFortélyok": [
+          "keresés_rejtés"
+        ],
+        "bázis": 9,
+        "célszám": null,
+        "ellenpróba": true,
+        "ehSzint": -1,
+        "ehForrásSzint": -1,
+        "ehForrások": [
+          "Fizikai (Fáradtság, Fejfájás): -1"
+        ],
+        "érzék": null,
+        "érzékOpciók": [],
+        "szituációs": [],
+        "kimenet": "dobás",
+        "dobás": {
+          "rolls": [
+            8,
+            3
+          ],
+          "eredmény": 3
+        },
+        "összeg": 12,
+        "siker": null,
+        "felirat": null,
+        "összetett": null,
+        "vállalás": null
+      },
+      "győztes": "ellenfél"
+    },
+    "változás": []
+  },
+  {
+    "n": 5,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "pialas",
+      "ág": "asztal_alá",
+      "ki": "a",
+      "ellenfél": {
+        "ki": "b"
+      },
+      "darab": 3
+    },
+    "dobások": [
+      {
+        "kocka": 6,
+        "érték": 5
+      },
+      {
+        "kocka": 6,
+        "érték": 5
+      },
+      {
+        "kocka": 6,
+        "érték": 2
+      },
+      {
+        "kocka": 6,
+        "érték": 6
+      },
+      {
+        "kocka": 6,
+        "érték": 5
+      },
+      {
+        "kocka": 6,
+        "érték": 6
+      }
+    ],
+    "eredmény": {
+      "szituáció": "pialas",
+      "ág": "asztal_alá",
+      "módosítók": {
+        "próbázó": [],
+        "ellenfél": []
+      },
+      "körök": [
+        {
+          "próbázó": {
+            "próba": "tulajdonság",
+            "tulajdonság": "edzettség",
+            "fortélyBónuszok": [
+              {
+                "érték": 2,
+                "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+              }
+            ],
+            "bázis": 3,
+            "célszám": null,
+            "ellenpróba": true,
+            "ehSzint": 0,
+            "ehForrásSzint": 0,
+            "ehForrások": [],
+            "érzék": null,
+            "érzékOpciók": [],
+            "szituációs": [],
+            "kimenet": "dobás",
+            "dobás": {
+              "rolls": [
+                5
+              ],
+              "eredmény": 5
+            },
+            "összeg": 8,
+            "siker": null,
+            "felirat": null,
+            "összetett": null,
+            "vállalás": null
+          },
+          "ellenfél": {
+            "próba": "tulajdonság",
+            "tulajdonság": "edzettség",
+            "fortélyBónuszok": [
+              {
+                "érték": 2,
+                "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+              }
+            ],
+            "bázis": 3,
+            "célszám": null,
+            "ellenpróba": true,
+            "ehSzint": 0,
+            "ehForrásSzint": 0,
+            "ehForrások": [],
+            "érzék": null,
+            "érzékOpciók": [],
+            "szituációs": [],
+            "kimenet": "dobás",
+            "dobás": {
+              "rolls": [
+                5
+              ],
+              "eredmény": 5
+            },
+            "összeg": 8,
+            "siker": null,
+            "felirat": null,
+            "összetett": null,
+            "vállalás": null
+          },
+          "győztes": null
+        },
+        {
+          "próbázó": {
+            "próba": "tulajdonság",
+            "tulajdonság": "edzettség",
+            "fortélyBónuszok": [
+              {
+                "érték": 2,
+                "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+              }
+            ],
+            "bázis": 3,
+            "célszám": null,
+            "ellenpróba": true,
+            "ehSzint": 0,
+            "ehForrásSzint": 0,
+            "ehForrások": [],
+            "érzék": null,
+            "érzékOpciók": [],
+            "szituációs": [],
+            "kimenet": "dobás",
+            "dobás": {
+              "rolls": [
+                2
+              ],
+              "eredmény": 2
+            },
+            "összeg": 5,
+            "siker": null,
+            "felirat": null,
+            "összetett": null,
+            "vállalás": null
+          },
+          "ellenfél": {
+            "próba": "tulajdonság",
+            "tulajdonság": "edzettség",
+            "fortélyBónuszok": [
+              {
+                "érték": 2,
+                "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+              }
+            ],
+            "bázis": 3,
+            "célszám": null,
+            "ellenpróba": true,
+            "ehSzint": 0,
+            "ehForrásSzint": 0,
+            "ehForrások": [],
+            "érzék": null,
+            "érzékOpciók": [],
+            "szituációs": [],
+            "kimenet": "dobás",
+            "dobás": {
+              "rolls": [
+                6
+              ],
+              "eredmény": 6
+            },
+            "összeg": 9,
+            "siker": null,
+            "felirat": null,
+            "összetett": null,
+            "vállalás": null
+          },
+          "győztes": "ellenfél"
+        },
+        {
+          "próbázó": {
+            "próba": "tulajdonság",
+            "tulajdonság": "edzettség",
+            "fortélyBónuszok": [
+              {
+                "érték": 2,
+                "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+              }
+            ],
+            "bázis": 3,
+            "célszám": null,
+            "ellenpróba": true,
+            "ehSzint": 0,
+            "ehForrásSzint": 0,
+            "ehForrások": [],
+            "érzék": null,
+            "érzékOpciók": [],
+            "szituációs": [],
+            "kimenet": "dobás",
+            "dobás": {
+              "rolls": [
+                5
+              ],
+              "eredmény": 5
+            },
+            "összeg": 8,
+            "siker": null,
+            "felirat": null,
+            "összetett": null,
+            "vállalás": null
+          },
+          "ellenfél": {
+            "próba": "tulajdonság",
+            "tulajdonság": "edzettség",
+            "fortélyBónuszok": [
+              {
+                "érték": 2,
+                "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+              }
+            ],
+            "bázis": 3,
+            "célszám": null,
+            "ellenpróba": true,
+            "ehSzint": 0,
+            "ehForrásSzint": 0,
+            "ehForrások": [],
+            "érzék": null,
+            "érzékOpciók": [],
+            "szituációs": [],
+            "kimenet": "dobás",
+            "dobás": {
+              "rolls": [
+                6
+              ],
+              "eredmény": 6
+            },
+            "összeg": 9,
+            "siker": null,
+            "felirat": null,
+            "összetett": null,
+            "vállalás": null
+          },
+          "győztes": "ellenfél"
+        }
+      ],
+      "győztes": "ellenfél"
+    },
+    "változás": []
+  },
+  {
+    "n": 6,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "pialas",
+      "ág": "hányás_nélkül",
+      "ki": "b",
+      "nehézség": 7,
+      "módosító": -1
+    },
+    "dobások": [
+      {
+        "kocka": 6,
+        "érték": 3
+      }
+    ],
+    "eredmény": {
+      "szituáció": "pialas",
+      "ág": "hányás_nélkül",
+      "nehézség": {
+        "érték": 7,
+        "feltétel": null
+      },
+      "módosítók": [],
+      "próba": "tulajdonság",
+      "tulajdonság": "edzettség",
+      "fortélyBónuszok": [
+        {
+          "érték": 2,
+          "leírás": "Futás (2): Edzettség próba hosszútávfutáskor"
+        }
+      ],
+      "bázis": 2,
+      "célszám": 7,
+      "ellenpróba": false,
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "dobás",
+      "dobás": {
+        "rolls": [
+          3
+        ],
+        "eredmény": 3
+      },
+      "összeg": 5,
+      "siker": false,
+      "felirat": "Sikertelen",
+      "összetett": null,
+      "vállalás": null
+    },
+    "változás": []
+  },
+  {
+    "n": 7,
+    "kör": 0,
+    "lépés": {
+      "lépés": "ellenpróba",
+      "próbázó": {
+        "lépés": "tulajdonságpróba",
+        "ki": "a",
+        "tulajdonság": "gyorsaság"
+      },
+      "ellenfél": {
+        "lépés": "képzettségpróba",
+        "ki": "b",
+        "képzettség": "akrobatika",
+        "tulajdonság": "gyorsaság"
+      }
+    },
+    "dobások": [
+      {
+        "kocka": 6,
+        "érték": 5
+      },
+      {
+        "kocka": 10,
+        "érték": 5
+      }
+    ],
+    "eredmény": {
+      "próbázó": {
+        "próba": "tulajdonság",
+        "tulajdonság": "gyorsaság",
+        "fortélyBónuszok": [
+          {
+            "érték": 2,
+            "leírás": "Futás (2): Gyorsaság próba rövidtávfutáskor"
+          }
+        ],
+        "bázis": 3,
+        "célszám": null,
+        "ellenpróba": true,
+        "ehSzint": 0,
+        "ehForrásSzint": 0,
+        "ehForrások": [],
+        "érzék": null,
+        "érzékOpciók": [],
+        "szituációs": [],
+        "kimenet": "dobás",
+        "dobás": {
+          "rolls": [
+            5
+          ],
+          "eredmény": 5
+        },
+        "összeg": 8,
+        "siker": null,
+        "felirat": null,
+        "összetett": null,
+        "vállalás": null
+      },
+      "ellenfél": {
+        "próba": "képzettség",
+        "képzettség": "akrobatika",
+        "tulajdonság": "gyorsaság",
+        "szint": 3,
+        "képzetlen": false,
+        "effSzint": 3,
+        "kiterjesztésMód": 0,
+        "helyzetfüggő": 0,
+        "képzetlenBüntetés": 0,
+        "módosítóTáblák": [
+          {
+            "kategória": "Körülmény",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Csúszós talaj"
+              },
+              {
+                "érték": 0,
+                "leírás": "Normál talaj"
+              }
+            ]
+          },
+          {
+            "kategória": "Asszisztencia",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": 3,
+                "leírás": "segítség(3)"
+              },
+              {
+                "érték": 6,
+                "leírás": "segítség(6)"
+              }
+            ]
+          }
+        ],
+        "kiterjesztőFortélyok": [],
+        "bázis": 6,
+        "célszám": null,
+        "ellenpróba": true,
+        "ehSzint": 0,
+        "ehForrásSzint": 0,
+        "ehForrások": [],
+        "érzék": null,
+        "érzékOpciók": [],
+        "szituációs": [],
+        "kimenet": "dobás",
+        "dobás": {
+          "rolls": [
+            5
+          ],
+          "eredmény": 5
+        },
+        "összeg": 11,
+        "siker": null,
+        "felirat": null,
+        "összetett": null,
+        "vállalás": null
+      },
+      "győztes": "ellenfél"
+    },
+    "változás": []
+  },
+  {
+    "n": 8,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "allapot_felmeres_masik_elfszabasu",
+      "ág": "harcmodor",
+      "ki": "a",
+      "képzettség": "harcmodor/kardvívás",
+      "sor": 0
+    },
+    "dobások": [],
+    "eredmény": {
+      "szituáció": "allapot_felmeres_masik_elfszabasu",
+      "ág": "harcmodor",
+      "nehézség": {
+        "érték": 9,
+        "feltétel": "alap"
+      },
+      "módosítók": [],
+      "próba": "képzettség",
+      "képzettség": "harcmodor/kardvívás",
+      "tulajdonság": "intelligencia",
+      "szint": 8,
+      "képzetlen": false,
+      "effSzint": 8,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [],
+      "kiterjesztőFortélyok": [],
+      "bázis": 9,
+      "célszám": 9,
+      "ellenpróba": false,
+      "ehSzint": -1,
+      "ehForrásSzint": -1,
+      "ehForrások": [
+        "Fizikai (Fáradtság, Fejfájás): -1"
+      ],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "biztos_siker",
+      "siker": true,
+      "felirat": "Biztos siker"
+    },
+    "változás": []
+  },
+  {
+    "n": 9,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "nyomok_nyomkovetes_varos",
+      "ág": "észrevétel",
+      "ki": "b",
+      "nehézség": 12,
+      "módosítók": [
+        "kapkodós, időnyomás"
+      ]
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 4
+      },
+      {
+        "kocka": 10,
+        "érték": 4
+      }
+    ],
+    "eredmény": {
+      "szituáció": "nyomok_nyomkovetes_varos",
+      "ág": "észrevétel",
+      "nehézség": {
+        "érték": 12,
+        "feltétel": null
+      },
+      "módosítók": [
+        {
+          "név": "kapkodós, időnyomás",
+          "érték": 3,
+          "csoport": "idő",
+          "nehézségre": true
+        }
+      ],
+      "próba": "képzettség",
+      "képzettség": "észlelés",
+      "tulajdonság": "érzékenység",
+      "szint": 6,
+      "képzetlen": false,
+      "effSzint": 6,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [
+        {
+          "kategória": "Keresés",
+          "mód": "multi",
+          "sorok": [
+            {
+              "érték": -3,
+              "leírás": "Gyorsan, nyomás alatt keresni"
+            },
+            {
+              "érték": 3,
+              "leírás": "Aktív, koncentrált keresés"
+            }
+          ]
+        },
+        {
+          "kategória": "Zavaró körülmények",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": -6,
+              "leírás": "Nagyon zavaró"
+            },
+            {
+              "érték": -3,
+              "leírás": "Enyhén zavaró"
+            },
+            {
+              "érték": 0,
+              "leírás": "Normál körülmények"
+            }
+          ]
+        },
+        {
+          "kategória": "Fortélyok",
+          "mód": "multi",
+          "sorok": [
+            {
+              "érték": 2,
+              "leírás": "Éber alvó (1): Észlelés próba alvás közben"
+            }
+          ]
+        }
+      ],
+      "kiterjesztőFortélyok": [
+        "keresés_rejtés"
+      ],
+      "bázis": 6,
+      "célszám": 15,
+      "ellenpróba": false,
+      "ehSzint": -1,
+      "ehForrásSzint": -1,
+      "ehForrások": [
+        "Fizikai (Fáradtság, Fejfájás): -1"
+      ],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "dobás",
+      "dobás": {
+        "rolls": [
+          4,
+          4
+        ],
+        "eredmény": 4
+      },
+      "összeg": 10,
+      "siker": false,
+      "felirat": "Sikertelen",
+      "összetett": null,
+      "vállalás": null
+    },
+    "változás": []
+  },
+  {
+    "n": 10,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "ugras_magasba_tavolba",
+      "ág": "távolba",
+      "ki": "a",
+      "tulajdonság": "ügyesség",
+      "sor": 1,
+      "módosítók": [
+        "helyből ugrás",
+        "merev páncél"
+      ]
+    },
+    "dobások": [],
+    "eredmény": {
+      "szituáció": "ugras_magasba_tavolba",
+      "ág": "távolba",
+      "nehézség": {
+        "érték": 9,
+        "feltétel": "4 m"
+      },
+      "módosítók": [
+        {
+          "név": "helyből ugrás",
+          "érték": -6,
+          "csoport": "nekifutás"
+        },
+        {
+          "név": "merev páncél",
+          "érték": -6,
+          "csoport": "páncél"
+        }
+      ],
+      "próba": "képzettség",
+      "képzettség": "akrobatika",
+      "tulajdonság": "ügyesség",
+      "szint": 3,
+      "képzetlen": false,
+      "effSzint": 3,
+      "kiterjesztésMód": 0,
+      "helyzetfüggő": 0,
+      "képzetlenBüntetés": 0,
+      "módosítóTáblák": [
+        {
+          "kategória": "Körülmény",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": -6,
+              "leírás": "Csúszós talaj"
+            },
+            {
+              "érték": 0,
+              "leírás": "Normál talaj"
+            }
+          ]
+        },
+        {
+          "kategória": "Asszisztencia",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 3,
+              "leírás": "segítség(3)"
+            },
+            {
+              "érték": 6,
+              "leírás": "segítség(6)"
+            }
+          ]
+        }
+      ],
+      "kiterjesztőFortélyok": [],
+      "bázis": -6,
+      "célszám": 9,
+      "ellenpróba": false,
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
+      "érzék": null,
+      "érzékOpciók": [],
+      "szituációs": [],
+      "kimenet": "lehetetlen",
+      "siker": false,
+      "felirat": "Lehetetlen"
+    },
+    "változás": []
+  },
+  {
+    "n": 11,
+    "kör": 0,
+    "lépés": {
+      "lépés": "szituáció",
+      "szituáció": "lopas_kirablas",
+      "ki": "a",
+      "ellenfél": {
+        "ki": "b",
+        "tulajdonság": "intelligencia",
+        "módosítók": [
+          "aktív észlelés"
+        ]
+      }
+    },
+    "dobások": [
+      {
+        "kocka": 10,
+        "érték": 8
+      },
+      {
+        "kocka": 10,
+        "érték": 5
+      },
+      {
+        "kocka": 10,
+        "érték": 10
+      }
+    ],
+    "eredmény": {
+      "szituáció": "lopas_kirablas",
+      "ág": "lopás",
+      "módosítók": {
+        "próbázó": [],
+        "ellenfél": [
+          {
+            "név": "aktív észlelés",
+            "érték": 3
+          }
+        ]
+      },
+      "próbázó": {
+        "próba": "képzettség",
+        "képzettség": "lopás",
+        "tulajdonság": "ügyesség",
+        "szint": 0,
+        "képzetlen": true,
+        "effSzint": 0,
+        "kiterjesztésMód": 0,
+        "helyzetfüggő": 0,
+        "képzetlenBüntetés": 3,
+        "módosítóTáblák": [
+          {
+            "kategória": "Körülmény",
+            "mód": "multi",
+            "sorok": [
+              {
+                "érték": -3,
+                "leírás": "Kapkodni kell"
+              },
+              {
+                "érték": -3,
+                "leírás": "Nincs meg a testközel-távolság, csak pár lépés"
+              },
+              {
+                "érték": -3,
+                "leírás": "Több tárgy egyszerre"
+              },
+              {
+                "érték": 3,
+                "leírás": "Zajos, zsibongó környezet"
+              }
+            ]
+          }
+        ],
+        "kiterjesztőFortélyok": [
+          "bűvészet"
+        ],
+        "bázis": 3,
+        "célszám": null,
+        "ellenpróba": true,
+        "ehSzint": 0,
+        "ehForrásSzint": 0,
+        "ehForrások": [],
+        "érzék": null,
+        "érzékOpciók": [],
+        "szituációs": [],
+        "kimenet": "dobás",
+        "dobás": {
+          "rolls": [
+            8
+          ],
+          "eredmény": 8
+        },
+        "összeg": 11,
+        "siker": null,
+        "felirat": null,
+        "összetett": null,
+        "vállalás": null
+      },
+      "ellenfél": {
+        "próba": "képzettség",
+        "képzettség": "észlelés",
+        "tulajdonság": "intelligencia",
+        "szint": 6,
+        "képzetlen": false,
+        "effSzint": 6,
+        "kiterjesztésMód": 0,
+        "helyzetfüggő": 0,
+        "képzetlenBüntetés": 0,
+        "módosítóTáblák": [
+          {
+            "kategória": "Keresés",
+            "mód": "multi",
+            "sorok": [
+              {
+                "érték": -3,
+                "leírás": "Gyorsan, nyomás alatt keresni"
+              },
+              {
+                "érték": 3,
+                "leírás": "Aktív, koncentrált keresés"
+              }
+            ]
+          },
+          {
+            "kategória": "Zavaró körülmények",
+            "mód": "single",
+            "sorok": [
+              {
+                "érték": -6,
+                "leírás": "Nagyon zavaró"
+              },
+              {
+                "érték": -3,
+                "leírás": "Enyhén zavaró"
+              },
+              {
+                "érték": 0,
+                "leírás": "Normál körülmények"
+              }
+            ]
+          },
+          {
+            "kategória": "Fortélyok",
+            "mód": "multi",
+            "sorok": [
+              {
+                "érték": 2,
+                "leírás": "Éber alvó (1): Észlelés próba alvás közben"
+              }
+            ]
+          }
+        ],
+        "kiterjesztőFortélyok": [
+          "keresés_rejtés"
+        ],
+        "bázis": 10,
+        "célszám": null,
+        "ellenpróba": true,
+        "ehSzint": -1,
+        "ehForrásSzint": -1,
+        "ehForrások": [
+          "Fizikai (Fáradtság, Fejfájás): -1"
+        ],
+        "érzék": null,
+        "érzékOpciók": [],
+        "szituációs": [],
+        "kimenet": "dobás",
+        "dobás": {
+          "rolls": [
+            5,
+            10
+          ],
+          "eredmény": 5
+        },
+        "összeg": 15,
+        "siker": null,
+        "felirat": null,
+        "összetett": null,
+        "vállalás": null
+      },
+      "győztes": "ellenfél"
+    },
+    "változás": []
+  }
+]

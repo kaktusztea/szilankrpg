@@ -67,6 +67,8 @@ export interface KépzettségPróbaVálasztás {
   /** Toggled-on situational státusz rows (`SzituációsEH.kulcs`). */
   szitBe: ReadonlySet<string>;
   fizikaiKépzetlen: boolean;
+  /** Extra dobásmódosító (headless sim: KM / szituáció); the popups have none. */
+  módosító?: number;
 }
 
 /** The roll-independent state of a Képzettségpróba. */
@@ -100,7 +102,7 @@ export function képzettségPróbaÁllapot(c: KépzettségPróbaKontextus, v: K�
   const tulÉrték = v.tulajdonság !== null ? c.tulajdonságok[v.tulajdonság] : 0;
   const helyettesítőSzint = v.helyettesítés ? képzettségSzint(c.képzettségek, v.helyettesítés) : null;
   const effSzint = calcEffSzint(c.szint, helyettesítőSzint, v.vállalás, szitModÖsszeg, c.próba.helyettesítés);
-  const bázis = tulÉrték + effSzint + kit.mod;
+  const bázis = tulÉrték + effSzint + kit.mod + (v.módosító ?? 0);
   const vanCélszám = !v.ellenpróba && !ismeretlen && v.nehézség !== null;
   const lehetetlen = kész && vanCélszám && probaLehetetlen(bázis, p.kocka, effNehézség ?? 0);
   const biztosSiker = kész && vanCélszám && !lehetetlen && probaBiztosSiker(bázis, effNehézség ?? 0);
@@ -136,13 +138,15 @@ export interface TulajdonságPróbaVálasztás {
   ehKézi: number | null;
   érzék: string | null | undefined;
   szitBe: ReadonlySet<string>;
+  /** Extra dobásmódosító (headless sim: KM / szituáció); the popups have none. */
+  módosító?: number;
 }
 
 /** The roll-independent state of a Tulajdonságpróba (§37.1). */
 export function tulajdonságPróbaÁllapot(c: TulajdonságPróbaKontextus, v: TulajdonságPróbaVálasztás) {
   const p = c.próba.tulajdonság;
   const bónusz = c.fortélyBónuszok.reduce((s, b, i) => s + (v.bónuszBe[i] ? b.érték : 0), 0);
-  const bázis = c.érték + bónusz;
+  const bázis = c.érték + bónusz + (v.módosító ?? 0);
   const érzékek = próbaÉrzékek(c.aktívStátuszok, c.statuszDefs, c.esemenyek, null, '', c.tulajdonságNév);
   const érzék = v.érzék === null ? érzékek.érintett[0] : v.érzék;
   const státuszEH = calcStátuszTulajdonságPróbaEH(c.aktívStátuszok, c.statuszDefs, c.esemenyek, c.tulajdonságNév, érzék);

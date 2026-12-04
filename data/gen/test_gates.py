@@ -11,6 +11,8 @@ import os
 import tempfile
 import unittest
 
+import yaml
+
 from .common import SOURCES_DIR, SCHEMAS_DIR, load_yaml
 from .schema import validate_schema
 from .naming_lint import lint
@@ -22,6 +24,7 @@ from .validators import (
     validate_effekt_hivatkozasok, id_hibak, session_toggle_hibak, proba_alcel_hibak,
     proba_alcel_refs,
 )
+from .szituaciok import szituacio_hibak, szituacio_mapping
 from .hivatkozas import id_hivatkozasi_hibak, manover_ref_hibak, kepz_ref_hiba, fortely_ids
 from .kiterjesztes_check import kiterjesztes_sync_hibak, kiterjesztes_leiras_hibak, md_tetel_leiras_van
 
@@ -361,6 +364,38 @@ class FrissessegCache(unittest.TestCase):
                         contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
                     generate_tables.main()
                 self.assertFalse(cache.sources_unchanged(), 'a bukott futás után nem maradhat érvényes hash')
+
+
+class SzituacioGate(unittest.TestCase):
+    """szituaciok.yaml ↔ md/szituaciok (gen/szituaciok.py): a valódi adat átmegy, a sodródás bukik."""
+
+    def _hibak(self, módosít):
+        sz = copy.deepcopy(src('szituaciok.yaml'))
+        módosít({x['id']: x for x in sz['szituációk']})
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'szituaciok.yaml'), 'w', encoding='utf-8') as f:
+                yaml.safe_dump(sz, f, allow_unicode=True)
+            return szituacio_hibak(d)
+
+    def test_valodi_atmegy(self):
+        self.assertEqual(szituacio_hibak(), [])
+
+    def test_md_ben_nem_szereplo_nehezseg_bukik(self):
+        self.assertTrue(self._hibak(lambda d: d['elugrani_lovaskocsi_elol']['próbák'][0]['nehézség'][0].update(érték=22)))
+
+    def test_md_ben_nem_szereplo_modosito_bukik(self):
+        self.assertTrue(self._hibak(lambda d: d['koteltanc']['próbák'][0]['módosítók'][0].update(érték=-4)))
+
+    def test_ismeretlen_kepzettseg_es_tulajdonsag_bukik(self):
+        self.assertTrue(self._hibak(lambda d: d['koteltanc']['próbák'][0].update(képzettség='nincs_ilyen')))
+        self.assertTrue(self._hibak(lambda d: d['pialas']['próbák'][0].update(tulajdonság=['erőnlét'])))
+
+    def test_nehezseg_es_ellenproba_egyutt_bukik(self):
+        self.assertTrue(self._hibak(lambda d: d['pialas']['próbák'][0].update(nehézség=[{'érték': 5, 'feltétel': 'x'}])))
+
+    def test_mapping_a_kapcsolodikbol(self):
+        m = szituacio_mapping()
+        self.assertIn({'név': 'Esés magasból', 'fájl': 'szituaciok/eses_magasbol.md'}, m['képzettség:akrobatika'])
 
 
 if __name__ == '__main__':

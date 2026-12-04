@@ -2,6 +2,7 @@
 
 import os
 
+from .szituaciok import szituacio_mapping
 from .common import SOURCES_DIR, SCHEMAS_DIR, load_yaml, write_json, hibak_kilep
 from .schema import validate_schema
 from .validators import tiltas_ids_of, proba_alcel_hibak, proba_alcel_refs, id_hibak, session_toggle_hibak
@@ -25,8 +26,7 @@ def generate_fortelyok():
     result = []
     errors = []
     id_elemek = []
-    szit_path = os.path.join(SOURCES_DIR, 'szituacio_mapping.yaml')
-    szit_mapping = (load_yaml(szit_path) or {}) if os.path.exists(szit_path) else {}
+    szit_mapping = szituacio_mapping()
     valid_csoportok = {'harci', 'általános', 'érzékek', 'szabad', 'kiemelt', 'misztikus'}
     for root, dirs, files in os.walk(fdir):
         dirs.sort()

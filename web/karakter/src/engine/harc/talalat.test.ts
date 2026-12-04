@@ -5,7 +5,7 @@ import { applySebFpCserével, buildRubrikák } from './ep-logic';
 
 const k = { fegyverviszony_küszöb: 2, túldobás_lépcső: 5, túldobás_SP: 3, győzelmi_vé: 3,
   s4_próba: { képzettség: 'fájdalomtűrés', tulajdonság: 'edzettség', nehézség: 12, kudarc_státusz: 'eszmélet (3)' },
-  haldoklás_próba: { tulajdonság: 'edzettség', nehézség: 5 } };
+  haldoklás_próba: { tulajdonság: 'edzettség', nehézség: 4 } };
 
 describe('talalat', () => {
   it('md/064_02_04 többszörös találat: 60 vs 49 → +6 SP; 0..4 túldobás → 0; elhibázott → 0', () => {

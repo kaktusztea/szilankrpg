@@ -5,14 +5,14 @@ import os
 from .common import SOURCES_DIR, hu_sort_key, load_yaml, write_json, hibak_kilep
 from .schema import validate_schema
 from .validators import id_hibak
+from .szituaciok import szituacio_mapping
 
 
 def generate_kepzettsegek():
     """kepzettsegek/**/*.yaml → kepzettsegek.json"""
     kdir = os.path.join(SOURCES_DIR, 'kepzettsegek')
     # Load szituáció mapping
-    szit_path = os.path.join(SOURCES_DIR, 'szituacio_mapping.yaml')
-    szit_mapping = load_yaml(szit_path) if os.path.exists(szit_path) else {}
+    szit_mapping = szituacio_mapping()
     result = []
     errors = []
     id_elemek = []

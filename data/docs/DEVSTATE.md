@@ -18,7 +18,7 @@
 ## Nyitott tételek (áttekintés)
 
 - **Fegyverek: hangolás és utómunka** - paraméter-hangolási javaslat (jóváhagyásra vár), `raw`→`final`, custom fegyver
-- **Headless sim** - F1 (próbák) + F2 (közelharci kör) kész; F3 szituációk (md/150), F4 manőver / távharc / Monte Carlo, hiányzó harci szabályok
+- **Headless sim** - F1 (próbák) + F2 (közelharci kör) + F3 (szituációk, md/150) kész; F4 manőver / távharc / Monte Carlo, hiányzó harci szabályok
 - **Good to have** 💡 - Harc alakzatban (§28), Méreggenerátor (§39), Manőver popup konstansok → `konstansok.yaml`, ellenfél statblokk nézet (nem sürgős)
 
 ---
@@ -106,11 +106,11 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
   Gnóm (3), Erdőpille (2) méretét adja. A többi faj `méret_kategória: 4` feltételezés (a yaml-ban megjelölve): Amund, Anatyda,
   Buzzgoblin, Dzsenn, Elar, Elf, Feenhar, Gyíklény, Homano, Homoki elf, Kevert fajú, Khal, Kineta, Kobold, Kyr, Saskaharcos,
   Tűzkobold. KM pontosítás kell.
-- [ ] **md/061_03 Haldoklás nehézsége**: „5 (Átlagos)", de a Tulajdonságpróba skálán 5 = Nehéz, Átlagos = 4. A sim az 5-öt
-  használja (`konstansok.harc_feloldás.haldoklás_próba`) - KM döntés, az md javítandó.
 - [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
   már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája F4-ben.
-- [ ] **F3 szituációk** (md/150, 47 fájl): forgatókönyv-sablonok + a nehézség-táblák `helyzetfüggő_módosítók` formátumba.
+- [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 32/47 szituációnak van gépi próbája. Üres `próbák`
+  (`megjegyzés`-sel): 13 harci / távharc szituáció (manőver, távharc, kezdeményezés-módosító kell: F4), Víz alatt bírni,
+  Humán tudományos ismeretek (nincs próba). A kitöltés KM-átnézése: a módosítók iránya (dobás / célszám) és a csoportok.
 - [ ] **F4**: manőver, távharc (CÉ, Lövéskitérés), Monte Carlo statisztika, beépített döntési stratégiák, a Python
   harcszimulátor (`code/fegyvergenerator/harcszimulator.py`) összevetése a TS motorral; opcionális MCP wrapper.
 - [ ] A próba-popup dobás-sorrendje (`useProbaDobas` + Vállalás k6) és a `próbaDobás` ma párhuzamos: a szabály közös

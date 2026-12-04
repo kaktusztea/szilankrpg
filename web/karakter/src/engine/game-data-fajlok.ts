@@ -1,6 +1,6 @@
 import type { Karakter } from './types';
 import type { Rule } from './reactive';
-import type { KonstansokRaw, KepzettsegDef, KiterjesztesEntry, FortelySummary, TradicioEntry, NyelvEntry, TaktikaEntry, HarciHelyzetEntry, ManoverEntry, StatuszEntry, EsemenyEntry, HatterekData, SebzésjellegPáncélMátrix, FegyverExtraDef, GameData, FegyverAlap, TavfegyverAlap, TavharcSzorzok } from './data-types';
+import type { KonstansokRaw, KepzettsegDef, KiterjesztesEntry, FortelySummary, TradicioEntry, NyelvEntry, TaktikaEntry, HarciHelyzetEntry, ManoverEntry, StatuszEntry, EsemenyEntry, HatterekData, SebzésjellegPáncélMátrix, FegyverExtraDef, GameData, FegyverAlap, TavfegyverAlap, TavharcSzorzok, SzituációDef } from './data-types';
 
 /**
  * The GameData table files (relative to the data root) - the one list both loaders read: the browser
@@ -19,6 +19,7 @@ const GAME_DATA_FÁJLOK = {
   primerFortelyok: 'tables/primer_fortelyok.json',
   fajKeretek: 'tables/faj_tulajdonsag_keretek.json',
   fajMéret: 'tables/faj_meret.json',
+  szituációk: 'tables/szituaciok.json',
   fajFortélyok: 'tables/faj_fortelyok.json',
   fortelySummaries: 'tables/fortelyok.json',
   tradiciok: 'tables/tradiciok.json',
@@ -77,6 +78,7 @@ function összeállít(r: Record<FájlKulcs, unknown>): GameData {
     primerFortelyok: r.primerFortelyok as string[],
     fajKeretek: r.fajKeretek as Record<string, Record<string, [number, number]>>,
     fajMéret: r.fajMéret as Record<string, number>,
+    szituációk: r.szituációk as SzituációDef[],
     fajFortélyok: r.fajFortélyok as Record<string, Record<string, number>>,
     fortelySummaries: r.fortelySummaries as FortelySummary[],
     tradiciok: r.tradiciok as TradicioEntry[],

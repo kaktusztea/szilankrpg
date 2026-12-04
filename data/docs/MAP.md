@@ -120,6 +120,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `cli.ts` | CLI belépési pont (`run` / `step` / `replay` / `allapot`), bundle: `scripts/build-sim.mjs` → `dist-sim/sim.mjs` |
 | `vilag.ts` | `Világ` (seed, kör, környezet, harcosok = karakter work példányok), forgatókönyv betöltés + validáció |
 | `feloldas.ts` | Lépés-típusok, `végrehajt` (bemenet-ellenőrzés + engine bekötés + napló-bejegyzés), `futtat`, `visszajátszik` |
+| `szituacio.ts` | `szituáció` lépés (szituaciok.yaml ág → próba-lépés, nehézség-tábla, nevesített módosítók) + `ellenpróba` lépés (két próba, összetett ellenpróba) |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
 | `kocka.ts` | Lépésenkénti seedelt kockaforrás (mulberry32) + kötelező dobások, `SimHiba` |
 | `load-gamedata.ts` | GameData Node-ból (fs) - a vitest is ezt használja (`__tests__/load-gamedata.ts`) |
@@ -390,7 +391,7 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `hatasok.yaml` | Hatás mechanikák | - (csak validáció, az app nem tölti be) |
 | `esemenyek.yaml` | Célpontok/események (24 db) | `esemenyek.json` |
 | `hatterek.yaml` | Leíró + Karma hátterek | `hatterek.json` |
-| `szituacio_mapping.yaml` | Képzettség / fortély → Szituáció kapcsolatok (kulcs `képzettség:<id>[/<elem>]` / `fortély:<id>`) | → `kepzettsegek.json` (`kapcsolódó_szituációk`, `kapcsolódó_szituációk_elem`), `fortelyok.json` (`kapcsolódó_szituációk`) |
+| `szituaciok.yaml` | md/150 szituációk gépi kivonata (próba-ágak, nehézség-tábla, ellenpróba, dobásmódosítók; gate: `gen/szituaciok.py` az md-vel) + képzettség / fortély kapcsolatok (`kapcsolódik`: `képzettség:<id>[/<elem>]` / `fortély:<id>`) | → `szituaciok.json` (sim `szituáció` lépés), `kepzettsegek.json` (`kapcsolódó_szituációk`, `kapcsolódó_szituációk_elem`), `fortelyok.json` (`kapcsolódó_szituációk`) |
 | `fegyverek/fegyverek.yaml` (+ `fegyverek_fixed.json`) | Fegyver v2 definíciók (módok[], fegyverhossz, sebzésjelleg) | `fegyverek_v2.json` |
 | `fegyverek/sebzesjelleg_pancel_matrix.yaml` | Sebzésjelleg × páncélosztály SP-delta mátrix | `sebzesjelleg_pancel_matrix.json` |
 | `fegyverek/extrak.yaml` | Fegyver-extrák (pl. `cél_páncél` SP-hatások) | `fegyver_extrak.json` |
