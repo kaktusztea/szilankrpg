@@ -44,8 +44,6 @@ VÉ: +5
 
 🔆 Fárasztó Taktika **NEM** alkalmazható Láthatatlan ellenfél ellen
 
-🔆 Áldozat oldalon:
-
 ---
 
 ## Láthatatlan - teljesen
