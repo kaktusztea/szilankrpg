@@ -28,7 +28,7 @@ export interface HarcÁllapot {
   /** KÉ order of the round, highest first; `egyidejű`: same total as the previous one (md/064_02_01). */
   sorrend: { id: string; ké: number; egyidejű?: boolean }[];
   /** Remaining attacks in resolution order (md/063_01: everyone's 1st, then 2nd, ...); `bónusz`: Kaszabolás. */
-  sor: { ki: string; index: number; bónusz?: boolean }[];
+  sor: { ki: string; index: number; bónusz?: boolean; táv?: boolean }[];
   /** Kaszabolás bonus attacks used this round. */
   bónuszHasznált: Record<string, number>;
   /** Fáradás-VÉ lost in this / the previous round (Harcos elme 3. fok). */
@@ -36,6 +36,8 @@ export interface HarcÁllapot {
   előzőKörVeszteség: Record<string, number>;
   /** Open Roham exchanges (`lejárat: első_csere`): attacker → target, closed by the target's counter-attack or kör_vége. */
   csere: Record<string, string>;
+  /** Round of the last reloading shot (nyílpuska, md/075): the next round is spent reloading. Kept across rounds. */
+  újratöltés?: Record<string, number>;
   /** Who used a manőver this round (md/066_03: max 1 / round). */
   manőverHasznált?: string[];
   /** The manőver in progress (one `manőver_fázis` step per phase; nothing else may happen meanwhile). */

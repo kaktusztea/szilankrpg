@@ -11,7 +11,7 @@ import { SimHiba, lépésKocka, type NaplóDobás } from './kocka';
 import { autoStátuszCélok, autoStátuszok, harcos, type Világ } from './vilag';
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
 import { MANŐVER_KULCSOK, manőver, manőverFázis, manőverMegszakít, type ManőverFázisLépés, type ManőverLépés, type ManőverMegszakítLépés } from './manover';
-import { TÁVHARC_KULCSOK, lövés, type LövésLépés } from './tavharc';
+import { TÁVHARC_KULCSOK, lövés, területlövés, type LövésLépés, type TerületlövésLépés } from './tavharc';
 import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
@@ -68,7 +68,7 @@ export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: str
 
 export interface KörVégeLépés { lépés: 'kör_vége' }
 
-export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | ManőverMegszakítLépés | LövésLépés | BeállítLépés | KörVégeLépés | HarcLépés;
+export type Lépés = TulajdonságpróbaLépés | KépzettségpróbaLépés | SzituációLépés | EllenpróbaLépés | ManőverLépés | ManőverFázisLépés | ManőverMegszakítLépés | LövésLépés | TerületlövésLépés | BeállítLépés | KörVégeLépés | HarcLépés;
 
 export interface Változás {
   harcos?: string;
@@ -130,6 +130,7 @@ export function végrehajt(
     case 'manőver': ({ világ: új, eredmény } = manőver(világ, lépés, data)); break;
     case 'manőver_fázis': ({ világ: új, eredmény } = manőverFázis(világ, lépés, data, kocka)); break;
     case 'lövés': ({ világ: új, eredmény } = lövés(világ, lépés, data, kocka)); break;
+    case 'területlövés': ({ világ: új, eredmény } = területlövés(világ, lépés, data, kocka)); break;
     case 'manőver_megszakít': ({ világ: új, eredmény } = manőverMegszakít(világ)); break;
     case 'kör_vége':
       függőManőverHiba(világ);

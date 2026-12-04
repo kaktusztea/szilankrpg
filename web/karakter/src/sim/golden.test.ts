@@ -5,6 +5,9 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { forgatókönyvFájl, kezdőVilág } from './vilag';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
+import { clampEHSzint } from '../engine/dice';
+import { collectCéDobásInfo, netElőnySzint } from '../engine/harc/combat-roll-info';
+import { távTámadások } from './tavharc';
 
 /**
  * Golden journals (__golden__/<név>.naplo.json): the current rules must give the same result for every step.
@@ -161,5 +164,59 @@ describe('sim lövés', () => {
     expect(e.vé).toBe(e.szorzóÖsszeg * e.cella);
     expect(e.kimenet).toBe('nem_talált');
     expect(r.bejegyzés.változás).toEqual([]);
+  });
+});
+
+describe('sim távharc kör: lövések száma (md/078), nyílpuska újratöltés (md/075)', () => {
+  const világ = kezdőVilág({ seed: 4, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+  const fut = (v: typeof világ, ls: unknown[]) => futtat(v, ls as Lépés[], data).világ;
+  const lő = { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 10, eh: 0, dobások: [1] };
+  it('a távharcos sorhelyei a távfegyver ütemét követik; közelharci támadás / lövés a rossz helyen hiba', () => {
+    const v = fut(világ, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }]);
+    expect(v.harc!.sor.length).toBe(távTámadások(v.harcosok[0].karakter, data).szám);
+    expect(v.harc!.sor.every(t => t.táv)).toBe(true);
+    expect(() => fut(v, [{ lépés: 'támadás', ki: 'a', cél: 'b' }])).toThrow(/lövés/);
+    const közel = fut(világ, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'] }]);
+    expect(() => fut(közel, [lő])).toThrow(/távharc/);
+  });
+  it('nyílpuska: lövés után a következő kör újratöltés (0 támadás)', () => {
+    const nyp = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ alap: 'Nyílpuska', idea: 0 }] }]);
+    expect(távTámadások(nyp.harcosok[0].karakter, data)).toEqual({ szám: 1, újratöltés: true });
+    const k1 = fut(nyp, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }, lő, { lépés: 'kör_vége' },
+      { lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }]);
+    expect(k1.harc!.sor).toEqual([]);
+    const k2 = fut(k1, [{ lépés: 'kör_vége' }, { lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }]);
+    expect(k2.harc!.sor.length).toBe(1);
+  });
+});
+
+describe('sim páros hajítás (md/073), területlövés (md/077)', () => {
+  const világ = kezdőVilág({ seed: 6, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter },
+    { id: 'c', oldal: 1, karakter: data.testKarakter }, { id: 'd', oldal: 1, karakter: data.testKarakter }] }, data);
+  const fut = (v: typeof világ, l: unknown, kényszer?: number[]) => végrehajt(v, l as Lépés, 0, data, kényszer);
+  it('páros: csak hajítófegyverrel; két Célzó dobás, mindkettő Hátrány-1', () => {
+    expect(() => fut(világ, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 5, páros: true })).toThrow(/hajítófegyver/);
+    const v = futtat(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ alap: 'Hajítótőr', idea: 0 }] }] as Lépés[], data).világ;
+    const e = fut(v, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 5, páros: true }).bejegyzés.eredmény as { lövések: { céEh: number }[] };
+    expect(e.lövések.length).toBe(2);
+    const alapEh = clampEHSzint(netElőnySzint(collectCéDobásInfo(v.harcosok[0].karakter.session, v.harcosok[0].karakter, data).céHatások) - 1);
+    expect(e.lövések.map(x => x.céEh)).toEqual([alapEh, alapEh]);
+  });
+  it('területlövés: célszám = 10 + ⌊táv / 20⌋ - ⌊K / 3⌋ - lövészek + pajzs; +3-onként +1 találat', () => {
+    expect(() => fut(világ, { lépés: 'területlövés', lövészek: ['a'], célpontok: ['a'], íj: 'Rövid íj', távolság: 45 })).toThrow(/célpont is/);
+    const r = fut(világ, { lépés: 'területlövés', lövészek: ['a', 'b'], célpontok: ['d', 'c'], íj: 'Rövid íj', távolság: 45, pajzs: { d: 'kicsi' } }, [2, 20]);
+    const e = r.bejegyzés.eredmény as { K: number; alapCélszám: number; célpontok: { célszám: number; dobás: number; találat: number }[] };
+    expect(e.alapCélszám).toBe(10 + 2 - Math.floor(e.K / 3) - 2);
+    expect(e.célpontok[0]).toMatchObject({ célszám: e.alapCélszám + 3, dobás: 2, találat: 0 });
+    expect(e.célpontok[1]).toMatchObject({ dobás: 20, találat: 1 + Math.floor((20 - e.alapCélszám) / 3) });
+  });
+  it('területlövés: a csapat egy íja (nyílpuska nem); találatonként íj SP + átlagos Erőbónusz ↓ + átlagos Mesterfegyver ↓', () => {
+    expect(() => fut(világ, { lépés: 'területlövés', lövészek: ['a'], célpontok: ['c'], íj: 'Nyílpuska', távolság: 30 })).toThrow(/Íjászat/);
+    const r = fut(világ, { lépés: 'területlövés', lövészek: ['a', 'b'], célpontok: ['c'], íj: 'Rövid íj', távolság: 10 }, [20]);
+    const e = r.bejegyzés.eredmény as { sp: { íj: number; erőBónusz: number; mfBónusz: number; összesen: number }; célpontok: { találat: number; sebek: unknown[] }[] };
+    expect(e.sp.összesen).toBe(e.sp.íj + e.sp.erőBónusz + e.sp.mfBónusz);
+    expect(e.célpontok[0].sebek.length).toBe(e.célpontok[0].találat);
   });
 });

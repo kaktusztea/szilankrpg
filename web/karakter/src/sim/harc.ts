@@ -14,6 +14,7 @@ import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóM
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
 import { SimHiba } from './kocka';
+import { távTámadások } from './tavharc';
 import { autoStátuszCélok, autoStátuszok, harcos, type HarcÁllapot, type Harcos, type Világ } from './vilag';
 
 /**
@@ -31,6 +32,8 @@ export interface KezdeményezésLépés {
   eh?: Record<string, number>;
   /** Static bonus per harcos (the popup's „Statikus bónuszok"). */
   kézi?: Record<string, number>;
+  /** Who fights with the active ranged weapon this round: their attacks = the ranged rate (md/078), `lövés` steps. */
+  távharc?: string[];
   dobások?: number[];
 }
 export interface TámadásLépés {
@@ -60,7 +63,7 @@ export type HarcLépés = KörElejeLépés | KezdeményezésLépés | TámadásL
 
 export const HARC_KULCSOK: Record<HarcLépés['lépés'], string[]> = {
   kör_eleje: ['lépés'],
-  kezdeményezés: ['lépés', 'résztvevők', 'eh', 'kézi', 'dobások'],
+  kezdeményezés: ['lépés', 'résztvevők', 'eh', 'kézi', 'távharc', 'dobások'],
   támadás: ['lépés', 'ki', 'cél', 'mód', 'eh', 'sebzésEh', 'kézi', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
   seb: ['lépés', 'ki', 'érték', 'típus', 'sfé', 'elpusztíthatatlan', 'dobások'],
   passz: ['lépés', 'ki'],
@@ -102,7 +105,7 @@ export function körEleje(v: Világ, data: GameData) {
   függőManőverHiba(v);
   const előző = v.harc?.körVeszteség ?? {};
   const regeneráció: Record<string, number> = {};
-  let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző } };
+  let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}) } };
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
@@ -132,13 +135,19 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
   // Highest first; a tie stays in the given order and is marked simultaneous.
   const rendezett = [...dobások].sort((a, b) => b.ké - a.ké);
   const sorrend = rendezett.map((d, i) => ({ id: d.id, ké: d.ké, ...(i > 0 && d.ké === rendezett[i - 1].ké ? { egyidejű: true } : {}) }));
-  const támadások = Object.fromEntries(ids.map(id => [id, harcFejlécÉrtékek(data, harcos(v, id).karakter).ctx?.result.támadások ?? 0]));
+  const táv = new Set(l.távharc ?? []);
+  for (const id of táv) if (!ids.includes(id)) throw new SimHiba(`távharc: "${id}" nem résztvevő`);
+  // md/075: after a reloading nyílpuska shot the whole next round is the reload (no attack at all).
+  const újratölt = ids.filter(id => v.harc?.újratöltés?.[id] === v.kör - 1);
+  const támadások = Object.fromEntries(ids.map(id => [id, újratölt.includes(id) ? 0
+    : táv.has(id) ? távTámadások(harcos(v, id).karakter, data).szám
+      : harcFejlécÉrtékek(data, harcos(v, id).karakter).ctx?.result.támadások ?? 0]));
   const sor: HarcÁllapot['sor'] = [];
   for (let i = 1; i <= Math.max(0, ...Object.values(támadások)); i++) {
-    for (const s of sorrend) if (i <= támadások[s.id]) sor.push({ ki: s.id, index: i });
+    for (const s of sorrend) if (i <= támadások[s.id]) sor.push({ ki: s.id, index: i, ...(táv.has(s.id) ? { táv: true } : {}) });
   }
   const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor };
-  return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor } };
+  return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor, ...(újratölt.length ? { újratölt } : {}) } };
 }
 
 /** The attack queue with dead / out-of-fight heads dropped (they lose their turn). */
@@ -168,6 +177,7 @@ export function passz(v: Világ, l: PasszLépés, data: GameData) {
 export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka: Kocka) {
   párEllenőrzés(v, l.ki, l.cél, data);
   const { tétel, maradék, kimaradt } = sorbólKövetkező(v, l.ki, data);
+  if (tétel?.táv) throw new SimHiba(`${l.ki} ebben a körben távharcol (kezdeményezés \`távharc\`): lövés`);
   const világ: Világ = v.harc ? { ...v, harc: { ...v.harc, sor: maradék } } : v;
   const r = csapás(világ, l.ki, l.cél, { ...l, fajta: 'támadás', tétel: tétel ?? null, kimaradt }, data, kocka);
   return { világ: r.világ, eredmény: r.eredmény };
