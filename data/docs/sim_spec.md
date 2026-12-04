@@ -230,8 +230,9 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
 `web/karakter/src/sim/mcp.ts` (kezelő) + `mcp-main.ts` (stdio ciklus) → `dist-sim/sim-mcp.mjs`. JSON-RPC 2.0, soronként
 egy üzenet (MCP stdio transport), SDK nélkül: `initialize` (a kliens protokollverzióját adja vissza), `ping`, `tools/list`,
 `tools/call`; értesítésre nincs válasz. A stdout-on csak JSON-RPC megy. Konfiguráció: a repó gyökerében `.mcp.json`
-(`szilank-sim`: `node web/karakter/scripts/sim-mcp-start.mjs`, munkakönyvtár: a repó gyökere - a fájl-útvonalak ehhez
-képest értendők). Az indító (függőség nélkül) ellenőrzi a Node verziót (≥ 20) és a `web/karakter/node_modules`-t, buildel
+(`szilank-sim`: `node web/karakter/scripts/sim-mcp-start.mjs`). A relatív fájl-útvonalak a repó gyökeréhez képest
+értendők (a bundle helyéből, a kliens munkakönyvtárától függetlenül); abszolút útvonal is megy.
+Az indító (függőség nélkül) ellenőrzi a Node verziót (≥ 20) és a `web/karakter/node_modules`-t, buildel
 (`build-sim.mjs`, kimenete a stderr-re), majd betölti a szervert. Ha valami hiányzik vagy a build elbukik, egy minimális
 szerver indul egyetlen `szilank_sim_nem_elerheto` eszközzel, amelynek leírása (és az `initialize` `instructions`-a) az okot
 és a teendőt adja (pl. friss clone: `cd web/karakter && npm ci`) - így az agent látja, mi a baj.

@@ -11,8 +11,11 @@ import { mcpKezelő, type Kérés } from './mcp';
 
 const args = process.argv.slice(2);
 const i = args.indexOf('--data');
-const data = loadGameDataSync(i >= 0 ? args[i + 1] : resolve(dirname(fileURLToPath(import.meta.url)), '../../../data'));
-const kezel = mcpKezelő(data);
+// The bundle is web/karakter/dist-sim/sim-mcp.mjs: relative paths in tool calls mean the repo root, whatever the
+// client's working directory is (Claude Desktop does not start servers in the repo).
+const repó = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const data = loadGameDataSync(i >= 0 ? args[i + 1] : resolve(repó, 'data'));
+const kezel = mcpKezelő(data, repó);
 
 for await (const sor of createInterface({ input: process.stdin })) {
   if (!sor.trim()) continue;

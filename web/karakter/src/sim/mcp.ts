@@ -12,7 +12,7 @@ import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 /**
  * MCP server core (F4f): JSON-RPC 2.0 messages → responses, no SDK. The same functions as the CLI (sim/cli.ts); the
  * stdio loop is sim/mcp-main.ts. Sessions (a loaded scene + its journal, or a running automatic fight) live in memory.
- * Paths are relative to the server's working directory (the repo root with .mcp.json).
+ * Relative paths are resolved against `alapKönyvtár` (mcp-main.ts: the repo root, from the bundle's location).
  */
 
 type Json = Record<string, unknown>;
@@ -32,7 +32,7 @@ const szöveg = (s: { type: 'string'; description: string }) => s;
 const ESZKÖZÖK = [
   { name: 'betolt', description: 'Forgatókönyv vagy csapatfájl betöltése új munkamenetbe. Vissza: munkamenet id, jelenet, keret-figyelmeztetések.',
     inputSchema: { type: 'object', required: ['fajl'], properties: {
-      fajl: szöveg({ type: 'string', description: 'forgatókönyv.json vagy *.csapat.json útvonala (a szerver munkakönyvtárához képest)' }),
+      fajl: szöveg({ type: 'string', description: 'forgatókönyv.json vagy *.csapat.json útvonala (relatív: a repó gyökeréhez képest; abszolút is lehet)' }),
       tiszta: { type: 'boolean', description: 'sebek, helyzetek, taktikák, státuszok nélkül indul (mint a CLI --tiszta)' } } } },
   { name: 'lepes', description: 'Egy lépés végrehajtása a munkamenetben (lépés-formátum: sim_spec.md / sim_agent_manual.md 5.). Hibás lépésnél hibaüzenet, az állapot nem változik.',
     inputSchema: { type: 'object', required: ['munkamenet', 'lepes'], properties: {

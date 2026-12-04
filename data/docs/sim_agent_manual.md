@@ -2,7 +2,8 @@
 
 Ez a kézikönyv annak szól, aki (AI agent vagy script) a Szilánk RPG szabályrendszerét a webapp GUI-ja nélkül akarja
 lejátszani: próbákat, szituációkat, közelharcot, manővert, távharcot, teljes csatát. A részletes mező-referencia a repóban:
-`data/docs/sim_spec.md`. Ez a dokumentum a *használatot* írja le.
+`data/docs/sim_spec.md`. Ez a dokumentum a *használatot* írja le. Embernek szóló változat (MCP bekötés, prompt-minták):
+`data/docs/sim_user_manual.md`.
 
 ---
 
@@ -419,8 +420,9 @@ naplófájlon át folytatni). Indítás: a repó gyökeréből a `.mcp.json` sze
 { "mcpServers": { "szilank-sim": { "command": "node", "args": ["web/karakter/scripts/sim-mcp-start.mjs"] } } }
 ```
 
-(a munkakönyvtár a repó gyökere legyen; az indító buildel, majd elindítja a `dist-sim/sim-mcp.mjs`-t). Az útvonalak a
-munkakönyvtárhoz képest értendők. Ha a `tools/list`-ben csak a `szilank_sim_nem_elerheto` eszköz van, a szerver nem
+(a `node` argumentuma a repó gyökeréből értendő, más kliensnél abszolút útvonal; az indító buildel, majd elindítja a
+`dist-sim/sim-mcp.mjs`-t). Az eszközök relatív fájl-útvonalai mindig a repó gyökeréhez képest értendők, bármi a kliens
+munkakönyvtára; abszolút útvonal is megy. Ha a `tools/list`-ben csak a `szilank_sim_nem_elerheto` eszköz van, a szerver nem
 indult: a leírása megmondja, miért (hiányzó `node_modules`, régi Node, build-hiba) - szólj a felhasználónak, vagy ha
 engedélyt kapsz, futtasd a teendőt, majd kérd a szerver újraindítását.
 
