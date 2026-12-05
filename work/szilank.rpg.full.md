@@ -12134,6 +12134,7 @@ A felvett képzettségeket gyakran próbára is tesszük, sokszor a komfortzón�
 - [Siker/Kudarc mértéke](#sikerkudarc-mértéke)
 - [Próba képzetlenül](#próba-képzetlenül)
 - [Összetett képzettségpróba](#összetett-képzettségpróba)
+- [Döntetlen ellenpróba](#döntetlen-ellenpróba)
 - [Összetett ellenpróba](#összetett-ellenpróba)
 - [Helyettesítés](#helyettesítés)
 - [Sérülés hatása képzettségpróbára](#sérülés-hatása-képzettségpróbára)
@@ -12372,6 +12373,14 @@ Tehát a próbák:
 ```
 
 Hasonló szituáció: [Mászás képzettségpróbára összetett példa](szituaciok/maszas_osszetett_pelda.md)
+
+<br />
+
+---
+
+## Döntetlen ellenpróba
+
+Ha az ellenpróbában a két fél által dobott értékek egyenlően, a végeredmény döntetlen. Ekkor egyik fél sem kerekedik felül és a KM is így meséli le a szituációt. Ha szükséges, a KM új ellenpróbát rendelhet el.
 
 <br />
 
@@ -16876,8 +16885,6 @@ Vakharc harci helyzetben
   TÉ Hátrányodból
 ```
 
-→ [Láthatatlan ellenfél](../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
-
 <br />
 
 ### 2. fok
@@ -16910,6 +16917,8 @@ Láthatatlan ellenfél ellen
 1 fokot megszűntet
   Támadó TÉ Előnyéből
 ```
+
+→ [Láthatatlan ellenfél](../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
 
 Túlterhelt érzékek esetén is működik (túl erős fény, villódzás, hangorkán).
 
@@ -21181,12 +21190,12 @@ Először jelöljük be a valós sebesülés okozta `ÉP`-ket, majd utána az `F
 ```
 Edzettség Tulajdonságpróba
 
-Nehézség: 5 (Átlagos)
+Nehézség: 4 (Átlagos)
 ```
 
 Ha a karakter `ÉP` értéke `0`-ra zuhan, akkor haldokolni kezd és a [Sérült - Haldoklás](082_statuszok.md#%EF%B8%8F-s%C3%A9r%C3%BClt-3-haldokl%C3%A1s) Státuszt kapja. Ha további sebet kap, meghal.
 
-Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (5)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
+Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
 
 #### Haldokló stabilizálása
 
@@ -22895,6 +22904,8 @@ Ezt az alábbi kategóriákra bontottuk:
 - `1.` [Harcos elme](fortelyok.harci/harcos_elme.md) fortély valamelyik fokával azonos hatás
 - `2.` Teljes VÉ regeneráció: minden kör elején visszaáll a teljes `VÉ`.
 - `3.` `ÉP` is regenerálódik (pl. vámpír). Nyilván csak annyi `ÉP` után, amennyi regenerálódott.
+  - A lény minden kör elején a rá jellemző számú `ÉP` sebet regenerálja (például `2 ÉP / kör`).
+  - Előbb mindig az `ÉP` sebek gyógyulnak be. Ha már csak `FP` seb van, akkor azok gyógyulnak ugyanolyan ütemben.
 - `4.` Életerő regeneráló varázslatok, zónák. Például Nekromancia varázslat zóna, ahol az élőholtak folyamatosan regenerálódnak (`ÉP` és `VÉ`) valamilyen mértékben.
 
 ---
@@ -23989,8 +24000,6 @@ VÉ: +5
 
 🔆 Fárasztó Taktika **NEM** alkalmazható Láthatatlan ellenfél ellen
 
-🔆 Áldozat oldalon:
-
 ---
 
 ## Láthatatlan - teljesen
@@ -24258,7 +24267,7 @@ Hátrány-2: Csatabárd méretű
 **Harcmodor képzettségpróbát** dobsz fegyverméret módosítókkal (KM dönt).
 
 ```
-Harcmodor képzettségpróba
+Harcmodor + Gyorsaság képzettségpróba
  Célszám: 12
 
 alapdobás: Tőr méretű
@@ -30815,6 +30824,17 @@ Minden +3-mal túldobott Célszám:
   +1 találatot kap az adott célpont
 ```
 
+### Sebzés
+
+A támadó csapat egységes íjtípust választ, minden találat ezzel sebez.
+
+```
+Sebzés találatonként =
+  + Választott íj sebzése
+  + Lövészek átlagos Erőbónusza ↓
+  + Lövészek átlagos Mesterfegyver bónusza ↓
+```
+
 ---
 
 🔗 [Távharc fegyverek](078_tavharc_fegyverek.md) →
@@ -36326,7 +36346,7 @@ Bármelyik harcoló fél eltalálása jó, csak a tömeget magát célzod.
 
 Szokásos módon, de
 
-- `1x`: [Harcoló csoport (bárki jó találatnak)](../072_02_tavharc_ve_szorzo.md#szorzó---mozgás-módosító-célpont) Szorzó - Mozgás módosítóval
+- `2x`: [Harcoló csoport (bárki jó találatnak)](../072_02_tavharc_ve_szorzo.md#szorzó---mozgás-módosító-célpont) Szorzó - Mozgás módosítóval
 - `0x`: Szorzó - Méret módosító (mindent a **Mozgás** módosítóval szimulálunk)
 
 ### Kit talál el?
@@ -37066,7 +37086,6 @@ Lásd az [Esés magasból](eses_magasbol.md) szituáció leírását!
 
 - **Meglepetés**: `Előny+1` erre a Támadó dobásra
 - `TÉ:+3` a **Támadó taktikából**
-- `TÉ:+5`, ami a szokásos bónusz a Manőverek Végrehajtás fázisánál
 
 ### Manőver **Ellenpróba** fázisa
 
