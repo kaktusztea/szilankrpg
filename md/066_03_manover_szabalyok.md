@@ -32,6 +32,8 @@ Emlékeztető:
 
 Miért dobunk ilyenkor **Ellenpróbát**? Az ilyen helyzetben a **Manőver Alap** egyfajta harci ösztönként működik, amely az általános harci tapasztalatot szimbolizálja (nem véletlen, hogy az elköltött `HM` pontokon alapszik).
 
+Az Orvtámadás csak `1` Manőver végrehajtásáig él - ahogy `1` közelharci támadásig is. A következő Manőver már a normál fázisokkal megy.
+
 - ✅ Támadó tehet bele `Manőver Pontot`
 - ❌ Áldozat **NEM** tehet bele "ellen" `Manőver Pontot`
 
