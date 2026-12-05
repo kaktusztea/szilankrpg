@@ -12,7 +12,8 @@ harci_helyzetek:
     kizár_helyzetek: []        # opcionális, lista (ezen helyzetek nem adhatók hozzá amíg ez aktív)
     nullázza_helyzetek: []     # opcionális, lista (ezen helyzetek `hatások[]`-a nem él, amíg ez aktív; a helyzet maga aktív marad)
     tiltott_fegyverfogások: [] # opcionális, lista (ezen fegyverfogások disabled amíg ez a helyzet aktív)
-    csoport: ""                # kötelező, "játékos" | "km" - picker csoportosítás
+    csoport: ""                # kötelező: "fegyverviszony" | "pozitív" | "semleges" | "negatív" | "távharc" - picker csoportosítás
+                               # (fegyverviszony: Fegyverelőny / Fegyverhátrány, a választóban + Fegyverazonosság = egyik sem; rádió)
     rejtett: false             # opcionális, bool (ha true: nem jelenik meg a picker-ben, automatikus)
     # ⚠ megjegyzés a dobás-popupban, amíg a helyzet aktív: dobás-cél (esemény-id) → szöveg (pl. ké_dobás: Kezdeményezés popup)
     megjegyzés_dobásra: {}     # opcionális, map (cél → string)

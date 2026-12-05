@@ -173,10 +173,14 @@ export interface HarciHelyzetEntry {
 
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
-  típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'egyéb';
+  típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'egyéb';
   név?: string;               // gépi (képzettség/fortély)
-  érték?: number | string;    // gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string)
-  leírás?: string;            // informatív ('egyéb')
+  /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik) */
+  érték?: number | string | string[];
+  /** harci_helyzet: kinek a helyzete (alkalmazó / célpont); `nincs`: egyik sem lehet aktív. */
+  kire?: 'ki' | 'cél';
+  nincs?: boolean;
+  leírás?: string;            // informatív ('egyéb'); harci_helyzet: a generátor tölti, ha üres
 }
 
 export interface ManoverEntry {

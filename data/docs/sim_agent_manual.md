@@ -251,6 +251,8 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 
 - A `manőver` elindítja (elhasználja `ki` támadását, max 1 / kör). Az MP-t **előre** kell megadni (max 4 / védő max 2,
   a maradék keretből). A követelmények közül, amit a gép nem tud eldönteni, ahhoz `követelmény` kell (a hiba felsorolja őket).
+  Hiányzó Erős harci helyzet követelmény (pl. Felállás földről Földön fekve nélkül, Belharcba kerülés már belharcban,
+  Távoltartás Fegyverelőny nélkül): a manőver nem választható, hiba (a támadás nem használódik el).
 - Utána fázisonként egy `manőver_fázis` (Megakasztás / Végrehajtás / Ellenpróba). Közben más harci lépés hiba.
   `manőver_megszakít`: elveti, az MP megmarad.
 - Siker után a gépi hatás (pl. Földön fekve, Belharci helyzet, fix ÉP seb) automatikus (`gépiHatás`), a többi szöveges hatást

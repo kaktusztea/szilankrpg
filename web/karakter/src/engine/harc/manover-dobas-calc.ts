@@ -10,7 +10,7 @@ import { harcmodorÖsszeg, buildPajzsFegyverNév } from '../utils';
 import { elsődlegesMód } from './fegyver-calc';
 import { calcSzitModÖsszeg } from '../proba/kepzettseg-proba-calc';
 import { buildAktívFeltételek } from '../feltetelek';
-import { lookupFegyver } from '../lookup';
+import { helyzetDefId, lookupFegyver } from '../lookup';
 import { evalRule } from '../reactive';
 import type { DobásHatás } from './combat-roll-info';
 
@@ -40,13 +40,6 @@ export function helyzetKönnyítés(session: Session): HelyzetKönnyítés {
  * (pl. "Ellenfél nincs Fegyverelőnyben", "Egyik ellenfél sincs Fegyverelőnyben"), maradnak manuálisak.
  * A hosszabb neveket előbb illesztjük (Fegyverelőny vs Fegyverhátrány szóhatár egyértelműsítése).
  */
-function követelményHelyzetei(köv: ManoverKövetelmény, data: GameData): string[] {
-  if (köv.típus !== 'egyéb') return [];
-  const sz = köv.leírás ?? '';
-  if (/\b(nincs|sincs)\b/i.test(sz)) return [];
-  const nevek = [...data.harciHelyzetek.map(h => h.név)].sort((a, b) => b.length - a.length);
-  return nevek.filter(n => sz.includes(n));
-}
 
 export type Mód = 'aktív' | 'passzív';
 export type FázisEredmény = 'pending' | 'igen' | 'nem';
@@ -131,6 +124,13 @@ export function szitFeltételTeljesül(feltétel: string | undefined, karakter: 
     return fdef?.kategória === érték;
   }
   if (prefix === 'fegyver_sebzésjelleg') return aktívFegyverInfo(karakter, session, data)?.sebzésMódja === érték;
+  if (prefix === 'képzettség_szint') {
+    // "<képzKulcs>:<min>-<max>": the skill level inside the closed band (e.g. Felállás földről: Akrobatika / 3).
+    const i = érték.lastIndexOf(':');
+    const [min, max] = érték.slice(i + 1).split('-').map(Number);
+    const szint = képzettségSzint(karakter.képzettségek, érték.slice(0, i));
+    return szint >= min && szint <= max;
+  }
   // taktika / harci_helyzet / fegyverfogás → az aktív feltétel-kulcsok között.
   return buildAktívFeltételek(session, data).has(feltétel);
 }
@@ -255,9 +255,9 @@ export function szitModÁllapot(
 
 /**
  * Gépi (auto-kiértékelt) követelmény teljesül-e a karakter alapján.
- * Informatív ('egyéb') követelményt alapból NEM lehet gépileg értékelni → null (a játékos dönt).
- * KIVÉTEL: ha az 'egyéb' követelmény aktiválható harci helyzet(ek)re hivatkozik (session megadva):
- *   - bármely hivatkozott helyzet aktív → true; egyik sem → false; nem helyzet-alapú → null.
+ * Informatív ('egyéb') követelményt NEM lehet gépileg értékelni → null (a játékos dönt).
+ * "harci_helyzet": a `kire` (alkalmazó: `session`, célpont: `célSession`) bármely `érték` helyzete aktív
+ *   (`nincs`: egyik sem); a session hiányában null (a webapp nem ismeri az ellenfelet: KM dönt).
  * Fegyver-alapú gépi típusok (aktívFegyver megadva):
  *   - "fegyver_kategória": az aktív fegyver Kategóriája == érték → true, egyébként false;
  *   - "fegyver_sebzéstípus": az aktív fegyver jelleg-szavának kezdőbetűje == érték-betű (V/S/Z) → true.
@@ -265,16 +265,14 @@ export function szitModÁllapot(
  */
 export function követelményTeljesül(
   köv: ManoverKövetelmény, karakter: Karakter, data: GameData,
-  session?: Session, aktívFegyver?: AktívFegyverInfo | null,
+  session?: Session, aktívFegyver?: AktívFegyverInfo | null, célSession?: Session,
 ): boolean | null {
-  if (köv.típus === 'egyéb') {
-    if (session) {
-      const helyzetek = követelményHelyzetei(köv, data);
-      if (helyzetek.length > 0) {
-        return helyzetek.some(n => session.aktív_helyzetek.includes(n));
-      }
-    }
-    return null;
+  if (köv.típus === 'egyéb') return null;
+  if (köv.típus === 'harci_helyzet') {
+    const s = köv.kire === 'cél' ? célSession : session;
+    if (!s) return null;
+    const van = (köv.érték as string[]).some(id => s.aktív_helyzetek.includes(helyzetDefId(data, id)?.név ?? id));
+    return köv.nincs ? !van : van;
   }
   if (köv.típus === 'fegyver_kategória') {
     if (!aktívFegyver) return null;
@@ -302,6 +300,18 @@ export function követelményTeljesül(
   return fok >= küszöb;
 }
 
+/**
+ * A missing Erős harci_helyzet requirement (e.g. Felállás földről without Földön fekve): the manőver cannot be chosen.
+ * Its text, or null. Other Erős items keep the auto-fail of the requirements step.
+ */
+export function helyzetKövetelményHiány(
+  követelmények: ManoverKövetelmény[] | undefined, karakter: Karakter, data: GameData, session: Session, célSession?: Session,
+): string | null {
+  const k = (követelmények ?? []).find(x => x.típus === 'harci_helyzet' && x.erősség === 'erős'
+    && követelményTeljesül(x, karakter, data, session, undefined, célSession) === false);
+  return k ? (k.leírás ?? '') : null;
+}
+
 /** KM decision of the requirements step (0. lépés): pending, all met, Normál missing, Erős missing. */
 export type KövetelményDöntés = 'pending' | 'mind' | 'normál' | 'erős';
 
@@ -322,9 +332,9 @@ export interface KövetelményÁllapot {
 /** The requirements of a manőver evaluated once (each `követelményTeljesül` call runs exactly once). */
 export function követelményÁllapot(
   követelmények: ManoverKövetelmény[], karakter: Karakter, data: GameData,
-  session?: Session, aktívFegyver?: AktívFegyverInfo | null,
+  session?: Session, aktívFegyver?: AktívFegyverInfo | null, célSession?: Session,
 ): KövetelményÁllapot {
-  const teljesülések = követelmények.map(k => követelményTeljesül(k, karakter, data, session, aktívFegyver));
+  const teljesülések = követelmények.map(k => követelményTeljesül(k, karakter, data, session, aktívFegyver, célSession));
   const van = (pred: (k: ManoverKövetelmény, t: boolean | null) => boolean) => követelmények.some((k, i) => pred(k, teljesülések[i]));
   // A strength may be missing if any of its items is not met: failed (false) or undecidable (null, KM decides) -
   // e.g. a weapon-based machine item with no active weapon.

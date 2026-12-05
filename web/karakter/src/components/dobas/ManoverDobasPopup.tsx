@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { PopupOverlay } from '../PopupOverlay';
@@ -478,6 +479,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     {alPopup === 'véCsökk' && véCsökkentésAlap && vDobás && (
       <VeCsokkentesPopup
         k20={vDobás.eredmény}
+        kijelölt={sessionFegyverviszony(session, data)}
         alapTáblázat={véCsökkentésAlap}
         véCsökkentésSzorzó={véCsökkentésSzorzó}
         véCsökkentésSzorzóForrás={véCsökkentésSzorzóForrás}

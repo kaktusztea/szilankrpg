@@ -5,13 +5,13 @@ import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice
 import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
 import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
-  aktívFegyverInfo, ellenpróbaTöbblet, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot,
+  aktívFegyverInfo, ellenpróbaTöbblet, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
   manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP, manőverVégeredmény, parseFázisok, szitModKezdőÁllapot,
   szitModÁllapot, szitTáblákMódszerint,
 } from '../engine/harc/manover-dobas-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type ManőverFolyamat, type Világ } from './vilag';
-import { csapás, harcképtelen, orvtámadásLe, párEllenőrzés, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
+import { csapás, harcképtelen, orvtámadásLe, párEllenőrzés, párFegyverviszony, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
 
 /**
  * Manőver (md/066_03-04): `manőver` starts it (choices committed before the rolls: MP, requirements, helyzetfüggő
@@ -103,7 +103,11 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
   if (harcképtelen(harcos(v, l.cél), data)) fázisok = fázisok.filter(f => f === 'E');
   const kk = helyzetKönnyítés(t.session);
 
-  const köv = követelményÁllapot(def.követelmények ?? [], t, data, t.session, aktívFegyverInfo(t, t.session, data));
+  // Harci helyzet requirements see the pair's Fegyverviszony; an Erős one missing: not selectable (nothing consumed).
+  const { tk, ck } = párFegyverviszony(v, l.ki, l.cél, data);
+  const hiány = helyzetKövetelményHiány(def.követelmények, t, data, tk.session, ck.session);
+  if (hiány != null) throw new SimHiba(`${l.ki}: ${def.név} nem választható - hiányzó Erős követelmény: ${hiány}`);
+  const köv = követelményÁllapot(def.követelmények ?? [], t, data, tk.session, aktívFegyverInfo(t, t.session, data), ck.session);
   // No requirement at all: nothing to decide (like the popup's skipped 0. step).
   let döntés = def.követelmények?.length ? köv.kezdőDöntés : 'mind';
   if (l.követelmény !== undefined) {

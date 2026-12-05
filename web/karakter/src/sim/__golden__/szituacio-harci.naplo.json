@@ -1705,7 +1705,8 @@
       ],
       "követelmény": {
         "teljesülések": [
-          null
+          null,
+          true
         ],
         "döntés": "mind"
       },

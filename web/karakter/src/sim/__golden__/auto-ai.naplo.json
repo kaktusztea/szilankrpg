@@ -118,7 +118,7 @@
       "követelmény": {
         "teljesülések": [
           true,
-          null
+          true
         ],
         "döntés": "mind"
       },
@@ -603,13 +603,15 @@
         "E"
       ],
       "követelmény": {
-        "teljesülések": [],
+        "teljesülések": [
+          true
+        ],
         "döntés": "mind"
       },
       "mp": 0,
       "ellenMp": 0,
       "szitMod": {
-        "aktív": 0,
+        "aktív": 1,
         "passzív": 0
       },
       "végeredmény": "folyamatban",
@@ -695,7 +697,7 @@
       "manőver": "felállás_földről",
       "fázis": "E",
       "eredmény": "nem",
-      "alap": 3,
+      "alap": 4,
       "ehSzint": 0,
       "ehForrások": [],
       "dobás": {
@@ -704,7 +706,7 @@
         ],
         "eredmény": 1
       },
-      "összeg": 4,
+      "összeg": 5,
       "célszám": 9,
       "végeredmény": "sikertelen"
     },
@@ -930,13 +932,15 @@
         "E"
       ],
       "követelmény": {
-        "teljesülések": [],
+        "teljesülések": [
+          true
+        ],
         "döntés": "mind"
       },
       "mp": 0,
       "ellenMp": 0,
       "szitMod": {
-        "aktív": 0,
+        "aktív": 1,
         "passzív": 0
       },
       "végeredmény": "folyamatban",
@@ -1021,8 +1025,8 @@
     "eredmény": {
       "manőver": "felállás_földről",
       "fázis": "E",
-      "eredmény": "nem",
-      "alap": 3,
+      "eredmény": "igen",
+      "alap": 4,
       "ehSzint": 0,
       "ehForrások": [],
       "dobás": {
@@ -1031,11 +1035,36 @@
         ],
         "eredmény": 5
       },
-      "összeg": 8,
+      "összeg": 9,
       "célszám": 9,
-      "végeredmény": "sikertelen"
+      "végeredmény": "sikeres",
+      "hatás": {
+        "aktív": [
+          "Felálltál a földről, harc folytatása levonások nélkül."
+        ],
+        "passzív": [
+          "Ellenfeled feláll a földről, harcát levonások nélkül folytatja."
+        ]
+      },
+      "gépiHatás": [
+        "b: - Földön fekve"
+      ]
     },
-    "változás": []
+    "változás": [
+      {
+        "harcos": "b",
+        "mező": "session.aktív_helyzetek",
+        "előtte": [
+          "Hátulról támadás",
+          "Földön fekve",
+          "Belharci helyzet"
+        ],
+        "utána": [
+          "Hátulról támadás",
+          "Belharci helyzet"
+        ]
+      }
+    ]
   },
   {
     "n": 22,
@@ -1326,39 +1355,16 @@
     "n": 29,
     "kör": 3,
     "lépés": {
-      "lépés": "manőver",
-      "ki": "b",
-      "cél": "a",
-      "manőver": "felállás_földről",
-      "mp": 0,
-      "ellenMp": 0
+      "lépés": "passz",
+      "ki": "b"
     },
     "dobások": [],
     "eredmény": {
-      "ki": "b",
-      "cél": "a",
-      "manőver": "felállás_földről",
-      "sorTétel": {
+      "passz": {
         "ki": "b",
         "index": 1
       },
-      "kimaradt": [],
-      "fázisok": [
-        "M",
-        "E"
-      ],
-      "követelmény": {
-        "teljesülések": [],
-        "döntés": "mind"
-      },
-      "mp": 0,
-      "ellenMp": 0,
-      "szitMod": {
-        "aktív": 0,
-        "passzív": 0
-      },
-      "végeredmény": "folyamatban",
-      "következő": "M"
+      "kimaradt": []
     },
     "változás": []
   },
@@ -1366,7 +1372,9 @@
     "n": 30,
     "kör": 3,
     "lépés": {
-      "lépés": "manőver_fázis"
+      "lépés": "támadás",
+      "ki": "a",
+      "cél": "b"
     },
     "dobások": [
       {
@@ -1383,13 +1391,12 @@
       }
     ],
     "eredmény": {
-      "manőver": "felállás_földről",
-      "fázis": "M",
-      "eredmény": "igen",
-      "fajta": "megakasztás",
       "támadó": "a",
       "cél": "b",
-      "sorTétel": null,
+      "sorTétel": {
+        "ki": "a",
+        "index": 1
+      },
       "kimaradt": [],
       "fegyver": "Kard, lovag + Tőr",
       "fegyverviszony": "fegyverazonosság",
@@ -1438,19 +1445,18 @@
       "sfé": 3,
       "átütés": 0,
       "végsőSP": 13,
-      "véCsökkenés": 6,
+      "véCsökkenés": 3,
       "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
-      "események": [],
-      "végeredmény": "sikertelen"
+      "események": []
     },
     "változás": [
       {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
         "előtte": 0,
-        "utána": 6
+        "utána": 3
       },
       {
         "harcos": "b",
@@ -1691,441 +1697,10 @@
     "n": 31,
     "kör": 3,
     "lépés": {
-      "lépés": "támadás",
-      "ki": "a",
-      "cél": "b"
-    },
-    "dobások": [
-      {
-        "kocka": 20,
-        "érték": 4
-      },
-      {
-        "kocka": 20,
-        "érték": 20
-      },
-      {
-        "kocka": 20,
-        "érték": 8
-      },
-      {
-        "kocka": 20,
-        "érték": 5
-      },
-      {
-        "kocka": 20,
-        "érték": 10
-      }
-    ],
-    "eredmény": {
-      "támadó": "a",
-      "cél": "b",
-      "sorTétel": {
-        "ki": "a",
-        "index": 1
-      },
-      "kimaradt": [],
-      "fegyver": "Kard, lovag + Tőr",
-      "fegyverviszony": "fegyverazonosság",
-      "mód": {
-        "index": 0,
-        "fegyver": "Kard, lovag + Tőr",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "elsődleges"
-      },
-      "módok": [
-        {
-          "jelleg": "vágó-egyenes",
-          "sebzéstípus": "elsődleges",
-          "TÉ": 44,
-          "SP": 11
-        }
-      ],
-      "té": 41,
-      "téEh": 1,
-      "téHatások": [
-        "Hátulról támadás: előny 1"
-      ],
-      "téDobás": {
-        "rolls": [
-          4,
-          20
-        ],
-        "eredmény": 20
-      },
-      "támadóÉrték": 61,
-      "védőVÉ": 47,
-      "pajzsVÉNemSzámít": 0,
-      "kimenet": "talált",
-      "sebzésEh": 2,
-      "sebzésDobás": {
-        "rolls": [
-          8,
-          5,
-          10
-        ],
-        "eredmény": 10
-      },
-      "alapSP": 11,
-      "túldobásSP": 6,
-      "páncélosztály": "lanc",
-      "páncélDelta": -2,
-      "sp": 25,
-      "sfé": 3,
-      "átütés": 0,
-      "végsőSP": 22,
-      "véCsökkenés": 6,
-      "s4Próba": null,
-      "elpusztíthatatlanFP": 1,
-      "bónuszTámadás": true,
-      "események": [
-        "b harcképtelen",
-        "győzelmi_szabály alkalmazható (hasonló tudású / erősebb ellenfél esetén)"
-      ]
-    },
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.vé_csökkenés",
-        "előtte": 6,
-        "utána": 12
-      },
-      {
-        "harcos": "b",
-        "mező": "session.sebzések",
-        "előtte": [
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          }
-        ],
-        "utána": [
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          },
-          {
-            "típus": "V",
-            "sorszám": 5
-          }
-        ]
-      },
-      {
-        "harcos": "b",
-        "mező": "session.aktív_státuszok",
-        "előtte": [
-          "hangulat (1)",
-          "fizikai (1)",
-          "sérült (1)"
-        ],
-        "utána": [
-          "hangulat (1)",
-          "fizikai (1)",
-          "sérült (3)"
-        ]
-      },
-      {
-        "harcos": "b",
-        "mező": "session.auto_státuszok",
-        "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
-          "sérült": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
-        "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
-          "sérült": {
-            "fok": 3,
-            "alatta": 0
-          }
-        }
-      }
-    ]
-  },
-  {
-    "n": 32,
-    "kör": 3,
-    "lépés": {
       "lépés": "kör_vége"
     },
     "dobások": [],
-    "eredmény": {
-      "kimaradtTámadások": [
-        {
-          "ki": "a",
-          "index": 0,
-          "bónusz": true
-        }
-      ]
-    },
+    "eredmény": null,
     "változás": [
       {
         "mező": "kör",
@@ -2133,37 +1708,5 @@
         "utána": 4
       }
     ]
-  },
-  {
-    "n": 33,
-    "kör": 4,
-    "lépés": {
-      "lépés": "haldoklás_próba",
-      "ki": "b"
-    },
-    "dobások": [
-      {
-        "kocka": 6,
-        "érték": 3
-      }
-    ],
-    "eredmény": {
-      "tulajdonság": "edzettség",
-      "bázis": 3,
-      "célszám": 4,
-      "dobás": {
-        "rolls": [
-          3
-        ],
-        "eredmény": 3
-      },
-      "összeg": 6,
-      "siker": true,
-      "felirat": "Siker",
-      "összetett": null,
-      "vállalás": null,
-      "halott": false
-    },
-    "változás": []
   }
 ]

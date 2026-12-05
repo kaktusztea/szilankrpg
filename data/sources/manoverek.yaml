@@ -165,9 +165,21 @@ manőverek:
   id: "felállás_földről"
   gépi_hatás:
     - { típus: "helyzet_ki", kire: "ki", érték: "Földön fekve" }
+  követelmények:
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["földön_fekve"] }
+  helyzetfüggő_módosítók:
+    - kategória: "Akrobatika"
+      mód: "single"
+      sorok:
+        - { érték: 0, leírás: "Akrobatika 0-2. szint", feltétel: "képzettség_szint:akrobatika:0-2" }
+        - { érték: 1, leírás: "Akrobatika 3-5. szint", feltétel: "képzettség_szint:akrobatika:3-5" }
+        - { érték: 2, leírás: "Akrobatika 6-8. szint", feltétel: "képzettség_szint:akrobatika:6-8" }
+        - { érték: 3, leírás: "Akrobatika 9-11. szint", feltétel: "képzettség_szint:akrobatika:9-11" }
+        - { érték: 4, leírás: "Akrobatika 12-14. szint", feltétel: "képzettség_szint:akrobatika:12-14" }
+        - { érték: 5, leírás: "Akrobatika 15. szint", feltétel: "képzettség_szint:akrobatika:15-15" }
 - név: "Forgószél"
   típus: "általános"
-  nehézség: 7
+  nehézség: 9
   fázisok: "V,E"
   hatás:
     aktív:
@@ -188,7 +200,16 @@ manőverek:
       E: "Ez a támadás NEM okoz VÉ csökkentést. Körönként max 1x."
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Csak közvetlenül ellened harcolók ellen" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Egyik ellenfél sincs Fegyverelőnyben" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["fegyverhátrány"], nincs: true, leírás: "Egyik ellenfél sincs Fegyverelőnyben" }
+  helyzetfüggő_módosítók:
+    - kategória: "Ellenfelek száma"
+      mód: "single"
+      sorok:
+        - { érték: 0, leírás: "2 ellenfél" }
+        - { érték: -1, leírás: "3 ellenfél" }
+        - { érték: -2, leírás: "4 ellenfél" }
+        - { érték: -3, leírás: "5 ellenfél" }
+        - { érték: -4, leírás: "6 ellenfél" }
 - név: "Földrevitel"
   típus: "általános"
   nehézség: 8
@@ -205,7 +226,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
     - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
-    - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél nincs Fegyverelőnyben veled szemben" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["fegyverhátrány"], nincs: true, leírás: "Ellenfél nincs Fegyverelőnyben veled szemben" }
   helyzetfüggő_módosítók:
     - kategória: "Erő különbség"
       mód: "single"
@@ -346,7 +367,7 @@ manőverek:
     passzív:
       E: "Elájulsz, ha a sebzés eléri a Max ÉP/4↓ értékedet; egyébként Bódultság. A sebzés FP-ként jelenik meg."
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Orvtámadás harci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["orvtámadás"] }
     - { erősség: "erős", típus: "egyéb", leírás: "Célpont elfszabású anatómiával" }
     - { erősség: "erős", típus: "egyéb", leírás: "Zúzófegyver vagy Puszta kéz" }
   helyzetfüggő_módosítók:
@@ -494,7 +515,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Belharci helyzet" }
     - { típus: "helyzet_be", kire: "ki", érték: "Hátulról támadás" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Orvtámadás harci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["orvtámadás"] }
 - név: "Rávetődés hátulról - egyszerűen"
   típus: "általános"
   nehézség: 6
@@ -510,7 +531,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Belharci helyzet" }
     - { típus: "helyzet_be", kire: "ki", érték: "Hátulról támadás" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Hátulról támadás harci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["hátulról"] }
 - név: "Távoltartás"
   típus: "általános"
   nehézség: 5
@@ -532,7 +553,7 @@ manőverek:
       M: "Ellenfeled megszakító támadása. Találat esetén (nem sebez) elveszíted a következő támadásodat."
   követelmények:
     - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
-    - { erősség: "erős", típus: "egyéb", leírás: "Fegyverelőny" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["fegyverelőny"] }
   helyzetfüggő_módosítók:
     - kategória: "Harci alakzat"
       mód: "single"
@@ -633,7 +654,7 @@ manőverek:
   gépi_hatás:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -665,6 +686,7 @@ manőverek:
       E: "Nagy siker (+4 túldobás) esetén a sebző Megakasztásod ellenére is sikerül neki - mindenképp dobja az Ellenpróbát."
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Belharcos fegyver és Közelharc harcmodor" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"], nincs: true }
   helyzetfüggő_módosítók:
     - kategória: "Ellenfél helyzete"
       mód: "single"
@@ -704,7 +726,7 @@ manőverek:
     passzív:
       E: "Ha ellenfeled belharcban sebez, bármilyen dobás nélkül automatikusan kibontakozik."
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -736,7 +758,7 @@ manőverek:
     passzív:
       E: "Fenntartás: körönként Fájdalomtűrés + Önuralom próbát dobsz (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzet."
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -761,8 +783,8 @@ manőverek:
     - { típus: "helyzet_ki", kire: "ki", érték: "Leszorítva - harcol" }
     - { típus: "helyzet_ki", kire: "cél", érték: "Helyhez kötve" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Leszorítva - harcol harci helyzet (rajtad)" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["leszorítva_1_harcol"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -785,7 +807,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
     - { erősség: "normál", típus: "képzettség", név: "harcmodor/közelharc", érték: 5 }
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -807,7 +829,7 @@ manőverek:
   gépi_hatás:
     - { típus: "seb", kire: "cél", érték: 7, seb_típus: "Z" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -829,7 +851,7 @@ manőverek:
   gépi_hatás:
     - { típus: "seb", kire: "cél", érték: 9, seb_típus: "Z" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -851,7 +873,7 @@ manőverek:
   gépi_hatás:
     - { típus: "seb", kire: "cél", érték: 5, seb_típus: "Z" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -873,7 +895,7 @@ manőverek:
       - "Feltétel: Leszorított állapotban Nehézség 6."
   id: "leforgatás_irányítás"
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Ellenfél helyzete"
       mód: "single"
@@ -901,8 +923,8 @@ manőverek:
   gépi_hatás:
     - { típus: "halál", kire: "cél" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Belharci helyzet" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél Leszorítva (harcol vagy tehetetlen) harci helyzetben (Feszítés, Leszorítás manőver)" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "cél", érték: ["leszorítva_1_harcol", "leszorítva_2_tehetetlen"] }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású anatómia" }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
@@ -937,7 +959,7 @@ manőverek:
       M: "A lovas ellenfeled soron kívüli Megakasztást ad le rád, ha harcérintkezésben vagy vele. Nincs Ellenpróba, nincs Nehézség."
   követelmények:
     - { erősség: "normál", típus: "fortély", név: "lovas_harc", érték: 2 }
-    - { erősség: "erős", típus: "egyéb", leírás: "Lovas (hátason ülő) hajtja végre" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["lovas_harc", "léglovas_harc"], leírás: "Lovas (hátason ülő) hajtja végre" }
 - név: "Lóhátról lerántás"
   típus: "lovas"
   nehézség: 6
@@ -957,7 +979,7 @@ manőverek:
   gépi_hatás:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Gyalogos ellenfél végzi (nem a lovas)" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["lovas_harc", "léglovas_harc"], nincs: true, leírás: "Gyalogos ellenfél végzi (nem a lovas)" }
     - { erősség: "erős", típus: "egyéb", leírás: "Közvetlen harcérintkezés" }
 - név: "Lovas áttörés"
   típus: "lovas"
@@ -997,9 +1019,9 @@ manőverek:
     passzív:
       M: "A védekező gyalogos ellenfeled Megakasztást ad le rád (rohamozó lovas), mielőtt lecsapnál. Találat esetén eltalált."
   követelmények:
-    - { erősség: "erős", típus: "egyéb", leírás: "Védekező gyalogos végzi (nem a lovas)" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["lovas_harc", "léglovas_harc"], nincs: true, leírás: "Védekező gyalogos végzi (nem a lovas)" }
     - { erősség: "erős", típus: "egyéb", leírás: "Szúró szálfegyver használata" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Fegyverelőny a lovashoz képest" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["fegyverelőny"], leírás: "Fegyverelőny a lovashoz képest" }
   helyzetfüggő_módosítók:
     - kategória: "Fegyver"
       mód: "single"

@@ -13,6 +13,7 @@ import { aktuálisSFÉ, fegyverviszony, lényRegeneráció, sebTípus, túldobá
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
+import { fegyverviszonyBeállít } from '../engine/taktika/helyzet-helpers';
 import { SimHiba } from './kocka';
 import { távTámadások } from './tavharc';
 import { autoStátuszCélok, autoStátuszok, harcos, type HarcÁllapot, type Harcos, type Világ } from './vilag';
@@ -249,6 +250,26 @@ export interface CsapásOpció {
 /** A Végrehajtás hit kept for the manőver's damage: túldobás SP + the k20's Előny on the Sebzésdobás. */
 export interface ElőzőDobás { támadóÉrték: number; vé: number; k20: number }
 
+/**
+ * Fegyverviszony a pár között (md/064_02_03, harcszimulacio.spec §5.2): fegyverhossz + fortély (Lovas harc: +2);
+ * a védő Közrefogás helyzete (`letilt ellenfél_fegyverelőny`) a támadó Fegyverelőnyét semlegesíti. Automatikus
+ * Közrefogás (md/065_03_02): a közrefogott harcos Fegyverelőnye semleges - ha ő támad, és ha őt támadják.
+ * `tk` / `ck`: the pair with its Fegyverviszony helyzet set - for this action only, not saved. No weapon: Fegyverazonosság.
+ */
+export function párFegyverviszony(v: Világ, ki: string, cél: string, data: GameData) {
+  const t = harcos(v, ki).karakter;
+  const c = harcos(v, cél).karakter;
+  const t0 = harcFejlécÉrtékek(data, t);
+  const c0 = harcFejlécÉrtékek(data, c);
+  let fv: Fegyverviszony = t0.ctx && c0.ctx ? fegyverviszony(fegyverhossz(t0), fegyverhossz(c0), data.konstansok.harc_feloldás.fegyverviszony_küszöb) : 'fegyverazonosság';
+  const kézi = helyzetLetilt(c.session, data, 'ellenfél_fegyverelőny');
+  const auto = (fv === 'fegyverelőny' && közrefogott(v, ki, data)) || (fv === 'fegyverhátrány' && közrefogott(v, cél, data, ki));
+  const közrefogva = kézi || auto;
+  if ((fv === 'fegyverelőny' && kézi) || auto) fv = 'fegyverazonosság';
+  const ellen: Fegyverviszony = fv === 'fegyverelőny' ? 'fegyverhátrány' : fv === 'fegyverhátrány' ? 'fegyverelőny' : fv;
+  return { fv, közrefogva, tk: { ...t, session: fegyverviszonyBeállít(t.session, fv, data) }, ck: { ...c, session: fegyverviszonyBeállít(c.session, ellen, data) } };
+}
+
 /** One blow of `ki` on `cél`: Fegyverviszony, Támadó dobás, miss → VÉ csökkentés, hit → damage (támadás / Megakasztás). */
 export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, data: GameData, kocka: Kocka): { világ: Világ; eredmény: Record<string, unknown>; talált: boolean } {
   const t = harcos(v, ki);
@@ -258,25 +279,11 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   const kimaradt = l.kimaradt ?? [];
   const kf = data.konstansok.harc_feloldás;
 
-  // Fegyverviszony a pár között (md/064_02_03, harcszimulacio.spec §5.2): fegyverhossz + fortély (Lovas harc: +2);
-  // a védő Közrefogás helyzete (`letilt ellenfél_fegyverelőny`) a támadó Fegyverelőnyét semlegesíti. Automatikus
-  // Közrefogás (md/065_03_02): a közrefogott harcos Fegyverelőnye semleges - ha ő támad, és ha őt támadják.
-  const t0 = harcFejlécÉrtékek(data, t.karakter);
-  const c0 = harcFejlécÉrtékek(data, c.karakter);
-  if (!t0.ctx) throw new SimHiba(`${ki}: nincs aktív fegyver`);
-  if (!c0.ctx) throw new SimHiba(`${cél}: a VÉ nem számolható (nincs aktív fegyver)`);
-  let fv = fegyverviszony(fegyverhossz(t0), fegyverhossz(c0), kf.fegyverviszony_küszöb);
-  const kézi = helyzetLetilt(c.karakter.session, data, 'ellenfél_fegyverelőny');
-  const auto = (fv === 'fegyverelőny' && közrefogott(v, ki, data)) || (fv === 'fegyverhátrány' && közrefogott(v, cél, data, ki));
-  const közrefogva = kézi || auto;
-  if ((fv === 'fegyverelőny' && kézi) || auto) fv = 'fegyverazonosság';
+  const { fv, közrefogva, tk, ck } = párFegyverviszony(v, ki, cél, data);
   if (világ.harc) {
     const eddig = világ.harc.támadók?.[cél] ?? [];
     if (!eddig.includes(ki)) világ = { ...világ, harc: { ...világ.harc, támadók: { ...világ.harc.támadók, [cél]: [...eddig, ki] } } };
   }
-  // The pair's Fegyverelőny / Fegyverhátrány helyzet (in the app a manual toggle) - for this attack only, not saved.
-  const tk = { ...t.karakter, session: párHelyzet(t.karakter.session, fv, data) };
-  const ck = { ...c.karakter, session: párHelyzet(c.karakter.session, fv === 'fegyverelőny' ? 'fegyverhátrány' : fv === 'fegyverhátrány' ? 'fegyverelőny' : fv, data) };
   const th = harcFejlécÉrtékek(data, tk);
   const ch = harcFejlécÉrtékek(data, ck);
   if (th.aktívTÉ == null || !th.ctx || !th.sebző) throw new SimHiba(`${ki}: nincs aktív fegyver`);
@@ -518,11 +525,6 @@ function védőTéHatások(védő: Karakter, támadó: Session, data: GameData):
 }
 
 /** A pár Fegyverelőny / Fegyverhátrány helyzete erre a támadásra (a kézi ilyen helyzet helyett). */
-function párHelyzet(s: Session, fv: Fegyverviszony, data: GameData): Session {
-  const nevek = (['fegyverelőny', 'fegyverhátrány'] as const).map(id => helyzetDefId(data, id)?.név).filter((n): n is string => !!n);
-  const név = fv === 'fegyverazonosság' ? undefined : helyzetDefId(data, fv)?.név;
-  return { ...s, aktív_helyzetek: [...s.aktív_helyzetek.filter(h => !nevek.includes(h)), ...(név ? [név] : [])] };
-}
 
 /** Egy taktika `override` hatásának értéke a célra (pl. Teljes Védekezés: elszenvedett VÉ csökkentés alapja), vagy null. */
 function taktikaOverride(k: Karakter, data: GameData, feltételTeljesül: (f: unknown) => boolean, cél: string): number | null {

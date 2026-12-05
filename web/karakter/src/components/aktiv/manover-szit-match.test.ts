@@ -29,6 +29,14 @@ function session(over: Partial<Session> = {}): Session {
 }
 
 describe('szitFeltételTeljesül', () => {
+  it('képzettség_szint: a szint a zárt sávban (Felállás földről: Akrobatika / 3)', () => {
+    const k = { ...karakter, képzettségek: [{ id: 'akrobatika', szint: 5 }] } as unknown as Karakter;
+    const f = (sáv: string) => szitFeltételTeljesül(`képzettség_szint:akrobatika:${sáv}`, k, session(), makeData());
+    expect([f('3-5'), f('6-8'), f('5-5')]).toEqual([true, false, true]);
+    // missing skill = level 0
+    expect(szitFeltételTeljesül('képzettség_szint:akrobatika:0-2', karakter, session(), makeData())).toBe(true);
+  });
+
   it('fegyver_extra: az aktív fegyver hordozza-e az extrát', () => {
     expect(szitFeltételTeljesül('fegyver_extra:manover_preciz_tamadas_konnyebb_pontos', karakter, session(), makeData())).toBe(true);
     expect(szitFeltételTeljesül('fegyver_extra:nincs_ilyen', karakter, session(), makeData())).toBe(false);

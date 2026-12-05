@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  helyzetKönnyítés, könnyítettFázisok, követelményTeljesül, követelményÁllapot, követelményJelölés,
+  helyzetKönnyítés, könnyítettFázisok, követelményTeljesül, követelményÁllapot, helyzetKövetelményHiány, követelményJelölés,
   követelményCimke, type AktívFegyverInfo,
 } from '../../engine/harc/manover-dobas-calc';
 import type { ManoverKövetelmény } from '../../engine/data-types';
@@ -62,35 +62,37 @@ describe('könnyítettFázisok', () => {
   });
 });
 
-describe('követelményTeljesül - helyzet auto-kiértékelés', () => {
-  const orvKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Orvtámadás harci helyzet' };
-  const orvVagyKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Orvtámadás vagy Hátulról támadás harci helyzet' };
-  const anatómiaKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Célpont elfszabású anatómiával' };
-  const tagadóKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Egyik ellenfél sincs Fegyverelőnyben' };
+describe('követelményTeljesül - harci_helyzet típus', () => {
+  const orvKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'ki', érték: ['orvtámadás'] };
+  const orvVagyKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'ki', érték: ['orvtámadás', 'hátulról'] };
+  const nincsKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'ki', érték: ['belharci_helyzet'], nincs: true };
+  const célKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'cél', érték: ['földön_fekve'] };
+  const egyébKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Orvtámadás harci helyzet' };
 
-  it('aktív Orvtámadás → true', () => {
-    expect(követelményTeljesül(orvKöv, karakter, data, sessionWith(['Orvtámadás']))).toBe(true);
-    expect(követelményTeljesül(orvVagyKöv, karakter, data, sessionWith(['Hátulról támadás']))).toBe(true);
+  it('aktív helyzet → true, bármelyik a listából elég', () => {
+    expect(követelményTeljesül(orvKöv, karakter, NEVEK, sessionWith(['Orvtámadás']))).toBe(true);
+    expect(követelményTeljesül(orvVagyKöv, karakter, NEVEK, sessionWith(['Hátulról támadás']))).toBe(true);
   });
-  it('NINCS a hivatkozott helyzet → false (auto-kudarc)', () => {
-    expect(követelményTeljesül(orvKöv, karakter, data, sessionWith([]))).toBe(false);
-    expect(követelményTeljesül(orvKöv, karakter, data, sessionWith(['Meglepetés']))).toBe(false);
-    expect(követelményTeljesül(orvVagyKöv, karakter, data, sessionWith(['Fegyverelőny']))).toBe(false);
+  it('nincs a helyzet → false', () => {
+    expect(követelményTeljesül(orvKöv, karakter, NEVEK, sessionWith(['Meglepetés']))).toBe(false);
   });
-  it('session nélkül továbbra is null (manuális döntés)', () => {
-    expect(követelményTeljesül(orvKöv, karakter, data)).toBeNull();
+  it('nincs: true → tagadás', () => {
+    expect(követelményTeljesül(nincsKöv, karakter, NEVEK, sessionWith([]))).toBe(true);
+    expect(követelményTeljesül(nincsKöv, karakter, NEVEK, sessionWith(['Belharci helyzet']))).toBe(false);
   });
-  it('nem helyzet-alapú szöveg (anatómia) → null marad', () => {
-    expect(követelményTeljesül(anatómiaKöv, karakter, data, sessionWith(['Orvtámadás']))).toBeNull();
+  it('kire: cél → az ellenfél sessionje; nélküle null', () => {
+    expect(követelményTeljesül(célKöv, karakter, NEVEK, sessionWith([]), undefined, sessionWith(['Földön fekve']))).toBe(true);
+    expect(követelményTeljesül(célKöv, karakter, NEVEK, sessionWith(['Földön fekve']))).toBeNull();
   });
-  it('tagadó szöveg ("sincs Fegyverelőnyben") → null (manuális, nem "aktív helyzet kell")', () => {
-    expect(követelményTeljesül(tagadóKöv, karakter, data, sessionWith(['Fegyverelőny']))).toBeNull();
+  it('session nélkül null; egyéb típusnál nincs szövegillesztés', () => {
+    expect(követelményTeljesül(orvKöv, karakter, NEVEK)).toBeNull();
+    expect(követelményTeljesül(egyébKöv, karakter, NEVEK, sessionWith(['Orvtámadás']))).toBeNull();
   });
-  it('követelményÁllapot: nincs Orvtámadás → erős hiány (auto-kudarc)', () => {
-    expect(követelményÁllapot([orvKöv], karakter, data, sessionWith([])))
-      .toMatchObject({ erősHiány: true, normálHiány: false });
-    expect(követelményÁllapot([orvKöv], karakter, data, sessionWith(['Orvtámadás'])))
-      .toMatchObject({ erősHiány: false, normálHiány: false });
+  it('követelményÁllapot / helyzetKövetelményHiány: Erős hiány', () => {
+    expect(követelményÁllapot([orvKöv], karakter, NEVEK, sessionWith([]))).toMatchObject({ erősHiány: true, normálHiány: false });
+    expect(követelményÁllapot([orvKöv], karakter, NEVEK, sessionWith(['Orvtámadás']))).toMatchObject({ erősHiány: false });
+    expect(helyzetKövetelményHiány([egyébKöv, { ...orvKöv, leírás: 'X' }], karakter, NEVEK, sessionWith([]))).toBe('X');
+    expect(helyzetKövetelményHiány([orvKöv], karakter, NEVEK, sessionWith(['Orvtámadás']))).toBeNull();
   });
 });
 

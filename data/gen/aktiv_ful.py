@@ -66,6 +66,12 @@ def generate_aktiv_ful():
         _resolve_extra_ref_sorok(m, extrak_by_id, _immunis_sentinel)
         köv = m.get('követelmények')
         m['követelmények'] = köv if isinstance(köv, list) else []
+        # harci_helyzet követelmény: a megjelenített szöveg a helyzet-nevekből, ha a yaml nem ad sajátot.
+        helyzet_nev = {h['id']: h['név'] for h in helyzetek}
+        for k in m['követelmények']:
+            if k.get('típus') == 'harci_helyzet' and not k.get('leírás'):
+                nevek = ' vagy '.join(helyzet_nev[i] for i in k['érték'])
+                k['leírás'] = f"{'Ellenfél: ' if k.get('kire') == 'cél' else ''}{'nincs ' if k.get('nincs') else ''}{nevek} harci helyzet"
         # fázis_info: { aktív: {fázis: szöveg}, passzív: {...} }. Üres/hiányzó → {aktív:{}, passzív:{}}.
         # Build-gate: minden fázis-betűhöz, amihez van AKTÍV szöveg, legyen PASSZÍV is (mód-tudatos UI).
         fi = m.get('fázis_info')

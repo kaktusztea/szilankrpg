@@ -8,7 +8,7 @@ import { buildRubrikák } from '../engine/harc/ep-logic';
 import { fegyverviszony } from '../engine/harc/talalat';
 import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
-import { fegyverhossz, haldoklik, harcképtelen, közrefogott, taktikaTiltóHelyzet } from './harc';
+import { fegyverhossz, haldoklik, harcképtelen, közrefogott, párFegyverviszony, taktikaTiltóHelyzet } from './harc';
 import { harcos, type Harcos, type Világ } from './vilag';
 import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
 import { calcKpDetails } from '../engine/keret/kp-calc';
@@ -164,7 +164,8 @@ function manőverLépés(mid: string, v: Világ, id: string, cél: string, data:
   const def = data.manoverek.find(m => m.id === mid);
   if (!def) return null;
   const k = harcos(v, id).karakter;
-  const köv = követelményÁllapot(def.követelmények ?? [], k, data, k.session, aktívFegyverInfo(k, k.session, data));
+  const { tk, ck } = párFegyverviszony(v, id, cél, data);
+  const köv = követelményÁllapot(def.követelmények ?? [], k, data, tk.session, aktívFegyverInfo(k, k.session, data), ck.session);
   if (köv.erősHiány) return null;
   const követelmény = !def.követelmények?.length || köv.kezdőDöntés !== 'pending' ? undefined : köv.normálHiány ? 'normál' as const : 'mind' as const;
   return {

@@ -1,4 +1,5 @@
 import { Ikon } from '../common/Ikon';
+import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import { useState } from 'react';
 import { PopupOverlay } from '../PopupOverlay';
 import { ElonyLepteto } from '../dobas/ElonyLepteto';
@@ -138,6 +139,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
     return (
       <VeCsokkentesPopup
         k20={k20Érték}
+        kijelölt={sessionFegyverviszony(session, data)}
         alapTáblázat={véCsökkentésAlap}
         véCsökkentésSzorzó={véCsökkentésSzorzó}
         véCsökkentésSzorzóForrás={véCsökkentésSzorzóForrás}

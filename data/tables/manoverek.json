@@ -376,8 +376,55 @@
         "érték": "Földön fekve"
       }
     ],
-    "helyzetfüggő_módosítók": [],
-    "követelmények": [],
+    "követelmények": [
+      {
+        "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "földön_fekve"
+        ],
+        "leírás": "Földön fekve harci helyzet"
+      }
+    ],
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Akrobatika",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "Akrobatika 0-2. szint",
+            "feltétel": "képzettség_szint:akrobatika:0-2"
+          },
+          {
+            "érték": 1,
+            "leírás": "Akrobatika 3-5. szint",
+            "feltétel": "képzettség_szint:akrobatika:3-5"
+          },
+          {
+            "érték": 2,
+            "leírás": "Akrobatika 6-8. szint",
+            "feltétel": "képzettség_szint:akrobatika:6-8"
+          },
+          {
+            "érték": 3,
+            "leírás": "Akrobatika 9-11. szint",
+            "feltétel": "képzettség_szint:akrobatika:9-11"
+          },
+          {
+            "érték": 4,
+            "leírás": "Akrobatika 12-14. szint",
+            "feltétel": "képzettség_szint:akrobatika:12-14"
+          },
+          {
+            "érték": 5,
+            "leírás": "Akrobatika 15. szint",
+            "feltétel": "képzettség_szint:akrobatika:15-15"
+          }
+        ]
+      }
+    ],
     "fázis_info": {
       "aktív": {},
       "passzív": {}
@@ -390,7 +437,7 @@
   {
     "név": "Forgószél",
     "típus": "általános",
-    "nehézség": 7,
+    "nehézség": 9,
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
@@ -423,11 +470,43 @@
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "fegyverhátrány"
+        ],
+        "nincs": true,
         "leírás": "Egyik ellenfél sincs Fegyverelőnyben"
       }
     ],
-    "helyzetfüggő_módosítók": [],
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Ellenfelek száma",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "2 ellenfél"
+          },
+          {
+            "érték": -1,
+            "leírás": "3 ellenfél"
+          },
+          {
+            "érték": -2,
+            "leírás": "4 ellenfél"
+          },
+          {
+            "érték": -3,
+            "leírás": "5 ellenfél"
+          },
+          {
+            "érték": -4,
+            "leírás": "6 ellenfél"
+          }
+        ]
+      }
+    ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
@@ -466,7 +545,12 @@
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "fegyverhátrány"
+        ],
+        "nincs": true,
         "leírás": "Ellenfél nincs Fegyverelőnyben veled szemben"
       }
     ],
@@ -815,7 +899,11 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "orvtámadás"
+        ],
         "leírás": "Orvtámadás harci helyzet"
       },
       {
@@ -1220,7 +1308,11 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "orvtámadás"
+        ],
         "leírás": "Orvtámadás harci helyzet"
       }
     ],
@@ -1268,7 +1360,11 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "hátulról"
+        ],
         "leírás": "Hátulról támadás harci helyzet"
       }
     ],
@@ -1322,8 +1418,12 @@
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Fegyverelőny"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "fegyverelőny"
+        ],
+        "leírás": "Fegyverelőny harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1583,8 +1683,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1662,6 +1766,16 @@
         "erősség": "erős",
         "típus": "egyéb",
         "leírás": "Belharcos fegyver és Közelharc harcmodor"
+      },
+      {
+        "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "nincs": true,
+        "leírás": "nincs Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1759,8 +1873,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1833,8 +1951,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1897,13 +2019,21 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Leszorítva - harcol harci helyzet (rajtad)"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "leszorítva_1_harcol"
+        ],
+        "leírás": "Leszorítva - harcol harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1969,8 +2099,12 @@
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2031,8 +2165,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2093,8 +2231,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2155,8 +2297,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2211,8 +2357,12 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2284,13 +2434,22 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Belharci helyzet"
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
-        "leírás": "Ellenfél Leszorítva (harcol vagy tehetetlen) harci helyzetben (Feszítés, Leszorítás manőver)"
+        "típus": "harci_helyzet",
+        "kire": "cél",
+        "érték": [
+          "leszorítva_1_harcol",
+          "leszorítva_2_tehetetlen"
+        ],
+        "leírás": "Ellenfél: Leszorítva - harcol vagy Leszorítva - tehetetlen harci helyzet"
       },
       {
         "erősség": "erős",
@@ -2371,7 +2530,12 @@
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
         "leírás": "Lovas (hátason ülő) hajtja végre"
       }
     ],
@@ -2411,7 +2575,13 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
+        "nincs": true,
         "leírás": "Gyalogos ellenfél végzi (nem a lovas)"
       },
       {
@@ -2498,7 +2668,13 @@
     "követelmények": [
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
+        "nincs": true,
         "leírás": "Védekező gyalogos végzi (nem a lovas)"
       },
       {
@@ -2508,7 +2684,11 @@
       },
       {
         "erősség": "erős",
-        "típus": "egyéb",
+        "típus": "harci_helyzet",
+        "kire": "ki",
+        "érték": [
+          "fegyverelőny"
+        ],
         "leírás": "Fegyverelőny a lovashoz képest"
       }
     ],

@@ -259,11 +259,12 @@ Mindkét módban (szerkesztő + game) elérhető és szerkeszthető.
 | Fegyver (Gyengébb kéz) | field-btn dropdown | Csak ha Fegyverfogás ≠ Egyfegyveres. Kétkezesnél: fegyverek (fegyverhossz-limit szűrt: per-fegyver ≤ 3 és össz ≤ 6, hárítók+pajzs+puszta kéz kiszűrve). Hárítónál: hárítófegyverek. Pajzsnál: disabled "Pajzs". |
 | Session toggle fortélyok | field-btn toggle(k) | Generikus: yaml `session_toggle: true` → gomb. Disabled ha nincs fortély VAGY a fortély AKTUÁLIS fokának követelménye nem teljesül (fok-függő), a hiányzó feltételeket hint-ben kiírja. Pl. "H. akrobatika" (fok-függő: páncél_hajlékonyság 1-2. fok nem_fém / 3. fok nem_merev, max effektív MGT 5 ill. 10, össz fegyverméret ≤ 3, Akrobatika képzettség) |
 | Fegyverfogás | field-btn → overlay picker | Egyfegyveres / Fegyver+pajzs / Fegyver+hárító / Kétkezes harc. Disabled logika: puszta kéz, kétkezes fegyver, nincs pajzs/hárító, + aktív helyzetek `tiltott_fegyverfogások` mezője (§38.4). Helyzet hozzáadáskor tiltott fogás → auto-reset Egyfegyveresre. |
+| Fegyverviszony | field-btn → overlay picker | Fegyverhátrány / Fegyverazonosság / Fegyverelőny (rádió). Állapot: a `Fegyverelőny` / `Fegyverhátrány` harci helyzet a `session.aktív_helyzetek`-ben, egyik sem = Fegyverazonosság (`sessionFegyverviszony` / `fegyverviszonyBeállít`, `engine/taktika/helyzet-helpers.ts`); ugyanaz, mint a Harci helyzet választó Fegyverviszony csoportja. A VÉ csökkentés popup ezt jelöli ki előre (bármelyik választható). A sim csapásonként a fegyverhosszakból számol, a session-értéket felülírja. |
 | Páncél viselve | field-btn toggle | Hatással a Harc fül SFÉ-re. Ha nincs páncél-struktúra („- nincs -"): Nem + letiltva, az `aktív_páncél` automatikusan false |
 | Hatás pool box | info szekció | Fortély bónuszok + Alapesetek (accordion) |
 | Taktikák | overlay picker + chip | ABC, fokozatos: 📶, két lépéses fokválasztó, chip katt → fok módosítás. Távharci taktikák a lista végén, "🏹 Távharci taktikák" fejléccel elválasztva. Chip: többsoros item-row (fejléc: név+fok bold + mods ✔ + ✕ gomb; alatta: hatás sor inline; opcionális megjegyzés sor) |
 | Manőver | aktiv h3 fejléc + field-btn + overlay picker | Általános/Belharci/Lovas kategóriák, infó a box-ban (Nehézség+fázisok sor, hatás sor) |
-| Harci helyzetek | overlay picker + chip | 4 csoportra bontva: Pozitív (zöld `#4caf50`), Semleges (narancs `#ff9800`), Negatív (piros `#f44336`), Távharci fejléccel. Csoporton belül ABC. Rejtett elemek (yaml `rejtett: true`) nem jelennek meg. Kizárás: yaml `kizár_helyzetek` (id alapú) szűri a pickert + hozzáadáskor eltávolít. Yaml `tiltja_taktikákat: true` → taktika picker disabled + meglévők törlődnek. |
+| Harci helyzetek | overlay picker + chip | Legfelül "Fegyverviszony" csoport (közelharci választóban): a 3 érték rádióként, mindig pontosan egy kijelölve (l. Harc fül Fegyverviszony gomb). Alatta 4 csoportra bontva: Pozitív (zöld `#4caf50`), Semleges (narancs `#ff9800`), Negatív (piros `#f44336`), Távharci fejléccel. Csoporton belül ABC. Rejtett elemek (yaml `rejtett: true`) nem jelennek meg. Kizárás: yaml `kizár_helyzetek` (id alapú) szűri a pickert + hozzáadáskor eltávolít. Yaml `tiltja_taktikákat: true` → taktika picker disabled + meglévők törlődnek. |
 | Státuszok | overlay picker + chip | Fizikai/Szellemi/Mágikus kategóriák, két lépéses fokválasztó, chip katt → fok ciklikus. Többszörös státuszok (yaml `többszörös: true`): alkategória almenü → fok. "Sérült" auto-kezelt: szürkítve a pickerben ("Sérült (auto)" label), chip locked (nincs ✕, fok nem kattintható). |
 | Narratív Előny/Hátrányok | "+ Új" gomb → overlay popup | Popup: Hátrány-2/-1, Előny+1/+2 gombok (kötelező) + szöveg input + OK. Enter = OK. |
 
@@ -290,7 +291,7 @@ Mindkét módban (szerkesztő + game) elérhető és szerkeszthető.
 3. **Manőver**: `<h3>` fejléc, field-btn. Manőver cím világos szürke (`#bbb`). Alatta: Nehézség+fázisok sor, hatás sor.
 
 #### Manőver dobás popup (`ManoverDobasPopup.tsx`)
-A Harc fül „⚔️ Manőver" gombjáról indul: előbb mód (Aktív = én hajtom végre / Passzív = ellenem), majd manőver választás (`ManoverPicker`, típus szerint csoportosítva - mindegyik kategória vékony színes bal-sávot + azonos színű fejlécet kap: kék/barna/zöld), végül a dobás popup.
+A Harc fül „⚔️ Manőver" gombjáról indul: előbb mód (Aktív = én hajtom végre / Passzív = ellenem), majd manőver választás (`ManoverPicker`, típus szerint csoportosítva - mindegyik kategória vékony színes bal-sávot + azonos színű fejlécet kap: kék/barna/zöld), végül a dobás popup. Aktív módban a hiányzó Erős `harci_helyzet` követelményű manőver szürke, nem kattintható, az ok a részletek sorában („Hiányzó követelmény: ...").
 - **Manőver nem végezhető** (`manőverTiltóForrások`, `letilt manőver`): aktív manőver választásakor info popup („Manőver nem végezhető" + források, Felülbírál gombbal); passzív mód változatlan.
 - **Harcképtelen**: aktív mód nem indul (info popup); passzív módban a Megakasztás / Végrehajtás kimarad (`könnyítettFázisok`), chip: „Harcképtelen: a Megakasztás automatikus kudarc, a Végrehajtás automatikus siker (az ellenfélé) - csak az Ellenpróbát dobod".
 - **Nagy siker** (`megakasztás_túldobás`, pl. Belharcba kerülés): találó Megakasztás után a popup NEM zárul le, az E fázis jön; sárga sor: „Megakasztás talált: csak legalább 4-gyel túldobva sikeres (Nagy siker)", a célszám `+4` (aktív: párbaj-sor, passzív: Célszám). A lezárt M fejléce kudarc-ikon.
@@ -337,7 +338,7 @@ A box-ok fölötti „Fortélyok és Alapesetek” címsor (`.aktiv-fortely-head
 |-----------|------------|
 | `AktivScreen.tsx` | Fő layout, szekciók összerakása (Taktikák + Helyzetek + Manőver + Státuszok + Hatás pool) |
 | `AktivTaktikak.tsx` | Taktika picker + chip-ek + fok kezelés |
-| `AktivHelyzetek.tsx` | Harci helyzet picker + chip-ek (3 csoport: pozitív/semleges/negatív) |
+| `AktivHelyzetek.tsx` | Harci helyzet picker + chip-ek (Fegyverviszony rádió + pozitív/semleges/negatív) |
 | `AktivStatuszok.tsx` | Státusz picker + chip-ek |
 | `AktivHatasPool.tsx` | Hatás pool box (fortély bónuszok + alapesetek + státusz/taktika hatások) |
 | `PickerOverlay.tsx` | Generikus picker overlay wrapper |

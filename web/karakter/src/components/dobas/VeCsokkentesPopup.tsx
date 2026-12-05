@@ -28,6 +28,8 @@ interface Props {
    * az eredmény azonnal, bontással jelenik meg (taktika override+flat + fortély flat bővítések).
    */
   taktikaVéCsökkentés?: TaktikaVéCsökkentésEredmény;
+  /** The session's Fegyverviszony (Harc fül / Harci helyzet választó): highlighted, any of the three can be picked. */
+  kijelölt?: Fegyverviszony;
   /** A `taktikaVéCsökkentés` esetén megjelenítendő cím (pl. "Fárasztás taktika"). */
   taktikaCím?: string;
   /** Eredmény átadása a hívónak (pl. `session.vé_csökkenés` növelése + TÉ history), vagy `null` ha bezárás nélkül. */
@@ -52,7 +54,7 @@ const FEGYVERVISZONY_LABEL: Record<Fegyverviszony, string> = {
  * `.végső`-t használja, l. HarcScreen.tsx `changeVé`).
  */
 export function VeCsokkentesPopup({
-  k20, alapTáblázat, fegyverExtrák, extraDefs, extraKontextus, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés = [], taktikaVéCsökkentés, taktikaCím, onClose,
+  k20, alapTáblázat, fegyverExtrák, extraDefs, extraKontextus, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés = [], taktikaVéCsökkentés, taktikaCím, kijelölt, onClose,
 }: Props) {
   const [eredmény, setEredmény] = useState<VéCsökkentésEredmény | null>(null);
 
@@ -103,7 +105,7 @@ export function VeCsokkentesPopup({
             )}
             <div className="ve-csokkentes-btn-row">
               {(Object.keys(FEGYVERVISZONY_LABEL) as Fegyverviszony[]).map(fv => (
-                <button key={fv} className="ve-csokkentes-fv-btn" onClick={() => handleVálasztás(fv)}>
+                <button key={fv} className={`ve-csokkentes-fv-btn${fv === kijelölt ? ' kijelolt' : ''}`} aria-pressed={fv === kijelölt} onClick={() => handleVálasztás(fv)}>
                   {FEGYVERVISZONY_LABEL[fv]}
                 </button>
               ))}

@@ -1,4 +1,5 @@
 import { Ikon } from '../common/Ikon';
+import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import type { HarcBaseProps } from './types';
 import type { SebzésRubrika } from '../../engine/types';
@@ -28,6 +29,7 @@ import { PancelInfoPopup } from './PancelInfoPopup';
 import { collectDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltóForrások } from '../../engine/harc/combat-roll-info';
 import { ManoverDobasPopup } from '../dobas/ManoverDobasPopup';
 import { ManoverPicker } from './ManoverPicker';
+import { helyzetKövetelményHiány } from '../../engine/harc/manover-dobas-calc';
 import './HarcScreen.css';
 import type { FegyverResult } from '../../engine/harc/types';
 import { lookupFegyver } from '../../engine/lookup';
@@ -277,6 +279,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
       {nyitott?.t === 'fárasztás' && fárasztásEredmény && (
         <VeCsokkentesPopup
           k20={0}
+          kijelölt={sessionFegyverviszony(session, data)}
           alapTáblázat={data.konstansok.vé_csökkentés_alap}
           taktikaVéCsökkentés={fárasztásEredmény}
           taktikaCím="Fárasztás taktika"
@@ -339,6 +342,8 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
               : manőverTiltók.length ? { t: 'manőverTiltva', tovább } : tovább);
           }}
           onClose={bezár}
+          hiány={nyitott.t === 'manőverLista' && nyitott.mód === 'aktív'
+            ? m => helyzetKövetelményHiány(m.követelmények, karakter, data, session) : undefined}
         />
       )}
 

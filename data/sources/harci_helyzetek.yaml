@@ -467,8 +467,8 @@ harci_helyzetek:
   - text: "Csak akkor kerül valaki Fegyverelőnybe - és így a másik Fegyverhátrányba - ha ez a fegyverméret különbség megvan."
   hatások: []
   id: "fegyverelőny"
-  csoport: "negatív"
-  rejtett: true
+  csoport: "fegyverviszony"
+  rejtett: false
   tiltja_taktikákat: false
   kizár_helyzetek: []
 - név: "Fegyverhátrány"
@@ -478,8 +478,8 @@ harci_helyzetek:
   - text: "A VÉ csökkentést tekintve hátrányban vagy a Fegyverazonossághoz képest, viszont vannak szituációk, mint a Fárasztó taktika, ahol korlátozó tényező lehet."
   hatások: []
   id: "fegyverhátrány"
-  csoport: "negatív"
-  rejtett: true
+  csoport: "fegyverviszony"
+  rejtett: false
   tiltja_taktikákat: false
   kizár_helyzetek: []
 - név: "Pusztakezes harc"

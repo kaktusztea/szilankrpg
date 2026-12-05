@@ -10,6 +10,9 @@ import { SessionToggles } from './SessionToggles';
 import { lookupFegyver } from '../../engine/lookup';
 import { Ikon } from '../common/Ikon';
 import { buildPajzsFegyverNév, fortélyToggleAktív } from '../../engine/utils';
+import { fegyverviszonyBeállít, sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
+import { PickerOverlay } from '../picker/PickerOverlay';
+import { FV_CLS, FV_NÉV, FV_SORREND } from '../picker/HelyzetPickerPopup';
 
 function hasMásikFegyverfogás(data: GameData, karakter: Karakter, session: Session): boolean {
   const opciók = data.konstansok.fegyverfogás_opciók as { id: string }[];
@@ -55,6 +58,8 @@ function összegzés(data: GameData, karakter: Karakter, session: Session, fegyv
   const opciók = data.konstansok.fegyverfogás_opciók as { id: string; név: string }[];
   // Egyfegyveres is the default: not worth showing in the summary
   const részek = fogás === 'egyfegyveres' ? [] : [opciók.find(o => o.id === fogás)?.név ?? fogás];
+  const fv = sessionFegyverviszony(session, data);
+  if (fv !== 'fegyverazonosság') részek.push(FV_NÉV[fv]);
   if (karakter.páncél.alap) részek.push(`Páncél: ${session.aktív_páncél ? 'Igen' : 'Nem'}`);
   // Session toggles the character actually has (SessionToggles stays mounted, so a disabled toggle is already forced off)
   for (const tf of data.fortelySummaries.filter(d => d.session_toggle)) {
@@ -95,6 +100,7 @@ export function HarcFegyverSection({ data, karakter, session, setSession, pushUn
       <div className="harc-fegyver-row">
         <SessionToggles data={data} karakter={karakter} session={session} setSession={setSession} páncélMGT={páncélMGT} showHint={showHint} />
         <FegyverfogásButton data={data} karakter={karakter} session={session} onShowFegyverfogás={onShowFegyverfogás} />
+        <FegyverviszonyButton data={data} session={session} setSession={setSession} pushUndo={pushUndo} />
         <PáncélToggle session={session} setSession={setSession} pushUndo={pushUndo} vanPáncél={!!karakter.páncél.alap} />
       </div>
       {kétkezesHiány.length > 0 && (
@@ -116,6 +122,34 @@ function FegyverfogásButton({ data, karakter, session, onShowFegyverfogás }: P
       <span className="aktiv-field-label">Fegyverfogás</span>
       <strong>{aktívNév}</strong>
     </button>
+  );
+}
+
+/** Fegyverviszony (md/064_02_03): the same session state as the Harci helyzet választó's Fegyverviszony group. */
+function FegyverviszonyButton({ data, session, setSession, pushUndo }: Pick<HarcBaseProps, 'data' | 'session' | 'setSession' | 'pushUndo'>) {
+  const [nyitva, setNyitva] = useState(false);
+  const fv = sessionFegyverviszony(session, data);
+  return (
+    <>
+      <button type="button" className={`aktiv-field-btn${FV_CLS[fv]}`} onClick={() => setNyitva(true)}>
+        <span className="aktiv-field-label">Fegyverviszony</span>
+        <strong>{FV_NÉV[fv]}</strong>
+      </button>
+      {nyitva && (
+        <PickerOverlay title="Fegyverviszony" onClose={() => setNyitva(false)}>
+          {FV_SORREND.map(id => (
+            <button type="button" key={id} aria-pressed={fv === id}
+              className={`aktiv-picker-item${FV_CLS[id]}${fv === id ? ' aktiv-picker-item-active-accent' : ''}`}
+              onClick={() => {
+                if (id !== fv) { pushUndo(`Fegyverviszony: ${FV_NÉV[id]}`, [{ field: 'session', prev: session }]); setSession(s => fegyverviszonyBeállít(s, id, data)); }
+                setNyitva(false);
+              }}>
+              <span className="aktiv-picker-item-name">{FV_NÉV[id]}</span>
+            </button>
+          ))}
+        </PickerOverlay>
+      )}
+    </>
   );
 }
 

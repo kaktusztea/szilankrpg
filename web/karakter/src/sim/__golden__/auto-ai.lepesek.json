@@ -28,9 +28,7 @@
   {"lépés": "kör_eleje"},
   {"lépés": "beállít", "ki": "a", "mező": "session.aktív_taktikák", "érték": [{"név": "Védő", "fok": 1}]},
   {"lépés": "kezdeményezés"},
-  {"lépés": "manőver", "ki": "b", "cél": "a", "manőver": "felállás_földről", "mp": 0, "ellenMp": 0},
-  {"lépés": "manőver_fázis"},
+  {"lépés": "passz", "ki": "b"},
   {"lépés": "támadás", "ki": "a", "cél": "b"},
-  {"lépés": "kör_vége"},
-  {"lépés": "haldoklás_próba", "ki": "b"}
+  {"lépés": "kör_vége"}
 ]

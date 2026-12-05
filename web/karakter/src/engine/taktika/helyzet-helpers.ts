@@ -4,6 +4,21 @@ import { buildPajzsFegyverNév } from '../utils';
 import { buildAktívFeltételek } from '../feltetelek';
 import { aktívTiltások } from '../effekt';
 import { lookupFegyver, fortélyDef, helyzetDef, helyzetDefId } from '../lookup';
+import type { Fegyverviszony } from '../harc/ve-csokkentes-calc';
+
+const FV_HELYZETEK = ['fegyverelőny', 'fegyverhátrány'] as const;
+
+/** Fegyverviszony from the session: the Fegyverelőny / Fegyverhátrány helyzet, neither = Fegyverazonosság. */
+export function sessionFegyverviszony(s: Pick<Session, 'aktív_helyzetek'>, data: GameData): Fegyverviszony {
+  return FV_HELYZETEK.find(id => s.aktív_helyzetek.includes(helyzetDefId(data, id)?.név ?? '')) ?? 'fegyverazonosság';
+}
+
+/** Session with the given Fegyverviszony: exactly one of the three (Fegyverazonosság = no helyzet). */
+export function fegyverviszonyBeállít(s: Session, fv: Fegyverviszony, data: GameData): Session {
+  const nevek = FV_HELYZETEK.map(id => helyzetDefId(data, id)?.név).filter((n): n is string => !!n);
+  const név = fv === 'fegyverazonosság' ? undefined : helyzetDefId(data, fv)?.név;
+  return { ...s, aktív_helyzetek: [...s.aktív_helyzetek.filter(h => !nevek.includes(h)), ...(név ? [név] : [])] };
+}
 
 /** Helyzet elérhető-e a pickerben */
 export function isHelyzetAvailable(

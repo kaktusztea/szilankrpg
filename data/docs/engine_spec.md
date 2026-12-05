@@ -1140,7 +1140,8 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
   - `megakasztás_túldobás` (opcionális, pl. Belharcba kerülés: `4`, md/066_06 „Nagy siker"): a találó Megakasztás NEM zárja le a manővert (`manőverFázisSikeres` M-ág), az Ellenpróba dönt, de a célszáma `+többlet` (`ellenpróbaTöbblet`: csak ha az M talált; aktív: párbaj-sor / auto-kudarc határ / lezárt érték, passzív: a kiírt Célszám). A lezárt M fejléce ilyenkor is kudarc-ikon.
   - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`maxKölthető = 0`). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
     - Erősség: 🟨 `normál` (hiány → Ellenpróba `Hátrány-2`, nem halmozódik; a saját státusz E/H-ja a `manőver_ellenpróba` célra - pl. Eszmélet: Bódultság `-1`, Kábultság `-2` - előjelesen hozzáadódik, clamp `[-2,+2]`, `collectManőverEllenpróbaHatások`) · 🟥 `erős` (hiány → auto-kudarc, nem dobható; dominál a Normál felett).
-    - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
+    - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi harci helyzet (`típus: harci_helyzet`, `kire: ki|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
+    - Erős `harci_helyzet` hiány (`helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
     - 0. lépés UI: minden követelmény listázva (gépieknél ✓/✗ auto-eredmény), 3 gomb: „Teljesül mind" (tiltva, ha gépi Normál hiány), „Normál hiány" (→ Hátrány-2), „Erős hiány" (→ auto-kudarc). Gépi Erős hiány → azonnali auto-kudarc, döntés nem választható.
 Taktikák Hatás pool: módosítók zölddel + ✔ jel a végén (beszámított jelzés).
 
@@ -1369,7 +1370,7 @@ Fázisok: M=Megakasztás, V=Végrehajtás, E=Ellenpróba.
 | Ellenfél elfogása | ellenfél_elfogása | 10 | V,E |
 | Fegyvertörés | fegyvertörés | 12 | V,E |
 | Felállás földről | felállás_földről | 6 | M,E |
-| Forgószél | forgószél | 7 | V,E |
+| Forgószél | forgószél | 9 | V,E |
 | Földrevitel | földrevitel | 8 | V,E |
 | Kibontakozás | kibontakozás | 5 | E |
 | Lábkirántás szálfegyverrel | lábkirántás_szálfegyverrel | 6 | V,E |

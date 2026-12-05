@@ -105,6 +105,18 @@ class AktivFulGates(unittest.TestCase):
         m = copy.deepcopy(self.A.manoverek); m[0]['gépi_hatás'] = [{'típus': 'seb', 'kire': 'cél', 'érték': 3, 'seb_típus': 'X'}]
         bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
 
+    def test_manover_kepzettseg_szint_feltetel_bukik(self):
+        for f in ('képzettség_szint:nincs_ilyen:0-2', 'képzettség_szint:akrobatika:5-3', 'képzettség_szint:akrobatika:3'):
+            m = copy.deepcopy(self.A.manoverek)
+            m[0]['helyzetfüggő_módosítók'] = [{'kategória': 'X', 'mód': 'single', 'sorok': [{'érték': 1, 'leírás': 'x', 'feltétel': f}]}]
+            bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
+
+    def test_manover_harci_helyzet_kovetelmeny_bukik(self):
+        for k in ({'érték': ['nincs_ilyen']}, {'érték': []}, {'érték': ['földön_fekve'], 'kire': 'más'}, {'érték': ['földön_fekve'], 'x': 1}):
+            m = copy.deepcopy(self.A.manoverek)
+            m[0]['követelmények'] = [{'erősség': 'erős', 'típus': 'harci_helyzet', 'kire': 'ki', **k}]
+            bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
+
     def test_taktika_ismeretlen_lejarat_bukik(self):
         t = copy.deepcopy(self.A.taktikak); t[0]['lejárat'] = 'nincs_ilyen'
         bukik(self, validate_aktiv_ful, t, self.A.helyzetek, [], self.A.manoverek, self.A.effekt_modok)

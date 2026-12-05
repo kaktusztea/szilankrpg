@@ -340,6 +340,12 @@ describe('sim Orvtámadás (md/065_03_01)', () => {
     expect(() => végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b' }, 0, data, [1, 1])).toThrow(/taktika/);
     expect(() => végrehajt(v, { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás', követelmény: 'mind' }, 0, data)).toThrow(/taktika/);
   });
+  it('Erős harci_helyzet követelmény hiánya: a manőver nem választható (SimHiba)', () => {
+    const felállás = { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'felállás_földről' } as const;
+    expect(() => végrehajt(világ(), felállás, 0, data)).toThrow(/nem választható.*Földön fekve/);
+    const fekve = végrehajt(világ(), { lépés: 'beállít', ki: 'a', mező: 'session.aktív_helyzetek', érték: [O, 'Földön fekve'] }, 0, data).világ;
+    expect(végrehajt(fekve, felállás, 1, data).bejegyzés.eredmény).toMatchObject({ manőver: 'felállás_földről' });
+  });
 });
 
 describe('sim Precíz támadás sebzése (md/066_05)', () => {

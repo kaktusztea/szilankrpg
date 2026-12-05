@@ -163,6 +163,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
     # Manőverek
     valid_tipus = {'általános', 'belharcos', 'lovas'}
     helyzet_nevek = {h.get('név') for h in helyzetek}
+    helyzet_ids = {h.get('id') for h in helyzetek}
     for i, m in enumerate(manoverek):
         ctx = f"manőverek[{i}] ({m.get('név', '?')})"
         if not m.get('név'): errors.append(f"{ctx}: hiányzó 'név'")
@@ -171,6 +172,23 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if not isinstance(m.get('nehézség'), (int, float)): errors.append(f"{ctx}: 'nehézség' nem szám")
         if not m.get('fázisok'): errors.append(f"{ctx}: hiányzó 'fázisok'")
         if not m.get('hatás'): errors.append(f"{ctx}: hiányzó 'hatás'")
+        for k in m.get('követelmények') or []:
+            if k.get('típus') == 'harci_helyzet':
+                ids = k.get('érték')
+                if (set(k) - {'erősség', 'típus', 'kire', 'érték', 'nincs', 'leírás'} or k.get('kire') not in ('ki', 'cél')
+                        or not isinstance(ids, list) or not ids or not isinstance(k.get('nincs', False), bool)):
+                    errors.append(f"{ctx}: harci_helyzet követelmény {{erősség, kire: ki|cél, érték: [id...], nincs?, leírás?}} kell: {k}")
+                else:
+                    for i in ids:
+                        if i not in helyzet_ids: errors.append(f"{ctx}: harci_helyzet követelmény ismeretlen helyzet-id: {i!r}")
+        for tab in m.get('helyzetfüggő_módosítók') or []:
+            for sor in tab.get('sorok') or []:
+                f = sor.get('feltétel') or ''
+                if f.startswith('képzettség_szint:'):
+                    mm = re.fullmatch(r'képzettség_szint:([^:/]+)(?:/[^:]+)?:(\d+)-(\d+)', f)
+                    from .hivatkozas import kepzettseg_ids
+                    if not mm or int(mm.group(2)) > int(mm.group(3)) or mm.group(1) not in kepzettseg_ids():
+                        errors.append(f"{ctx}: hibás feltétel '{f}' (képzettség_szint:<létező képzettség>:<min>-<max>)")
         for gh in m.get('gépi_hatás') or []:
             t = gh.get('típus')
             if set(gh) - {'típus', 'kire', 'érték', 'seb_típus'} or gh.get('kire') not in ('ki', 'cél'):

@@ -926,8 +926,8 @@
     ],
     "hatások": [],
     "id": "fegyverelőny",
-    "csoport": "negatív",
-    "rejtett": true,
+    "csoport": "fegyverviszony",
+    "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [],
     "feltétel_kulcs": "harci_helyzet:fegyverelőny"
@@ -945,8 +945,8 @@
     ],
     "hatások": [],
     "id": "fegyverhátrány",
-    "csoport": "negatív",
-    "rejtett": true,
+    "csoport": "fegyverviszony",
+    "rejtett": false,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [],
     "feltétel_kulcs": "harci_helyzet:fegyverhátrány"
