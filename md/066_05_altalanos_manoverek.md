@@ -145,8 +145,16 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 ### Felállás földről
 
 - Nehézség: `6`
-  - csökkenti: `(Akrobatika szint / 3)` (↓)
 - Fázisok: `Megakasztás, Ellenpróba`
+- 🟥 Erős követelmény: [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) harci helyzet
+- Helyzetfüggő módosítók:
+  - Akrobatika (`Akrobatika szint / 3`, lefelé kerekítve - automatikus):
+    - `0`: Akrobatika `0-2`. szint
+    - `+1`: Akrobatika `3-5`. szint
+    - `+2`: Akrobatika `6-8`. szint
+    - `+3`: Akrobatika `9-11`. szint
+    - `+4`: Akrobatika `12-14`. szint
+    - `+5`: Akrobatika `15`. szint
 
 **Hatás**: Sikerült harc közben a földről feltápászkodnod, folytathatod a harcot, immár levonások nélkül.
 
@@ -158,10 +166,17 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 
 ### Forgószél
 
-- Nehézség: `7 + ellenfél`
+- Nehézség: `9`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Ellenfél Manőver Alap: a legmagasabb értékű ellenfélé számít
 - Ellenfél `VÉ`: a legmagasabb értékű ellenfélé számít
+- Helyzetfüggő módosítók:
+  - Ellenfelek száma:
+    - `0`: 2 ellenfél
+    - `-1`: 3 ellenfél
+    - `-2`: 4 ellenfél
+    - `-3`: 5 ellenfél
+    - `-4`: 6 ellenfél
 
 **Hatás**: Egy darab köríves támadásod egyszerre több ellenfelet ér el. Ha talált, dobj sebzést mindegyikük ellen külön-külön.
 
@@ -173,6 +188,8 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 ❌ VÉ csökkentést az így végrehajtott támadás **NEM** okoz.
 
 🔆 Körönként maximum `1x` alkalmazható
+
+🔆 Maximum `6` személy ellen alkalmazható
 
 <br />
 

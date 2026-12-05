@@ -19,7 +19,7 @@
 ## 🟥 Erős Követelmény: [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet)
 
 - mindegyik Belharcos Manőverre
-- kivétel: **Belharcba kerülés**
+- kivétel: **Belharcba kerülés** (annak épp az az Erős követelménye, hogy még ne legyél belharcban)
 
 ## Ellenpróba módosítói belharcos manővereknél
 
@@ -36,7 +36,9 @@
 
 - Nehézség: `9`
 - Fázisok: `Megakasztás, Ellenpróba`
-- 🟥 Erős követelmény: Belharcos fegyver és **Közelharc** harcmodor használata
+- 🟥 Erős követelmény:
+  - Belharcos fegyver és **Közelharc** harcmodor használata
+  - Nem vagy [Belharci helyzetben](065_03_02_semleges_helyzetek.md#belharci-helyzet) (még)
 - Helyzetfüggő módosítók:
   - Ellenfél helyzete:
     - `+4`: Ellenfél háttal áll
