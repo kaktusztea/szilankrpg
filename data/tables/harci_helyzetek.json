@@ -901,6 +901,10 @@
       }
     ],
     "tiltja_taktikákat": true,
+    "lekerül": [
+      "támadás",
+      "manőver"
+    ],
     "kizár_helyzetek": [
       "hátulról",
       "meglepetés",

@@ -3,7 +3,9 @@ import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { buildAktívFeltételek } from '../feltetelek';
 import { aktívTiltások } from '../effekt';
-import { lookupFegyver, fortélyDef, helyzetDef, helyzetDefId } from '../lookup';
+import { lookupFegyver, fortélyDef, helyzetDef, helyzetDefId, státuszDef } from '../lookup';
+import { parseStátusz } from '../statusz';
+import type { LekerülőAkció } from '../data-types';
 import type { Fegyverviszony } from '../harc/ve-csokkentes-calc';
 
 const FV_HELYZETEK = ['fegyverelőny', 'fegyverhátrány'] as const;
@@ -88,4 +90,19 @@ export function getHelyzetInfoText(helyzetNév: string, data: GameData): string 
     if (hasFelt) { alapText = f0.hatás.join(' '); break; }
   }
   return (def.infó || '') + (alapText ? ` Alapeset: ${alapText}` : '');
+}
+
+/** Active helyzetek / státuszok (session entries) that go off after this action of the owner (yaml `lekerül`). */
+export function lekerülők(s: Pick<Session, 'aktív_helyzetek' | 'aktív_státuszok'>, data: GameData, akció: LekerülőAkció) {
+  return {
+    helyzetek: s.aktív_helyzetek.filter(n => helyzetDef(data, n)?.lekerül?.includes(akció)),
+    státuszok: s.aktív_státuszok.filter(x => státuszDef(data, parseStátusz(x)?.id ?? '')?.lekerül?.includes(akció)),
+  };
+}
+
+/** The session without the `lekerülők` of this action. */
+export function lekerülőkLe<S extends Pick<Session, 'aktív_helyzetek' | 'aktív_státuszok'>>(s: S, data: GameData, akció: LekerülőAkció): S {
+  const l = lekerülők(s, data, akció);
+  if (!l.helyzetek.length && !l.státuszok.length) return s;
+  return { ...s, aktív_helyzetek: s.aktív_helyzetek.filter(n => !l.helyzetek.includes(n)), aktív_státuszok: s.aktív_státuszok.filter(x => !l.státuszok.includes(x)) };
 }

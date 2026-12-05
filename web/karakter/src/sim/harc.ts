@@ -2,7 +2,7 @@ import type { GameData } from '../engine/data-loader';
 import type { Karakter, Session } from '../engine/types';
 import { SP_NINCS } from '../engine/data-types';
 import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice';
-import { helyzetDef, helyzetDefId, lookupFegyver, taktikaDef } from '../engine/lookup';
+import { helyzetDef, lookupFegyver, taktikaDef } from '../engine/lookup';
 import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
 import { harcFejlécÉrtékek, fortélyCélérték } from '../engine/harc/harc-fejlec-calc';
@@ -13,7 +13,8 @@ import { aktuálisSFÉ, fegyverviszony, lényRegeneráció, sebTípus, túldobá
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
-import { fegyverviszonyBeállít } from '../engine/taktika/helyzet-helpers';
+import { fegyverviszonyBeállít, lekerülőkLe } from '../engine/taktika/helyzet-helpers';
+import type { LekerülőAkció } from '../engine/data-types';
 import { SimHiba } from './kocka';
 import { távTámadások } from './tavharc';
 import { autoStátuszCélok, autoStátuszok, harcos, type HarcÁllapot, type Harcos, type Világ } from './vilag';
@@ -223,7 +224,7 @@ export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka:
   if (tétel?.táv) throw new SimHiba(`${l.ki} ebben a körben távharcol (kezdeményezés \`távharc\`): lövés`);
   const világ: Világ = v.harc ? { ...v, harc: { ...v.harc, sor: maradék } } : v;
   const r = csapás(világ, l.ki, l.cél, { ...l, fajta: 'támadás', tétel: tétel ?? null, kimaradt }, data, kocka);
-  return { világ: orvtámadásLe(r.világ, l.ki, data), eredmény: r.eredmény };
+  return { világ: lekerülLe(r.világ, l.ki, data, 'támadás'), eredmény: r.eredmény };
 }
 
 export function párEllenőrzés(v: Világ, ki: string, cél: string, data: GameData) {
@@ -503,12 +504,11 @@ function pusztakezesVÉ(k: Karakter, data: GameData): number | null {
   return harcFejlécÉrtékek(data, k, { ...k.session, aktív_fegyver_index: -1, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'egyfegyveres', aktív_pajzs: false }).aktívVÉ;
 }
 
-/** Orvtámadás is for the 1st attack only (md/065_03_01): off once the attack (or the manőver in its place) is done. */
-export function orvtámadásLe(v: Világ, id: string, data: GameData): Világ {
-  const név = helyzetDefId(data, 'orvtámadás')?.név;
+/** yaml `lekerül`: the helyzetek / státuszok that go off once this action of `id` is done (Orvtámadás: 1st attack / manőver, md/065_03_01). */
+export function lekerülLe(v: Világ, id: string, data: GameData, akció: LekerülőAkció): Világ {
   const s = harcos(v, id).karakter.session;
-  if (!név || !s.aktív_helyzetek.includes(név)) return v;
-  return cserél(v, id, h => sessionCsere(h, { ...h.karakter.session, aktív_helyzetek: h.karakter.session.aktív_helyzetek.filter(x => x !== név) }));
+  const új = lekerülőkLe(s, data, akció);
+  return új === s ? v : cserél(v, id, h => sessionCsere(h, új));
 }
 
 /** Fárasztó taktika cannot be used against this target (Láthatatlan, unless a Vakharc nullifies it). */

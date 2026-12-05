@@ -148,6 +148,8 @@ export interface TaktikaEntry {
   szűrő_harcmodorok?: string[];
 }
 
+export type LekerülőAkció = 'támadás' | 'manőver';
+
 export interface HarciHelyzetEntry {
   név: string;
   id: string;
@@ -156,6 +158,8 @@ export interface HarciHelyzetEntry {
   csoport?: string;
   rejtett?: boolean;
   tiltja_taktikákat?: boolean;
+  /** Goes off after this action of its owner (webapp: button, sim: automatic). */
+  lekerül?: LekerülőAkció[];
   tiltott_fegyverfogások?: string[];
   kizár_helyzetek?: string[];
   /** Helyzet ids whose `hatások` do not apply while this one is active (Vakharc → Láthatatlan). */
@@ -240,6 +244,8 @@ export interface StatuszEntry {
   alkategória_címkék?: Record<string, string>;
   /** Felvételkor kötelező szabad szöveg max hossza (pl. Szakrális bélyeg); alkategóriaként tárolódik, a `{alkategória}` helyőrzőt tölti ki. */
   szabad_szöveg?: number;
+  /** Goes off after this action of its owner (webapp: button, sim: automatic). */
+  lekerül?: LekerülőAkció[];
   fokok: StatuszFok[];
 }
 

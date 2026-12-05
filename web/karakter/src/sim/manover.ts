@@ -11,7 +11,7 @@ import {
 } from '../engine/harc/manover-dobas-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type ManőverFolyamat, type Világ } from './vilag';
-import { csapás, harcképtelen, orvtámadásLe, párEllenőrzés, párFegyverviszony, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
+import { csapás, harcképtelen, lekerülLe, párEllenőrzés, párFegyverviszony, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
 
 /**
  * Manőver (md/066_03-04): `manőver` starts it (choices committed before the rolls: MP, requirements, helyzetfüggő
@@ -63,7 +63,7 @@ export const MANŐVER_KULCSOK = {
 export function manőverMegszakít(v: Világ, data: GameData) {
   const m = v.harc?.manőver;
   if (!m) throw new SimHiba('nincs folyamatban lévő manőver');
-  return { világ: orvtámadásLe({ ...v, harc: { ...v.harc!, manőver: undefined } }, m.ki, data), eredmény: { manőver: m.manőver, megszakítva: m.fázisok[m.eredmények.indexOf('pending')], mpMegmarad: { [m.ki]: m.mp, [m.cél]: m.ellenMp } } };
+  return { világ: lekerülLe({ ...v, harc: { ...v.harc!, manőver: undefined } }, m.ki, data, 'manőver'), eredmény: { manőver: m.manőver, megszakítva: m.fázisok[m.eredmények.indexOf('pending')], mpMegmarad: { [m.ki]: m.mp, [m.cél]: m.ellenMp } } };
 }
 
 function manőverDef(data: GameData, id: string): ManoverEntry {
@@ -138,7 +138,7 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
   // Erős requirement missing or an immune weapon: the manőver fails at once, nothing is rolled.
   if (döntés === 'erős' || passzív.immunis || !fázisok.length) {
     const ok = döntés === 'erős' ? 'Erős követelmény hiányzik' : passzív.immunis ? `immunis: ${passzív.immunisLeírás}` : 'nincs fázis';
-    return { világ: orvtámadásLe({ ...v, harc }, l.ki, data), eredmény: { ...fej, végeredmény: 'sikertelen', ok } };
+    return { világ: lekerülLe({ ...v, harc }, l.ki, data, 'manőver'), eredmény: { ...fej, végeredmény: 'sikertelen', ok } };
   }
   const folyamat: ManőverFolyamat = {
     ki: l.ki, cél: l.cél, manőver: def.id, fázisok, eredmények: fázisok.map(() => 'pending'), mp, ellenMp,
@@ -214,8 +214,8 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   let gépi: string[] = [];
   let sebzés: Record<string, unknown> | undefined;
   if (vég === 'sikeres') ({ világ, alkalmazott: gépi, sebzés } = gépiHatások(világ, m, def, l, data, kocka));
-  // Orvtámadás goes off after the manőver's damage (its bonuses count for that blow).
-  if (vég !== 'folyamatban') világ = orvtámadásLe(világ, m.ki, data);
+  // `lekerül: manőver` (Orvtámadás) goes off after the manőver's damage (its bonuses count for that blow).
+  if (vég !== 'folyamatban') világ = lekerülLe(világ, m.ki, data, 'manőver');
   const büntetve = vég === 'sikeres' && def.ellenpróba_bünteti && m.fázisok.some((f, j) => f === 'E' && eredmények[j] === 'nem');
   return {
     világ,

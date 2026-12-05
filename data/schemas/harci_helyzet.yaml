@@ -15,6 +15,7 @@ harci_helyzetek:
     csoport: ""                # kötelező: "fegyverviszony" | "pozitív" | "semleges" | "negatív" | "távharc" - picker csoportosítás
                                # (fegyverviszony: Fegyverelőny / Fegyverhátrány, a választóban + Fegyverazonosság = egyik sem; rádió)
     rejtett: false             # opcionális, bool (ha true: nem jelenik meg a picker-ben, automatikus)
+    lekerül: []                # opcionális, lista, enum: "támadás" | "manőver" - az alkalmazó ezen akciója után lekerül (webapp: gomb, sim: automatikus)
     # ⚠ megjegyzés a dobás-popupban, amíg a helyzet aktív: dobás-cél (esemény-id) → szöveg (pl. ké_dobás: Kezdeményezés popup)
     megjegyzés_dobásra: {}     # opcionális, map (cél → string)
     # Nevesített tiltások (engine_spec §42.4): fegyverenként kiértékelt korlátozások; `tiltás:<id>` hivatkozás,

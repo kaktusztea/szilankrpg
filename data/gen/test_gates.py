@@ -117,6 +117,10 @@ class AktivFulGates(unittest.TestCase):
             m[0]['követelmények'] = [{'erősség': 'erős', 'típus': 'harci_helyzet', 'kire': 'ki', **k}]
             bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
 
+    def test_lekerul_ismeretlen_akcio_bukik(self):
+        h = copy.deepcopy(self.A.helyzetek); h[0]['lekerül'] = ['csere']
+        bukik(self, validate_aktiv_ful, self.A.taktikak, h, [], self.A.manoverek, self.A.effekt_modok)
+
     def test_taktika_ismeretlen_lejarat_bukik(self):
         t = copy.deepcopy(self.A.taktikak); t[0]['lejárat'] = 'nincs_ilyen'
         bukik(self, validate_aktiv_ful, t, self.A.helyzetek, [], self.A.manoverek, self.A.effekt_modok)

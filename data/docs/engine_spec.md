@@ -1253,7 +1253,7 @@ Harci helyzetek speciális Státuszok, amelyek Hatásokat okoznak (080_hatasok_e
 Feltétel kulcs: `harci_helyzet:id`. Az Aktív fülön kiválaszthatók (picker overlay, csoportosítva).
 
 Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (40 helyzet)
-Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], fegyver_override (opcionális)
+Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, lekerül[], kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], fegyver_override (opcionális)
 
 Picker csoportok (csoport mező): "pozitív" (zöld `#4caf50`), "semleges" (narancs `#ff9800`), "negatív" (piros `#f44336`), "távharc"
 Rejtett elemek (rejtett: true): nem jelennek meg a picker-ben (automatikus/levezetett).
@@ -1333,6 +1333,7 @@ A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező
 
 Data layer mezők:
   tiltja_taktikákat: bool - ha true, ÖSSZES taktika disabled amíg ez a helyzet aktív.
+  lekerül: ["támadás" | "manőver"] - a tulajdonos ezen akciója után lekerül (harci helyzet és státusz is; `lekerülők` / `lekerülőkLe`, helyzet-helpers.ts). Webapp: villanó „Lekerül: ..." gomb (`LekerulGomb`) a rögzített támadás után a Harc fülön, ill. az aktív manőver végeredményénél (siker és kudarc); sim: automatikus. Pl. Orvtámadás: mindkettő (md/065_03_01, md/066_03).
     Implementált: Orvtámadás (true). Hozzáadáskor aktív taktikák automatikusan törlődnek.
   kizár_helyzetek: string[] - id-kat tartalmaz. Ezen helyzetek nem adhatók hozzá / eltávolítódnak hozzáadáskor.
     Pl. Orvtámadás → ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
@@ -4558,7 +4559,7 @@ vonatkozik.
 | Hátulról támadás | helyzet `letilt ellenfél_pajzs_vé` | a védő VÉ-jéből a pajzs / hárító bónusz (`veBónusz`) kiesik |
 | Láthatatlan célpont | helyzet `letilt ellenfél_fárasztás` | Fárasztó taktikával nem támadható (hiba); nullázott Láthatatlannál igen |
 | Vakharc fejlesztése 3. (a védőn) | fortély `hátrány ellenfél_té_dobás`, feltétel `ellenfél_harci_helyzet:<id>` | a láthatatlan támadó TÉ Előnye -1; csak sim, a webappban kézi |
-| Orvtámadás | helyzet `letilt ellenfél_fegyveres_vé` | a védő VÉ-je puszta kézzel, pajzs nélkül (a fegyverviszony a valódi fegyverekből); a támadás / manőver után a helyzet lekerül a támadóról (`orvtámadásLe`) |
+| Orvtámadás | helyzet `letilt ellenfél_fegyveres_vé` | a védő VÉ-je puszta kézzel, pajzs nélkül (a fegyverviszony a valódi fegyverekből); a támadás / manőver után a helyzet lekerül a támadóról (yaml `lekerül`, `lekerülLe`) |
 | Teljes Védekezés (a védőn) | taktika `override elszenvedett_vé_csökkentés_alap` (1) | elhibázott támadás VÉ csökkentése `1 + k20P`, fegyverviszonytól függetlenül |
 | Lények méret különbsége | faj `méret_kategória` (1-7; `faj_meret.json`), alap `harc_feloldás.alap_méret_kategória` | elhibázott támadásnál +1 / kategória a nagyobbnak, a helyzet-bónuszokkal együtt max +3 |
 | Gyengébb kéz | helyzet `letilt ügyesebb_kéz_sebzés` | kétkezesben a bal kéz fegyvere sebez (`harcFejlécÉrtékek().sebző`) - app és sim |

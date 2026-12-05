@@ -145,6 +145,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if not h.get('név'): errors.append(f"{ctx}: hiányzó 'név'")
         if not h.get('id'): errors.append(f"{ctx}: hiányzó 'id'")
         if not h.get('infó'): errors.append(f"{ctx}: hiányzó 'infó'")
+        errors += lekerul_hibak(ctx, h)
         # Nevesített tiltások (§42.4): {id, leírás, feltétel[]}, a feltétel forrása fegyverenként kiértékelhető érték
         for j, t in enumerate(h.get('tiltások') or []):
             tctx = f"{ctx} tiltások[{j}]"
@@ -238,6 +239,17 @@ def validate_esemenyek(esemenyek, refs=None, kepz_csoportok=None):
     hibak_kilep("Esemény validációs hibák", errors)
 
 
+LEKERUL_AKCIOK = ('támadás', 'manőver')
+
+
+def lekerul_hibak(ctx, x):
+    """`lekerül`: optional list of actions after which the helyzet / státusz goes off."""
+    l = x.get('lekerül', [])
+    if not isinstance(l, list) or any(a not in LEKERUL_AKCIOK for a in l) or len(set(l)) != len(l):
+        return [f"{ctx}: 'lekerül' invalid: {l!r} (lista, érvényes: {', '.join(LEKERUL_AKCIOK)})"]
+    return []
+
+
 def validate_statuszok(statuszok, effekt_modok, esemenyek):
     """Validate statuszok.yaml - struktúra + referenciális integritás.
 
@@ -253,6 +265,7 @@ def validate_statuszok(statuszok, effekt_modok, esemenyek):
         ctx = f"státuszok[{i}] ({s.get('név', '?')})"
         if not s.get('név'): errors.append(f"{ctx}: hiányzó 'név'")
         if s.get('kategória') not in valid_kategoria: errors.append(f"{ctx}: 'kategória' invalid: '{s.get('kategória')}'")
+        errors += lekerul_hibak(ctx, s)
         fokok = s.get('fokok')
         if not fokok or not isinstance(fokok, list): errors.append(f"{ctx}: hiányzó vagy üres 'fokok'")
         else:

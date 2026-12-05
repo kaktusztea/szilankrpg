@@ -1,3 +1,4 @@
+import { LekerulGomb } from './LekerulGomb';
 import { useEffect, useRef, useState } from 'react';
 import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import type { Karakter, Session, SetSession } from '../../engine/types';
@@ -440,7 +441,8 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
                   <span className="manover-ve-csokk-hint"> × {véCsökkentésSzorzó}{véCsökkentésSzorzóForrás ? ` (${véCsökkentésSzorzóForrás})` : ''}</span>
                 )}
               </button>
-            ) : helyzetGomb} />
+            ) : helyzetGomb}
+            lekerülGomb={mód === 'aktív' ? <LekerulGomb akció="manőver" data={data} session={session} setSession={setSession} /> : undefined} />
         )}
       </div>
     </PopupOverlay>

@@ -142,13 +142,15 @@ export function ManoverFazisChipek({ fázis, mód, manőver, biztosRontás, leti
 }
 
 /** Végeredmény-sáv (sikeres / sikertelen / büntetve) + a hatás-mondatok. */
-export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, immunisLeírás, alsóAkció }: {
+export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, immunisLeírás, alsóAkció, lekerülGomb }: {
   végeredmény: Exclude<Végeredmény, 'folyamatban'>; mód: Mód; manőver: ManőverDef;
   /** Bünteti-manőver sikeres, de rontott ellenpróbával (SÁRGA átmeneti állapot). */
   büntetve: boolean;
   immunisLeírás: string | null;
   /** Opcionális akció a sáv alján (pl. rontott V → Ellenfél VÉ csökkentés gomb) - a sávon belül. */
   alsóAkció?: ReactNode;
+  /** Lekerül gomb (yaml `lekerül`, pl. Orvtámadás) - sikernél és kudarcnál is. */
+  lekerülGomb?: ReactNode;
 }) {
   const passzív = mód === 'passzív';
   const sikeres = végeredmény === 'sikeres';
@@ -172,6 +174,7 @@ export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, i
         </div>
       )}
       {alsóAkció}
+      {lekerülGomb}
     </div>
   );
 }

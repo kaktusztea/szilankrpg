@@ -29,6 +29,7 @@ import { PancelInfoPopup } from './PancelInfoPopup';
 import { collectDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltóForrások } from '../../engine/harc/combat-roll-info';
 import { ManoverDobasPopup } from '../dobas/ManoverDobasPopup';
 import { ManoverPicker } from './ManoverPicker';
+import { LekerulGomb } from '../dobas/LekerulGomb';
 import { helyzetKövetelményHiány } from '../../engine/harc/manover-dobas-calc';
 import './HarcScreen.css';
 import type { FegyverResult } from '../../engine/harc/types';
@@ -75,9 +76,12 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
     }));
   }, [setSession]);
 
+  // Counter of recorded attacks: the Lekerül button (e.g. Orvtámadás) appears after each, flashing anew.
+  const [támadásUtán, setTámadásUtán] = useState(0);
   const handleTamadoClose = useCallback((eredmény: { té: number; sp?: number; veCsökkentés?: number } | null) => {
     setNyitott(null);
     if (eredmény !== null) {
+      setTámadásUtán(n => n + 1);
       setSession(prev => ({
         ...prev,
         té_dobások: pushTéDobás(prev.té_dobások ?? [], eredmény),
@@ -176,6 +180,10 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
         harcképtelen={harcképtelen.length > 0}
         gameMode={gameMode}
       />
+      {támadásUtán > 0 && (
+        <LekerulGomb key={támadásUtán} akció="támadás" data={data} session={session} setSession={setSession} pushUndo={pushUndo}
+          onKész={() => setTámadásUtán(0)} />
+      )}
 
       <HarcFegyverTable
         karakter={karakter}

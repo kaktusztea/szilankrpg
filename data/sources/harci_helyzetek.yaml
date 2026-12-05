@@ -456,6 +456,7 @@ harci_helyzetek:
   - mód: "letilt"
     cél: "ellenfél_fegyveres_vé"
   tiltja_taktikákat: true
+  lekerül: ["támadás", "manőver"]
   kizár_helyzetek: ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
   id: "orvtámadás"
   csoport: "pozitív"
