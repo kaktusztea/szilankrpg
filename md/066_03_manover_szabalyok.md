@@ -25,8 +25,9 @@
 Vannak Manőverek, amelyek [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzetet igényelnek.
 
 ```
-(E)llenpróba dobás van csak
-  az Orvtámadást igénylő Manővereknél
+Emlékeztető:
+  Orvtámadás alatt Manővereknél
+  (E)llenpróba dobás van csak
 ```
 
 Miért dobunk ilyenkor **Ellenpróbát**? Az ilyen helyzetben a **Manőver Alap** egyfajta harci ösztönként működik, amely az általános harci tapasztalatot szimbolizálja (nem véletlen, hogy az elköltött `HM` pontokon alapszik).
