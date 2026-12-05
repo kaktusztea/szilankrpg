@@ -384,6 +384,10 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
   következetes: ha nincs hely kitérni, ne jelents Lövéskitérést.
 - **Haldoklás**: `auto` a harc végén (és `--haldoklas-kor N`-nél N körönként) dobat. Kézi futásnál neked kell
   `haldoklás_próba` / `stabilizál` lépést adni.
+- **Ha egy szabály nem tiszta**, nézd meg a szabálykönyvet az `md/` alatt: `grep -rln 'kulcsszó' md/`, majd a talált fájl
+  releváns heading-szakaszát olvasd el (belépési pont: `md/szabalyrendszer.md`; szituációk: `md/150*`). A beszédes,
+  számozott fájlnevek már mutatják a fejezetet. A `work/szilank.rpg.full.md` (minden md egy fájlban) NEM erre való: ~1,1 MB,
+  egyben nem olvasható be, és éjszakai állapot, így a napközbeni szabálymódosítások hiányoznak belőle.
 
 ---
 
@@ -456,4 +460,103 @@ Tipikus menetek:
 - **Regresszió**: `replay {fajl, naplo, tiszta?}` - ha a munkamenet `tiszta: true`-val indult, itt is add meg.
 
 A munkamenetek a szerver leállásával elvesznek: ami fontos, azt mentsd (`naplo_mentes`), és a repón kívülre.
+
+---
+
+## 12. Szituációs, tömeges tesztelés (terep, felállás, kreativitás)
+
+**Paraméterek**: ebben a fejezetben így hivatkozunk együtt a taktikára, a harci helyzetre, a manőverre, a páncélzatra, a
+fegyverzetre és a képzettséghasználatra.
+
+### 12.1 Alapelv
+
+- A Szilánk rendszere **erősen taktikus, szituációs**: különböző helyzetekben különböző paraméterek használata eredményes.
+  Ezért van belőlük ennyi: aki kreatív, szinte bármilyen körülményt az előnyére fordíthat.
+- A tömeges teszt célja annak mérése, hogy a paraméterek **jól vannak-e súlyozva**. Ne csak „tiszta szoba” párbajt futtass:
+  ugyanaz a két ellenfél / csapat találkozzon sokféle terepen és felállásban (az egyik lopakodik, kevés a hely a nagy
+  fegyvereknek, folyó mellett a páncél kockázatos...).
+- **A menekülés is opció.** Egy harcos / csapat, amelyik reménytelen helyzetben van (rossz ÉP-arány, túlerő), menekülhet.
+  A teszt-kimenet ilyenkor „menekült”, nem vereség.
+- **A fizikai környezet** (akadályok, műtárgyak, épületek, folyók, fedezékek, növényzet, magaslat, fény) és annak
+  intelligens használata a teszt lényeges része. Használd a fantáziádat.
+
+### 12.2 A terep lefordítása a sim nyelvére
+
+A sim nem modellez teret (9. fejezet): a terepet **te, mint KM** fordítod le a meglévő eszközökre. Légy következetes: amit
+a terep megenged, azt mindkét oldal használhatja.
+
+| Terepelem | Sim-eszköz |
+|---|---|
+| Csúszós, sáros, jeges talaj; gázló | harci helyzet `Csúszós talaj` (`session.aktív_helyzetek`) |
+| Domb, lépcső, fal teteje, lóháton gyalogos ellen | `Magasabbról`, `Lovas harc` |
+| Fedezék, oszlop, bokor, szekér mögött | `Takarásban harcolás`; távharcban a `tavharc_szorzok.json` szorzói |
+| Szűk sikátor, folyosó, tömeg, sarokba szorítás | `Beszorítva`, `Blokkolt - közepesen` / `- erősen` |
+| Éjszaka, barlang, köd, füst | `Vakharc - félhomályban` / `- sötétben` (a látás szerint, 9. fejezet) |
+| Rajtaütés, les | szituáció `lopakodas_rejtozes_es_eszlelese` → `Meglepetés` / `Orvtámadás` |
+| Folyó, mocsár, vízbeesés páncélban | szituáció `viz_alatt_birni_harcolni` |
+| Szakadék, fal, tető | szituáció `eses_magasbol`, `maszas_osszetett_pelda`, `ugras_magasba_tavolba` |
+| Út, szekerek, lovasok | szituáció `elugrani_lovaskocsi_elol` |
+| Távolság, mozgó cél, futó lövész | `lövés` `távolság` + `szorzók` (`célpont_mozgás`, `lövész_mozgás`), `kitérés` |
+| Felkészülés a harc előtt (fegyver, fogás, páncél, pajzs) | `beállít` `session.aktív_fegyver_index` / `fegyverfogás` / `aktív_páncél` / `aktív_pajzs`, vagy a forgatókönyv `módosít` mezője |
+| Menekülés harcból | manőver `kibontakozás`, utána szituáció `menekules_uldozes_futas` (rövidtáv / üldözés; a távolságot te vezeted) |
+
+A teljes lista: `data/tables/harci_helyzetek.json`, `data/tables/szituaciok.json`, `data/tables/manoverek.json`.
+
+**Példa felkészülésre**: lovon közelít a völgyből a háromtagú üldöző csapat, lemezvértben. A csapat harcosa az alatt a pár perc
+alatt, amíg odaérnek, lecseréli másfélkezes kardját kétkezes buzogányra (zúzófegyver jobb a lemezvért ellen).
+
+### 12.3 Kreativitás-szint
+
+Oldalanként / harcosonként állítható tesztváltozó: mennyire találja fel magát egy szituációban, mennyire találja meg a
+megfelelő paramétert.
+
+| Szint | Viselkedés |
+|---|---|
+| 0 - merev | Ugyanazzal a felszereléssel, taktikával harcol bárhol (a beépített `taktikai_ai` szintje). |
+| 1 - kézenfekvő | Felismeri a nyilvánvaló váltást: fegyvercsere az ellenfél páncéljához / a hely szűkösségéhez, Védő taktika rossz ÉP-nél, páncél levétele víz mellett. |
+| 2 - leleményes | Aktívan kihasználja a terepet: magaslatot, fedezéket keres, lest állít, szűk helyre csalja a hosszú fegyverest, manővert a helyzethez választ, időben menekül. |
+
+Ugyanazt a felállást mindkét oldalon több szinttel érdemes futtatni: a győzelmi arány változása mutatja, mennyit ér az adott
+paraméter az adott terepen.
+
+### 12.4 Scriptes vagy agent-vezérelt futás
+
+| | Scriptes (`monte`, `auto` `taktikai_ai` / `egyszeru`, `run`) | Agent-vezérelt (`auto` / `harc_indit` `kulso`-val) |
+|---|---|---|
+| Mire jó | Sok seed, statisztika egy rögzített felállásra | A kreativitás mérése, kihasználható-e egy paraméter |
+| Fegyver / páncél / fogás | Csak harc előtt, a forgatókönyvben (`módosít`, karakter `session`): a döntést a forgatókönyv írója hozza meg | Harc előtt és közben is (`beállít` a `kör` kérdésnél) |
+| Tartós harci helyzet (terep) | Igen: a karakter `session.aktív_helyzetek`-ben, **`--tiszta` nélkül** (a `--tiszta` törli a helyzeteket, taktikákat, sebeket) | Igen, és körönként változtatható |
+| Szituáció-próba (les, úszás, esés) | Csak `run` / `step` lépésként, külön futásban: az eredménye nem folyik át automatikusan egy `monte`-ba. Az ágakat (pl. sikeres les → `Orvtámadás`, sikertelen → nincs) külön forgatókönyv-változatként futtasd | Igen, a `kör` kérdés `lépések`-ében (csak a saját harcosodra) |
+| Taktika, manőver | A `taktikai_ai` választ (7. fejezet), a terepet nem nézi | Te választasz, a terep szerint |
+| Menekülés | Nincs (a `taktikai_ai` nem menekül) | Igen: `kibontakozás` manőver, majd futás |
+| Kreativitás-szint | Csak a 0. szint, ill. az 1-2. szint előre „befagyasztva” a forgatókönyvbe | Mindhárom szint |
+| Költség | Gyors (6 a 6 ellen ~1 s / harc) | Lassú, drága: kevés futás, statisztikailag gyenge |
+
+**Menekülés a simben**: nincs „elmenekült” állapot, és a `monte` / `auto` eredménye csak győzelem / döntetlen / körlimit.
+Sikeres kibontakozás és futás után a menekülő harcost a következő körökben passzoltasd, és a kimenetet te könyveld
+„menekült”-nek (a beépített AI közben még célba veheti: ezt a naplóban jelezd).
+
+### 12.5 Javasolt munkamenet tömeges teszthez
+
+1. **Alap-felállás**: két csapat / ellenfél (3.1), `ellenoriz`-zel tisztán.
+2. **Terep-variációk**: N terep (12.2 alapján), mindegyikhez egy rövid `leírás` a forgatókönyvben.
+3. **Felderítés agent-módban**: terepenként néhány `kulso` játszma 2. kreativitás-szinten: mely paraméterek döntenek itt.
+4. **Befagyasztás**: a felismert jó döntéseket forgatókönyv-változatokba írod (0. szint: alap felszerelés, helyzetek
+   nélkül; 1-2. szint: helyes fegyver, illő helyzetek, nyitó szituáció ágai külön változatként).
+5. **Tömeges futás**: `monte` változatonként, `--tiszta` nélkül, több száz seeden.
+6. **Összesítés**: változatonként győzelmi arány, körszám, túlélés; a szintek közti különbség = az adott paraméter súlya az
+   adott terepen. A gyanúsan erős / gyenge paramétert naplórészlettel jelezd (9. fejezet vége).
+
+### 12.6 Terep-ötletek
+
+- **Szűk sikátor**: alabárdos vs. tőrös; `Beszorítva` / `Blokkolt`: mennyit ér itt a hosszú fegyver?
+- **Gázló**: lemezvértes vs. bőrvértes; `Csúszós talaj`, vízbeesés páncélban (`viz_alatt_birni_harcolni`).
+- **Erdei les**: lopakodó íjászok; `lopakodas_rejtozes_es_eszlelese` → `Orvtámadás`, majd `Takarásban harcolás`.
+- **Lovas üldözés a völgyben**: felkészülési idő (fegyvercsere), `Lovas harc`, `Magasabbról`, távharc mozgó célra.
+- **Éjszakai tábor**: alvók felriasztása, `Vakharc - sötétben`, `Fegyverrántás meglepetésből`, páncél nélkül.
+- **Hídfő**: kevés hely, egyszerre egy-két ellenfél; `Blokkolt`; a sim a Közrefogást 2+ támadónál magától alkalmazza, ezért a hídon egy célra egyszerre csak egy ellenfél támadjon; menekülés csak hátrafelé.
+- **Emeletes ház, lépcső**: `Magasabbról`, `Beszorítva`, `eses_magasbol`.
+- **Kocsma-verekedés**: `Közönség előtt`, rögtönzött fegyverek, `Hajítás nem dobásra készített tárgyakkal`.
+- **Hajófedélzet viharban**: `Csúszós talaj`, `Elvesztett egyensúly`, vízbe esés.
+- **Romos templom**: oszlopok mögötti fedezék (`Takarásban harcolás`), íjászok a karzaton (`Magasabbról`).
 
