@@ -8,7 +8,7 @@ import { buildRubrikák } from '../engine/harc/ep-logic';
 import { fegyverviszony } from '../engine/harc/talalat';
 import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
-import { fegyverhossz, haldoklik, harcképtelen, közrefogott } from './harc';
+import { fegyverhossz, haldoklik, harcképtelen, közrefogott, taktikaTiltóHelyzet } from './harc';
 import { harcos, type Harcos, type Világ } from './vilag';
 import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
 import { calcKpDetails } from '../engine/keret/kp-calc';
@@ -222,6 +222,7 @@ export function aiKörDöntés(v: Világ, id: string, data: GameData, rnd: Rnd, 
     return l ? { lépések: [], manőver: l, akció } : { lépések: [], akció: `${akció} (Erős követelmény hiányzik)` };
   }
   if (akció.startsWith('taktika:')) {
+    if (taktikaTiltóHelyzet(harcos(v, id).karakter.session, data)) return { lépések: [], akció: `${akció} (helyzet tiltja)` };
     const [, tid, fok] = akció.split(':');
     if (tid === 'roham' || tid === 'öngyilkos_roham') emlék.rohamHasznált.add(id);
     const taktika = { név: taktikaNév(data, tid), ...(fok ? { fok: Number(fok) } : {}) };

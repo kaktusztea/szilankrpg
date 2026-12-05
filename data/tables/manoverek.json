@@ -1122,6 +1122,12 @@
       ]
     },
     "id": "precíz_támadás",
+    "gépi_hatás": [
+      {
+        "típus": "sebzés",
+        "kire": "cél"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -1178,8 +1184,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
-    "megakasztás_túldobás": null,
-    "gépi_hatás": []
+    "megakasztás_túldobás": null
   },
   {
     "név": "Rávetődés hátulról - észrevétlenül",

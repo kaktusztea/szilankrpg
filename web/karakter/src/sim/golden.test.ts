@@ -335,6 +335,48 @@ describe('sim Orvtámadás (md/065_03_01)', () => {
     expect(helyzetek(végrehajt(indul, { lépés: 'manőver_fázis' }, 1, data, [1]).világ)).not.toContain(O);
     expect(helyzetek(végrehajt(indul, { lépés: 'manőver_megszakít' }, 1, data).világ)).not.toContain(O);
   });
+  it('harci taktika Orvtámadás alatt: SimHiba (támadás, manőver)', () => {
+    const v = világ([{ név: 'Védő' }]);
+    expect(() => végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b' }, 0, data, [1, 1])).toThrow(/taktika/);
+    expect(() => végrehajt(v, { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás', követelmény: 'mind' }, 0, data)).toThrow(/taktika/);
+  });
+});
+
+describe('sim Precíz támadás sebzése (md/066_05)', () => {
+  type S = { sebzés?: { végrehajtás: unknown; túldobásSP: number; sebzésEh: number; sfé: number; végsőSP: number } };
+  const világ = (helyzetek: string[]) => {
+    const k = structuredClone(data.testKarakter);
+    k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: [], aktív_taktikák: [] };
+    return kezdőVilág({ seed: 5, kör: 0, környezet: {}, harcosok: [
+      { id: 'a', oldal: 0, karakter: { ...k, session: { ...k.session, aktív_helyzetek: helyzetek } } }, { id: 'b', oldal: 1, karakter: k }] }, data);
+  };
+  const indít = (v: Világ) => végrehajt(v, { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás', követelmény: 'mind' }, 0, data).világ;
+  const sebek = (v: Világ) => harcos(v, 'b').karakter.session.sebzések.length;
+
+  it('Orvtámadásból csak E: sebzés túldobás és k20 Előny nélkül, sfé: false; az Orvtámadás utána kerül le', () => {
+    const v = indít(világ(['Orvtámadás']));
+    expect(v.harc?.manőver?.fázisok).toEqual(['E']);
+    const r = végrehajt(v, { lépés: 'manőver_fázis', sfé: false, dobások: [10, 14] }, 1, data);
+    const s = (r.bejegyzés.eredmény as unknown as S).sebzés!;
+    expect([s.végrehajtás, s.túldobásSP, s.sfé]).toEqual([null, 0, 0]);
+    expect(sebek(r.világ)).toBeGreaterThan(0);
+    expect(harcos(r.világ, 'a').karakter.session.aktív_helyzetek).not.toContain('Orvtámadás');
+  });
+  it('harc közben (V, E): a V dobásából túldobás; a mód a V-é; sikertelen E: nincs sebzés', () => {
+    const v = indít(világ([]));
+    const vv = végrehajt(v, { lépés: 'manőver_fázis', dobások: [20] }, 1, data).világ;
+    expect(vv.harc?.manőver?.végrehajtás?.k20).toBe(20);
+    expect(() => végrehajt(vv, { lépés: 'manőver_fázis', mód: 0 }, 2, data, [10])).toThrow(/V lépés/);
+    const ok = végrehajt(vv, { lépés: 'manőver_fázis', dobások: [10, 14] }, 2, data);
+    const s = (ok.bejegyzés.eredmény as unknown as S).sebzés!;
+    expect(s.végrehajtás).toMatchObject({ k20: 20 });
+    expect(s.sebzésEh).toBeGreaterThan(0);
+    const nem = végrehajt(vv, { lépés: 'manőver_fázis', dobások: [1] }, 2, data);
+    expect([(nem.bejegyzés.eredmény as unknown as S).sebzés, sebek(nem.világ)]).toEqual([undefined, 0]);
+  });
+  it('sfé csak a sebző manőver E lépésén', () => {
+    expect(() => végrehajt(indít(világ([])), { lépés: 'manőver_fázis', sfé: false }, 1, data, [1])).toThrow(/sfé/);
+  });
 });
 
 describe('sim Monte Carlo (F4d)', () => {

@@ -255,6 +255,12 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
   `manőver_megszakít`: elveti, az MP megmarad.
 - Siker után a gépi hatás (pl. Földön fekve, Belharci helyzet, fix ÉP seb) automatikus (`gépiHatás`), a többi szöveges hatást
   (`hatás`) neked kell `beállít`-tal alkalmazni, ha számít.
+- Sebző manőver (Precíz támadás): sikeres Ellenpróba után fegyveres sebzés, mint találatnál (`sebzés` az eredményben). A fegyver
+  módját a Végrehajtás lépésén adod meg (`mód`), a sebzés-mezőket (`sebzésEh`, `sebzésKézi`, `elpusztíthatatlan`) az E lépésen.
+  A túldobás és a k20 Előny a Végrehajtás dobásából jön; Orvtámadásból (csak E, ott adod a `mód`-ot is) és harcképtelen célnál
+  nincs ilyen. Érme méretű, páncéllal nem fedett pont: `"sfé": false` az E lépésen. A Nehézség fix 6: más célterületnél
+  (végtag 8, pont 10, szem 12) az E lépés `kézi`-je a különbség negatívja. Sikertelen E: nincs sebzés.
+- Orvtámadás alatt harci taktika nem lehet aktív (hiba); a beépített AI ilyenkor leveszi, és nem választ újat.
 - A manőverek listája, fázisai, nehézsége, követelményei: `data/tables/manoverek.json`, vagy a `nezet` `manőverek` mezője.
 
 ### 5.6 Távharc
@@ -391,7 +397,7 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 - Látás: a Vakharc helyzetet te állítod, harcosonként a saját látása szerint. Infralátás / Ultralátás 1. fok sötétben: `Vakharc -
   félhomályban`; Ultralátás 2+ (Infralátás 2, ha van hőkép-eltérés): nincs Vakharc helyzet. A Láthatatlan nullázása és a Vakharc
   fejlesztése automatikus. Ha a láthatatlant valamely érzékkel meglátják (1-2 fok Előny elvész): KM-döntés, `eh`.
-- Precíz támadás: siker után nincs sebzésdobás (`seb` lépés). Pajzsrongáló / Pajzsbénító: a Pajzs-VÉ nem csökken.
+- Pajzsrongáló / Pajzsbénító: a Pajzs-VÉ nem csökken.
 - Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: a fortélya nélkül nem választható.
 
 Ha egy szabályt hibásnak vagy hiányosnak találsz, a naplórészlettel (forgatókönyv + lépések) jelezd: így pontosan

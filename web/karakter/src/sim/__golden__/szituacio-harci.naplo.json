@@ -2844,12 +2844,17 @@
     "n": 100,
     "kör": 4,
     "lépés": {
-      "lépés": "manőver_fázis"
+      "lépés": "manőver_fázis",
+      "sfé": false
     },
     "dobások": [
       {
         "kocka": 10,
         "érték": 10
+      },
+      {
+        "kocka": 20,
+        "érték": 14
       }
     ],
     "eredmény": {
@@ -2876,7 +2881,51 @@
           "Ellenfeled célzott támadást mér egy adott testtájadra."
         ]
       },
-      "gépiHatás": []
+      "gépiHatás": [
+        "b: 23 SP sebzés"
+      ],
+      "sebzés": {
+        "fajta": "sebzés",
+        "támadó": "a",
+        "cél": "b",
+        "sorTétel": null,
+        "kimaradt": [],
+        "fegyver": "Kard, lovag",
+        "fegyverviszony": "fegyverazonosság",
+        "mód": {
+          "index": 0,
+          "fegyver": "Kard, lovag",
+          "jelleg": "vágó-egyenes",
+          "sebzéstípus": "elsődleges"
+        },
+        "végrehajtás": {
+          "mód": 0,
+          "támadóÉrték": 65,
+          "vé": 62,
+          "k20": 15
+        },
+        "kimenet": "talált",
+        "sebzésEh": 0,
+        "sebzésDobás": {
+          "rolls": [
+            14
+          ],
+          "eredmény": 14
+        },
+        "alapSP": 11,
+        "túldobásSP": 0,
+        "páncélosztály": "lanc",
+        "páncélDelta": -2,
+        "sp": 23,
+        "sfé": 0,
+        "átütés": 0,
+        "végsőSP": 23,
+        "véCsökkenés": 3,
+        "s4Próba": null,
+        "elpusztíthatatlanFP": 1,
+        "bónuszTámadás": false,
+        "események": []
+      }
     },
     "változás": [
       {
@@ -2884,6 +2933,144 @@
         "mező": "session.manőver_pont_használt",
         "előtte": 0,
         "utána": 4
+      },
+      {
+        "harcos": "b",
+        "mező": "session.vé_csökkenés",
+        "előtte": 10,
+        "utána": 13
+      },
+      {
+        "harcos": "b",
+        "mező": "session.sebzések",
+        "előtte": [],
+        "utána": [
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "FP",
+            "sorszám": 2
+          }
+        ]
+      },
+      {
+        "harcos": "b",
+        "mező": "session.aktív_státuszok",
+        "előtte": [
+          "hangulat (1)",
+          "fizikai (1)"
+        ],
+        "utána": [
+          "hangulat (1)",
+          "fizikai (1)",
+          "sérült (1)"
+        ]
+      },
+      {
+        "harcos": "b",
+        "mező": "session.auto_státuszok",
+        "előtte": {
+          "fizikai": {
+            "fok": 1,
+            "alatta": 0
+          }
+        },
+        "utána": {
+          "fizikai": {
+            "fok": 1,
+            "alatta": 0
+          },
+          "sérült": {
+            "fok": 1,
+            "alatta": 0
+          }
+        }
       }
     ]
   },
@@ -2919,8 +3106,8 @@
       {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
-        "előtte": 10,
-        "utána": 9
+        "előtte": 13,
+        "utána": 12
       }
     ]
   },
@@ -3046,8 +3233,115 @@
       {
         "harcos": "b",
         "mező": "session.sebzések",
-        "előtte": [],
+        "előtte": [
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "V",
+            "sorszám": 1
+          },
+          {
+            "típus": "FP",
+            "sorszám": 2
+          }
+        ],
         "utána": []
+      },
+      {
+        "harcos": "b",
+        "mező": "session.aktív_státuszok",
+        "előtte": [
+          "hangulat (1)",
+          "fizikai (1)",
+          "sérült (1)"
+        ],
+        "utána": [
+          "hangulat (1)",
+          "fizikai (1)"
+        ],
+        "ok": "auto: sérült"
       }
     ]
   },
@@ -3066,7 +3360,7 @@
       {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
-        "előtte": 9,
+        "előtte": 12,
         "utána": 0
       }
     ]

@@ -19,6 +19,7 @@ manőverek:
     ellenpróba_bünteti: false  # opcionális. true = az Ellenpróba NEM buktató: sikertelenül is sikeres a manőver, de büntetés jár (pl. Átsiklás, Kibontakozás).
     # Gépi hatás (sikeres manőver után, headless sim; a `hatás` szöveg marad a KM-nek). Csak a feltétel nélküli hatások.
     # típus: "helyzet_be" | "helyzet_ki" (érték: harci helyzet neve) | "seb" (érték: ÉP, seb_típus: S/V/Z/FP)
+    #        | "sebzés" (fegyveres sebzés, mint találatnál; a Végrehajtás dobásából túldobás + k20 Előny, ha volt)
     #        | "támadás_vesztés" (a cél következő támadása ebben a körben) | "halál"; kire: "ki" (alkalmazó) | "cél"
     gépi_hatás: []             # opcionális, lista: { típus, kire, érték, seb_típus }
     hatás:                     # kötelező, dict: { aktív: [...], passzív: [...] } - mondatonként egy elem.

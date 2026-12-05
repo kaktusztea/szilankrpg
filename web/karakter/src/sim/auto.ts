@@ -2,7 +2,7 @@ import type { GameData } from '../engine/data-loader';
 import { SimHiba, mulberry32 } from './kocka';
 import { harcos, type Világ } from './vilag';
 import { végrehajt, type Lépés, type NaplóBejegyzés } from './feloldas';
-import { fárasztásTiltott, haldoklik, harcképtelen } from './harc';
+import { fárasztásTiltott, haldoklik, harcképtelen, taktikaTiltóHelyzet } from './harc';
 import type { ManőverLépés } from './manover';
 import { aiEllenMp, aiKörDöntés, célválasztás, jelenet, type AiEmlék } from './strategia';
 
@@ -145,6 +145,10 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
           for (let r = it.next(); !r.done; r = it.next()) throw new SimHiba('a védő ellen-MP-jét a lépésben add meg (ellenMp)');
         });
         continue;
+      }
+      // Orvtámadás (`tiltja_taktikákat`): no harci taktika while it holds.
+      if (taktikaTiltóHelyzet(harcos(világ, ki).karakter.session, data) && harcos(világ, ki).karakter.session.aktív_taktikák.length) {
+        lép({ lépés: 'beállít', ki, mező: 'session.aktív_taktikák', érték: [] });
       }
       const k = harcos(világ, ki).karakter;
       const terv = tervek[ki];

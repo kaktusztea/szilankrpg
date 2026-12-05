@@ -461,6 +461,8 @@ manőverek:
     passzív:
       - "Ellenfeled célzott támadást mér egy adott testtájadra."
   id: "precíz_támadás"
+  gépi_hatás:
+    - { típus: "sebzés", kire: "cél" }
   követelmények:
     - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás 6.szint" }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású anatómia (nem titok)" }

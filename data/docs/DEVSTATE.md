@@ -107,7 +107,7 @@ vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Tesz
   (dobás / célszám) és a csoportok.
 - [ ] **Harci szituációk - motor-hiányok** (a receptek kézi pótlást írnak elő):
   - Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: fortély nélkül nem választható (a webappban sem).
-  - Precíz támadás sebzése, Pajzsrongáló / Pajzsbénító.
+  - Pajzsrongáló / Pajzsbénító.
 - [ ] **Heterogén csapatok - maradék** (F4g, `sim_spec.md`): a Közrefogás pozíció nélküli közelítés („2+ ellenfél
   támadta”, `harc.ts közrefogott`); a beépített `taktikai_ai` célválasztása a Python-port (nincs saját közrefogó taktika -
   a külső irányító dönt); csapatharc

@@ -579,9 +579,9 @@ export interface SzituációDef {
   megjegyzés?: string;
 }
 
-/** manoverek.yaml `gépi_hatás`: harci helyzet on / off, a fixed ÉP wound, the target's next attack lost, death. */
+/** manoverek.yaml `gépi_hatás`: harci helyzet on / off, a fixed ÉP wound, weapon damage as on a hit, the target's next attack lost, death. */
 export interface ManoverGépiHatás {
-  típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'támadás_vesztés' | 'halál';
+  típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'sebzés' | 'támadás_vesztés' | 'halál';
   kire: 'ki' | 'cél';
   /** Harci helyzet name / ÉP. */
   érték?: string | number;

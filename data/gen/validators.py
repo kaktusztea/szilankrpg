@@ -180,7 +180,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
             elif t == 'seb':
                 if not isinstance(gh.get('érték'), int) or gh.get('seb_típus') not in ('S', 'V', 'Z', 'FP'):
                     errors.append(f"{ctx}: gépi_hatás seb: érték (egész ÉP) + seb_típus S/V/Z/FP kell: {gh}")
-            elif t not in ('támadás_vesztés', 'halál'):
+            elif t not in ('sebzés', 'támadás_vesztés', 'halál'):
                 errors.append(f"{ctx}: gépi_hatás ismeretlen típus: {t!r}")
     # ID egyediség
     taktika_ids = [t.get('id') for t in taktikak if t.get('id')]

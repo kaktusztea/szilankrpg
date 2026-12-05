@@ -11,7 +11,7 @@ import {
 } from '../engine/harc/manover-dobas-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type ManőverFolyamat, type Világ } from './vilag';
-import { csapás, harcképtelen, orvtámadásLe, párEllenőrzés, sebAlkalmaz, sorbólKövetkező } from './harc';
+import { csapás, harcképtelen, orvtámadásLe, párEllenőrzés, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
 
 /**
  * Manőver (md/066_03-04): `manőver` starts it (choices committed before the rolls: MP, requirements, helyzetfüggő
@@ -41,11 +41,13 @@ export interface ManőverFázisLépés {
   /** Hand-set Előny/Hátrány / static bonus on this phase's roll. */
   eh?: number;
   kézi?: number;
-  /** Megakasztás: the attacker's weapon mode + damage choices, as in `támadás`. */
+  /** Megakasztás / Végrehajtás: the attacker's weapon mode; E of a `sebzés` manőver: damage choices, as in `támadás`
+   *  (mód only without a V phase), `sfé: false` = coin-sized unarmoured spot, the target's SFÉ does not apply. */
   mód?: number;
   sebzésEh?: number;
   sebzésKézi?: number;
   elpusztíthatatlan?: boolean;
+  sfé?: boolean;
   dobások?: number[];
 }
 
@@ -54,7 +56,7 @@ export interface ManőverMegszakítLépés { lépés: 'manőver_megszakít' }
 
 export const MANŐVER_KULCSOK = {
   manőver: ['lépés', 'ki', 'cél', 'manőver', 'mp', 'ellenMp', 'követelmény', 'szituációs'],
-  manőver_fázis: ['lépés', 'eh', 'kézi', 'mód', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
+  manőver_fázis: ['lépés', 'eh', 'kézi', 'mód', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'sfé', 'dobások'],
   manőver_megszakít: ['lépés'],
 };
 
@@ -93,6 +95,8 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
   const t = harcos(v, l.ki).karakter;
   const c = harcos(v, l.cél).karakter;
   const belharcos = def.típus === 'belharcos';
+  const tiltó = taktikaTiltóHelyzet(t.session, data);
+  if (tiltó && t.session.aktív_taktikák.length) throw new SimHiba(`${l.ki}: ${tiltó} helyzetben harci taktika nem használható`);
 
   // Phases: the applier's Meglepetés / Orvtámadás (md/066_03); a harcképtelen defender: only the Ellenpróba (md/081).
   let fázisok = könnyítettFázisok(parseFázisok(def.fázisok), 'aktív', t.session);
@@ -142,7 +146,7 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
 const ÜRES = (): HarcÁllapot => ({ sorrend: [], sor: [], bónuszHasznált: {}, körVeszteség: {}, előzőKörVeszteség: {}, csere: {} });
 
 export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameData, kocka: Kocka) {
-  const m = v.harc?.manőver;
+  let m = v.harc?.manőver;
   if (!m) throw new SimHiba('nincs folyamatban lévő manőver (előbb: manőver)');
   const def = manőverDef(data, m.manőver);
   const i = m.eredmények.indexOf('pending');
@@ -152,10 +156,12 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   let eredmény: 'igen' | 'nem';
   let részlet: Record<string, unknown>;
 
+  const sebez = def.gépi_hatás?.some(h => h.típus === 'sebzés') ?? false;
+  if (fázis !== 'E' && l.sfé !== undefined) throw new SimHiba(`manőver_fázis ${fázis}: sfé csak a sebző manőver E lépésén`);
   if (fázis === 'E') {
-    if (l.mód !== undefined || l.sebzésEh !== undefined || l.sebzésKézi !== undefined || l.elpusztíthatatlan !== undefined) {
-      throw new SimHiba('manőver_fázis E: mód / sebzésEh / sebzésKézi / elpusztíthatatlan nem kell');
-    }
+    const sebzésMező = l.sebzésEh !== undefined || l.sebzésKézi !== undefined || l.elpusztíthatatlan !== undefined || l.sfé !== undefined;
+    if (!sebez && (l.mód !== undefined || sebzésMező)) throw new SimHiba('manőver_fázis E: mód / sebzésEh / sebzésKézi / elpusztíthatatlan / sfé nem kell');
+    if (l.mód !== undefined && m.fázisok.includes('V')) throw new SimHiba('manőver_fázis E: a mód a Végrehajtásé (V lépés)');
     const t = harcos(v, m.ki).karakter;
     const c = harcos(v, m.cél).karakter;
     const belharcos = def.típus === 'belharcos';
@@ -189,15 +195,23 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
     világ = r.világ;
     eredmény = r.talált ? 'igen' : 'nem';
     részlet = r.eredmény;
+    // A sebző manőver's Végrehajtás hit: kept for the damage (túldobás, k20 Előny).
+    if (fázis === 'V' && r.talált && sebez) {
+      const e = r.eredmény as { támadóÉrték: number; védőVÉ: number; téDobás: { eredmény: number } };
+      m = { ...m, végrehajtás: { mód: l.mód ?? 0, támadóÉrték: e.támadóÉrték, vé: e.védőVÉ, k20: e.téDobás.eredmény } };
+    }
   }
 
   const eredmények = m.eredmények.map((e, j) => (j === i ? eredmény : e));
   const vég = manőverVégeredmény(def, m.fázisok, eredmények, { immunis: false, követelményDöntés: m.követelményDöntés, vanKövetelmény: false });
   if (vég === 'folyamatban') világ = { ...világ, harc: { ...világ.harc!, manőver: { ...m, eredmények } } };
   // MP is spent when the manőver is carried to its end, on both sides (any outcome); `manőver_megszakít` keeps it.
-  else világ = orvtámadásLe(mpKöltés(mpKöltés(világ, m.ki, m.mp), m.cél, m.ellenMp), m.ki, data);
+  else világ = mpKöltés(mpKöltés(világ, m.ki, m.mp), m.cél, m.ellenMp);
   let gépi: string[] = [];
-  if (vég === 'sikeres') ({ világ, alkalmazott: gépi } = gépiHatások(világ, m, def, data, kocka));
+  let sebzés: Record<string, unknown> | undefined;
+  if (vég === 'sikeres') ({ világ, alkalmazott: gépi, sebzés } = gépiHatások(világ, m, def, l, data, kocka));
+  // Orvtámadás goes off after the manőver's damage (its bonuses count for that blow).
+  if (vég !== 'folyamatban') világ = orvtámadásLe(világ, m.ki, data);
   const büntetve = vég === 'sikeres' && def.ellenpróba_bünteti && m.fázisok.some((f, j) => f === 'E' && eredmények[j] === 'nem');
   return {
     világ,
@@ -207,6 +221,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
       ...(büntetve ? { büntetve: true } : {}),
       // `gépi_hatás` is applied here; the rest of the `hatás` text is the tester's (e.g. `beállít`).
       ...(vég === 'sikeres' ? { hatás: def.hatás, gépiHatás: gépi } : {}),
+      ...(sebzés ? { sebzés } : {}),
     },
   };
 }
@@ -218,10 +233,11 @@ function mpKöltés(v: Világ, id: string, mp: number): Világ {
     : h)) };
 }
 
-/** manoverek.yaml `gépi_hatás` of a successful manőver: harci helyzet on / off, fixed wound, lost next attack, death. */
-function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, data: GameData, kocka: Kocka): { világ: Világ; alkalmazott: string[] } {
+/** manoverek.yaml `gépi_hatás` of a successful manőver: harci helyzet on / off, fixed wound, weapon damage, lost next attack, death. */
+function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, l: ManőverFázisLépés, data: GameData, kocka: Kocka) {
   let világ = v;
   const alkalmazott: string[] = [];
+  let sebzés: Record<string, unknown> | undefined;
   for (const h of def.gépi_hatás ?? []) {
     const id = h.kire === 'ki' ? m.ki : m.cél;
     switch (h.típus) {
@@ -239,6 +255,19 @@ function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, data: 
         alkalmazott.push(`${id}: ${h.érték} ÉP seb (${h.seb_típus})${r.események.length ? ` - ${r.események.join(', ')}` : ''}`);
         break;
       }
+      case 'sebzés': {
+        // Weapon damage as on a hit (Precíz támadás, md/066_05): the Végrehajtás roll if there was one.
+        const vh = m.végrehajtás;
+        const r = csapás(világ, m.ki, m.cél, {
+          fajta: 'sebzés', előző: vh ?? null, mód: vh?.mód ?? l.mód, sebzésEh: l.sebzésEh, sebzésKézi: l.sebzésKézi,
+          elpusztíthatatlan: l.elpusztíthatatlan, sfé: l.sfé,
+        }, data, kocka);
+        világ = r.világ;
+        sebzés = r.eredmény;
+        const e = r.eredmény as { végsőSP?: number; nemSebez?: string | null; események?: string[] };
+        alkalmazott.push(`${id}: ${e.nemSebez ? `nem sebez (${e.nemSebez})` : `${e.végsőSP} SP sebzés`}${e.események?.length ? ` - ${e.események.join(', ')}` : ''}`);
+        break;
+      }
       case 'támadás_vesztés': {
         const sor = világ.harc?.sor ?? [];
         const i = sor.findIndex(t => t.ki === id);
@@ -252,5 +281,5 @@ function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, data: 
         break;
     }
   }
-  return { világ, alkalmazott };
+  return { világ, alkalmazott, sebzés };
 }

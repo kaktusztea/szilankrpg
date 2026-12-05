@@ -70,6 +70,8 @@ export interface ManőverFolyamat {
   /** Helyzetfüggő módosító sums (applier: on its roll, defender: on the Célszám) + the sentinels. */
   szitMod: { aktív: number; passzív: number; lehetetlen: boolean };
   követelményDöntés: 'mind' | 'normál';
+  /** A `sebzés` manőver's Végrehajtás hit: the weapon mode and the roll (túldobás, k20 Előny on the Sebzésdobás). */
+  végrehajtás?: { mód: number; támadóÉrték: number; vé: number; k20: number };
 }
 
 /** The whole scene state. */

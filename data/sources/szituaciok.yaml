@@ -143,7 +143,7 @@ szituációk:
     fájl: "szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md"
     kapcsolódik: []
     próbák: []
-    megjegyzés: "Nincs saját próba. Sim: Meglepetés helyzet + Támadó taktika (fok 3) + manőver precíz_támadás + fázisonként manőver_fázis (V, E). A V fázisban nincs +5 TÉ (md/066_05). Siker után a sim nem dob sebzést: seb lépés kell."
+    megjegyzés: "Nincs saját próba. Sim: Meglepetés helyzet + Támadó taktika (fok 3) + manőver precíz_támadás + fázisonként manőver_fázis (V, E). A V fázisban nincs +5 TÉ (md/066_05). Siker után a sim fegyveres sebzést dob (a V dobásából túldobás + k20 Előny); érme méretű, fedetlen pontnál az E lépésen sfé: false."
 
   - id: "hajitas_alkalmatlan_fegyverrel"
     név: "Hajítás alkalmatlan fegyverrel"
