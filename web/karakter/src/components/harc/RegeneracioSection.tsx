@@ -35,7 +35,7 @@ export function RegeneracioSection({ karakter: k, setKarakter, pushUndo, gameMod
   return (
     <div className="regen-szekcio">
       <div className="regen-fejlec" aria-expanded={nyitva} {...kattinthatóProps(() => setNyitva(v => !v))}>
-        <Ikon név={nyitva ? 'lenyit' : 'jobbra'} /> Regeneráció <span className="regen-alcim">élőholt, szörny</span>
+        <Ikon név={nyitva ? 'lenyit' : 'jobbra'} /> Regeneráció <span className="regen-alcim">mágia, élőholt, szörny</span>
       </div>
       {nyitva && (
         <div className="regen-mezok">
