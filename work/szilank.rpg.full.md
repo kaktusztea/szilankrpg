@@ -24128,12 +24128,12 @@ Módosítók • csak az 1.támadásra!
      3.fok: Előny+2 Sebzés dobásra, +3 SP
 ```
 
-→ ❌ Kizárja: Hátulról, Meglepetés, Lovas harc, Léglovas harc, Harci szekér
+→ ❌ Kizárja: Hátulról, Meglepetés, Lovas harc, Léglovas harc, Harci szekér\
 → ❌ Egyéb `TÉ` bónusz nincs\
 → ❌ Harci taktikák NEM használhatóak
 
-→ Manőver: [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) használható (páncél megkerüléséhez) ✅
-→ Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról - észrevétlenül](066_05_altalanos_manoverek.md#rávetődés-hátulról---észrevétlenül) - követelményük az **Orvtámadás** helyzet
+→ Manőver: [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) használható (páncél megkerüléséhez) ✅\
+→ Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról - észrevétlenül](066_05_altalanos_manoverek.md#rávetődés-hátulról---észrevétlenül) - követelményük az **Orvtámadás** helyzet\
 → [Manőverek és Orvtámadás viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---orvtámadás): `(E)llenpróba` dobás csak
 
 <br />
@@ -25509,11 +25509,14 @@ A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy külö
 Vannak Manőverek, amelyek [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzetet igényelnek.
 
 ```
-(E)llenpróba dobás van csak
-  az Orvtámadást igénylő Manővereknél
+Emlékeztető:
+  Orvtámadás alatt Manővereknél
+  (E)llenpróba dobás van csak
 ```
 
 Miért dobunk ilyenkor **Ellenpróbát**? Az ilyen helyzetben a **Manőver Alap** egyfajta harci ösztönként működik, amely az általános harci tapasztalatot szimbolizálja (nem véletlen, hogy az elköltött `HM` pontokon alapszik).
+
+Az Orvtámadás csak `1` Manőver végrehajtásáig él - ahogy `1` közelharci támadásig is. A következő Manőver már a normál fázisokkal megy.
 
 - ✅ Támadó tehet bele `Manőver Pontot`
 - ❌ Áldozat **NEM** tehet bele "ellen" `Manőver Pontot`
@@ -25905,8 +25908,16 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 ### Felállás földről
 
 - Nehézség: `6`
-  - csökkenti: `(Akrobatika szint / 3)` (↓)
 - Fázisok: `Megakasztás, Ellenpróba`
+- 🟥 Erős követelmény: [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) harci helyzet
+- Helyzetfüggő módosítók:
+  - Akrobatika (`Akrobatika szint / 3`, lefelé kerekítve - automatikus):
+    - `0`: Akrobatika `0-2`. szint
+    - `+1`: Akrobatika `3-5`. szint
+    - `+2`: Akrobatika `6-8`. szint
+    - `+3`: Akrobatika `9-11`. szint
+    - `+4`: Akrobatika `12-14`. szint
+    - `+5`: Akrobatika `15`. szint
 
 **Hatás**: Sikerült harc közben a földről feltápászkodnod, folytathatod a harcot, immár levonások nélkül.
 
@@ -25918,10 +25929,17 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 
 ### Forgószél
 
-- Nehézség: `7 + ellenfél`
+- Nehézség: `9`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Ellenfél Manőver Alap: a legmagasabb értékű ellenfélé számít
 - Ellenfél `VÉ`: a legmagasabb értékű ellenfélé számít
+- Helyzetfüggő módosítók:
+  - Ellenfelek száma:
+    - `0`: 2 ellenfél
+    - `-1`: 3 ellenfél
+    - `-2`: 4 ellenfél
+    - `-3`: 5 ellenfél
+    - `-4`: 6 ellenfél
 
 **Hatás**: Egy darab köríves támadásod egyszerre több ellenfelet ér el. Ha talált, dobj sebzést mindegyikük ellen külön-külön.
 
@@ -25933,6 +25951,8 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 ❌ VÉ csökkentést az így végrehajtott támadás **NEM** okoz.
 
 🔆 Körönként maximum `1x` alkalmazható
+
+🔆 Maximum `6` személy ellen alkalmazható
 
 <br />
 
@@ -26379,7 +26399,9 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 ## 🟥 Erős Követelmény: [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet)
 
 - mindegyik Belharcos Manőverre
-- kivétel: **Belharcba kerülés**
+- kivétel: **Belharcba kerülés** (annak épp az az Erős követelménye, hogy még ne legyél belharcban)
+- Közelharc harcmodor
+- Max `1` fegyverhossz-kategória fegyver (kivétel: "Belharcban rések közt beszúr" Extrás fegyver)
 
 ## Ellenpróba módosítói belharcos manővereknél
 
@@ -26396,7 +26418,9 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 - Nehézség: `9`
 - Fázisok: `Megakasztás, Ellenpróba`
-- 🟥 Erős követelmény: Belharcos fegyver és **Közelharc** harcmodor használata
+- 🟥 Erős követelmény:
+  - Belharcos fegyver és **Közelharc** harcmodor használata
+  - Nem vagy [Belharci helyzetben](065_03_02_semleges_helyzetek.md#belharci-helyzet) (még)
 - Helyzetfüggő módosítók:
   - Ellenfél helyzete:
     - `+4`: Ellenfél háttal áll
