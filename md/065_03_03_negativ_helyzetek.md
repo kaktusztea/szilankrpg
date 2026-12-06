@@ -93,6 +93,10 @@ Hátrány-2 TÉ dobásra
 VÉ veszteség duplázódik
 ```
 
+Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás](066_06_belharcos_manoverek.md#átdobás), [Gáncsolás](066_06_belharcos_manoverek.md#gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver
+
+Megszűnteti: [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver
+
 ❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Magasabbról, Levegőből támadás, Helyhez kötve, VÉ kiterjesztés, Közrefogás
 
 <br />
