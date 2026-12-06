@@ -20,6 +20,12 @@ const KATEGÓRIÁK: { kulcs: string; rövid: string; teljes: string }[] = [
   { kulcs: 'nyílpuskák', rövid: 'Nyílp.', teljes: 'Nyílpuska' },
 ];
 
+// Chance tint class, shared by the band rows and the dodge button.
+const színOsztály = (e: number) => (e < 0.3 ? 'rossz' : e > 0.7 ? 'jo' : 'kozepes');
+
+// Band label "a-b m": lower bound is the previous band's max (0 for the first).
+const sávCímke = (sávok: { max_táv: number }[], i: number) => `${i === 0 ? 0 : sávok[i - 1].max_táv}-${sávok[i].max_táv} m`;
+
 /**
  * Önálló, védekező Lövéskitérés eszköz (md/073, kategóriák md/078). A karakter a
  * CÉLPONT: saját Akrobatikájával tér ki egy BEJÖVŐ lövés elől. Kategória-chip + távsáv-skála
@@ -63,15 +69,16 @@ export function TavharcLoveskiteres({ karakter, data }: Props) {
         <div className="th-lk-hint">Válassz bejövő fegyvert</div>
       ) : (
         <div className="th-lk-sav" role="group" aria-label="Távolság">
+          <div className="th-lk-sav-fejlec" aria-hidden="true"><span>Táv</span><span>Célszám</span><span>Esély</span></div>
           {sávok.map((s, i) => {
             const e = esély(akrobatika, s.célszám);
-            const szín = e < 0.3 ? 'rossz' : e > 0.7 ? 'jo' : 'kozepes';
+            const szín = színOsztály(e);
             return (
               <button key={s.max_táv} type="button" aria-pressed={sávIdx === i}
                 className={`th-lk-sav-cella ${szín}${sávIdx === i ? ' active' : ''}`} onClick={() => setSávIdx(i)}>
-                <span className="th-lk-sav-tav">≤{s.max_táv}{i === 0 ? 'm' : ''}</span>
-                <strong>{s.célszám}</strong>
-                <span className="th-lk-sav-esely">{Math.round(e * 100)}%</span>
+                <span>{sávCímke(sávok, i)}</span>
+                <span className="th-lk-sav-celszam">{s.célszám}</span>
+                <strong>{e <= 0 ? 'lehetetlen' : e >= 1 ? 'biztos' : `${Math.round(e * 100)}%`}</strong>
               </button>
             );
           })}
@@ -79,10 +86,12 @@ export function TavharcLoveskiteres({ karakter, data }: Props) {
       )}
 
       {p === 0 ? (
-        <div className="th-lk-lehetetlen">Lehetetlen</div>
+        <button className="th-lk-kiteres-btn lehetetlen" disabled>Lehetetlen</button>
+      ) : p !== null && p >= 1 ? (
+        <button className="th-lk-kiteres-btn biztos" disabled>Biztos kitérés</button>
       ) : (
         <button className="th-lk-kiteres-btn" onClick={kitérés} disabled={célszám === null}>
-          {célszám === null ? (kat ? 'Válassz távot' : 'Kitérés') : <>Kitérés <span className="th-lk-kiteres-esely">· {Math.round((p ?? 0) * 100)}%</span></>}
+          {célszám === null ? (kat ? 'Válassz távot' : 'Kitérés') : <>Kitérés <span className={`th-lk-kiteres-esely ${színOsztály(p ?? 0)}`}>· {Math.round((p ?? 0) * 100)}%</span></>}
         </button>
       )}
 
