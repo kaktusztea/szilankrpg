@@ -196,7 +196,9 @@ Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt--
 id: manover_preciz_tamadas_konnyebb_pontos
 Állapot: aktív
 Feltétel: 'pengehegy' aktor + egykezes forgatás
-Hatás:    "Precíz támadás" manőver Ellenpróba: +2
+Hatás:
+  - "Precíz támadás - páncéltalan területre" manőver Ellenpróba: +2
+  - "Precíz támadás - pontra" manőver Ellenpróba: +2
 ```
 
 Precíziós szúróhegy.

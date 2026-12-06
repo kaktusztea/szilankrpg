@@ -157,7 +157,8 @@ SFÉ mindig érvényesül
   aktuális értékét.
 
 Fedetlen terület célzásához:
-  → Precíz támadás manőver
+  → Precíz támadás - páncéltalan területre
+  → Precíz támadás - pontra
 ```
 
 ```

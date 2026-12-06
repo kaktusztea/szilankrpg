@@ -1,10 +1,10 @@
-## Meglepetésből, Precíz támadás max TÉ taktikával
+## Meglepetésből, Precíz támadás - pontra, max TÉ taktikával
 
 → Harci helyzet: [Meglepetés](../065_03_01_pozitiv_helyzetek.md#meglepetés)
 
 → Taktika: [Támadó taktika](../065_02_harci_taktikak.md#t%C3%A1mad%C3%B3-taktika) (`TÉ:+3, VÉ:-6`)
 
-→ Manőver:  [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) (`V,E`)
+→ Manőver:  [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) (`V,E`)
 
 ### Manőver **Végrehajtás** fázisa
 

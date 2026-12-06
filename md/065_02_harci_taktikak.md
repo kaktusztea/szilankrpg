@@ -169,7 +169,7 @@ Nincs sebzés
 
 ❌ Más taktikával együtt
 
-Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiálhatod (arra a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) Manőver használható).
+Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiálhatod (arra a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) és a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) Manőver használható).
 
 🔆 Puszta kézre és fegyverre egyaránt vonatkozik
 

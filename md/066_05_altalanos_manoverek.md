@@ -1,30 +1,33 @@
 ## Általános manőverek listája
 
-- [Átsiklás](#%C3%A1tsikl%C3%A1s)
-- [Áttörés](#átt%C3%B6r%C3%A9s)
-- [Csonkolás](#csonkol%C3%A1s)
-- [Ellenfél elfogása](#ellenf%C3%A9l-elfog%C3%A1sa)
-- [Fegyvertörés](#fegyvert%C3%B6r%C3%A9s)
-- [Felállás földről](#fel%C3%A1ll%C3%A1s-f%C3%B6ldr%C5%91l)
-- [Forgószél](#forgószél)
-- [Földrevitel](#földrevitel)
-- [Kibontakozás](#kibontakoz%C3%A1s)
-- [Lábkirántás szálfegyverrel](#l%C3%A1bkir%C3%A1nt%C3%A1s-sz%C3%A1lfegyverrel)
-- [Lánccsapda](#l%C3%A1nccsapda)
-- [Lánccsapdából szabadítás](#l%C3%A1nccsapd%C3%A1b%C3%B3l-szabad%C3%ADt%C3%A1s)
-- [Lefegyverzés](#lefegyverz%C3%A9s)
-- [Leütés hátulról](#le%C3%BCt%C3%A9s-h%C3%A1tulr%C3%B3l)
-- [Lovas, léglovas megakasztása](#lovas-l%C3%A9glovas-megakaszt%C3%A1sa)
-- [Mesterjel](#mesterjel)
-- [Mögékerülés](#m%C3%B6g%C3%A9ker%C3%BCl%C3%A9s)
-- [Pajzzsal felöklelés](#pajzzsal-fel%C3%B6klel%C3%A9s)
-- [Piszkos trükk](#piszkos-trükk)
-- [Precíz támadás](#prec%C3%ADz-t%C3%A1mad%C3%A1s)
-- [Rávetődés hátulról - észrevétlenül](#rávetődés-hátulról---észrevétlenül)
-- [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
-- [Távoltartás](#t%C3%A1voltart%C3%A1s)
-- [Terelés](#terel%C3%A9s)
-- [Véreztetés](#véreztetés-1)
+- [Általános manőverek listája](#általános-manőverek-listája)
+  - [Átsiklás](#átsiklás)
+  - [Áttörés](#áttörés)
+  - [Csonkolás](#csonkolás)
+  - [Ellenfél elfogása](#ellenfél-elfogása)
+  - [Fegyvertörés](#fegyvertörés)
+  - [Felállás földről](#felállás-földről)
+  - [Forgószél](#forgószél)
+  - [Földrevitel](#földrevitel)
+  - [Kibontakozás](#kibontakozás)
+  - [Lábkirántás szálfegyverrel](#lábkirántás-szálfegyverrel)
+  - [Lánccsapda](#lánccsapda)
+  - [Lánccsapdából szabadítás](#lánccsapdából-szabadítás)
+  - [Lefegyverzés](#lefegyverzés)
+  - [Leütés hátulról](#leütés-hátulról)
+  - [Lovas, léglovas megakasztása](#lovas-léglovas-megakasztása)
+  - [Mesterjel](#mesterjel)
+  - [Mögékerülés](#mögékerülés)
+  - [Pajzzsal felöklelés](#pajzzsal-felöklelés)
+  - [Piszkos trükk](#piszkos-trükk)
+  - [Precíz támadás - páncéltalan területre](#precíz-támadás---páncéltalan-területre)
+  - [Precíz támadás - pontra](#precíz-támadás---pontra)
+  - [Rávetődés hátulról - észrevétlenül](#rávetődés-hátulról---észrevétlenül)
+  - [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
+  - [Távoltartás](#távoltartás)
+  - [Terelés](#terelés)
+  - [Véreztetés (1)](#véreztetés-1)
+  - [Véreztetés (2)](#véreztetés-2)
 
 ---
 
@@ -331,7 +334,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 
 ### Leütés hátulról
 
-Célod ellenfeled ájulása. A **Nehézség** a [Precíz támadás](#prec%C3%ADz-t%C3%A1mad%C3%A1s) Manőverből származtatott, könnyített érték.
+Célod ellenfeled ájulása. A [Precíz támadás - pontra](#precíz-támadás---pontra) Manőverekből származtatott, könnyített érték.
 
 - Nehézség: `6`
 - Fázisok: `Ellenpróba`
@@ -448,30 +451,67 @@ Természetesen az esetleges "kiegészítők", mint *vaskesztyű*, *szegecsek* é
 
 ---
 
-### Precíz támadás
+### Precíz támadás - páncéltalan területre
 
-Meglepetés esetén is kell **Ellenpróbát** dobni.
+A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing alól kilógó lábszárat). Meglepetés esetén is kell **Ellenpróbát** dobni.
 
-- Nehézség:
-  - `1-9`: páncéllal nem fedett területre támadni. Páncél-lefedettségtől függ. Példa: 60% lefedettség → **Nehézség**: `6`
-  - `8`: egy adott végtagra támadni
-  - `10`: egy adott (nagy érme méretű) pontra támadás
-    - Csak Szúrófegyverrel
-    - [Kínokozás](fortelyok.harci/kinokozas.md) harci fortély **Fájdalomtűrés hatása** csak itt használható - ha vértmentes pont a cél.
-  - `12`: Szemkiszúrás
+- Nehézség: `5`
 - Fázisok: `Végrehajtás, Ellenpróba`
-  - **Végrehajtás** során **❗ nem kapod meg a +5 TÉ módosítót ❗**, sima támadást dobsz! Ha a Végrehajtás sikeres, dobhatod az **Ellenpróbát**.
+  - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
 - 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
-- 🟥 Erős követelmény: alapból csak elfszabásúak ellen használható, ha anatómiájuk nem titok, VAGY nem ismeretlen az alkalmazó számára (van rá [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) fortélya).
+- 🟥 Erős követelmény:
+  - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+  - Célpont páncél lefedettség `100%` alatti
 - Helyzetfüggő módosítók:
+  - Célpont páncél lefedettsége ([Védett terület](069_04_vedett_terulet.md#védett-terület)):
+    - `0`: `50%`
+    - `-1`: `60%`
+    - `-2`: `70%`
+    - `-3`: `80%`
+    - `-4`: `90%`
   - Fegyver:
-    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extra
+    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
     - `0`: Egykezes kardvívó fegyver / Puszta kéz
     - `-2`: Zúzófegyver
   - Taktika:
-    - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika)é s [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktia alkalmazása
+    - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása
 
-**Hatás**: Az általad kiszemelt területre sikerül leadnod a támadásod, sebezz, ahogy szoktál. Érme méretű, páncéllal nem fedett terület esetén az ellenfél SFÉ értéke nem érvényesül.
+🔆 `50%` alatti lefedettségnél (nincs Torzó elem) az `SFÉ` amúgy sem érvényesül, nincs szükség a manőverre.
+
+**Hatás**: A csapás páncéllal nem fedett területet ér, sebezz, ahogy szoktál. Az ellenfél `SFÉ` értéke **nem** érvényesül.
+
+**Kapcsolódik**: [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély
+
+<br />
+
+---
+
+### Precíz támadás - pontra
+
+Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba extra sebzésért.
+
+- Nehézség: `10`
+- Fázisok: `Végrehajtás, Ellenpróba`
+  - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
+- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟥 Erős követelmény:
+  - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+  - Célpont páncél lefedettség `100%` alatti
+  - Szúró/ostor fegyver használata
+- Helyzetfüggő módosítók:
+  - Célpont:
+    - `0`: érme méretű pont
+    - `-2`: szem (Szemkiszúrás)
+  - Fegyver:
+    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
+    - `0`: Szúró/ostor fegyver
+  - Taktika:
+    - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása
+
+**Hatás**:
+
+- Eltaláltad a kiszemelt pontot. Ellenfél `SFÉ` **nem** érvényesül.
+- Normál sebzés + `5 ÉP` bónusz
 
 **Kapcsolódik**: [Kínokozás](fortelyok.harci/kinokozas.md) fortély
 

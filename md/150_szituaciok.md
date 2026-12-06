@@ -18,7 +18,7 @@ Játék során vannak klasszikus, gyakran előforduló **Szituációk**, amelyek
 - [Orvtámadás - harcon kívül](szituaciok/orvtamadas_harcon_kivul.md)
 - [Orvtámadás - harcoló ellenfélre](szituaciok/orvtamadas_harcolo_ellenfelre.md)
 - [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról)
-- [Precíz támadás, Meglepetésből, max TÉ taktikával](szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md)
+- [Precíz támadás - pontra, Meglepetésből, max TÉ taktikával](szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md)
 
 ## Távharc szituációk
 

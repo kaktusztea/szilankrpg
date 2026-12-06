@@ -81,8 +81,8 @@ Fájdalomtűrés (6)
  → 2 könnyítés a TÉ levonásokra
 
 Harcmodor: 6.szint
- → Precíz támadás manőver
-   alkalmazható
+ → Precíz támadás manőverek
+   alkalmazhatóak
 ```
 
 ```
@@ -205,13 +205,13 @@ VÉ: 51
 
 ---
 
-### Gustav második sebe – Precíz támadás  (`S3` kategória)
+### Gustav második sebe – Precíz támadás - páncéltalan területre  (`S3` kategória)
 
-Folytatódik a harc, több sikertelen oda-vissza támadás, Gustav nem támad túl jókat és `VÉ`-je közben lecsökken `46`-ra. Tetves felméri a helyzetet: a láncing túl jól védi a lovagot. Elhatározza, hogy a páncél által **nem fedett** területet veszi célba – a lovag lábszárát, amelyet nem borít láncing. Bejelenti a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manővert.
+Folytatódik a harc, több sikertelen oda-vissza támadás, Gustav nem támad túl jókat és `VÉ`-je közben lecsökken `46`-ra. Tetves felméri a helyzetet: a láncing túl jól védi a lovagot. Elhatározza, hogy a páncél által **nem fedett** területet veszi célba – a lovag lábszárát, amelyet nem borít láncing. Bejelenti a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manővert.
 
-#### ⚜️Precíz támadás manőver
+#### ⚜️Precíz támadás - páncéltalan területre manőver
 
-Gustav vértjének lefedettsége `80%`, tehát a fedetlen területre támadás **Nehézsége**: `8`.
+A manőver **Nehézsége**: `5`. Gustav vértjének lefedettsége `80%`, ez Helyzetfüggő módosító: `-3` Tetves Ellenpróbájára.
 
 A manőver fázisai: `Végrehajtás, Ellenpróba`.
 
@@ -234,15 +234,15 @@ Tetves `2 Manőver Pontot` költ előre, hogy növelje esélyeit (`+2` a dobás�
 
 ```
 Tetves dobása:
-  Manőver Alap(3) + k10(7) + MP(2) = 12
+  Manőver Alap(3) + k10(7) + MP(2) + Lefedettség 80%(-3) = 9
 
   vs
 
 Célszám:
-  Manőver Alap ellenfél(3) + Nehézség(8) = 11
+  Manőver Alap ellenfél(3) + Nehézség(5) = 8
 ```
 
-`12 vs 11`: **Sikeres!**
+`9 vs 8`: **Sikeres!**
 
 #### ⚜️Tetves Sebzésdobása
 
@@ -279,7 +279,7 @@ Ez brutális! A láncinget megkerülő szúrás a lovag fedetlen lábszárába h
 
 Magas Fájdalomtűrésének köszönhetően a `TÉ` büntetése "csak" `-3`.
 
-Látható, hogy a **Precíz támadás** manőver milyen veszélyes: a láncing `SFÉ: 10` értéke teljesen kikerülhető, ha a támadó elég ügyes hozzá! Ugyanez a csapás a láncing ellen csak `19 - 10 = 9 SP` lett volna.
+Látható, hogy a **Precíz támadás - páncéltalan területre** manőver milyen veszélyes: a láncing `SFÉ: 10` értéke teljesen kikerülhető, ha a támadó elég ügyes hozzá! Ugyanez a csapás a láncing ellen csak `19 - 10 = 9 SP` lett volna.
 
 ```
 Lord Gustav

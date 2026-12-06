@@ -23,7 +23,12 @@ Felkarok, Alkarok, Combok, Lábszárak
 
 A páncél lefedettségi százaléka (`%`) azt jelzi, hogy a test mekkora részét védi a páncél. Ezt a fenti táblázatokból lehet kiszámolni.
 
-A páncél `SFÉ` értéke **mindig, minden találatnál érvényesül**, amennyiben a Torzó elemet viseli a karakter. Ez egy egyszerűsítés, amely alól kivétel, ha a támadó sikeresen használja a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manővert, amellyel célzottan, fedetlen területet választhat.
+A páncél `SFÉ` értéke **mindig, minden találatnál érvényesül**, amennyiben a Torzó elemet viseli a karakter. Ez egy egyszerűsítés, amely alól kivétel, ha a támadó sikeresen használja a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) vagy a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) manővert, amellyel célzottan, fedetlen területet választhat.
+
+`100%` páncél lefedettségnél:
+
+- Nincs fedetlen terület, a Precíz támadás manőverek nem alkalmazhatóak, az `SFÉ` mindig érvényesül.
+- A páncél résein át nem lehet beszúrni.
 
 ---
 
@@ -35,7 +40,7 @@ Torzót, felkart és alkart védő páncél a test `70%`-át védi:
 70% = 50% + 10% + 10%
 ```
 
-A lefedettség százalék a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manőver **Nehézségét** határozza meg, ha az ellenfél fedetlen területet akar eltalálni.
+A lefedettség százalék a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manőver Helyzetfüggő módosítóját határozza meg (`50%`: `0` ... `90%`: `-4`), ha az ellenfél fedetlen területet akar eltalálni.
 
 ---
 

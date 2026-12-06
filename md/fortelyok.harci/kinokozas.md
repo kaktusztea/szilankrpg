@@ -1,19 +1,17 @@
 ## 🟣 Kínokozás (2)
 
-Harc közben nem a pusztítás a célod, hanem különösen fájdalmas pontokat támadsz, amivel kibillentheted ellenfeledet lelki nyugalmából.
-
-Támadás előtt kell bejelentened, hogy alkalmazni akarod ezt az ismeretet.
-
-### Megkötések
-
-- A fortély alapból csak elfszabásúak ellen használható, ha anatómiájuk nem titok, vagy nem ismeretlen az alkalmazó számára.
-- Csak egykezes szúró-vágó-ostor fegyverrel, amellyel lehetséges pontra támadni
-- Csak vértmentes pontot támadhatsz
-- A fortély által leírt előnyök **nem** érvényesülnek semmilyen világi, vagy mágikus módszerrel kiváltott harci lázban.
+Harc közben nem a pusztítás a célod, hanem különösen fájdalmas pontokat támadsz, amivel kibillentheted ellenfeledet lelki nyugalmából. Támadás előtt kell bejelentened, hogy alkalmazni akarod ezt az ismeretet.\
+Harcon kívül is használható - ha nem áll ellen a védekező - ilyenkor is alkalmazható a hatás.
 
 ### 1. fok, 2.fok
 
-🔒 **Követelmény**: Sikeres [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) manőver
+🔒 **Követelmény**:
+
+- [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) manőver sikeres - páncéllal nem fedett pontra
+- Csak egykezes szúró-ostor fegyverrel, amivel pontra támadhatsz
+- Csak elfszabásúak ellen, vagy ha megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+- Célpont páncél lefedettség `100%` alatti
+- Harci lázban nem használható
 
 🌟 **Hatás**: Eltaláltad a kiszemelt fájdalmas pontot ellenfeled testén
 
@@ -25,9 +23,9 @@ Sebzésed: 1 ÉP
     2.fok: 15 Célszám
 ```
 
-Ha az áldozat elrontja a próbát, akkor a következő körben valamelyik módosítóval harcol (KM dönt):
+Rontott próba: következő körben valamelyik alábbi **Státusz** módosítóival harcol (KM dönt):
 
-- [Indulat (1) Harag](../082_statuszok.md#%EF%B8%8F-indulat-1-harag)
-- [Félelem (1) Szorongás](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
+- [Indulat (X)](../082_statuszok.md#%EF%B8%8F-indulat-1-harag)
+- [Félelem (X)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
 
 ---

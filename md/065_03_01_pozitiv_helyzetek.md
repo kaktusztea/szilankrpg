@@ -176,7 +176,7 @@ Módosítók • csak az 1.támadásra!
 → ❌ Egyéb `TÉ` bónusz nincs\
 → ❌ Harci taktikák NEM használhatóak
 
-→ Manőver: [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) használható (páncél megkerüléséhez) ✅\
+→ Manőver: [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) és [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) használható (páncél megkerüléséhez) ✅\
 → Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról - észrevétlenül](066_05_altalanos_manoverek.md#rávetődés-hátulról---észrevétlenül) - követelményük az **Orvtámadás** helyzet\
 → [Manőverek és Orvtámadás viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---orvtámadás): `(E)llenpróba` dobás csak
 
