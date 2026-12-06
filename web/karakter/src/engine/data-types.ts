@@ -146,6 +146,8 @@ export interface TaktikaEntry {
   fortély_bővítés?: { fortély: string; extra_fokok_per_fok: number };
   csoport?: string;
   szűrő_harcmodorok?: string[];
+  /** `védő`: the target's taktika (Lövéskitérés) - only the Aktív fül picker offers it, not the roll popups. */
+  oldal?: 'védő';
 }
 
 export type LekerülőAkció = 'támadás' | 'manőver';

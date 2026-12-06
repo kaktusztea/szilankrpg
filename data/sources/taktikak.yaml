@@ -312,6 +312,7 @@ taktikák:
   fortély_bővítés: null
   csoport: "távharc"
   szűrő_harcmodorok: []
+  oldal: "védő"
 - név: "Páros kétkezes hajítás"
   id: "páros_kétkezes_hajítás"
   fokozatos: false

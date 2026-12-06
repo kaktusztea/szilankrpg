@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 import { harciKepzDisplayName } from '../../engine/harc/harcertekek-helpers';
 import { képzKulcs } from '../../engine/azonosito';
 import type { TavharcProps, VirtuálisFegyver, TavharcPopupState } from './types';
-import { getAlkalmatlanInfo, getAktívTfDef, getFortélyCÉ, calcCÉBontás, calcTámadásLabel, calcVÉ, calcÚjratöltésEnyhítés, calcSzorzóÖsszeg, calcTávSP } from '../../engine/tavharc/tavharc-calc';
+import { getAlkalmatlanInfo, getAktívTfDef, távharcSession, getFortélyCÉ, calcCÉBontás, calcTámadásLabel, calcVÉ, calcÚjratöltésEnyhítés, calcSzorzóÖsszeg, calcTávSP } from '../../engine/tavharc/tavharc-calc';
 import { getMfFok } from '../../engine/tavharc/mesterfegyver-calc';
 import { collectCéDobásInfo, netElőnySzint, collectDobásInfo, távjellegMátrixKulcs, harcképtelenForrások } from '../../engine/harc/combat-roll-info';
 import { TiltvaInfoPopup, harcképtelenSzöveg } from '../dobas/TiltvaInfoPopup';
@@ -180,15 +180,17 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
         // computed- / tulajdonság-forrású strukturált feltétel (pl. páncél_merev) itt mindig hamis; a "prefix:érték"
         // és a session-mezős feltétel működik. Ma egyetlen távharci kocka-hatás sem ilyen. Ha lesz: a collectDobásInfo
         // 5. paramétere már kész (közelharc: hc.feltételTeljesül), a collectCéDobásInfo-nak is kell + kiértékelő-helper.
-        const céInfo = collectCéDobásInfo(session, k, data);
-        const dobásInfo = collectDobásInfo(session, k, data);
+        // Alkalmatlan weapon / Alkalmi tárgy: its hajítás helyzet applies automatically (not stored in the session).
+        const ts = távharcSession(k, session, data, alkalmatlan);
+        const céInfo = collectCéDobásInfo(ts, k, data);
+        const dobásInfo = collectDobásInfo(ts, k, data);
         // SP_NINCS (-99) változatlanul átmegy: a SebzesPopup maga ismeri fel → "nem sebez".
         const fegyverÁtütés = tfDef?.Átütés ?? 0;
         // Ellenfél-páncél választó (ugyanaz, mint a közelharci Sebzésnél): a sebzésjelleg betűjét
         // (S/V/Z) a mátrix teljes-szavas kulcsára képezzük. `spec` → nincs mátrix-interakció.
         const jelleg = tfDef ? távjellegMátrixKulcs(tfDef.sebzésjelleg) : undefined;
         const extraKontextus = {
-          aktívFeltételek: buildAktívFeltételek(session, data),
+          aktívFeltételek: buildAktívFeltételek(ts, data),
           fortélyFokok: new Map(k.fortélyok.map(f => [f.id, f.fok])),
           aktívStátuszok: aktívStátuszIdk(session.aktív_státuszok),
           aktívManőver: session.aktív_manőver || undefined,

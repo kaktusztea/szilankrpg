@@ -25,7 +25,7 @@ export function TaktikaPickerList({ data, karakter, session, onAddSimple, onFokv
   const items = data.taktikak
     // Add-only módban az aktívak kiszűrve; toggle-módban mind látszik (aktív/felvehető/tiltott).
     .filter(t => toggle || !session.aktív_taktikák.some(a => a.név === t.név))
-    .filter(t => területIllik(t.csoport, terület))
+    .filter(t => területIllik(t.csoport, terület) && !(terület && t.oldal === 'védő'))
     .sort((a, b) => {
       // Távharci taktikák mindig a végére kerülnek
       const aRemote = a.csoport === 'távharc' ? 1 : 0;

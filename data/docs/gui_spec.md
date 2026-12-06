@@ -569,9 +569,10 @@ Fejléc: `<h2>🏹 Távharc</h2>`
 - „Távfegyverek” címsor végén `+` chip → `SpecPicker` (a Harcértékek fegyver-választó mintájára), harcmodor szerint csoportosítva (`tavfegyverek_v2.json`, 🔆 kiszűrve). Soronként: név + MF fok pöttyök, alatta a fegyver felvétel utáni harcértékei (`CÉ / Támadás / SP`, MF bónuszokkal; ugyanaz a számítás, mint a kártyán: `távfegyverStatok`).
 - Játék mód fegyverválasztó (`TavharcGameSelector`): a felvett fegyvereknél név + MF pöttyök + `CÉ · Támadás · SP`.
 
-**Hajítható fegyverek (fortélyból) szekció:**
-- "Alkalmatlan fegyver hajítása" fortélyból: per spec_elem fegyver kártya (nem törölhető, CÉ:0, Osztó:1)
-- "Alkalmatlan tárgyak hajítása" fortélyból: "Alkalmi tárgy" kártya (nem törölhető, CÉ:0, Osztó:1, 2.foknál Osztó:2)
+**Hajítható fegyverek (alkalmatlan) szekció:**
+- Alkalmatlan fegyver kártyák: a fortély elemei, majd a karakter közelharci fegyverei és pajzsa (nem törölhető, CÉ:0, Osztó:1); badge: "Fortély N. fok" vagy "Fortély nélkül: Hátrány-2"
+- "Alkalmi tárgy" kártya mindig (nem törölhető, CÉ:0, Osztó:1, az Alkalmatlan tárgyak hajítása 2. fokánál Osztó:2); fortély nélkül badge: "Fortély nélkül: Hátrány-1"
+- A hajítás-helyzetet nem kell kézzel bekapcsolni: a Célzó dobásnál magától hat (`távharcSession`)
 
 **CM szerkesztő** (alul, "Részletes értékek" box mellett): −/+ gombok, max limit
 
@@ -589,7 +590,7 @@ Fejléc: `<h2>🏹 Távharc</h2>`
 - CÉ: fehér szöveg, `Yx` = támadások/kör
 - VÉ: zöld (`#4caf50`) ha VÉ ≤ CÉ+1 (tuti találat), narancssárga (`#ffa726`) normál, piros (`#e53935`) ha lehetetlen (VÉ-CÉ > 20)
 - **Célzó dobás** (Játék mód): a CÉ/VÉ box kattintható (cursor: pointer). Kattintásra `CélzóDobasPopup` nyílik (TamadoDobasPopup mintájára, két fázis):
-  - **Fázis 1:** a Támadó dobás képlet-központú elrendezése (`terület="távharc"`: CSAK a távharci taktikák / helyzetek; a dobás előtt az E/H szint és a CÉ követi a kapcsolást): fejléc + Fegyver extrák ikon → megjegyzések → képlet `CÉ [± kézi] + k20 vs VÉ` (VÉ narancs) → **Előny / Hátrány** blokk keret nélkül, kis nagybetűs címkével, teljes szélességben (mint a Sebzés popupban; `ElonyLepteto` + `ForrasLista`, `cé_dobás` hatások; a léptető értéke csak szövegszínnel jelölve) → kapszulasor (Taktika / Harci helyzet / + Bónusz) → Dobás gomb + „kézi" link
+  - **Fázis 1:** a Támadó dobás képlet-központú elrendezése (`terület="távharc"`: CSAK a távharci taktikák / helyzetek, a `rejtett` helyzetek és az `oldal: védő` taktikák (Lövéskitérés) nélkül; a dobás előtt az E/H szint és a CÉ követi a kapcsolást): fejléc + Fegyver extrák ikon → megjegyzések → képlet `CÉ [± kézi] + k20 vs VÉ` (VÉ narancs) → **Előny / Hátrány** blokk keret nélkül, kis nagybetűs címkével, teljes szélességben (mint a Sebzés popupban; `ElonyLepteto` + `ForrasLista`, `cé_dobás` hatások; a léptető értéke csak szövegszínnel jelölve) → kapszulasor (Taktika / Harci helyzet / + Bónusz) → Dobás gomb + „kézi" link
   - **Fázis 2:** Eredmény vs VÉ kijelzés (két nagy szám „vs"-sel), alatta részlet: `CÉ (X) + k20 [rolls] → Y`, alatta Találat (zöld) / Nem talált (piros).
   - Hatásforrások: harci helyzetek, taktikák (fokok), státuszok, fortélyok - mind aminek `cé_dobás` célú Előny/Hátrány hatása van.
   - **Sebzés** (Találat után, a közös `SebzesPopup`): SP = `calcTávSP` (alap + Erőbónusz + Mesterfegyver, §17.6); a „Statikus bónuszok" listája a bontást mutatja (Erőbónusz, „Mesterfegyver - <fegyver>"). Íjnál is így (nincs külön kapcsoló). A fegyverkártya és a kalkulátor SP-je ugyanez.

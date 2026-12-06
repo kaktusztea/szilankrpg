@@ -275,6 +275,9 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 
 - A lövész aktív távfegyverével lő (`session.aktív_távfegyver_index`). Kezdeményezésnél a `távharc` listán szereplők a
   távfegyver ütemében kapnak sorhelyet, és azokon csak lőhetnek.
+- Hajítás alkalmatlan fegyverrel: a saját távfegyverek utáni indexeken a karakter közelharci fegyverei és pajzsa (a
+  fortély elemeivel elöl; a Tőr, Kő, Ramiera saját távfegyver), utánuk az Alkalmi tárgy. Fortély nélkül is választható; a
+  hajítás-helyzet (Hátrány a CÉ- és a sebzésdobásra) magától hat, a fortély mérsékli. A sorrend: `nezet` / `allapot`.
 - Szorzó-id-k: `data/tables/tavharc_szorzok.json`. `kitérés`: a cél Lövéskitérése, a bejövő fegyver kategóriája
   (`nem_alkalmas_tárgyak`, `korlátosan_alkalmas`, `dobófegyverek`, `íjak`, `nyílpuskák`).
 - Nyílpuska: lövés után a következő kör újratöltés (nincs támadás), hacsak a fortély nem enyhíti.
@@ -435,7 +438,6 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
   félhomályban`; Ultralátás 2+ (Infralátás 2, ha van hőkép-eltérés): nincs Vakharc helyzet. A Láthatatlan nullázása és a Vakharc
   fejlesztése automatikus. Ha a láthatatlant valamely érzékkel meglátják (1-2 fok Előny elvész): KM-döntés, `eh`.
 - Pajzsrongáló / Pajzsbénító: a Pajzs-VÉ nem csökken.
-- Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: a fortélya nélkül nem választható.
 
 Ha egy szabályt hibásnak vagy hiányosnak találsz, a naplórészlettel (forgatókönyv + lépések) jelezd: így pontosan
 reprodukálható.

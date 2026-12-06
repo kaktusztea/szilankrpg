@@ -117,6 +117,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
             errors.append(f"{ctx}: 'támadódobás' invalid: '{t.get('támadódobás')}' (érvényes: vé_csökkentés | nincs)")
         if t.get('lejárat', 'első_csere') != 'első_csere':
             errors.append(f"{ctx}: 'lejárat' invalid: '{t.get('lejárat')}' (érvényes: első_csere)")
+        if t.get('oldal', 'védő') != 'védő':
+            errors.append(f"{ctx}: 'oldal' invalid: '{t.get('oldal')}' (érvényes: védő)")
         if not t.get('fokozatos') and not isinstance(t.get('módosítók', {}), dict): errors.append(f"{ctx}: 'módosítók' nem dict")
         # Nem-fokozatos taktika opcionális strukturált hatások egy dobáscélra/numerikus célra.
         # Több elem egy célra: §42.3 precedencia (override = bázis-csere, utána flat/szorzó).

@@ -17,7 +17,7 @@
 
 A backlog a wikiben él (2026-12-06 óta), itt csak a mutatók vannak:
 
-- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: Tőr, páncélszúró; Manőverek és Státuszok (állapottal); Hajítás fortély nélkül; Pajzsrongáló / Pajzsbénító; Szituációk gépi próbái; kockadobás a popupokban; Csapatharc-validálás (sim).
+- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: Tőr, páncélszúró; Manőverek és Státuszok (állapottal); Pajzsrongáló / Pajzsbénító; Szituációk gépi próbái; kockadobás a popupokban; Csapatharc-validálás (sim).
 - [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER) - ráér: Harc alakzatban (§28), Méreggenerátor (§39), Harcszimulátor fejlesztése (Harci láz, csatamágia), Ellenfél statblokk nézet, Fegyverek `raw` → `final` és custom fegyver.
 - [feature.teszt](https://github.com/kaktusztea/szilankrpg/wiki/feature.teszt) - tesztek, hangolások: Hangolás: Fegyver értékek (a 12 paraméter-javaslattal).
 

@@ -7,7 +7,7 @@ import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta } from '../engine/harc/tamadas-allapot';
 import { calcAkrobatikaÉrték } from '../engine/tavharc/loveskiteres-calc';
-import { calcCÉBontás, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
+import { calcCÉBontás, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távharcSession, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type Világ } from './vilag';
 import { lookupTávfegyver } from '../engine/lookup';
@@ -100,8 +100,11 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   let világ: Világ = v.harc ? { ...v, harc: { ...v.harc, sor: maradék } } : v;
   const k = harcos(v, l.ki).karakter;
   const c = harcos(v, l.cél).karakter;
-  const def = getAktívTfDef(k, k.session, data, getAlkalmatlanInfo(k, data));
+  const alkalmatlan = getAlkalmatlanInfo(k, data);
+  const def = getAktívTfDef(k, k.session, data, alkalmatlan);
   if (!def) throw new SimHiba(`${l.ki}: nincs aktív távfegyver (session.aktív_távfegyver_index)`);
+  // Alkalmatlan weapon / Alkalmi tárgy: its hajítás helyzet applies automatically (md/074).
+  const ts = távharcSession(k, k.session, data, alkalmatlan);
   const példány = k.távfegyverek[k.session.aktív_távfegyver_index];
   const bontás = calcCÉBontás(k, data, k.session, def, (példány?.idea ?? 0) - (def.idea_default ?? 0), getFortélyCÉ(k, data, k.session, példány?.alap));
   const cella = Math.ceil(l.távolság / bontás.osztó);
@@ -137,7 +140,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
 
   const szorzóÖsszeg = calcSzorzóÖsszeg(sz, állapot);
   const vé = calcVÉ(szorzóÖsszeg, cella);
-  const céInfo = collectCéDobásInfo(k.session, k, data);
+  const céInfo = collectCéDobásInfo(ts, k, data);
   const fej = { ...alap, szorzók: állapot, szorzóÖsszeg, vé, ...(kitérés ? { kitérés } : {}) };
 
   /** One Célzó dobás + (hit) Sebzés. `páros`: Hátrány-1 on the CÉ roll (md/073 Páros, kétkezes hajítás). */
@@ -152,7 +155,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     if (def.SP === SP_NINCS) return { világ: vil, eredmény: { ...dobásRész, kimenet: 'talált', nemSebez: 'a fegyver nem sebez' } };
     const c = harcos(vil, l.cél).karakter;
     const jelleg = távjellegMátrixKulcs(def.sebzésjelleg);
-    const dobásInfo = collectDobásInfo(k.session, k, data);
+    const dobásInfo = collectDobásInfo(ts, k, data);
     const sebEh = l.sebzésEh ?? clampEHSzint(sebzésElőnyK20ból(céDobás.eredmény) + netElőnySzint(dobásInfo.sebzésHatások));
     const páncél = karakterPáncélosztály(c, c.session, data.sebzésjellegPáncélMátrix);
     const th = harcFejlécÉrtékek(data, k);

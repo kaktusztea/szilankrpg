@@ -46,3 +46,4 @@ taktikák:
       extra_fokok_per_fok: 0
     csoport: ""                # opcionális, string ("távharc" | "")
     szűrő_harcmodorok: []     # opcionális, string lista - CÉ módosító csak ezekkel a harcmodorokkal érvényes
+    oldal: ""                  # opcionális, enum: "védő" - a célpont taktikája (Lövéskitérés): a dobó popupok pickere nem mutatja, csak az Aktív fül

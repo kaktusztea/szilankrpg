@@ -142,6 +142,10 @@ class AktivFulGates(unittest.TestCase):
         t = copy.deepcopy(self.A.taktikak); t[0]['lejárat'] = 'nincs_ilyen'
         bukik(self, validate_aktiv_ful, t, self.A.helyzetek, [], self.A.manoverek, self.A.effekt_modok)
 
+    def test_taktika_ismeretlen_oldal_bukik(self):
+        t = copy.deepcopy(self.A.taktikak); t[0]['oldal'] = 'támadó'
+        bukik(self, validate_aktiv_ful, t, self.A.helyzetek, [], self.A.manoverek, self.A.effekt_modok)
+
     def test_esemeny_duplikalt_id_bukik(self):
         e = copy.deepcopy(self.A.esemenyek); e.append(copy.deepcopy(e[0]))
         bukik(self, validate_esemenyek, e)

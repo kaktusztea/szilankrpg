@@ -540,6 +540,7 @@
     "fortély_bővítés": null,
     "csoport": "távharc",
     "szűrő_harcmodorok": [],
+    "oldal": "védő",
     "feltétel_kulcs": "taktika:lövéskitérés"
   },
   {

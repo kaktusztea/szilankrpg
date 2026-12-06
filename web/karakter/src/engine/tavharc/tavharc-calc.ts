@@ -4,7 +4,8 @@ import type { Karakter, Session } from '../types';
 import { buildAktívFeltételek } from '../feltetelek';
 import { getMfFok } from './mesterfegyver-calc';
 import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
-import { helyzetDef, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
+import { helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
+import { buildPajzsFegyverNév } from '../utils';
 import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
 import { SP_NINCS } from '../data-types';
 
@@ -36,20 +37,46 @@ export interface CÉBontás {
 }
 
 
+/**
+ * Throwable non-throwing weapons (md/074): the fortély elems, then every own melee weapon and the shield, also without
+ * the fortély (the helyzet penalty applies, `távharcSession`). Left out: weapons with their own throwing profile (Tőr,
+ * Kő, Ramiera) and the ones that deal no damage. The Alkalmi tárgy is always throwable.
+ */
 export function getAlkalmatlanInfo(k: Karakter, data: GameData): AlkalmatlanInfo {
-  const nevek = k.fortélyok
+  const fortélyNevek = k.fortélyok
     .filter(f => f.id === 'alkalmatlan_fegyver_hajítása' && f.elem)
     .map(f => f.elem);
+  const sajátNevek = [...k.fegyverek.filter(f => f.felszerelésben !== false).map(f => f.alap), buildPajzsFegyverNév(k)]
+    .filter((n): n is string => !!n && !lookupTávfegyver(data.tavfegyverek, n))
+    .filter(n => { const sp = lookupFegyver(data.fegyverek, n)?.módok[0]?.SP; return sp !== undefined && sp !== SP_NINCS; });
+  const nevek = [...new Set([...fortélyNevek, ...sajátNevek])];
   const def = data.tavfegyverek.find(d => d.név.startsWith('🔆'));
 
-  const alkalmiTárgyFortély = k.fortélyok.find(f => f.id === 'alkalmatlan_tárgyak_hajítása');
-  const alkalmiTárgyNév = alkalmiTárgyFortély ? 'Alkalmi tárgy' : null;
-  // Osztó: alapból 1, a fortély `alkalmi_tárgy_osztó` override-ja (2. fok: 2) cseréli.
-  const alkalmiTárgyDef = def && alkalmiTárgyFortély
+  const alkalmiTárgyNév = def ? 'Alkalmi tárgy' : null;
+  // Osztó: alapból 1, az Alkalmatlan tárgyak hajítása fortély `alkalmi_tárgy_osztó` override-ja (2. fok: 2) cseréli.
+  const alkalmiTárgyDef = def
     ? { ...def, Osztó: értékCélra(gyűjtFortélyEffektek(k, k.session, data, new Set(), f => !f), 'alkalmi_tárgy_osztó', 1) }
     : undefined;
 
   return { nevek, def, alkalmiTárgyNév, alkalmiTárgyDef };
+}
+
+/**
+ * The session for a ranged roll: with an alkalmatlan weapon / Alkalmi tárgy active, its harci helyzet (md/074) is added,
+ * so the penalty and the fortély `enyhít` (feltétel `harci_helyzet:...`) apply without a manual toggle. Ranged only:
+ * not stored, so the melee rolls do not get it.
+ */
+export function távharcSession(k: Karakter, session: Session, data: GameData, alkalmatlan = getAlkalmatlanInfo(k, data)): Session {
+  const idx = session.aktív_távfegyver_index - k.távfegyverek.length;
+  const id = idx < 0 ? null
+    : idx < alkalmatlan.nevek.length ? 'hajítás_alkalmatlan_fegyverrel'
+    : idx === alkalmatlan.nevek.length && alkalmatlan.alkalmiTárgyDef ? 'hajítás_nem_dobásra_készített'
+    : null;
+  const def = id ? helyzetDefId(data, id) : undefined;
+  if (!def || session.aktív_helyzetek.includes(def.név)) return session;
+  // A manually set, mutually exclusive hajítás helyzet (the other throw type) gives way.
+  const kizárt = new Set((def.kizár_helyzetek ?? []).map(x => helyzetDefId(data, x)?.név));
+  return { ...session, aktív_helyzetek: [...session.aktív_helyzetek.filter(h => !kizárt.has(h)), def.név] };
 }
 
 // --- Aktív távfegyver definíció ---

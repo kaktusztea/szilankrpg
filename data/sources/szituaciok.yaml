@@ -150,14 +150,14 @@ szituációk:
     fájl: "szituaciok/hajitas_alkalmatlan_fegyverrel.md"
     kapcsolódik: ["képzettség:távolsági_harcmodor/hajítás"]
     próbák: []
-    megjegyzés: "Nincs saját próba. Sim: Hajítás alkalmatlan fegyverrel helyzet (session.aktív_helyzetek) + lövés. Az aktív távfegyver (session.aktív_távfegyver_index) a saját távfegyverek utáni sorszám; a fortély nélkül nem választható. SP: a fegyver elsődleges módjának SP-je - 5 (automatikus)."
+    megjegyzés: "Nincs saját próba. Sim: lövés alkalmatlan fegyverrel (a Hajítás alkalmatlan fegyverrel helyzet automatikus). Az aktív távfegyver (session.aktív_távfegyver_index) a saját távfegyverek utáni sorszám; fortély nélkül is választható (a karakter közelharci fegyverei és pajzsa). A helyzet a lövésnél magától hat. SP: a fegyver elsődleges módjának SP-je - 5 (automatikus)."
 
   - id: "hajitas_nem_dobasra_keszitett_targyakkal"
     név: "Hajítás nem dobásra készített tárgyakkal"
     fájl: "szituaciok/hajitas_nem_dobasra_keszitett_targyakkal.md"
     kapcsolódik: ["képzettség:távolsági_harcmodor/hajítás"]
     próbák: []
-    megjegyzés: "Nincs saját próba. Sim: Hajítás nem dobásra készített tárgyakkal helyzet (session.aktív_helyzetek) + lövés. Az aktív távfegyver (session.aktív_távfegyver_index) a saját távfegyverek utáni sorszám; a fortély nélkül nem választható."
+    megjegyzés: "Nincs saját próba. Sim: lövés Alkalmi tárggyal (a Hajítás nem dobásra készített tárgyakkal helyzet automatikus). Az aktív távfegyver (session.aktív_távfegyver_index) a saját távfegyverek utáni sorszám (az alkalmatlan fegyverek után az Alkalmi tárgy); fortély nélkül is választható. A helyzet a lövésnél magától hat."
 
   - id: "harcolo_tomegbe_loves__egy_konkret_celra"
     név: "Harcoló tömegbe lövés - egy konkrét célra"

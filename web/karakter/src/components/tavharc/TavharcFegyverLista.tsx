@@ -98,18 +98,25 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
 
       {(alkalmatlan.nevek.length > 0 || alkalmatlan.alkalmiTárgyNév) && (
         <>
-          <h3 className="th-hajithato-title">Hajítható fegyverek (fortélyból)</h3>
-          {alkalmatlan.nevek.map((név, i) => (
-            <div key={`alk-${i}`} className="th-card th-card-dim">
-              <div className="th-card-header"><strong>🔆 {név}</strong></div>
-              <div className="th-card-fields"><span className="th-badge">CÉ: 0, Osztó: 1</span></div>
-            </div>
-          ))}
+          <h3 className="th-hajithato-title">Hajítható fegyverek (alkalmatlan)</h3>
+          {alkalmatlan.nevek.map((név, i) => {
+            const fok = k.fortélyok.find(f => f.id === 'alkalmatlan_fegyver_hajítása' && f.elem === név)?.fok ?? 0;
+            return (
+              <div key={`alk-${i}`} className="th-card th-card-dim">
+                <div className="th-card-header"><strong>🔆 {név}</strong></div>
+                <div className="th-card-fields">
+                  <span className="th-badge">CÉ: 0, Osztó: 1</span>
+                  <span className="th-badge">{fok ? `Fortély ${fok}. fok` : 'Fortély nélkül: Hátrány-2'}</span>
+                </div>
+              </div>
+            );
+          })}
           {alkalmatlan.alkalmiTárgyNév && (
             <div className="th-card th-card-dim">
               <div className="th-card-header"><strong>🔆 {alkalmatlan.alkalmiTárgyNév}</strong></div>
               <div className="th-card-fields">
                 <span className="th-badge">CÉ: 0, Osztó: {alkalmatlan.alkalmiTárgyDef?.Osztó ?? 1}</span>
+                {!k.fortélyok.some(f => f.id === 'alkalmatlan_tárgyak_hajítása') && <span className="th-badge">Fortély nélkül: Hátrány-1</span>}
               </div>
             </div>
           )}

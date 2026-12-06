@@ -171,6 +171,14 @@ describe('sim lövés', () => {
     expect(e.kimenet).toBe('nem_talált');
     expect(r.bejegyzés.változás).toEqual([]);
   });
+  it('alkalmatlan fegyver hajítása fortély nélkül: a helyzet Hátránya magától hat, a session nem változik (md/074)', () => {
+    const k = { ...data.testKarakter, fortélyok: [], session: { ...data.testKarakter.session, aktív_távfegyver_index: data.testKarakter.távfegyverek.length } };
+    const v = kezdőVilág({ seed: 2, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+    const r = végrehajt(v, alap as unknown as Lépés, 0, data, [1]);
+    const e = r.bejegyzés.eredmény as { fegyver: string; céHatások: string[] };
+    expect(e.céHatások.some(h => h.startsWith('Hajítás alkalmatlan fegyverrel'))).toBe(true);
+    expect(harcos(r.világ, 'a').karakter.session.aktív_helyzetek).not.toContain('Hajítás alkalmatlan fegyverrel');
+  });
 });
 
 describe('sim távharc kör: lövések száma (md/078), nyílpuska újratöltés (md/075)', () => {

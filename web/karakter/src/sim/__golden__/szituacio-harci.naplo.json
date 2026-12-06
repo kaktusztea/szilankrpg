@@ -7290,6 +7290,26 @@
     "n": 178,
     "kör": 5,
     "lépés": {
+      "lépés": "beállít",
+      "ki": "a",
+      "mező": "session.aktív_távfegyver_index",
+      "érték": 3
+    },
+    "dobások": [],
+    "eredmény": null,
+    "változás": [
+      {
+        "harcos": "a",
+        "mező": "session.aktív_távfegyver_index",
+        "előtte": 1,
+        "utána": 3
+      }
+    ]
+  },
+  {
+    "n": 179,
+    "kör": 5,
+    "lépés": {
       "lépés": "lövés",
       "ki": "a",
       "cél": "b",
@@ -7303,7 +7323,7 @@
       },
       {
         "kocka": 20,
-        "érték": 8
+        "érték": 11
       }
     ],
     "eredmény": {
@@ -7341,9 +7361,9 @@
       "sebzésEh": 0,
       "sebzésDobás": {
         "rolls": [
-          8
+          11
         ],
-        "eredmény": 8
+        "eredmény": 11
       },
       "alapSP": -3,
       "spBónuszok": [
@@ -7354,12 +7374,13 @@
       ],
       "páncélosztály": "lanc",
       "páncélDelta": 0,
-      "sp": 5,
+      "sp": 8,
       "sfé": 3,
       "átütés": 0,
-      "végsőSP": 2,
+      "végsőSP": 5,
       "véCsökkenés": 3,
       "s4Próba": null,
+      "elpusztíthatatlanFP": 1,
       "események": []
     },
     "változás": [
@@ -7418,13 +7439,25 @@
           {
             "típus": "V",
             "sorszám": 3
+          },
+          {
+            "típus": "V",
+            "sorszám": 3
+          },
+          {
+            "típus": "V",
+            "sorszám": 3
+          },
+          {
+            "típus": "FP",
+            "sorszám": 2
           }
         ]
       }
     ]
   },
   {
-    "n": 179,
+    "n": 180,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7438,13 +7471,13 @@
       {
         "harcos": "a",
         "mező": "session.aktív_távfegyver_index",
-        "előtte": 1,
+        "előtte": 3,
         "utána": 0
       }
     ]
   },
   {
-    "n": 180,
+    "n": 181,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7464,7 +7497,7 @@
     ]
   },
   {
-    "n": 181,
+    "n": 182,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7484,7 +7517,7 @@
     ]
   },
   {
-    "n": 182,
+    "n": 183,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7504,7 +7537,7 @@
     ]
   },
   {
-    "n": 183,
+    "n": 184,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7524,7 +7557,7 @@
     ]
   },
   {
-    "n": 184,
+    "n": 185,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7546,7 +7579,7 @@
     ]
   },
   {
-    "n": 185,
+    "n": 186,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7584,6 +7617,18 @@
           {
             "típus": "V",
             "sorszám": 3
+          },
+          {
+            "típus": "V",
+            "sorszám": 3
+          },
+          {
+            "típus": "V",
+            "sorszám": 3
+          },
+          {
+            "típus": "FP",
+            "sorszám": 2
           }
         ],
         "utána": []
@@ -7591,7 +7636,7 @@
     ]
   },
   {
-    "n": 186,
+    "n": 187,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7611,7 +7656,7 @@
     ]
   },
   {
-    "n": 187,
+    "n": 188,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7631,7 +7676,7 @@
     ]
   },
   {
-    "n": 188,
+    "n": 189,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7651,7 +7696,7 @@
     ]
   },
   {
-    "n": 189,
+    "n": 190,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7671,7 +7716,7 @@
     ]
   },
   {
-    "n": 190,
+    "n": 191,
     "kör": 5,
     "lépés": {
       "lépés": "kezdeményezés",
@@ -7690,23 +7735,23 @@
     "dobások": [
       {
         "kocka": 20,
-        "érték": 10
+        "érték": 6
       },
       {
         "kocka": 20,
-        "érték": 7
+        "érték": 13
       },
       {
         "kocka": 20,
-        "érték": 18
+        "érték": 19
       },
       {
         "kocka": 20,
-        "érték": 18
+        "érték": 6
       },
       {
         "kocka": 20,
-        "érték": 3
+        "érték": 12
       }
     ],
     "eredmény": {
@@ -7718,12 +7763,12 @@
           "eh": -1,
           "dobás": {
             "rolls": [
-              10,
-              7
+              6,
+              13
             ],
-            "eredmény": 7
+            "eredmény": 6
           },
-          "ké": 20
+          "ké": 19
         },
         {
           "id": "b",
@@ -7732,23 +7777,23 @@
           "eh": -2,
           "dobás": {
             "rolls": [
-              18,
-              18,
-              3
+              19,
+              6,
+              12
             ],
-            "eredmény": 3
+            "eredmény": 6
           },
-          "ké": 22
+          "ké": 25
         }
       ],
       "sorrend": [
         {
           "id": "b",
-          "ké": 22
+          "ké": 25
         },
         {
           "id": "a",
-          "ké": 20
+          "ké": 19
         }
       ],
       "sor": [

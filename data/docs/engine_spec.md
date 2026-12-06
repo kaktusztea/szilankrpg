@@ -949,10 +949,14 @@ CÉ formula:
     Lásd §17.2 a részletekért.
     Csak "CÉ" célú módosítók, ahol feltétel ∈ aktívFeltételek (session.aktív_helyzetek → feltétel_kulcs).
 
-Virtuális fegyverek (nem a távfegyverek[] tömben, fortélyból származtatottak):
-  - "Alkalmatlan fegyver hajítása" fortély (spec_típus: "fegyver") → per spec_elem, "🔆 Nem dobásra" def,
-    SP = a fegyver elsődleges módjának SP-je - 5 (md/074)
-  - "Alkalmatlan tárgyak hajítása" fortély → "Alkalmi tárgy", "🔆 Nem dobásra" def (2.foknál Osztó=2)
+Virtuális fegyverek (nem a távfegyverek[] tömben; `getAlkalmatlanInfo`, index: a saját távfegyverek után):
+  - Alkalmatlan fegyver: az "Alkalmatlan fegyver hajítása" fortély elemei (spec_típus: "fegyver"), majd fortély nélkül is
+    a karakter minden közelharci fegyvere (felszerelésben) és a pajzsa; kimarad a saját hajítóprofilú (a távfegyverek közt
+    is szereplő: Tőr, Kő, Ramiera) és a nem sebző. "🔆 Nem dobásra" def, SP = a fegyver elsődleges módjának SP-je - 5 (md/074)
+  - "Alkalmi tárgy": mindig, "🔆 Nem dobásra" def; Osztó 1, az "Alkalmatlan tárgyak hajítása" 2. foka: 2
+  - Büntetés: `távharcSession` a CÉ- és a sebzésdobás gyűjtéséhez (Távharc fül, sim `lövés`) hozzáadja a megfelelő
+    hajítás-helyzetet (`hajítás_alkalmatlan_fegyverrel` / `hajítás_nem_dobásra_készített`; a másikat kiveszi). Nem
+    tárolódik, a közelharcra nem hat. A fortély `enyhít`-je a helyzet feltételén át mérsékel.
 
 CM szerkesztő: a Távharc fülön (szerkesztő módban), max = tsz × arányok.max_cm_perszint
 
@@ -1208,6 +1212,7 @@ note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A 
 - `csoport`: "távharc" (picker-ben külön szekció) vagy üres (közelharci)
 - `szűrő_harcmodorok`: string[] - ha nem üres, a taktika CÉ módosítója csak akkor érvényes, ha az aktív távfegyver Harcmodor mezője szerepel a listában. A picker-ben a taktika nem jelenik meg ha a feltétel nem teljesül.
 - `megkötések[].típus === 'távfegyver_kategória'` + `mód: 'szükséges'`: taktika disabled ha az aktív távfegyver Kategória mezője nem egyezik az értékkel.
+- `oldal`: "védő" - a célpont taktikája (Lövéskitérés). A dobó popupok pickere (`terület` megadva) nem mutatja, csak az Aktív fül.
 
 #### Státusz által kötelező taktika
 

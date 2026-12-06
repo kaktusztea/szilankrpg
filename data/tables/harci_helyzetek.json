@@ -371,7 +371,7 @@
     ],
     "id": "hajítás_alkalmatlan_fegyverrel",
     "csoport": "távharc",
-    "rejtett": false,
+    "rejtett": true,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
       "hajítás_nem_dobásra_készített"
@@ -406,7 +406,7 @@
     ],
     "id": "hajítás_nem_dobásra_készített",
     "csoport": "távharc",
-    "rejtett": false,
+    "rejtett": true,
     "tiltja_taktikákat": false,
     "kizár_helyzetek": [
       "hajítás_alkalmatlan_fegyverrel"
