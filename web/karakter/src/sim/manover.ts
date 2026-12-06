@@ -173,7 +173,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
     const mk = data.konstansok.manőver;
     const th = harcFejlécÉrtékek(data, t);
     const ch = harcFejlécÉrtékek(data, c);
-    const források = manőverEllenpróbaForrások(m.követelményDöntés, collectManőverEllenpróbaHatások(t.session, t, data, th.hc.feltételTeljesül));
+    const források = manőverEllenpróbaForrások(m.követelményDöntés, collectManőverEllenpróbaHatások(t.session, t, data, th.hc.feltételTeljesül), mk);
     const ehSzint = l.eh ?? clampEHSzint(netElőnySzint(források));
     const alap = th.hc.manőverAlap + manőverEllenpróbaMódosító(m.mp, getBelharcFok(t), m.szitMod.aktív, belharcos, mk) + (l.kézi ?? 0);
     const többlet = ellenpróbaTöbblet(def, m.fázisok, m.eredmények);
@@ -182,7 +182,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
       eredmény = 'nem';
       részlet = { alap, célszám, lehetetlen: true };
     } else {
-      const dobás = rollElőnyHátrányDie(ehSzint, 10, kocka);
+      const dobás = rollElőnyHátrányDie(ehSzint, mk.ellenpróba_kocka, kocka);
       eredmény = alap + dobás.eredmény >= célszám ? 'igen' : 'nem';
       részlet = { alap, ehSzint, ehForrások: források.map(h => `${h.forrás}: ${h.operátor} ${h.érték}`), dobás, összeg: alap + dobás.eredmény, célszám, ...(többlet ? { többlet } : {}) };
     }

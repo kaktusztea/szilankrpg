@@ -28,10 +28,6 @@ import {
 import { ManoverFejlecChip, ManoverFazisFejlec, ManoverKapszulak, EllenprobaParbaj } from './ManoverFazisReszek';
 import './dobas.css';
 
-/** Kockák: Végrehajtás = támadó dobás (k20), Ellenpróba = k10 (§066). */
-const VÉGREHAJTÁS_KOCKA = 20;
-const ELLENPRÓBA_KOCKA = 10;
-
 interface Props {
   manőver: ManőverDef;
   mód: Mód;
@@ -135,7 +131,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const követelményKudarc = követelményDöntés === 'erős';
   // Hátrány-2 az Ellenpróbán, ha a döntés "normál" (Normál hiány).
   // + the own E/H sources (státusz); summed with sign, clamp [-2,+2] (md/081).
-  const ellenpróbaForrások: DobásHatás[] = mód !== 'aktív' ? [] : manőverEllenpróbaForrások(követelményDöntés, ellenpróbaHatások);
+  const ellenpróbaForrások: DobásHatás[] = mód !== 'aktív' ? [] : manőverEllenpróbaForrások(követelményDöntés, ellenpróbaHatások, mk);
   const ellenpróbaSzint = netElőnySzint(ellenpróbaForrások);
 
   const fázisSikeresM = (i: number, e: FázisEredmény) => manőverFázisSikeres(fázisok[i], e, manőver);
@@ -286,7 +282,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
             </div>
           )}
           {téVégső != null && !vDobás && <KeziBonuszBtn kapszula bónusz={téKéziBónusz} onChange={setTéKéziBónusz} />}
-          {téVégső != null && <ManoverDobasSor alap={téVégső} alapLabel="TÉ" kocka={VÉGREHAJTÁS_KOCKA} szint={téSzint} dobás={vDobás} setDobás={setVDobás} />}
+          {téVégső != null && <ManoverDobasSor alap={téVégső} alapLabel="TÉ" kocka={mk.végrehajtás_kocka} szint={téSzint} dobás={vDobás} setDobás={setVDobás} />}
         </div>
       );
     } else {
@@ -318,14 +314,14 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
         <div className="manover-fazis-info">
           {nagySikerSor}
           {dobható && !eDobás && (
-            <EllenprobaParbaj alap={ellenpróbaAlap} kocka={ELLENPRÓBA_KOCKA} szint={ellenpróbaSzint} célszám={ellenpróbaNehézség} />
+            <EllenprobaParbaj alap={ellenpróbaAlap} kocka={mk.ellenpróba_kocka} szint={ellenpróbaSzint} célszám={ellenpróbaNehézség} />
           )}
           {dobható && !eDobás && ellenpróbaForrások.length > 0 && (
             <ForrasLista hatások={ellenpróbaForrások} szint={ellenpróbaSzint} alapSzint={ellenpróbaSzint} onVissza={() => {}} />
           )}
           {!eDobás && kapszulák}
           {dobható && (
-            <ManoverDobasSor alap={ellenpróbaAlap} alapLabel="Alap" kocka={ELLENPRÓBA_KOCKA} szint={ellenpróbaSzint}
+            <ManoverDobasSor alap={ellenpróbaAlap} alapLabel="Alap" kocka={mk.ellenpróba_kocka} szint={ellenpróbaSzint}
               dobás={eDobás} setDobás={onEDobás}
               cél={<><strong className="manover-celszam-ertek">{ellenpróbaNehézség}</strong> + ellen MA</>} />
           )}
@@ -342,7 +338,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
         <div className="manover-ep-vs-row">
           <span className="manover-ep-side">Célszám: <strong className="manover-celszam-ertek">{célszám}</strong></span>
         </div>
-        <div className="manover-fazis-desc">Ellenfél dob: MA + k{ELLENPRÓBA_KOCKA} ≥ célszám</div>
+        <div className="manover-fazis-desc">Ellenfél dob: MA + k{mk.ellenpróba_kocka} ≥ célszám</div>
       </div>
     );
   }

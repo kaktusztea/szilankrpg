@@ -200,6 +200,9 @@
     "max_mp_védő": 2,
     "belharc_fok_szorzó": 2,
     "végrehajtás_TÉ_standard": 5,
+    "végrehajtás_kocka": 20,
+    "ellenpróba_kocka": 10,
+    "ellenpróba_normál_hiány_eh": -2,
     "sentinel_nem_kísérelhető": 99,
     "sentinel_immunis": -99,
     "globális_módosítók": [

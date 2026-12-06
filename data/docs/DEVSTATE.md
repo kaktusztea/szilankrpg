@@ -17,7 +17,7 @@
 
 A backlog a wikiben él (2026-12-06 óta), itt csak a mutatók vannak:
 
-- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: Tőr, páncélszúró; Manőverek és Státuszok (állapottal); Hajítás fortély nélkül; Pajzsrongáló / Pajzsbénító; Vakharc KM-kérdés; Szituációk gépi próbái; kockadobás a popupokban; Csapatharc-validálás (sim); Agentic teszt (sim_agent_manual bővítése); Manőver popup konstansai.
+- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: Tőr, páncélszúró; Manőverek és Státuszok (állapottal); Hajítás fortély nélkül; Pajzsrongáló / Pajzsbénító; Szituációk gépi próbái; kockadobás a popupokban; Csapatharc-validálás (sim); Agentic teszt (sim_agent_manual bővítése).
 - [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER) - ráér: Harc alakzatban (§28), Méreggenerátor (§39), Harcszimulátor fejlesztése (Harci láz, csatamágia), Ellenfél statblokk nézet, Fegyverek `raw` → `final` és custom fegyver.
 - [feature.teszt](https://github.com/kaktusztea/szilankrpg/wiki/feature.teszt) - tesztek, hangolások: Hangolás: Fegyver értékek (a 12 paraméter-javaslattal).
 
@@ -30,7 +30,7 @@ Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `en
 (a popupok is azt hívják). Döntéshozó: a teszter AI (`step` / `auto` + `kulso`, MCP: `.mcp.json` → `sim-mcp-start.mjs`)
 vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Teszter-futások naplói repón kívül.
 
-Nyitott tételek: wiki [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT#headless-sim) (motor-hiányok, Vakharc KM-kérdés, szituációk, kockadobás a popupokban, csapatharc-validálás, agentic teszt), [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER#harcszimulátor-fejlesztése) (Harci láz, csatamágia).
+Nyitott tételek: wiki [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT#headless-sim) (motor-hiányok, szituációk, kockadobás a popupokban, csapatharc-validálás, agentic teszt), [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER#harcszimulátor-fejlesztése) (Harci láz, csatamágia).
 
 ---
 ## Fontos adatmodell összefoglaló

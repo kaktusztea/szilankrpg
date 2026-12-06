@@ -310,7 +310,14 @@
   {
     "név": "Földön fekve",
     "infó": "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik.",
-    "megjegyzések": [],
+    "megjegyzések": [
+      {
+        "text": "Okozza: Földrevitel, Lábkirántás szálfegyverrel, Pajzzsal felöklelés, Átdobás, Gáncsolás, Lóhátról lerántás manőver."
+      },
+      {
+        "text": "Megszűnteti: Felállás földről manőver."
+      }
+    ],
     "hatások": [
       {
         "mód": "hátrány",

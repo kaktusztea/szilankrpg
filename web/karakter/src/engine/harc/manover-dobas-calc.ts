@@ -594,14 +594,11 @@ export function rontottVFázis(
   return i >= 0 && eredmények[i] === 'nem';
 }
 
-/** Normál requirement missing: Hátrány-2 on the Ellenpróba (md/066_04). */
-const ELLENPRÓBA_NORMÁL_HIÁNY_EH = -2;
-
 /** The applier's Ellenpróba E/H sources: Normál requirement miss + the own `manőver_ellenpróba` sources (popup + sim). */
-export function manőverEllenpróbaForrások(döntés: KövetelményDöntés, hatások: DobásHatás[]): DobásHatás[] {
+export function manőverEllenpróbaForrások(döntés: KövetelményDöntés, hatások: DobásHatás[], mk: GameData['konstansok']['manőver']): DobásHatás[] {
   return [
     ...(döntés === 'normál'
-      ? [{ forrás: 'Követelmény hiány (Normál)', cél: 'manőver_ellenpróba' as const, operátor: 'hátrány' as const, érték: ELLENPRÓBA_NORMÁL_HIÁNY_EH }]
+      ? [{ forrás: 'Követelmény hiány (Normál)', cél: 'manőver_ellenpróba' as const, operátor: 'hátrány' as const, érték: mk.ellenpróba_normál_hiány_eh }]
       : []),
     ...hatások,
   ];
