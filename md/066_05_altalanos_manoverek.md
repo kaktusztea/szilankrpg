@@ -469,6 +469,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
     - `-2`: `70%`
     - `-3`: `80%`
     - `-4`: `90%`
+    - `-99`: `100%` - nincs fedetlen terület
   - Fegyver:
     - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
     - `0`: Egykezes kardvívó fegyver / Puszta kéz
@@ -499,6 +500,8 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
   - Célpont páncél lefedettség `100%` alatti
   - Szúró/ostor fegyver használata
 - Helyzetfüggő módosítók:
+  - Célpont páncél lefedettsége ([Védett terület](069_04_vedett_terulet.md#védett-terület)):
+    - `-99`: `100%` - nincs fedetlen terület
   - Célpont:
     - `0`: érme méretű pont
     - `-2`: szem (Szemkiszúrás)
