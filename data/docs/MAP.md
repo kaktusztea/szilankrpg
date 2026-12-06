@@ -413,7 +413,7 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 |------|----------|-------------|
 | `AGENTS.md` | AI irányelvek, build, konvenciók | Mindig (rövid) |
 | `MAP.md` | Kódtérkép (ez a fájl) | Navigációhoz |
-| `DEVSTATE.md` | Backlog, TODO, állapot | Státusz áttekintéshez |
+| `DEVSTATE.md` | Állapot, adatmodell összefoglaló; backlog-mutatók (a backlog: wiki NEXT / LATER / feature.teszt) | Státusz áttekintéshez |
 | `engine_spec.md` | Kalkulációs formulák (§1-§44) | Engine logika módosításkor |
 | `gui_spec.md` | UI viselkedés, screen-ek, stílusok | UI módosításkor |
 | `sim_spec.md` | Headless sim interfész: forgatókönyv, lépések, napló, CLI, golden naplók | Headless teszt, teszter AI futtatás, sim bővítés |

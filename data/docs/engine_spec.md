@@ -1135,14 +1135,17 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
   - `helyzetfüggő_módosítók` → az Ellenpróba **dobásához** (`dobásÉrték = Manőver Alap + MP + belharc + szitModÖsszeg`), a Célszám fix (`nehézség`). A táblák `mód_oldal` mezője (default `aktív`) dönti el, melyik dobó-oldalhoz tartoznak: **aktív** módban az aktív-oldali táblák + a GLOBÁLIS módosítók (`konstansok.manőver.globális_módosítók`: Újrapróbálkozás) + nem-belharcos manővernél a KM körülmény-módosító (`manőver.nem_belharcos_módosítók`; belharcosnál a manőverenkénti "Belharc körülmények (KM)" tábla váltja ki - md/066_04), **passzív** módban a `mód_oldal: passzív` táblák (pl. fegyver-extrák, amelyek a fegyver birtokosát - a passzív félt - érintik: Lefegyverezés ellene könnyebb/nehezebb, Fegyvertörés-immunis). Passzív módban a módosító-gomb is látszik, és az összeg az ellenfél **célszámához** adódik (`célszám = Manőver Alap + nehézség + MP + belharc + szitModÖsszeg`; pozitív = a passzív félnek kedvez, mint a költött MP). A fegyver-extra sorok (`feltétel: fegyver_extra:<id>`) auto-bekapcsolnak, ha az extrát az aktív fegyver VAGY a használt pajzs (pajzs toggle / fegyver+pajzs fogás / pajzs mint fegyver) hordozza; a sor felirata ilyenkor a hordozó nevét is mutatja (`extraHordozóNév`). A manőverenkénti fegyver-extra tábla kategória-neve egységesen `Fegyver`. A képzettségpróba `calcSzitModÖsszeg`-ét használja üres enyhítés-listával. Szín-konvenció EGYSÉGES a képzettségpróbával: pozitív (könnyebb, nagyobb dobás) = zöld, negatív (nehezebb) = piros. (Korábban célszám-oldali volt fordított színnel; 2026-10 átállás a dobó-oldalra, l. refactorlog/2026-10-10.md + md/066_04.) Két KÜLÖNLEGES sentinel (nem dobásmódosító, nem adódik az összeghez):
     - `99` (`konstansok.yaml` → `manőver.sentinel_nem_kísérelhető`): „letilt" jelző - a Manőver az adott körülmények közt nem kísérelhető meg (aktív E fázis: a dobás-sor + a siker-gomb eltűnik).
     - `-99` (`manőver.sentinel_immunis`): passzív-oldali „immunis" jelző - a fegyver a manőverre immunis (Fegyvertörés-immunis) → a passzív félnek automatikus SIKER (passzív E fázis: a dobás-sor + a manőver-siker gomb eltűnik). Mindkettőt a `szitModSentinelLehetetlen` pure fn detektálja (a sentinel-érték paraméter). A passzív extra_ref sorokat a generátor (`aktiv_ful.py`) oldja fel az `extrak.yaml`-ból; a tábla `mód_oldal`-jának egyeznie kell az extra `állapot`-ával (különben build hiba), `letilt` módú hatásnál az érték a `-99` sentinel.
+    - Sor-feltételek (`feltétel`, `szitFeltételTeljesül` / `szitModKezdőÁllapot`): teljesülésekor a sor automatikusan bekapcsol (kézzel felülírható; sim: a `szituációs` mező). Előtagok: `fegyver_extra:<id>`, `taktika:` / `harci_helyzet:` / `fegyverfogás:<id>`, `fegyver_kategória:<kat>`, `fegyver_sebzésjelleg:<jelleg>` (az aktív fegyver elsődleges módja), `képzettség_szint:<képzKulcs>:<min>-<max>` (zárt sáv, pl. Felállás földről: Akrobatika / 3), `cél_páncél_lefedettség:<min>-<max>` (a célpont páncél lefedettsége %; csak a sim adja át (`célLefedettség`), a webapp nem ismeri az ellenfelet → kézi; pl. Precíz támadás: 50% ... 90% sorok, 100% = `99` nem kísérelhető meg). Ismeretlen előtag → nem kapcsol be. Build-gate: a `képzettség_szint` létező képzettségre, a `cél_páncél_lefedettség` 0..100 közti, min ≤ max sávra.
   - `végrehajtás_té_módosító` → a Végrehajtás fázis TÉ értékébe (`aktívTÉ + módosító`). Default 5 (`konstansok.yaml → manőver.végrehajtás_TÉ_standard`); `0` = nincs bónusz (Ellenfél elfogása, Precíz támadás (mindkettő), Csonkolás - a TÉ chip popupja külön jelzi). A Manőver popup fejléc-chipje a TÉ-t bontva mutatja: `TÉ: <nyers> (+<módosító>)`, hogy ne tűnjön ellentmondásosnak a Végrehajtás-fázis `aktívTÉ + módosító` értékével.
   - `követelmények` → a Manőver dobás popup **0. lépése** (a M/V/E fázisok előtt, CSAK aktív módban). Szabály: `md/066_04` „Manőver-követelmények: Normál és Erős" (a Képzettség-kiterjesztés mintája). Az elem nélküli `harcmodor` képzettség-követelmény az aktuálisan HASZNÁLT harcmodorra vonatkozik: az aktív (jobb kéz) fegyver kategóriájához tartozó harcmodor szintje (`AktívFegyverInfo.harcmodorSzint`); aktív fegyver nélkül manuális (KM dönt).
   - `megakasztás_túldobás` (opcionális, pl. Belharcba kerülés: `4`, md/066_06 „Nagy siker"): a találó Megakasztás NEM zárja le a manővert (`manőverFázisSikeres` M-ág), az Ellenpróba dönt, de a célszáma `+többlet` (`ellenpróbaTöbblet`: csak ha az M talált; aktív: párbaj-sor / auto-kudarc határ / lezárt érték, passzív: a kiírt Célszám). A lezárt M fejléce ilyenkor is kudarc-ikon.
   - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`maxKölthető = 0`). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
     - Erősség: 🟨 `normál` (hiány → Ellenpróba `Hátrány-2`, nem halmozódik; a saját státusz E/H-ja a `manőver_ellenpróba` célra - pl. Eszmélet: Bódultság `-1`, Kábultság `-2` - előjelesen hozzáadódik, clamp `[-2,+2]`, `collectManőverEllenpróbaHatások`) · 🟥 `erős` (hiány → auto-kudarc, nem dobható; dominál a Normál felett).
-    - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi harci helyzet (`típus: harci_helyzet`, `kire: ki|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
+    - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi fegyver (aktív (jobb kéz) fegyver kell, nélküle manuális: `típus: fegyver_kategória` - `érték` a kategória; `típus: fegyver_sebzéstípus` - `érték` V/S/Z, a jelleg kezdőbetűje, alap az elsődleges mód, `bármely_mód: true` = a fegyver bármelyik módja) · gépi VAGY (`típus: vagy`, `feltételek`: legalább 2 gépi al-feltétel erősség nélkül - bármelyik teljesül → teljesül, mind hamis → hiány, különben manuális; a felirat `leírás` vagy az al-feltételek ` VAGY `-gyal; pl. Precíz támadás - pontra: Szúró mód VAGY ostorharc) · gépi harci helyzet (`típus: harci_helyzet`, `kire: ki|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
     - Erős `harci_helyzet` hiány (`helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
+    - Használt fegyvermód (csak sim, `fegyverMódHiány`): a V lépés (V nélkül a sebző E lépés) választott `mód`-jának is teljesítenie kell az Erős fegyver-követelményeket (a mód `jelleg`-ével, mint egyetlen mód) - különben SimHiba. Pl. Precíz támadás - pontra lovagi karddal csak a szúró móddal. A webapp nem tudja, melyik móddal dobsz: ott csak a fegyver dönt.
     - 0. lépés UI: minden követelmény listázva (gépieknél ✓/✗ auto-eredmény), 3 gomb: „Teljesül mind" (tiltva, ha gépi Normál hiány), „Normál hiány" (→ Hátrány-2), „Erős hiány" (→ auto-kudarc). Gépi Erős hiány → azonnali auto-kudarc, döntés nem választható.
+  - `gépi_hatás` (sikeres manőver gépi következménye; `{típus, kire: ki|cél, érték?, seb_típus?, sfé?}`, build-validált): `helyzet_be` / `helyzet_ki` (`érték` = harci helyzet neve), `seb` (`érték` ÉP + `seb_típus` S/V/Z/FP), `sebzés` (fegyveres sebzés, mint találatnál; `sfé: false` = a célpont SFÉ-je nem érvényesül, `érték` = + ÉP bónusz az SFÉ után - Precíz támadás: mindkettő `sfé: false`, pontra `érték: 5`), `támadás_vesztés` (a cél következő támadása elvész), `halál`. A webapp ebből csak a SAJÁT oldal harci helyzet változását alkalmazza, gombbal (`gépiHelyzetVáltozás`; aktív = `kire: ki`, passzív = `kire: cél`); minden mást (sebzés, seb, támadás-vesztés, halál) a játékos / KM visz fel a hatás-szöveg alapján. A sim mindet alkalmazza (§44.2).
 Taktikák Hatás pool: módosítók zölddel + ✔ jel a végén (beszámított jelzés).
 
 ### 21.1 Harci Taktikák
@@ -1252,7 +1255,7 @@ Implementáció:
 Harci helyzetek speciális Státuszok, amelyek Hatásokat okoznak (080_hatasok_es_statuszok.md).
 Feltétel kulcs: `harci_helyzet:id`. Az Aktív fülön kiválaszthatók (picker overlay, csoportosítva).
 
-Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (40 helyzet)
+Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (44 helyzet)
 Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, lekerül[], kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], fegyver_override (opcionális)
 
 Picker csoportok (csoport mező): "pozitív" (zöld `#4caf50`), "semleges" (narancs `#ff9800`), "negatív" (piros `#f44336`), "távharc"
@@ -1357,7 +1360,7 @@ Data layer mezők:
 
 ### 21.4 Manőverek
 
-Egy körben max 1 aktív manőver. MP költséggel hajtható végre. Nehézség [2;12].
+Egy körben max 1 aktív manőver. MP költséggel hajtható végre. Nehézség [4;12] (lovas manővernél 0 is: Hátas táncoltatása).
 Fázisok: M=Megakasztás, V=Végrehajtás, E=Ellenpróba.
 
 #### Általános manőverek (066_05)
@@ -1378,7 +1381,7 @@ Fázisok: M=Megakasztás, V=Végrehajtás, E=Ellenpróba.
 | Lánccsapda | lánccsapda | 9 | V,E |
 | Lánccsapdából szabadítás | lánccsapdából_szabadítás | 7 | E |
 | Lefegyverzés | lefegyverzés | 10 | V,E |
-| Leütés hátulról | leütés_hátulról | 6 | V,E |
+| Leütés hátulról | leütés_hátulról | 6 | E |
 | Mesterjel | mesterjel | 10 | V,E |
 | Mögékerülés | mögékerülés | 8 | E |
 | Pajzzsal felöklelés | pajzzsal_felöklelés | 7 | V,E |
@@ -1389,6 +1392,8 @@ Fázisok: M=Megakasztás, V=Végrehajtás, E=Ellenpróba.
 | Rávetődés hátulról - egyszerűen | rávetődés_hátulról_egyszerűen | 6 | V,E |
 | Távoltartás | távoltartás | 5 | M,E |
 | Terelés | terelés | 8 | E |
+| Véreztetés (1) | véreztetés_1 | 10 | V,E |
+| Véreztetés (2) | véreztetés_2 | 12 | V,E |
 
 #### Belharcos manőverek (066_06)
 
@@ -3344,7 +3349,7 @@ Követelmény (nem hatás): min_fegyverméret 3 - a fortély `követelmények` t
 ```
 
 Implementáció:
-- A Fegyverelőny/Fegyverhátrány rejtett helyzetek; a Fegyverviszonyt a játékos a VÉ csökkentés popupban választja (ve-csokkentes-calc.ts), az effektív fegyverhosszt a webapp nem veti össze automatikusan az ellenféllel
+- A Fegyverelőny / Fegyverhátrány látható harci helyzet (csoport `fegyverviszony`, Fegyverazonosság = egyik sincs), a sessionben tárolódik: a játékos a Harc fül "Fegyverviszony" gombjával vagy a harci helyzet választó "Fegyverviszony" csoportjával állítja (`sessionFegyverviszony`, `fegyverviszonyBeállít` - `helyzet-helpers.ts`); a VÉ csökkentés popup ezt jelöli ki előre, de bármelyik választható. Az effektív fegyverhosszt a webapp nem veti össze automatikusan az ellenféllel (a sim a párból számolja: `párFegyverviszony`)
 - A +2 kategória bónusz a Harc fül "Fh" oszlopában (HarcFegyverTable, `ph-bonus` szín) és a Részletes értékekben (HarcReszletek) jelenik meg
 - Data-driven: fortély yaml `fegyverhossz` cél módosító (flat, feltétel: `harci_helyzet:X`), a calcFortelyMods generikusan gyűjti `fortelyMods['fegyverhossz']`-ba
 - Min fegyverhossz: fortély yaml `min_fegyverméret` követelmény (a `követelmények` tömbben), AktivScreen figyelmeztetésként jeleníti meg (piros `⚠`) a harci helyzet info sávban ha aktív fegyver nem éri el (warning-only, nem blokkol)
@@ -4459,7 +4464,7 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
   `forrás_korlát` struktúra - YAGNI; második ilyen esetnél általánosítandó). A taktika-feltételes fortély-módosító
   a fortély-csoportba tartozik, a plafonon kívül.
 - **Prefix-vokabulár**: a `konstansok.yaml → feltétel_prefixek` tartalmazza a `fortély`, `képzettség`,
-  `manőver_állapot`, `ellenfél_fegyver_sebzésjelleg`, `fegyver_sebzésjelleg` prefixeket is. A `fegyver_sebzésjelleg:<jelleg>`
+  `manőver_állapot`, `ellenfél_fegyver_sebzésjelleg`, `fegyver_sebzésjelleg`, `képzettség_szint`, `cél_páncél_lefedettség` prefixeket is (az utóbbi kettő csak manőver helyzetfüggő sor, §21.4). A `fegyver_sebzésjelleg:<jelleg>`
   a SAJÁT aktív fegyver elsődleges módjának `jelleg`-ét nézi (`szitFeltételTeljesül`, manőver helyzetfüggő módosító
   auto-választás, pl. Véreztetés; másodlagos módnál kézi átkattintás).
 - **Backward-compat**: nincs; a régi localStorage invalidálható.
@@ -4543,6 +4548,9 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
    `kudarc_státusz` (Eszmélet (3) Ájulás).
 7. Harcképtelenné vált cél: fortély `bónusz_támadás` (Kaszabolás: max db / kör) soron kívüli támadás; több-támadás levonás
    (`-3`) akkor is, ha a támadónak 1 támadása van.
+8. Sebző manőver (`gépi_hatás` `sebzés`, Precíz támadás) sikeres Ellenpróba után: ugyanez a találat-ág, Támadó dobás nélkül. A
+   túldobás és a k20 Előny a Végrehajtás dobásából jön (a mód is a V-é); V nélkül (Orvtámadás: csak E) és harcképtelen célnál
+   egyik sincs. `sfé: false` → `végső = MAX(0, SP) + érték` (az `érték` ÉP bónusz az SFÉ után, eredmény: `épBónusz`). Sikertelen E: nincs sebzés.
 
 ### 44.3 Kör (md/063_01, md/064_02_01)
 
@@ -4575,5 +4583,5 @@ regeneráció a fortéllyal; a zónák (szörny 4.) a KM-re (kézi `beállít` /
 Öngyilkos roham „1x / küzdelem” (`per_küzdelem` megkötés): a sim kezdeményezéskor számolja és érvényesíti (a webappban - nincs
 „küzdelem” fogalom - informatív marad). „Lövész nyúl a fegyveréért” (md/150): a sim `kezdeményezés` `fegyverért` mezője.
 
-Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), vérzés ütemezése
+Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), csatamágia (md/076), vérzés ütemezése
 (KM; kézi `seb` lépéssel).

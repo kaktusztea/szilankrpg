@@ -356,6 +356,37 @@ A protokoll soronként egy JSON:
 - Ugyanez a forgatókönyv más `seed`-del más kockákat ad - egy stratégia értékeléséhez több seeden futtass.
 - `--tiszta` (`auto`, `monte`): a harcosok seb, helyzet, taktika, státusz nélkül indulnak (a mentett állapot nem számít).
 
+### 6.5 Helyzetértékelés döntés előtt
+
+Mielőtt taktikát, fegyvert, manővert vagy célpontot választasz, mérd fel a helyzetet. Hol találod a simben:
+
+| Szempont | Forrás |
+|---|---|
+| Környezet, hasznosítható tereptárgyak | A terep a te (KM) fordításod: 12.2 táblázat. A már élő helyzetek: `jelenet` `helyzetek`. |
+| Ellenfél páncélja | `páncélosztály`, `SFÉ`, `átütés` (a sajátod). Melyik sebzésjelleg jó ellene: `data/tables/sebzesjelleg_pancel_matrix.json`. Lefedettség (Precíz támadás): 50% + sisak 10% + végtagvédettség × 10%, a páncél adatai az `allapot --harcos <id>`-ben. |
+| Ellenfelek száma, túlerő | `harcosok` oldalanként (`oldal`, `harcképtelen`), `közrefogva` / `támadói`. |
+| Ellenfelek fegyverei | `fegyver`, `fegyverhossz`, `támadások`, `SP`, `sebzésjelleg`. Ismert bónuszok, hátrányok: `data/tables/fegyverek_v2.json` (távfegyver: `tavfegyverek_v2.json`). |
+| Saját képzettségek, fortélyok | `manőverek` (csak a nem tiltottak, `követelmény`-nyel), a teljes karakter: `allapot --harcos <id>`. |
+| Bajtársak | A saját oldal `ÉP`-je, `státuszok`-a, `haldoklik` / `stabilizált`, és hogy kit támadnak. |
+
+### 6.6 Taktikai repertoár
+
+A felmérés alapján próbálj:
+
+- **Előnyös harci helyzetet kialakítani**: manőverrel (Mögékerülés, földrevitel, Belharcba kerülés rövid fegyverrel hosszú
+  ellen) vagy a terep kihasználásával (magaslat, fedezék, szűk hely a hosszú fegyveresnek; 12.2). Kerüld azt, ami neked rossz
+  (pl. Közrefogás túlerő ellen: hátrálj szűk helyre).
+- **Harci taktikát az állapothoz választani**: jó ÉP-nél és gyenge védelmű ellenfélnél támadó, rossz ÉP-nél védő taktika;
+  a `kör` kérdésnél állítod (`session.aktív_taktikák`).
+- **Megfelelő fegyvert választani**: a sebzésjelleg az ellenfél páncéljához (zúzó lemez ellen, szúró a fedetlen pontra),
+  a hossz a helyhez és az ellenfél fegyveréhez. Váltás: `beállít` `session.aktív_fegyver_index` / `fegyverfogás`.
+- **Csapat szinten heterogén kombókat kialakítani** az aktuális ellenfelek ellen, pl.:
+  - az egyik földre viszi a célt, a másik a földön fekvőt támadja;
+  - ketten egy célra: Közrefogás (a sim 2+ közelharci támadónál magától alkalmazza);
+  - pajzsos / védő taktikás elöl tartja a legerősebb ellenfelet, a többiek a gyengébbeket gyorsan kiiktatják;
+  - távharcos a közelharc mögül a sebesült vagy a páncéltalan célra lő.
+- **Célpontot okosan választani**: a fókuszált tűz gyorsabban csökkenti az ellenfél támadásszámát, mint a szétszórt.
+
 ---
 
 ## 7. A beépített `taktikai_ai` (az ellenfeled)
@@ -514,7 +545,7 @@ megfelelő paramétert.
 |---|---|
 | 0 - merev | Ugyanazzal a felszereléssel, taktikával harcol bárhol (a beépített `taktikai_ai` szintje). |
 | 1 - kézenfekvő | Felismeri a nyilvánvaló váltást: fegyvercsere az ellenfél páncéljához / a hely szűkösségéhez, Védő taktika rossz ÉP-nél, páncél levétele víz mellett. |
-| 2 - leleményes | Aktívan kihasználja a terepet: magaslatot, fedezéket keres, lest állít, szűk helyre csalja a hosszú fegyverest, manővert a helyzethez választ, időben menekül. |
+| 2 - leleményes | Aktívan kihasználja a terepet: magaslatot, fedezéket keres, lest állít, szűk helyre csalja a hosszú fegyverest, manővert a helyzethez választ, időben menekül. Végigmegy a 6.5 felmérésén és a 6.6 repertoárján. |
 
 Ugyanazt a felállást mindkét oldalon több szinttel érdemes futtatni: a győzelmi arány változása mutatja, mennyit ér az adott
 paraméter az adott terepen.
@@ -559,4 +590,21 @@ Sikeres kibontakozás és futás után a menekülő harcost a következő körö
 - **Kocsma-verekedés**: `Közönség előtt`, rögtönzött fegyverek, `Hajítás nem dobásra készített tárgyakkal`.
 - **Hajófedélzet viharban**: `Csúszós talaj`, `Elvesztett egyensúly`, vízbe esés.
 - **Romos templom**: oszlopok mögötti fedezék (`Takarásban harcolás`), íjászok a karzaton (`Magasabbról`).
+- **Városi kaland**: piac, sikátor, háztetők, őrjárat; `Közönség előtt`, `Beszorítva`, `eses_magasbol`, rögtönzött fegyverek, menekülés tömegben.
+- **Dungeon crawling**: folyosó, ajtónyílás, sötét terem, csapda; `Blokkolt`, `Vakharc - sötétben`, egyszerre kevés ellenfél, rövid fegyver előnye.
+
+### 12.7 Agent-csapat: KM + 4 JK
+
+Teljes játék-szerű teszthez több agent játszik egy `auto` futásban:
+
+- **KM-agent**: felállítja a terepet és a felállást (forgatókönyv, 12.2 fordítás), eldönti a narratív feltételeket
+  (`követelmény`, helyzetek, szituáció-ágak), és irányítja az ellenfeleket (`kulso`), vagy a beépített AI-ra hagyja őket.
+- **JK-agentek** (pl. 4): harcosonként egy, mind `kulso` (`--strategia a=kulso,b=kulso,...`). Mindegyik a 6.5 / 6.6 szerint
+  dönt, és egyeztet a bajtársaival (kombók, célpont).
+- **Koordinátor**: egyetlen sim-folyamat van, a kérdéseket a `kérdés.ki` alapján osztja a megfelelő agentnek, és a választ
+  visszaírja a stdin-re.
+- **Felállás**: 1:1 (egy JK egy ellen) és két csapat harca.
+- **Színterek**: mindegyik csapat-összeállításnak más színtér kedvez (pl. városi kaland, dungeon crawling, nyílt terep; 12.6).
+  Ugyanazt a csapatot több színtéren futtasd, és jegyezd fel, hol erős és hol gyenge.
+
 

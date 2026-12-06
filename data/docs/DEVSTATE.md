@@ -2,156 +2,35 @@
 
 > Konvenciók, build, irányelvek → **AGENTS.md**
 > Kódtérkép, fájl-felelősségek → **MAP.md**
-> Engine formulák → **engine_spec.md** (§1-§43)
+> Engine formulák → **engine_spec.md** (§1-§44)
 > UI viselkedés → **gui_spec.md**
 
 ## Tartalom
 
-- [Nyitott tételek (áttekintés)](#nyitott-tételek-áttekintés)
-- [Fegyverek: hangolás és utómunka](#fegyverek-hangolás-és-utómunka-) 🚧
-- [Headless sim](#headless-sim-) 🚧
-- [Good to have](#good-to-have-) 💡
+- [Nyitott tételek (wiki backlog)](#nyitott-tételek-wiki-backlog)
+- [Headless sim](#headless-sim)
 - [Fontos adatmodell összefoglaló](#fontos-adatmodell-összefoglaló)
 - [Szabálykönyv (md/) konvenciók, tanulságok](#szabálykönyv-md-konvenciók-tanulságok)
 
 ---
-## Nyitott tételek (áttekintés)
+## Nyitott tételek (wiki backlog)
 
-- **Fegyverek: hangolás és utómunka** - paraméter-hangolási javaslat (jóváhagyásra vár), `raw`→`final`, custom fegyver
-- **Headless sim** - F1-F4 kész (próbák, közelharc, szituációk, manőver, távharc, AI / külső irányító, Monte Carlo, heterogén csapatok, MCP szerver); hátra: nem modellezett harci szabályok, szituáció-maradék, csapat-maradék
-- **Good to have** 💡 - Harc alakzatban (§28), Méreggenerátor (§39), Manőver popup konstansok → `konstansok.yaml`, ellenfél statblokk nézet (nem sürgős)
+A backlog a wikiben él (2026-12-06 óta), itt csak a mutatók vannak:
 
----
-## Fegyverek: hangolás és utómunka 🚧
+- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: Tőr, páncélszúró; Manőverek és Státuszok (állapottal); Hajítás fortély nélkül; Pajzsrongáló / Pajzsbénító; Vakharc KM-kérdés; Szituációk gépi próbái; kockadobás a popupokban; Csapatharc-validálás (sim); Agentic teszt (sim_agent_manual bővítése); Manőver popup konstansai.
+- [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER) - ráér: Harc alakzatban (§28), Méreggenerátor (§39), Harcszimulátor fejlesztése (Harci láz, csatamágia), Ellenfél statblokk nézet, Fegyverek `raw` → `final` és custom fegyver.
+- [feature.teszt](https://github.com/kaktusztea/szilankrpg/wiki/feature.teszt) - tesztek, hangolások: Hangolás: Fegyver értékek (a 12 paraméter-javaslattal).
 
-Utómunka (a v2 bevezetés lezárult):
-- [ ] Balansz `raw` → `final`: mind a 67 fegyver `state: raw` (a `fegyverek.yaml` `state` mezője a mérőszám). Eszközök: `code/fegyvergenerator/` szimulátor + taktikai AI, l. wiki `STUDY.fegyvergenerator_harcszimulacio`.
-- [ ] Custom (egyedi, generált) fegyver a karakterben: `fegyverek[].custom` séma-mező + build-time vagy runtime kiértékelés (nyitott döntés) - wiki `STUDY.fegyvergenerator_v2` 4a.
-
-### Bemenő paraméterek hangolása (javaslat, jóváhagyásra vár)
-
-Forrás: `data/sources/fegyverek/fegyverek.yaml` (WORK paraméterek). Szempontok: középkori fegyverismeret + más fantasy RPG-k konvenciói, a Szilánk Fegyvergenerátor modelljén belül (`code/fegyvergenerator/modell.py` `modok()`), a Fegyver extrák (`extrak.yaml`) és a Felszerelés pont (`max(hossz-pont, súly-pont)`, `md/010_03_06`) figyelembevételével.
-
-Az értékek Erő=0 bázisértékek, a generátorral kiszámolva (előtte → utána).
-
-#### A) Ellentmondások (javítás javasolt)
-
-1. **Szigony, egykezes: `hossz` 5 → 3.** A neve egykezes, de a hossz 5 másfélkezes forgatást ad (+ fölösleges "1 kézzel" mód).
-```
-előtte  másfélkezes  TÉ5 VÉ5 SP+8 Seb7 (+ 1 kézzel)
-utána   egykezes     TÉ3 VÉ3 SP+7 Seb7
-```
-2. **Csatabárd, kétkezes: `hossz` 5 → 7, `akadály` 2 → 1.** Most másfélkezes, "1 kézzel" móddal. A dán bárd / bárdis 1,5 m fölötti, kétkezes kategória (a hossz 7 a Beszorítható extrát is hozza).
-```
-előtte  másfélkezes  TÉ5 VÉ5 SP+7 Át2 Seb10 (+ 1 kézzel)
-utána   kétkezes     TÉ7 VÉ7 SP+8 Át2 Seb11
-```
-3. **Harci kalapács: ma azonos a Buzogány, kétkezes-sel.** A harci kalapácsnak (bec de corbin, lucerni kalapács) tüskés hátoldala is van: második aktor `lándzsahegy-rövid-keskeny`, `akadály` 2 → 1.
-```
-utána  zúzó   TÉ7 VÉ5 SP+9 Át0 Seb10  (elsődleges, változatlan)
-       szúró  TÉ7 VÉ7 SP+7 Át4 Seb10  (másodlagos, páncéltörő)
-```
-4. **Tőr, páncélszúró: Átütés 0.** A rondel / misericorde a páncél réseinek áttörésére készült: aktor `pengehegy-tőr` → `pengehegy-kard`. Opcionálisan + `pontos` extra (Precíz támadás). md/068_02 "rések közt beszúr": nyitott, a 100%-os lefedettség réseire ma nincs szabály (md/069_04).
-```
-előtte  TÉ3 VÉ3 SP+4 Át0  →  utána  TÉ3 VÉ3 SP+5 Át1
-```
-5. **Akadály egységesítése.** A hossz 7 körül vegyesen 1 és 2 szerepel. A 2 ("csak szekéren szállítható") az alabárdra / pikára illik, a kétkezes kardot vállon hordták: Kard, kétkezes 2 → 1 (Csatabárd, kétkezes és Harci kalapács: fent). Alabárd, Pika marad 2.
-
-#### B) Realisztikusabbá tétel
-
-6. **Csatacsákány: `súly` nehéz, `akadály` 1 → 0, második aktor `buzogányfej-tompa`.** Az egykezes harci csákány nehéz fejű, jellemzően kalapácshátú; az akadály 1 a schema szerint a lándzsa jellegűeké.
-```
-utána  szúró  TÉ3 VÉ3 SP+5 Át4 Seb8  (elsődleges)
-       zúzó   TÉ3 VÉ1 SP+6 Át0 Seb8
-       Felsz. 0→1, Erő-követelmény 2
-```
-7. **Buzogány, láncos: `súly` átlagos → nehéz.** Ugyanaz a buzogányfej láncon - nem lehet könnyebb az egykezes (nehéz) buzogánynál.
-```
-előtte  SP+6 Seb8, Felsz. 0  →  utána  SP+7 Seb9, Felsz. 1, Erő-köv. 2
-```
-8. **Kard, rapír: második aktor `vágóél-egyenes-átlagos` → `-rövid`, + `pontos`, + `zuzo_ellen_rosszabb`.** A rapír éle gyenge, ma mégis a vágómód adja a jobb `TÉ`/`VÉ`-t; precíziós szúrófegyver (mint a Tőrkard), a vékony penge rossz nehéz ütés hárítására.
-```
-vágómód  előtte TÉ6 VÉ6 SP+5  →  utána TÉ5 VÉ5 SP+4
-```
-9. **Szigony (egykezes, kétkezes): + `beakadas_kockazat`.** A szakállas hegy pontosan erre való.
-
-#### C) Döntésre vár (nem módosítandó jóváhagyás nélkül)
-
-10. **Ostor, Ostorkard: `hossz` 9 → kétkezes forgatás, Felsz. 2.** Mindkettő egykezes fegyver. Modell-korlát: a forgatás a hosszból jön, nincs "hosszú, de egykezes" kategória. A hossz 5 `TÉ`:-4 veszteség + fölösleges "1 kézzel" mód. Lehetőségek: marad / hossz 5 / felülírható `forgatás` mező (`konstansok.yaml` + séma bővítés).
-11. **Erőbónusz-limit 0: Dzsambia, Rövid bot.** Hasonló fegyvereknél 2 (Kés, Furkós bot); bunkónál, ívelt tőrnél az erőnek számítania kell → mindkettő 2. A Béltépő 0-ja marad (a Pocsék védekező extrával tudatos csomag).
-12. **Gyanús limitek (csak jelezve):** Kard, kígyó: 1; Kard, szablya: 4; Buzogány, egykezes és tollas: 4. A régi táblából jönnek; ha nincs mögöttük setting-indok, inkább 99 vagy 3.
-
-#### Szándékosan érintetlen
-
-Szilánk-specifikus fegyverek (Slan, Mara-sequor, Pugoss, Ramiera, Emrelin, Meneth), a teszt-minták (Naginata, Wakizashi), a `state` mező (marad `raw`).
-
-#### Végrehajtáskor
-
-- `fegyverek.yaml` módosítás → az `update_fegyvertablazat.yml` workflow (önteszt-kapu + `md_fegyvertablak_sync.py`) újragenerálja a `md/068_0x` táblákat; lokálisan is futtatható.
-- Változik a `data/tables/fegyverek_v2.json` → `npm run build` (vitest is); az érintett fegyverekre épülő golden tesztek frissítendők.
-- A balansz-önteszt regressziós elvárásait (`teszt.elvart`) egyik javaslat sem érinti.
+Új nyitott tételt a wiki megfelelő fájljába írj, ne ide.
 
 ---
-## Headless sim 🚧
+## Headless sim
 
 Spec: `sim_spec.md`. Kód: `web/karakter/src/sim/`. Elv: eseménynapló + az `engine/` közös szabálylogikája
 (a popupok is azt hívják). Döntéshozó: a teszter AI (`step` / `auto` + `kulso`, MCP: `.mcp.json` → `sim-mcp-start.mjs`)
 vagy a beépített `taktikai_ai`. Agent-kézikönyv: `sim_agent_manual.md`. Teszter-futások naplói repón kívül.
 
-- [ ] **Harci szabályok, amiket a sim még nem modellez** (engine_spec §44.4 vége): Harci láz (fokozat-lépkedés, TÉ/SP, extra
-  ÉP, 2. fokozattól nincs S4 próba - nincs hozzá állapot / adat), csatamágia (md/076).
-- [ ] ESLint-tiltás a `rollElőnyHátrány*` hívásra a `components/` alatt: a harci popupok még maguk dobnak (a szabály-összerakás
-  már közös: `tamadas-allapot.ts`); a Manőver / KÉ / CÉ popup dobás-logikája még a komponensben.
-- [ ] **F3 szituációk - maradék** (`data/sources/szituaciok.yaml`): 33/47 szituációnak van gépi próbája, a harci / távharc
-  szituációknak lépés-receptje (`megjegyzés`, golden: `szituacio-harci`). A kitöltés KM-átnézése: a módosítók iránya
-  (dobás / célszám) és a csoportok.
-- [ ] **Harci szituációk - motor-hiányok** (a receptek kézi pótlást írnak elő):
-  - Hajítás alkalmatlan fegyverrel / nem dobásra készített tárggyal: fortély nélkül nem választható (a webappban sem).
-  - Pajzsrongáló / Pajzsbénító.
-- [ ] **Heterogén csapatok - maradék** (F4g, `sim_spec.md`): a Közrefogás pozíció nélküli közelítés („2+ ellenfél
-  támadta”, `harc.ts közrefogott`); a beépített `taktikai_ai` célválasztása a Python-port (nincs saját közrefogó taktika -
-  a külső irányító dönt); csapatharc
-  összevetése a Python szimulátor csapatos forgatókönyveivel (az F4e csak párbajt mért).
-- [ ] A próba-popup dobás-sorrendje (`useProbaDobas` + Vállalás k6) és a `próbaDobás` ma párhuzamos: a szabály közös
-  (`proba-common`), a kocka-sorrend nem. Ha a popup kockázása változik, a `próbaDobás`-t is igazítsd.
-
----
-## Good to have 💡
-
-Nem sürgős, ma nem okoz hibás értéket; nagyobb vagy jóváhagyást igénylő tételek.
-
-### Harc alakzatban
-
-Előfeltétel: `md/065_04_harc_alakzatban.md` véglegesítése. Engine spec: §28 (TERV).
-
-Összefoglaló: min 3 – max 20 fő; Támadó/Védekezőszint = MIN(csapat Alakzatharc) + Vezető×2 + MIN(fortély fok)×2. Alakzat TÉ/VÉ = AVG(tagok) + harcmodor_bónusz(szint). Már implementált: Alakzatharc képzettség (max_HM-be számít).
-
-TODO:
-- [ ] Alakzat típusok spec_lista bővítés
-- [ ] NJK Alakzat kalkulátor (KM eszköz overlay)
-- [ ] "Alakzat ellen" helyzet (VÉ csökk mérséklés -2, taktika tiltások)
-- [ ] Taktika megkötések: Fárasztó/Kezdeményező/Kiváró/Visszafogott tiltott alakzat ellen
-
-### Méreggenerátor
-
-Forrás: `md/141_meregkeveres_szabalyai.md`. Engine spec: §39 (TERV).
-
-Összefoglaló: Komplexitás = Erősség + Súlyosság + Elállás/Hatóidő + Speciális. Min Mk = MAX(CEIL(Kompl/2), param küszöb). 4 típus (étel/légi/kontakt/fegyver).
-
-Nyitott kérdések: wiki `TODO.meregrendszer` (Alvás kategória, másodlagos hatás, alapanyag köv., érzékelés célszám).
-
-TODO:
-- [ ] Konstansok YAML: méreg paraméter táblák
-- [ ] Méreggenerátor overlay (KM eszköz)
-- [ ] Preset mérgek (144_peldamergek.md)
-
-### Manőver popup: kódba írt konstansok
-
-A `ManoverDobasPopup.tsx` `VÉGREHAJTÁS_KOCKA` (20), `ELLENPRÓBA_KOCKA` (10), `ELLENPRÓBA_NORMÁL_HIÁNY_EH` (-2) konstansai → `konstansok.yaml` (`manőver` blokk) + séma. Javaslat (refactorlog `2026-11-27.md` "Nem része"), külön döntés.
-
-### Ellenfél statblokk nézet
-
-Egy KM-nézet, ahol megadható az ellenfél statblokkja (páncélosztály, SFÉ, VÉ, aktuális harci helyzete), hogy a ma KM-re bízott, ellenfél-függő effektek (sebzésjelleg×páncél mátrix, `cél_páncél` és `ellenfél_harci_helyzet:*` feltételek) ténylegesen kiértékelődjenek. Ma csak részei léteznek: a Sebzés popup „Ellenfél páncél" választója pontszerű input, a `hiányzóInfósExtrák` (`extrak-effekt.ts`) pedig KM-warning badge-ként jelzi a nem-eldönthető hatásokat. Új feature - UX-tervezés + gui_spec szekció + jóváhagyás kell (hol él az állapot, harc idejére/NJK-ból, milyen részletes).
+Nyitott tételek: wiki [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT#headless-sim) (motor-hiányok, Vakharc KM-kérdés, szituációk, kockadobás a popupokban, csapatharc-validálás, agentic teszt), [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER#harcszimulátor-fejlesztése) (Harci láz, csatamágia).
 
 ---
 ## Fontos adatmodell összefoglaló
