@@ -1242,23 +1242,33 @@
         "sorok": [
           {
             "érték": 0,
-            "leírás": "50%"
+            "leírás": "50%",
+            "feltétel": "cél_páncél_lefedettség:0-50"
           },
           {
             "érték": -1,
-            "leírás": "60%"
+            "leírás": "60%",
+            "feltétel": "cél_páncél_lefedettség:60-60"
           },
           {
             "érték": -2,
-            "leírás": "70%"
+            "leírás": "70%",
+            "feltétel": "cél_páncél_lefedettség:70-70"
           },
           {
             "érték": -3,
-            "leírás": "80%"
+            "leírás": "80%",
+            "feltétel": "cél_páncél_lefedettség:80-80"
           },
           {
             "érték": -4,
-            "leírás": "90%"
+            "leírás": "90%",
+            "feltétel": "cél_páncél_lefedettség:90-90"
+          },
+          {
+            "érték": 99,
+            "leírás": "100%: nincs fedetlen terület",
+            "feltétel": "cél_páncél_lefedettség:100-100"
           }
         ]
       },
@@ -1363,6 +1373,17 @@
     ],
     "végrehajtás_té_módosító": 0,
     "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Célpont páncél lefedettsége",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 99,
+            "leírás": "100%: nincs fedetlen terület",
+            "feltétel": "cél_páncél_lefedettség:100-100"
+          }
+        ]
+      },
       {
         "kategória": "Célpont",
         "mód": "single",

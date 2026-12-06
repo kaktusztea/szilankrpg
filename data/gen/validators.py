@@ -198,6 +198,10 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         for tab in m.get('helyzetfüggő_módosítók') or []:
             for sor in tab.get('sorok') or []:
                 f = sor.get('feltétel') or ''
+                if f.startswith('cél_páncél_lefedettség:'):
+                    mm = re.fullmatch(r'cél_páncél_lefedettség:(\d+)-(\d+)', f)
+                    if not mm or int(mm.group(1)) > int(mm.group(2)) or int(mm.group(2)) > 100:
+                        errors.append(f"{ctx}: hibás feltétel '{f}' (cél_páncél_lefedettség:<min>-<max>, 0..100)")
                 if f.startswith('képzettség_szint:'):
                     mm = re.fullmatch(r'képzettség_szint:([^:/]+)(?:/[^:]+)?:(\d+)-(\d+)', f)
                     from .hivatkozas import kepzettseg_ids

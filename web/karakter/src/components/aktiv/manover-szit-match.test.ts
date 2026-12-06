@@ -79,6 +79,9 @@ describe('szitFeltételTeljesül', () => {
 
   it('nincs feltétel / ismeretlen alak → false', () => {
     expect(szitFeltételTeljesül(undefined, karakter, session(), makeData())).toBe(false);
+    // cél_páncél_lefedettség: only when the target's coverage is known (sim); the webapp leaves it manual.
+    const L = 'cél_páncél_lefedettség:60-70';
+    expect([60, 70, 50, 80, undefined].map(x => szitFeltételTeljesül(L, karakter, session(), makeData(), x))).toEqual([true, true, false, false, false]);
     expect(szitFeltételTeljesül('nincs_kettospont', karakter, session(), makeData())).toBe(false);
   });
 });

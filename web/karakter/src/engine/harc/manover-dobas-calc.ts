@@ -110,13 +110,21 @@ export function extraHordozóNév(extraId: string, karakter: Karakter, session: 
  * Egy helyzetfüggő módosító sor `feltétel` STRING-je (`"prefix:érték"`) teljesül-e a jelen manőver-
  * kontextusban. Támogatott prefixek: `fegyver_extra:<id>` (az aktív fegyver VAGY a használt pajzs hordozza-e),
  * `taktika:<id>` / `harci_helyzet:<id>` / `fegyverfogás:<id>` (aktív feltételek), `fegyver_kategória:<kat>`,
- * `fegyver_sebzésjelleg:<jelleg>` (the active weapon's PRIMARY mode `jelleg`, e.g. "vágó-íves").
+ * `fegyver_sebzésjelleg:<jelleg>` (the active weapon's PRIMARY mode `jelleg`, e.g. "vágó-íves"),
+ * `cél_páncél_lefedettség:<min>-<max>` (the target's armour coverage %, only when known: the sim; the webapp
+ * does not know the opponent → stays manual).
  * Ismeretlen prefix / nincs feltétel → false (nem auto-matchel, marad kézi).
  */
-export function szitFeltételTeljesül(feltétel: string | undefined, karakter: Karakter, session: Session, data: GameData): boolean {
+export function szitFeltételTeljesül(
+  feltétel: string | undefined, karakter: Karakter, session: Session, data: GameData, célLefedettség?: number,
+): boolean {
   if (!feltétel || !feltétel.includes(':')) return false;
   const [prefix, ...rest] = feltétel.split(':');
   const érték = rest.join(':');
+  if (prefix === 'cél_páncél_lefedettség') {
+    const [min, max] = érték.split('-').map(Number);
+    return célLefedettség != null && célLefedettség >= min && célLefedettség <= max;
+  }
   if (prefix === 'fegyver_extra') return extraHordozóNév(érték, karakter, session, data) !== null;
   if (prefix === 'fegyver_kategória') {
     const idx = session.aktív_fegyver_index;
@@ -142,15 +150,15 @@ export function szitFeltételTeljesül(feltétel: string | undefined, karakter: 
  * használja kezdőértéknek - a felhasználó utána kézzel felülbírálhatja (ki/be).
  */
 export function szitModKezdőÁllapot(
-  táblák: ModositoTabla[], karakter: Karakter, session: Session, data: GameData,
+  táblák: ModositoTabla[], karakter: Karakter, session: Session, data: GameData, célLefedettség?: number,
 ): { single: Record<string, number>; multi: Record<string, boolean[]> } {
   const single: Record<string, number> = {};
   const multi: Record<string, boolean[]> = {};
   for (const t of táblák) {
     if (t.mód === 'multi') {
-      multi[t.kategória] = t.sorok.map(s => szitFeltételTeljesül(s.feltétel, karakter, session, data));
+      multi[t.kategória] = t.sorok.map(s => szitFeltételTeljesül(s.feltétel, karakter, session, data, célLefedettség));
     } else {
-      const idx = t.sorok.findIndex(s => szitFeltételTeljesül(s.feltétel, karakter, session, data));
+      const idx = t.sorok.findIndex(s => szitFeltételTeljesül(s.feltétel, karakter, session, data, célLefedettség));
       single[t.kategória] = idx; // -1 ha nincs match
     }
   }

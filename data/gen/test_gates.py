@@ -106,7 +106,8 @@ class AktivFulGates(unittest.TestCase):
         bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
 
     def test_manover_kepzettseg_szint_feltetel_bukik(self):
-        for f in ('képzettség_szint:nincs_ilyen:0-2', 'képzettség_szint:akrobatika:5-3', 'képzettség_szint:akrobatika:3'):
+        for f in ('képzettség_szint:nincs_ilyen:0-2', 'képzettség_szint:akrobatika:5-3', 'képzettség_szint:akrobatika:3',
+                  'cél_páncél_lefedettség:90-60', 'cél_páncél_lefedettség:90', 'cél_páncél_lefedettség:0-110'):
             m = copy.deepcopy(self.A.manoverek)
             m[0]['helyzetfüggő_módosítók'] = [{'kategória': 'X', 'mód': 'single', 'sorok': [{'érték': 1, 'leírás': 'x', 'feltétel': f}]}]
             bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)

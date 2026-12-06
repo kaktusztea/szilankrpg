@@ -387,6 +387,17 @@ describe('sim Precíz támadás sebzése (md/066_05)', () => {
     expect(végrehajt(indít(világ([])), { lépés: 'manőver_fázis', mód: 1 }, 1, data, [20]).bejegyzés.eredmény).toMatchObject({ mód: { jelleg: 'szúró' } });
     expect(() => végrehajt(indít(világ(['Orvtámadás'])), { lépés: 'manőver_fázis' }, 1, data, [10, 14])).toThrow(/fegyvermód/);
   });
+  it('a célpont páncél lefedettsége választja a sort (70%: -2; 100%: nem kísérelhető meg); a szituációs felülbírálja', () => {
+    const fedés = (vt: number) => { const w = világ([]); return { ...w, harcosok: w.harcosok.map(h => (h.id === 'b'
+      ? { ...h, karakter: { ...h.karakter, páncél: { ...h.karakter.páncél, végtagvédettség: vt } } as never } : h)) }; };
+    const start = (vt: number, manőver: string, szituációs?: object) =>
+      végrehajt(fedés(vt), { lépés: 'manőver', ki: 'a', cél: 'b', manőver, követelmény: 'mind', ...(szituációs ? { szituációs } : {}) } as never, 0, data);
+    // Other tables (e.g. global modifiers) add their own part: compare with the 50% row chosen by hand.
+    const akt = (sz?: object) => (start(1, 'precíz_támadás_páncéltalan', sz).bejegyzés.eredmény as { szitMod: { aktív: number } }).szitMod.aktív;
+    expect(akt() - akt({ aktív: { 'Célpont páncél lefedettsége': 0 } })).toBe(-2); // 50 + sisak 10 + végtag 1×10 = 70%
+    expect(start(4, 'precíz_támadás_pontra').világ.harc?.manőver?.szitMod.lehetetlen).toBe(true);
+    expect(start(3, 'precíz_támadás_pontra').világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);
+  });
   it('páncéltalan: SFÉ nélkül, ÉP bónusz nélkül; az sfé már nem lépés-mező', () => {
     const r = végrehajt(indít(világ(['Orvtámadás']), 'precíz_támadás_páncéltalan'), { lépés: 'manőver_fázis', dobások: [10, 14] }, 1, data);
     const s = (r.bejegyzés.eredmény as unknown as S).sebzés!;

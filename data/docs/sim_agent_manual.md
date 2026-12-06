@@ -261,7 +261,7 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
   módját a Végrehajtás lépésén adod meg (`mód`), a sebzés-mezőket (`sebzésEh`, `sebzésKézi`, `elpusztíthatatlan`) az E lépésen.
   A túldobás és a k20 Előny a Végrehajtás dobásából jön; Orvtámadásból (csak E, ott adod a `mód`-ot is) és harcképtelen célnál
   nincs ilyen. A pontra szúró módot kér (pl. Kard, lovag: `"mód": 1`), vágó móddal hiba. Az SFÉ kimarad, a pontra +5 ÉP-t ad (a manőver `gépi_hatás`-ából, nem lépés-mező). Nehézség: páncéltalan 5,
-  pontra 10; a lefedettség / szem módosítója helyzetfüggő tábla. Sikertelen E: nincs sebzés.
+  pontra 10. A lefedettség-sort a sim a célpont páncéljából választja (100%: nem kísérelhető meg), `szituációs`-sal felülírható; a szem módosítója kézi. Sikertelen E: nincs sebzés.
 - Orvtámadás alatt harci taktika nem lehet aktív (hiba); a beépített AI ilyenkor leveszi, és nem választ újat.
 - A manőverek listája, fázisai, nehézsége, követelményei: `data/tables/manoverek.json`, vagy a `nezet` `manőverek` mezője.
 
