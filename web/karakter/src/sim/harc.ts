@@ -239,8 +239,10 @@ export interface CsapásOpció {
   /** `sebzés`: a successful manőver's damage (Precíz támadás): no Támadó dobás, `előző` = its Végrehajtás roll if any. */
   fajta: 'támadás' | 'megakasztás' | 'végrehajtás' | 'sebzés';
   előző?: ElőzőDobás | null;
-  /** false: the target's SFÉ does not apply (Precíz támadás on a coin-sized, unarmoured spot). */
+  /** false: the target's SFÉ does not apply (Precíz támadás, gépi_hatás `sfé`). */
   sfé?: boolean;
+  /** ÉP added after SFÉ (Precíz támadás - pontra: +5, gépi_hatás `érték`). */
+  épBónusz?: number;
   tétel?: HarcÁllapot['sor'][number] | null;
   kimaradt?: string[];
   /** Végrehajtás: the manőver's TÉ modifier. */
@@ -376,8 +378,8 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
     const sebDobás = rollElőnyHátrányDie(sebEh, 20, kocka);
     const sp = sebDobás.eredmény + mód.sp + pd.delta + túl + (l.sebzésKézi ?? 0);
     const sfé = l.sfé === false ? 0 : aktuálisSFÉ(ch.hc.sfé_fizikai, mód.átütés ?? 0);
-    végsőSP = Math.max(0, sp - sfé);
-    sebzés = { sebzésEh: sebEh, sebzésDobás: sebDobás, alapSP: mód.sp, túldobásSP: túl, páncélosztály: páncél, páncélDelta: pd.delta, sp, sfé, átütés: mód.átütés ?? 0, végsőSP };
+    végsőSP = Math.max(0, sp - sfé) + (l.épBónusz ?? 0);
+    sebzés = { sebzésEh: sebEh, sebzésDobás: sebDobás, alapSP: mód.sp, túldobásSP: túl, páncélosztály: páncél, páncélDelta: pd.delta, sp, sfé, átütés: mód.átütés ?? 0, ...(l.épBónusz ? { épBónusz: l.épBónusz } : {}), végsőSP };
   }
   // Bunyó (konstansok.harc_feloldás.bunyó): FP sebzés, minden `fp_ép_arány`. FP 1 valós ÉP.
   const bunyó = kf.bunyó.fegyverek.includes(th.sebző.fegyver_név);

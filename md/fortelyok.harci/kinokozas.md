@@ -9,7 +9,7 @@ Harcon kívül is használható - ha nem áll ellen a védekező - ilyenkor is a
 
 - [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) manőver sikeres - páncéllal nem fedett pontra
 - Csak egykezes szúró-ostor fegyverrel, amivel pontra támadhatsz
-- Csak elfszabásúak ellen, vagy ha megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+- Csak elfszabásúak ellen, vagy ha megvan [Különleges faj boncolása](../fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
 - Célpont páncél lefedettség `100%` alatti
 - Harci lázban nem használható
 

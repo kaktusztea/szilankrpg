@@ -2740,7 +2740,7 @@
       "lépés": "manőver",
       "ki": "a",
       "cél": "b",
-      "manőver": "precíz_támadás",
+      "manőver": "precíz_támadás_pontra",
       "mp": 4,
       "ellenMp": 0,
       "követelmény": "mind"
@@ -2749,7 +2749,7 @@
     "eredmény": {
       "ki": "a",
       "cél": "b",
-      "manőver": "precíz_támadás",
+      "manőver": "precíz_támadás_pontra",
       "sorTétel": null,
       "kimaradt": [],
       "fázisok": [
@@ -2759,7 +2759,9 @@
       "követelmény": {
         "teljesülések": [
           null,
-          null
+          null,
+          null,
+          true
         ],
         "döntés": "mind"
       },
@@ -2778,7 +2780,8 @@
     "n": 99,
     "kör": 4,
     "lépés": {
-      "lépés": "manőver_fázis"
+      "lépés": "manőver_fázis",
+      "mód": 1
     },
     "dobások": [
       {
@@ -2791,7 +2794,7 @@
       }
     ],
     "eredmény": {
-      "manőver": "precíz_támadás",
+      "manőver": "precíz_támadás_pontra",
       "fázis": "V",
       "eredmény": "igen",
       "fajta": "végrehajtás",
@@ -2802,10 +2805,10 @@
       "fegyver": "Kard, lovag",
       "fegyverviszony": "fegyverazonosság",
       "mód": {
-        "index": 0,
+        "index": 1,
         "fegyver": "Kard, lovag",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "elsődleges"
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos"
       },
       "módok": [
         {
@@ -2821,7 +2824,7 @@
           "SP": 11
         }
       ],
-      "té": 50,
+      "té": 48,
       "téEh": 1,
       "téHatások": [
         "Meglepetés: előny 1"
@@ -2833,7 +2836,7 @@
         ],
         "eredmény": 15
       },
-      "támadóÉrték": 65,
+      "támadóÉrték": 63,
       "védőVÉ": 62,
       "kimenet": "talált",
       "végeredmény": "folyamatban",
@@ -2845,8 +2848,7 @@
     "n": 100,
     "kör": 4,
     "lépés": {
-      "lépés": "manőver_fázis",
-      "sfé": false
+      "lépés": "manőver_fázis"
     },
     "dobások": [
       {
@@ -2856,10 +2858,14 @@
       {
         "kocka": 20,
         "érték": 14
+      },
+      {
+        "kocka": 20,
+        "érték": 16
       }
     ],
     "eredmény": {
-      "manőver": "precíz_támadás",
+      "manőver": "precíz_támadás_pontra",
       "fázis": "E",
       "eredmény": "igen",
       "alap": 7,
@@ -2872,18 +2878,18 @@
         "eredmény": 10
       },
       "összeg": 17,
-      "célszám": 9,
+      "célszám": 13,
       "végeredmény": "sikeres",
       "hatás": {
         "aktív": [
-          "Adott területre támadás."
+          "Eltaláltad a kiszemelt pontot: sebzés + 5 ÉP, a célpont SFÉ-je nem érvényesül."
         ],
         "passzív": [
-          "Ellenfeled célzott támadást mér egy adott testtájadra."
+          "Ellenfeled egy létfontosságú, páncéllal nem fedett pontodat találta el: sebzés + 5 ÉP, az SFÉ-d nem érvényesül."
         ]
       },
       "gépiHatás": [
-        "b: 23 SP sebzés"
+        "b: 30 SP sebzés"
       ],
       "sebzés": {
         "fajta": "sebzés",
@@ -2894,33 +2900,35 @@
         "fegyver": "Kard, lovag",
         "fegyverviszony": "fegyverazonosság",
         "mód": {
-          "index": 0,
+          "index": 1,
           "fegyver": "Kard, lovag",
-          "jelleg": "vágó-egyenes",
-          "sebzéstípus": "elsődleges"
+          "jelleg": "szúró",
+          "sebzéstípus": "másodlagos"
         },
         "végrehajtás": {
-          "mód": 0,
-          "támadóÉrték": 65,
+          "mód": 1,
+          "támadóÉrték": 63,
           "vé": 62,
           "k20": 15
         },
         "kimenet": "talált",
-        "sebzésEh": 0,
+        "sebzésEh": -1,
         "sebzésDobás": {
           "rolls": [
-            14
+            14,
+            16
           ],
           "eredmény": 14
         },
         "alapSP": 11,
         "túldobásSP": 0,
         "páncélosztály": "lanc",
-        "páncélDelta": -2,
-        "sp": 23,
+        "páncélDelta": 0,
+        "sp": 25,
         "sfé": 0,
-        "átütés": 0,
-        "végsőSP": 23,
+        "átütés": 1,
+        "épBónusz": 5,
+        "végsőSP": 30,
         "véCsökkenés": 3,
         "s4Próba": null,
         "elpusztíthatatlanFP": 1,
@@ -2947,91 +2955,119 @@
         "előtte": [],
         "utána": [
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
             "sorszám": 1
           },
           {
@@ -3236,91 +3272,119 @@
         "mező": "session.sebzések",
         "előtte": [
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
             "sorszám": 1
           },
           {
-            "típus": "V",
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
             "sorszám": 1
           },
           {

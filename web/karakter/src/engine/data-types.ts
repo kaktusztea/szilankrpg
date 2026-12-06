@@ -177,13 +177,17 @@ export interface HarciHelyzetEntry {
 
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
-  típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'egyéb';
+  típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'vagy' | 'egyéb';
   név?: string;               // gépi (képzettség/fortély)
   /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik) */
   érték?: number | string | string[];
   /** harci_helyzet: kinek a helyzete (alkalmazó / célpont); `nincs`: egyik sem lehet aktív. */
   kire?: 'ki' | 'cél';
   nincs?: boolean;
+  /** fegyver_sebzéstípus: any mode of the weapon (not just the primary) - the sim checks the mode actually used. */
+  bármely_mód?: boolean;
+  /** vagy: met if any of these is met (Precíz támadás - pontra: Szúró mód VAGY ostorharc). */
+  feltételek?: Omit<ManoverKövetelmény, 'erősség'>[];
   leírás?: string;            // informatív ('egyéb'); harci_helyzet: a generátor tölti, ha üres
 }
 
@@ -593,7 +597,9 @@ export interface SzituációDef {
 export interface ManoverGépiHatás {
   típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'sebzés' | 'támadás_vesztés' | 'halál';
   kire: 'ki' | 'cél';
-  /** Harci helyzet name / ÉP. */
+  /** Harci helyzet name / ÉP (`seb`) / ÉP bonus on top of the weapon damage (`sebzés`). */
   érték?: string | number;
   seb_típus?: 'S' | 'V' | 'Z' | 'FP';
+  /** `sebzés`: false = the target's SFÉ does not apply (Precíz támadás). */
+  sfé?: boolean;
 }

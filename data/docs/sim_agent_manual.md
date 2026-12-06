@@ -257,11 +257,11 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
   `manőver_megszakít`: elveti, az MP megmarad.
 - Siker után a gépi hatás (pl. Földön fekve, Belharci helyzet, fix ÉP seb) automatikus (`gépiHatás`), a többi szöveges hatást
   (`hatás`) neked kell `beállít`-tal alkalmazni, ha számít.
-- Sebző manőver (Precíz támadás): sikeres Ellenpróba után fegyveres sebzés, mint találatnál (`sebzés` az eredményben). A fegyver
+- Sebző manőver (Precíz támadás - páncéltalan területre / pontra): sikeres Ellenpróba után fegyveres sebzés, mint találatnál (`sebzés` az eredményben). A fegyver
   módját a Végrehajtás lépésén adod meg (`mód`), a sebzés-mezőket (`sebzésEh`, `sebzésKézi`, `elpusztíthatatlan`) az E lépésen.
   A túldobás és a k20 Előny a Végrehajtás dobásából jön; Orvtámadásból (csak E, ott adod a `mód`-ot is) és harcképtelen célnál
-  nincs ilyen. Érme méretű, páncéllal nem fedett pont: `"sfé": false` az E lépésen. A Nehézség fix 6: más célterületnél
-  (végtag 8, pont 10, szem 12) az E lépés `kézi`-je a különbség negatívja. Sikertelen E: nincs sebzés.
+  nincs ilyen. A pontra szúró módot kér (pl. Kard, lovag: `"mód": 1`), vágó móddal hiba. Az SFÉ kimarad, a pontra +5 ÉP-t ad (a manőver `gépi_hatás`-ából, nem lépés-mező). Nehézség: páncéltalan 5,
+  pontra 10; a lefedettség / szem módosítója helyzetfüggő tábla. Sikertelen E: nincs sebzés.
 - Orvtámadás alatt harci taktika nem lehet aktív (hiba); a beépített AI ilyenkor leveszi, és nem választ újat.
 - A manőverek listája, fázisai, nehézsége, követelményei: `data/tables/manoverek.json`, vagy a `nezet` `manőverek` mezője.
 

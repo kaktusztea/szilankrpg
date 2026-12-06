@@ -13,7 +13,7 @@ többszörösség:
   spec_lista: []
 csoport: "harci"
 leírások:
-  - text: "Különösen fájdalmas pontokat támadsz, kibillentheted ellenfeledet."
+  - text: "Különösen fájdalmas pontokat támadsz, kibillentheted ellenfeledet. Harcon kívül is használható, ha a védekező nem áll ellen."
 megjegyzések:
   - text: ""
 
@@ -27,21 +27,21 @@ ingyenes_perszint: 0
 fokok:
   - fok: 1
     követelménytext:
-      - text: "Egykezes szúró-vágó-ostor fegyver. Sikeres Precíz támadás manőver."
+      - text: "Egykezes szúró-ostor fegyver. Sikeres Precíz támadás - pontra manőver (páncéllal nem fedett pont). Elfszabású célpont VAGY Különleges faj boncolása (X). Harci lázban nem használható."
     követelmények: ""
-    követelmény_text_only: true    # használati feltétel (fegyver + Precíz támadás), nem felvételi
+    követelmény_text_only: true    # használati feltétel (fegyver + Precíz támadás - pontra), nem felvételi
     hatástext:
       - text: "Sebzésed: 1 ÉP."
       - text: "Áldozat: Fájdalomtűrés + Önuralom próba (Célszám: 12)."
-      - text: "Rontott próba: Indulat(1) Harag vagy Félelem(1) Szorongás Státusz."
+      - text: "Rontott próba: következő körben Indulat (X) vagy Félelem (X) Státusz (KM dönt)."
     módosítók: ""
   - fok: 2
     követelménytext:
-      - text: "Egykezes szúró-vágó-ostor fegyver. Sikeres Precíz támadás manőver."
+      - text: "Egykezes szúró-ostor fegyver. Sikeres Precíz támadás - pontra manőver (páncéllal nem fedett pont). Elfszabású célpont VAGY Különleges faj boncolása (X). Harci lázban nem használható."
     követelmények: ""
-    követelmény_text_only: true    # használati feltétel (fegyver + Precíz támadás), nem felvételi
+    követelmény_text_only: true    # használati feltétel (fegyver + Precíz támadás - pontra), nem felvételi
     hatástext:
       - text: "Sebzésed: 1 ÉP."
       - text: "Áldozat: Fájdalomtűrés + Önuralom próba (Célszám: 15)."
-      - text: "Rontott próba: Indulat(1) Harag vagy Félelem(1) Szorongás Státusz."
+      - text: "Rontott próba: következő körben Indulat (X) vagy Félelem (X) Státusz (KM dönt)."
     módosítók: ""

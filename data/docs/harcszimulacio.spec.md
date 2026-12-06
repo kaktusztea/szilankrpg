@@ -561,7 +561,7 @@ fordíthatja pozitívba.
 | `Teljes Védekezés` taktikát alkalmazó **maga szenved el** | `1 + k20P` az ellenfelei minden támadásától, fegyverhossz-viszonytól **függetlenül** (a Fárasztó taktika bónuszuk megmarad) - §13.9 |
 | Sikertelen manőver | ugyanannyi, mint egy sima sikertelen támadás - **akkor is, ha a manővernek nincs Végrehajtás fázisa**, tehát nem volt támadódobás (§13.1) |
 | Sikertelen **Megakasztás** (M fázis, az ellenfél extra támadása) | ❗ **NEM** okoz VÉ csökkentést (explicit kivétel, `md/066_04`) |
-| `Precíz támadás` manőverrel végzett támadás | VÉ csökkentést **NEM** okoz |
+| `Precíz támadás` manőverekkel (páncéltalan területre / pontra) végzett támadás | VÉ csökkentést **NEM** okoz |
 
 ---
 
@@ -683,7 +683,7 @@ akció_feloldás(támadó, védő, tám_index):
 
     # --- E) SFÉ ---
     sfé = MAX(0, védő.származtatott.SFÉ_fizikai - támadó.fegyver.Átütés)
-    HA sikeres Precíz támadás manőver fedetlen területre:  sfé = 0
+    HA sikeres Precíz támadás manőver (páncéltalan területre / pontra):  sfé = 0  (pontra: + 5 ÉP)
     végső_sp = MAX(0, sp - sfé)
 
     # --- F) Alkalmazás ---

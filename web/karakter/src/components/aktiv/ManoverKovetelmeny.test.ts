@@ -120,3 +120,18 @@ describe('követelményÁllapot (kezdő döntés, hiány-gombok)', () => {
     expect(követelményÁllapot([köv], karakter, data, undefined, null)).toMatchObject({ kezdőDöntés: 'pending', vanErős: true });
   });
 });
+
+describe('vagy + bármely_mód (Precíz támadás - pontra: Szúró / ostor)', () => {
+  const köv: ManoverKövetelmény = { erősség: 'erős', típus: 'vagy', feltételek: [
+    { típus: 'fegyver_sebzéstípus', érték: 'S', bármely_mód: true }, { típus: 'fegyver_kategória', érték: 'ostorharc' }] };
+  const af = (kategória: string, ...sebzésMódok: string[]) => ({ kategória, sebzésMódja: sebzésMódok[0], sebzésMódok, harcmodorSzint: 0 });
+  const t = (a: ReturnType<typeof af> | null) => követelményTeljesül(köv, {} as Karakter, {} as GameData, undefined, a);
+  it('szúró másodlagos móddal, ostor, egyik sem, nincs fegyver', () => {
+    expect([t(af('kardvívó', 'vágó-egyenes', 'szúró')), t(af('ostorharc', 'zúzó')), t(af('romboló', 'zúzó')), t(null)])
+      .toEqual([true, true, false, null]);
+  });
+  it('bármely_mód nélkül csak az elsődleges mód számít', () => {
+    const k: ManoverKövetelmény = { erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'S' };
+    expect(követelményTeljesül(k, {} as Karakter, {} as GameData, undefined, af('kardvívó', 'vágó-egyenes', 'szúró'))).toBe(false);
+  });
+});

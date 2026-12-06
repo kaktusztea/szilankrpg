@@ -288,11 +288,11 @@
   },
   {
     "id": "meglepetesbol_pontra_tamadas_max_te_taktikaval",
-    "név": "Precíz támadás, Meglepetésből, max TÉ taktikával",
+    "név": "Precíz támadás - pontra, Meglepetésből, max TÉ taktikával",
     "fájl": "szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md",
     "kapcsolódik": [],
     "próbák": [],
-    "megjegyzés": "Nincs saját próba. Sim: Meglepetés helyzet + Támadó taktika (fok 3) + manőver precíz_támadás + fázisonként manőver_fázis (V, E). A V fázisban nincs +5 TÉ (md/066_05). Siker után a sim fegyveres sebzést dob (a V dobásából túldobás + k20 Előny); érme méretű, fedetlen pontnál az E lépésen sfé: false."
+    "megjegyzés": "Nincs saját próba. Sim: Meglepetés helyzet + Támadó taktika (fok 3) + manőver precíz_támadás_pontra + fázisonként manőver_fázis (V, E). A V fázisban nincs +5 TÉ (md/066_05). Siker után a sim fegyveres sebzést dob (a V dobásából túldobás + k20 Előny) + 5 ÉP, a célpont SFÉ-je nem érvényesül."
   },
   {
     "id": "hajitas_alkalmatlan_fegyverrel",

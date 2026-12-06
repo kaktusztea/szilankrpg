@@ -403,7 +403,7 @@
     "név": "Manőver Precíz támadás könnyebb (pontos)",
     "csoport": "tulajdonság",
     "állapot": "aktív",
-    "leírás": "Precíziós szúróhegy: a Precíz támadás manőver Ellenpróbára bónusz: +2. Csak pengehegy aktor + egykezes forgatás mellett értelmes.\n",
+    "leírás": "Precíziós szúróhegy: a Precíz támadás manőverek (páncéltalan területre / pontra) Ellenpróbájára bónusz: +2. Csak pengehegy aktor + egykezes forgatás mellett értelmes.\n",
     "feltétel": [
       {
         "típus": "aktor",
@@ -419,7 +419,13 @@
         "cél": "manőver_ellenpróba",
         "mód": "flat",
         "érték": 2,
-        "feltétel": "manőver:precíz_támadás"
+        "feltétel": "manőver:precíz_támadás_páncéltalan"
+      },
+      {
+        "cél": "manőver_ellenpróba",
+        "mód": "flat",
+        "érték": 2,
+        "feltétel": "manőver:precíz_támadás_pontra"
       }
     ]
   },

@@ -1197,23 +1197,24 @@
     "gépi_hatás": []
   },
   {
-    "név": "Precíz támadás",
+    "név": "Precíz támadás - páncéltalan területre",
     "típus": "általános",
-    "nehézség": 6,
+    "nehézség": 5,
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
-        "Adott területre támadás."
+        "A csapás páncéllal nem fedett területet ér: sebzés, a célpont SFÉ-je nem érvényesül."
       ],
       "passzív": [
-        "Ellenfeled célzott támadást mér egy adott testtájadra."
+        "Ellenfeled páncéllal nem fedett testrészedre mér csapást: az SFÉ-d nem érvényesül."
       ]
     },
-    "id": "precíz_támadás",
+    "id": "precíz_támadás_páncéltalan",
     "gépi_hatás": [
       {
         "típus": "sebzés",
-        "kire": "cél"
+        "kire": "cél",
+        "sfé": false
       }
     ],
     "követelmények": [
@@ -1225,11 +1226,42 @@
       {
         "erősség": "erős",
         "típus": "egyéb",
-        "leírás": "Elfszabású anatómia (nem titok)"
+        "leírás": "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély"
+      },
+      {
+        "erősség": "erős",
+        "típus": "egyéb",
+        "leírás": "Célpont páncél lefedettség 100% alatti"
       }
     ],
     "végrehajtás_té_módosító": 0,
     "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Célpont páncél lefedettsége",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "50%"
+          },
+          {
+            "érték": -1,
+            "leírás": "60%"
+          },
+          {
+            "érték": -2,
+            "leírás": "70%"
+          },
+          {
+            "érték": -3,
+            "leírás": "80%"
+          },
+          {
+            "érték": -4,
+            "leírás": "90%"
+          }
+        ]
+      },
       {
         "kategória": "Fegyver",
         "mód": "single",
@@ -1246,6 +1278,117 @@
           {
             "érték": -2,
             "leírás": "Zúzófegyver"
+          }
+        ]
+      },
+      {
+        "kategória": "Taktika",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 99,
+            "leírás": "Roham taktika alkalmazása",
+            "feltétel": "taktika:roham"
+          },
+          {
+            "érték": 99,
+            "leírás": "Öngyilkos roham taktika alkalmazása",
+            "feltétel": "taktika:öngyilkos_roham"
+          }
+        ]
+      }
+    ],
+    "fázis_info": {
+      "aktív": {},
+      "passzív": {}
+    },
+    "fázis_cselekvő": {},
+    "ellenpróba_bünteti": false,
+    "megakasztás_túldobás": null
+  },
+  {
+    "név": "Precíz támadás - pontra",
+    "típus": "általános",
+    "nehézség": 10,
+    "fázisok": "V,E",
+    "hatás": {
+      "aktív": [
+        "Eltaláltad a kiszemelt pontot: sebzés + 5 ÉP, a célpont SFÉ-je nem érvényesül."
+      ],
+      "passzív": [
+        "Ellenfeled egy létfontosságú, páncéllal nem fedett pontodat találta el: sebzés + 5 ÉP, az SFÉ-d nem érvényesül."
+      ]
+    },
+    "id": "precíz_támadás_pontra",
+    "gépi_hatás": [
+      {
+        "típus": "sebzés",
+        "kire": "cél",
+        "sfé": false,
+        "érték": 5
+      }
+    ],
+    "követelmények": [
+      {
+        "erősség": "normál",
+        "típus": "egyéb",
+        "leírás": "Közelharc VAGY Kardvívás 6.szint"
+      },
+      {
+        "erősség": "erős",
+        "típus": "egyéb",
+        "leírás": "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély"
+      },
+      {
+        "erősség": "erős",
+        "típus": "egyéb",
+        "leírás": "Célpont páncél lefedettség 100% alatti"
+      },
+      {
+        "erősség": "erős",
+        "típus": "vagy",
+        "leírás": "Szúró / ostor fegyver",
+        "feltételek": [
+          {
+            "típus": "fegyver_sebzéstípus",
+            "érték": "S",
+            "bármely_mód": true
+          },
+          {
+            "típus": "fegyver_kategória",
+            "érték": "ostorharc"
+          }
+        ]
+      }
+    ],
+    "végrehajtás_té_módosító": 0,
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Célpont",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "Érme méretű pont"
+          },
+          {
+            "érték": -2,
+            "leírás": "Szem (Szemkiszúrás)"
+          }
+        ]
+      },
+      {
+        "kategória": "Fegyver",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 2,
+            "leírás": "Fegyver extra: Manőver Precíz támadás könnyebb (pontos)",
+            "feltétel": "fegyver_extra:manover_preciz_tamadas_konnyebb_pontos"
+          },
+          {
+            "érték": 0,
+            "leírás": "Szúró / ostor fegyver"
           }
         ]
       },

@@ -33,7 +33,8 @@ fokok:
     típus: "fortély"
   hatástext: 
   - text: "Leütés hátulról Manőver: +2 MP bónusz Ellenpróbánál."
-  - text: "Precíz támadás Manőver: +2 MP bónusz Ellenpróbánál."
+  - text: "Precíz támadás - páncéltalan területre Manőver: +2 MP bónusz Ellenpróbánál."
+  - text: "Precíz támadás - pontra Manőver: +2 MP bónusz Ellenpróbánál."
   - text: "Bénítás, görcs, kábulat okozása és megszüntetése. Szemgolyó kiszedése Puszta kézzel."
   módosítók: 
   - cél: "manőver:leütés_hátulról"
@@ -42,7 +43,13 @@ fokok:
     forrás: ""
     arány: 0
     feltétel: ""
-  - cél: "manőver:precíz_támadás"
+  - cél: "manőver:precíz_támadás_páncéltalan"
+    érték: 2
+    mód: "flat"
+    forrás: ""
+    arány: 0
+    feltétel: ""
+  - cél: "manőver:precíz_támadás_pontra"
     érték: 2
     mód: "flat"
     forrás: ""

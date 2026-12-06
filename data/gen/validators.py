@@ -1,5 +1,6 @@
 import re
 """Referenciális és tartalmi validátorok az Aktív fül adataihoz (taktikák, helyzetek, hatások)."""
+import os
 from .common import hibak_kilep
 
 # A tiltás-feltételek fegyverenként kiértékelt forrásai (web: engine/effekt.ts → tiltásokFegyverre).
@@ -165,6 +166,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
     valid_tipus = {'általános', 'belharcos', 'lovas'}
     helyzet_nevek = {h.get('név') for h in helyzetek}
     helyzet_ids = {h.get('id') for h in helyzetek}
+    from .common import load_yaml, SOURCES_DIR
+    fegyver_kategoriak = set(load_yaml(os.path.join(SOURCES_DIR, 'konstansok.yaml'))['fegyver_kategória_harcmodor'])
     for i, m in enumerate(manoverek):
         ctx = f"manőverek[{i}] ({m.get('név', '?')})"
         if not m.get('név'): errors.append(f"{ctx}: hiányzó 'név'")
@@ -174,6 +177,16 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if not m.get('fázisok'): errors.append(f"{ctx}: hiányzó 'fázisok'")
         if not m.get('hatás'): errors.append(f"{ctx}: hiányzó 'hatás'")
         for k in m.get('követelmények') or []:
+            for f in ([k] + (k.get('feltételek') or [])):
+                if f.get('típus') == 'fegyver_sebzéstípus' and (f.get('érték') not in ('V', 'S', 'Z') or not isinstance(f.get('bármely_mód', False), bool)):
+                    errors.append(f"{ctx}: fegyver_sebzéstípus követelmény {{érték: V|S|Z, bármely_mód?: bool}} kell: {f}")
+                if f.get('típus') == 'fegyver_kategória' and f.get('érték') not in fegyver_kategoriak:
+                    errors.append(f"{ctx}: fegyver_kategória követelmény ismeretlen kategória: {f.get('érték')!r}")
+            if k.get('típus') == 'vagy':
+                fs = k.get('feltételek')
+                if (set(k) - {'erősség', 'típus', 'feltételek', 'leírás'} or not isinstance(fs, list) or len(fs) < 2
+                        or any(f.get('típus') not in ('képzettség', 'fortély', 'fegyver_kategória', 'fegyver_sebzéstípus') or 'erősség' in f for f in fs)):
+                    errors.append(f"{ctx}: vagy követelmény {{erősség, feltételek: [>=2 gépi (képzettség / fortély / fegyver_*), erősség nélkül], leírás?}} kell: {k}")
             if k.get('típus') == 'harci_helyzet':
                 ids = k.get('érték')
                 if (set(k) - {'erősség', 'típus', 'kire', 'érték', 'nincs', 'leírás'} or k.get('kire') not in ('ki', 'cél')
@@ -192,8 +205,12 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                         errors.append(f"{ctx}: hibás feltétel '{f}' (képzettség_szint:<létező képzettség>:<min>-<max>)")
         for gh in m.get('gépi_hatás') or []:
             t = gh.get('típus')
-            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus'} or gh.get('kire') not in ('ki', 'cél'):
-                errors.append(f"{ctx}: gépi_hatás {{típus, kire: ki|cél, érték?, seb_típus?}} kell: {gh}")
+            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus', 'sfé'} or gh.get('kire') not in ('ki', 'cél'):
+                errors.append(f"{ctx}: gépi_hatás {{típus, kire: ki|cél, érték?, seb_típus?, sfé?}} kell: {gh}")
+            elif 'sfé' in gh and (t != 'sebzés' or not isinstance(gh['sfé'], bool)):
+                errors.append(f"{ctx}: gépi_hatás sfé (bool) csak sebzés típusnál: {gh}")
+            elif t == 'sebzés' and 'érték' in gh and (not isinstance(gh['érték'], int) or isinstance(gh['érték'], bool) or gh['érték'] < 0):
+                errors.append(f"{ctx}: gépi_hatás sebzés érték: +ÉP bónusz (nemnegatív egész): {gh}")
             elif t in ('helyzet_be', 'helyzet_ki'):
                 if gh.get('érték') not in helyzet_nevek: errors.append(f"{ctx}: gépi_hatás ismeretlen harci helyzet: {gh.get('érték')!r}")
             elif t == 'seb':

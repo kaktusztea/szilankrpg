@@ -5,7 +5,7 @@ import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice
 import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
 import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
-  aktívFegyverInfo, ellenpróbaTöbblet, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
+  aktívFegyverInfo, ellenpróbaTöbblet, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
   manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP, manőverVégeredmény, parseFázisok, szitModKezdőÁllapot,
   szitModÁllapot, szitTáblákMódszerint,
 } from '../engine/harc/manover-dobas-calc';
@@ -42,12 +42,11 @@ export interface ManőverFázisLépés {
   eh?: number;
   kézi?: number;
   /** Megakasztás / Végrehajtás: the attacker's weapon mode; E of a `sebzés` manőver: damage choices, as in `támadás`
-   *  (mód only without a V phase), `sfé: false` = coin-sized unarmoured spot, the target's SFÉ does not apply. */
+   *  (mód only without a V phase). SFÉ / ÉP bonus come from the manőver's gépi_hatás. */
   mód?: number;
   sebzésEh?: number;
   sebzésKézi?: number;
   elpusztíthatatlan?: boolean;
-  sfé?: boolean;
   dobások?: number[];
 }
 
@@ -56,7 +55,7 @@ export interface ManőverMegszakítLépés { lépés: 'manőver_megszakít' }
 
 export const MANŐVER_KULCSOK = {
   manőver: ['lépés', 'ki', 'cél', 'manőver', 'mp', 'ellenMp', 'követelmény', 'szituációs'],
-  manőver_fázis: ['lépés', 'eh', 'kézi', 'mód', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'sfé', 'dobások'],
+  manőver_fázis: ['lépés', 'eh', 'kézi', 'mód', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
   manőver_megszakít: ['lépés'],
 };
 
@@ -161,11 +160,11 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   let részlet: Record<string, unknown>;
 
   const sebez = def.gépi_hatás?.some(h => h.típus === 'sebzés') ?? false;
-  if (fázis !== 'E' && l.sfé !== undefined) throw new SimHiba(`manőver_fázis ${fázis}: sfé csak a sebző manőver E lépésén`);
   if (fázis === 'E') {
-    const sebzésMező = l.sebzésEh !== undefined || l.sebzésKézi !== undefined || l.elpusztíthatatlan !== undefined || l.sfé !== undefined;
-    if (!sebez && (l.mód !== undefined || sebzésMező)) throw new SimHiba('manőver_fázis E: mód / sebzésEh / sebzésKézi / elpusztíthatatlan / sfé nem kell');
+    const sebzésMező = l.sebzésEh !== undefined || l.sebzésKézi !== undefined || l.elpusztíthatatlan !== undefined;
+    if (!sebez && (l.mód !== undefined || sebzésMező)) throw new SimHiba('manőver_fázis E: mód / sebzésEh / sebzésKézi / elpusztíthatatlan nem kell');
     if (l.mód !== undefined && m.fázisok.includes('V')) throw new SimHiba('manőver_fázis E: a mód a Végrehajtásé (V lépés)');
+    if (sebez && !m.fázisok.includes('V')) módEllenőrzés(v, m.ki, def, l.mód, data);
     const t = harcos(v, m.ki).karakter;
     const c = harcos(v, m.cél).karakter;
     const belharcos = def.típus === 'belharcos';
@@ -192,6 +191,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
     if (fázis === 'V' && (l.sebzésEh !== undefined || l.sebzésKézi !== undefined || l.elpusztíthatatlan !== undefined)) {
       throw new SimHiba('manőver_fázis V: nem sebez (sebzésEh / sebzésKézi / elpusztíthatatlan nem kell)');
     }
+    if (fázis === 'V') módEllenőrzés(v, ki, def, l.mód, data);
     const r = csapás(világ, ki, cél, {
       fajta: fázis === 'M' ? 'megakasztás' : 'végrehajtás', extraTÉ: def.végrehajtás_té_módosító,
       mód: l.mód, eh: l.eh, kézi: l.kézi, sebzésEh: l.sebzésEh, sebzésKézi: l.sebzésKézi, elpusztíthatatlan: l.elpusztíthatatlan,
@@ -238,6 +238,15 @@ function mpKöltés(v: Világ, id: string, mp: number): Világ {
 }
 
 /** manoverek.yaml `gépi_hatás` of a successful manőver: harci helyzet on / off, fixed wound, weapon damage, lost next attack, death. */
+/** The applier's weapon mode (V roll, or the damage without V) must meet the Erős weapon requirements (md/066_05 pontra: szúró). */
+function módEllenőrzés(v: Világ, ki: string, def: ManoverEntry, mód: number | undefined, data: GameData) {
+  const t = harcos(v, ki).karakter;
+  const info = aktívFegyverInfo(t, t.session, data);
+  const jelleg = harcFejlécÉrtékek(data, t).sebző?.módok?.[mód ?? 0]?.jelleg;
+  const hiány = info && jelleg ? fegyverMódHiány(def.követelmények, t, data, info, jelleg) : null;
+  if (hiány) throw new SimHiba(`${ki}: a ${mód ?? 0}. fegyvermód (${jelleg}) nem felel meg: ${követelményCimke(hiány, data)}`);
+}
+
 function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, l: ManőverFázisLépés, data: GameData, kocka: Kocka) {
   let világ = v;
   const alkalmazott: string[] = [];
@@ -264,7 +273,7 @@ function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, l: Man
         const vh = m.végrehajtás;
         const r = csapás(világ, m.ki, m.cél, {
           fajta: 'sebzés', előző: vh ?? null, mód: vh?.mód ?? l.mód, sebzésEh: l.sebzésEh, sebzésKézi: l.sebzésKézi,
-          elpusztíthatatlan: l.elpusztíthatatlan, sfé: l.sfé,
+          elpusztíthatatlan: l.elpusztíthatatlan, sfé: h.sfé, épBónusz: h.érték != null ? Number(h.érték) : undefined,
         }, data, kocka);
         világ = r.világ;
         sebzés = r.eredmény;

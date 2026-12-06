@@ -446,7 +446,7 @@ harci_helyzetek:
   - text: "Orgyilkos fortély 1.fok: Előny+1 Sebzés dobásra, +1 SP; 2.fok: Előny+1 Sebzés dobásra, +2 SP; 3.fok: Előny+2 Sebzés dobásra, +3 SP."
   - text: "Egyéb TÉ bónusz nincs."
   - text: "Harci taktikák NEM használhatóak."
-  - text: "Manőver: Precíz támadás használható (páncél megkerüléséhez)."
+  - text: "Manőver: Precíz támadás (páncéltalan területre / pontra) használható (páncél megkerüléséhez)."
   - text: "Manőver: Leütés hátulról, Rávetődés hátulról - észrevétlenül - követelményük az Orvtámadás helyzet."
   - text: "Manőverek és Orvtámadás viszonya: Ellenpróba dobás csak."
   hatások:

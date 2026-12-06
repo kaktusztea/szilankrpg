@@ -67,6 +67,7 @@ export interface ManőverDef {
 export interface AktívFegyverInfo {
   kategória: string;   // pl. "kardvívó", "romboló" (fegyverek.json Kategória)
   sebzésMódja: string; // a jelleg teljes szava, pl. "vágó-egyenes", "szúró", "zúzó" (fegyverek_v2.json jelleg)
+  sebzésMódok: string[]; // every mode's jelleg (`bármely_mód`)
   harcmodorSzint: number; // a fegyver kategóriájához tartozó (= használt) harcmodor szintje
 }
 
@@ -84,7 +85,7 @@ export function aktívFegyverInfo(karakter: Karakter, session: Session, data: Ga
   if (!def) return null;
   const harcmodor = data.konstansok.fegyver_kategória_harcmodor[def.kategória] ?? 'közelharc';
   return {
-    kategória: def.kategória, sebzésMódja: elsődlegesMód(def).jelleg,
+    kategória: def.kategória, sebzésMódja: elsődlegesMód(def).jelleg, sebzésMódok: def.módok.map(m => m.jelleg),
     harcmodorSzint: képzettségSzint(karakter.képzettségek, `${HARCMODOR_ID}/${harcmodor}`),
   };
 }
@@ -260,7 +261,9 @@ export function szitModÁllapot(
  *   (`nincs`: egyik sem); a session hiányában null (a webapp nem ismeri az ellenfelet: KM dönt).
  * Fegyver-alapú gépi típusok (aktívFegyver megadva):
  *   - "fegyver_kategória": az aktív fegyver Kategóriája == érték → true, egyébként false;
- *   - "fegyver_sebzéstípus": az aktív fegyver jelleg-szavának kezdőbetűje == érték-betű (V/S/Z) → true.
+ *   - "fegyver_sebzéstípus": az aktív fegyver jelleg-szavának kezdőbetűje == érték-betű (V/S/Z) → true
+ *     (`bármely_mód`: bármelyik módjáé, nem csak az elsődlegesé).
+ * "vagy": bármelyik `feltételek` elem true → true; mind false → false; különben null.
  *   aktívFegyver hiányában (nincs aktív fegyver kiválasztva) e típusok → null (manuális).
  */
 export function követelményTeljesül(
@@ -268,6 +271,10 @@ export function követelményTeljesül(
   session?: Session, aktívFegyver?: AktívFegyverInfo | null, célSession?: Session,
 ): boolean | null {
   if (köv.típus === 'egyéb') return null;
+  if (köv.típus === 'vagy') {
+    const r = (köv.feltételek ?? []).map(f => követelményTeljesül({ ...f, erősség: köv.erősség }, karakter, data, session, aktívFegyver, célSession));
+    return r.includes(true) ? true : r.every(x => x === false) ? false : null;
+  }
   if (köv.típus === 'harci_helyzet') {
     const s = köv.kire === 'cél' ? célSession : session;
     if (!s) return null;
@@ -283,7 +290,8 @@ export function követelményTeljesül(
     // A fegyver elsődleges módjának `jelleg`-je teljes szó (szúró / vágó-egyenes / vágó-íves / zúzó);
     // a kanonikus S/V/Z kód a jelleg KEZDŐBETŰJE (data layer vokabulár, fegyverek_v2.json).
     const betű = String(köv.érték ?? '').toUpperCase();
-    return aktívFegyver.sebzésMódja.toUpperCase().startsWith(betű);
+    const módok = köv.bármely_mód ? aktívFegyver.sebzésMódok : [aktívFegyver.sebzésMódja];
+    return módok.some(j => j.toUpperCase().startsWith(betű));
   }
   const küszöb = typeof köv.érték === 'number' ? köv.érték : 0;
   if (köv.típus === 'képzettség') {
@@ -310,6 +318,17 @@ export function helyzetKövetelményHiány(
   const k = (követelmények ?? []).find(x => x.típus === 'harci_helyzet' && x.erősség === 'erős'
     && követelményTeljesül(x, karakter, data, session, undefined, célSession) === false);
   return k ? (k.leírás ?? '') : null;
+}
+
+/**
+ * The weapon mode actually used must meet the Erős requirements too (Precíz támadás - pontra: a stab, not a cut
+ * with the same sword). The first failing requirement, or null.
+ */
+export function fegyverMódHiány(
+  követelmények: ManoverKövetelmény[] | undefined, karakter: Karakter, data: GameData, info: AktívFegyverInfo, jelleg: string,
+): ManoverKövetelmény | null {
+  const egy = { ...info, sebzésMódja: jelleg, sebzésMódok: [jelleg] };
+  return (követelmények ?? []).find(x => x.erősség === 'erős' && követelményTeljesül(x, karakter, data, undefined, egy) === false) ?? null;
 }
 
 /** KM decision of the requirements step (0. lépés): pending, all met, Normál missing, Erős missing. */
@@ -493,6 +512,7 @@ export function eredményHatás(hatás: string[]): string[] {
 export function követelményCimke(köv: ManoverKövetelmény, data: Pick<GameData, 'kepzettsegDefs' | 'fortelySummaries'>): string {
   switch (köv.típus) {
     case 'egyéb': return köv.leírás ?? '';
+    case 'vagy': return köv.leírás ?? (köv.feltételek ?? []).map(f => követelményCimke({ ...f, erősség: köv.erősség }, data)).join(' VAGY ');
     case 'fegyver_kategória': return `${köv.érték} harcmodor`;
     case 'fegyver_sebzéstípus': {
       const nevek: Record<string, string> = { V: 'Vágó', S: 'Szúró', Z: 'Zúzó' };

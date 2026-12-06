@@ -4319,7 +4319,7 @@
     "ingyenes_perszint": 0,
     "többszörös_típus": "",
     "többszörös_lista": [],
-    "leírás": "Különösen fájdalmas pontokat támadsz, kibillentheted ellenfeledet.",
+    "leírás": "Különösen fájdalmas pontokat támadsz, kibillentheted ellenfeledet. Harcon kívül is használható, ha a védekező nem áll ellen.",
     "kiterjeszti_normál": [],
     "kiterjeszti_erős": [],
     "fokok": [
@@ -4328,10 +4328,10 @@
         "hatás": [
           "Sebzésed: 1 ÉP.",
           "Áldozat: Fájdalomtűrés + Önuralom próba (Célszám: 12).",
-          "Rontott próba: Indulat(1) Harag vagy Félelem(1) Szorongás Státusz."
+          "Rontott próba: következő körben Indulat (X) vagy Félelem (X) Státusz (KM dönt)."
         ],
         "követelmény": [
-          "Egykezes szúró-vágó-ostor fegyver. Sikeres Precíz támadás manőver."
+          "Egykezes szúró-ostor fegyver. Sikeres Precíz támadás - pontra manőver (páncéllal nem fedett pont). Elfszabású célpont VAGY Különleges faj boncolása (X). Harci lázban nem használható."
         ],
         "követelmények": [],
         "módosítók": [],
@@ -4342,10 +4342,10 @@
         "hatás": [
           "Sebzésed: 1 ÉP.",
           "Áldozat: Fájdalomtűrés + Önuralom próba (Célszám: 15).",
-          "Rontott próba: Indulat(1) Harag vagy Félelem(1) Szorongás Státusz."
+          "Rontott próba: következő körben Indulat (X) vagy Félelem (X) Státusz (KM dönt)."
         ],
         "követelmény": [
-          "Egykezes szúró-vágó-ostor fegyver. Sikeres Precíz támadás manőver."
+          "Egykezes szúró-ostor fegyver. Sikeres Precíz támadás - pontra manőver (páncéllal nem fedett pont). Elfszabású célpont VAGY Különleges faj boncolása (X). Harci lázban nem használható."
         ],
         "követelmények": [],
         "módosítók": [],
@@ -5232,7 +5232,8 @@
         "fok": 1,
         "hatás": [
           "Leütés hátulról Manőver: +2 MP bónusz Ellenpróbánál.",
-          "Precíz támadás Manőver: +2 MP bónusz Ellenpróbánál.",
+          "Precíz támadás - páncéltalan területre Manőver: +2 MP bónusz Ellenpróbánál.",
+          "Precíz támadás - pontra Manőver: +2 MP bónusz Ellenpróbánál.",
           "Bénítás, görcs, kábulat okozása és megszüntetése. Szemgolyó kiszedése Puszta kézzel."
         ],
         "követelmény": [
@@ -5267,7 +5268,15 @@
             "feltétel": ""
           },
           {
-            "cél": "manőver:precíz_támadás",
+            "cél": "manőver:precíz_támadás_páncéltalan",
+            "érték": 2,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": ""
+          },
+          {
+            "cél": "manőver:precíz_támadás_pontra",
             "érték": 2,
             "mód": "flat",
             "forrás": "",
