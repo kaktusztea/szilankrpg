@@ -7,7 +7,8 @@ import { ManualDicePicker } from '../dobas/ManualDicePicker';
 import { KeziBonuszBtn } from '../dobas/KeziBonuszBtn';
 import { ExtrakInfo } from '../dobas/ExtrakInfo';
 import { SebzesPopup } from '../dobas/SebzesPopup';
-import { rollElőnyHátrányK20, type ProbaDobás } from '../../engine/dice';
+import { type ProbaDobás } from '../../engine/dice';
+import { céDobás } from '../../engine/harc/dobasok';
 import { sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
 import type { DobásHatás, DobásMegjegyzés, SpBónusz } from '../../engine/harc/combat-roll-info';
 import type { SebzésjellegPáncélMátrix, FegyverExtraDef } from '../../engine/data-types';
@@ -136,7 +137,7 @@ export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHat
               <KeziBonuszBtn kapszula bónusz={kéziBónusz} onChange={setKéziBónusz} />
             </TaktikaHelyzetChipek>
             <div className="dobas-btn-row">
-              <button className="tamado-dobas-btn dobas-btn-ikon" onClick={() => rögzít(rollElőnyHátrányK20(szint))}><Ikon név="kocka" méret={22} />Dobás</button>
+              <button className="tamado-dobas-btn dobas-btn-ikon" onClick={() => rögzít(céDobás(szint))}><Ikon név="kocka" méret={22} />Dobás</button>
               <ManualDicePicker szint={szint} onSelect={v => rögzít(kéziDobás(v))} alapÉrték={cé} alapLabel="CÉ" />
             </div>
           </>

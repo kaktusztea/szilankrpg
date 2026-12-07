@@ -5,7 +5,8 @@ import { PopupOverlay } from '../PopupOverlay';
 import { ElonyLepteto } from './ElonyLepteto';
 import { ForrasLista } from './ForrasLista';
 import { ManualDicePicker } from './ManualDicePicker';
-import { rollElőnyHátrányK20, kockaBontás, type ProbaDobás, clampEHSzint } from '../../engine/dice';
+import { kockaBontás, type ProbaDobás, clampEHSzint } from '../../engine/dice';
+import { sebzésDobás } from '../../engine/harc/dobasok';
 import { MegjegyzesLista, BontasNyil, kéziDobás } from './K20Reszek';
 import type { DobásHatás, DobásMegjegyzés, SpBónusz } from '../../engine/harc/combat-roll-info';
 import { netElőnySzint, sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
@@ -218,7 +219,7 @@ export function SebzesPopup({ sp, defaultElőny, téK20, sebzéstípus, jelleg, 
             <StatikusBonuszBtn bónusz={bónusz} spBónuszok={spBónuszok} onBónuszClick={handleBónuszClick} />
 
             <div className="dobas-btn-row">
-              <button className="tamado-sebzes-btn dobas-btn-ikon sebzes-dobas-btn" onClick={() => rögzít(rollElőnyHátrányK20(aktuális))} disabled={páncélKell}><Ikon név="kocka" méret={22} />Dobás</button>
+              <button className="tamado-sebzes-btn dobas-btn-ikon sebzes-dobas-btn" onClick={() => rögzít(sebzésDobás(aktuális))} disabled={páncélKell}><Ikon név="kocka" méret={22} />Dobás</button>
               <ManualDicePicker szint={aktuális} onSelect={v => rögzít(kéziDobás(v))} alapÉrték={effektívSp + bónusz} alapLabel="SP" disabled={páncélKell} />
             </div>
           </>

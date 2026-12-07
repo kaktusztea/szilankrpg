@@ -7,11 +7,10 @@ import type { Kepzettseg, Tulajdonsagok } from '../../engine/types';
 import type { KepzettsegDef, KiterjesztesEntry } from '../../engine/data-loader';
 import type { EsemenyEntry, ModositoTabla, PróbaEnyhítés, PróbaKonstansok, StatuszEntry } from '../../engine/data-types';
 import { képzettségNév as képzettségNévId, findDef } from '../../engine/azonosito';
-import { rollDie } from '../../engine/dice';
 import { PopupOverlay } from '../PopupOverlay';
 import { KepzettsegProbaPickers, type ProbaPickerId } from './KepzettsegProbaPickers';
 import { tulLabel } from '../../engine/proba/proba-common';
-import { képzettségPróbaÁllapot } from '../../engine/proba/proba-allapot';
+import { képzettségPróbaÁllapot, vállalásDobás } from '../../engine/proba/proba-allapot';
 import { useProbaDobas, useKapcsolóHalmaz } from './useProbaDobas';
 import { ProbaFejlec, ProbaEredmeny, CelszamGomb, ProbaModValaszto, ProbaSzamPicker, OsszetettChip, OsszetettPicker, ErzekSor, ProbaOsszegzo, ProbaDobasSor } from './ProbaReszek';
 
@@ -149,7 +148,7 @@ export function KepzettsegProbaPopup({
     bázis, ehSzint: eh.szint, kocka: p.kocka, nehézség: effNehézség, összetettDb, másodlagosLevonás: p.másodlagos_levonás,
     onDobott: () => {
       if (vállalás <= 0) return;
-      const k6 = rollDie(próba.vállalás.kocka);
+      const k6 = vállalásDobás(próba.vállalás.kocka);
       setVállalásEredmény({ k6, vállalásÉrték: vállalás, kritikusHiba: k6 <= vállalás });
     },
     onReset: () => setVállalásEredmény(null),

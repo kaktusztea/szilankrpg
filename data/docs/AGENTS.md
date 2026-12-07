@@ -61,6 +61,10 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
 - Ami több fülön kell: logika → `engine/`; UI → `components/` gyökér, `components/common/`, `components/dobas/`
   (dobás-popup készlet), `components/picker/` (taktika / helyzet választók). Ezek sem importálhatnak fület.
 - App-keret kivétel: `App.tsx`, `TabContent.tsx`, `overlays/` (pl. `OverlayScreenOverlay`) importálhatja a fülek tartalmát.
+- Kockadobás: `components/` nem dob közvetlenül (ESLint: tilos a `rollDie`, `rollK10` / `rollK20`, `rollElőnyHátrány*` import).
+  A popupok és a sim ugyanazt a nevesített dobást hívják: `engine/harc/dobasok.ts` (`kéDobás`, `támadóDobás`, `céDobás`,
+  `sebzésDobás`, `manőverDobás`, `lövéskitérésDobás`), próbánál `engine/proba/proba-allapot.ts` (`próbaKockák`, `vállalásDobás`).
+  Így a kocka, a darabszám és a sorrend egyezik; a sim a seedelt `kocka`-t adja át.
 - `use…` előtag csak valódi React hooknak (a `react-hooks` linter a név alapján dönt).
 - Több popup / al-popup egy komponensben: EGY összetett állapot (`useState<Popup | null>`, típusonként a saját adatával),
   nem `showX` kapcsolók halmaza (minta: `HarcScreen` `nyitott`, `ManoverDobasPopup` `alPopup`).

@@ -1,7 +1,8 @@
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import { SP_NINCS, type TavharcSzorzok } from '../engine/data-types';
-import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice';
+import { clampEHSzint, type Kocka } from '../engine/dice';
+import { céDobás as céKocka, lövéskitérésDobás, sebzésDobás } from '../engine/harc/dobasok';
 import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
 import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK20ból, távjellegMátrixKulcs } from '../engine/harc/combat-roll-info';
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
@@ -130,7 +131,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     // Beyond the last band the farthest band's target number applies.
     const sáv = sávok.find(s => l.távolság <= s.max_táv) ?? sávok[sávok.length - 1];
     const bázis = calcAkrobatikaÉrték(c, data);
-    const dobás = kocka(10);
+    const dobás = lövéskitérésDobás(kocka);
     const siker = bázis + dobás >= sáv.célszám;
     kitérés = { kategória: l.kitérés, bázis, dobás, összeg: bázis + dobás, célszám: sáv.célszám, siker };
     if (siker) return { világ, eredmény: { ...alap, kitérés, kimenet: 'kitért' } };
@@ -146,7 +147,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   /** One Célzó dobás + (hit) Sebzés. `páros`: Hátrány-1 on the CÉ roll (md/073 Páros, kétkezes hajítás). */
   const egyLövés = (vil: Világ) => {
     const eh = l.eh ?? clampEHSzint(netElőnySzint(céInfo.céHatások) + (l.páros ? PÁROS_CÉ_HÁTRÁNY : 0));
-    const céDobás = rollElőnyHátrányDie(eh, 20, kocka);
+    const céDobás = céKocka(eh, kocka);
     const célzóÉrték = bontás.cé + (l.kézi ?? 0) + céDobás.eredmény;
     const dobásRész = { céEh: eh, céHatások: céInfo.céHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`), céDobás, célzóÉrték };
     if (célzóÉrték < vé) return { világ: vil, eredmény: { ...dobásRész, kimenet: 'nem_talált' } as Record<string, unknown> };
@@ -160,7 +161,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     const páncél = karakterPáncélosztály(c, c.session, data.sebzésjellegPáncélMátrix);
     const th = harcFejlécÉrtékek(data, k);
     const pd = jelleg ? páncélSpDelta(data.sebzésjellegPáncélMátrix, jelleg, páncél, def.extrák?.map(id => ({ id })), data.fegyverExtrák, th.hc.extraKontextus) : { delta: 0 };
-    const sebDobás = rollElőnyHátrányDie(sebEh, 20, kocka);
+    const sebDobás = sebzésDobás(sebEh, kocka);
     const spÖssz = sebDobás.eredmény + sp.sp + pd.delta + (l.sebzésKézi ?? 0);
     const sfé = aktuálisSFÉ(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, def.Átütés ?? 0);
     const végsőSP = Math.max(0, spÖssz - sfé);
@@ -241,7 +242,7 @@ export function területlövés(v: Világ, l: TerületlövésLépés, data: Game
     const pajzs = l.pajzs?.[id];
     if (pajzs !== undefined && !(pajzs in PAJZS_BÓNUSZ)) throw new SimHiba(`pajzs.${id}: kicsi / közepes / nagy`);
     const célszám = alapCélszám + (pajzs ? PAJZS_BÓNUSZ[pajzs] : 0);
-    const dobás = kocka(20);
+    const dobás = céKocka(0, kocka).eredmény;
     const találat = dobás >= célszám ? 1 + Math.floor((dobás - célszám) / TERÜLET.túldobás_lépcső) : 0;
     // Every hit wounds separately: k20 + team SP + páncél mátrix - SFÉ (Átütés), VÉ -3.
     const sebek = Array.from({ length: találat }, () => {
@@ -249,7 +250,7 @@ export function területlövés(v: Világ, l: TerületlövésLépés, data: Game
       const c = harcos(világ, id).karakter;
       const páncél = karakterPáncélosztály(c, c.session, data.sebzésjellegPáncélMátrix);
       const pd = jelleg ? páncélSpDelta(data.sebzésjellegPáncélMátrix, jelleg, páncél, íj.extrák?.map(x => ({ id: x })), data.fegyverExtrák, harcFejlécÉrtékek(data, c).hc.extraKontextus) : { delta: 0 };
-      const sebDobás = kocka(20);
+      const sebDobás = sebzésDobás(0, kocka).eredmény;
       const sfé = aktuálisSFÉ(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, íj.Átütés ?? 0);
       const végsőSP = Math.max(0, sebDobás + sp + pd.delta - sfé);
       const seb = sebAlkalmaz(világ, id, végsőSP, sebTípus(jelleg), data, kocka, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó: false });

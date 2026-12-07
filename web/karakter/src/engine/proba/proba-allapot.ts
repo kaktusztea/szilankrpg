@@ -249,14 +249,21 @@ export interface PróbaEredmény {
   vállalás: { k6: number; kritikusHiba: boolean } | null;
 }
 
+/** The próba dice: the main die, then the összetett secondaries (one source for the popup and `próbaDobás`). */
+export const próbaKockák = (ehSzint: number, oldalak: number, összetettDb: number, kocka: Kocka = rollDie): ProbaDobás[] =>
+  Array.from({ length: összetettDb + 1 }, () => rollElőnyHátrányDie(ehSzint, oldalak, kocka));
+
+/** The Vállalás die (md/030): rolled after the próba dice; at most the vállalás value is a Kritikus hiba. */
+export const vállalásDobás = (oldalak: number, kocka: Kocka = rollDie): number => kocka(oldalak);
+
 /** Roll and evaluate a próba - the popup's dice order: main die (+ összetett secondaries), then the Vállalás k6. */
 export function próbaDobás(d: PróbaDobásParam, kocka: Kocka = rollDie): PróbaEredmény {
   const összetettAktív = d.összetettDb > 0 && d.célszám !== null;
-  const dobások = Array.from({ length: összetettAktív ? d.összetettDb + 1 : 1 }, () => rollElőnyHátrányDie(d.ehSzint, d.kocka, kocka));
+  const dobások = próbaKockák(d.ehSzint, d.kocka, összetettAktív ? d.összetettDb : 0, kocka);
   const összetett = összetettAktív ? összetettEredmény(d.bázis, dobások, összetettCélszámok(d.célszám!, d.összetettDb, d.másodlagosLevonás)) : null;
   const összeg = d.bázis + dobások[0].eredmény;
   const vanCél = !d.csakÖsszeg && d.célszám !== null;
-  const k6 = d.vállalás > 0 ? kocka(d.vállalásKocka) : null;
+  const k6 = d.vállalás > 0 ? vállalásDobás(d.vállalásKocka, kocka) : null;
   return {
     dobás: dobások[0],
     összeg,

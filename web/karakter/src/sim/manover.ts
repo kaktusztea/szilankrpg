@@ -1,7 +1,8 @@
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import type { ManoverEntry, ModositoTabla } from '../engine/data-types';
-import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice';
+import { clampEHSzint, type Kocka } from '../engine/dice';
+import { manőverDobás } from '../engine/harc/dobasok';
 import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
 import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
@@ -182,7 +183,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
       eredmény = 'nem';
       részlet = { alap, célszám, lehetetlen: true };
     } else {
-      const dobás = rollElőnyHátrányDie(ehSzint, mk.ellenpróba_kocka, kocka);
+      const dobás = manőverDobás(ehSzint, mk.ellenpróba_kocka, kocka);
       eredmény = alap + dobás.eredmény >= célszám ? 'igen' : 'nem';
       részlet = { alap, ehSzint, ehForrások: források.map(h => `${h.forrás}: ${h.operátor} ${h.érték}`), dobás, összeg: alap + dobás.eredmény, célszám, ...(többlet ? { többlet } : {}) };
     }

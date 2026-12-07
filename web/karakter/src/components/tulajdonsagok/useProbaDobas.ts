@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { rollElőnyHátrányDie, type ProbaDobás } from '../../engine/dice';
+import { type ProbaDobás } from '../../engine/dice';
+import { próbaKockák } from '../../engine/proba/proba-allapot';
 import { összetettCélszámok, összetettEredmény, összetettKéziFelirat, type ÖsszetettEredmény } from '../../engine/proba/proba-common';
 
 interface Opciók {
@@ -40,7 +41,7 @@ export function useProbaDobas({ bázis, ehSzint, kocka, nehézség, összetettDb
     onDobott?.();
   };
 
-  const dob = () => lezár(Array.from({ length: összetettAktív ? összetettDb + 1 : 1 }, () => rollElőnyHátrányDie(ehSzint, kocka)));
+  const dob = () => lezár(próbaKockák(ehSzint, kocka, összetettAktív ? összetettDb : 0));
 
   const kéziDobás = (érték: number) => {
     const gyűjtött = [...kézi, érték];

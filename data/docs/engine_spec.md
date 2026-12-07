@@ -3186,7 +3186,7 @@ Előny/Hátrány dobás (k6):
 
 Webapp implementáció: `TulajdonsagProbaPopup.tsx` (Játék mód, Tulajdonság box kattintás).
 Helperek: a közös `engine/proba/proba-common.ts → probaLehetetlen / probaBiztosSiker` (közvetlenül a popupból).
-Dice: `engine/dice.ts → rollElőnyHátrányDie(szint, kocka)` (a `useProbaDobas` hívja, `kocka` = `konstansok.próba.kocka`).
+Dice: `engine/proba/proba-allapot.ts → próbaKockák(ehSzint, kocka, összetettDb)` (fő kocka + összetett másodlagosok) és `vállalásDobás`; a `useProbaDobas` / Vállalás és a sim `próbaDobás` is ezt hívja (`kocka` = `konstansok.próba.kocka`). A harci dobások: `engine/harc/dobasok.ts`.
 
 ### 37.2 Képzettségpróba
 

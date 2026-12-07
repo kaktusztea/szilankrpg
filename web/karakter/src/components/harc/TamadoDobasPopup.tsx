@@ -10,7 +10,8 @@ import { ManualDicePicker } from '../dobas/ManualDicePicker';
 import { TaktikaHelyzetPicker } from '../picker/TaktikaHelyzetPicker';
 import { MegjegyzesLista, DobasKeplet, BontasNyil, k20Eredmény, kéziDobás, k20BontásSzöveg, useEHSzint, type K20Eredmény } from '../dobas/K20Reszek';
 import { aktívTerületen } from '../../engine/taktika/taktika-helpers';
-import { rollElőnyHátrányK20, type ProbaDobás } from '../../engine/dice';
+import { type ProbaDobás } from '../../engine/dice';
+import { támadóDobás } from '../../engine/harc/dobasok';
 import type { DobásInfo } from '../../engine/harc/combat-roll-info';
 import type { SebzésjellegPáncélMátrix, FegyverExtraDef } from '../../engine/data-types';
 import type { Fegyverviszony } from '../../engine/harc/ve-csokkentes-calc';
@@ -229,7 +230,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
               </>
             ) : (
               <div className="dobas-btn-row">
-                <button className="tamado-dobas-btn dobas-btn-ikon" onClick={() => rögzít(rollElőnyHátrányK20(szint))}><Ikon név="kocka" méret={22} />Dobás</button>
+                <button className="tamado-dobas-btn dobas-btn-ikon" onClick={() => rögzít(támadóDobás(szint))}><Ikon név="kocka" méret={22} />Dobás</button>
                 <ManualDicePicker szint={szint} onSelect={v => rögzít(kéziDobás(v))} alapÉrték={aktívTé} alapLabel="TÉ" />
               </div>
             )}

@@ -107,6 +107,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `version-check.ts` | Elavult HTML felismerés → egyszeri cache-kerülő újratöltés (§30b) |
 | `checkpoint-utils.ts` | Karakter verziók (checkpoint): snapshot, create, restore (truncate/append), delete - §31b |
 | `harc/talalat.ts` | Két fél közti harc-feloldás (§44): VÉ könyvelés (`véVáltozás` - a Harc fül VÉ gombja is, `véRegeneráció`, `lényRegeneráció` - élőholt / szörny, a Harc fül „Kör eleje” gombja és a sim `kör_eleje`), túldobás SP, SFÉ - Átütés, jelleg → rubrika, fegyverviszony |
+| `harc/dobasok.ts` | A harci dobások egy forrása (popup + sim): `kéDobás`, `támadóDobás`, `céDobás`, `sebzésDobás` (k20 E/H), `manőverDobás(szint, oldalak)`, `lövéskitérésDobás` (k10); `components/` csak ezeket hívhatja (ESLint) |
 | `harc/tamadas-allapot.ts` | Támadó / Sebzés popup + sim közös része: `támadóMód` (mód-delta), `sebzésAlapElőny`, `páncélSpDelta` (mátrix + cél_páncél extrák), `karakterPáncélosztály` |
 | `dice.ts` | Kockadobás: `Kocka` típus (injektálható kockaforrás: seed / kötelező értékek), rollDie(sides), rollK20/K10, `rollElőnyHátrányDie(szint, sides, kocka?)` + `rollElőnyHátrányK20`, `előnyHátrányLabel`, `kockaBontás` (bontás-szöveg), `clampEHSzint` (E/H szint [-2,+2]) |
 | `file-ops.ts` | Save/Load/Duplicate |

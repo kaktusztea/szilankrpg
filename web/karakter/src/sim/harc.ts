@@ -1,7 +1,8 @@
 import type { GameData } from '../engine/data-loader';
 import type { Karakter, Session } from '../engine/types';
 import { SP_NINCS } from '../engine/data-types';
-import { clampEHSzint, rollElőnyHátrányDie, type Kocka } from '../engine/dice';
+import { clampEHSzint, type Kocka } from '../engine/dice';
+import { kéDobás, sebzésDobás, támadóDobás } from '../engine/harc/dobasok';
 import { helyzetDef, lookupFegyver, taktikaDef } from '../engine/lookup';
 import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
@@ -153,7 +154,7 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
     if (Math.abs(l.eh?.[id] ?? 0) > 2) throw new SimHiba(`eh.${id}: -2..+2`);
     const eh = clampEHSzint((l.eh?.[id] ?? netElőnySzint(kéHatások)) + (feh[id] ?? 0));
     const kézi = (l.kézi?.[id] ?? 0) + (fkézi[id] ?? 0);
-    const dobás = rollElőnyHátrányDie(eh, 20, kocka);
+    const dobás = kéDobás(eh, kocka);
     return { id, alap: hc.ké, kézi, eh, dobás, ké: hc.ké + kézi + dobás.eredmény };
   });
   // Highest first; a tie stays in the given order and is marked simultaneous.
@@ -326,7 +327,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
       : tétel?.bónusz && th.ctx.result.támadások < 2 ? levonás : 0;
   const sebzésFajta = l.fajta === 'sebzés';
   const előző = l.előző ?? null;
-  const téDobás = sebzésFajta ? null : rollElőnyHátrányDie(eh, 20, kocka);
+  const téDobás = sebzésFajta ? null : támadóDobás(eh, kocka);
   const támadóÉrték = téDobás ? mód.té + bónuszLevonás + (l.kézi ?? 0) + téDobás.eredmény : (előző?.támadóÉrték ?? 0);
   const k20 = téDobás?.eredmény ?? előző?.k20 ?? null;
   // Hátulról támadás (`letilt ellenfél_pajzs_vé`): the target's shield / parrying weapon VÉ does not count.
@@ -375,7 +376,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
     const páncél = karakterPáncélosztály(c.karakter, c.karakter.session, data.sebzésjellegPáncélMátrix);
     const pd = páncélSpDelta(data.sebzésjellegPáncélMátrix, mód.mód?.jelleg, páncél, fegyverDef?.extrák, data.fegyverExtrák,
       { ...th.hc.extraKontextus, aktorNév: mód.mód?.aktor ?? th.hc.extraKontextus.aktorNév });
-    const sebDobás = rollElőnyHátrányDie(sebEh, 20, kocka);
+    const sebDobás = sebzésDobás(sebEh, kocka);
     const sp = sebDobás.eredmény + mód.sp + pd.delta + túl + (l.sebzésKézi ?? 0);
     const sfé = l.sfé === false ? 0 : aktuálisSFÉ(ch.hc.sfé_fizikai, mód.átütés ?? 0);
     végsőSP = Math.max(0, sp - sfé) + (l.épBónusz ?? 0);

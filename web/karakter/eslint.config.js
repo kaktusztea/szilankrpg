@@ -12,8 +12,16 @@ const engineNoComponents = {
 // so "../../engine/harc/…" does not match the "harc" tab.
 const TABS = ['aktiv', 'harc', 'harcertekek', 'tavharc', 'tulajdonsagok', 'misztikus', 'fortelyok', 'hatterek'];
 const SHARED_UI = ['common', 'dobas', 'picker'];
+// Dice rule: components/ do not roll dice themselves; the named rolls (engine/harc/dobasok.ts, engine/proba próbaKockák /
+// vállalásDobás) are shared with the headless sim, so the dice count and order match (AGENTS.md: Rétegek és modulhatárok).
+const noRawDice = {
+  group: ['**/engine/dice'],
+  importNames: ['rollDie', 'rollK10', 'rollK20', 'rollElőnyHátrányDie', 'rollElőnyHátrányK20'],
+  message: 'components/ must not roll dice directly: use engine/harc/dobasok.ts or engine/proba (próbaKockák, vállalásDobás).',
+};
+// Every components/ block carries the dice rule too (a later flat-config block replaces the rule options, not merges).
 const noImportOf = (folders, msg) => ({
-  patterns: [{ regex: `^(\\.\\./)+(${folders.join('|')})/`, message: msg }],
+  patterns: [{ regex: `^(\\.\\./)+(${folders.join('|')})/`, message: msg }, noRawDice],
 });
 const tabBlocks = TABS.map(tab => ({
   files: [`src/components/${tab}/**/*.{ts,tsx}`],
@@ -42,6 +50,11 @@ export default tseslint.config(
     files: ['src/engine/**/*.ts', 'src/sim/**/*.ts'],
     ignores: ['src/engine/**/*.test.ts', 'src/sim/**/*.test.ts'],
     rules: { 'no-restricted-imports': ['error', engineNoComponents] },
+  },
+  {
+    files: ['src/components/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [noRawDice] }] },
   },
   ...tabBlocks,
   {

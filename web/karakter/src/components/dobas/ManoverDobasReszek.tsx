@@ -5,7 +5,8 @@ import type { GameData } from '../../engine/data-loader';
 import type { ModositoTabla } from '../../engine/data-types';
 import { PopupOverlay } from '../PopupOverlay';
 import { ManualDicePicker } from './ManualDicePicker';
-import { rollElőnyHátrányDie, kockaBontás, type ProbaDobás } from '../../engine/dice';
+import { kockaBontás, type ProbaDobás } from '../../engine/dice';
+import { manőverDobás } from '../../engine/harc/dobasok';
 import { BontasNyil, kéziDobás } from './K20Reszek';
 import {
   type Mód, type ManőverDef, type KövetelményDöntés, type KövetelményÁllapot,
@@ -30,7 +31,7 @@ export function ManoverDobasSor({ alap, alapLabel, kocka, szint, dobás, setDob�
   if (!dobás) {
     return (
       <div className="dobas-btn-row">
-        <button type="button" className="tamado-dobas-btn dobas-btn-ikon" onClick={() => setDobás(rollElőnyHátrányDie(szint, kocka))}><Ikon név="kocka" méret={22} />Dobás</button>
+        <button type="button" className="tamado-dobas-btn dobas-btn-ikon" onClick={() => setDobás(manőverDobás(szint, kocka))}><Ikon név="kocka" méret={22} />Dobás</button>
         <ManualDicePicker sides={kocka} szint={szint} onSelect={v => setDobás(kéziDobás(v))} alapÉrték={alap} alapLabel={alapLabel} />
       </div>
     );

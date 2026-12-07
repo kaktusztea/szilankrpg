@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Karakter } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { PopupOverlay } from '../PopupOverlay';
-import { rollK10 } from '../../engine/dice';
+import { lövéskitérésDobás } from '../../engine/harc/dobasok';
 import { probaSiker } from '../../engine/proba/proba-common';
 import { calcAkrobatikaÉrték, lövéskitérésEsély as esély } from '../../engine/tavharc/loveskiteres-calc';
 
@@ -45,7 +45,7 @@ export function TavharcLoveskiteres({ karakter, data }: Props) {
   const választKat = (k: string) => { setKat(k); setSávIdx(null); };
   const kitérés = () => {
     if (célszám === null) return;
-    const k10 = rollK10();
+    const k10 = lövéskitérésDobás();
     setDobás({ k10, siker: probaSiker(akrobatika, k10, célszám) });
   };
 

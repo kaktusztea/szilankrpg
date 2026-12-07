@@ -9,7 +9,7 @@ import { MegjegyzesLista, DobasKeplet, BontasNyil, k20Eredmény, k20BontásSzöv
 import { aktívTerületen } from '../../engine/taktika/taktika-helpers';
 import { calcHarcComputed } from '../../engine/harc/harc-computed';
 import { collectKéDobásInfo, helyzetDobásMegjegyzések, netElőnySzint } from '../../engine/harc/combat-roll-info';
-import { rollElőnyHátrányK20 } from '../../engine/dice';
+import { kéDobás } from '../../engine/harc/dobasok';
 import type { SessionProps } from '../session-props';
 
 interface Props extends SessionProps {
@@ -44,7 +44,7 @@ export function KeDobasPopup({ data, karakter, session, setSession, pushUndo, on
 
   function dob() {
     setBontásNyitva(false);
-    setEredmény(k20Eredmény(alap, kéziBónusz, rollElőnyHátrányK20(szint)));
+    setEredmény(k20Eredmény(alap, kéziBónusz, kéDobás(szint)));
   }
 
   if (alPopup) {
