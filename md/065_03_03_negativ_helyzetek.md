@@ -20,7 +20,9 @@ hossz: 7+
   → fegyver TÉ/VÉ: 0
 ```
 
-A fegyverenkénti büntetést a [Beszorítható (enyhén/nagyon)](065_03_04_fegyver_harci_helyzetek.md) fegyver-extra adja, a fegyverhossz-kategória szerint.
+Fegyver-extrák:
+- [Beszorítható (enyhén)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-enyh%C3%A9n)
+- [Beszorítható (nagyon)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-nagyon)
 
 <br />
 
