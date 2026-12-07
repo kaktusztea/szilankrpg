@@ -279,15 +279,8 @@ Láncos fegyverekkel hajthatod végre.
   - Ellenfél fegyverhossz: minimum `1`
 
 **Hatás**:
-
-- Láncos fegyvereddel foglyul ejted ellenfeled pengéjét, amit nem tud használni
-- Ellenfél elengedi fegyverét: sikeresen lefegyverezted
-- Ellenfél tartja fegyverét:
-  - [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítói sújtják
-  - Ha nincs más fegyvere: [Pusztakezes harcértékekkel](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc) harcol
-  - Ha van fegyver másik kezében: annak harcértékeivel harcol
-- [Lefegyverezés](#lefegyverz%C3%A9s) Manőver Ellenpróbára: `+5` "Helyzetfüggő módosító" bónusz
-- [Lánccsapdából szabadítás](#l%C3%A1nccsapd%C3%A1b%C3%B3l-szabad%C3%ADt%C3%A1s) Manőver kell a fegyver kiszabadításához
+- Foglyul ejted ellenfeled fegyverét: [Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) harci helyzetbe kerül.
+- [Lefegyverzés](#lefegyverzés) manőver: Ellenpróbádra `+5` Helyzetfüggő módosító bónuszt kapsz
 
 <br />
 
@@ -300,7 +293,7 @@ Láncos fegyverrel foglyul ejtett fegyveredet kiszabadítod.
 - Nehézség: `7`
 - Fázisok: `Ellenpróba`
 
-**Hatás**: kiszabadítottad fegyveredet a láncos csapdából.
+**Hatás**: kiszabadítottad fegyveredet a láncos csapdából. A [Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) és a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet megszűnik.
 
 <br />
 
@@ -320,7 +313,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
     - `-2`: Nem kimondottan alkalmas
     - `99`: Nem alkalmas lefegyverzésre → a Manőver nem kísérelhető meg (KM)
   - Ellenfél fegyvere:
-    - `+5`: Lánccsapdában foglyul ejtett fegyver
+    - `+5`: Lánccsapdában foglyul ejtett fegyver ([Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) harci helyzet)
   - Fegyver (a te fegyvered, ha ellened alkalmazzák):
     - célszám `+2`: [Manőver Lefegyverzés ellene nehezebb](068_01_03_fegyver_extrak.md#manőver-lefegyverzés-ellene-nehezebb) fegyver-extra
     - célszám `-2`: [Manőver Lefegyverezés ellene könnyebb](068_01_03_fegyver_extrak.md#manőver-lefegyverezés-ellene-könnyebb) fegyver-extra

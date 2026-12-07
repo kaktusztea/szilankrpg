@@ -34,6 +34,7 @@ A Harci helyzetek speciális [Státuszok](080_hatasok_es_statuszok.md), melyek s
 - [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
 - [Csúszós talaj](065_03_03_negativ_helyzetek.md#csúszós-talaj)
 - [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly)
+- [Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában)
 - [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve)
 - [Gyengébb kéz](065_03_03_negativ_helyzetek.md#gyengébb-kéz)
 - [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve)

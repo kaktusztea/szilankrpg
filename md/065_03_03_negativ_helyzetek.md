@@ -86,6 +86,28 @@ A hatások alapból a kör végéig tartanak, kivéve, ha azonnal sikeres [Akrob
 
 ---
 
+## Fegyver lánccsapdában
+
+Ellenfeled láncos fegyverével foglyul ejtette a fegyvered: amíg ki nem szabadítod, nem használhatod.
+
+```
+Foglyul ejtett fegyver nem használható
+Lefegyverzés ellened: +5 Ellenpróba bónusz
+```
+
+- Ha elengeded a fegyvered: sikeresen lefegyvereztek
+- Ha tartod a fegyvered: [Helyhez kötve](#helyhez-kötve)
+  - Ha nincs más fegyvered: [Pusztakezes harcértékekkel](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc) harcolsz
+  - Ha van fegyver a másik kezedben: annak harcértékeivel harcolsz
+
+Okozza: [Lánccsapda](066_05_altalanos_manoverek.md#lánccsapda) manőver
+
+Megszűnteti: [Lánccsapdából szabadítás](066_05_altalanos_manoverek.md#lánccsapdából-szabadítás) manőver, vagy a fegyver elengedése
+
+<br />
+
+---
+
 ## Földön fekve
 
 ```
