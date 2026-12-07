@@ -2,7 +2,7 @@
 
 ## Beszorítva
 
-Szűk térben, beszorítva nem tudod fegyvered technikáit maradéktalanul alkalmazni. A hátrányt mértékét a fegyvered "Hossz" értéke dönti el. A büntetés a (fegyver-alap + Mesterfegyver bónusz + Idea bónusz) TÉ/VÉ összesített értékeket érinti.
+Szűk térben, beszorítva nem tudod fegyvered technikáit maradéktalanul alkalmazni. A hátrányt mértékét a fegyvered "Hossz" értéke dönti el. A büntetés a TÉ/VÉ összesített értékeket érinti (fegyver-alap + Mesterfegyver bónusz + Idea bónusz).
 
 ```
 Fegyver hossz értéke
