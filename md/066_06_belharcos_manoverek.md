@@ -173,11 +173,12 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 
 ### Leforgatás/Irányítás
 
-- Nehézség: `10`
+- Nehézség: `8`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Helyzetfüggő módosítók:
   - Ellenfél helyzete:
-    - `+4`: Leszorított ellenfél ([harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen))
+    - `+4`: [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol)
+    - `+10`: [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen)
 
 **Hatás**:
 
