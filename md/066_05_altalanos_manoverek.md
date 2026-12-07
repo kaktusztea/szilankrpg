@@ -349,11 +349,14 @@ Célod ellenfeled ájulása. A [Precíz támadás - pontra](#precíz-támadás--
 
 **Hatás**:
 
-- Ha a sebzés eléri az áldozat `Max ÉP / 4 ↓` értéket, akkor az az eszméletét veszti.
-- Ha nem éri el, akkor az áldozat eszméletén marad, de ✴️ [Eszmélet (2) Bódultság](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g) Státuszt kap és annak módosítóival harcol tovább. A **Hátulról támadás** szituáció megszűnik.
-- A sebzés `FP` sebesülésként jelenik meg mindkét esetben (minden `5.` ÉP).
+- Sebzés >= Áldozat `Max ÉP / 4 ↓`, akkor Státusz: ✴️ [Eszmélet (3) Ájulás](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-3-%C3%A1jul%C3%A1s)
+- Ha kisebb, az áldozat eszméletén marad, de Státusz: ✴️ [Eszmélet (2) Bódultság](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g)
+- **Hátulról támadás** harci helyzet megszűnik.
+- Sebzés: `FP` sebesülésként jelenik (minden `5.FP → 1 ÉP`).
 
-**Megjegyezés**: a **Fegyver markolat** sebzése: `k20 + 0 SP + Erőbónusz` (Zúzó)
+**Fegyver markolat** sebzés:
+- `k20 + 0 SP + Erőbónusz`
+- Zúzó
 
 **Kapcsolódik**: [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély
 
