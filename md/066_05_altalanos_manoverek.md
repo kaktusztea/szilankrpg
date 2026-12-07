@@ -272,21 +272,22 @@ Láncos fegyverekkel hajthatod végre.
 
 - Nehézség: `9`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Használt láncos fegyverre [Mesterfegyver fortély](fortelyok.harci/mesterfegyver.md) – `1.fok`
+- 🟨 Normál követelmény:
+  - Láncos fegyveredre: [Mesterfegyver fortély](fortelyok.harci/mesterfegyver.md) – `1.fok`
 - 🟥 Erős követelmény:
   - Láncos fegyver használata
-  - Minimum `1` fegyverhossz-kategória nagyságú fegyver ellen lehet csak használni
+  - Ellenfél fegyverhossz: minimum `1`
 
 **Hatás**:
 
-- Láncos fegyvereddel foglyul ejted ellenfeled pengéjét, melyet a továbbiakban nem tud használni, amíg ki nem szabadítja azt.
-- Ha ellenfeled elengedi fegyverét, akkor gyakorlatilag sikeres [Lefegyverzéssé](#lefegyverz%C3%A9s) változik a Manőver
-- Ha továbbra is kezében tartja:
+- Láncos fegyvereddel foglyul ejted ellenfeled pengéjét, amit nem tud használni
+- Ellenfél elengedi fegyverét: sikeresen lefegyverezted
+- Ellenfél tartja fegyverét:
   - [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítói sújtják
-  - Ha másik keze üres, akkor [Pusztakezes harc](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc) harcértékekkel harcol
-  - Kétkezes harc esetén a továbbiakban a másik kezében tartott fegyver harcértékeivel küzd.
-- a foglyul ejtett fegyverre a [Lefegyverezés](#lefegyverz%C3%A9s) Manőver `+5` dobásmódosítót kap (lásd a Lefegyverzés Helyzetfüggő módosítóit)
-- A fegyvert kiszabadítani [Lánccsapdából szabadítás](#l%C3%A1nccsapd%C3%A1b%C3%B3l-szabad%C3%ADt%C3%A1s) Manőverrel lehet.
+  - Ha nincs más fegyvere: [Pusztakezes harcértékekkel](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc) harcol
+  - Ha van fegyver másik kezében: annak harcértékeivel harcol
+- [Lefegyverezés](#lefegyverz%C3%A9s) Manőver Ellenpróbára: `+5` "Helyzetfüggő módosító" bónusz
+- [Lánccsapdából szabadítás](#l%C3%A1nccsapd%C3%A1b%C3%B3l-szabad%C3%ADt%C3%A1s) Manőver kell a fegyver kiszabadításához
 
 <br />
 
