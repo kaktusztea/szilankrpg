@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import type { GameData } from '../../engine/data-loader';
 import type { Karakter, Session, PushUndo, SetSession } from '../../engine/types';
 import { kötelezőTaktikaSzinkron } from '../../engine/taktika/kotelezo-taktika';
+import { státuszFogásSzinkron } from '../../engine/taktika/helyzet-helpers';
 import { hatásFeliratok, fmtHatásSzöveg } from '../formatters';
 import { StatuszPickerOverlay } from './StatuszPickerOverlay';
 import { PickerOverlay } from '../picker/PickerOverlay';
@@ -31,7 +32,7 @@ const NARRATÍV_ÉRTÉKEK = [
 export function AktivStatuszok({ data, karakter, session, setSession, pushUndo, státuszPerElem, eseményNév }: Props) {
   // Status list change + the taktikák it makes mandatory (Félelem → Védő (3) …): set / removed together
   const státuszVáltás = (f: (st: string[]) => string[]) =>
-    setSession(s => kötelezőTaktikaSzinkron(s, { ...s, aktív_státuszok: f(s.aktív_státuszok) }, karakter, data));
+    setSession(s => kötelezőTaktikaSzinkron(s, státuszFogásSzinkron({ ...s, aktív_státuszok: f(s.aktív_státuszok) }, data), karakter, data));
   const [showPicker, setShowPicker] = useState(false);
   const [showNarratív, setShowNarratív] = useState(false);
   const [narÉrték, setNarÉrték] = useState<number | undefined>(undefined);

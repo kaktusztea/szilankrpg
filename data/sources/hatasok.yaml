@@ -111,6 +111,11 @@ hatások:
   leírás: "Mozogni tudsz, harcolni nem. Minden támadás ellened automatikusan sebző. KÉ dobás engedélyezett."
   mechanika: [{mód: "letilt", cél: "harci_képesség"}]
 
+- id: "csak_egyfegyveres_fogás"
+  név: "Csak egyfegyveres fogás"
+  leírás: "Csak Egyfegyveres fegyverfogás választható (Kétkezes harc, Fegyver + pajzs, Fegyver + hárítófegyver nem)."
+  mechanika: [{mód: "letilt", cél: "fegyverfogás"}]
+
 - id: "manőver_nem_végezhető"
   név: "Manőver nem végezhető"
   leírás: "Csak védekező félként vehetsz részt egy manőverben."

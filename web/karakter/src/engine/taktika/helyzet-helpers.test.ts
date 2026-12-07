@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fegyverviszonyBeállít, helyzetFelvéve, lekerülők, lekerülőkLe, sessionFegyverviszony } from './helyzet-helpers';
+import { fegyverviszonyBeállít, helyzetFelvéve, státuszFogásSzinkron, lekerülők, lekerülőkLe, sessionFegyverviszony } from './helyzet-helpers';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 import type { Session } from '../types';
 
@@ -21,6 +21,22 @@ describe('helyzetFelvéve (helyzet switched on from the picker)', () => {
     const ki = helyzetFelvéve(s({ fegyverfogás: 'kétkezes', kétkezes_harc: true, aktív_pajzs: true, aktív_fegyver_bal_index: 1 }), 'Lovas harc', data);
     expect(ki).toMatchObject({ fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 });
     expect(helyzetFelvéve(s({ fegyverfogás: 'egyfegyveres', aktív_pajzs: true }), 'Lovas harc', data).aktív_pajzs).toBe(true);
+  });
+});
+
+describe('státuszFogásSzinkron (Kéz (1): csak egyfegyveres fogás)', () => {
+  const data = loadGameDataSync();
+  const s = (patch: Partial<Session>): Session => ({ ...data.testKarakter.session, ...patch });
+  const kétkezes = { fegyverfogás: 'kétkezes', kétkezes_harc: true, aktív_pajzs: false, aktív_fegyver_bal_index: 1 } as const;
+  it('Kéz (1) → egyfegyveres, bal kéz / pajzs ürül', () => {
+    expect(státuszFogásSzinkron(s({ ...kétkezes, aktív_státuszok: ['kéz (1)'] }), data))
+      .toMatchObject({ fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 });
+  });
+  it('tiltó státusz nélkül / már egyfegyveresen: ugyanaz a session', () => {
+    const a = s({ ...kétkezes, aktív_státuszok: ['láb (1)'] });
+    expect(státuszFogásSzinkron(a, data)).toBe(a);
+    const b = s({ fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1, aktív_státuszok: ['kéz (1)'] });
+    expect(státuszFogásSzinkron(b, data)).toBe(b);
   });
 });
 

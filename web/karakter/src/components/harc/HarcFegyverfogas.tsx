@@ -3,6 +3,7 @@ import type { Session } from '../../engine/types';
 import { PickerOverlay } from '../picker/PickerOverlay';
 import { kétkezesLehetséges, isHárító } from '../../engine/harc/fegyver-helpers';
 import { lookupFegyver, helyzetDef } from '../../engine/lookup';
+import { státuszCsakEgyfegyveres } from '../../engine/effekt';
 
 interface Props extends Pick<HarcBaseProps, 'data' | 'karakter' | 'session'> {
   onSelect: (patch: Partial<Session>) => void;
@@ -17,6 +18,7 @@ export function HarcFegyverfogas({ data, karakter, session, onSelect, onClose }:
 
   function isDisabled(id: string): boolean {
     if (kétkezesFegyver && id !== 'egyfegyveres') return true;
+    if (id !== 'egyfegyveres' && státuszCsakEgyfegyveres(session, data)) return true;
     if (id === 'fegyver_pajzs' && !karakter.pajzs?.méret) return true;
     // A pajzs "nincs"-re állítva a Felszerelésben (kizárt_auto) → nem használható fegyverfogásként.
     if (id === 'fegyver_pajzs' && karakter.felszerelés?.kizárt_auto?.includes('pajzs')) return true;

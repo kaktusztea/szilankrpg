@@ -550,6 +550,45 @@ státuszok:
       érték: -2
       cél: tulajdonságpróba
       alcél: "tulajdonság:önuralom"
+- id: kéz
+  név: Kéz
+  kategória: fizikai
+  többszörös: false
+  alkategóriák: []
+  fokok:
+  - fok: 1
+    alcím: Használhatatlan
+    megjegyzések:
+    - text: "Okozhatja: Kéztörés, Csonkolás (kéz). Törésből meggyógyul, csonkolásból nem."
+    hatások:
+    - hatás: csak_egyfegyveres_fogás
+    - hatás: narratív
+      cél: harci_képesség
+      megjegyzés: "Abban a kézben semmit nem tarthatsz (fegyver, pajzs)"
+    - hatás: narratív
+      cél: harci_képesség
+      megjegyzés: "Kétkezes fegyver nem használható"
+    - hatás: narratív
+      cél: harci_képesség
+      megjegyzés: "Ha az erősebb kezed: Gyengébb kéz harci helyzet"
+- id: láb
+  név: Láb
+  kategória: fizikai
+  többszörös: false
+  alkategóriák: []
+  fokok:
+  - fok: 1
+    alcím: Használhatatlan
+    megjegyzések:
+    - text: "Okozhatja: Lábtörés, Csonkolás (láb). Törésből meggyógyul, csonkolásból nem."
+    hatások:
+    - hatás: mozgás_feleződik
+    - hatás: hátrány
+      érték: -1
+      cél: té_dobás
+    - hatás: hátrány
+      érték: -2
+      cél: fizikai_próba
 - id: mérgezés
   név: Mérgezés
   kategória: fizikai

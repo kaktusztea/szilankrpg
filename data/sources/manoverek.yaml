@@ -58,10 +58,10 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Levágtad ellenfeled kezét."
+      - "Levágtad ellenfeled kezét: Kéz (1) Használhatatlan Státusz (végleges)."
       - "Kéz: áldozat max ÉP/3↑ sebzés szükséges a levágáshoz."
     passzív:
-      - "Ellenfeled levágta a kezedet."
+      - "Ellenfeled levágta a kezedet: Kéz (1) Használhatatlan Státusz (végleges)."
       - "Kéz: max ÉP/3↑ sebzés szükséges a levágáshoz."
   id: "csonkolás_kéz"
   fázis_info:
@@ -86,10 +86,10 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Levágtad ellenfeled lábát."
+      - "Levágtad ellenfeled lábát: Láb (1) Használhatatlan Státusz (végleges)."
       - "Láb: áldozat max ÉP/2↑ sebzés szükséges a levágáshoz."
     passzív:
-      - "Ellenfeled levágta a lábadat."
+      - "Ellenfeled levágta a lábadat: Láb (1) Használhatatlan Státusz (végleges)."
       - "Láb: max ÉP/2↑ sebzés szükséges a levágáshoz."
   id: "csonkolás_láb"
   fázis_info:
@@ -889,9 +889,9 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "7 ÉP sebzés, kéz használhatatlan."
+      - "7 ÉP sebzés, Kéz (1) Használhatatlan Státusz."
     passzív:
-      - "7 ÉP sebzés, a kezed használhatatlan."
+      - "7 ÉP sebzés, Kéz (1) Használhatatlan Státusz."
   id: "kéztörés"
   gépi_hatás:
     - { típus: "seb", kire: "cél", érték: 7, seb_típus: "Z" }
@@ -911,9 +911,9 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "9 ÉP sebzés, láb használhatatlan."
+      - "9 ÉP sebzés, Láb (1) Használhatatlan Státusz."
     passzív:
-      - "9 ÉP sebzés, a lábad használhatatlan."
+      - "9 ÉP sebzés, Láb (1) Használhatatlan Státusz."
   id: "lábtörés"
   gépi_hatás:
     - { típus: "seb", kire: "cél", érték: 9, seb_típus: "Z" }

@@ -2,7 +2,7 @@ import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { buildAktívFeltételek } from '../feltetelek';
-import { aktívTiltások } from '../effekt';
+import { aktívTiltások, státuszCsakEgyfegyveres } from '../effekt';
 import { lookupFegyver, fortélyDef, helyzetDef, helyzetDefId, státuszDef } from '../lookup';
 import { parseStátusz } from '../statusz';
 import type { LekerülőAkció } from '../data-types';
@@ -35,6 +35,15 @@ export function isHelyzetAvailable(
   return true;
 }
 
+const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 } as const;
+
+/** Session after a status change: a status allowing only Egyfegyveres fogás (Kéz (1)) drops kétkezes / pajzs / bal kéz. */
+export function státuszFogásSzinkron(s: Session, data: GameData): Session {
+  if (!státuszCsakEgyfegyveres(s, data)) return s;
+  if (s.fegyverfogás === 'egyfegyveres' && !s.kétkezes_harc && !s.aktív_pajzs && s.aktív_fegyver_bal_index === -1) return s;
+  return { ...s, ...EGYFEGYVERES };
+}
+
 /**
  * Session after switching on a helyzet: the helyzetek it excludes (`kizár_helyzetek`) are dropped, `tiltja_taktikákat`
  * clears the taktikák, a `tiltott_fegyverfogások` hit falls back to egyfegyveres (no kétkezes / pajzs / bal kéz).
@@ -45,7 +54,7 @@ export function helyzetFelvéve(s: Session, név: string, data: GameData): Sessi
   const fogásTiltott = !!def?.tiltott_fegyverfogások?.includes(s.fegyverfogás);
   return {
     ...s,
-    ...(fogásTiltott ? { fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 } : {}),
+    ...(fogásTiltott ? EGYFEGYVERES : {}),
     aktív_helyzetek: [...s.aktív_helyzetek, név].filter(h => !kizártNevek.includes(h)),
     aktív_taktikák: def?.tiltja_taktikákat ? [] : s.aktív_taktikák,
   };

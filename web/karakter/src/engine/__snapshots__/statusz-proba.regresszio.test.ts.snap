@@ -434,6 +434,38 @@ exports[`statusz-proba regressziós snapshot > státusz × Tulajdonságpróba 1`
     "szituációs": [],
     "tiltott": false,
   },
+  "Láb (1) | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
   "Rosszullét (1) | edzettség": {
     "források": [
       "Rosszullét (Közepes): -1",
@@ -12565,6 +12597,262 @@ exports[`statusz-proba regressziós snapshot > státusz × minta-képzettség ×
     "szint": 0,
     "szituációs": [],
     "tiltott": true,
+  },
+  "Láb (1) | akrobatika | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | akrobatika | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | akrobatika | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | akrobatika | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | arkánum_asztrálmágia | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | arkánum_asztrálmágia | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | arkánum_asztrálmágia | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | arkánum_asztrálmágia | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | befolyásolás | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | befolyásolás | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | befolyásolás | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | befolyásolás | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | előadóművészet | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | előadóművészet | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | előadóművészet | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | előadóművészet | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | harcmodor | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | harcmodor | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | harcmodor | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | harcmodor | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lexikum | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lexikum | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lexikum | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lexikum | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lopás | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lopás | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lopás | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | lopás | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | észlelés | edzettség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | észlelés | erő": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | észlelés | gyorsaság": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
+  },
+  "Láb (1) | észlelés | ügyesség": {
+    "források": [
+      "Láb (Használhatatlan): -2",
+    ],
+    "szint": -2,
+    "szituációs": [],
+    "tiltott": false,
   },
   "Rosszullét (1) | akrobatika | edzettség": {
     "források": [

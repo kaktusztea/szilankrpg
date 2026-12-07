@@ -1688,6 +1688,94 @@
     ]
   },
   {
+    "id": "kéz",
+    "név": "Kéz",
+    "kategória": "fizikai",
+    "többszörös": false,
+    "alkategóriák": [],
+    "fokok": [
+      {
+        "fok": 1,
+        "alcím": "Használhatatlan",
+        "megjegyzések": [
+          {
+            "text": "Okozhatja: Kéztörés, Csonkolás (kéz). Törésből meggyógyul, csonkolásból nem."
+          }
+        ],
+        "hatások": [
+          {
+            "mód": "letilt",
+            "cél": "fegyverfogás",
+            "hatás_id": "csak_egyfegyveres_fogás",
+            "hatás_név": "Csak egyfegyveres fogás"
+          },
+          {
+            "mód": "szöveges",
+            "cél": "harci_képesség",
+            "megjegyzés": "Abban a kézben semmit nem tarthatsz (fegyver, pajzs)",
+            "hatás_id": "narratív",
+            "hatás_név": "Narratív"
+          },
+          {
+            "mód": "szöveges",
+            "cél": "harci_képesség",
+            "megjegyzés": "Kétkezes fegyver nem használható",
+            "hatás_id": "narratív",
+            "hatás_név": "Narratív"
+          },
+          {
+            "mód": "szöveges",
+            "cél": "harci_képesség",
+            "megjegyzés": "Ha az erősebb kezed: Gyengébb kéz harci helyzet",
+            "hatás_id": "narratív",
+            "hatás_név": "Narratív"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "láb",
+    "név": "Láb",
+    "kategória": "fizikai",
+    "többszörös": false,
+    "alkategóriák": [],
+    "fokok": [
+      {
+        "fok": 1,
+        "alcím": "Használhatatlan",
+        "megjegyzések": [
+          {
+            "text": "Okozhatja: Lábtörés, Csonkolás (láb). Törésből meggyógyul, csonkolásból nem."
+          }
+        ],
+        "hatások": [
+          {
+            "mód": "szorzó",
+            "érték": 0.5,
+            "cél": "mozgás",
+            "hatás_id": "mozgás_feleződik",
+            "hatás_név": "Mozgás - feleződik"
+          },
+          {
+            "mód": "hátrány",
+            "érték": -1,
+            "cél": "té_dobás",
+            "hatás_id": "hátrány",
+            "hatás_név": "Hátrány-1: TÉ dobás"
+          },
+          {
+            "mód": "hátrány",
+            "érték": -2,
+            "cél": "fizikai_próba",
+            "hatás_id": "hátrány",
+            "hatás_név": "Hátrány-2: Fizikai próba"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "mérgezés",
     "név": "Mérgezés",
     "kategória": "fizikai",

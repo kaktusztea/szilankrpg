@@ -780,6 +780,28 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "státusz Láb (1)": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Láb (1)",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "státusz Rosszullét (1)": {
     "c": {
       "céHatások": [],
@@ -1910,6 +1932,28 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "státusz Láb (1)": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Láb (1)",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
         },
       ],
       "téMegjegyzések": [],
@@ -3050,6 +3094,28 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "státusz Láb (1)": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Láb (1)",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "státusz Rosszullét (1)": {
     "c": {
       "céHatások": [],
@@ -4098,6 +4164,28 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "státusz Láb (1)": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Láb (1)",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
   "státusz Rosszullét (1)": {
     "c": {
       "céHatások": [],
@@ -5127,6 +5215,28 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -2,
+        },
+      ],
+      "téMegjegyzések": [],
+    },
+  },
+  "státusz Láb (1)": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [
+        {
+          "cél": "té_dobás",
+          "forrás": "Láb (1)",
+          "megjegyzés": undefined,
+          "operátor": "hátrány",
+          "érték": -1,
         },
       ],
       "téMegjegyzések": [],

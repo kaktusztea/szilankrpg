@@ -60,6 +60,12 @@ export function státuszLetiltottFortélyok(session: Pick<Session, 'aktív_stát
   return ki;
 }
 
+/** Valamelyik aktív státusz csak Egyfegyveres fogást enged (md/081 „Csak egyfegyveres fogás", `letilt fegyverfogás`; pl. Kéz (1)). */
+export function státuszCsakEgyfegyveres(session: Pick<Session, 'aktív_státuszok'>, data: Pick<GameData, 'statuszok'>): boolean {
+  if (!session.aktív_státuszok?.length || !data.statuszok) return false;
+  return gyűjtStátuszEffektek(session, data).some(e => e.mód === 'letilt' && e.cél === 'fegyverfogás');
+}
+
 /** Fortély-módosítók + alapesetek (fok 0) aktív effektjei. Státusz által letiltott fortély kimarad (md/081). */
 export function gyűjtFortélyEffektek(
   k: Karakter, session: Session, data: GameData,

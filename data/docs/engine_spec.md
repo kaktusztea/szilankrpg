@@ -3393,6 +3393,8 @@ Ha a helyzet hozzáadásakor a karakter tiltott fogásban van → automatikusan 
 | Lovas harc | fegyver_hárító, kétkezes |
 | Léglovas harc | fegyver_hárító, kétkezes |
 
+Státuszból: a `csak_egyfegyveres_fogás` Hatás (`letilt fegyverfogás`, md/081; pl. Kéz (1) Használhatatlan) minden nem-Egyfegyveres fogást letilt a pickerben (`státuszCsakEgyfegyveres`, effekt.ts). Státusz-váltáskor (AktivStatuszok) a `státuszFogásSzinkron` (helyzet-helpers.ts) Egyfegyveresre állít, a bal kéz / pajzs ürül.
+
 ### 38.5 Lovas taktikák
 
 Két új taktika a `taktikak.yaml`-ba:

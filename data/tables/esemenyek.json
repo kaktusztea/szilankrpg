@@ -183,6 +183,11 @@
     "csoport": "képesség"
   },
   {
+    "id": "fegyverfogás",
+    "név": "Fegyverfogás",
+    "csoport": "képesség"
+  },
+  {
     "id": "manőver",
     "név": "Manőver képesség",
     "csoport": "képesség"
