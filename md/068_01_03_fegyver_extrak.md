@@ -166,16 +166,30 @@ Hatás: cél Pajzs-VÉ: -1 (végleg)
 
 Kimondottan pajzs megrongálására alkalmas fegyver.
 
-### Pajzsbénító
+### Pajzsbénító - kisebb
 
 ```
-id: pajzsbénító
+id: pajzsbénító_kisebb
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
-Hatás:    Kisebb hajítófegyver
+Hatás:  Kisebb hajítófegyver
              Cél Pajzs-VÉ: -3 (kihúzásig)
              Harci helyzet: Blokkolt - közepesen
-          Szálfegyver
+```
+
+Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
+
+Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen), [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
+<br />
+
+### Pajzsbénító - szálfegyver
+
+```
+id: pajzsbénító_szálfegyver
+Állapot: aktív
+Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
+Hatás:  Szálfegyver
              Cél Pajzs-VÉ: -5 (kihúzásig)
              Harci helyzet: Blokkolt - erősen
 ```
