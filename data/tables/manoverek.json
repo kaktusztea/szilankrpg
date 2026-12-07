@@ -877,23 +877,24 @@
     "fázisok": "E",
     "hatás": {
       "aktív": [
-        "Ájulás ha sebzés ≥ ÉP/4↓.",
-        "Egyébként Bódultság státusz.",
-        "Sebzés FP-ként jelenik meg."
+        "Sebzés ≥ áldozat Max ÉP/4↓: Státusz Eszmélet (3) Ájulás.",
+        "Egyébként Státusz Eszmélet (1) Bódultság.",
+        "Orvtámadás harci helyzet megszűnik.",
+        "Sebzés FP-ként (minden 5. FP → 1 ÉP)."
       ],
       "passzív": [
-        "Elájulsz ha a sebzés ≥ ÉP/4↓.",
-        "Egyébként Bódultság státusz.",
-        "Sebzés FP-ként jelenik meg."
+        "Sebzés ≥ Max ÉP/4↓: Státusz Eszmélet (3) Ájulás.",
+        "Egyébként Státusz Eszmélet (1) Bódultság.",
+        "Sebzés FP-ként (minden 5. FP → 1 ÉP)."
       ]
     },
     "id": "leütés_hátulról",
     "fázis_info": {
       "aktív": {
-        "E": "Ájulás, ha a sebzés eléri az áldozat Max ÉP/4↓ értékét; egyébként Bódultság. A sebzés FP-ként jelenik meg. Fegyver markolat sebzése: k20+0 SP + Erőbónusz (Zúzó)."
+        "E": "Sebzés ≥ áldozat Max ÉP/4↓: Eszmélet (3) Ájulás; egyébként Eszmélet (1) Bódultság. Orvtámadás megszűnik. Sebzés FP-ként (minden 5. FP → 1 ÉP). Fegyver markolat sebzése: k20+0 SP + Erőbónusz (Zúzó)."
       },
       "passzív": {
-        "E": "Elájulsz, ha a sebzés eléri a Max ÉP/4↓ értékedet; egyébként Bódultság. A sebzés FP-ként jelenik meg."
+        "E": "Sebzés ≥ Max ÉP/4↓: Eszmélet (3) Ájulás; egyébként Eszmélet (1) Bódultság. Sebzés FP-ként (minden 5. FP → 1 ÉP)."
       }
     },
     "követelmények": [
