@@ -15971,20 +15971,18 @@ Ha egy fegyver mellé simán pajzsot fogsz a másik kezedbe az **nem kétkezes s
 
 ## 🟣 Kínokozás (2)
 
-Harc közben nem a pusztítás a célod, hanem különösen fájdalmas pontokat támadsz, amivel kibillentheted ellenfeledet lelki nyugalmából.
-
-Támadás előtt kell bejelentened, hogy alkalmazni akarod ezt az ismeretet.
-
-### Megkötések
-
-- A fortély alapból csak elfszabásúak ellen használható, ha anatómiájuk nem titok, vagy nem ismeretlen az alkalmazó számára.
-- Csak egykezes szúró-vágó-ostor fegyverrel, amellyel lehetséges pontra támadni
-- Csak vértmentes pontot támadhatsz
-- A fortély által leírt előnyök **nem** érvényesülnek semmilyen világi, vagy mágikus módszerrel kiváltott harci lázban.
+Harc közben nem a pusztítás a célod, hanem különösen fájdalmas pontokat támadsz, amivel kibillentheted ellenfeledet lelki nyugalmából. Támadás előtt kell bejelentened, hogy alkalmazni akarod ezt az ismeretet.\
+Harcon kívül is használható - ha nem áll ellen a védekező - ilyenkor is alkalmazható a hatás.
 
 ### 1. fok, 2.fok
 
-🔒 **Követelmény**: Sikeres [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) manőver
+🔒 **Követelmény**:
+
+- [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) manőver sikeres - páncéllal nem fedett pontra
+- Csak egykezes szúró-ostor fegyverrel, amivel pontra támadhatsz
+- Csak elfszabásúak ellen, vagy ha megvan [Különleges faj boncolása](../fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+- Célpont páncél lefedettség `100%` alatti
+- Harci lázban nem használható
 
 🌟 **Hatás**: Eltaláltad a kiszemelt fájdalmas pontot ellenfeled testén
 
@@ -15996,10 +15994,10 @@ Sebzésed: 1 ÉP
     2.fok: 15 Célszám
 ```
 
-Ha az áldozat elrontja a próbát, akkor a következő körben valamelyik módosítóval harcol (KM dönt):
+Rontott próba: következő körben valamelyik alábbi **Státusz** módosítóival harcol (KM dönt):
 
-- [Indulat (1) Harag](../082_statuszok.md#%EF%B8%8F-indulat-1-harag)
-- [Félelem (1) Szorongás](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
+- [Indulat (X)](../082_statuszok.md#%EF%B8%8F-indulat-1-harag)
+- [Félelem (X)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
 
 ---
 
@@ -16353,7 +16351,8 @@ A precízitást igénylő manőverek nagy tudója vagy. Ismered a test sebezhet�
 🌟 **Hatás**:
 
 - [Leütés hátulról](../066_05_altalanos_manoverek.md#leütés-hátulról) Manőver esetén `+2` bónusz **Ellenpróbánál**
-- [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) Manőver esetén: `+2` bónusz **Ellenpróbánál**
+- [Precíz támadás - páncéltalan területre](../066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) Manővernél: `+2` bónusz **Ellenpróbánál**
+- [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) Manővernél: `+2` bónusz **Ellenpróbánál**
 - Extra:
   - Ismer olyan kényes pontokat, amelyekkel béníthat, görcsöt vagy kábulatot okozhat, és az ilyen technikával okozott ugyanilyen hatásokat szüntethet meg.
   - Szemgolyót szedhet ki harc közben Puszta kézzel.
@@ -18788,13 +18787,14 @@ Többször felvehető - egyedi fajonként.
 
 Ha olyan faj anatómiáját akarod megismerni, amely KM-ed szerint nem fér bele az [Élettan](../fortelyok.altalanos/elettan.md) fortély által nyújtott általános ismereti körbe, akkor fel kell venned minden ilyen speciális fajra (vagy faj-csoportra) ezt a Szabad Fortélyt. Például: aun, amund, sárkány, ...
 
-Ha alaposan felboncolsz egy nem elfszabású lényt, akkor onnantól arra a fajra is alkalmazhatod a [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) Manővert.
+Ha alaposan felboncolsz egy nem elfszabású lényt, akkor onnantól arra a fajra is alkalmazhatod a [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) Manővert és a [Kínokozás](../fortelyok.harci/kinokozas.md) fortélyt.
 
 A fenti információ más módon - ritka, titkos fóliásokkal bújásával - is kinyerhető, amennyiben azokban részletes leírás található a lény anatómiájáról.
 
 ### Kapcsolódik
 
-- [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) Manőver
+- [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) Manőver
+- [Kínokozás](../fortelyok.harci/kinokozas.md) fortély
 
 ### Követelmény
 
@@ -22173,7 +22173,8 @@ SFÉ mindig érvényesül
   aktuális értékét.
 
 Fedetlen terület célzásához:
-  → Precíz támadás manőver
+  → Precíz támadás - páncéltalan területre
+  → Precíz támadás - pontra
 ```
 
 ```
@@ -22650,7 +22651,7 @@ SFÉ: páncéltól és a fegyver
      Átütésétől függ
 ```
 
-A páncél `SFÉ` értékét kell levonni a sebzés `SP` értékéből. Ha a támadó sikeresen alkalmazta a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manővert fedetlen terület ellen, az `SFÉ` nem számít.
+A páncél `SFÉ` értékét kell levonni a sebzés `SP` értékéből. Ha a támadó sikeresen alkalmazta a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) vagy a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) manővert, az `SFÉ` nem számít.
 
 ---
 
@@ -22750,7 +22751,7 @@ Végső SP = 16 SP - 10 SFÉ
 6 SP →  -6 ÉP, -3 VÉ
 ```
 
-A láncing `SFÉ`-je mindig érvényesül. Ha Tetves fedetlen területet akarna eltalálni (pl. Rühes alkarját), ahhoz a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manővert kellene alkalmaznia – a `60%`-os lefedettség alapján `6`-os Nehézséggel.
+A láncing `SFÉ`-je mindig érvényesül. Ha Tetves fedetlen területet akarna eltalálni (pl. Rühes alkarját), ahhoz a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manővert kellene alkalmaznia – Nehézség `5`, a `60%`-os lefedettség miatt `-1` módosítóval.
 
 ---
 
@@ -23078,8 +23079,8 @@ Fájdalomtűrés (6)
  → 2 könnyítés a TÉ levonásokra
 
 Harcmodor: 6.szint
- → Precíz támadás manőver
-   alkalmazható
+ → Precíz támadás manőverek
+   alkalmazhatóak
 ```
 
 ```
@@ -23202,13 +23203,13 @@ VÉ: 51
 
 ---
 
-### Gustav második sebe – Precíz támadás  (`S3` kategória)
+### Gustav második sebe – Precíz támadás - páncéltalan területre  (`S3` kategória)
 
-Folytatódik a harc, több sikertelen oda-vissza támadás, Gustav nem támad túl jókat és `VÉ`-je közben lecsökken `46`-ra. Tetves felméri a helyzetet: a láncing túl jól védi a lovagot. Elhatározza, hogy a páncél által **nem fedett** területet veszi célba – a lovag lábszárát, amelyet nem borít láncing. Bejelenti a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manővert.
+Folytatódik a harc, több sikertelen oda-vissza támadás, Gustav nem támad túl jókat és `VÉ`-je közben lecsökken `46`-ra. Tetves felméri a helyzetet: a láncing túl jól védi a lovagot. Elhatározza, hogy a páncél által **nem fedett** területet veszi célba – a lovag lábszárát, amelyet nem borít láncing. Bejelenti a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manővert.
 
-#### ⚜️Precíz támadás manőver
+#### ⚜️Precíz támadás - páncéltalan területre manőver
 
-Gustav vértjének lefedettsége `80%`, tehát a fedetlen területre támadás **Nehézsége**: `8`.
+A manőver **Nehézsége**: `5`. Gustav vértjének lefedettsége `80%`, ez Helyzetfüggő módosító: `-3` Tetves Ellenpróbájára.
 
 A manőver fázisai: `Végrehajtás, Ellenpróba`.
 
@@ -23231,15 +23232,15 @@ Tetves `2 Manőver Pontot` költ előre, hogy növelje esélyeit (`+2` a dobás�
 
 ```
 Tetves dobása:
-  Manőver Alap(3) + k10(7) + MP(2) = 12
+  Manőver Alap(3) + k10(7) + MP(2) + Lefedettség 80%(-3) = 9
 
   vs
 
 Célszám:
-  Manőver Alap ellenfél(3) + Nehézség(8) = 11
+  Manőver Alap ellenfél(3) + Nehézség(5) = 8
 ```
 
-`12 vs 11`: **Sikeres!**
+`9 vs 8`: **Sikeres!**
 
 #### ⚜️Tetves Sebzésdobása
 
@@ -23276,7 +23277,7 @@ Ez brutális! A láncinget megkerülő szúrás a lovag fedetlen lábszárába h
 
 Magas Fájdalomtűrésének köszönhetően a `TÉ` büntetése "csak" `-3`.
 
-Látható, hogy a **Precíz támadás** manőver milyen veszélyes: a láncing `SFÉ: 10` értéke teljesen kikerülhető, ha a támadó elég ügyes hozzá! Ugyanez a csapás a láncing ellen csak `19 - 10 = 9 SP` lett volna.
+Látható, hogy a **Precíz támadás - páncéltalan területre** manőver milyen veszélyes: a láncing `SFÉ: 10` értéke teljesen kikerülhető, ha a támadó elég ügyes hozzá! Ugyanez a csapás a láncing ellen csak `19 - 10 = 9 SP` lett volna.
 
 ```
 Lord Gustav
@@ -23669,7 +23670,7 @@ Nincs sebzés
 
 ❌ Más taktikával együtt
 
-Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiálhatod (arra a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) Manőver használható).
+Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiálhatod (arra a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) és a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) Manőver használható).
 
 🔆 Puszta kézre és fegyverre egyaránt vonatkozik
 
@@ -24132,7 +24133,7 @@ Módosítók • csak az 1.támadásra!
 → ❌ Egyéb `TÉ` bónusz nincs\
 → ❌ Harci taktikák NEM használhatóak
 
-→ Manőver: [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) használható (páncél megkerüléséhez) ✅\
+→ Manőver: [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) és [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) használható (páncél megkerüléséhez) ✅\
 → Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról - észrevétlenül](066_05_altalanos_manoverek.md#rávetődés-hátulról---észrevétlenül) - követelményük az **Orvtámadás** helyzet\
 → [Manőverek és Orvtámadás viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---orvtámadás): `(E)llenpróba` dobás csak
 
@@ -24483,6 +24484,10 @@ A hatások alapból a kör végéig tartanak, kivéve, ha azonnal sikeres [Akrob
 Hátrány-2 TÉ dobásra
 VÉ veszteség duplázódik
 ```
+
+Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás](066_06_belharcos_manoverek.md#átdobás), [Gáncsolás](066_06_belharcos_manoverek.md#gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver
+
+Megszűnteti: [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver
 
 ❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Magasabbról, Levegőből támadás, Helyhez kötve, VÉ kiterjesztés, Közrefogás
 
@@ -25763,31 +25768,34 @@ A sikertelen Manőver ugyanúgy és ugyanakkora **VÉ csökkentést** okoz, mint
 
 ## Általános manőverek listája
 
-- [Átsiklás](#%C3%A1tsikl%C3%A1s)
-- [Áttörés](#átt%C3%B6r%C3%A9s)
-- [Csonkolás](#csonkol%C3%A1s)
-- [Ellenfél elfogása](#ellenf%C3%A9l-elfog%C3%A1sa)
-- [Fegyvertörés](#fegyvert%C3%B6r%C3%A9s)
-- [Felállás földről](#fel%C3%A1ll%C3%A1s-f%C3%B6ldr%C5%91l)
-- [Forgószél](#forgószél)
-- [Földrevitel](#földrevitel)
-- [Kibontakozás](#kibontakoz%C3%A1s)
-- [Lábkirántás szálfegyverrel](#l%C3%A1bkir%C3%A1nt%C3%A1s-sz%C3%A1lfegyverrel)
-- [Lánccsapda](#l%C3%A1nccsapda)
-- [Lánccsapdából szabadítás](#l%C3%A1nccsapd%C3%A1b%C3%B3l-szabad%C3%ADt%C3%A1s)
-- [Lefegyverzés](#lefegyverz%C3%A9s)
-- [Leütés hátulról](#le%C3%BCt%C3%A9s-h%C3%A1tulr%C3%B3l)
-- [Lovas, léglovas megakasztása](#lovas-l%C3%A9glovas-megakaszt%C3%A1sa)
-- [Mesterjel](#mesterjel)
-- [Mögékerülés](#m%C3%B6g%C3%A9ker%C3%BCl%C3%A9s)
-- [Pajzzsal felöklelés](#pajzzsal-fel%C3%B6klel%C3%A9s)
-- [Piszkos trükk](#piszkos-trükk)
-- [Precíz támadás](#prec%C3%ADz-t%C3%A1mad%C3%A1s)
-- [Rávetődés hátulról - észrevétlenül](#rávetődés-hátulról---észrevétlenül)
-- [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
-- [Távoltartás](#t%C3%A1voltart%C3%A1s)
-- [Terelés](#terel%C3%A9s)
-- [Véreztetés](#véreztetés-1)
+- [Általános manőverek listája](#általános-manőverek-listája)
+  - [Átsiklás](#átsiklás)
+  - [Áttörés](#áttörés)
+  - [Csonkolás](#csonkolás)
+  - [Ellenfél elfogása](#ellenfél-elfogása)
+  - [Fegyvertörés](#fegyvertörés)
+  - [Felállás földről](#felállás-földről)
+  - [Forgószél](#forgószél)
+  - [Földrevitel](#földrevitel)
+  - [Kibontakozás](#kibontakozás)
+  - [Lábkirántás szálfegyverrel](#lábkirántás-szálfegyverrel)
+  - [Lánccsapda](#lánccsapda)
+  - [Lánccsapdából szabadítás](#lánccsapdából-szabadítás)
+  - [Lefegyverzés](#lefegyverzés)
+  - [Leütés hátulról](#leütés-hátulról)
+  - [Lovas, léglovas megakasztása](#lovas-léglovas-megakasztása)
+  - [Mesterjel](#mesterjel)
+  - [Mögékerülés](#mögékerülés)
+  - [Pajzzsal felöklelés](#pajzzsal-felöklelés)
+  - [Piszkos trükk](#piszkos-trükk)
+  - [Precíz támadás - páncéltalan területre](#precíz-támadás---páncéltalan-területre)
+  - [Precíz támadás - pontra](#precíz-támadás---pontra)
+  - [Rávetődés hátulról - észrevétlenül](#rávetődés-hátulról---észrevétlenül)
+  - [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
+  - [Távoltartás](#távoltartás)
+  - [Terelés](#terelés)
+  - [Véreztetés (1)](#véreztetés-1)
+  - [Véreztetés (2)](#véreztetés-2)
 
 ---
 
@@ -26094,7 +26102,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 
 ### Leütés hátulról
 
-Célod ellenfeled ájulása. A **Nehézség** a [Precíz támadás](#prec%C3%ADz-t%C3%A1mad%C3%A1s) Manőverből származtatott, könnyített érték.
+Célod ellenfeled ájulása. A [Precíz támadás - pontra](#precíz-támadás---pontra) Manőverekből származtatott, könnyített érték.
 
 - Nehézség: `6`
 - Fázisok: `Ellenpróba`
@@ -26211,30 +26219,70 @@ Természetesen az esetleges "kiegészítők", mint *vaskesztyű*, *szegecsek* é
 
 ---
 
-### Precíz támadás
+### Precíz támadás - páncéltalan területre
 
-Meglepetés esetén is kell **Ellenpróbát** dobni.
+A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing alól kilógó lábszárat). Meglepetés esetén is kell **Ellenpróbát** dobni.
 
-- Nehézség:
-  - `1-9`: páncéllal nem fedett területre támadni. Páncél-lefedettségtől függ. Példa: 60% lefedettség → **Nehézség**: `6`
-  - `8`: egy adott végtagra támadni
-  - `10`: egy adott (nagy érme méretű) pontra támadás
-    - Csak Szúrófegyverrel
-    - [Kínokozás](fortelyok.harci/kinokozas.md) harci fortély **Fájdalomtűrés hatása** csak itt használható - ha vértmentes pont a cél.
-  - `12`: Szemkiszúrás
+- Nehézség: `5`
 - Fázisok: `Végrehajtás, Ellenpróba`
-  - **Végrehajtás** során **❗ nem kapod meg a +5 TÉ módosítót ❗**, sima támadást dobsz! Ha a Végrehajtás sikeres, dobhatod az **Ellenpróbát**.
+  - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
 - 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
-- 🟥 Erős követelmény: alapból csak elfszabásúak ellen használható, ha anatómiájuk nem titok, VAGY nem ismeretlen az alkalmazó számára (van rá [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) fortélya).
+- 🟥 Erős követelmény:
+  - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+  - Célpont páncél lefedettség `100%` alatti
 - Helyzetfüggő módosítók:
+  - Célpont páncél lefedettsége ([Védett terület](069_04_vedett_terulet.md#védett-terület)):
+    - `0`: `50%`
+    - `-1`: `60%`
+    - `-2`: `70%`
+    - `-3`: `80%`
+    - `-4`: `90%`
+    - `-99`: `100%` - nincs fedetlen terület
   - Fegyver:
-    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extra
+    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
     - `0`: Egykezes kardvívó fegyver / Puszta kéz
     - `-2`: Zúzófegyver
   - Taktika:
-    - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika)é s [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktia alkalmazása
+    - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása
 
-**Hatás**: Az általad kiszemelt területre sikerül leadnod a támadásod, sebezz, ahogy szoktál. Érme méretű, páncéllal nem fedett terület esetén az ellenfél SFÉ értéke nem érvényesül.
+🔆 `50%` alatti lefedettségnél (nincs Torzó elem) az `SFÉ` amúgy sem érvényesül, nincs szükség a manőverre.
+
+**Hatás**: A csapás páncéllal nem fedett területet ér, sebezz, ahogy szoktál. Az ellenfél `SFÉ` értéke **nem** érvényesül.
+
+**Kapcsolódik**: [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély
+
+<br />
+
+---
+
+### Precíz támadás - pontra
+
+Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba extra sebzésért.
+
+- Nehézség: `10`
+- Fázisok: `Végrehajtás, Ellenpróba`
+  - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
+- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟥 Erős követelmény:
+  - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
+  - Célpont páncél lefedettség `100%` alatti
+  - Szúró/ostor fegyver használata
+- Helyzetfüggő módosítók:
+  - Célpont páncél lefedettsége ([Védett terület](069_04_vedett_terulet.md#védett-terület)):
+    - `-99`: `100%` - nincs fedetlen terület
+  - Célpont:
+    - `0`: érme méretű pont
+    - `-2`: szem (Szemkiszúrás)
+  - Fegyver:
+    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
+    - `0`: Szúró/ostor fegyver
+  - Taktika:
+    - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása
+
+**Hatás**:
+
+- Eltaláltad a kiszemelt pontot. Ellenfél `SFÉ` **nem** érvényesül.
+- Normál sebzés + `5 ÉP` bónusz
 
 **Kapcsolódik**: [Kínokozás](fortelyok.harci/kinokozas.md) fortély
 
@@ -27546,7 +27594,9 @@ Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt--
 id: manover_preciz_tamadas_konnyebb_pontos
 Állapot: aktív
 Feltétel: 'pengehegy' aktor + egykezes forgatás
-Hatás:    "Precíz támadás" manőver Ellenpróba: +2
+Hatás:
+  - "Precíz támadás - páncéltalan területre" manőver Ellenpróba: +2
+  - "Precíz támadás - pontra" manőver Ellenpróba: +2
 ```
 
 Precíziós szúróhegy.
@@ -29574,7 +29624,12 @@ Felkarok, Alkarok, Combok, Lábszárak
 
 A páncél lefedettségi százaléka (`%`) azt jelzi, hogy a test mekkora részét védi a páncél. Ezt a fenti táblázatokból lehet kiszámolni.
 
-A páncél `SFÉ` értéke **mindig, minden találatnál érvényesül**, amennyiben a Torzó elemet viseli a karakter. Ez egy egyszerűsítés, amely alól kivétel, ha a támadó sikeresen használja a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manővert, amellyel célzottan, fedetlen területet választhat.
+A páncél `SFÉ` értéke **mindig, minden találatnál érvényesül**, amennyiben a Torzó elemet viseli a karakter. Ez egy egyszerűsítés, amely alól kivétel, ha a támadó sikeresen használja a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) vagy a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) manővert, amellyel célzottan, fedetlen területet választhat.
+
+`100%` páncél lefedettségnél:
+
+- Nincs fedetlen terület, a Precíz támadás manőverek nem alkalmazhatóak, az `SFÉ` mindig érvényesül.
+- A páncél résein át nem lehet beszúrni.
 
 ---
 
@@ -29586,7 +29641,7 @@ Torzót, felkart és alkart védő páncél a test `70%`-át védi:
 70% = 50% + 10% + 10%
 ```
 
-A lefedettség százalék a [Precíz támadás](066_05_altalanos_manoverek.md#prec%C3%ADz-t%C3%A1mad%C3%A1s) manőver **Nehézségét** határozza meg, ha az ellenfél fedetlen területet akar eltalálni.
+A lefedettség százalék a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manőver Helyzetfüggő módosítóját határozza meg (`50%`: `0` ... `90%`: `-4`), ha az ellenfél fedetlen területet akar eltalálni.
 
 ---
 
@@ -35515,7 +35570,7 @@ Játék során vannak klasszikus, gyakran előforduló **Szituációk**, amelyek
 - [Orvtámadás - harcon kívül](szituaciok/orvtamadas_harcon_kivul.md)
 - [Orvtámadás - harcoló ellenfélre](szituaciok/orvtamadas_harcolo_ellenfelre.md)
 - [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról)
-- [Precíz támadás, Meglepetésből, max TÉ taktikával](szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md)
+- [Precíz támadás - pontra, Meglepetésből, max TÉ taktikával](szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md)
 
 ## Távharc szituációk
 
@@ -37098,13 +37153,13 @@ Lásd az [Esés magasból](eses_magasbol.md) szituáció leírását!
 ---
 ## File: md/szituaciok/meglepetesbol_pontra_tamadas_max_te_taktikaval.md
 
-## Meglepetésből, Precíz támadás max TÉ taktikával
+## Meglepetésből, Precíz támadás - pontra, max TÉ taktikával
 
 → Harci helyzet: [Meglepetés](../065_03_01_pozitiv_helyzetek.md#meglepetés)
 
 → Taktika: [Támadó taktika](../065_02_harci_taktikak.md#t%C3%A1mad%C3%B3-taktika) (`TÉ:+3, VÉ:-6`)
 
-→ Manőver:  [Precíz támadás](../066_05_altalanos_manoverek.md#precíz-támadás) (`V,E`)
+→ Manőver:  [Precíz támadás - pontra](../066_05_altalanos_manoverek.md#precíz-támadás---pontra) (`V,E`)
 
 ### Manőver **Végrehajtás** fázisa
 
