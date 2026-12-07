@@ -418,6 +418,7 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `engine_spec.md` | Kalkulációs formulák (§1-§44) | Engine logika módosításkor |
 | `gui_spec.md` | UI viselkedés, screen-ek, stílusok | UI módosításkor |
 | `sim_spec.md` | Headless sim interfész: forgatókönyv, lépések, napló, CLI, golden naplók | Headless teszt, teszter AI futtatás, sim bővítés |
+| `SIM_START.md` | Headless sim belépő AI agenteknek: csatornaválasztás (MCP / CLI), 1 perces kipróbálható példa, feladat → kézikönyv-fejezet térkép, aranyszabályok | Agent első olvasmánya a simhez |
 | `sim_agent_manual.md` | Headless sim kézikönyv AI agenteknek: parancsok, lépés-példák, `auto` + `kulso` protokoll, csapatgenerálás, MCP eszközök, webapp-kapcsolat | Teszter AI / agent indítása |
 | `sim_user_manual.md` | Headless sim felhasználói kézikönyv (embernek): MCP bekötés, feature-ök, prompt-minták (próba, ellenpróba, szituáció, párbaj, csapatharc, Monte Carlo, regresszió) | Tesztelés AI agenttel |
 | `harcszimulacio.spec.md` | Önhordó harcrendszer spec tesztharc szimulációhoz (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, ambiguitás-regiszter, önteszt) | Szabály-hangolás, tesztharc, balance vizsgálat |

@@ -5,6 +5,7 @@ szituációt kipróbálni, párbajt vagy csapatcsatát lejátszatni, sok harcbó
 szabálykódot és játékadatot használja, mint a webes karakteralkotó, csak böngésző nélkül.
 
 Kapcsolódó doksik:
+- `SIM_START.md` - rövid belépő az AI-nak (ha egy agentet a simre indítasz, elég ezt megadnod: "olvasd el a data/docs/SIM_START.md-t")
 - `sim_agent_manual.md` - az agentnek szóló kézikönyv (ezt olvassa az AI; neked csak akkor kell, ha a részletek érdekelnek)
 - `sim_spec.md` - a pontos mező-referencia (lépések, napló, CLI, MCP eszközök)
 - `data/schemas/csapat.yaml` - a csapatfájl sémája

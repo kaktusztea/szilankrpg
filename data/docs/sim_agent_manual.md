@@ -1,5 +1,7 @@
 # Szilánk RPG headless sim - kézikönyv AI agenteknek
 
+> Először a rövid belépőt olvasd: [SIM_START.md](SIM_START.md). Ez a részletes kézikönyv, fejezetenként érdemes olvasni.
+
 Ez a kézikönyv annak szól, aki (AI agent vagy script) a Szilánk RPG szabályrendszerét a webapp GUI-ja nélkül akarja
 lejátszani: próbákat, szituációkat, közelharcot, manővert, távharcot, teljes csatát. A részletes mező-referencia a repóban:
 `data/docs/sim_spec.md`. Ez a dokumentum a *használatot* írja le. Embernek szóló változat (MCP bekötés, prompt-minták):

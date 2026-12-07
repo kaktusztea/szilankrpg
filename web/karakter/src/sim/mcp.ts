@@ -162,7 +162,7 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
         // Answer with the client's protocol version: the server uses only tools/list + tools/call, unchanged across versions.
         return válasz({ protocolVersion: (k.params?.protocolVersion as string) ?? '2025-06-18', capabilities: { tools: {} },
           serverInfo: { name: 'szilank-sim', version: '1.0.0' },
-          instructions: 'Szilánk RPG headless szimulátor. Kézikönyv: data/docs/sim_agent_manual.md (lépések, jelenet, csapatfájl).' });
+          instructions: 'Szilánk RPG headless szimulátor. Először: data/docs/SIM_START.md (belépő, 5 perc). Kézikönyv: data/docs/sim_agent_manual.md (lépések, jelenet, csapatfájl).' });
       case 'ping': return válasz({});
       case 'tools/list': return válasz({ tools: ESZKÖZÖK });
       case 'tools/call': {
