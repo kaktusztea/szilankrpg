@@ -722,15 +722,33 @@
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
-        "Ellenfél fegyvere foglyul ejtve - nem használhatja.",
-        "Helyhez kötve harci helyzet módosítóit kapja ha nem ejti el."
+        "Ellenfél fegyvere foglyul ejtve - nem használhatja (Fegyver lánccsapdában harci helyzet).",
+        "Ellenfél elengedi fegyverét: sikeresen lefegyverezted.",
+        "Ellenfél tartja fegyverét: Helyhez kötve. Nincs más fegyvere: Pusztakezes harc; fegyver a másik kezében: annak harcértékeivel.",
+        "Lefegyverzés Ellenpróbára: +5 Helyzetfüggő módosító.",
+        "Kiszabadítás: Lánccsapdából szabadítás manőver."
       ],
       "passzív": [
-        "A fegyvered foglyul ejtve - nem használhatod.",
-        "Helyhez kötve harci helyzet módosítóit kapod ha nem ejted el."
+        "A fegyvered foglyul ejtve - nem használhatod (Fegyver lánccsapdában harci helyzet).",
+        "Elengeded fegyvered: sikeresen lefegyvereztek.",
+        "Tartod fegyvered: Helyhez kötve. Nincs más fegyvered: Pusztakezes harc; fegyver a másik kezedben: annak harcértékeivel.",
+        "Lefegyverzés ellened: +5 az alkalmazó Ellenpróbájára.",
+        "Kiszabadítás: Lánccsapdából szabadítás manőver."
       ]
     },
     "id": "lánccsapda",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Fegyver lánccsapdában"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Helyhez kötve"
+      }
+    ],
     "követelmények": [
       {
         "erősség": "normál",
@@ -746,7 +764,7 @@
       {
         "erősség": "erős",
         "típus": "egyéb",
-        "leírás": "Ellenfél fegyvere minimum 1 fegyverhossz-kategória"
+        "leírás": "Ellenfél fegyverhossz: minimum 1"
       }
     ],
     "helyzetfüggő_módosítók": [],
@@ -757,8 +775,7 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5,
-    "gépi_hatás": []
+    "végrehajtás_té_módosító": 5
   },
   {
     "név": "Lánccsapdából szabadítás",
@@ -774,6 +791,18 @@
       ]
     },
     "id": "lánccsapdából_szabadítás",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_ki",
+        "kire": "ki",
+        "érték": "Fegyver lánccsapdában"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "ki",
+        "érték": "Helyhez kötve"
+      }
+    ],
     "helyzetfüggő_módosítók": [],
     "követelmények": [],
     "fázis_info": {
@@ -783,8 +812,7 @@
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5,
-    "gépi_hatás": []
+    "végrehajtás_té_módosító": 5
   },
   {
     "név": "Lefegyverzés",
@@ -838,7 +866,8 @@
         "sorok": [
           {
             "érték": 5,
-            "leírás": "Lánccsapdában foglyul ejtett fegyver"
+            "leírás": "Lánccsapdában foglyul ejtett fegyver",
+            "feltétel": "cél_harci_helyzet:fegyver_lánccsapdában"
           }
         ]
       },

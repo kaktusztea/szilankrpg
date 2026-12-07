@@ -297,16 +297,25 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Ellenfél fegyvere foglyul ejtve - nem használhatja."
-      - "Helyhez kötve harci helyzet módosítóit kapja ha nem ejti el."
+      - "Ellenfél fegyvere foglyul ejtve - nem használhatja (Fegyver lánccsapdában harci helyzet)."
+      - "Ellenfél elengedi fegyverét: sikeresen lefegyverezted."
+      - "Ellenfél tartja fegyverét: Helyhez kötve. Nincs más fegyvere: Pusztakezes harc; fegyver a másik kezében: annak harcértékeivel."
+      - "Lefegyverzés Ellenpróbára: +5 Helyzetfüggő módosító."
+      - "Kiszabadítás: Lánccsapdából szabadítás manőver."
     passzív:
-      - "A fegyvered foglyul ejtve - nem használhatod."
-      - "Helyhez kötve harci helyzet módosítóit kapod ha nem ejted el."
+      - "A fegyvered foglyul ejtve - nem használhatod (Fegyver lánccsapdában harci helyzet)."
+      - "Elengeded fegyvered: sikeresen lefegyvereztek."
+      - "Tartod fegyvered: Helyhez kötve. Nincs más fegyvered: Pusztakezes harc; fegyver a másik kezedben: annak harcértékeivel."
+      - "Lefegyverzés ellened: +5 az alkalmazó Ellenpróbájára."
+      - "Kiszabadítás: Lánccsapdából szabadítás manőver."
   id: "lánccsapda"
+  gépi_hatás:
+    - { típus: "helyzet_be", kire: "cél", érték: "Fegyver lánccsapdában" }
+    - { típus: "helyzet_be", kire: "cél", érték: "Helyhez kötve" }
   követelmények:
     - { erősség: "normál", típus: "fortély", név: "mesterfegyver", érték: 1 }
     - { erősség: "erős", típus: "egyéb", leírás: "Láncos fegyver használata" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél fegyvere minimum 1 fegyverhossz-kategória" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél fegyverhossz: minimum 1" }
 - név: "Lánccsapdából szabadítás"
   típus: "általános"
   nehézség: 7
@@ -317,6 +326,9 @@ manőverek:
     passzív:
       - "Ellenfeled fegyvere kiszabadult a lánccsapdából."
   id: "lánccsapdából_szabadítás"
+  gépi_hatás:
+    - { típus: "helyzet_ki", kire: "ki", érték: "Fegyver lánccsapdában" }
+    - { típus: "helyzet_ki", kire: "ki", érték: "Helyhez kötve" }
 - név: "Lefegyverzés"
   típus: "általános"
   nehézség: 10
@@ -340,7 +352,7 @@ manőverek:
     - kategória: "Ellenfél fegyvere"
       mód: "single"
       sorok:
-        - { érték: 5, leírás: "Lánccsapdában foglyul ejtett fegyver" }
+        - { érték: 5, leírás: "Lánccsapdában foglyul ejtett fegyver", feltétel: "cél_harci_helyzet:fegyver_lánccsapdában" }
     - kategória: "Fegyver"
       mód_oldal: "passzív"
       mód: "single"

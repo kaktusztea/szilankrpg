@@ -243,6 +243,20 @@ harci_helyzetek:
   rejtett: false
   tiltja_taktikákat: false
   kizár_helyzetek: ["lovas_harc", "léglovas_harc", "harci_szekér", "földön_fekve", "levegőből"]
+- név: "Fegyver lánccsapdában"
+  infó: "Foglyul ejtett fegyver nem használható. Lefegyverzés ellened: +5 Ellenpróba bónusz."
+  megjegyzések:
+  - text: "Ellenfeled láncos fegyverével foglyul ejtette a fegyvered: amíg ki nem szabadítod, nem használhatod."
+  - text: "Ha elengeded a fegyvered: sikeresen lefegyvereztek."
+  - text: "Ha tartod a fegyvered: Helyhez kötve. Ha nincs más fegyvered: Pusztakezes harcértékekkel harcolsz. Ha van fegyver a másik kezedben: annak harcértékeivel harcolsz."
+  - text: "Okozza: Lánccsapda manőver."
+  - text: "Megszűnteti: Lánccsapdából szabadítás manőver, vagy a fegyver elengedése."
+  hatások: []
+  id: "fegyver_lánccsapdában"
+  csoport: "negatív"
+  rejtett: false
+  tiltja_taktikákat: false
+  kizár_helyzetek: []
 - név: "Képzetlen fegyverhasználat"
   infó: "Harcmodor 3.szint alatti: lásd Harcmodor képzettség büntetések."
   megjegyzések:
