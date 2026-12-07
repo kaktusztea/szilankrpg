@@ -21,7 +21,7 @@ interface Props extends SessionProps {
  */
 export const FV_SORREND: Fegyverviszony[] = ['fegyverelőny', 'fegyverazonosság', 'fegyverhátrány'];
 /** Pale tint of the picker row (előny green, hátrány red). */
-export const FV_CLS: Record<Fegyverviszony, string> = { fegyverelőny: ' fv-elony', fegyverazonosság: '', fegyverhátrány: ' fv-hatrany' };
+export const FV_CLS: Record<Fegyverviszony, string> = { fegyverelőny: ' fv-elony', fegyverazonosság: ' fv-azonos', fegyverhátrány: ' fv-hatrany' };
 export const FV_NÉV: Record<Fegyverviszony, string> = { fegyverhátrány: 'Fegyverhátrány', fegyverazonosság: 'Fegyverazonosság', fegyverelőny: 'Fegyverelőny' };
 
 export function HelyzetPickerPopup({ data, session, setSession, pushUndo, onClose, terület }: Props) {

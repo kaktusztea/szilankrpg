@@ -308,17 +308,21 @@ button.fort-fok-btn.szin-fortely.active { border-color: var(--color-fortely); ba
 .aktiv-picker-item.aktiv-picker-group-pozitív { border-left: 3px solid color-mix(in srgb, var(--success) 45%, var(--border)); }
 .aktiv-picker-item.aktiv-picker-group-semleges { border-left: 3px solid color-mix(in srgb, var(--warning) 45%, var(--border)); }
 .aktiv-picker-item.aktiv-picker-group-negatív { border-left: 3px solid color-mix(in srgb, var(--error) 45%, var(--border)); }
-.aktiv-picker-group-fegyverviszony { color: var(--color-harc-dobas); }
-.aktiv-picker-item.aktiv-picker-group-fegyverviszony { border-left: 3px solid color-mix(in srgb, var(--color-harc-dobas) 45%, var(--border)); }
+.aktiv-picker-group-fegyverviszony { color: var(--color-taktika); }
+.aktiv-picker-item.aktiv-picker-group-fegyverviszony { border-left: 3px solid color-mix(in srgb, var(--color-taktika) 45%, var(--border)); }
 /* Fegyverviszony: pale green (előny) / pale red (hátrány) rows, the selected one and the Harc fül value in the same muted tone. */
 /* --fv-szin: the status colour mixed into the text colour (muted). */
 .fv-elony { --fv-szin: color-mix(in srgb, var(--success) 55%, var(--text)); }
 .fv-hatrany { --fv-szin: color-mix(in srgb, var(--error) 55%, var(--text)); }
-.aktiv-picker-item.fv-elony, .aktiv-picker-item.fv-hatrany { background: color-mix(in srgb, var(--fv-szin) 8%, var(--input-bg)); }
-.aktiv-picker-item-active-accent.fv-elony, .aktiv-picker-item-active-accent.fv-hatrany {
+.fv-azonos { --fv-szin: var(--text); }  /* neutral: no green "active" accent */
+.aktiv-picker-item-active-accent.fv-azonos { background: color-mix(in srgb, var(--text) 8%, var(--input-bg)); }
+/* Tinted background only in the Harc tab picker; the Aktív tab Harci helyzet választó keeps a uniform background */
+.aktiv-picker-item.fv-elony:not(.aktiv-picker-group-fegyverviszony), .aktiv-picker-item.fv-hatrany:not(.aktiv-picker-group-fegyverviszony) { background: color-mix(in srgb, var(--fv-szin) 8%, var(--input-bg)); }
+.aktiv-picker-item-active-accent.fv-elony, .aktiv-picker-item-active-accent.fv-hatrany, .aktiv-picker-item-active-accent.fv-azonos {
   border-color: color-mix(in srgb, var(--fv-szin) 60%, var(--border)); box-shadow: inset 3px 0 0 var(--fv-szin);
 }
 .aktiv-picker-item-active-accent.fv-elony .aktiv-picker-item-name, .aktiv-picker-item-active-accent.fv-hatrany .aktiv-picker-item-name,
+.aktiv-picker-item-active-accent.fv-azonos .aktiv-picker-item-name,
 .aktiv-field-btn.fv-elony strong, .aktiv-field-btn.fv-hatrany strong { color: var(--fv-szin); }
 
 /* ===================

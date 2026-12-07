@@ -976,6 +976,10 @@
   }
   .harc-fegyver-osszegzo-nyil.nyitva { transform: rotate(180deg); }
   .harc-fegyver-section.osszecsukva .harc-fegyver-row { display: none; }
+  /* Two lines (narrow toggle | wide field): four field buttons in one line clip their labels on phones.
+     The wide basis leaves no room for a third item, so each toggle starts a new line. */
+  .harc-fegyver-row:has(.aktiv-field-toggle) > .aktiv-field-btn { flex: 1 1 calc(100% - 120px); }
+  .harc-fegyver-row:has(.aktiv-field-toggle) > .aktiv-field-toggle { flex: 0 0 110px; }  /* same specificity as above, wins by order */
 
   /* Weapon table: horizontal separators only, quiet header, tinted active row */
   .harc-table th, .harc-table td { border: none; border-bottom: 1px solid var(--border-light); }

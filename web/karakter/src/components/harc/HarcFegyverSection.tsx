@@ -100,8 +100,8 @@ export function HarcFegyverSection({ data, karakter, session, setSession, pushUn
       <div className="harc-fegyver-row">
         <SessionToggles data={data} karakter={karakter} session={session} setSession={setSession} páncélMGT={páncélMGT} showHint={showHint} />
         <FegyverfogásButton data={data} karakter={karakter} session={session} onShowFegyverfogás={onShowFegyverfogás} />
-        <FegyverviszonyButton data={data} session={session} setSession={setSession} pushUndo={pushUndo} />
         <PáncélToggle session={session} setSession={setSession} pushUndo={pushUndo} vanPáncél={!!karakter.páncél.alap} />
+        <FegyverviszonyButton data={data} session={session} setSession={setSession} pushUndo={pushUndo} />
       </div>
       {kétkezesHiány.length > 0 && (
         <div className="harc-ketkezes-warning" role="status">
