@@ -29,8 +29,8 @@ Belharc: 2.fok
 ```
 Közelharc harcmodor kötelező
 Max 1 fegyverhossz-kategória fegyver
-  (kivétel: "Belharcban rések közt
-   beszúr" Extrás fegyver)
+  (kivétel: "Páncélszúró belharcban"
+   Extrás fegyver)
 
 Puszta kéz harcértékei
   TÉ, VÉ, SP = 0

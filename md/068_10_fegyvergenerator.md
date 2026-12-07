@@ -128,7 +128,7 @@ Szúró
   pengehegy-apró              nincs
   pengehegy-tőr               SP:+1
   pengehegy-kard              SP:+2, Átütés:1
-  (egykezes pengehegynél: "Manőver Precíz támadás könnyebb (pontos)" extra)
+  (egykezes pengehegynél: "Manőver Precíz támadás pontosabb" extra)
 Vágó-egyenes
   vágóél-egyenes-rövid        TÉ:+1, VÉ:+1
   vágóél-egyenes-átlagos      SP:+1, TÉ:+2, VÉ:+2

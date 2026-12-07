@@ -77,10 +77,10 @@ Hatás:    TÉ:0, VÉ:0, SP:0
 
 Puszta kéz belharcban: a fegyvertelen büntetés megszűnik. Természetes fegyver fortéllyal az SP 1 marad.
 
-### Belharcban rések közt beszúr
+### Páncélszúró belharcban
 
 ```
-id: pancelszuras_belharcban
+id: pancelszuro_belharcban
 Állapot: aktív
 Feltétel: Belharci helyzet
 Hatás:    Belharc fegyverhossz-korlát nem vonatkozik rá
@@ -204,10 +204,10 @@ Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt--
 
 ## Manőver hatással
 
-### Manőver Precíz támadás könnyebb (pontos)
+### Manőver Precíz támadás pontosabb
 
 ```
-id: manover_preciz_tamadas_konnyebb_pontos
+id: manover_preciz_tamadas_pontosabb
 Állapot: aktív
 Feltétel: 'pengehegy' aktor + egykezes forgatás
 Hatás:
@@ -216,6 +216,17 @@ Hatás:
 ```
 
 Precíziós szúróhegy.
+
+### Manőver Precíz támadás - rések között
+
+```
+id: manover_preciz_tamadas_resek_kozott
+Állapot: aktív
+Feltétel: -
+Hatás: 100 % páncélfedésnél is használható
+```
+
+Kimondottan alkalmas a páncél résein beszúrásra, még ha az ellenfél teljes fedésben is van.
 
 ### Manőver Lefegyverezés ellene könnyebb
 

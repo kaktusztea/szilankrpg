@@ -471,7 +471,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
     - `-4`: `90%`
     - `-99`: `100%` - nincs fedetlen terület
   - Fegyver:
-    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
+    - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával
     - `0`: Egykezes kardvívó fegyver / Puszta kéz
     - `-2`: Zúzófegyver
   - Taktika:
@@ -497,16 +497,17 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
 - 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
-  - Célpont páncél lefedettség `100%` alatti
+  - Célpont páncél lefedettség `100%` alatti (kivéve: [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) fegyver-extrával)
   - Szúró/ostor fegyver használata
 - Helyzetfüggő módosítók:
   - Célpont páncél lefedettsége ([Védett terület](069_04_vedett_terulet.md#védett-terület)):
+    - `0`: `100%`, de [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) fegyver-extrával
     - `-99`: `100%` - nincs fedetlen terület
   - Célpont:
     - `0`: érme méretű pont
     - `-2`: szem (Szemkiszúrás)
   - Fegyver:
-    - `+2`: [Manőver Precíz támadás könnyebb (pontos)](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-könnyebb-pontos) fegyver-extrával
+    - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával
     - `0`: Szúró/ostor fegyver
   - Taktika:
     - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása
