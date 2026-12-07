@@ -339,7 +339,7 @@ Célod ellenfeled ájulása. A [Precíz támadás - pontra](#precíz-támadás--
 - Nehézség: `6`
 - Fázisok: `Ellenpróba`
 - 🟥 Erős követelmény:
-  - [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet
+  - [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet (**Hátulról támadás** NEM elég)
   - Célpont elfszabású anatómiával
   - Zúzófegyver (akár fegyver markolat), vagy Puszta kéz mint támadó fegyver
 - Helyzetfüggő módosítók:
@@ -350,8 +350,8 @@ Célod ellenfeled ájulása. A [Precíz támadás - pontra](#precíz-támadás--
 **Hatás**:
 
 - Sebzés >= Áldozat `Max ÉP / 4 ↓`, akkor Státusz: ✴️ [Eszmélet (3) Ájulás](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-3-%C3%A1jul%C3%A1s)
-- Ha kisebb, az áldozat eszméletén marad, de Státusz: ✴️ [Eszmélet (2) Bódultság](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g)
-- **Hátulról támadás** harci helyzet megszűnik.
+- Ha kisebb, az áldozat eszméletén marad, de Státusz: ✴️ [Eszmélet (1) Bódultság](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g)
+- **Orvtámadás** harci helyzet megszűnik.
 - Sebzés: `FP` sebesülésként jelenik (minden `5.FP → 1 ÉP`).
 - **Fegyver markolat** sebzés:
   - `k20 + 0 SP + Erőbónusz`
