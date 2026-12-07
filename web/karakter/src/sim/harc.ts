@@ -10,6 +10,7 @@ import { harcFejlécÉrtékek, fortélyCélérték } from '../engine/harc/harc-f
 import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint, type DobásHatás } from '../engine/harc/combat-roll-info';
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
+import { pajzsBénítás } from '../engine/harc/pancel-calc';
 import { aktuálisSFÉ, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
@@ -61,11 +62,13 @@ export interface TámadásLépés {
 /** Kézi seb: vérzés, zuhanás, égés, mágia (md/064_02_08) - `sfé`: a viselt páncél SFÉ-je levonódik. */
 export interface SebLépés { lépés: 'seb'; ki: string; érték: number; típus: SebTípus; sfé?: boolean; elpusztíthatatlan?: boolean; dobások?: number[] }
 export interface PasszLépés { lépés: 'passz'; ki: string }
+/** Pajzsbénító (md/068_01_03): pulling the stuck weapon out of the shield costs the Akció (md/063_01) - the rest of the round's attacks. */
+export interface KihúzásLépés { lépés: 'kihúzás'; ki: string }
 export interface GyőzelmiLépés { lépés: 'győzelmi_szabály'; ki: string }
 export interface HaldoklásPróbaLépés { lépés: 'haldoklás_próba'; ki: string; dobások?: number[] }
 export interface StabilizálLépés { lépés: 'stabilizál'; ki: string }
 
-export type HarcLépés = KörElejeLépés | KezdeményezésLépés | TámadásLépés | SebLépés | PasszLépés | GyőzelmiLépés | HaldoklásPróbaLépés | StabilizálLépés;
+export type HarcLépés = KörElejeLépés | KezdeményezésLépés | TámadásLépés | SebLépés | PasszLépés | KihúzásLépés | GyőzelmiLépés | HaldoklásPróbaLépés | StabilizálLépés;
 
 export const HARC_KULCSOK: Record<HarcLépés['lépés'], string[]> = {
   kör_eleje: ['lépés'],
@@ -73,6 +76,7 @@ export const HARC_KULCSOK: Record<HarcLépés['lépés'], string[]> = {
   támadás: ['lépés', 'ki', 'cél', 'mód', 'eh', 'sebzésEh', 'kézi', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
   seb: ['lépés', 'ki', 'érték', 'típus', 'sfé', 'elpusztíthatatlan', 'dobások'],
   passz: ['lépés', 'ki'],
+  kihúzás: ['lépés', 'ki'],
   győzelmi_szabály: ['lépés', 'ki'],
   haldoklás_próba: ['lépés', 'ki', 'dobások'],
   stabilizál: ['lépés', 'ki'],
@@ -86,10 +90,12 @@ export function függőManőverHiba(v: Világ) {
 
 const ÜRES_HARC: HarcÁllapot = { sorrend: [], sor: [], bónuszHasznált: {}, körVeszteség: {}, előzőKörVeszteség: {}, csere: {} };
 
-function cserél(v: Világ, id: string, f: (h: Harcos) => Harcos): Világ {
+export function cserél(v: Világ, id: string, f: (h: Harcos) => Harcos): Világ {
   return { ...v, harcosok: v.harcosok.map(h => (h.id === id ? f(h) : h)) };
 }
-const sessionCsere = (h: Harcos, session: Session): Harcos => ({ ...h, karakter: { ...h.karakter, session } });
+/** The fighter holds a shield (calcFogas: aktív pajzs or Fegyver + pajzs fogás, with a size). */
+export const pajzsotHasznál = (k: Karakter): boolean => (k.session.aktív_pajzs || k.session.fegyverfogás === 'fegyver_pajzs') && !!k.pajzs.méret;
+export const sessionCsere = (h: Harcos, session: Session): Harcos => ({ ...h, karakter: { ...h.karakter, session } });
 
 /** Every ÉP box filled = ÉP 0 → dying (md/061_03). */
 export function haldoklik(k: Karakter, data: GameData): boolean {
@@ -217,6 +223,17 @@ export function passz(v: Világ, l: PasszLépés, data: GameData) {
   return { világ: { ...v, harc: { ...v.harc!, sor: maradék } }, eredmény: { passz: tétel, kimaradt } };
 }
 
+export function kihúzás(v: Világ, l: KihúzásLépés, data: GameData) {
+  const s = harcos(v, l.ki).karakter.session;
+  const b = pajzsBénítás(data, s.pajzs_bénítás);
+  if (!b) throw new SimHiba(`kihúzás: ${l.ki} pajzsában nincs beakadt fegyver`);
+  const { tétel, maradék, kimaradt } = sorbólKövetkező(v, l.ki, data);
+  const elvesztett = tétel ? 1 + maradék.filter(t => t.ki === l.ki).length : 0;
+  const harc = v.harc && { ...v.harc, sor: maradék.filter(t => t.ki !== l.ki) };
+  const világ = cserél({ ...v, harc }, l.ki, h => sessionCsere(h, { ...s, pajzs_bénítás: undefined, aktív_helyzetek: s.aktív_helyzetek.filter(x => x !== b.helyzet) }));
+  return { világ, eredmény: { kihúzás: l.ki, sorTétel: tétel ?? null, kimaradt, elvesztettTámadás: elvesztett, levettHelyzet: b.helyzet } };
+}
+
 // ---------------------------------------------------------------- támadás
 
 export function támadás(v: Világ, l: TámadásLépés, data: GameData, kocka: Kocka) {
@@ -335,12 +352,15 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   // Orvtámadás (`letilt ellenfél_fegyveres_vé`): the victim's bare-handed VÉ; only the VÉ, the Fegyverviszony stays.
   const pusztakezes = helyzetLetilt(tk.session, data, 'ellenfél_fegyveres_vé') ? pusztakezesVÉ(ck, data) : null;
   const vé = sebzésFajta ? (előző?.vé ?? 0) : pusztakezes ?? (pajzsNélkül ? Math.max(0, ch.aktívVÉ - ch.ctx.veBónusz) : ch.aktívVÉ);
+  // Pajzsrongáló (md/068_01_03): Támadó dobás k20 11-20 against a shield user → permanent Pajzs-VÉ -1, hit or miss.
+  const rongál = !!téDobás && téDobás.eredmény >= 11 && !!fegyverDef?.extrák?.some(e => e.id === 'pajzsrongáló') && pajzsotHasznál(c.karakter);
+  if (rongál) világ = cserél(világ, cél, x => ({ ...x, karakter: { ...x.karakter, pajzs: { ...x.karakter.pajzs, vé_levonás: (x.karakter.pajzs.vé_levonás ?? 0) + 1 } } }));
   const módRész = { ...alap, mód: { index: l.mód ?? 0, fegyver: th.sebző.fegyver_név, jelleg: mód.mód?.jelleg, sebzéstípus: mód.sebzéstípus } };
   const dobásRész = sebzésFajta ? { ...módRész, végrehajtás: előző } : {
     ...módRész,
     módok: th.sebző.módok.map(m => ({ jelleg: m.jelleg, sebzéstípus: m.sebzéstípus, TÉ: m.TÉ, SP: m.SP })),
     té: mód.té + bónuszLevonás, téEh: eh, téHatások: téHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`),
-    téDobás, támadóÉrték, védőVÉ: vé, ...(pusztakezes != null ? { pusztakezesVÉ: true, fegyveresVÉ: ch.aktívVÉ } : pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
+    téDobás, támadóÉrték, védőVÉ: vé, ...(rongál ? { pajzsRongálás: -1 } : {}), ...(pusztakezes != null ? { pusztakezesVÉ: true, fegyveresVÉ: ch.aktívVÉ } : pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
   };
 
   if (!sebzésFajta && támadóÉrték < vé && l.fajta === 'megakasztás') {

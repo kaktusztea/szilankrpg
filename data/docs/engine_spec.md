@@ -549,6 +549,17 @@ Szabály (md, KM-oldali kiegészítés a védekező ellenfélre): a Belharcba ke
 nehézségét a védekező pajzsmérete növeli - Kis +2, Közepes +4, Nagy +6. Ezt az app nem automatizálja
 (az ellenfél KM-oldali), csak a saját karakter pajzs-VÉ degradációja számítódik.
 
+### 13.3 Pajzsrongáló / Pajzsbénító (md/068_01_03)
+
+A `calcFogas` a `pajzs_hatások` VÉ-jéből levonja (min 0):
+- `karakter.pajzs.vé_levonás` (Pajzsrongáló, tartós: csak javíttatás szünteti meg, kézi mező);
+- `session.pajzs_bénítás` (a beakadt fegyver extra id-ja, kihúzásig) → `pajzsBénítás(data, id)`: a levonás az extra `pajzs-VÉ`
+  hatásából, a Blokkolt helyzet az `ellenfél_harci_helyzet:<id>` hatásból (`pajzsbénító_kisebb`: -3, Blokkolt - közepesen;
+  `pajzsbénító_szálfegyver`: -5, Blokkolt - erősen).
+
+Webapp: Harcértékek → Pajzs kártya "Rongálás" és "Beakadt fegyver" választó (kézi, a saját karakterre). A bénítás választása a
+Blokkolt helyzetet is fel- / leveszi. Sim: `csapás` automatikus rongálás (Támadó k20 11-20), `lövés` `pajzsba`, `kihúzás` lépés.
+
 ---
 
 ## §14 Manőver Alap / Manőver Pont

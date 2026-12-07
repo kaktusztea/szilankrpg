@@ -82,7 +82,7 @@ export function HarcertekekScreen({ data, karakter, setKarakter, pushUndo, képz
         onClose={popup.close} onDismiss={popup.dismiss}
         updateFegyver={mutators.updateFegyver} updatePancel={mutators.updatePancel}
         setMfFok={mutators.setMfFok} setMerevvertFok={mutators.setMerevvertFok}
-        setPajzsFok={mutators.setPajzsFok} updatePajzs={mutators.updatePajzs}
+        setPajzsFok={mutators.setPajzsFok} updatePajzs={mutators.updatePajzs} setPajzsBénítás={mutators.setPajzsBénítás}
         removeFegyver={mutators.removeFegyver} setKépzettségek={setKépzettségek}
       />
 

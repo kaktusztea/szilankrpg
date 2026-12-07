@@ -3,6 +3,7 @@ import type { GameData } from '../../engine/data-loader';
 import { buildPajzsFegyverNév } from '../../engine/utils';
 import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
 import { lookupFegyver } from '../../engine/lookup';
+import { pajzsBénítás } from '../../engine/harc/pancel-calc';
 import { Ikon } from '../common/Ikon';
 import { FokPottyok } from '../common/FokPottyok';
 import { MAX_FORTÉLY_FOK } from '../../ui-constants';
@@ -17,6 +18,7 @@ interface Props {
 export function PajzsSection({ data, karakter: k, pajzsFok, onPajzsPopup }: Props) {
   const pNév = buildPajzsFegyverNév(k);
   const pd = pNév ? lookupFegyver(data.fegyverek, pNév) : undefined;
+  const bénítás = pajzsBénítás(data, k.session.pajzs_bénítás);
   const pajzsDots = <FokPottyok név="Pajzshasználat fok" fok={pajzsFok} max={MAX_FORTÉLY_FOK} onClick={() => onPajzsPopup('pajzshasználat')} />;
 
   const statok = (() => {
@@ -60,7 +62,16 @@ export function PajzsSection({ data, karakter: k, pajzsFok, onPajzsPopup }: Prop
             </div>
           )}
         </div>
-        {pNév ? statok : <button type="button" className="he-add-select" onClick={() => onPajzsPopup('méret')}>+ Pajzs választása...</button>}
+        {pNév && statok}
+        {pNév && (
+          // Pajzsrongáló / Pajzsbénító (md/068_01_03): manual, the Pajzs-VÉ levonás is in calcFogas.
+          <div className="he-stat-halvany">
+            <button type="button" className="he-stat-gomb" onClick={() => onPajzsPopup('rongálás')}>Rongálás <b>{k.pajzs.vé_levonás ? `-${k.pajzs.vé_levonás}` : 'nincs'}</b></button>
+            {' · '}
+            <button type="button" className="he-stat-gomb" onClick={() => onPajzsPopup('bénítás')}>Beakadt fegyver <b>{bénítás ? `-${bénítás.levonás}` : 'nincs'}</b></button>
+          </div>
+        )}
+        {!pNév && <button type="button" className="he-add-select" onClick={() => onPajzsPopup('méret')}>+ Pajzs választása...</button>}
       </div>
     </section>
   );

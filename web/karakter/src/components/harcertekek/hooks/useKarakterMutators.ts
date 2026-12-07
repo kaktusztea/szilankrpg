@@ -1,7 +1,8 @@
 import { useCallback } from 'react';
 import type { GameData } from '../../../engine/data-loader';
-import type { Karakter, FegyverPeldany, PancelPeldany } from '../../../engine/types';
+import type { Karakter, FegyverPeldany, PajzsPeldany, PancelPeldany } from '../../../engine/types';
 import { lookupFegyver } from '../../../engine/lookup';
+import { pajzsBénítás } from '../../../engine/harc/pancel-calc';
 
 type SetKarakter = React.Dispatch<React.SetStateAction<Karakter | null>>;
 
@@ -33,9 +34,20 @@ export function useKarakterMutators(data: GameData, setKarakter: SetKarakter) {
     setKarakter(prev => prev ? { ...prev, páncél: { ...prev.páncél, ...patch } } : prev);
   }, [setKarakter]);
 
-  const updatePajzs = useCallback((patch: Partial<{ méret: string }>) => {
+  const updatePajzs = useCallback((patch: Partial<PajzsPeldany>) => {
     setKarakter(prev => prev ? { ...prev, pajzs: { ...prev.pajzs, ...patch } } : prev);
   }, [setKarakter]);
+
+  /** Pajzsbénító (md/068_01_03): the stuck weapon's extra id ('' = kihúzva); swaps its Blokkolt helyzet too. */
+  const setPajzsBénítás = useCallback((extraId: string) => {
+    setKarakter(prev => {
+      if (!prev) return prev;
+      const régi = pajzsBénítás(data, prev.session.pajzs_bénítás)?.helyzet;
+      const új = pajzsBénítás(data, extraId)?.helyzet;
+      const helyzetek = prev.session.aktív_helyzetek.filter(h => h !== régi);
+      return { ...prev, session: { ...prev.session, pajzs_bénítás: extraId || undefined, aktív_helyzetek: új && !helyzetek.includes(új) ? [...helyzetek, új] : helyzetek } };
+    });
+  }, [data, setKarakter]);
 
   const setMfFok = useCallback((fegyverAlap: string, fok: number) => {
     const fDef = lookupFegyver(data.fegyverek, fegyverAlap);
@@ -66,5 +78,5 @@ export function useKarakterMutators(data: GameData, setKarakter: SetKarakter) {
     });
   }, [setKarakter]);
 
-  return { updateFegyver, removeFegyver, updatePancel, updatePajzs, setMfFok, setPajzsFok, setMerevvertFok };
+  return { updateFegyver, removeFegyver, updatePancel, updatePajzs, setPajzsBénítás, setMfFok, setPajzsFok, setMerevvertFok };
 }

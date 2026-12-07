@@ -99,7 +99,7 @@ szituációk:
     fájl: "szituaciok/pajzs_artalmatlanitasa.md"
     kapcsolódik: []
     próbák: []
-    megjegyzés: "Nincs próba: Pajzsrongáló / Pajzsbénító fegyver extra. A Pajzs-VÉ csökkenését a sim nem modellezi (nincs mezője); a Pajzsbénító Blokkolt helyzete beállít-tal feltehető (session.aktív_helyzetek)."
+    megjegyzés: "Nincs próba: Pajzsrongáló / Pajzsbénító fegyver extra. Sim: rongálás a támadás-ban magától (Támadó k20 11-20, a cél pajzs.vé_levonás +1); bénítás: lövés pajzsba: true (Dárda, Hajítóbárd, Dobóháló), majd a célon kihúzás lépés (az Akciója elvész)."
 
   - id: "vakharc_sotetben_lathatatlanul"
     név: "Vakharc, sötétben, láthatatlanul"

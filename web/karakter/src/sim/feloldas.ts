@@ -12,7 +12,7 @@ import { autoStátuszCélok, autoStátuszok, harcos, mezőÍr, type Világ } fro
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
 import { MANŐVER_KULCSOK, manőver, manőverFázis, manőverMegszakít, type ManőverFázisLépés, type ManőverLépés, type ManőverMegszakítLépés } from './manover';
 import { TÁVHARC_KULCSOK, lövés, területlövés, type LövésLépés, type TerületlövésLépés } from './tavharc';
-import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
+import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, kihúzás, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
  * Lépések (one action of the tester) and their resolution: (világ, lépés, kocka) → új világ + napló-bejegyzés.
@@ -144,6 +144,7 @@ export function végrehajt(
     case 'támadás': ({ világ: új, eredmény } = támadás(világ, lépés, data, kocka)); break;
     case 'seb': ({ világ: új, eredmény } = sebLépés(világ, lépés, data, kocka)); break;
     case 'passz': ({ világ: új, eredmény } = passz(világ, lépés, data)); break;
+    case 'kihúzás': ({ világ: új, eredmény } = kihúzás(világ, lépés, data)); break;
     case 'győzelmi_szabály': ({ világ: új, eredmény } = győzelmi(világ, lépés, data)); break;
     case 'haldoklás_próba': ({ világ: új, eredmény } = haldoklásPróba(világ, lépés, data, kocka)); break;
     case 'stabilizál': ({ világ: új, eredmény } = stabilizál(világ, lépés, data)); break;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calcFtEnyhites, calcFogas } from './pancel-calc';
+import { calcFtEnyhites, calcFogas, pajzsBénítás } from './pancel-calc';
 import type { Karakter, Session } from '../types';
 import type { GameData, KonstansokRaw } from '../data-types';
 
@@ -64,5 +64,26 @@ describe('calcFogas - belharc pajzs degradáció', () => {
     const session = { ...baseSession, aktív_helyzetek: ['Belharci helyzet'] };
     const { pajzsVÉ } = calcFogas(k, session, data, {});
     expect(pajzsVÉ).toBe(3);
+  });
+});
+
+describe('calcFogas - Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
+  const data = {
+    konstansok: { pajzs_hatások: { közepes: [{ fok: 0, VÉ: 10, TÉ: -6 }] } } as Partial<KonstansokRaw> as KonstansokRaw,
+    fegyverek: [],
+    fegyverExtrák: { pb: { id: 'pb', név: 'PB', hatás: [{ cél: 'pajzs-VÉ', mód: 'flat', érték: -3 }, { cél: 'ellenfél_harci_helyzet:blk', mód: 'szöveges' }] } },
+    harciHelyzetek: [{ id: 'blk', név: 'Blokkolt' }],
+  } as unknown as GameData;
+  const k = { fortélyok: [], pajzs: { méret: 'közepes', vé_levonás: 2 }, fegyverek: [] } as Partial<Karakter> as Karakter;
+  const session = { aktív_pajzs: true, fegyverfogás: 'egyfegyveres', aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, aktív_helyzetek: [] as string[] } as Partial<Session> as Session;
+
+  it('a rongálás és a beakadt fegyver levonódik, 0 alá nem megy', () => {
+    expect(calcFogas(k, session, data, {}).pajzsVÉ).toBe(8);
+    expect(calcFogas(k, { ...session, pajzs_bénítás: 'pb' }, data, {}).pajzsVÉ).toBe(5);
+    expect(calcFogas({ ...k, pajzs: { méret: 'közepes', vé_levonás: 20 } }, session, data, {}).pajzsVÉ).toBe(0);
+  });
+  it('pajzsBénítás: levonás és helyzet név az adatból', () => {
+    expect(pajzsBénítás(data, 'pb')).toEqual({ levonás: 3, helyzet: 'Blokkolt' });
+    expect(pajzsBénítás(data, undefined)).toBeNull();
   });
 });

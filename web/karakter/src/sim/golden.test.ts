@@ -181,6 +181,40 @@ describe('sim lövés', () => {
   });
 });
 
+describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
+  const pajzsos = { ...data.testKarakter, pajzs: { méret: 'közepes' }, session: { ...data.testKarakter.session, aktív_pajzs: true, fegyverfogás: 'fegyver_pajzs' as const } };
+  const világ = kezdőVilág({ seed: 3, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: pajzsos }] }, data);
+  const fut = (v: Világ, ls: unknown[]) => futtat(v, ls as Lépés[], data).világ;
+  const pajzs = (v: Világ) => harcos(v, 'b').karakter;
+  it('rongáló fegyver: Támadó k20 11-20 → tartós Pajzs-VÉ -1, 1-10 → nincs', () => {
+    const v = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'fegyverek', érték: [{ ...data.testKarakter.fegyverek[0], alap: 'Balta' }] },
+      { lépés: 'beállít', ki: 'a', mező: 'session.aktív_fegyver_index', érték: 0 }]);
+    const r11 = végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b', eh: 0 } as Lépés, 0, data, [11, 1]);
+    expect(pajzs(r11.világ).pajzs.vé_levonás).toBe(1);
+    expect((r11.bejegyzés.eredmény as { pajzsRongálás?: number }).pajzsRongálás).toBe(-1);
+    const r10 = végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b', eh: 0 } as Lépés, 0, data, [10, 1]);
+    expect(pajzs(r10.világ).pajzs.vé_levonás).toBeUndefined();
+  });
+  it('pajzsba lövés: seb helyett Pajzs-VÉ levonás + Blokkolt; kihúzás: leveszi, a kör hátralévő támadásai elvesznek', () => {
+    const v = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ alap: 'Dárda', idea: 0 }] },
+      { lépés: 'beállít', ki: 'a', mező: 'session.aktív_távfegyver_index', érték: 0 }]);
+    expect(() => végrehajt(v, { lépés: 'lövés', ki: 'b', cél: 'a', távolság: 5, pajzsba: true } as Lépés, 0, data)).toThrow(/pajzsba/);
+    const r = végrehajt(v, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 1, eh: 0, pajzsba: true } as Lépés, 0, data, [20]);
+    expect((r.bejegyzés.eredmény as { kimenet: string }).kimenet).toBe('pajzsba');
+    const s = pajzs(r.világ).session;
+    expect(s.pajzs_bénítás).toBe('pajzsbénító_szálfegyver');
+    expect(s.aktív_helyzetek).toContain('Blokkolt - erősen');
+    expect(s.sebzések).toEqual(pajzsos.session.sebzések);
+    const sorral: Világ = { ...r.világ, harc: { sorrend: [], bónuszHasznált: {}, körVeszteség: {}, előzőKörVeszteség: {}, csere: {},
+      sor: [{ ki: 'b', index: 1 }, { ki: 'a', index: 1 }, { ki: 'b', index: 2 }] } };
+    expect(() => végrehajt(sorral, { lépés: 'kihúzás', ki: 'a' } as Lépés, 0, data)).toThrow();
+    const k = végrehajt(sorral, { lépés: 'kihúzás', ki: 'b' } as Lépés, 0, data);
+    expect(pajzs(k.világ).session.pajzs_bénítás).toBeUndefined();
+    expect(pajzs(k.világ).session.aktív_helyzetek).not.toContain('Blokkolt - erősen');
+    expect(k.világ.harc!.sor).toEqual([{ ki: 'a', index: 1 }]);
+  });
+});
+
 describe('sim távharc kör: lövések száma (md/078), nyílpuska újratöltés (md/075)', () => {
   const világ = kezdőVilág({ seed: 4, kör: 0, környezet: {}, harcosok: [
     { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);

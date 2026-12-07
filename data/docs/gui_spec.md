@@ -930,6 +930,12 @@ HM vásárlás, fegyver és páncél konfiguráció. Szerkesztő módban teljes 
   - Anyag: 1 oszlopos popup (acél, bronz, abbitacél, mithrill, lunír)
   - Felszerelésben: igen/nem toggle (kattintásra negál, `FegyverPeldany.felszerelésben`). „nem" → a fegyver kikerül a Felszerelés keretből (§15) ÉS a Harc fül fegyverválasztóiban kiszürkül („… (nincs nálad)"); ha épp aktív, a Harc fül Puszta kézre esik vissza (`useFegyverInvalidation`). Jelzés: a kártya csomag-ikonja (lásd fent).
 - \+ Új fegyver dropdown: kategóriánként csoportosítva (MK 2K variáns kiszűrve)
+
+### Pajzs
+- Kompakt kártya: méret (ceruza → méret választó), Pajzshasználat fok pöttyök, VÉ (és "fegyverként:" TÉ / SP / Sebesség).
+- Alatta halvány sor, két gomb (md/068_01_03, kézi): "Rongálás" (0-10 → `pajzs.vé_levonás`, tartós) és "Beakadt fegyver"
+  (nincs / a Pajzsbénító extrák → `session.pajzs_bénítás`; a Blokkolt helyzetet is fel- / leveszi, "nincs" = kihúzva). A levonást
+  a `calcFogas` vonja le a Pajzs-VÉ-ből (engine_spec §13.3).
 - MK (másfélkezes) fegyverek: 1 kártya a Harcértékek fülön, 2 sor a Harc fülön (1K + 2K)
 - Mesterfegyver szinkron: MF fok módosítás → `syncMfFortelyok` frissíti a fortélyok tömböt
 

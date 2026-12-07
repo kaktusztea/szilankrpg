@@ -15,6 +15,7 @@ import { árFormátum } from '../formatters';
 import { calcPancelValues } from '../../engine/harc/pancel-calc';
 import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
 import { TextInputPopup } from '../common/TextInputPopup';
+import { pajzsBénítás } from '../../engine/harc/pancel-calc';
 import { getMfFok, harciKepzDisplayName } from '../../engine/harc/harcertekek-helpers';
 import { HarciKepzettsegSzintPopup } from '../common/HarciKepzettsegSzintPopup';
 
@@ -44,7 +45,8 @@ interface Props {
   setMfFok: (fegyverAlap: string, fok: number) => void;
   setMerevvertFok: (fok: number) => void;
   setPajzsFok: (fok: number) => void;
-  updatePajzs: (patch: { méret?: string }) => void;
+  updatePajzs: (patch: { méret?: string; vé_levonás?: number }) => void;
+  setPajzsBénítás: (extraId: string) => void;
   removeFegyver: (idx: number) => void;
   setKépzettségek: React.Dispatch<React.SetStateAction<Kepzettseg[]>>;
 }
@@ -52,7 +54,7 @@ interface Props {
 export function Popups({
   data, karakter: k, képzettségek, state, onClose, onDismiss,
   updateFegyver, updatePancel, setMfFok, setMerevvertFok,
-  setPajzsFok, updatePajzs, removeFegyver, setKépzettségek,
+  setPajzsFok, updatePajzs, setPajzsBénítás, removeFegyver, setKépzettségek,
 }: Props) {
   const { ideaTarget, mfTarget, anyagTarget, becenévTarget, pancelPopup, pajzsPopup, deleteTarget, deleteKepzTarget, kepzSzintTarget } = state;
   const { konstansok } = data;
@@ -169,6 +171,24 @@ export function Popups({
               ]}
               current={k.pajzs.méret}
               onSelect={v => { updatePajzs({ méret: v }); onClose('pajzsPopup'); }}
+            />
+          )}
+          {pajzsPopup === 'rongálás' && (
+            <ColumnPicker
+              wide
+              options={Array.from({ length: 11 }, (_, n) => ({ value: String(n), label: n ? `Pajzs-VÉ -${n}` : '- ép -' }))}
+              current={String(k.pajzs.vé_levonás ?? 0)}
+              onSelect={v => { updatePajzs({ vé_levonás: Number(v) || undefined }); onClose('pajzsPopup'); }}
+            />
+          )}
+          {pajzsPopup === 'bénítás' && (
+            <ColumnPicker
+              wide
+              options={[{ value: '', label: '- nincs (kihúzva) -' }, ...Object.values(data.fegyverExtrák)
+                .filter(e => pajzsBénítás(data, e.id))
+                .map(e => { const b = pajzsBénítás(data, e.id)!; return { value: e.id, label: `${e.név}: Pajzs-VÉ -${b.levonás}, ${b.helyzet}` }; })]}
+              current={k.session.pajzs_bénítás ?? ''}
+              onSelect={v => { setPajzsBénítás(v); onClose('pajzsPopup'); }}
             />
           )}
           {pajzsPopup === 'pajzshasználat' && (<>

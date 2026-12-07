@@ -59,6 +59,8 @@ export interface PancelPeldany {
 
 export interface PajzsPeldany {
   méret: string;  // 'kis' | 'közepes' | 'nagy' | ''
+  /** Pajzsrongáló extra (md/068_01_03): tartós Pajzs-VÉ levonás, csak javíttatás szünteti meg. */
+  vé_levonás?: number;
 }
 
 export interface FelszerelésTárgy {
@@ -95,7 +97,7 @@ export interface AktívTaktika {
 
 /** A Session boolean mezői. Egy session_toggle fortély runtime állapota a fortély-id nevű mező
  * (build-gate: `data/gen/validators.py` → `session_toggle_hibak`). */
-export type SessionBoolKulcs = { [K in keyof Session]: Session[K] extends boolean ? K : never }[keyof Session];
+export type SessionBoolKulcs = { [K in keyof Session]-?: Session[K] extends boolean ? K : never }[keyof Session];
 
 export interface Session {
   szilánk: number;
@@ -121,6 +123,8 @@ export interface Session {
   aktív_távfegyver_index: number;
   ké_dobások: number[];
   té_dobások: TéDobás[];
+  /** Pajzsbénító extra id (md/068_01_03): a pajzsba akadt fegyver extrája, kihúzásig (l. pajzsBénítás). */
+  pajzs_bénítás?: string;
 }
 
 /** Egy Támadó dobás naplóbejegyzés: TÉ eredmény + opcionális Sebzés (SP) és/vagy VÉ csökkentés eredmény. */

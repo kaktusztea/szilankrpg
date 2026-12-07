@@ -5,7 +5,7 @@ import type { KonstansokRaw } from '../data-types';
 import { fortélyFok } from '../azonosito';
 import { isHárító } from './fegyver-helpers';
 import { elsődlegesMód } from './fegyver-calc';
-import { lookupFegyver } from '../lookup';
+import { helyzetDefId, lookupFegyver } from '../lookup';
 import { evaluate, buildContext } from '../reactive';
 import { páncélStringKontextus, páncélSzámInputok } from './shared';
 
@@ -50,6 +50,15 @@ export function buildPancelLookups(
   return lookupArrays;
 }
 
+/** Pajzsbénító extra (md/068_01_03) effect from its data: Pajzs-VÉ levonás (positive) and the target's Blokkolt helyzet name. */
+export function pajzsBénítás(data: GameData, extraId: string | undefined): { levonás: number; helyzet: string } | null {
+  const h = extraId ? data.fegyverExtrák[extraId]?.hatás : undefined;
+  const vé = h?.find(x => x.cél === 'pajzs-VÉ');
+  const helyzetId = h?.find(x => x.cél.startsWith('ellenfél_harci_helyzet:'))?.cél.split(':')[1];
+  const helyzet = helyzetId ? helyzetDefId(data, helyzetId)?.név : undefined;
+  return vé?.érték != null && helyzet ? { levonás: Math.abs(vé.érték), helyzet } : null;
+}
+
 /** Pajzs és Hárítófegyver VÉ + Fogás összesítő */
 export function calcFogas(k: Karakter, session: Session, data: GameData, _fortelyMods: Record<string, number>): {
   pajzsVÉ: number;
@@ -72,7 +81,7 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
     const hatások = (konstansok.pajzs_hatások as Record<string, { fok: number; VÉ: number; TÉ: number }[]>)?.[méret];
     const entry = hatások?.find(h => h.fok === pajzsFok) ?? hatások?.[0];
     if (entry) {
-      pajzsVÉ = entry.VÉ;
+      pajzsVÉ = Math.max(0, entry.VÉ - (k.pajzs.vé_levonás ?? 0) - (pajzsBénítás(data, session.pajzs_bénítás)?.levonás ?? 0));
       pajzsTÉBüntetés = Math.min(0, entry.TÉ);
     }
   }

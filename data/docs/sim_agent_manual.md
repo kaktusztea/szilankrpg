@@ -230,6 +230,7 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 | `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{id: szám}`), `távharc?` (id-k, akik ebben a körben lőnek), `fegyverért?` (`[{"lövész":"b","támadó":"a","távolság":6,"hátrány":1}]`: a lövész nyúl a fegyveréért - a támadó KÉ −távolság, a lövész KÉ dobása Hátrány-1 / -2; md/150). Öngyilkos roham: legfeljebb 1x / küzdelem - a második bejelentés a kezdeményezésnél hiba. |
 | `támadás` | `ki`, `cél`, `mód?` (fegyvermód index), `eh?`, `kézi?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?` |
 | `passz` | `ki` |
+| `kihúzás` | `ki` (a pajzsába beakadt fegyvert húzza ki: a saját sorhelyén, a kör hátralévő támadásai elvesznek) |
 | `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?`, `elpusztíthatatlan?` (zuhanás, vérzés, égés...) |
 | `haldoklás_próba` / `stabilizál` / `győzelmi_szabály` | `ki` |
 | `kör_vége` | - (a le nem adott támadások elvesznek) |
@@ -282,6 +283,9 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
   (`nem_alkalmas_tárgyak`, `korlátosan_alkalmas`, `dobófegyverek`, `íjak`, `nyílpuskák`).
 - Nyílpuska: lövés után a következő kör újratöltés (nincs támadás), hacsak a fortély nem enyhíti.
 - `páros: true`: Páros, kétkezes hajítás (hajítófegyver, 2 dobás Hátrány-1-gyel).
+- `pajzsba: true`: Pajzsbénító fegyverrel (Dárda, Hajítóbárd, Dobóháló) a cél pajzsába; találat: nincs seb, Pajzs-VÉ -3 / -5 és
+  Blokkolt helyzet a célon, amíg `kihúzás`-sal ki nem húzza. A Pajzsrongáló fegyver (pl. Balta) magától rongál: Támadó k20 11-20
+  → a cél Pajzs-VÉ -1, tartósan (eredmény: `pajzsRongálás`).
 
 ---
 
@@ -437,7 +441,6 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 - Látás: a Vakharc helyzetet te állítod, harcosonként a saját látása szerint. Infralátás / Ultralátás 1. fok sötétben: `Vakharc -
   félhomályban`; Ultralátás 2+ (Infralátás 2, ha van hőkép-eltérés): nincs Vakharc helyzet. A Láthatatlan nullázása és a Vakharc
   fejlesztése automatikus. Ha a láthatatlant valamely érzékkel meglátják (1-2 fok Előny elvész): KM-döntés, `eh`.
-- Pajzsrongáló / Pajzsbénító: a Pajzs-VÉ nem csökken.
 
 Ha egy szabályt hibásnak vagy hiányosnak találsz, a naplórészlettel (forgatókönyv + lépések) jelezd: így pontosan
 reprodukálható.

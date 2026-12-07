@@ -53,7 +53,7 @@
     "hatótáv_erő_szorzó": 3,
     "idea_default": 0,
     "extrák": [
-      "pajzsbénító"
+      "pajzsbénító_szálfegyver"
     ],
     "megjegyzés": "Követelmény: Erő +0. Pajzsba dobva megakad és bénítja a pajzsot (Pajzsrongáló/Pajzsbénító extra)"
   },
@@ -93,7 +93,7 @@
     "hatótáv_erő_szorzó": 1,
     "idea_default": 0,
     "extrák": [
-      "pajzsbénító"
+      "pajzsbénító_kisebb"
     ],
     "megjegyzés": "Pajzsra dobva megakad és bénítja azt (Pajzsbénító extra)"
   },
@@ -189,7 +189,7 @@
     "hatótáv_erő_szorzó": 4,
     "idea_default": 0,
     "extrák": [
-      "pajzsbénító"
+      "pajzsbénító_kisebb"
     ],
     "megjegyzés": "Pajzsba dobva megakad és bénítja a pajzsot (Pajzsbénító extra)"
   },

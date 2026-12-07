@@ -179,27 +179,43 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     leírás: >
-      Kimondottan pajzs megrongálására alkalmas kézi fegyver. Ha a cél pajzsot használ és a
-      Támadó dobás k20 eredménye 11-20, a cél Pajzs-VÉ-je véglegesen -1 (KM könyveli).
+      Kimondottan pajzs megrongálására alkalmas fegyver. Ha a cél pajzsot használ és a
+      Támadó dobás k20 eredménye 11-20, a cél Pajzs-VÉ-je véglegesen -1 (javíttatni kell).
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
-      - {típus: narratív, név: "Támadó dobás k20: 11-20"}   # dobás-gate, nem automatikus
+      - {típus: narratív, név: "Támadó dobás k20: 11-20"}   # dobás-gate (sim: csapás automatikus; webapp: kézi)
     hatás:
-      - {cél: pajzs-VÉ, mód: szöveges}
+      # A CÉLPONT pajzsára hat (nem a fegyver gazdájáéra): sim harc.ts csapás → cél pajzs.vé_levonás.
+      - {cél: pajzs-VÉ, mód: flat, érték: -1}
 
-  - id: pajzsbénító
-    név: "Pajzsbénító"
+  - id: pajzsbénító_kisebb
+    név: "Pajzsbénító - kisebb"
     csoport: harci_helyzet
     állapot: aktív
     leírás: >
-      Hajítófegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
-      Célzó dobás a pajzsot találja: kisebb hajítófegyver → Pajzs-VÉ:-3 (kihúzásig) + Blokkolt - közepesen harci helyzet;
-      szálfegyver → Pajzs-VÉ:-5 (kihúzásig) + Blokkolt - erősen harci helyzet. (KM könyveli.)
+      Kisebb hajítófegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
+      Célzó dobás a pajzsot találja: Pajzs-VÉ -3 és Blokkolt - közepesen harci helyzet, a kihúzásig (az Akció elvész).
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
-      - {típus: narratív, név: "Célzó dobás találat: pajzsot"}   # dobás-gate, nem automatikus
+      - {típus: narratív, név: "Célzó dobás találat: pajzsot"}   # sim: lövés pajzsba: true
     hatás:
-      - {cél: pajzs-VÉ, mód: szöveges}
+      # A CÉLPONTRA hat, a kihúzásig: sim session.pajzs_bénítás + a helyzet.
+      - {cél: pajzs-VÉ, mód: flat, érték: -3}
+      - {cél: "ellenfél_harci_helyzet:blokkolt_1_közepesen", mód: szöveges}
+
+  - id: pajzsbénító_szálfegyver
+    név: "Pajzsbénító - szálfegyver"
+    csoport: harci_helyzet
+    állapot: aktív
+    leírás: >
+      Hajított szálfegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
+      Célzó dobás a pajzsot találja: Pajzs-VÉ -5 és Blokkolt - erősen harci helyzet, a kihúzásig (az Akció elvész).
+    feltétel:
+      - {típus: cél_felszereles, érték: pajzs}
+      - {típus: narratív, név: "Célzó dobás találat: pajzsot"}   # sim: lövés pajzsba: true
+    hatás:
+      - {cél: pajzs-VÉ, mód: flat, érték: -5}
+      - {cél: "ellenfél_harci_helyzet:blokkolt_2_erősen", mód: szöveges}
 
   - id: beakadas_kockazat
     név: "Beakad (~50%)"

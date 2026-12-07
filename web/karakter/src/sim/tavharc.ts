@@ -12,7 +12,8 @@ import { calcCÉBontás, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratölt
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type Világ } from './vilag';
 import { lookupTávfegyver } from '../engine/lookup';
-import { párEllenőrzés, sebAlkalmaz, sorbólKövetkező } from './harc';
+import { cserél, pajzsotHasznál, párEllenőrzés, sebAlkalmaz, sessionCsere, sorbólKövetkező } from './harc';
+import { pajzsBénítás } from '../engine/harc/pancel-calc';
 
 /**
  * Távharc (md/07x): Célzó dobás CÉ + k20 vs cél VÉ (szorzók összege × cella, md/072), találat → Sebzésdobás (k20, Előny a
@@ -35,6 +36,8 @@ export interface LövésLépés {
   kitérés?: string;
   /** Páros, kétkezes hajítás (md/073): two throws, each Hátrány-1, one attack (hajítófegyver). */
   páros?: boolean;
+  /** Pajzsbénító extra (md/068_01_03): aimed at the target's shield; a hit sticks in it (Pajzs-VÉ levonás + Blokkolt) instead of wounding. */
+  pajzsba?: boolean;
   eh?: number;
   kézi?: number;
   sebzésEh?: number;
@@ -67,7 +70,7 @@ const TERÜLET = { alap: 10, táv_osztó: 20, k_osztó: 3, túldobás_lépcső: 
 
 export const TÁVHARC_KULCSOK = {
   területlövés: ['lépés', 'lövészek', 'célpontok', 'íj', 'távolság', 'pajzs', 'elpusztíthatatlan', 'dobások'],
-  lövés: ['lépés', 'ki', 'cél', 'távolság', 'szorzók', 'kitérés', 'páros', 'eh', 'kézi', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
+  lövés: ['lépés', 'ki', 'cél', 'távolság', 'szorzók', 'kitérés', 'páros', 'pajzsba', 'eh', 'kézi', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
 };
 
 /** Group → SzorzóState field. */
@@ -109,6 +112,9 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   const példány = k.távfegyverek[k.session.aktív_távfegyver_index];
   const bontás = calcCÉBontás(k, data, k.session, def, (példány?.idea ?? 0) - (def.idea_default ?? 0), getFortélyCÉ(k, data, k.session, példány?.alap));
   const cella = Math.ceil(l.távolság / bontás.osztó);
+  const bénítóExtra = l.pajzsba ? def.extrák?.find(id => pajzsBénítás(data, id)) : undefined;
+  if (l.pajzsba && !bénítóExtra) throw new SimHiba(`pajzsba: ${def.név} nem Pajzsbénító (md/068_01_03)`);
+  if (l.pajzsba && !pajzsotHasznál(c)) throw new SimHiba(`pajzsba: ${l.cél} nem használ pajzsot`);
   // Nyílpuska without the reload fortély: the next round is the reload (md/075).
   if (távTámadások(k, data).újratöltés) világ = { ...világ, harc: { ...(világ.harc ?? ÜRES()), újratöltés: { ...világ.harc?.újratöltés, [l.ki]: v.kör } } };
 
@@ -151,6 +157,15 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     const célzóÉrték = bontás.cé + (l.kézi ?? 0) + céDobás.eredmény;
     const dobásRész = { céEh: eh, céHatások: céInfo.céHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`), céDobás, célzóÉrték };
     if (célzóÉrték < vé) return { világ: vil, eredmény: { ...dobásRész, kimenet: 'nem_talált' } as Record<string, unknown> };
+    if (bénítóExtra) {
+      // Stuck in the shield (md/068_01_03): no wound, Pajzs-VÉ levonás + Blokkolt until kihúzás.
+      const b = pajzsBénítás(data, bénítóExtra)!;
+      const vil2 = cserél(vil, l.cél, h => sessionCsere(h, {
+        ...h.karakter.session, pajzs_bénítás: bénítóExtra,
+        aktív_helyzetek: h.karakter.session.aktív_helyzetek.includes(b.helyzet) ? h.karakter.session.aktív_helyzetek : [...h.karakter.session.aktív_helyzetek, b.helyzet],
+      }));
+      return { világ: vil2, eredmény: { ...dobásRész, kimenet: 'pajzsba', pajzsBénítás: { extra: bénítóExtra, ...b } } as Record<string, unknown> };
+    }
     // Sebzés (CelzoDobasPopup → SebzesPopup): Előny from the CÉ k20, táv-SP, páncél mátrix + extrák, SFÉ - Átütés.
     const sp = calcTávSP(k, data, def, példány?.alap ?? '');
     if (def.SP === SP_NINCS) return { világ: vil, eredmény: { ...dobásRész, kimenet: 'talált', nemSebez: 'a fegyver nem sebez' } };
