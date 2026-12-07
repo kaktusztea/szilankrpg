@@ -939,15 +939,13 @@ manőverek:
         - { érték: -6, leírás: "Testméret / páncél / Erő hátrány" }
 - név: "Leforgatás/Irányítás"
   típus: "belharcos"
-  nehézség: 10
+  nehézség: 8
   fázisok: "V,E"
   hatás:
     aktív:
       - "Ellenfél terelése kívánt irányba (max 5m)."
-      - "Feltétel: Leszorított ellenfélnél Nehézség 6."
     passzív:
       - "Ellenfeled a kívánt irányba terel (max 5m)."
-      - "Feltétel: Leszorított állapotban Nehézség 6."
   id: "leforgatás_irányítás"
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "ki", érték: ["belharci_helyzet"] }
@@ -955,7 +953,8 @@ manőverek:
     - kategória: "Ellenfél helyzete"
       mód: "single"
       sorok:
-        - { érték: 4, leírás: "Leszorított ellenfél" }
+        - { érték: 4, leírás: "Leszorítva - harcol", feltétel: "cél_harci_helyzet:leszorítva_1_harcol" }
+        - { érték: 10, leírás: "Leszorítva - tehetetlen", feltétel: "cél_harci_helyzet:leszorítva_2_tehetetlen" }
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
       sorok:

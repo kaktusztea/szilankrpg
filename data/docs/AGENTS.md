@@ -122,7 +122,7 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 ### Feltétel rendszer
 - String feltétel: `"prefix:érték"` → aktívFeltételek Set lookup
 - Strukturált: `[{forrás, operátor, érték}]` → computed/session/ctx lookup
-- Prefixek: `harci_helyzet:`, `taktika:`, `fegyver:`, `fegyver_kategória:`, `fegyverfogás:`, `fegyver_sebzésjelleg:` (aktív fegyver elsődleges módjának `jelleg`-e, pl. Véreztetés sebzés típus auto-választás), `képzettség_szint:<képzKulcs>:<min>-<max>` (csak manőver Helyzetfüggő sor auto-match, `szitFeltételTeljesül`; pl. Felállás földről: Akrobatika / 3), `cél_páncél_lefedettség:<min>-<max>` (a célpont páncél lefedettsége %; csak a sim ismeri, a webappban kézi marad; Precíz támadás)
+- Prefixek: `harci_helyzet:`, `taktika:`, `fegyver:`, `fegyver_kategória:`, `fegyverfogás:`, `fegyver_sebzésjelleg:` (aktív fegyver elsődleges módjának `jelleg`-e, pl. Véreztetés sebzés típus auto-választás), `képzettség_szint:<képzKulcs>:<min>-<max>` (csak manőver Helyzetfüggő sor auto-match, `szitFeltételTeljesül`; pl. Felállás földről: Akrobatika / 3), `cél_páncél_lefedettség:<min>-<max>` (a célpont páncél lefedettsége %; csak a sim ismeri, a webappban kézi marad; Precíz támadás), `cél_harci_helyzet:<id>` (a célpont ebben a harci helyzetben van; csak sim, a webappban kézi; Leforgatás/Irányítás)
 
 ## Szabályrendszer (md/)
 - Éles: `/repo/github/szilank.code/md/` - tartalomjegyzék: `szabalyrendszer.md`

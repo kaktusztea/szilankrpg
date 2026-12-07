@@ -73,8 +73,8 @@ function manőverDef(data: GameData, id: string): ManoverEntry {
 }
 
 /** Helyzetfüggő rows: the automatic start state (feltétel), overridden by the step's choice. */
-function szitMod(táblák: ModositoTabla[], k: Karakter, data: GameData, v: SzitVálasztás | undefined, oldal: string, célLefedettség?: number) {
-  const { single, multi } = szitModKezdőÁllapot(táblák, k, k.session, data, célLefedettség);
+function szitMod(táblák: ModositoTabla[], k: Karakter, data: GameData, v: SzitVálasztás | undefined, oldal: string, célLefedettség?: number, célHelyzetek?: string[]) {
+  const { single, multi } = szitModKezdőÁllapot(táblák, k, k.session, data, célLefedettség, célHelyzetek);
   for (const [kat, sel] of Object.entries(v ?? {})) {
     const t = táblák.find(x => x.kategória === kat);
     if (!t) throw new SimHiba(`szituációs.${oldal}: ismeretlen kategória "${kat}" (${táblák.map(x => x.kategória).join(', ') || 'nincs'})`);
@@ -128,7 +128,7 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
 
   // The sim knows the target's armour (Precíz támadás lefedettség rows); the webapp does not.
   const aktív = szitMod(szitTáblákMódszerint(def.helyzetfüggő_módosítók, 'aktív', data, belharcos), t, data, l.szituációs?.aktív, 'aktív',
-    harcFejlécÉrtékek(data, c).hc.páncélLefedettség);
+    harcFejlécÉrtékek(data, c).hc.páncélLefedettség, c.session.aktív_helyzetek);
   const passzív = szitMod(szitTáblákMódszerint(def.helyzetfüggő_módosítók, 'passzív', data, belharcos), c, data, l.szituációs?.passzív, 'passzív');
 
   const alapHarc = v.harc ?? ÜRES();

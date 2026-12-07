@@ -141,6 +141,7 @@ feltétel_prefixek:
   - "fortély"             # pl. "fortély:Mesterfegyver" - entitás-hivatkozás (egységes effekt-modell, engine_spec §42)
   - "képzettség"          # pl. "képzettség:Harcmodor" - entitás-hivatkozás (egységes effekt-modell, engine_spec §42)
   - "képzettség_szint"    # pl. "képzettség_szint:akrobatika:3-5" - a képzettség (képzKulcs) szintje a zárt sávban; manőver Helyzetfüggő sor auto-match
+  - "cél_harci_helyzet"    # pl. "cél_harci_helyzet:leszorítva_1_harcol" - a célpont ebben a harci helyzetben van; manőver Helyzetfüggő sor, csak sim
   - "cél_páncél_lefedettség" # pl. "cél_páncél_lefedettség:60-60" - a célpont páncél lefedettsége (%) a zárt sávban; manőver Helyzetfüggő sor, csak sim
   - "manőver_állapot"     # pl. "manőver_állapot:passzív" - egységes effekt-modell (engine_spec §42)
   - "fegyver_sebzésjelleg"  # pl. "fegyver_sebzésjelleg:vágó-íves" - az aktív fegyver ELSŐDLEGES módjának jellege (fegyverek_v2.json)

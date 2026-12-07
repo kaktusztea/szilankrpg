@@ -14,7 +14,7 @@ function makeData(): GameData {
         extrák: [{ id: 'manover_attores_alkalmas', név: 'Manőver Áttörés alkalmas' }], módok: [] },
     ],
     taktikak: [{ név: 'Roham', feltétel_kulcs: 'taktika:roham', fokozatos: false, módosítók: {}, hatások: [], kombó_mód: 'whitelist', kombó_lista: [] }],
-    harciHelyzetek: [],
+    harciHelyzetek: [{ id: 'leszorítva_1_harcol', név: 'Leszorítva - harcol' }],
     konstansok: { fegyver_kategória_harcmodor: { kardvívó: 'kardvívás' } },
   } as unknown as GameData;
 }
@@ -83,6 +83,9 @@ describe('szitFeltételTeljesül', () => {
     const L = 'cél_páncél_lefedettség:60-70';
     expect([60, 70, 50, 80, undefined].map(x => szitFeltételTeljesül(L, karakter, session(), makeData(), x))).toEqual([true, true, false, false, false]);
     expect(szitFeltételTeljesül('nincs_kettospont', karakter, session(), makeData())).toBe(false);
+    // cél_harci_helyzet: the target's situations (names) are known only in the sim; id → name via the catalogue.
+    const H = 'cél_harci_helyzet:leszorítva_1_harcol';
+    expect([['Leszorítva - harcol'], ['Földön fekve'], undefined].map(c => szitFeltételTeljesül(H, karakter, session(), makeData(), undefined, c))).toEqual([true, false, false]);
   });
 });
 

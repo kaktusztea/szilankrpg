@@ -2511,16 +2511,14 @@
   {
     "név": "Leforgatás/Irányítás",
     "típus": "belharcos",
-    "nehézség": 10,
+    "nehézség": 8,
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
-        "Ellenfél terelése kívánt irányba (max 5m).",
-        "Feltétel: Leszorított ellenfélnél Nehézség 6."
+        "Ellenfél terelése kívánt irányba (max 5m)."
       ],
       "passzív": [
-        "Ellenfeled a kívánt irányba terel (max 5m).",
-        "Feltétel: Leszorított állapotban Nehézség 6."
+        "Ellenfeled a kívánt irányba terel (max 5m)."
       ]
     },
     "id": "leforgatás_irányítás",
@@ -2542,7 +2540,13 @@
         "sorok": [
           {
             "érték": 4,
-            "leírás": "Leszorított ellenfél"
+            "leírás": "Leszorítva - harcol",
+            "feltétel": "cél_harci_helyzet:leszorítva_1_harcol"
+          },
+          {
+            "érték": 10,
+            "leírás": "Leszorítva - tehetetlen",
+            "feltétel": "cél_harci_helyzet:leszorítva_2_tehetetlen"
           }
         ]
       },
