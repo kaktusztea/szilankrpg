@@ -18,6 +18,8 @@ Kivétel: Érzékvesztés (érzékenként).
 - [Hangulat (4)](#%EF%B8%8F-hangulat-1-fog%C3%A9kony)
 - [Indulat (3)](#%EF%B8%8F-indulat-1-harag)
 - [Késztetés (3)](#%EF%B8%8F-k%C3%A9sztet%C3%A9s-1-sugallat)
+- [Kéz (1)](#%EF%B8%8F-k%C3%A9z-1-haszn%C3%A1lhatatlan)
+- [Láb (1)](#%EF%B8%8F-l%C3%A1b-1-haszn%C3%A1lhatatlan)
 - [Mérgezés\*](#%EF%B8%8F-m%C3%A9rgez%C3%A9s)
 - [Rosszullét (2)](#%EF%B8%8F--rosszull%C3%A9t-1-k%C3%B6zepes)
 - [Sérült (2)](#%EF%B8%8F-s%C3%A9r%C3%BClt-1-s3)
@@ -511,6 +513,44 @@ Alkoholizmus (1,2,3) ("Igyak piát?")
   Sugallat: Nagyivó
   Vágy: Alkoholista
   Kényszer: Masszív alkoholista
+```
+
+<br />
+
+---
+
+### ✴️ Kéz (1) Használhatatlan
+
+Okozhatja: [Kéztörés](066_06_belharcos_manoverek.md#kéztörés), [Csonkolás](066_05_altalanos_manoverek.md#csonkolás) (kéz).\
+Törésből meggyógyul, csonkolásból nem.
+
+```
+Abban a kézben semmit nem tarthatsz
+  (fegyver, pajzs)
+Kétkezes fegyver nem használható
+Csak egyfegyveres fogás
+
+Ha az erősebb kezed:
+  Gyengébb kéz harci helyzet
+```
+
+<br />
+
+---
+
+### ✴️ Láb (1) Használhatatlan
+
+Okozhatja: [Lábtörés](066_06_belharcos_manoverek.md#lábtörés), [Csonkolás](066_05_altalanos_manoverek.md#csonkolás) (láb).\
+Törésből meggyógyul, csonkolásból nem.
+
+```
+Mozgás - feleződik
+
+Hátrány-1
+  TÉ dobásra
+Hátrány-2
+  Fizikai Képzettségpróbákra
+  Fizikai Tulajdonságpróbákra
 ```
 
 <br />

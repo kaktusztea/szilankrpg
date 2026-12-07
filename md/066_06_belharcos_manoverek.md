@@ -143,7 +143,10 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 - Nehézség: `9`
 - Fázisok: `Végrehajtás, Ellenpróba`
 
-**Hatás**: Kitörted ellenfeled kezét, `7 ÉP` sebzés
+**Hatás**:
+- Kitörted ellenfeled kezét
+- `7 ÉP` sebzés
+- Státusz: [Kéz (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-k%C3%A9z-1-haszn%C3%A1lhatatlan)
 
 <br />
 
@@ -154,7 +157,10 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
 
-**Hatás**: kitörted ellenfeled lábát, `9 ÉP` sebzés
+**Hatás**:
+- kitörted ellenfeled lábát
+- `9 ÉP` sebzés
+- Státusz: [Láb (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-l%C3%A1b-1-haszn%C3%A1lhatatlan)
 
 <br />
 

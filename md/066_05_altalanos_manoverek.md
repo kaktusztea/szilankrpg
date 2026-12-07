@@ -97,7 +97,7 @@ Lecsapod vagy megnyomorítod ellenfeled kezét, vagy lábát.
   - Fegyver:
     - `+2`: [Manőver Csonkolás alkalmas](068_01_03_fegyver_extrak.md#manőver-csonkolás-alkalmas) fegyver-extra (kéz és láb csonkolásra is)
 
-**Hatás**: levágtad ellenfeled választott végtagját.
+**Hatás**: levágtad ellenfeled választott végtagját: [Kéz (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-k%C3%A9z-1-haszn%C3%A1lhatatlan) / [Láb (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-l%C3%A1b-1-haszn%C3%A1lhatatlan) Státusz (végleges).
 
 <br />
 
@@ -279,6 +279,7 @@ Láncos fegyverekkel hajthatod végre.
   - Ellenfél fegyverhossz: minimum `1`
 
 **Hatás**:
+
 - Foglyul ejted ellenfeled fegyverét: [Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) harci helyzetbe kerül.
 - [Lefegyverzés](#lefegyverzés) manőver: Ellenpróbádra `+5` Helyzetfüggő módosító bónuszt kapsz
 

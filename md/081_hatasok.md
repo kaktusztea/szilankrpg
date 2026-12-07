@@ -119,6 +119,14 @@ Ami másnak automatikus siker, az neked már próbadobásos.
 
 ---
 
+### 🔥 Csak egyfegyveres fogás
+
+Csak [Egyfegyveres](065_01_fegyverfogas.md#egyfegyveres) [fegyverfogás](065_01_fegyverfogas.md) választható: Kétkezes harc, Fegyver + pajzs, Fegyver + hárítófegyver nem.
+
+<br />
+
+---
+
 ### 🔥 Érzék - Hátrány-1
 
 Látás / Hallás / Szaglás / Tapintás / Ízlelés.
