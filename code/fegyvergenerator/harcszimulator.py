@@ -144,7 +144,7 @@ class FegyverMod:
     erolimit: int
     sebzes_hatrany: int   # 0 = elsődleges, -1 = másodlagos (Hátrány-1 sebzésdobásra)
     fegyverhossz: int = 0        # kanonikus fegyverhossz-kategória (0..12) - a belharc tiltás-keret forrása
-    extrak: tuple = ()           # a fegyver extra-id-jei (pl. pancelszuras_belharcban) - belharc kivételekhez
+    extrak: tuple = ()           # a fegyver extra-id-jei (pl. pancelszuro_belharcban) - belharc kivételekhez
 
 
 def generator_fegyverek(ero=2):
@@ -327,13 +327,13 @@ class Harcos:
     def belharc_fegyver_tiltva(self):
         """Belharci helyzetben a fegyver TÉ/VÉ=0-ra csökken, ha a §42.4 tiltás-keret valamelyik
         tiltása él (belharc_fegyverhossz: fegyverhossz-kategória > 1; belharc_harcmodor: nem
-        közelharci kategória). A pancelszuras_belharcban extra feloldja a hossz-tiltást erre a
+        közelharci kategória). A pancelszuro_belharcban extra feloldja a hossz-tiltást erre a
         fegyverre (a harcmodor-tiltást nem). ponytail: a Belharcos fortély felvételét a hívó AI
         a belharcos (nem tiltott) fegyverrel modellezi; a szúró páncél-SFÉ:0 al-hatás (földön
         fekvő ellenfél) nincs ide kötve - az a sebzés-oldali modell része."""
         if self.helyzet != "belharci_helyzet":
             return False
-        páncélszúró = "pancelszuras_belharcban" in self.mod.extrak
+        páncélszúró = "pancelszuro_belharcban" in self.mod.extrak
         hossz_tiltva = self.mod.fegyverhossz > BELHARC_MAX_HOSSZ and not páncélszúró
         nem_közelharc = KATEGORIA_TO_HARCMODOR.get(self.mod.kategoria, "") != "Közelharc"
         return hossz_tiltva or nem_közelharc
@@ -347,7 +347,7 @@ class Harcos:
         if tobbszoros_tamadas:
             te -= 3
         # §8/§42.4: Belharci helyzet - a tiltás-keret (fegyverhossz>1 vagy nem-közelharc harcmodor)
-        # a fegyver TÉ-jét 0-ra nullázza; a pancelszuras_belharcban extra feloldja a hossz-tiltást.
+        # a fegyver TÉ-jét 0-ra nullázza; a pancelszuro_belharcban extra feloldja a hossz-tiltást.
         # Nem-tiltott (belharcos/rövid közelharci) fegyver: Belharcos fortély 1.fok TÉ+2.
         if self.helyzet == "belharci_helyzet":
             if self.belharc_fegyver_tiltva():
@@ -640,7 +640,7 @@ def selftest():
     print(f"  {'✔' if t5 else '✘ HIBA'}  T5  Kard,hosszú vs Kés (azonos profil) → kard győz {wins[0]/N:.1%} (elvárt >55%)")
     ok &= t5
 
-    # T6: Belharc tiltás-keret (§42.4) - hosszú fegyver TÉ/VÉ=0; a pancelszuras_belharcban extra feloldja.
+    # T6: Belharc tiltás-keret (§42.4) - hosszú fegyver TÉ/VÉ=0; a pancelszuro_belharcban extra feloldja.
     def _elso(nev_resz):
         for nev, mods in ALL_WEAPON_MODES.items():
             if nev_resz.lower() in nev.lower():

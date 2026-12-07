@@ -325,8 +325,14 @@ function beállít(világ: Világ, l: BeállítLépés): { világ: Világ; vált
   const karakter = structuredClone(harcos(világ, l.ki).karakter);
   let előtte: unknown;
   try { előtte = mezőÍr(karakter, l.mező, l.érték); } catch (e) { throw new SimHiba(`beállít: ${(e as Error).message}`); }
+  // Setting the taktikák is a new declaration: per_küzdelem limits count them again (sim/harc.ts taktikaKorlát).
+  let harc = világ.harc;
+  if (l.mező === 'session.aktív_taktikák' && harc?.küzdelemFüggő?.[l.ki]) {
+    const { [l.ki]: _, ...függő } = harc.küzdelemFüggő;
+    harc = { ...harc, küzdelemFüggő: függő };
+  }
   return {
-    világ: { ...világ, harcosok: világ.harcosok.map(x => (x.id === l.ki ? { ...x, karakter } : x)) },
+    világ: { ...világ, ...(harc ? { harc } : {}), harcosok: világ.harcosok.map(x => (x.id === l.ki ? { ...x, karakter } : x)) },
     változás: [{ harcos: l.ki, mező: l.mező, előtte, utána: l.érték }],
   };
 }

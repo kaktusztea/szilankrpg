@@ -16,7 +16,7 @@ const SHARED_UI = ['common', 'dobas', 'picker'];
 // vállalásDobás) are shared with the headless sim, so the dice count and order match (AGENTS.md: Rétegek és modulhatárok).
 const noRawDice = {
   group: ['**/engine/dice'],
-  importNames: ['rollDie', 'rollK10', 'rollK20', 'rollElőnyHátrányDie', 'rollElőnyHátrányK20'],
+  importNames: ['rollDie', 'rollK10', 'rollK20', 'rollElőnyHátrányDie'],
   message: 'components/ must not roll dice directly: use engine/harc/dobasok.ts or engine/proba (próbaKockák, vállalásDobás).',
 };
 // Every components/ block carries the dice rule too (a later flat-config block replaces the rule options, not merges).

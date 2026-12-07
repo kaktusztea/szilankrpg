@@ -62,7 +62,7 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
     expect(ids('Tőr')).toEqual([]);                                             // hossz 1, Közelharc
     expect(ids('Kard, hosszú')).toEqual(['belharc_fegyverhossz', 'belharc_harcmodor']);
     expect(ids('Hárító: Köpeny')).toEqual(['belharc_harcmodor']);                // hossz 0, Kardvívás
-    expect(ids('Tőr, páncélszúró')).toEqual([]);                                 // hossz 2, de pancelszuras_belharcban
+    expect(ids('Tőr, páncélszúró')).toEqual([]);                                 // hossz 2, de pancelszuro_belharcban
     expect(tiltásokFegyverre(def('Kard, hosszú'), nincs, data, new Set())).toEqual([]);
   });
 

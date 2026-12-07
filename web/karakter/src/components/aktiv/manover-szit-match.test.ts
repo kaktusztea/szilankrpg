@@ -9,7 +9,7 @@ function makeData(): GameData {
   return {
     fegyverek: [
       { név: 'Tőrkard', kategória: 'kardvívó', fegyverhossz: 3, akadály: 0, övön_hordható: true, ár: null,
-        extrák: [{ id: 'manover_preciz_tamadas_konnyebb_pontos', név: 'Manőver Precíz támadás könnyebb (pontos)' }], módok: [{ aktor: 'pengehegy-kard', jelleg: 'szúró', sebzéstípus: 'elsődleges', TÉ: 0, VÉ: 0, SP: 0, Átütés: 0, Sebesség: 6, Forgatás: 'egykezes', Erőlimit: 99, FP: false }] },
+        extrák: [{ id: 'manover_preciz_tamadas_pontosabb', név: 'Manőver Precíz támadás pontosabb' }], módok: [{ aktor: 'pengehegy-kard', jelleg: 'szúró', sebzéstípus: 'elsődleges', TÉ: 0, VÉ: 0, SP: 0, Átütés: 0, Sebesség: 6, Forgatás: 'egykezes', Erőlimit: 99, FP: false }] },
       { név: 'Közepes Pajzs', kategória: 'pajzs', fegyverhossz: 0, akadály: 0, övön_hordható: false, ár: null,
         extrák: [{ id: 'manover_attores_alkalmas', név: 'Manőver Áttörés alkalmas' }], módok: [] },
     ],
@@ -38,7 +38,7 @@ describe('szitFeltételTeljesül', () => {
   });
 
   it('fegyver_extra: az aktív fegyver hordozza-e az extrát', () => {
-    expect(szitFeltételTeljesül('fegyver_extra:manover_preciz_tamadas_konnyebb_pontos', karakter, session(), makeData())).toBe(true);
+    expect(szitFeltételTeljesül('fegyver_extra:manover_preciz_tamadas_pontosabb', karakter, session(), makeData())).toBe(true);
     expect(szitFeltételTeljesül('fegyver_extra:nincs_ilyen', karakter, session(), makeData())).toBe(false);
   });
 
@@ -51,7 +51,7 @@ describe('szitFeltételTeljesül', () => {
     expect(szitFeltételTeljesül(X, karakter, session({ aktív_pajzs: true } as never), makeData())).toBe(true);
     expect(extraHordozóNév('manover_attores_alkalmas', karakter, session({ fegyverfogás: 'fegyver_pajzs' }), makeData())).toBe('Közepes Pajzs');
     // a fegyver-extránál a fegyver neve jön vissza
-    expect(extraHordozóNév('manover_preciz_tamadas_konnyebb_pontos', karakter, session(), makeData())).toBe('Tőrkard');
+    expect(extraHordozóNév('manover_preciz_tamadas_pontosabb', karakter, session(), makeData())).toBe('Tőrkard');
   });
 
   it('fegyver_kategória: az aktív fegyver kategóriája', () => {
@@ -89,7 +89,7 @@ describe('szitFeltételTeljesül', () => {
 describe('szitModKezdőÁllapot - auto-match kezdőérték', () => {
   const táblák: ModositoTabla[] = [
     { kategória: 'Fegyver', mód: 'single', sorok: [
-      { érték: -2, leírás: 'Precíziós szúróhegy (Pontos)', feltétel: 'fegyver_extra:manover_preciz_tamadas_konnyebb_pontos' },
+      { érték: -2, leírás: 'Precíziós szúróhegy (Pontos)', feltétel: 'fegyver_extra:manover_preciz_tamadas_pontosabb' },
       { érték: 0, leírás: 'Egykezes kardvívó' },
       { érték: 2, leírás: 'Zúzófegyver' },
     ] },

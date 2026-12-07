@@ -502,7 +502,7 @@ manőverek:
     - kategória: "Fegyver"
       mód: "single"
       sorok:
-        - { extra_ref: "manover_preciz_tamadas_konnyebb_pontos" }
+        - { extra_ref: "manover_preciz_tamadas_pontosabb" }
         - { érték: 0, leírás: "Egykezes kardvívó fegyver / Puszta kéz" }
         - { érték: -2, leírás: "Zúzófegyver" }
     - kategória: "Taktika"
@@ -525,7 +525,7 @@ manőverek:
   követelmények:
     - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás 6.szint" }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Célpont páncél lefedettség 100% alatti" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Célpont páncél lefedettség 100% alatti (kivéve Precíz támadás - rések között extrás fegyver)" }
     - erősség: "erős"
       típus: "vagy"
       leírás: "Szúró / ostor fegyver"
@@ -537,6 +537,7 @@ manőverek:
     - kategória: "Célpont páncél lefedettsége"
       mód: "single"
       sorok:
+        - { érték: 0, leírás: "100%, de Precíz támadás - rések között extrás fegyver", feltétel: "fegyver_extra:manover_preciz_tamadas_resek_kozott" }
         - { érték: 99, leírás: "100%: nincs fedetlen terület", feltétel: "cél_páncél_lefedettség:100-100" }
     - kategória: "Célpont"
       mód: "single"
@@ -546,7 +547,7 @@ manőverek:
     - kategória: "Fegyver"
       mód: "single"
       sorok:
-        - { extra_ref: "manover_preciz_tamadas_konnyebb_pontos" }
+        - { extra_ref: "manover_preciz_tamadas_pontosabb" }
         - { érték: 0, leírás: "Szúró / ostor fegyver" }
     - kategória: "Taktika"
       mód: "single"

@@ -119,9 +119,9 @@
       }
     ]
   },
-  "pancelszuras_belharcban": {
-    "id": "pancelszuras_belharcban",
-    "név": "Belharcban rések közt beszúr",
+  "pancelszuro_belharcban": {
+    "id": "pancelszuro_belharcban",
+    "név": "Páncélszúró belharcban",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
     "leírás": "Belharcban a fegyverhossz-korlát rá nem vonatkozik; földön lévő ellenfélnél a rések közt szúr - a páncél SFÉ-je 0.",
@@ -432,9 +432,9 @@
       }
     ]
   },
-  "manover_preciz_tamadas_konnyebb_pontos": {
-    "id": "manover_preciz_tamadas_konnyebb_pontos",
-    "név": "Manőver Precíz támadás könnyebb (pontos)",
+  "manover_preciz_tamadas_pontosabb": {
+    "id": "manover_preciz_tamadas_pontosabb",
+    "név": "Manőver Precíz támadás pontosabb",
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "leírás": "Precíziós szúróhegy: a Precíz támadás manőverek (páncéltalan területre / pontra) Ellenpróbájára bónusz: +2. Csak pengehegy aktor + egykezes forgatás mellett értelmes.\n",
@@ -603,6 +603,20 @@
         "mód": "flat",
         "érték": 2,
         "feltétel": "manőver:mesterjel"
+      }
+    ]
+  },
+  "manover_preciz_tamadas_resek_kozott": {
+    "id": "manover_preciz_tamadas_resek_kozott",
+    "név": "Manőver Precíz támadás - rések között",
+    "csoport": "tulajdonság",
+    "állapot": "aktív",
+    "leírás": "Kimondottan alkalmas a páncél résein beszúrásra: a Precíz támadás - pontra manőver 100% páncélfedésnél is használható.",
+    "hatás": [
+      {
+        "cél": "manőver_követelmény",
+        "mód": "szöveges",
+        "feltétel": "manőver:precíz_támadás_pontra"
       }
     ]
   },

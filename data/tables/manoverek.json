@@ -1278,8 +1278,8 @@
         "sorok": [
           {
             "érték": 2,
-            "leírás": "Fegyver extra: Manőver Precíz támadás könnyebb (pontos)",
-            "feltétel": "fegyver_extra:manover_preciz_tamadas_konnyebb_pontos"
+            "leírás": "Fegyver extra: Manőver Precíz támadás pontosabb",
+            "feltétel": "fegyver_extra:manover_preciz_tamadas_pontosabb"
           },
           {
             "érték": 0,
@@ -1352,7 +1352,7 @@
       {
         "erősség": "erős",
         "típus": "egyéb",
-        "leírás": "Célpont páncél lefedettség 100% alatti"
+        "leírás": "Célpont páncél lefedettség 100% alatti (kivéve Precíz támadás - rések között extrás fegyver)"
       },
       {
         "erősség": "erős",
@@ -1377,6 +1377,11 @@
         "kategória": "Célpont páncél lefedettsége",
         "mód": "single",
         "sorok": [
+          {
+            "érték": 0,
+            "leírás": "100%, de Precíz támadás - rések között extrás fegyver",
+            "feltétel": "fegyver_extra:manover_preciz_tamadas_resek_kozott"
+          },
           {
             "érték": 99,
             "leírás": "100%: nincs fedetlen terület",
@@ -1404,8 +1409,8 @@
         "sorok": [
           {
             "érték": 2,
-            "leírás": "Fegyver extra: Manőver Precíz támadás könnyebb (pontos)",
-            "feltétel": "fegyver_extra:manover_preciz_tamadas_konnyebb_pontos"
+            "leírás": "Fegyver extra: Manőver Precíz támadás pontosabb",
+            "feltétel": "fegyver_extra:manover_preciz_tamadas_pontosabb"
           },
           {
             "érték": 0,

@@ -120,7 +120,8 @@ export function körEleje(v: Világ, data: GameData) {
   const épRegeneráció: Record<string, number> = {};
   const fpRegeneráció: Record<string, number> = {};
   let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}),
-    ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}), ...(v.harc?.küzdelemTaktikák ? { küzdelemTaktikák: v.harc.küzdelemTaktikák } : {}) } };
+    ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}), ...(v.harc?.küzdelemTaktikák ? { küzdelemTaktikák: v.harc.küzdelemTaktikák } : {}),
+    ...(v.harc?.küzdelemFüggő ? { küzdelemFüggő: v.harc.küzdelemFüggő } : {}) } };
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
@@ -139,7 +140,7 @@ export function körEleje(v: Világ, data: GameData) {
 
 export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: GameData, kocka: Kocka) {
   const ids = l.résztvevők ?? v.harcosok.filter(h => !h.halott).map(h => h.id);
-  const küzdelemTaktikák = taktikaKorlát(v, ids, data);
+  const { küzdelemTaktikák, küzdelemFüggő } = taktikaKorlát(v, ids, data);
   // „Lövész nyúl a fegyveréért”: extra KÉ / Hátrány on top of the hand-set ones.
   const fkézi: Record<string, number> = {};
   const feh: Record<string, number> = {};
@@ -177,7 +178,7 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
   for (let i = 1; i <= Math.max(0, ...Object.values(támadások)); i++) {
     for (const s of sorrend) if (i <= támadások[s.id]) sor.push({ ki: s.id, index: i, ...(táv.has(s.id) ? { táv: true } : {}) });
   }
-  const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor, ...(küzdelemTaktikák ? { küzdelemTaktikák } : {}) };
+  const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor, ...(küzdelemTaktikák ? { küzdelemTaktikák } : {}), ...(küzdelemFüggő ? { küzdelemFüggő } : {}) };
   return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor,
     ...(újratölt.length ? { újratölt } : {}), ...(l.fegyverért?.length ? { fegyverért: l.fegyverért } : {}) } };
 }
@@ -185,20 +186,26 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
 /**
  * `per_küzdelem` taktika limits (taktikak.yaml megkötés, e.g. Öngyilkos roham „Max 1x / küzdelem”, md/065_02): a taktika is
  * declared before the kezdeményezés, so every kezdeményezés counts the active ones; over the limit → SimHiba.
- * The fight = the scene (kept across rounds in `harc.küzdelemTaktikák`).
+ * The fight = the scene (kept across rounds in `harc.küzdelemTaktikák`). A taktika carried over from an earlier round
+ * without a new `beállít` (e.g. a Roham whose first exchange never happened) is not a new declaration: not counted again.
  */
-function taktikaKorlát(v: Világ, ids: string[], data: GameData): Record<string, Record<string, number>> | undefined {
+function taktikaKorlát(v: Világ, ids: string[], data: GameData) {
   let számláló = v.harc?.küzdelemTaktikák;
+  let függő = v.harc?.küzdelemFüggő;
   for (const id of ids) {
+    const korlátos: string[] = [];
     for (const t of harcos(v, id).karakter.session.aktív_taktikák) {
       const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
       if (typeof max !== 'number') continue;
+      korlátos.push(t.név);
+      if (függő?.[id]?.includes(t.név)) continue;
       const db = (számláló?.[id]?.[t.név] ?? 0) + 1;
       if (db > max) throw new SimHiba(`${id}: ${t.név} - max ${max}x / küzdelem (md/065_02)`);
       számláló = { ...számláló, [id]: { ...számláló?.[id], [t.név]: db } };
     }
+    if (korlátos.length || függő?.[id]) függő = { ...függő, [id]: korlátos };
   }
-  return számláló;
+  return { küzdelemTaktikák: számláló, küzdelemFüggő: függő };
 }
 
 /** The attack queue with dead / out-of-fight heads dropped (they lose their turn). */

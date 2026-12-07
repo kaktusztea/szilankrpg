@@ -31,8 +31,8 @@ const defs: Record<string, FegyverExtraDef> = {
     feltétel: [{ típus: 'taktika', id: 'lovas_roham' }],
     hatás: [{ cél: 'SP', mód: 'flat', érték: 10 }],
   },
-  pancelszuras_belharcban: {
-    id: 'pancelszuras_belharcban', név: 'Belharcban rések közt beszúr', leírás: '',
+  pancelszuro_belharcban: {
+    id: 'pancelszuro_belharcban', név: 'Páncélszúró belharcban', leírás: '',
     feltétel: [{ típus: 'harci_helyzet', id: 'belharci_helyzet' }],
     hatás: [{ cél: 'SFÉ', mód: 'override', érték: 0 }],
   },
@@ -106,7 +106,7 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
   });
 
   it('aktív harci helyzet → a helyzet-feltételes extra aktív', () => {
-    const t = extrakInfoTételek([{ id: 'pancelszuras_belharcban' }], defs, ctx({
+    const t = extrakInfoTételek([{ id: 'pancelszuro_belharcban' }], defs, ctx({
       aktívFeltételek: new Set(['harci_helyzet:belharci_helyzet']),
     }))[0];
     expect(t.státusz).toBe('aktív');

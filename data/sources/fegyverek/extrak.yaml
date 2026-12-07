@@ -81,8 +81,8 @@ extrak:
     hatás:
       - {cél: VÉ, alcél: "felszerelés:fegyver", mód: override, érték: 0}
 
-  - id: pancelszuras_belharcban
-    név: "Belharcban rések közt beszúr"
+  - id: pancelszuro_belharcban
+    név: "Páncélszúró belharcban"
     csoport: harci_helyzet
     állapot: aktív
     leírás: "Belharcban a fegyverhossz-korlát rá nem vonatkozik; földön lévő ellenfélnél a rések közt szúr - a páncél SFÉ-je 0."
@@ -236,8 +236,8 @@ extrak:
       - {cél: "önsebzés", mód: szöveges}
 
   # ── TULAJDONSÁG (építési/minőségi opció) ──
-  - id: manover_preciz_tamadas_konnyebb_pontos
-    név: "Manőver Precíz támadás könnyebb (pontos)"
+  - id: manover_preciz_tamadas_pontosabb
+    név: "Manőver Precíz támadás pontosabb"
     csoport: tulajdonság
     állapot: aktív
     leírás: >
@@ -328,6 +328,14 @@ extrak:
     leírás: "Kimondottan alkalmas Mesterjel bevésésére az ellenfél ruházatába: a Mesterjel manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:mesterjel"}
+
+  - id: manover_preciz_tamadas_resek_kozott
+    név: "Manőver Precíz támadás - rések között"
+    csoport: tulajdonság
+    állapot: aktív
+    leírás: "Kimondottan alkalmas a páncél résein beszúrásra: a Precíz támadás - pontra manőver 100% páncélfedésnél is használható."
+    hatás:
+      - {cél: "manőver_követelmény", mód: szöveges, feltétel: "manőver:precíz_támadás_pontra"}
 
   - id: manover_tavoltartas_alkalmas
     név: "Manőver Távoltartás alkalmas"

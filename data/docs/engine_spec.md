@@ -1462,7 +1462,7 @@ Aktiváláskor:
   Belharcos (aki aktiválja):
     - Közelharc harcmodor kötelező (a fortély bónuszaihoz)
     - Max 1 fegyverhosszú fegyver (tőr, kés, puszta kéz) - tiltás `belharc_fegyverhossz`
-      Kivétel: a `pancelszuras_belharcban` extrás fegyver (Tőr, páncélszúró) - az extra feloldja a tiltást
+      Kivétel: a `pancelszuro_belharcban` extrás fegyver (Tőr, páncélszúró) - az extra feloldja a tiltást
     - Közelharc harcmodor - tiltás `belharc_harcmodor`
     - Puszta kéz harcértékei: TÉ=0, VÉ=0, SP=0, sebzés FP (1ÉP/5FP) - a Puszta kéz `puszta_kez_belharcban`
       extrája (feltétel: Belharci helyzet, hatás: TÉ/VÉ/SP override 0, alcél felszerelés:fegyver).
@@ -4403,7 +4403,7 @@ Több szorzó (DÖNTÉS 2026-10-16, "keverék" szabály; md/081 "Szorzó hatáso
 - **Tiltás-keret** (`tiltás:<id>`, 2026-10-16): egy harci helyzet nevesített `tiltások[]`-a `{id, leírás, feltétel[]}`;
   a feltétel FEGYVERENKÉNT értékelődik ki (forrás: `fegyver.fegyverhossz`, `fegyver.harcmodor`). Hivatkozás: feltételben
   `{forrás: "tiltás:<id>", operátor: "==", érték: true|false}` (pl. Belharc `fegyver_override`, Belharcos fortély).
-  Feloldás: a fegyver extrája `{cél: "tiltás:<id>", mód: letilt}` hatással (pl. `pancelszuras_belharcban`). UI: a fegyver
+  Feloldás: a fegyver extrája `{cél: "tiltás:<id>", mód: letilt}` hatással (pl. `pancelszuro_belharcban`). UI: a fegyver
   aktív tiltásai a fegyvertábla ⚠ jelzése, a kézben lévőké az Aktív fül helyzet-chipjén (`getTiltásWarnings`).
   Build-gate: tiltás-szerkezet + engedett forrás (`validate_aktiv_ful`), minden `tiltás:`/`ellenfél_harci_helyzet:`
   hivatkozás létező célra mutat (`validate_effekt_hivatkozasok`, `fortelyok.py`). Kód: `engine/effekt.ts`.

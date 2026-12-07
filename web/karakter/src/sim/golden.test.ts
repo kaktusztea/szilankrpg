@@ -556,6 +556,12 @@ describe('sim kezdeményezés: per_küzdelem taktika-korlát, „Lövész nyúl 
     expect(egyszer.harc?.küzdelemTaktikák?.a?.['Öngyilkos roham']).toBe(1);
     expect(() => futtat(egyszer, [öngyilkos, { lépés: 'kezdeményezés' }], data)).toThrow(/max 1x \/ küzdelem/);
   });
+  it('Öngyilkos roham: csere nélkül átvitt (újra be nem jelentett) taktika a következő körben nem számít újra', () => {
+    const egyszer = futtat(tisztaVilág(világ, data), [öngyilkos, { lépés: 'kezdeményezés' }, { lépés: 'kör_vége' }, { lépés: 'kör_eleje' }], data).világ;
+    const tovább = futtat(egyszer, [{ lépés: 'kezdeményezés' }], data).világ;
+    expect(tovább.harc?.küzdelemTaktikák?.a?.['Öngyilkos roham']).toBe(1);
+    expect(harcos(tovább, 'a').karakter.session.aktív_taktikák.map(t => t.név)).toEqual(['Öngyilkos roham']);
+  });
   it('fegyverért: a támadó KÉ-je − távolság, a lövész KÉ dobása Hátrány', () => {
     const r = végrehajt(tisztaVilág(világ, data), { lépés: 'kezdeményezés', fegyverért: [{ lövész: 'b', támadó: 'a', távolság: 6, hátrány: 2 }] } as Lépés, 0, data);
     const d = (r.bejegyzés.eredmény as { dobások: { id: string; kézi: number; eh: number }[] }).dobások;

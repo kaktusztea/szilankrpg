@@ -51,6 +51,8 @@ export interface HarcÁllapot {
   előzőTámadók?: Record<string, string[]>;
   /** `per_küzdelem` taktika declarations so far (harcos → taktika név → count), kept across rounds (sim/harc.ts taktikaKorlát). */
   küzdelemTaktikák?: Record<string, Record<string, number>>;
+  /** `per_küzdelem` taktikák already counted and still carried over (not re-declared by a `beállít` since): not counted again. */
+  küzdelemFüggő?: Record<string, string[]>;
   /** Who used a manőver this round (md/066_03: max 1 / round). */
   manőverHasznált?: string[];
   /** The manőver in progress (one `manőver_fázis` step per phase; nothing else may happen meanwhile). */
@@ -111,7 +113,7 @@ const CSAPAT_KULCSOK = new Set(['schema_version', 'név', 'leírás', 'kérés',
 const TAG_KULCSOK = new Set(['id', 'szerep', 'njk', 'karakter']);
 
 /** A team file's members as harcosok of `oldal` (trust boundary: AI-generated files); karakter paths relative to the file. */
-export function csapatHarcosok(út: string, oldal: number): Forgatókönyv['harcosok'] {
+function csapatHarcosok(út: string, oldal: number): Forgatókönyv['harcosok'] {
   const cs = JSON.parse(readFileSync(út, 'utf-8')) as Csapat;
   const hiba = (m: string) => new SimHiba(`csapat ${út}: ${m}`);
   if (cs?.schema_version !== 1) throw hiba('schema_version: 1 kell');

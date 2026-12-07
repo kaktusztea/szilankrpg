@@ -605,8 +605,12 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "pancelszuras_belharcban",
-        "név": "Belharcban rések közt beszúr"
+        "id": "pancelszuro_belharcban",
+        "név": "Páncélszúró belharcban"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
       },
       {
         "id": "beakadas_kockazat",
@@ -1758,8 +1762,8 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "manover_preciz_tamadas_konnyebb_pontos",
-        "név": "Manőver Precíz támadás könnyebb (pontos)"
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       },
       {
         "id": "manover_lefegyverezes_ellene_konnyebb",

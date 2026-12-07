@@ -59,11 +59,6 @@ export function rollElőnyHátrányDie(szint: number, sides: number, kocka: Kock
   return { rolls, eredmény };
 }
 
-/** Előny/Hátrány k20-szal (Támadó dobás, Sebzésdobás). */
-export function rollElőnyHátrányK20(szint: number): ProbaDobás {
-  return rollElőnyHátrányDie(szint, 20);
-}
-
 /**
  * k20P: a k20 páros/páratlan része (harcszimulacio.spec.md §4, §13.1 - 2026-09-26 döntés).
  * `10`/`20` → 2, egyébként páratlan → 0, páros → 1. A sikertelen támadás VÉ csökkentésének
