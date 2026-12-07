@@ -21,6 +21,7 @@ hossz: 7+
 ```
 
 Fegyver-extrák:
+
 - [Beszorítható (enyhén)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-enyh%C3%A9n)
 - [Beszorítható (nagyon)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-nagyon)
 
