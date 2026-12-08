@@ -374,7 +374,7 @@ harci_helyzetek:
 - név: "Leszorítva - tehetetlen"
   infó: "Minden támadás elvesztése, KÉ: automatikus kudarc, manőver nem végezhető, VÉ veszteség duplázódik, mozgás lecövekelt, varázslás és pszí elvesztése."
   megjegyzések:
-  - text: "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Sikerkor: Leszorítva - harcol harci helyzetbe kerülsz vissza."
+  - text: "Körönként Fájdalomtűrés + Önuralom próba (célszám 18). Sikerkor: Leszorítva - harcol harci helyzetbe kerülsz vissza."
   - text: "Megszűnteti: ha a leszorító fél elenged. A Belharci helyzet megmarad."
   hatások:
   - mód: "max_limit"
