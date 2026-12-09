@@ -14,7 +14,7 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 
 ### Helyzetfüggő módosítók
 
-#### ⚜️ Láthatóság (lopakodó) 1️⃣
+#### ⚜️ Láthatóság 1️⃣
 
 ```
 -6: Világosban, éles kontúrral válsz el a háttértől
@@ -28,19 +28,19 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 
 Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
 
-#### ⚜️ Látótér, környezet (lopakodó) 1️⃣
+#### ⚜️ Látótér, környezet 1️⃣
 
 ```
--6: lopakodó látótérben van, fedezék nincs
--3: lopakodó látótérben van,
+-6: látótérben vagy, fedezék nincs
+-3: látótérben vagy,
     közepes tömeg, néhány fedezék
-+0: lopakodó látótérben van,
++0: látótérben vagy,
     zsúfolt piac, pultok, beugrók, alkóvok
-+0: lopakodó látás-periférián
-+6: lopakodó látókörön kívül
++0: látás-periférián vagy
++6: látókörön kívül vagy
 ```
 
-#### ⚜️ Mozgás (lopakodó) 1️⃣
+#### ⚜️ Mozgás 1️⃣
 
 ```
 -6: gyors haladás
@@ -49,11 +49,11 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 
  [Suhanó árnyék](../../fortelyok.altalanos/suhano_arnyek.md) fortély semmissé teszi.
 
-#### ⚜️ Zajok (lopakodó) 1️⃣
+#### ⚜️ Zajok 1️⃣
 
 ```
--6: csend, csörgő ruha, fémpáncél
--3: csend, nyikorgós ruha
+-6: csendben, csörgő ruha, fémpáncél
+-3: csendben, nyikorgós ruha
 +0: gyenge alapzaj
 +3: közepesen zajos környezet
     (nyugisabb piac)
@@ -61,13 +61,13 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
     hangzavar (üvöltő dervisek, kofák)
 ```
 
-#### ⚜️ Távolság, Harci szituáció megteremtése (lopakodó) 1️⃣
+#### ⚜️ Távolság, Harci szituáció megteremtése 1️⃣
 
 ```
 -9: Testközelbe kerülni; Orvtámadás
 -6: 1 - 5 méter; Meglepetésből támadás
 -3: 6 - 9 méter
-+0: 10 - 15 méter 🔆
++0: 10 - 15 méter
 +3: 16 - 20 méter
 +6: 20 - 30 méter
 ```
