@@ -43,9 +43,9 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 #### ⚜️ Mozgás, viselet zaja 1️⃣
 
 ```
--6: Gyors haladás / zajos viselet
--3: Nyikorgós viselet
-+0: Megfontolt haladás, csendes viselet
+-6: Gyors haladás vagy zajos viselet
+-3: Megfontolt haladás + nyikorgós viselet
++0: Megfontolt haladás + csendes viselet
 ```
 
  [Suhanó árnyék](../../fortelyok.altalanos/suhano_arnyek.md) fortély semmissé teszi.
