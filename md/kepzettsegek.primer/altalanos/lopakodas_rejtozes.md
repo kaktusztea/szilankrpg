@@ -17,8 +17,7 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 #### ⚜️ Láthatóság 1️⃣
 
 ```
--6: Világosban, éles kontúrral válsz el a háttértől
--3: Világosban, háttértől elütő ruházatban
+-3: Világosban, kontúrral válsz el a háttértől
 +0: Átlagos nappali fény, ruhád nem üt el a háttértől
 +3: Szürkület, félhomály
 +6: Vaksötét. Szabad szemmel csak
