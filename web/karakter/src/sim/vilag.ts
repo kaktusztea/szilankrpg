@@ -4,7 +4,7 @@ import type { GameData } from '../engine/data-loader';
 import { DEFAULT_SESSION, type Karakter } from '../engine/types';
 import { validateKarakter, validateKarakterData } from '../engine/validate';
 import { akadályÁllapot } from '../engine/felszereles';
-import { calcHarcComputed } from '../engine/harc/harc-computed';
+import { harcFejlécÉrtékek } from './harc-cache';
 import { buildRubrikák, calcSérültFok } from '../engine/harc/ep-logic';
 import { autoStátuszSession } from '../engine/statusz';
 import { calcManőverPont } from '../engine/harc/manover-dobas-calc';
@@ -202,7 +202,7 @@ export function forgatókönyvFájl(út: string, data: GameData): Világ {
 
 /** Target levels of the automatic státusz sources: Akadály → Fizikai (App `useAkadalyStatusz`), ÉP → Sérült (`useSérültStátusz`). */
 export function autoStátuszCélok(k: Karakter, data: GameData): Record<string, number> {
-  const hc = calcHarcComputed(data, k, k.session);
+  const { hc } = harcFejlécÉrtékek(data, k);
   const seb = buildRubrikák(k.session.sebzések ?? [], hc.épValue).filter(r => r.típus !== '').length;
   return {
     fizikai: akadályÁllapot(k, data).állapot,

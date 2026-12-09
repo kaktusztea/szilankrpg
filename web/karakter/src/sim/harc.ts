@@ -6,7 +6,7 @@ import { kéDobás, sebzésDobás, támadóDobás } from '../engine/harc/dobasok
 import { helyzetDef, lookupFegyver, taktikaDef } from '../engine/lookup';
 import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
-import { harcFejlécÉrtékek, fortélyCélérték } from '../engine/harc/harc-fejlec-calc';
+import { harcFejlécÉrtékek, fortélyCélérték } from './harc-cache';
 import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint, type DobásHatás } from '../engine/harc/combat-roll-info';
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';

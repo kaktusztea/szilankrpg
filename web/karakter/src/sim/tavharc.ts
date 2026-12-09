@@ -3,7 +3,7 @@ import type { Karakter } from '../engine/types';
 import { SP_NINCS, type TavharcSzorzok } from '../engine/data-types';
 import { clampEHSzint, type Kocka } from '../engine/dice';
 import { céDobás as céKocka, lövéskitérésDobás, sebzésDobás } from '../engine/harc/dobasok';
-import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { harcFejlécÉrtékek } from './harc-cache';
 import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK20ból, távjellegMátrixKulcs } from '../engine/harc/combat-roll-info';
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta } from '../engine/harc/tamadas-allapot';

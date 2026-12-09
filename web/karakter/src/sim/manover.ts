@@ -3,7 +3,7 @@ import type { Karakter } from '../engine/types';
 import type { ManoverEntry, ModositoTabla } from '../engine/data-types';
 import { clampEHSzint, type Kocka } from '../engine/dice';
 import { manőverDobás } from '../engine/harc/dobasok';
-import { harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { harcFejlécÉrtékek } from './harc-cache';
 import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
   aktívFegyverInfo, ellenpróbaTöbblet, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,

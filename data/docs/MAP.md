@@ -134,6 +134,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `tavharc.ts` | `lövés`: szorzók, Lövéskitérés, Célzó dobás (CÉ + k20 vs szorzó × cella), sebzés (táv-SP) - md/07x, `engine/tavharc/` |
 | `manover.ts` | `manőver` (indítás: fázissor, követelmény, MP, helyzetfüggő) + `manőver_fázis` (M / V a közös `csapás`-sal, E: Manőver Alap + k10 vs Célszám) - md/066 |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
+| `harc-cache.ts` | Memoizált `harcFejlécÉrtékek` / `fortélyCélérték` (kulcs: data → karakter → session objektum; a sim nem mutál helyben) - a sim forró útja, a sim-fájlok ezt importálják, nem az engine-t |
 | `kocka.ts` | Lépésenkénti seedelt kockaforrás (mulberry32) + kötelező dobások, `SimHiba` |
 | `load-gamedata.ts` | GameData Node-ból (fs) - a vitest is ezt használja (`__tests__/load-gamedata.ts`) |
 | `golden.test.ts`, `__golden__/` | Golden naplók visszajátszása (regressziós kapu) + bemenet-ellenőrzés tesztek |

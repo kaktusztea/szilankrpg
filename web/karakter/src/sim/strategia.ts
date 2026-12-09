@@ -1,7 +1,7 @@
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import { lookupFegyver } from '../engine/lookup';
-import { fortélyCélérték, harcFejlécÉrtékek } from '../engine/harc/harc-fejlec-calc';
+import { fortélyCélérték, harcFejlécÉrtékek } from './harc-cache';
 import { karakterPáncélosztály } from '../engine/harc/tamadas-allapot';
 import { képzettségSzint } from '../engine/azonosito';
 import { buildRubrikák } from '../engine/harc/ep-logic';
