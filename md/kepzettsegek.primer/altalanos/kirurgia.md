@@ -32,6 +32,11 @@ Magasabb szinteken egyre kevésbé van szükség fizikai komponensekre.
 
 ```
 -6: Páciens ellenáll
+```
+
+#### ⚜️ Gyógyszer 1️⃣
+
+```
 +3: hasznos gyógyszer (vajákos készítette)
 +6: legjobb gyógyszer (vajákos készítette)
 ```
