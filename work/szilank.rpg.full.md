@@ -24646,7 +24646,7 @@ Pszí használat elvesztése
 ```
 Körönként
   Fájdalomtűrés + Önuralom próba
-  Célszám: 15
+  Célszám: 18
 
 Sikerkor: "Leszorítva - harcol"
            harci helyzetbe kerülsz vissza
