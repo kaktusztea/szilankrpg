@@ -2,28 +2,25 @@
 
 ## Beszorítva
 
-Szűk térben, beszorítva nem tudod fegyvered technikáit maradéktalanul alkalmazni. A hátrányt mértékét a fegyvered "Hossz" értéke dönti el. A büntetés a TÉ/VÉ összesített értékeket érinti (fegyver-alap + Mesterfegyver bónusz + Idea bónusz).
+Szűk térben, beszorítva nagy méretű fegyvered technikáit nem tudod maradéktalanul alkalmazni.
+
+Fegyver-extrák: [Beszorítható (enyhén)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-enyh%C3%A9n) és [Beszorítható (nagyon)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-nagyon)
+
+Ha beszorított helyzetbe kerülsz ÉS fegyvered a fenti két fegyver-extra egyikét birtokolja:
 
 ```
-Fegyver hossz értéke
+Fegyver-extránál leírt büntetés
+Fegyverviszony:
+  Te: Fegyverhátrány
+  Ellenfeled: Fegyverelőny
+```
 
-hossz < 5
-  → Rövid/közepes fegyver
-  → nincs hatás
+Ha ellenfeled is Beszorítva van, és az ő fegyvere is Beszorítható:
   
-hossz = 5
-  → Közepesen hosszú fegyverek
-  → fegyver TÉ/VÉ értékei feleződnek
-
-hossz: 7+
-  → Hosszú fegyverek
-  → fegyver TÉ/VÉ: 0
 ```
-
-Fegyver-extrák:
-
-- [Beszorítható (enyhén)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-enyh%C3%A9n)
-- [Beszorítható (nagyon)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-nagyon)
+Fegyverviszony: Fegyverazonosság
+                (mindkettőtökre)
+```
 
 <br />
 

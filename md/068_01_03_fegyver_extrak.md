@@ -29,6 +29,7 @@ id: beszorithato_enyhen
 Állapot: passzív
 Feltétel: Beszorítva harci helyzet
 Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ feleződik
+       Fegyverviszony: Fegyverhátrány
 ```
 
 Közepesen hosszú fegyver (hossz `5`): beszorítva csak részben forgatható.
@@ -40,6 +41,7 @@ id: beszorithato_nagyon
 Állapot: passzív
 Feltétel: Beszorítva harci helyzet
 Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ: 0
+       Fegyverviszony: Fegyverhátrány
 ```
 
 Hosszú fegyver (hossz `7` és felette): beszorítva nem forgatható rendesen. A karakter saját harcérték-része (tulajdonságok, harcmodor, harci fortélyok) változatlan.

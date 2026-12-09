@@ -4,7 +4,7 @@ Fegyver-specifikus harci helyzetek (státuszok).
 
 ## Fegyverviszony
 
-A felek által forgatott fegyverek hosszának egymáshoz mért viszonya meghatározza, hogy melyik fél hogyan csökkent Védő Értéket. Tehát a VÉ csökkentés esetén igaz a "*A hosszabb fegyver jobb*" mondás - de ne feledjük, más-más szituációkban előnybe kerülhetnek a rövidebb fegyverek is.
+A felek által forgatott fegyverek hosszának egymáshoz mért viszonya meghatározza, hogy melyik fél hogyan csökkent Védő Értéket. Tehát a VÉ csökkentés esetén igaz a "*A hosszabb fegyver jobb*" mondás - de ne feledjük, más-más szituációkban előnybe kerülhetnek a rövidebb fegyverek is, mint például a [Beszorítva](065_03_03_negativ_helyzetek.md#beszorítva) harci helyzet.
 
 ### ⚜️ Fegyverhátrány
 
