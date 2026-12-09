@@ -28,12 +28,16 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 
 Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
 
-#### ⚜️ Látótér (lopakodó) 1️⃣
+#### ⚜️ Látótér, környezet (lopakodó) 1️⃣
 
 ```
--6: lopakodó a látótérben van
-+0: lopakodó az észlelő látásának perifériáján
-+6: lopakodó az észlelő látókörén kívül
+-6: lopakodó látótérben van, fedezék nincs
+-3: lopakodó látótérben van,
+    közepes tömeg, néhány fedezék
++0: lopakodó látótérben van,
+    zsúfolt piac, pultok, beugrók, alkóvok
++0: lopakodó látás-periférián
++6: lopakodó látókörön kívül
 ```
 
 #### ⚜️ Mozgás (lopakodó) 1️⃣
@@ -48,19 +52,13 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 #### ⚜️ Zajok (lopakodó) 1️⃣
 
 ```
--6: csörgő ruha, fémpáncél
--3: süket csend, nyikorgós ruha
+-6: csend, csörgő ruha, fémpáncél
+-3: csend, nyikorgós ruha
 +0: gyenge alapzaj
-+3: közepesen zajos környezet (nyugisabb piac)
-+3: hallással észlelhetetlen: hangzavar (üvöltő dervisek, kofák)
-```
-
-#### ⚜️ Környezet, rejtekhely (lopakodó) 1️⃣
-
-```
--6: nyílt tér fedezék nélkül
-+0: pár tucat ember a piacon, néhány jól használható rejtekhely, fedezék
-+6: zsúfolt piac, rengeteg pult, beugró, alkóv
++3: közepesen zajos környezet
+    (nyugisabb piac)
++6: hallással észlelhetetlen
+    hangzavar (üvöltő dervisek, kofák)
 ```
 
 #### ⚜️ Távolság, Harci szituáció megteremtése (lopakodó) 1️⃣
