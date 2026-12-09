@@ -17,11 +17,12 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 #### ⚜️ Láthatóság 1️⃣
 
 ```
--3: Világosban, kontúrral válsz el a háttértől
-+0: Átlagos nappali fény, ruhád nem üt el a háttértől
+-3: Erős kontúrral válsz el a háttértől
++0: Átlagos nappali fény,
+    ruhád nem üt el a háttértől
 +3: Szürkület, félhomály
-+6: Vaksötét. Szabad szemmel csak
-    Infra- vagy Ultralátással vagy észlelhető
++6: Vaksötét. Csak Infra- vagy
+    Ultralátással vagy észlelhető
 +6: Láthatatlan vagy
 ```
 
@@ -30,19 +31,19 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 #### ⚜️ Látótér, környezet 1️⃣
 
 ```
--6: látótérben vagy, fedezék nincs
--3: látótérben vagy,
-    közepes tömeg, néhány fedezék
-+0: látótérben vagy,
-    zsúfolt piac, pultok, beugrók, alkóvok
-+0: látás-periférián vagy
-+6: látókörön kívül vagy
+-6: Látótérben vagy, fedezék nincs
+-3: Látótérben vagy,
+    közepes tömeg / néhány fedezék
++0: Látótérben vagy,
+    zsúfolt piac, beugrók, alkóvok
++0: Látás-periférián vagy
++6: Látókörön kívül vagy
 ```
 
 #### ⚜️ Mozgás 1️⃣
 
 ```
--6: gyors haladás
+-6: Gyors haladás
  0: Megfontolt haladás
 ```
 
@@ -51,12 +52,12 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 #### ⚜️ Zajok 1️⃣
 
 ```
--6: csendben, csörgő ruha, fémpáncél
--3: csendben, nyikorgós ruha
-+0: gyenge alapzaj
-+3: közepesen zajos környezet
+-6: Csendben, csörgő ruha, fémpáncél
+-3: Csendben, nyikorgós ruha
++0: Gyenge alapzaj
++3: Közepesen zajos környezet
     (nyugisabb piac)
-+6: hallással észlelhetetlen
++6: Hallással észlelhetetlen
     hangzavar (üvöltő dervisek, kofák)
 ```
 
@@ -127,9 +128,10 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 
 ### Próbák 🎲
 
-Ennek a képzettségnek a próbadobásai jellemzően ellenpróbák az [Észlelés](eszleles.md) képzettséggel. Bővebben lásd a [Lopakodás/rejtőzés és észlelése](../../szituaciok/lopakodas_rejtozes_es_eszlelese.md) szituációt.
+Ellenpróbák jellemzőek - [Észlelés](eszleles.md) képzettséggel.\
+Bővebben: [Lopakodás/rejtőzés és észlelése](../../szituaciok/lopakodas_rejtozes_es_eszlelese.md) szituáció.
 
-Nem ellenpróbás szituációban tapasztalati ismeretekre támaszkodik az alkalmazó:
+Nem ellenpróbás szituációban:
 
 #### Könnyű (6) 🎲
 
