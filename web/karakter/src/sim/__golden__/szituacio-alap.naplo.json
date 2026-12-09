@@ -490,30 +490,30 @@
             ]
           },
           {
-            "kategória": "Mozgás",
+            "kategória": "Mozgás, viselet zaja",
             "mód": "single",
             "sorok": [
               {
                 "érték": -6,
-                "leírás": "Gyors haladás"
+                "leírás": "Gyors haladás vagy zajos viselet"
+              },
+              {
+                "érték": -3,
+                "leírás": "Megfontolt haladás + nyikorgós viselet"
               },
               {
                 "érték": 0,
-                "leírás": "Megfontolt haladás"
+                "leírás": "Megfontolt haladás + csendes viselet"
               }
             ]
           },
           {
-            "kategória": "Zajok",
+            "kategória": "Környezet zajai",
             "mód": "single",
             "sorok": [
               {
-                "érték": -6,
-                "leírás": "Csendben, csörgő ruha, fémpáncél"
-              },
-              {
                 "érték": -3,
-                "leírás": "Csendben, nyikorgós ruha"
+                "leírás": "Süket csend"
               },
               {
                 "érték": 0,
@@ -521,11 +521,11 @@
               },
               {
                 "érték": 3,
-                "leírás": "Közepesen zajos környezet (nyugisabb piac)"
+                "leírás": "Zajos környezet (nyugis piac)"
               },
               {
                 "érték": 6,
-                "leírás": "Hallással észlelhetetlen hangzavar (üvöltő dervisek, kofák)"
+                "leírás": "Hallással észlelhetetlen; Hangzavar"
               }
             ]
           },

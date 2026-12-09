@@ -34,19 +34,19 @@ helyzetfüggő_módosítók:
       - { érték: 0, leírás: "Látótérben vagy, zsúfolt piac, beugrók, alkóvok" }
       - { érték: 0, leírás: "Látás-periférián vagy" }
       - { érték: 6, leírás: "Látókörön kívül vagy" }
-  - kategória: "Mozgás"
+  - kategória: "Mozgás, viselet zaja"
     mód: "single"
     sorok:
-      - { érték: -6, leírás: "Gyors haladás" }
-      - { érték: 0, leírás: "Megfontolt haladás" }
-  - kategória: "Zajok"
+      - { érték: -6, leírás: "Gyors haladás vagy zajos viselet" }
+      - { érték: -3, leírás: "Megfontolt haladás + nyikorgós viselet" }
+      - { érték: 0, leírás: "Megfontolt haladás + csendes viselet" }
+  - kategória: "Környezet zajai"
     mód: "single"
     sorok:
-      - { érték: -6, leírás: "Csendben, csörgő ruha, fémpáncél" }
-      - { érték: -3, leírás: "Csendben, nyikorgós ruha" }
+      - { érték: -3, leírás: "Süket csend" }
       - { érték: 0, leírás: "Gyenge alapzaj" }
-      - { érték: 3, leírás: "Közepesen zajos környezet (nyugisabb piac)" }
-      - { érték: 6, leírás: "Hallással észlelhetetlen hangzavar (üvöltő dervisek, kofák)" }
+      - { érték: 3, leírás: "Zajos környezet (nyugis piac)" }
+      - { érték: 6, leírás: "Hallással észlelhetetlen; Hangzavar" }
   - kategória: "Távolság, Harci szituáció megteremtése"
     mód: "single"
     sorok:
