@@ -40,25 +40,23 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 +6: Látókörön kívül vagy
 ```
 
-#### ⚜️ Mozgás 1️⃣
+#### ⚜️ Mozgás, viselet zaja 1️⃣
 
 ```
--6: Gyors haladás
- 0: Megfontolt haladás
+-6: Gyors haladás / zajos viselet
+-3: Nyikorgós viselet
++0: Megfontolt haladás, csendes viselet
 ```
 
  [Suhanó árnyék](../../fortelyok.altalanos/suhano_arnyek.md) fortély semmissé teszi.
 
-#### ⚜️ Zajok 1️⃣
+#### ⚜️ Környezet zajai 1️⃣
 
 ```
--6: Csendben, csörgő ruha, fémpáncél
--3: Csendben, nyikorgós ruha
+-3: Süket csend
 +0: Gyenge alapzaj
-+3: Közepesen zajos környezet
-    (nyugisabb piac)
-+6: Hallással észlelhetetlen
-    hangzavar (üvöltő dervisek, kofák)
++3: Zajos környezet (nyugis piac)
++6: Hallással észlelhetetlen; Hangzavar
 ```
 
 #### ⚜️ Távolság, Harci szituáció megteremtése 1️⃣
