@@ -64,8 +64,9 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 #### ⚜️ Távolság, Harci szituáció megteremtése 1️⃣
 
 ```
--9: Testközelbe kerülni; Orvtámadás
--6: 1 - 5 méter; Meglepetésből támadás
+-9: Testközelbe / Orvtámadásba kerülni
+-6: 1 - 5 méter;
+    Meglepetésből támadásba kerülni
 -3: 6 - 9 méter
 +0: 10 - 15 méter
 +3: 16 - 20 méter

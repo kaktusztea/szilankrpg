@@ -21,17 +21,19 @@ helyzetfüggő_módosítók:
   - kategória: "Láthatóság"
     mód: "single"
     sorok:
-      - { érték: -6, leírás: "Világosban, éles kontúrral válsz el a háttértől" }
-      - { érték: -3, leírás: "Háttértől elütő ruházatban" }
-      - { érték: 0, leírás: "Átlagos nappali fény, ruhád nem üt el" }
+      - { érték: -3, leírás: "Erős kontúrral válsz el a háttértől" }
+      - { érték: 0, leírás: "Átlagos nappali fény, ruhád nem üt el a háttértől" }
       - { érték: 3, leírás: "Szürkület, félhomály" }
-      - { érték: 6, leírás: "Vaksötét / Láthatatlan" }
-  - kategória: "Látótér"
+      - { érték: 6, leírás: "Vaksötét. Csak Infra- vagy Ultralátással vagy észlelhető" }
+      - { érték: 6, leírás: "Láthatatlan vagy" }
+  - kategória: "Látótér, környezet"
     mód: "single"
     sorok:
-      - { érték: -6, leírás: "lopakodó a látótérben van" }
-      - { érték: 0, leírás: "lopakodó az észlelő látásának perifériáján" }
-      - { érték: 6, leírás: "lopakodó az észlelő látókörén kívül" }
+      - { érték: -6, leírás: "Látótérben vagy, fedezék nincs" }
+      - { érték: -3, leírás: "Látótérben vagy, közepes tömeg / néhány fedezék" }
+      - { érték: 0, leírás: "Látótérben vagy, zsúfolt piac, beugrók, alkóvok" }
+      - { érték: 0, leírás: "Látás-periférián vagy" }
+      - { érték: 6, leírás: "Látókörön kívül vagy" }
   - kategória: "Mozgás"
     mód: "single"
     sorok:
@@ -40,26 +42,20 @@ helyzetfüggő_módosítók:
   - kategória: "Zajok"
     mód: "single"
     sorok:
-      - { érték: -6, leírás: "Csörgő ruha, fémpáncél" }
-      - { érték: -3, leírás: "Süket csend, nyikorgós ruha" }
+      - { érték: -6, leírás: "Csendben, csörgő ruha, fémpáncél" }
+      - { érték: -3, leírás: "Csendben, nyikorgós ruha" }
       - { érték: 0, leírás: "Gyenge alapzaj" }
-      - { érték: 3, leírás: "Közepesen zajos környezet" }
-      - { érték: 3, leírás: "Hangzavar (hallással észlelhetetlen)" }
-  - kategória: "Környezet"
+      - { érték: 3, leírás: "Közepesen zajos környezet (nyugisabb piac)" }
+      - { érték: 6, leírás: "Hallással észlelhetetlen hangzavar (üvöltő dervisek, kofák)" }
+  - kategória: "Távolság, Harci szituáció megteremtése"
     mód: "single"
     sorok:
-      - { érték: -6, leírás: "Nyílt tér fedezék nélkül" }
-      - { érték: 0, leírás: "Néhány rejtekhely, fedezék" }
-      - { érték: 6, leírás: "Zsúfolt, rengeteg fedezék" }
-  - kategória: "Távolság"
-    mód: "single"
-    sorok:
-      - { érték: -9, leírás: "Testközelbe; Orvtámadás" }
-      - { érték: -6, leírás: "1-5 méter; Meglepetés" }
-      - { érték: -3, leírás: "6-9 méter" }
-      - { érték: 0, leírás: "10-15 méter" }
-      - { érték: 3, leírás: "16-20 méter" }
-      - { érték: 6, leírás: "20-30 méter" }
+      - { érték: -9, leírás: "Testközelbe / Orvtámadásba kerülni" }
+      - { érték: -6, leírás: "1 - 5 méter; Meglepetésből támadásba kerülni" }
+      - { érték: -3, leírás: "6 - 9 méter" }
+      - { érték: 0, leírás: "10 - 15 méter" }
+      - { érték: 3, leírás: "16 - 20 méter" }
+      - { érték: 6, leírás: "20 - 30 méter" }
   - kategória: "Asszisztencia"
     mód: "single"
     sorok:

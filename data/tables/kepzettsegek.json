@@ -1849,16 +1849,12 @@
         "mód": "single",
         "sorok": [
           {
-            "érték": -6,
-            "leírás": "Világosban, éles kontúrral válsz el a háttértől"
-          },
-          {
             "érték": -3,
-            "leírás": "Háttértől elütő ruházatban"
+            "leírás": "Erős kontúrral válsz el a háttértől"
           },
           {
             "érték": 0,
-            "leírás": "Átlagos nappali fény, ruhád nem üt el"
+            "leírás": "Átlagos nappali fény, ruhád nem üt el a háttértől"
           },
           {
             "érték": 3,
@@ -1866,25 +1862,37 @@
           },
           {
             "érték": 6,
-            "leírás": "Vaksötét / Láthatatlan"
+            "leírás": "Vaksötét. Csak Infra- vagy Ultralátással vagy észlelhető"
+          },
+          {
+            "érték": 6,
+            "leírás": "Láthatatlan vagy"
           }
         ]
       },
       {
-        "kategória": "Látótér",
+        "kategória": "Látótér, környezet",
         "mód": "single",
         "sorok": [
           {
             "érték": -6,
-            "leírás": "lopakodó a látótérben van"
+            "leírás": "Látótérben vagy, fedezék nincs"
+          },
+          {
+            "érték": -3,
+            "leírás": "Látótérben vagy, közepes tömeg / néhány fedezék"
           },
           {
             "érték": 0,
-            "leírás": "lopakodó az észlelő látásának perifériáján"
+            "leírás": "Látótérben vagy, zsúfolt piac, beugrók, alkóvok"
+          },
+          {
+            "érték": 0,
+            "leírás": "Látás-periférián vagy"
           },
           {
             "érték": 6,
-            "leírás": "lopakodó az észlelő látókörén kívül"
+            "leírás": "Látókörön kívül vagy"
           }
         ]
       },
@@ -1908,11 +1916,11 @@
         "sorok": [
           {
             "érték": -6,
-            "leírás": "Csörgő ruha, fémpáncél"
+            "leírás": "Csendben, csörgő ruha, fémpáncél"
           },
           {
             "érték": -3,
-            "leírás": "Süket csend, nyikorgós ruha"
+            "leírás": "Csendben, nyikorgós ruha"
           },
           {
             "érték": 0,
@@ -1920,59 +1928,41 @@
           },
           {
             "érték": 3,
-            "leírás": "Közepesen zajos környezet"
-          },
-          {
-            "érték": 3,
-            "leírás": "Hangzavar (hallással észlelhetetlen)"
-          }
-        ]
-      },
-      {
-        "kategória": "Környezet",
-        "mód": "single",
-        "sorok": [
-          {
-            "érték": -6,
-            "leírás": "Nyílt tér fedezék nélkül"
-          },
-          {
-            "érték": 0,
-            "leírás": "Néhány rejtekhely, fedezék"
+            "leírás": "Közepesen zajos környezet (nyugisabb piac)"
           },
           {
             "érték": 6,
-            "leírás": "Zsúfolt, rengeteg fedezék"
+            "leírás": "Hallással észlelhetetlen hangzavar (üvöltő dervisek, kofák)"
           }
         ]
       },
       {
-        "kategória": "Távolság",
+        "kategória": "Távolság, Harci szituáció megteremtése",
         "mód": "single",
         "sorok": [
           {
             "érték": -9,
-            "leírás": "Testközelbe; Orvtámadás"
+            "leírás": "Testközelbe / Orvtámadásba kerülni"
           },
           {
             "érték": -6,
-            "leírás": "1-5 méter; Meglepetés"
+            "leírás": "1 - 5 méter; Meglepetésből támadásba kerülni"
           },
           {
             "érték": -3,
-            "leírás": "6-9 méter"
+            "leírás": "6 - 9 méter"
           },
           {
             "érték": 0,
-            "leírás": "10-15 méter"
+            "leírás": "10 - 15 méter"
           },
           {
             "érték": 3,
-            "leírás": "16-20 méter"
+            "leírás": "16 - 20 méter"
           },
           {
             "érték": 6,
-            "leírás": "20-30 méter"
+            "leírás": "20 - 30 méter"
           }
         ]
       },
