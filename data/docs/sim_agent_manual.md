@@ -240,7 +240,7 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 - Kezdeményezés után **sorrend van**: csak a soron következő harcos léphet (`támadás` / `passz` / `manőver` / `lövés`).
   A hiba megmondja, ki következik. Kezdeményezés nélkül a támadás szabad (egyedi teszt).
 - A pár-szabályokat (Fegyverelőny / -hátrány, Közrefogás, Hátulról támadás pajzs nélkül, Orvtámadás: pusztakezes VÉ, csak az 1. támadásra, Roham lejárat, méretkülönbség)
-  a sim maga alkalmazza a támadás idejére. A **Közrefogást** csapatharcban automatikusan is: akit ebben vagy az előző
+  a sim maga alkalmazza a támadás idejére (a **Beszorítva** helyzetben lévő, Beszorítható fegyveres Fegyverhátrányban van, az ellenfele Fegyverelőnyben; ha mindkettő ilyen: Fegyverazonosság). A **Közrefogást** csapatharcban automatikusan is: akit ebben vagy az előző
   körben 2+ ellenfél támadott közelharcban, annak a Fegyverelőnye semleges. Ezt te is kihasználhatod: két rövid fegyveres
   ugyanarra a hosszú fegyveresre (a `jelenet`-ben: `közrefogva`, `támadói`).
 

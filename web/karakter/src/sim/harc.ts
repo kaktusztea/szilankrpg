@@ -4,14 +4,14 @@ import { SP_NINCS } from '../engine/data-types';
 import { clampEHSzint, type Kocka } from '../engine/dice';
 import { kéDobás, sebzésDobás, támadóDobás } from '../engine/harc/dobasok';
 import { helyzetDef, lookupFegyver, taktikaDef } from '../engine/lookup';
-import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
+import { fegyverhátrányosExtra, gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
 import { harcFejlécÉrtékek, fortélyCélérték } from './harc-cache';
 import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint, type DobásHatás } from '../engine/harc/combat-roll-info';
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
 import { pajzsBénítás } from '../engine/harc/pancel-calc';
-import { aktuálisSFÉ, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
+import { aktuálisSFÉ, beszorítvaFegyverviszony, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
@@ -278,6 +278,15 @@ export interface CsapásOpció {
 /** A Végrehajtás hit kept for the manőver's damage: túldobás SP + the k20's Előny on the Sebzésdobás. */
 export interface ElőzőDobás { támadóÉrték: number; vé: number; k20: number }
 
+/** A támadó szemszögéből: fegyverhossz szerinti viszony, a Beszorítva (Beszorítható fegyver) felülírja. Közrefogás nélkül. */
+export function hosszFegyverviszony(t: Karakter, c: Karakter, data: GameData): Fegyverviszony {
+  const t0 = harcFejlécÉrtékek(data, t);
+  const c0 = harcFejlécÉrtékek(data, c);
+  if (!t0.ctx || !c0.ctx) return 'fegyverazonosság';
+  const hossz = fegyverviszony(fegyverhossz(t0), fegyverhossz(c0), data.konstansok.harc_feloldás.fegyverviszony_küszöb);
+  return beszorítvaFegyverviszony(hossz, fegyverhátrányosExtra(t, t.session, data), fegyverhátrányosExtra(c, c.session, data));
+}
+
 /**
  * Fegyverviszony a pár között (md/064_02_03, harcszimulacio.spec §5.2): fegyverhossz + fortély (Lovas harc: +2);
  * a védő Közrefogás helyzete (`letilt ellenfél_fegyverelőny`) a támadó Fegyverelőnyét semlegesíti. Automatikus
@@ -287,9 +296,7 @@ export interface ElőzőDobás { támadóÉrték: number; vé: number; k20: numb
 export function párFegyverviszony(v: Világ, ki: string, cél: string, data: GameData) {
   const t = harcos(v, ki).karakter;
   const c = harcos(v, cél).karakter;
-  const t0 = harcFejlécÉrtékek(data, t);
-  const c0 = harcFejlécÉrtékek(data, c);
-  let fv: Fegyverviszony = t0.ctx && c0.ctx ? fegyverviszony(fegyverhossz(t0), fegyverhossz(c0), data.konstansok.harc_feloldás.fegyverviszony_küszöb) : 'fegyverazonosság';
+  let fv = hosszFegyverviszony(t, c, data);
   const kézi = helyzetLetilt(c.session, data, 'ellenfél_fegyverelőny');
   const auto = (fv === 'fegyverelőny' && közrefogott(v, ki, data)) || (fv === 'fegyverhátrány' && közrefogott(v, cél, data, ki));
   const közrefogva = kézi || auto;

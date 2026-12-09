@@ -7,6 +7,7 @@ import { useKarakterActions } from './hooks/useKarakterActions';
 import { useGameModeTabSync } from './hooks/useGameModeTabSync';
 import { useTaktikaInvalidation } from './hooks/useTaktikaInvalidation';
 import { useFegyverInvalidation } from './hooks/useFegyverInvalidation';
+import { useFegyverviszonyAuto } from './hooks/useFegyverviszonyAuto';
 import { useAkadalyStatusz } from './components/aktiv/useAkadalyStatusz';
 import { Header } from './components/Header';
 import { NjkSwitcher } from './components/NjkSwitcher';
@@ -58,6 +59,7 @@ function App() {
   useTaktikaInvalidation(karakter, data, setKarakter);
   useFegyverInvalidation(karakter, setKarakter);
   useAkadalyStatusz(karakter, data, setSession);
+  useFegyverviszonyAuto(karakter, data, setSession);
 
   // Autosave kvótahiba → figyelmeztetés (ne maradjon néma adatvesztés)
   useEffect(() => {

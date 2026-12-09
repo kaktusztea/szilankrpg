@@ -39,10 +39,11 @@ harci_helyzetek:
       - { cél: "TÉ", alcél: "felszerelés:fegyver", érték: 0, mód: "override" }
       - { cél: "VÉ", alcél: "felszerelés:fegyver", érték: 0, mód: "override" }
 - név: "Beszorítva"
-  infó: "Szűk térben beszorítva. A fegyvered hossza dönti el a hátrányt (lásd fegyver-extrák)."
+  infó: "Szűk térben beszorítva. Csak a Beszorítható (enyhén / nagyon) extrás fegyvert érinti (lásd fegyver-extrák)."
   megjegyzések:
-  - text: "Helyhiány miatt nem tudod fegyvered technikáit maradéktalanul alkalmazni."
-  - text: "Önmagában nincs hatása; a hosszú fegyvereket viszont a hossz-kategória szerint bünteti (Beszorítható enyhén/nagyon extra)."
+  - text: "Helyhiány miatt nem tudod nagy méretű fegyvered technikáit maradéktalanul alkalmazni."
+  - text: "Önmagában nincs hatása; a Beszorítható (enyhén / nagyon) extrás fegyver TÉ/VÉ értékét csökkenti (enyhén: feleződik, nagyon: 0)."
+  - text: "Beszorítható fegyverrel Fegyverhátrányban vagy, az ellenfeled Fegyverelőnyben, a fegyverhossztól függetlenül. Ha az ellenfeled is beszorított, és az ő fegyvere is Beszorítható: mindkettőtök Fegyverazonosságban van. A Fegyverviszonyt a Harc fülön kell beállítani."
   hatások: []
   id: "beszorítva"
   csoport: "negatív"

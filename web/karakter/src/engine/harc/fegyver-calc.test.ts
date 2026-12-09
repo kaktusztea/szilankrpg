@@ -3,7 +3,7 @@ import { buildFegyverRows, calcFegyverResults, jelölFegyverTiltások, calcKetke
 import { buildPancelLookups } from './pancel-calc';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJárulékHatások } from '../effekt';
+import { tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJárulékHatások, fegyverhátrányosExtra, fegyverhátrányosExtrák } from '../effekt';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
@@ -180,5 +180,32 @@ describe('calcFegyverResults - Beszorítva fegyver-járulék post-szorzó (md/06
     // A rövid fegyver (nincs beszorithato extra) soha nem változik.
     expect([be['Kard, kétkezes']].length).toBe(1); // smoke: a futás sikeres
     expect(ki['Kard, kétkezes'].TÉ).toBeGreaterThan(be['Kard, kétkezes'].TÉ); // nagyon tényleg csökkent
+  });
+});
+
+describe('fegyverhátrányosExtra - Beszorítva + Beszorítható fegyver (md/065_03_03 Fegyverviszony), valós adat', () => {
+  const data = loadGameDataSync();
+  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const extrák = (fegyver: string, helyzetek: string[]) => {
+    const k = { ...alap, fegyverek: [{ alap: fegyver, név: '', anyag: 'acél', idea: 0, felszerelésben: true }] } as Karakter;
+    const s = { ...alap.session, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'egyfegyveres',
+      aktív_helyzetek: helyzetek } as Session;
+    expect(fegyverhátrányosExtra(k, s, data)).toBe(fegyverhátrányosExtrák(k, s, data).length > 0);
+    return fegyverhátrányosExtrák(k, s, data).map(e => e.id);
+  };
+  const kar = (fegyver: string, helyzetek: string[]) => extrák(fegyver, helyzetek).length > 0;
+  it('Beszorítható (enyhén / nagyon) fegyver beszorítva: igen', () => {
+    expect(kar('Kard, másfélkezes', ['Beszorítva'])).toBe(true);
+    expect(kar('Kard, kétkezes', ['Beszorítva'])).toBe(true);
+  });
+  it('az extra azonosítóját adja vissza (a popup ebből olvassa a szabály szövegét)', () => {
+    expect(extrák('Kard, másfélkezes', ['Beszorítva'])).toEqual(['beszorithato_enyhen']);
+    expect(extrák('Kard, kétkezes', ['Beszorítva'])).toEqual(['beszorithato_nagyon']);
+  });
+  it('nincs Beszorítva helyzet: nem', () => {
+    expect(kar('Kard, kétkezes', [])).toBe(false);
+  });
+  it('rövid fegyver (nincs Beszorítható extra) beszorítva sem: nem', () => {
+    expect(kar('Tőr', ['Beszorítva'])).toBe(false);
   });
 });

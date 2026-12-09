@@ -17,10 +17,11 @@ import { alkalmazEffektek } from './extrak-effekt';
 import { createFeltételEvaluator } from './feltetel-eval';
 import { interpolateFokDef, buildPajzsFegyverNév, fortélyToggleAktív } from './utils';
 import { extraFeltételTeljesül } from './extrak-info-calc';
+import { buildAktívFeltételek } from './feltetelek';
 import { clampEHSzint } from './dice';
 import { lookupFegyver, fortélyDef, helyzetDef, státuszDef, taktikaDef } from './lookup';
 import { parseStátusz, státuszCímke, alkategóriaKitölt } from './statusz';
-import type { FegyverAlap, HarciHelyzetEntry } from './data-types';
+import type { FegyverAlap, FegyverExtraDef, HarciHelyzetEntry } from './data-types';
 
 type EffektForrásTípus = 'fortély' | 'alapeset' | 'taktika' | 'helyzet' | 'státusz';
 
@@ -308,6 +309,24 @@ function biztosExtraHatások(fDef: FegyverAlap, data: GameData, aktívFeltétele
   }
   return ki;
 }
+
+/** Extra-hatás cél: a viselő Fegyverhátrányban van = az ellenfél Fegyverelőnyben (Beszorítható extrák, md/065_03_03). */
+const ELLENFÉL_FEGYVERELŐNY = 'ellenfél_harci_helyzet:fegyverelőny';
+
+/** A kézben lévő fegyverek biztosan aktív extrái, amelyek Fegyverhátrányba teszik a viselőt (Beszorítva + Beszorítható fegyver). */
+export function fegyverhátrányosExtrák(k: Karakter, session: Session, data: GameData): FegyverExtraDef[] {
+  const fk = buildAktívFeltételek(session, data);
+  const ki = new Map<string, FegyverExtraDef>();
+  for (const f of aktívFegyverDefek(k, session, data)) {
+    for (const e of f.extrák ?? []) {
+      const def = data.fegyverExtrák?.[e.id];
+      if (def && biztosExtraHatások({ ...f, extrák: [e] }, data, fk).some(h => h.cél === ELLENFÉL_FEGYVERELŐNY)) ki.set(e.id, def);
+    }
+  }
+  return [...ki.values()];
+}
+
+export const fegyverhátrányosExtra = (k: Karakter, session: Session, data: GameData): boolean => fegyverhátrányosExtrák(k, session, data).length > 0;
 
 /** A fegyver extrái által feloldott tiltás-id-k. */
 function feloldottTiltások(fDef: FegyverAlap, data: GameData, aktívFeltételek: Set<string>): Set<string> {

@@ -1545,6 +1545,12 @@ FOR EACH cél ∈ {TÉ, VÉ}:
 - Forrás: a `Beszorítható enyhén` (hossz 5 → járulék `szorzó 0.5`) / `Beszorítható nagyon`
   (hossz 7+ → járulék `override 0`) fegyver-extrák, `harci_helyzet:beszorítva` feltétellel.
   A Beszorítva helyzetnek magának nincs `hatások`-ja - a büntetés fegyverenként az extrákból jön.
+- **Fegyverviszony**: ugyanez a két extra egy `{cél: "ellenfél_harci_helyzet:fegyverelőny", mód: szöveges}` hatást is hordoz:
+  a Beszorítható fegyverrel beszorított fél Fegyverhátrányban van, az ellenfele Fegyverelőnyben, a fegyverhossztól függetlenül;
+  ha mindkettő ilyen, mindkettő Fegyverazonosság (`talalat.ts` `beszorítvaFegyverviszony`, a fegyver-oldali jelzés:
+  `effekt.ts` `fegyverhátrányosExtra`). A sorrend a simben: hossz szerinti viszony → Beszorítva felülírás → Közrefogás
+  (`sim/harc.ts` `hosszFegyverviszony`, `párFegyverviszony`). A webapp a viszonyt nem állítja automatikusan (a Fegyverviszony kézi
+  választás: Harc fül gombja / harci helyzet választó); a Beszorítva helyzet infója (Aktív fül, harci helyzet sorai) írja le a játékosnak.
 - Kiértékelés: `fegyver-calc.ts` `járulékHatásSorra` (per-fegyver, kézenként), a hatás-precedencia
   az `extrak-effekt.ts` `alkalmazEffektek`-je (§42.3).
 

@@ -5,6 +5,7 @@ import { join, resolve } from 'path';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { forgatókönyvFájl, harcos, kezdőVilág, type Világ } from './vilag';
 import { jelenet } from './strategia';
+import { cserél, párFegyverviszony } from './harc';
 import { manőverMaxMP } from '../engine/harc/manover-dobas-calc';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
@@ -501,6 +502,34 @@ describe('sim heterogén csapat (F4g): sablon + módosít, átlag NJK, automatik
     const m = monteCarlo(tisztaVilág(világ, data), data, { n: 3, maxKör: 15 });
     expect(m.oldalak['0'].létszám).toBe(2);
     expect(m.oldalak['1'].átlagTalpon + m.oldalak['1'].átlagKiesett).toBeCloseTo(1);
+  });
+});
+
+describe('sim Fegyverviszony: Beszorítva + Beszorítható fegyver (md/065_03_03)', () => {
+  // a: Kard, lovag (nem Beszorítható), k / x: Kard, kétkezes (hossz 7, Beszorítható nagyon)
+  const kétkezes = { 'fegyverek.0.alap': 'Kard, kétkezes' };
+  const alap = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [
+    { id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'k', oldal: 0, karakter: data.testKarakter, módosít: kétkezes },
+    { id: 'x', oldal: 1, karakter: data.testKarakter, módosít: kétkezes }] }, data);
+  const beszorít = (v: Világ, ...ids: string[]) => ids.reduce((w, id) => cserél(w, id, h => ({ ...h,
+    karakter: { ...h.karakter, session: { ...h.karakter.session, aktív_helyzetek: ['Beszorítva'] } } })), v);
+  const fv = (v: Világ, ki: string, cél: string) => párFegyverviszony(v, ki, cél, data).fv;
+  it('hossz szerint: a kétkezes (7) Fegyverelőnyben a lovagkard ellen; azonos hossznál Fegyverazonosság', () => {
+    expect(fv(alap, 'x', 'a')).toBe('fegyverelőny');
+    expect(fv(alap, 'x', 'k')).toBe('fegyverazonosság');
+  });
+  it('a beszorított Beszorítható fegyveres Fegyverhátrányban, az ellenfele Fegyverelőnyben, a hossztól függetlenül', () => {
+    const v = beszorít(alap, 'x');
+    expect(fv(v, 'x', 'a')).toBe('fegyverhátrány');
+    expect(fv(v, 'a', 'x')).toBe('fegyverelőny');
+    expect(fv(v, 'x', 'k')).toBe('fegyverhátrány');
+  });
+  it('mindkét fél beszorított Beszorítható fegyverrel: Fegyverazonosság mindkét irányban', () => {
+    const v = beszorít(alap, 'x', 'k');
+    expect([fv(v, 'x', 'k'), fv(v, 'k', 'x')]).toEqual(['fegyverazonosság', 'fegyverazonosság']);
+  });
+  it('rövid fegyver beszorítva sem változtat a viszonyon', () => {
+    expect(fv(beszorít(alap, 'a'), 'x', 'a')).toBe('fegyverelőny');
   });
 });
 

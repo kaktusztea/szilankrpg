@@ -258,6 +258,34 @@
   flex-wrap: wrap;
 }
 
+/* Fegyverviszony box: label + blinking info lightbulb (a weapon extra forces the viszony) */
+.fv-label-sor { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.fv-info-btn {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  cursor: pointer;
+  color: var(--warning);
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  animation: fv-info-glow 1.6s ease-in-out infinite;
+}
+@keyframes fv-info-glow {
+  0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 0 transparent); }
+  50%      { opacity: 1; filter: drop-shadow(0 0 4px var(--warning)); }
+}
+@media (prefers-reduced-motion: reduce) { .fv-info-btn { animation: none; } }
+/* Scrollable popup: max-height on the popup div itself (the overlay is a flex center). Text wraps for phones. */
+.fv-info-popup {
+  width: min(90vw, 360px);
+  box-sizing: border-box;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.fv-info-hatrany { color: var(--fv-szin); }  /* --fv-szin from .fv-hatrany (styles/common.css) */
+.fv-info-tetel p { margin: 0 0 1.4em;  /* blank line between the sentences */ white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+
 /* --- Fegyver tábla --- */
 .harc-table {
   width: 100%;

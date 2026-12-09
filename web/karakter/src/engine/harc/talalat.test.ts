@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { véVáltozás, véRegeneráció, túldobásSP, aktuálisSFÉ, sebTípus, fegyverviszony, lényRegeneráció } from './talalat';
+import { véVáltozás, véRegeneráció, túldobásSP, aktuálisSFÉ, sebTípus, fegyverviszony, beszorítvaFegyverviszony, lényRegeneráció } from './talalat';
 import { DEFAULT_SESSION } from '../types';
 import { applySebFpCserével, buildRubrikák } from './ep-logic';
 
@@ -56,5 +56,20 @@ describe('lényRegeneráció (md/064_02_09)', () => {
     const sok = lényRegeneráció(s, { vé_teljes: false, ép: 5 }, 40);
     expect([sok.vé, sok.ép, sok.fp, sok.session.vé_csökkenés]).toEqual([0, 2, 1, 12]);
     expect(buildRubrikák(sok.session.sebzések, 40).filter(x => x.típus !== '')).toEqual([]);
+  });
+});
+
+describe('beszorítvaFegyverviszony (md/065_03_03)', () => {
+  it('a Beszorítható fegyveres Fegyverhátrányban van, az ellenfele Fegyverelőnyben, a hossztól függetlenül', () => {
+    expect(beszorítvaFegyverviszony('fegyverelőny', true, false)).toBe('fegyverhátrány');
+    expect(beszorítvaFegyverviszony('fegyverazonosság', true, false)).toBe('fegyverhátrány');
+    expect(beszorítvaFegyverviszony('fegyverhátrány', false, true)).toBe('fegyverelőny');
+  });
+  it('mindkét fél Beszorítható: Fegyverazonosság', () => {
+    expect(beszorítvaFegyverviszony('fegyverelőny', true, true)).toBe('fegyverazonosság');
+    expect(beszorítvaFegyverviszony('fegyverhátrány', true, true)).toBe('fegyverazonosság');
+  });
+  it('egyik sem Beszorítható: a hossz szerinti viszony marad', () => {
+    for (const fv of ['fegyverelőny', 'fegyverazonosság', 'fegyverhátrány'] as const) expect(beszorítvaFegyverviszony(fv, false, false)).toBe(fv);
   });
 });

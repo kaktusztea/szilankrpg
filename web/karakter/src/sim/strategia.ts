@@ -5,10 +5,9 @@ import { fortélyCélérték, harcFejlécÉrtékek } from './harc-cache';
 import { karakterPáncélosztály } from '../engine/harc/tamadas-allapot';
 import { képzettségSzint } from '../engine/azonosito';
 import { buildRubrikák } from '../engine/harc/ep-logic';
-import { fegyverviszony } from '../engine/harc/talalat';
 import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
-import { fegyverhossz, haldoklik, harcképtelen, közrefogott, párFegyverviszony, taktikaTiltóHelyzet } from './harc';
+import { fegyverhossz, haldoklik, harcképtelen, hosszFegyverviszony, közrefogott, párFegyverviszony, taktikaTiltóHelyzet } from './harc';
 import { harcos, type Harcos, type Világ } from './vilag';
 import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
 import { calcKpDetails } from '../engine/keret/kp-calc';
@@ -100,12 +99,11 @@ function helyzetFelmérés(v: Világ, id: string, data: GameData, emlék: AiEml�
   const th = harcFejlécÉrtékek(data, k);
   const ch = ck ? harcFejlécÉrtékek(data, ck) : null;
   const élők = harcképes(v, data);
-  const küszöb = data.konstansok.harc_feloldás.fegyverviszony_küszöb;
   const mindkettő = !!ch?.ctx && !!th.ctx;
   return {
     cél,
     fegyverhosszKülönbség: mindkettő ? fegyverhossz(ch!) - fegyverhossz(th) : 0,
-    fegyverviszony: mindkettő ? fegyverviszony(fegyverhossz(th), fegyverhossz(ch!), küszöb) : 'fegyverazonosság',
+    fegyverviszony: ck ? hosszFegyverviszony(k, ck, data) : 'fegyverazonosság',
     sajátÉpArány: épArány(k, data),
     célÉpArány: ck ? épArány(ck, data) : 1,
     túlerőEllene: élők.filter(h => h.oldal !== én.oldal).length - élők.filter(h => h.oldal === én.oldal).length,

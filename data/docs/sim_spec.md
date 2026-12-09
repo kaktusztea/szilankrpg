@@ -141,7 +141,9 @@ Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `ses
 körben 2+ különböző, harcképes ellenfél támadott közelharcban (`harc.támadók` / `előzőTámadók`; a folyó támadás támadója
 is számít). A közrefogott harcos Fegyverelőnye semleges: ha ő támad Fegyverelőnyből, és ha őt Fegyverhátrányból támadják,
 mindkettő Fegyverazonosság (eredmény: `közrefogva: true`). A kézi `Közrefogás` helyzet (a közrefogó oldalán) változatlanul
-működik. Lövés nem számít támadónak. A `jelenet` harcosonként mutatja: `közrefogva`, `támadói`.
+működik. **Beszorítva** (md/065_03_03): a Beszorítható (enyhén / nagyon) fegyverrel beszorított harcos Fegyverhátrányban van,
+az ellenfele Fegyverelőnyben, a fegyverhossztól függetlenül; ha mindkettő ilyen, Fegyverazonosság. A sorrend: fegyverhossz →
+Beszorítva → Közrefogás. A `taktikai_ai` helyzetfelmérése ugyanezt a viszonyt használja (Közrefogás nélkül). Lövés nem számít támadónak. A `jelenet` harcosonként mutatja: `közrefogva`, `támadói`.
 
 | Lépés | Mezők | Mit csinál |
 |---|---|---|

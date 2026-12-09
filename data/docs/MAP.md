@@ -158,6 +158,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `useLongPress` | Long-press vs short-tap megkülönböztető (NJK chip betű-picker) |
 | `useTaktikaInvalidation` | Aktív taktikák érvénytelenítése fegyver/session változáskor (useEffect) |
 | `useFegyverInvalidation` | Aktív fegyver Puszta kéz fallback, ha `felszerelésben=false` lesz (useEffect) |
+| `useFegyverviszonyAuto` | Beszorítva + Beszorítható fegyver: a feltétel teljesülésekor (átmenet) a Fegyverviszony Fegyverhátrányra áll (utána kézzel átállítható), megszűnésekor Fegyverazonosságra |
 | `useGameModeTabSync` | Mód-váltáskor az aktív tab megtartása (editOnly tabok ki/be) |
 
 ### Slot (karaktertár) modulok (`hooks/`)
@@ -231,6 +232,7 @@ harc/                      Harc fül (harcértékek, ÉP, fegyvertábla)
   DobasPopup.ts            Dobás-előzmény FIFO segédek (`pushDobás`, `pushTéDobás`; max 3)
   PancelInfoPopup.tsx      SFÉ infó popup (páncél részletek)
   ManoverPicker.tsx        Manőver választó (mód + lista, 2 lépés)
+  FegyverviszonyInfo.tsx   Villogó 💡 + popup a Fegyverviszony box label mellett (Beszorítva + Beszorítható fegyver: a kényszerített viszony szabálya)
   HarcFegyverSection.tsx   Fegyver/fogás szekció (Ügyesebb + Gyengébb kéz + Fogás + páncél/pajzs toggle) - Aktív ÉS Harc fül közös
   HarcFegyverfogas.tsx     Fegyverfogás picker (egyfegyveres/kétkezes/fegyver_pajzs/fegyver_hárító)
   UgyesebbKezSelect.tsx / GyengebbKezSelect.tsx / FegyverSelectField.tsx  Fegyver dropdown-ok + közös select-field

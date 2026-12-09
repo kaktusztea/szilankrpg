@@ -61,6 +61,16 @@ export function sebTípus(jelleg: string | undefined): SebTípus {
   return 'V';
 }
 
+/**
+ * Beszorítva (md/065_03_03): a Beszorítható fegyverrel beszorított fél Fegyverhátrányban van, az ellenfele Fegyverelőnyben,
+ * a fegyverhossztól függetlenül; ha mindkettő ilyen, Fegyverazonosság. Egyébként a hossz szerinti viszony marad.
+ * `támadó` / `védő`: a fél fegyverének Fegyverhátrányba tevő extrája aktív (`fegyverhátrányosExtra`).
+ */
+export function beszorítvaFegyverviszony(hossz: Fegyverviszony, támadó: boolean, védő: boolean): Fegyverviszony {
+  if (támadó && védő) return 'fegyverazonosság';
+  return támadó ? 'fegyverhátrány' : védő ? 'fegyverelőny' : hossz;
+}
+
 /** Fegyverviszony a két fegyverhosszból (a támadó szemszögéből), harcszimulacio.spec §5.2. */
 export function fegyverviszony(támadóHossz: number, védőHossz: number, küszöb: number): Fegyverviszony {
   const d = támadóHossz - védőHossz;

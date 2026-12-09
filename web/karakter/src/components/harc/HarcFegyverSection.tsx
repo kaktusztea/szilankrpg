@@ -12,6 +12,9 @@ import { Ikon } from '../common/Ikon';
 import { buildPajzsFegyverNév, fortélyToggleAktív } from '../../engine/utils';
 import { fegyverviszonyBeállít, sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import { PickerOverlay } from '../picker/PickerOverlay';
+import { kattinthatóProps } from '../a11y';
+import { fegyverhátrányosExtrák } from '../../engine/effekt';
+import { FegyverviszonyInfo } from './FegyverviszonyInfo';
 import { FV_CLS, FV_NÉV, FV_SORREND } from '../picker/HelyzetPickerPopup';
 
 function hasMásikFegyverfogás(data: GameData, karakter: Karakter, session: Session): boolean {
@@ -101,7 +104,7 @@ export function HarcFegyverSection({ data, karakter, session, setSession, pushUn
         <SessionToggles data={data} karakter={karakter} session={session} setSession={setSession} páncélMGT={páncélMGT} showHint={showHint} />
         <FegyverfogásButton data={data} karakter={karakter} session={session} onShowFegyverfogás={onShowFegyverfogás} />
         <PáncélToggle session={session} setSession={setSession} pushUndo={pushUndo} vanPáncél={!!karakter.páncél.alap} />
-        <FegyverviszonyButton data={data} session={session} setSession={setSession} pushUndo={pushUndo} />
+        <FegyverviszonyButton data={data} karakter={karakter} session={session} setSession={setSession} pushUndo={pushUndo} />
       </div>
       {kétkezesHiány.length > 0 && (
         <div className="harc-ketkezes-warning" role="status">
@@ -126,15 +129,20 @@ function FegyverfogásButton({ data, karakter, session, onShowFegyverfogás }: P
 }
 
 /** Fegyverviszony (md/064_02_03): the same session state as the Harci helyzet választó's Fegyverviszony group. */
-function FegyverviszonyButton({ data, session, setSession, pushUndo }: Pick<HarcBaseProps, 'data' | 'session' | 'setSession' | 'pushUndo'>) {
+function FegyverviszonyButton({ data, karakter, session, setSession, pushUndo }: Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 'setSession' | 'pushUndo'>) {
   const [nyitva, setNyitva] = useState(false);
   const fv = sessionFegyverviszony(session, data);
+  const extrák = fegyverhátrányosExtrák(karakter, session, data);
+  // div, not <button>: the info lightbulb is a button of its own (button in button is invalid HTML)
   return (
     <>
-      <button type="button" className={`aktiv-field-btn${FV_CLS[fv]}`} onClick={() => setNyitva(true)}>
-        <span className="aktiv-field-label">Fegyverviszony</span>
+      <div className={`aktiv-field-btn${FV_CLS[fv]}`} {...kattinthatóProps(() => setNyitva(true))}>
+        <span className="fv-label-sor">
+          <span className="aktiv-field-label">Fegyverviszony</span>
+          {extrák.length > 0 && <FegyverviszonyInfo extrák={extrák} />}
+        </span>
         <strong>{FV_NÉV[fv]}</strong>
-      </button>
+      </div>
       {nyitva && (
         <PickerOverlay title="Fegyverviszony" onClose={() => setNyitva(false)}>
           {FV_SORREND.map(id => (

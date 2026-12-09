@@ -43,23 +43,26 @@ extrak:
     név: "Beszorítható (enyhén)"
     csoport: harci_helyzet
     állapot: passzív
-    leírás: "Közepesen hosszú fegyver (hossz 5): beszorítva a technikák csak részben vihetők ki, fegyver TÉ/VÉ feleződik."
+    leírás: "Közepesen hosszú fegyver (hossz 5): beszorítva a technikák csak részben vihetők ki, fegyver TÉ/VÉ feleződik. Fegyverviszony: Fegyverhátrány; az ellenfél Fegyverelőnyben. Ha az ellenfél is beszorított Beszorítható fegyverrel: Fegyverazonosság."
     feltétel:
       - {típus: harci_helyzet, id: beszorítva}
     hatás:
       - {cél: TÉ, alcél: "felszerelés:fegyver_járulék", mód: szorzó, érték: 0.5}
       - {cél: VÉ, alcél: "felszerelés:fegyver_járulék", mód: szorzó, érték: 0.5}
+      # Fegyverviszony: a viselő Fegyverhátrányban van = az ellenfél Fegyverelőnyben (engine/effekt.ts `beszorítottFegyver`)
+      - {cél: "ellenfél_harci_helyzet:fegyverelőny", mód: szöveges}
 
   - id: beszorithato_nagyon
     név: "Beszorítható (nagyon)"
     csoport: harci_helyzet
     állapot: passzív
-    leírás: "Hosszú fegyver (hossz 7+): beszorítva nem forgatható rendesen, fegyver TÉ/VÉ:0."
+    leírás: "Hosszú fegyver (hossz 7+): beszorítva nem forgatható rendesen, fegyver TÉ/VÉ:0. Fegyverviszony: Fegyverhátrány; az ellenfél Fegyverelőnyben. Ha az ellenfél is beszorított Beszorítható fegyverrel: Fegyverazonosság."
     feltétel:
       - {típus: harci_helyzet, id: beszorítva}
     hatás:
       - {cél: TÉ, alcél: "felszerelés:fegyver_járulék", mód: override, érték: 0}
       - {cél: VÉ, alcél: "felszerelés:fegyver_járulék", mód: override, érték: 0}
+      - {cél: "ellenfél_harci_helyzet:fegyverelőny", mód: szöveges}
 
   - id: panceltalant_jobban_sebez
     név: "Páncéltalant jobban sebez"
