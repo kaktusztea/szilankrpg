@@ -28,6 +28,9 @@ helyzetfüggő_módosítók:
     mód: "multi"
     sorok:
       - { érték: -6, leírás: "Páciens ellenáll" }
+  - kategória: "Gyógyszer"
+    mód: "single"
+    sorok:
       - { érték: 3, leírás: "hasznos gyógyszer (vajákos készítette)" }
       - { érték: 6, leírás: "legjobb gyógyszer (vajákos készítette)" }
 dobás_komment: []

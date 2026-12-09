@@ -1614,7 +1614,13 @@
           {
             "érték": -6,
             "leírás": "Páciens ellenáll"
-          },
+          }
+        ]
+      },
+      {
+        "kategória": "Gyógyszer",
+        "mód": "single",
+        "sorok": [
           {
             "érték": 3,
             "leírás": "hasznos gyógyszer (vajákos készítette)"
