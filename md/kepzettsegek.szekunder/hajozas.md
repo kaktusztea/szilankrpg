@@ -16,7 +16,7 @@ A hajózás képessége magában foglalja a hajók, legénység kezelését, ir�
 #### ⚜️ Hajó állapota 1️⃣
 
 ```
--6: Súlyosan sérült vagy túlterhelt
+-6: Súlyosan: sérült vagy túlterhelt
 -3: Sérült vagy túlterhelt
 +0: Karbantartott, jó állapotú
 ```
