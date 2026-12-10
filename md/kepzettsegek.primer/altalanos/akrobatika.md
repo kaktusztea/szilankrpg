@@ -15,7 +15,7 @@ Magába foglalja az [esést](../../szituaciok/eses_magasbol.md), **ugrást** és
 
 Kapcsolódhat: [Csúszós talaj](../../065_03_03_negativ_helyzetek.md#csúszós-talaj) harci helyzet (küzdelem esetén)
 
-#### ⚜️ Felszerelés
+#### ⚜️ Felszerelés 1️⃣
 
 ```
 -6: Merev páncél /
@@ -26,7 +26,7 @@ Kapcsolódhat: [Csúszós talaj](../../065_03_03_negativ_helyzetek.md#csúszós-
     túlsúly nélkül
 ```
 
-#### ⚜️ Ugrás
+#### ⚜️ Ugrás 1️⃣
 
 ```
 -6: helyből ugrás
