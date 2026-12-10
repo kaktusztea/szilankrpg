@@ -18,11 +18,23 @@ mesterbónuszok:
   - szint: 15
     leírás: "Bármilyen magasból puha érkezés. Ugrásmagasság négyszereződik."
 helyzetfüggő_módosítók:
-  - kategória: "Körülmény"
+  - kategória: "Talaj"
     mód: "single"
     sorok:
       - { érték: -6, leírás: "Csúszós talaj" }
       - { érték: 0, leírás: "Normál talaj" }
+  - kategória: "Felszerelés"
+    mód: "single"
+    sorok:
+      - { érték: -6, leírás: "Merev páncél / felszerelés nagyon súlyos" }
+      - { érték: -3, leírás: "Hajlékony páncél / felszerelés súlyos" }
+      - { érték: 0, leírás: "páncél nélkül / túlsúly nélkül" }
+  - kategória: "Ugrás"
+    mód: "single"
+    sorok:
+      - { érték: -6, leírás: "helyből ugrás" }
+      - { érték: -3, leírás: "elégtelen hely nekifutásra" }
+      - { érték: 3, leírás: "falon felfutva ugrani" }
   - kategória: "Asszisztencia"
     mód: "single"
     sorok:

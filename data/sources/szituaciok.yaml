@@ -644,6 +644,7 @@ szituációk:
         név: "Ugrás magasba"
         képzettség: "akrobatika"
         tulajdonság: ["ügyesség", "edzettség"]
+        megjegyzés: "Módosítók: Akrobatika Helyzetfüggő módosítók (Felszerelés, Ugrás; sim: `helyzetfüggő`)."
         nehézség:
           - { érték: 6, feltétel: "1 m" }
           - { érték: 9, feltétel: "1,5 m" }
@@ -651,18 +652,11 @@ szituációk:
           - { érték: 15, feltétel: "2,5 m" }
           - { érték: 18, feltétel: "3 m" }
           - { érték: 21, feltétel: "4 m" }
-        módosítók:
-          - { név: "falon felfutva", érték: 3, csoport: "nekifutás" }
-          - { név: "elégtelen hely nekifutásra", érték: -3, csoport: "nekifutás" }
-          - { név: "helyből ugrás", érték: -6, csoport: "nekifutás" }
-          - { név: "felszerelés súlyos", érték: -3, csoport: "felszerelés" }
-          - { név: "felszerelés nagyon súlyos", érték: -6, csoport: "felszerelés" }
-          - { név: "hajlékony páncél", érték: -3, csoport: "páncél" }
-          - { név: "merev páncél", érték: -6, csoport: "páncél" }
       - id: "távolba"
         név: "Ugrás távolba"
         képzettség: "akrobatika"
         tulajdonság: ["ügyesség", "edzettség"]
+        megjegyzés: "Módosítók: Akrobatika Helyzetfüggő módosítók (Felszerelés, Ugrás; sim: `helyzetfüggő`)."
         nehézség:
           - { érték: 6, feltétel: "2 m" }
           - { érték: 9, feltétel: "4 m" }
@@ -670,14 +664,6 @@ szituációk:
           - { érték: 15, feltétel: "8 m" }
           - { érték: 18, feltétel: "9 m (világcsúcs)" }
           - { érték: 21, feltétel: "11 m" }
-        módosítók:
-          - { név: "falon felfutva", érték: 3, csoport: "nekifutás" }
-          - { név: "elégtelen hely nekifutásra", érték: -3, csoport: "nekifutás" }
-          - { név: "helyből ugrás", érték: -6, csoport: "nekifutás" }
-          - { név: "felszerelés súlyos", érték: -3, csoport: "felszerelés" }
-          - { név: "felszerelés nagyon súlyos", érték: -6, csoport: "felszerelés" }
-          - { név: "hajlékony páncél", érték: -3, csoport: "páncél" }
-          - { név: "merev páncél", érték: -6, csoport: "páncél" }
 
   - id: "viz_alatt_birni_harcolni"
     név: "Víz alatt bírni"
