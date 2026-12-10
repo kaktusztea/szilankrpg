@@ -4,6 +4,7 @@
     "név": "Különleges felkészítés",
     "csoport": "felkészítés",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Belső harci iskola + Mesterfegyver-tudás kell. Enélkül a felkészítetlen alapértékek érvényesek; felkészítve a Mesterfegyver fortély e fegyverre adott bónusza megduplázódik.\n",
     "feltétel": [
       {
@@ -29,6 +30,7 @@
     "név": "Beszorítható (enyhén)",
     "csoport": "harci_helyzet",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Közepesen hosszú fegyver (hossz 5): beszorítva a technikák csak részben vihetők ki, fegyver TÉ/VÉ feleződik. Fegyverviszony: Fegyverhátrány; az ellenfél Fegyverelőnyben. Ha az ellenfél is beszorított Beszorítható fegyverrel: Fegyverazonosság.",
     "feltétel": [
       {
@@ -60,6 +62,7 @@
     "név": "Beszorítható (nagyon)",
     "csoport": "harci_helyzet",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Hosszú fegyver (hossz 7+): beszorítva nem forgatható rendesen, fegyver TÉ/VÉ:0. Fegyverviszony: Fegyverhátrány; az ellenfél Fegyverelőnyben. Ha az ellenfél is beszorított Beszorítható fegyverrel: Fegyverazonosság.",
     "feltétel": [
       {
@@ -91,6 +94,7 @@
     "név": "Páncéltalant jobban sebez",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Vérttelen célon nagyobb sebet ejt. Példa: Meneth, Béltépő",
     "feltétel": [
       {
@@ -111,6 +115,7 @@
     "név": "Pocsék védekező (páncélos ellen)",
     "csoport": "harci_helyzet",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Páncélos ellenfél ellen a hárítási hátrány kiütközik - VÉ:0. Páncéltalan ellen a kontakt-fenyegetés miatt a bázis VÉ marad.",
     "feltétel": [
       {
@@ -132,6 +137,7 @@
     "név": "Páncélszúró belharcban",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Belharcban a fegyverhossz-korlát rá nem vonatkozik; földön lévő ellenfélnél a rések közt szúr - a páncél SFÉ-je 0.",
     "feltétel": [
       {
@@ -158,6 +164,7 @@
     "név": "Puszta kéz belharcban",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "semleges",
     "leírás": "Puszta kéz Belharci helyzetben: TÉ, VÉ, SP = 0 (a fegyvertelen büntetés megszűnik). Természetes fegyver fortéllyal az SP 1 marad.",
     "feltétel": [
       {
@@ -191,6 +198,7 @@
     "név": "Pikás közrefogása",
     "csoport": "harci_helyzet",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Ha pikával harcolsz és közrefognak, a fegyver az egyik (választott) támadó ellen 0 harcértékű.",
     "feltétel": [
       {
@@ -222,6 +230,7 @@
     "név": "Kopja lovas rohamban",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Lovas roham taktikában a kopja alap Sebzéséhez +10 SP bónusz adódik (harci és tornakopja is).",
     "feltétel": [
       {
@@ -242,6 +251,7 @@
     "név": "Láncos: pajzs VÉ felezés",
     "csoport": "harci_helyzet",
     "állapot": "passzív",
+    "előjel": "pozitív",
     "leírás": "A láncos fej megkerüli a pajzsot - a pajzs adta VÉ feleződik.",
     "feltétel": [
       {
@@ -263,6 +273,7 @@
     "név": "Pajzs megkerülése",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Hajlékony fegyver a pajzs mögé csap, a pajzs adta VÉ NEM számít ellene (teljes megkerülés).",
     "feltétel": [
       {
@@ -284,6 +295,7 @@
     "név": "Fegyvertörés-immunis",
     "csoport": "harci_helyzet",
     "állapot": "passzív",
+    "előjel": "pozitív",
     "leírás": "Hajlékony (nem merev) fegyver, a Fegyvertörés manőver nem fog rajta.",
     "hatás": [
       {
@@ -298,6 +310,7 @@
     "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)",
     "csoport": "tulajdonság",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Fanyelű fegyver: Fegyvertörés manővernél a passzív fél (akié a fegyver) dobása -2 (az ő fegyverét könnyebb eltörni).",
     "feltétel": [
       {
@@ -319,6 +332,7 @@
     "név": "SFÉ dupla ellene",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "negatív",
     "leírás": "Páncél ellen különösen rossz, a célpont páncél SFÉ-je duplán számít.",
     "feltétel": [
       {
@@ -339,6 +353,7 @@
     "név": "Pajzsrongáló",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kimondottan pajzs megrongálására alkalmas fegyver. Ha a cél pajzsot használ és a Támadó dobás k20 eredménye 11-20, a cél Pajzs-VÉ-je véglegesen -1 (javíttatni kell).\n",
     "feltétel": [
       {
@@ -363,6 +378,7 @@
     "név": "Pajzsbénító - kisebb",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kisebb hajítófegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a Célzó dobás a pajzsot találja: Pajzs-VÉ -3 és Blokkolt - közepesen harci helyzet, a kihúzásig (az Akció elvész).\n",
     "feltétel": [
       {
@@ -391,6 +407,7 @@
     "név": "Pajzsbénító - szálfegyver",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Hajított szálfegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a Célzó dobás a pajzsot találja: Pajzs-VÉ -5 és Blokkolt - erősen harci helyzet, a kihúzásig (az Akció elvész).\n",
     "feltétel": [
       {
@@ -419,6 +436,7 @@
     "név": "Beakad (~50%)",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "negatív",
     "leírás": "Sebző találat után (tehát átment a páncélon) ~50% esély, hogy beakad és harc közben nem húzható ki (KM dönti el).",
     "hatás": [
       {
@@ -432,6 +450,7 @@
     "név": "Önsebzés-kockázat",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "negatív",
     "leírás": "Köz- és önveszélyes: a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól függő küszöb (Mf nélkül 1-10, Mf:1.fok 1-2, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen). Részletek: md/068_06.\n",
     "hatás": [
       {
@@ -445,6 +464,7 @@
     "név": "Manőver Precíz támadás pontosabb",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Precíziós szúróhegy: a Precíz támadás manőverek (páncéltalan területre / pontra) Ellenpróbájára bónusz: +2. Csak pengehegy aktor + egykezes forgatás mellett értelmes.\n",
     "feltétel": [
       {
@@ -476,6 +496,7 @@
     "név": "Manőver Lefegyverezés ellene könnyebb",
     "csoport": "tulajdonság",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Az ilyen fegyvert az ellenfél könnyebben kiüti kezedből, könnyebben eltöri. Lefegyverzés / Fegyvertörés manővernél a passzív fél (akié a fegyver) dobása -2.\n",
     "feltétel": [
       {
@@ -497,6 +518,7 @@
     "név": "Manőver Lefegyverzés ellene nehezebb",
     "csoport": "tulajdonság",
     "állapot": "passzív",
+    "előjel": "pozitív",
     "leírás": "A fegyvert az ellenfél nehezebben üti ki a kezedből. Lefegyverzés manővernél a passzív fél (akié a fegyver) dobása +2 (nehezebb lefegyverezni).\n",
     "hatás": [
       {
@@ -512,6 +534,7 @@
     "név": "Zúzó fegyver ellen rosszabb",
     "csoport": "tulajdonság",
     "állapot": "passzív",
+    "előjel": "negatív",
     "leírás": "Fegyvered nem túl alkalmas zúzó fegyverek támadásainak hárítására. Elszenvedett VÉ csökkenésed duplázódik.\n",
     "feltétel": [
       {
@@ -532,6 +555,7 @@
     "név": "Manőver Lábkirántás könnyebb (kampós véggel)",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "A fegyver kampós vége a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad. Jelenleg nincs fegyver, ami használja (pl. glaive-szerű penge).\n",
     "feltétel": [
       {
@@ -553,6 +577,7 @@
     "név": "Manőver Áttörés alkalmas",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Könnyebb vele a harcolók vonalán áttörni: az Áttörés manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -568,6 +593,7 @@
     "név": "Manőver Csonkolás alkalmas",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kimondottan alkalmas csonkolásra: a Csonkolás (kéz/láb) manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -589,6 +615,7 @@
     "név": "Manőver Lovas megakasztása",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kimondottan alkalmas támadó lovasok megakasztására: a Lovas megakasztása manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -604,6 +631,7 @@
     "név": "Manőver Mesterjel alkalmas",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kimondottan alkalmas Mesterjel bevésésére az ellenfél ruházatába: a Mesterjel manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -619,6 +647,7 @@
     "név": "Manőver Precíz támadás - rések között",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kimondottan alkalmas a páncél résein beszúrásra: a Precíz támadás - pontra manőver 100% páncélfedésnél is használható.",
     "hatás": [
       {
@@ -633,6 +662,7 @@
     "név": "Manőver Távoltartás alkalmas",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Kimondottan alkalmas az ellenfél távoltartására: a Távoltartás manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -648,6 +678,7 @@
     "név": "Távharc SFÉ duplán számít ellene",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "negatív",
     "leírás": "A célpont páncél SFÉ-je duplán számít e lövedék ellen (pl. Dobócsillag, Parittya).",
     "hatás": [
       {
@@ -662,6 +693,7 @@
     "név": "Távharc Közeli lövés automatikus bónusz",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Ha a célpont az 1. Cellában van, automatikusan jár a Közeli lövés fortély CÉ:+10 bónusza.",
     "hatás": [
       {
@@ -675,6 +707,7 @@
     "név": "Távharc Értékek csak készítő kezében",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Az értékek csak a készítő-birtokos kezében érvényesek; másnak az \"Elf íj - nem elf kézben\" értékei.",
     "hatás": [
       {
@@ -688,6 +721,7 @@
     "név": "Távharc Újratöltés (Kharei)",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Míg ki nem fogy a tár, sebesség-büntetés nélkül lő; utána újratöltés 1 kör (KM).",
     "hatás": [
       {
@@ -701,6 +735,7 @@
     "név": "Távharc Újratöltés (Shad0ni)",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "negatív",
     "leírás": "Újratöltés: 1 emberrel 3 kör, 2 emberrel 1 kör (KM).",
     "hatás": [
       {
@@ -714,6 +749,7 @@
     "név": "Távharc Aquir kézben azonnali halál",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "pozitív",
     "leírás": "Aquir kézben találatkor azonnali halált okoz; az Átütés is csak aquir kézben érvényes (KM).",
     "hatás": [
       {
@@ -727,6 +763,7 @@
     "név": "Távharc Fúvócső (kicsi) hatas",
     "csoport": "tulajdonság",
     "állapot": "aktív",
+    "előjel": "semleges",
     "leírás": "k20 Sebzésdobásnál: 20 → 1 ÉP, egyébként 0 ÉP (a méreg/altató a lényeg, KM).",
     "hatás": [
       {

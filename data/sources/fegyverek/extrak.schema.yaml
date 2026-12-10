@@ -10,6 +10,10 @@ csoport_enum: [felkészítés, harci_helyzet, tulajdonság]
 # A korábbi `manőver_állapot` FELTÉTELT váltotta ki (dedup) - a webapp Manőver dobás Mód-jával (manover-dobas-calc) egyezik.
 allapot_enum: [aktív, passzív]
 
+# előjel - az extra ÉRTÉKELÉSE a fegyver tulajdonosára nézve (md 068_01_03 szekciói): pozitív (előny) | negatív (hátrány, a fegyver ára / ellensúlya) | semleges (nem egyértelmű).
+# Csak információs / megjelenítési besorolás, a kiértékelést nem befolyásolja.
+elojel_enum: [pozitív, negatív, semleges]
+
 # hatás.mód - az egyesített mód-enum (§42.2); a előny/hátrány a `előny_hátrány` kategória operátor-nevei
 mod_enum: [flat, szorzó, scaled, override, max_limit, előny, hátrány, enyhít, letilt, szöveges]
 
@@ -54,6 +58,7 @@ rekord:
   név:      {kötelező: true,  típus: str}
   csoport:  {kötelező: true,  típus: str,  forrás: csoport_enum}
   állapot:  {kötelező: true,  típus: str,  forrás: allapot_enum,  megjegyzés: "az extra oldalisága (aktív/passzív) - a régi manőver_állapot feltételt váltotta ki"}
+  előjel:   {kötelező: true,  típus: str,  forrás: elojel_enum,   megjegyzés: "a hatás értékelése a tulajdonosra nézve (pozitív/negatív/semleges)"}
   leírás:   {kötelező: false, típus: str}
   feltétel: {kötelező: false, típus: list, elem: feltétel}
   hatás:    {kötelező: true,  típus: list, elem: hatás}

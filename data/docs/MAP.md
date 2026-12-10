@@ -407,7 +407,7 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `szituaciok.yaml` | md/150 szituációk gépi kivonata (próba-ágak, nehézség-tábla, ellenpróba, dobásmódosítók; gate: `gen/szituaciok.py` az md-vel) + képzettség / fortély kapcsolatok (`kapcsolódik`: `képzettség:<id>[/<elem>]` / `fortély:<id>`) | → `szituaciok.json` (sim `szituáció` lépés), `kepzettsegek.json` (`kapcsolódó_szituációk`, `kapcsolódó_szituációk_elem`), `fortelyok.json` (`kapcsolódó_szituációk`) |
 | `fegyverek/fegyverek.yaml` (+ `fegyverek_fixed.json`) | Fegyver v2 definíciók (módok[], fegyverhossz, sebzésjelleg) | `fegyverek_v2.json` |
 | `fegyverek/sebzesjelleg_pancel_matrix.yaml` | Sebzésjelleg × páncélosztály SP-delta mátrix | `sebzesjelleg_pancel_matrix.json` |
-| `fegyverek/extrak.yaml` | Fegyver-extrák (pl. `cél_páncél` SP-hatások) | `fegyver_extrak.json` |
+| `fegyverek/extrak.yaml` | Fegyver-extrák (pl. `cél_páncél` SP-hatások; kötelező `előjel`: pozitív / negatív / semleges, a tulajdonosra nézve - az md/068_01_03 szekciói) | `fegyver_extrak.json` |
 
 **`fegyverek/` almappa** (`extrak.yaml`, `fegyverek.yaml`, `konstansok.yaml`, `sebzesjelleg_pancel_matrix.yaml` + séma/`fegyverek_fixed.json`) - a Fegyvergenerátor v2 forrásai. A `fegyverek_v2.json` + `sebzesjelleg_pancel_matrix.json` + `fegyver_extrak.json` a `generate_tables.py` build-gate-be van kötve (`data/gen/fegyverek_v2.py`), a webapp runtime ezeket olvassa. A séma-validáció a `fegyverek.schema.yaml` / `extrak.schema.yaml`-hoz mér, a naming-lint hatóköre kiterjed az almappára. (A migrációs napló: `STUDY.fegyvergenerator_v2` a wikiben.)
 

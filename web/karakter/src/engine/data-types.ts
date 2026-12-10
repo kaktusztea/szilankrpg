@@ -440,6 +440,8 @@ export interface FegyverExtraDef {
   /** Az extra oldalisága (2026-10-26): "aktív" (én alkalmazom) | "passzív" (ellenem/a fegyverem ELLEN).
    *  A Manőver ablak Mód-jával vetjük össze - a régi `manőver_állapot` feltételt váltotta ki. */
   állapot?: 'aktív' | 'passzív';
+  /** A hatás értékelése a fegyver tulajdonosára nézve (info / megjelenítés, a kiértékelést nem befolyásolja). */
+  előjel: 'pozitív' | 'negatív' | 'semleges';
   feltétel?: ExtraFeltétel[]; hatás?: ExtraHatás[];
 }
 
