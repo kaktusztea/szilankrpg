@@ -22,12 +22,6 @@ A képzettség magában foglalja a következőket:
 +0: Normál időjárás
 ```
 
-#### ⚜️ Évszak 🔀
-
-```
--3: Tél (egyes esetekben)
-```
-
 #### ⚜️ Körülmények 🔀
 
 ```
@@ -38,8 +32,11 @@ A képzettség magában foglalja a következőket:
 #### ⚜️ Nyom jellege követésnél 1️⃣
 
 ```
--3: Zavaros nyomok
-+3: Egyértelmű nyomok
+-6: Sziklás talajon
+-3: Zavaros nyomok;
+    kemény talajon
++3: Egyértelmű nyomok;
+    Puha föld, hó, sár
 ```
 
 #### ⚜️ Nyom kora követésnél 1️⃣
@@ -48,15 +45,6 @@ A képzettség magában foglalja a következőket:
  0: Friss
 -3: 1-2 napos
 -6: több napos
-```
-
-#### ⚜️ Talaj követésnél 1️⃣
-
-```
--6: Sziklás
--3: Kemény
- 0: átlagos erdőtalaj
-+3: Puha föld, hó, sár
 ```
 
 ---
