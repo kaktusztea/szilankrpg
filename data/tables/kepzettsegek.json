@@ -2582,16 +2582,6 @@
         ]
       },
       {
-        "kategória": "Évszak",
-        "mód": "multi",
-        "sorok": [
-          {
-            "érték": -3,
-            "leírás": "Tél (egyes esetekben)"
-          }
-        ]
-      },
-      {
         "kategória": "Körülmények",
         "mód": "multi",
         "sorok": [
@@ -2610,12 +2600,16 @@
         "mód": "single",
         "sorok": [
           {
+            "érték": -6,
+            "leírás": "Sziklás talajon"
+          },
+          {
             "érték": -3,
-            "leírás": "Zavaros nyomok"
+            "leírás": "Zavaros nyomok / kemény talajon"
           },
           {
             "érték": 3,
-            "leírás": "Egyértelmű nyomok"
+            "leírás": "Egyértelmű nyomok / Puha föld, hó, sár"
           }
         ]
       },
@@ -2634,28 +2628,6 @@
           {
             "érték": -6,
             "leírás": "több napos"
-          }
-        ]
-      },
-      {
-        "kategória": "Talaj követésnél",
-        "mód": "single",
-        "sorok": [
-          {
-            "érték": -6,
-            "leírás": "Sziklás"
-          },
-          {
-            "érték": -3,
-            "leírás": "Kemény"
-          },
-          {
-            "érték": 0,
-            "leírás": "átlagos erdőtalaj"
-          },
-          {
-            "érték": 3,
-            "leírás": "Puha föld, hó, sár"
           }
         ]
       }

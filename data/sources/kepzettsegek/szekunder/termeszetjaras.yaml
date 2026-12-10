@@ -24,10 +24,6 @@ helyzetfüggő_módosítók:
       - { érték: -6, leírás: "Szélsőséges időjárás" }
       - { érték: -3, leírás: "Rossz időjárás" }
       - { érték: 0, leírás: "Normál időjárás" }
-  - kategória: "Évszak"
-    mód: "multi"
-    sorok:
-      - { érték: -3, leírás: "Tél (egyes esetekben)" }
   - kategória: "Körülmények"
     mód: "multi"
     sorok:
@@ -36,19 +32,13 @@ helyzetfüggő_módosítók:
   - kategória: "Nyom jellege követésnél"
     mód: "single"
     sorok:
-      - { érték: -3, leírás: "Zavaros nyomok" }
-      - { érték: 3, leírás: "Egyértelmű nyomok" }
+      - { érték: -6, leírás: "Sziklás talajon" }
+      - { érték: -3, leírás: "Zavaros nyomok / kemény talajon" }
+      - { érték: 3, leírás: "Egyértelmű nyomok / Puha föld, hó, sár" }
   - kategória: "Nyom kora követésnél"
     mód: "single"
     sorok:
       - { érték: 0, leírás: "Friss" }
       - { érték: -3, leírás: "1-2 napos" }
       - { érték: -6, leírás: "több napos" }
-  - kategória: "Talaj követésnél"
-    mód: "single"
-    sorok:
-      - { érték: -6, leírás: "Sziklás" }
-      - { érték: -3, leírás: "Kemény" }
-      - { érték: 0, leírás: "átlagos erdőtalaj" }
-      - { érték: 3, leírás: "Puha föld, hó, sár" }
 dobás_komment: []
