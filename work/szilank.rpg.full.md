@@ -5981,6 +5981,11 @@ Magasabb szinteken egyre kevésbé van szükség fizikai komponensekre.
 
 ```
 -6: Páciens ellenáll
+```
+
+#### ⚜️ Gyógyszer 1️⃣
+
+```
 +3: hasznos gyógyszer (vajákos készítette)
 +6: legjobb gyógyszer (vajákos készítette)
 ```
@@ -6087,62 +6092,59 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 
 ### Helyzetfüggő módosítók
 
-#### ⚜️ Láthatóság (lopakodó) 1️⃣
+#### ⚜️ Láthatóság 1️⃣
 
 ```
--6: Világosban, éles kontúrral válsz el a háttértől
--3: Világosban, háttértől elütő ruházatban
-+0: Átlagos nappali fény, ruhád nem üt el a háttértől
+-3: Erős kontúrral válsz el a háttértől
++0: Átlagos nappali fény,
+    ruhád nem üt el a háttértől
 +3: Szürkület, félhomály
-+6: Vaksötét. Szabad szemmel csak
-    Infra- vagy Ultralátással vagy észlelhető
++6: Vaksötét. Csak Infra- vagy
+    Ultralátással vagy észlelhető
 +6: Láthatatlan vagy
 ```
 
 Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#láthatatlan---részlegesen)
 
-#### ⚜️ Látótér (lopakodó) 1️⃣
+#### ⚜️ Látótér, környezet 1️⃣
 
 ```
--6: lopakodó a látótérben van
-+0: lopakodó az észlelő látásának perifériáján
-+6: lopakodó az észlelő látókörén kívül
+-6: Látótérben vagy, fedezék nincs
+-3: Látótérben vagy,
+    közepes tömeg / néhány fedezék
++0: Látótérben vagy,
+    zsúfolt piac, beugrók, alkóvok
++0: Látás-periférián vagy
++6: Látókörön kívül vagy
 ```
 
-#### ⚜️ Mozgás (lopakodó) 1️⃣
+#### ⚜️ Mozgás, viselet zaja 1️⃣
 
 ```
--6: gyors haladás
- 0: Megfontolt haladás
+-6: Gyors haladás vagy zajos viselet
+-3: Megfontolt haladás + nyikorgós viselet
++0: Megfontolt haladás + csendes viselet
 ```
 
  [Suhanó árnyék](../../fortelyok.altalanos/suhano_arnyek.md) fortély semmissé teszi.
 
-#### ⚜️ Zajok (lopakodó) 1️⃣
+#### ⚜️ Környezet zajai 1️⃣
 
 ```
--6: csörgő ruha, fémpáncél
--3: süket csend, nyikorgós ruha
-+0: gyenge alapzaj
-+3: közepesen zajos környezet (nyugisabb piac)
-+3: hallással észlelhetetlen: hangzavar (üvöltő dervisek, kofák)
+-3: Süket csend
++0: Gyenge alapzaj
++3: Zajos környezet (nyugis piac)
++6: Hallással észlelhetetlen; Hangzavar
 ```
 
-#### ⚜️ Környezet, rejtekhely (lopakodó) 1️⃣
+#### ⚜️ Távolság, Harci szituáció megteremtése 1️⃣
 
 ```
--6: nyílt tér fedezék nélkül
-+0: pár tucat ember a piacon, néhány jól használható rejtekhely, fedezék
-+6: zsúfolt piac, rengeteg pult, beugró, alkóv
-```
-
-#### ⚜️ Távolság, Harci szituáció megteremtése (lopakodó) 1️⃣
-
-```
--9: Testközelbe kerülni; Orvtámadás
--6: 1 - 5 méter; Meglepetésből támadás
+-9: Testközelbe / Orvtámadásba kerülni
+-6: 1 - 5 méter;
+    Meglepetésből támadásba kerülni
 -3: 6 - 9 méter
-+0: 10 - 15 méter 🔆
++0: 10 - 15 méter
 +3: 16 - 20 méter
 +6: 20 - 30 méter
 ```
@@ -6203,9 +6205,10 @@ Kapcsolódik Harci helyzet: [Láthatatlan](../../065_03_01_pozitiv_helyzetek.md#
 
 ### Próbák 🎲
 
-Ennek a képzettségnek a próbadobásai jellemzően ellenpróbák az [Észlelés](eszleles.md) képzettséggel. Bővebben lásd a [Lopakodás/rejtőzés és észlelése](../../szituaciok/lopakodas_rejtozes_es_eszlelese.md) szituációt.
+Ellenpróbák jellemzőek - [Észlelés](eszleles.md) képzettséggel.\
+Bővebben: [Lopakodás/rejtőzés és észlelése](../../szituaciok/lopakodas_rejtozes_es_eszlelese.md) szituáció.
 
-Nem ellenpróbás szituációban tapasztalati ismeretekre támaszkodik az alkalmazó:
+Nem ellenpróbás szituációban:
 
 #### Könnyű (6) 🎲
 
@@ -14508,7 +14511,7 @@ Gyorsabban tudsz lopózni.
 
 🔒 [Lopakodás/rejtőzés](../kepzettsegek.primer/altalanos/lopakodas_rejtozes.md) - `6.szint`
 
-🌟 A [gyors lopakodás](../kepzettsegek.primer/altalanos/lopakodas_rejtozes.md#%EF%B8%8F-mozg%C3%A1s-lopakod%C3%B3-1%EF%B8%8F%E2%83%A3) Mozgás módosító büntetése rád nem érvényes.
+🌟 A [gyors lopakodás](../kepzettsegek.primer/altalanos/lopakodas_rejtozes.md#%EF%B8%8F-mozg%C3%A1s-viselet-zaja-1%EF%B8%8F%E2%83%A3) Mozgás módosító büntetése rád nem érvényes.
 
 ---
 
@@ -24395,28 +24398,25 @@ Sokféle állat van, ezért nem lehet egységes szabályt alkotni. Az állatok n
 
 ## Beszorítva
 
-Szűk térben, beszorítva nem tudod fegyvered technikáit maradéktalanul alkalmazni. A hátrányt mértékét a fegyvered "Hossz" értéke dönti el. A büntetés a TÉ/VÉ összesített értékeket érinti (fegyver-alap + Mesterfegyver bónusz + Idea bónusz).
+Szűk térben, beszorítva nagy méretű fegyvered technikáit nem tudod maradéktalanul alkalmazni.
+
+Fegyver-extrák: [Beszorítható (enyhén)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-enyh%C3%A9n) és [Beszorítható (nagyon)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-nagyon)
+
+Ha beszorított helyzetbe kerülsz ÉS fegyvered a fenti két fegyver-extra egyikét birtokolja:
 
 ```
-Fegyver hossz értéke
+Fegyver-extránál leírt büntetés
+Fegyverviszony:
+  Te: Fegyverhátrány
+  Ellenfeled: Fegyverelőny
+```
 
-hossz < 5
-  → Rövid/közepes fegyver
-  → nincs hatás
+Ha ellenfeled is Beszorítva van, és az ő fegyvere is Beszorítható:
   
-hossz = 5
-  → Közepesen hosszú fegyverek
-  → fegyver TÉ/VÉ értékei feleződnek
-
-hossz: 7+
-  → Hosszú fegyverek
-  → fegyver TÉ/VÉ: 0
 ```
-
-Fegyver-extrák:
-
-- [Beszorítható (enyhén)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-enyh%C3%A9n)
-- [Beszorítható (nagyon)](068_01_03_fegyver_extrak.md#beszor%C3%ADthat%C3%B3-nagyon)
+Fegyverviszony: Fegyverazonosság
+                (mindkettőtökre)
+```
 
 <br />
 
@@ -24760,7 +24760,7 @@ Fegyver-specifikus harci helyzetek (státuszok).
 
 ## Fegyverviszony
 
-A felek által forgatott fegyverek hosszának egymáshoz mért viszonya meghatározza, hogy melyik fél hogyan csökkent Védő Értéket. Tehát a VÉ csökkentés esetén igaz a "*A hosszabb fegyver jobb*" mondás - de ne feledjük, más-más szituációkban előnybe kerülhetnek a rövidebb fegyverek is.
+A felek által forgatott fegyverek hosszának egymáshoz mért viszonya meghatározza, hogy melyik fél hogyan csökkent Védő Értéket. Tehát a VÉ csökkentés esetén igaz a "*A hosszabb fegyver jobb*" mondás - de ne feledjük, más-más szituációkban előnybe kerülhetnek a rövidebb fegyverek is, mint például a [Beszorítva](065_03_03_negativ_helyzetek.md#beszorítva) harci helyzet.
 
 ### ⚜️ Fegyverhátrány
 
@@ -27460,6 +27460,7 @@ id: beszorithato_enyhen
 Állapot: passzív
 Feltétel: Beszorítva harci helyzet
 Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ feleződik
+       Fegyverviszony: Fegyverhátrány
 ```
 
 Közepesen hosszú fegyver (hossz `5`): beszorítva csak részben forgatható.
@@ -27471,6 +27472,7 @@ id: beszorithato_nagyon
 Állapot: passzív
 Feltétel: Beszorítva harci helyzet
 Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ: 0
+       Fegyverviszony: Fegyverhátrány
 ```
 
 Hosszú fegyver (hossz `7` és felette): beszorítva nem forgatható rendesen. A karakter saját harcérték-része (tulajdonságok, harcmodor, harci fortélyok) változatlan.
