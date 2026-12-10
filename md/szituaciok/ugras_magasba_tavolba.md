@@ -16,20 +16,7 @@ Magas  Nehézség
 4m       21
 ```
 
-### Helyzetfüggő Módosítók
-
-```
-+3: falon felfutva ugrani
-    (könnyebb, mint erőből felugrani)
--3: elégtelen hely nekifutásra
--6: helyből ugrás
-
--3: felszerelés súlyos
--6: felszerelés nagyon súlyos (KM dönt)
-
--3: Hajlékony páncél
--6: Merev páncél
-```
+→ [Helyzetfüggő Módosítók](../kepzettsegek.primer/altalanos/akrobatika.md#helyzetf%C3%BCgg%C5%91-m%C3%B3dos%C3%ADt%C3%B3k)
 
 ---
 
@@ -45,7 +32,7 @@ Magas  Nehézség
 11m      21
 ```
 
-### Módosítók ↑
+→ [Helyzetfüggő Módosítók](../kepzettsegek.primer/altalanos/akrobatika.md#helyzetf%C3%BCgg%C5%91-m%C3%B3dos%C3%ADt%C3%B3k)
 
 ---
 

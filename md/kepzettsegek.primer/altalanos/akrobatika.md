@@ -6,7 +6,7 @@ Magába foglalja az [esést](../../szituaciok/eses_magasbol.md), **ugrást** és
 
 ### Helyzetfüggő módosítók
 
-#### ⚜️ Körülmény  1️⃣
+#### ⚜️ Talaj 1️⃣
 
 ```
 -6: Csúszós talaj
@@ -14,6 +14,27 @@ Magába foglalja az [esést](../../szituaciok/eses_magasbol.md), **ugrást** és
 ```
 
 Kapcsolódhat: [Csúszós talaj](../../065_03_03_negativ_helyzetek.md#csúszós-talaj) harci helyzet (küzdelem esetén)
+
+#### ⚜️ Felszerelés
+
+```
+-6: Merev páncél /
+    felszerelés nagyon súlyos
+-3: Hajlékony páncél /
+    felszerelés súlyos
+ 0: páncél nélkül /
+    túlsúly nélkül
+```
+
+#### ⚜️ Ugrás
+
+```
+-6: helyből ugrás
+-3: elégtelen hely nekifutásra
++3: falon felfutva ugrani
+```
+
+Ez a földön végzett akrobatikázásra nem vonatkozik, csak távolságot áthidaló ugrásokra.
 
 #### ⚜️ [Asszisztencia](../../030_06_01_kepzettsegproba.md#asszisztencia) 1️⃣
 
