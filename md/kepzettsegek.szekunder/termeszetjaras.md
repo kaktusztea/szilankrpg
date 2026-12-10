@@ -33,9 +33,9 @@ A képzettség magában foglalja a következőket:
 
 ```
 -6: Sziklás talajon
--3: Zavaros nyomok;
+-3: Zavaros nyomok /
     kemény talajon
-+3: Egyértelmű nyomok;
++3: Egyértelmű nyomok /
     Puha föld, hó, sár
 ```
 
