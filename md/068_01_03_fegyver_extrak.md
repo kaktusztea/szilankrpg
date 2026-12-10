@@ -2,6 +2,15 @@
 
 Egyes fegyverek egyedi, szituációs hatásokat hordoznak - ezeket **extráknak** nevezzük. A fegyvertáblák "Extrák" oszlopa hivatkozik rájuk névvel - a hatás mindig szituációs (nem a alapértékeket módosít), és csak akkor lép életbe, ha a feltétele teljesül. Az extrákat a fegyver tulajdonosára vonatkozó hatásuk szerint három csoportba soroltuk: **pozitív**, **negatív** és **semleges**.
 
+### ❗ Megkötés
+
+```
+SUM: +2 Pozitív
+```
+
+ Egy fegyverre tett extrák "összege": `1` Pozitív extra "kiolt"  `1` Negatív extrát.\
+ A kioltások után a balansz maximum `+2 Pozitív` lehet.
+
 ## ⚜️ Pozitív extrák
 
 A fegyver tulajdonosának előnyös hatások.
