@@ -79,7 +79,7 @@ describe('calcSérültFok fuzz', () => {
       fc.integer({ min: 0, max: 100 }),
       fc.integer({ min: 1, max: 20 }),
       (sebCount, oszlopMéret) => {
-        const result = calcSérültFok(sebCount, oszlopMéret);
+        const result = calcSérültFok(sebCount, oszlopMéret, 4);
         expect([0, 1, 2, 3]).toContain(result);
       }
     ), { numRuns: 200 });
@@ -92,8 +92,8 @@ describe('calcSérültFok fuzz', () => {
       (oszlopMéret, counts) => {
         const sorted = [...counts].sort((a, b) => a - b);
         for (let i = 1; i < sorted.length; i++) {
-          expect(calcSérültFok(sorted[i], oszlopMéret))
-            .toBeGreaterThanOrEqual(calcSérültFok(sorted[i - 1], oszlopMéret));
+          expect(calcSérültFok(sorted[i], oszlopMéret, 4))
+            .toBeGreaterThanOrEqual(calcSérültFok(sorted[i - 1], oszlopMéret, 4));
         }
       }
     ), { numRuns: 100 });

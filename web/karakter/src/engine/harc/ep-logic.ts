@@ -76,11 +76,14 @@ export function applyGyógy(rubrikák: Rubrika[], típusSzűrő: 'FP' | 'ÉP', �
   return result;
 }
 
-/** Kiszámolja a Sérült státusz fokát a kitöltött rubrikák alapján. */
-export function calcSérültFok(sebCount: number, oszlopMéret: number, kategóriák = 4): number {
+/**
+ * Kiszámolja a Sérült státusz fokát a kitöltött rubrikák alapján: az utolsó kategória Sérült (2), az utolsó előtti
+ * Sérült (1) (4 kategóriánál S4 / S3, md/082), tele tábla Sérült (3). `kategóriák` = `sebesülés_kategóriák_száma`.
+ */
+export function calcSérültFok(sebCount: number, oszlopMéret: number, kategóriák: number): number {
   // ÉP 0 (every wound box filled) → Sérült (3) Haldoklás (md/061_03 „Haldoklás")
   if (oszlopMéret > 0 && sebCount >= kategóriák * oszlopMéret) return 3;
-  if (sebCount > 3 * oszlopMéret) return 2;
-  if (sebCount > 2 * oszlopMéret) return 1;
+  if (sebCount > (kategóriák - 1) * oszlopMéret) return 2;
+  if (sebCount > (kategóriák - 2) * oszlopMéret) return 1;
   return 0;
 }

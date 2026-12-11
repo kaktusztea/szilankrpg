@@ -87,18 +87,24 @@ describe('applyGyógy', () => {
 
 describe('calcSérültFok', () => {
   it('returns 0 below threshold', () => {
-    expect(calcSérültFok(4, 5)).toBe(0);
+    expect(calcSérültFok(4, 5, 4)).toBe(0);
   });
   it('returns 1 above 2x', () => {
-    expect(calcSérültFok(11, 5)).toBe(1);
+    expect(calcSérültFok(11, 5, 4)).toBe(1);
   });
   it('returns 2 above 3x', () => {
-    expect(calcSérültFok(16, 5)).toBe(2);
-    expect(calcSérültFok(19, 5)).toBe(2);
+    expect(calcSérültFok(16, 5, 4)).toBe(2);
+    expect(calcSérültFok(19, 5, 4)).toBe(2);
   });
   it('returns 3 (Haldoklás) when every box is filled - ÉP 0', () => {
-    expect(calcSérültFok(20, 5)).toBe(3);
     expect(calcSérültFok(20, 5, 4)).toBe(3);
     expect(calcSérültFok(15, 5, 3)).toBe(3);
+  });
+
+  it('a küszöbök a kategóriaszámból jönnek: az utolsó előtti kategória 1, az utolsó 2', () => {
+    // 3 kategória, oszlop 5: S2 (6-10) → 1, S3 (11-14) → 2
+    expect(calcSérültFok(5, 5, 3)).toBe(0);
+    expect(calcSérültFok(6, 5, 3)).toBe(1);
+    expect(calcSérültFok(11, 5, 3)).toBe(2);
   });
 });

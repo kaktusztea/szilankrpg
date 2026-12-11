@@ -4687,10 +4687,10 @@ applyGyógy(rubrikák, szűrő: 'ÉP' | 'FP', érték):
 ```
 calcSérültFok(seb, oszlopMéret, kategóriák):
   HA seb >= kategóriák × oszlopMéret → 3   // minden rubrika tele: Haldoklás
-  HA seb > 3 × oszlopMéret           → 2
-  HA seb > 2 × oszlopMéret           → 1
-  egyébként                           → 0
-  // a fok a Sérült (n) státuszt állítja automatikusan (§33); a 3/2 szorzók a 4 kategóriás modellhez kötöttek
+  HA seb > (kategóriák - 1) × oszlopMéret → 2   // utolsó kategória (S4)
+  HA seb > (kategóriák - 2) × oszlopMéret → 1   // utolsó előtti (S3)
+  egyébként                                → 0
+  // kategóriák = konstansok.sebesülés_kategóriák_száma; a fok a Sérült (n) státuszt állítja automatikusan (§33)
 
 haldoklik(karakter) = minden rubrika kitöltött (ÉP 0)
 
