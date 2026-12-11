@@ -102,7 +102,7 @@ fortély_csoport_sorrend:
 # ============================================================
 
 # Követelmény típusok (fortélyoknál)
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 fortély_követelmény_típusok:
   - képzettség             # képzettség szint ≥ érték (név lista → VAGY; harcmodorok is)
   - fortély                # felvett fortély fok ≥ érték (többszörösnél bármely példány)
@@ -113,7 +113,7 @@ fortély_követelmény_típusok:
   - páncél_hajlékonyság    # nem_fém / nem_merev (session-toggle tiltás)
 
 # Módosító célok (fortély hatásoknál, egészség levonásoknál, stb.)
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 módosító_célok:
   - KÉ
   - TÉ
@@ -127,7 +127,7 @@ módosító_célok:
 
 # Feltétel prefixek (módosítók feltétel mezőjében)
 # "" = mindig aktív. Egyébként "prefix:érték" formátum.
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 feltétel_prefixek:
   - "harci_helyzet"       # pl. "harci_helyzet:meglepetés", "harci_helyzet:hátulról_támadás"
   - "taktika"             # pl. "taktika:fárasztás", "taktika:visszafogott"
@@ -399,13 +399,13 @@ páncél_fémalapanyagok:
     sfé_bónusz: "10-20"
     mgt: -6
 
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 páncél_ár_szorzó_kidolgozottság:
   pocsék: 0.5
   átlagos: 1
   mestermunka: 100
 
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 # Általános Idea ár-szorzó (páncél + fegyver közös). A páncélnál a struktúra korlátozza az elérhető
 # Idea-tartományt, így a -5 / +5 végek ott nem látszanak; a fegyver md/068_01_05 ezeket is használja.
 ár_szorzó_idea:
@@ -647,7 +647,7 @@ próba:
 
 # ============================================================
 
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 aura_bónusz:
   - nehézség: 9
     bónusz: 1
@@ -670,11 +670,11 @@ aura_bónusz:
 # Csoportok
 # ============================================================
 
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 háttér_csoportok: [faj, leíró, karma]
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 fortély_csoportok: [általános, érzékek, harci, kiemelt, mágia.metódusok, misztikus, szabad, távharc]
-# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
+# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 képzettség_csoportok: [harci, fizikai, világi, alvilági, művészeti, tudományos, faj misztériumok, misztikus, mágikus szférák és arkánumaik, papi mágia]
 
 # ============================================================
