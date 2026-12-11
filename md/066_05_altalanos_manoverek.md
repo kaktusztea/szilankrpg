@@ -476,7 +476,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
 
 🔆 `50%` alatti lefedettségnél (nincs Torzó elem) az `SFÉ` amúgy sem érvényesül, nincs szükség a manőverre.
 
-**Hatás**: A csapás páncéllal nem fedett területet ér, sebezz, ahogy szoktál. Az ellenfél `SFÉ` értéke **nem** érvényesül.
+**Hatás**: A csapás páncéllal nem fedett területet ér, sebezz, ahogy szoktál. Az ellenfél `SFÉ` értéke **nem** érvényesül, a [sebzésjelleg-módosító](068_01_04_fegyverek_sebzese.md#️-sebzésjelleg-szerinti-sebzésmódosító) a `csupasz` oszlop szerint jár.
 
 **Kapcsolódik**: [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély
 

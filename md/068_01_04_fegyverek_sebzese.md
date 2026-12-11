@@ -31,6 +31,8 @@ Vágó-íves          +3    +2    0    -2    -4
 
 🔆 Vágó-íves: fedetlen ellen a legjobb, fémen a legrosszabb
 
+🔆 [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manőver esetén a `csupasz` oszlop számít.
+
 <br />
 
 ---

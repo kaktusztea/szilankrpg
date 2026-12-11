@@ -10,6 +10,8 @@ Az, hogy milyen mértékben csökkented ellenfeled `Védő Értékét`, az fegyv
 
 A fentiek adminisztrálása elsőre plusz teherként tűnhet fel, valójában viszont a csökkenő `VÉ` rövidebb harcokat eredményez - főleg több ellenfél ellen küzdve, ami gyors vereséghez vezethet.
 
+A `k20P` értékét a sikertelen Támadó dobás `k20` kockájáról olvasod le (Előny/Hátrány esetén a számító kockából), nincs külön dobás. Lásd: [Szimbólumok → k20P](006_szimbolumok_jelzok.md).
+
 Az aktuális fegyverméretek különbségét [Harci helyzetekkel](065_03_04_fegyver_harci_helyzetek.md) (harci státuszokkal) modellezzük.
 
 ### ⚜️ [Fegyverhátrány](065_03_04_fegyver_harci_helyzetek.md#️-fegyverhátrány)

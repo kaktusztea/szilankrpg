@@ -29,6 +29,8 @@ A szabályrendszer dokumentumaiban speciális unicode karaktereket használunk j
 - "egyes rész páratlan" → `0`
 - "egyes rész páros" → `1`
 - `10,20` dobott érték → `2`
+- `VÉ` csökkentésnél a Támadó dobás `k20` a forrás
+- Előny/Hátrány esetén a számító kocka a forrás
 
 ✨ Mágia
 

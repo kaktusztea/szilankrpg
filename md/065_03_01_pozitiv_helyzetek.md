@@ -121,8 +121,9 @@ Előny+1 TÉ dobásra
 Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni, akkor **Meglepetésről** beszélünk.
 
 ```
-Előny+1 TÉ dobásra
-VÉ csökkentés bónusz: +2
+Csak az 1. támadásra:
+  Előny+1 TÉ dobásra
+  VÉ csökkentés bónusz: +2
 ```
 
 🔆 [Meglepetés és Manőverek viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---meglepetés)
