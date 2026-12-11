@@ -323,7 +323,7 @@ export interface KonstansokRaw {
   harcérték_alap: { KÉ: number; TÉ: number; VÉ: number; CÉ: number };
   ép: { alap: number; edzettség_szorzó: number };
   sebesülés_küszöb_arány: { S1: number; S2: number; S3: number };
-  kp: { perszint: number; szekunder_perszint: number; fortélyfok: number; hm: number; cm: number };
+  kp: { perszint: number; szekunder_perszint: number; hm: number; cm: number };
   arányok: { min_tsz: number; max_tsz: number; képzettség_nemprimer_max_szint_plusz: number; képzettség_max_szint: number; tulajdonság_pont_alap: number; tulajdonság_pont_tsz_bónusz: number; max_cm_perszint: number };
   tulajdonság_pontok: Record<string, number>;
   felszerelés: {

@@ -222,7 +222,6 @@ manőver:
 kp:
   perszint: 50
   szekunder_perszint: 20
-  fortélyfok: 6
   hm: 6
   cm: 6
 

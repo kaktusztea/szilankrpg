@@ -45,7 +45,7 @@ Nyitott tételek: wiki [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LAT
 - Multi-slot localStorage: `szilank_char_{uid}`, max 16 slot, ebből max 10 NJK (`ui-constants.ts`: `MAX_KARAKTER_DB`, `MAX_NJK_DB`)
 - Template / teszt karakterek: `data/karakter/` (`empty_karakter.json`, `test_karakter2.json` = single source of truth, `test_karakter3.json`)
 - Élőholt / szörny regeneráció (md/064_02_09): opcionális `lény_regeneráció: { vé_teljes, ép }` (a Harc fülön az ÉP-tábla alatti accordionban állítható, alkalmazás: Harc fül „Kör eleje” gomb, ill. a sim `kör_eleje`)
-- Karakteralkotási keretek egy helyen: `engine/keret/` (`calcKpDetails`, `képzettségLimitek`, `tulajdonságPontok`, `keretHibák` - KP, primer, tulajdonság pont, faj-határ, képzettség szint, CM, HM összeg / aszimmetria); a KpBar, a Tulajdonságok fül és a sim `ellenoriz` közös forrása
+- Karakteralkotási keretek egy helyen: `engine/keret/` (`calcKpDetails`, `képzettségLimitek`, `tulajdonságPontok`, `keretHibák` - KP, primer, tulajdonság pont, faj-határ, képzettség szint, CM, HM összeg / aszimmetria, Kultúrkör / Helyismeret ingyenes kvóta); a KpBar, a Tulajdonságok fül és a sim `ellenoriz` közös forrása
 - Csapatfájl (headless sim): `data/schemas/csapat.yaml` - teljes karakterek szereppel és NJK-fajtával (`átlag` = 0 MP), a forgatókönyv `csapatok` mezője hivatkozik rá
 - Tulajdonság-kategóriák (md/010_05_01_00): egyetlen forrás a `konstansok.yaml` → `tulajdonság_kategóriák` (`fizikai` / `szellemi`); ebből derivált a `tulajdonság_sorrend` (`konstansok.json`) és a `fizikai_próba` / `szellemi_próba` Tulajdonság-listája (`gen/tulajdonsag.py`, build-gate: átfedés nélkül fedi le a 8 Tulajdonságot). Kivétel: `url-share.ts` `TULAJ_ORDER` (link-formátum, teszt őrzi az egyezést)
 
@@ -57,6 +57,7 @@ Nyitott tételek: wiki [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LAT
 ### Fortélyok
 - Tárolás (séma v3): `{ id, elem, fok, kiérdemelt? }` - `id` = a fortély yaml `id`-je, `elem` = többszörös példány; a név csak megjelenítés (`engine/azonosito.ts`)
 - Locked (a Harcértékek fülről kezelt): Mesterfegyver, Pajzshasználat, Merevvértviselet
+- KP (engine_spec §1.3-1.4): `fok x kp_perfok`; szabad + egyedi: az első TSz db ingyenes; Kultúrkör / Helyismeret: `floor((TSz+1)/2)` db ingyenes, felette csak kiérdemelt (KP-ért nem vehető, `keretHibák`); negatív `kp_perfok` = KP-bónusz, kiérdemeltként nem jár. Max HM: minden harci fortély foka számít (Mesterfegyver is, §18)
 - Effekt-módok (`konstansok.yaml` → `effekt_módok`, build-validált, §42.2): `flat`, `szorzó`, `scaled`, `override`, `max_limit`, `előny`, `hátrány`, `enyhít`, `letilt`, `szöveges`
 - Részletek → engine_spec §16, §16.1, §24, §25, §42
 
@@ -80,7 +81,7 @@ Nyitott tételek: wiki [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LAT
 - Részletek → engine_spec §21
 
 ### Reactive Engine
-- 57 szabály `data/rules.json`
+- 56 szabály `data/rules.json`
 - Maradék TS: Fájdalomtűrés, Kétkezes harc, Fortély mods, Taktika mods
 - Egyetlen szabály TS-ből (reactive kontextus nélkül): `evalRule(data.rules, id, inputok, konstansok)` - TS-képletmásolat helyett
 - A szabályok a konstansokat `konstansok.<kulcs>[.<alkulcs>]` bemenetként kapják (skalár és egyszintű szám-map): képletben nincs beégetett szám
@@ -156,7 +157,7 @@ Ellenőrző-minták (effekt / dobás-UI jellegű változáshoz - bővíthető):
 - **Támadás-korlát** (`harc-computed.ts`, `támadások_száma` max_limit): a teszt-karakter páncélban 1 támadású (MGT) → páncél le + Gyorsaság 10 → 3-4 „Tám"; `Félelem (2)` → minden fegyversor 1 (a több-támadás TÉ-levonás is eltűnik).
 - **CÉ dobás popup** (Távharc): Alkalmatlan tárgyak / fegyver hajítása + a megfelelő helyzet → CÉ / Sebzés enyhít; Kitartott célzás megjegyzés csak illő harcmodorú távfegyverrel. Kézi „Statikus bónuszok" gomb mint a Támadó dobásnál.
 - **Manőver dobás popup** (Harc fül ⚔️ / Próba-hub, `dobas/ManoverDobasPopup.tsx`): a TÉ E/H szint a taktika / helyzet / státusz / fortély hatásokból, mint a Támadó popupban. Fázis-tudatos fejléc-chip: V/E fázisban `TÉ: <nyers> (+<Végrehajtás-bónusz>)` bontva, Megakasztás (M) fázisban és passzív módban `VÉ`; a bontott fejléc-TÉ + a bónusz = a Végrehajtás-fázis TÉ-chip értéke. Kézi „Statikus bónuszok" a Végrehajtás fázisban; Extrák gomb a manőver-módhoz igazított kontextussal. Passzív módban az „Ellenem" kapszula (Alap / Meglepetés / Orvtámadás): fázisszűkítés + nincs ellen-MP, az első fázis-eredmény után eltűnik / zárolt. MP (F4a): az aktív / passzív választás után külön MP-lépés (aktív max 4, passzív max 2, legfeljebb a karakter aktuális MP-je); a levonás csak a végigvitt manőver végén történik - félbehagyott popupnál az MP nem fogy. Sikeres manővernél a `gépi_hatás` harci helyzete gombbal kapcsolható be. Harci helyzet követelmény (`típus: harci_helyzet`, yaml-rekordban, pl. Felállás: Földön fekve, Belharcba kerülés: nincs Belharci helyzet, belharcos manőverek: Belharci helyzet): Erős hiánynál a manőver aktív módban nem választható (ManoverPicker szürke + ok; sim: SimHiba).
-- **KP-sáv és tulajdonságpont-sáv** (F4g, `engine/keret/`): a „Maradt KP” / „Primer keret” és a Tulajdonságok fül „Tulajdonság pontok: x/y” értéke változatlan (a teszt-karakteren KP 2 maradt, primer 0, tulajdonság pont 68/69); túlköltésnél piros.
+- **KP-sáv és tulajdonságpont-sáv** (F4g, `engine/keret/`): a „Maradt KP” / „Primer keret” és a Tulajdonságok fül „Tulajdonság pontok: x/y” értéke változatlan (a teszt-karakteren KP 8 maradt, primer 0, tulajdonság pont 68/69); túlköltésnél piros.
 - **VÉ plafon** (±`taktika_vé_eltolás_limit` = 10): érvényes taktika-kombóval böngészőben NEM érhető el (legnagyobb: Teljes Védekezés +8 egyedül - üres whitelist; legkisebb: Kezdeményező + Támadó −9). A „Taktika VÉ-plafon" korrekciós sort csak a unit teszt fedi (`taktika-calc.test.ts`, limit=6). Teljes Védekezés egyedül: VÉ +8.
 
 ---
