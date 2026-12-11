@@ -2,6 +2,7 @@ import type { FortelySummary, GameData } from '../../engine/data-loader';
 import { fortélyNév, EGYEDI_FORTÉLY_ID } from '../../engine/azonosito';
 
 import type { Fortely } from '../../engine/types';
+import type { KonstansokRaw } from '../../engine/data-types';
 import { fortélyDef } from '../../engine/lookup';
 
 export function displayName(f: Fortely, data: Pick<GameData, 'fortelySummaries'>): string {
@@ -44,8 +45,8 @@ export function calcSzabadFelvettKp(
   return nonKierdemelt < tsz ? 0 : kpPerFok;
 }
 
-export function calcNyelvPontKeret(nyelvtanulásSzint: number): number {
-  return Math.max(0, (nyelvtanulásSzint - 3) * 3);
+export function calcNyelvPontKeret(nyelvtanulásSzint: number, np: KonstansokRaw['nyelv_pont']): number {
+  return Math.max(0, (nyelvtanulásSzint - np.alapozó_szintek) * np.pont_perszint);
 }
 
 /** A Nyelvismeret-példányok által elhasznált nyelv-pont (kiérdemeltnél az 1. fok ingyenes). */

@@ -8,8 +8,8 @@ const data = {
     harcmodorok: { közelharci: ['kardvívás'], távolsági: ['íjászat'] },
     kp: { hm: 2, cm: 3 },
   },
-  // cumulative cost: kpCost(1)=1, kpCost(2)=3, kpCost(3)=6
-  kepzettsegKp: [{ szint: 1, kp: 1 }, { szint: 2, kp: 2 }, { szint: 3, kp: 3 }],
+  // cumulative table (as the real kepzettseg_kp.json): the row of the level is the full cost
+  kepzettsegKp: [{ szint: 1, kp: 1 }, { szint: 2, kp: 3 }, { szint: 3, kp: 6 }],
   kepzettsegDefs: [
     { id: 'harcmodor', név: 'Harcmodor', csoport: 'harci', primer: true, többszörös: ['Kardvívás'] },
     { id: 'alkímia', név: 'Alkímia', csoport: 'misztikus', primer: true, többszörös: [] },
@@ -28,6 +28,7 @@ const karakter = {
   fortélyok: [
     { id: 'támadó_fokozás', fok: 3, elem: '' },
     { id: 'meditáció', fok: 2, elem: '' },
+    { id: 'támadó_fokozás', fok: 1, elem: 'x', kiérdemelt: true }, // kiérdemelt → 0 KP
   ],
 } as unknown as Karakter;
 

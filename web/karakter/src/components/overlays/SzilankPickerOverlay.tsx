@@ -4,17 +4,18 @@ import { MD_BASE, REPO_BASE, REPO_RAW_BASE } from '../MdLink';
 
 interface Props {
   current: number;
+  max: number;
   onPick: (value: number) => void;
   onClose: () => void;
 }
 
-export function SzilankPickerOverlay({ current, onPick, onClose }: Props) {
+export function SzilankPickerOverlay({ current, max, onPick, onClose }: Props) {
   return (
     <OverlayPortal dismissible onClose={onClose}>
       <div className="kep-prompt overlay-szilank">
         <label className="overlay-label">Szilánk</label>
         <div className="overlay-btn-row">
-          {[0, 1, 2, 3].map(v => (
+          {Array.from({ length: max + 1 }, (_, v) => (
             <button key={v} className={`fort-fok-btn ${current === v ? 'active' : ''}`}
               onClick={() => onPick(v)}>{v}</button>
           ))}

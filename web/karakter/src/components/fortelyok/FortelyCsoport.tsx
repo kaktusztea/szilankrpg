@@ -17,7 +17,7 @@ export function FortelyCsoport({
   const usedNonMulti = new Set(slotok.filter(f => !f.elem).map(f => f.id));
   const available = csoportDefs.filter(d => !usedNonMulti.has(d.id) || többszörösNevek.has(d.id));
 
-  const nyelvPontKeret = calcNyelvPontKeret(nyelvtanulásSzint);
+  const nyelvPontKeret = calcNyelvPontKeret(nyelvtanulásSzint, data.konstansok.nyelv_pont);
   const { overSet: nyelvOverSet } = calcNyelvTúllépés(slotok, nyelvPontKeret);
 
   // Szabad fortélyok: remaining free slots (same quota as the dropdown ●N indicator).
@@ -43,7 +43,7 @@ export function FortelyCsoport({
             tsz={tsz}
             fortélyok={fortélyok}
             fegyverNevek={fegyverNevek}
-            nyelvtanulásSzint={nyelvtanulásSzint}
+            nyelvPontKeret={nyelvPontKeret}
             képzettségek={képzettségek}
             kepzettsegDefs={data.kepzettsegDefs}
             onAdd={onAddFortely}

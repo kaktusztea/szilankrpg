@@ -192,19 +192,20 @@ interface AkadályÁllapot {
  */
 export function akadályÁllapot(karakter: Karakter, data: GameData): AkadályÁllapot {
   const sorok = felszerelésSorok(karakter, data);
+  const ak = data.konstansok.akadály_állapot;
   const források: AkadályForrás[] = [];
 
   const páncélSor = sorok.find(s => s.típus === 'páncél');
   if (páncélSor) {
     const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
-    // Akadályt csak FÉM páncél vált ki (bőr/posztó nem); merev → 2, hajlékony → 1.
-    const állapot = struktúra?.fém ? (struktúra.merev ? 2 : 1) : 0;
+    // Akadályt csak FÉM páncél vált ki (bőr/posztó nem).
+    const állapot = !struktúra?.fém ? 0 : struktúra.merev ? ak.fém_páncél_merev : ak.fém_páncél_hajlékony;
     források.push({ név: páncélSor.név, állapot, viselve: páncélSor.számít });
   }
 
   const pajzsSor = sorok.find(s => s.típus === 'pajzs');
   if (pajzsSor) {
-    const állapot = { nagy: 2, közepes: 1, kis: 0 }[karakter.pajzs.méret] ?? 0;
+    const állapot = { nagy: ak.pajzs_nagy, közepes: ak.pajzs_közepes, kis: ak.pajzs_kis }[karakter.pajzs.méret] ?? 0;
     források.push({ név: pajzsSor.név, állapot, viselve: pajzsSor.számít });
   }
 

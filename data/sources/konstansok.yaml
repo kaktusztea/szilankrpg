@@ -12,6 +12,12 @@ nyelv_fok_nevek:
   1: "Alap"
   2: "Udvari"
 
+# Nyelvtanulás → Nyelvismeret pontok (kepzettsegek.szekunder/nyelvtanulas.md):
+#   keret = max(0, (szint - alapozó_szintek) × pont_perszint)
+nyelv_pont:
+  alapozó_szintek: 3
+  pont_perszint: 3
+
 rögzített_taktikák:
   - "Támadó"
   - "Védő"
@@ -20,6 +26,18 @@ rögzített_taktikák:
   - "Teljes Védekezés"
 
 közös_nyelv: "Közös (pyarroni)"
+
+# md/010_06_szilank.md: "Max: 3 Szilánk / JK"
+szilánk_max: 3
+
+# Akadály állapot kiváltói (md/010_03_07): a viselt források közül a legnagyobb számít.
+# Csak FÉM páncél vált ki Akadályt; a skála hossza a tábla legnagyobb értéke.
+akadály_állapot:
+  fém_páncél_hajlékony: 1
+  fém_páncél_merev: 2
+  pajzs_kis: 0
+  pajzs_közepes: 1
+  pajzs_nagy: 2
 
 # Tulajdonság-kategóriák (md/010_05_01_00): az egyetlen forrás. A build ebből deriválja a `tulajdonság_sorrend`-et
 # (konstansok.json: fizikai, majd szellemi) és az esemenyek.yaml `tulajdonság_kategória` próba-kategóriák listáját.
@@ -773,13 +791,23 @@ nyílpuska_alap_támadás: "1/2 kör"
 aura:
   mágiaellenállás_konstans: 10
   tsz_önuralom_szorzó: 2           # aura = tsz_önuralom_szorzó × (tsz + Önuralom)
-  # REFERENCIA: a kód még nem olvassa (md szabály-tábla, a Misztikus fül még nem gépesíti). Ha gépesül, INNEN olvasd.
-  aurakiterjesztés_levonás:
-    érintés: 0
-    szoba: 0
-    terem: -3
-    mező: -6
-    csatatér: -9
+  # Mágia akarata popup táblái (md/103_04). A Misztikus fül csak megjeleníti, nem számol velük.
+  aurakiterjesztés_levonás:   # távolság → {szellemkéz, zóna}
+    - táv: "Érintés / szemkontaktus"
+      szellemkéz: 0
+      zóna: 0
+    - táv: "Szoba"
+      szellemkéz: 0
+      zóna: -3
+    - táv: "Terem"
+      szellemkéz: -3
+      zóna: -6
+    - táv: "Mező"
+      szellemkéz: -6
+      zóna: -9
+    - táv: "Csatatér"
+      szellemkéz: -9
+      zóna: -15
   auraerősítés_tábla:
     - komplexitás: 9
       bónusz: 1

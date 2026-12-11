@@ -28,7 +28,8 @@ export function calcPrimerKp(
 ): PrimerKpData {
   const konstansok = data.konstansok;
   const kpTábla = data.kepzettsegKp;
-  const kpCost = (szint: number) => kpTábla.filter(r => r.szint <= szint).reduce((s, r) => s + r.kp, 0);
+  // The KP table is cumulative (KP igény of the level itself), same as the rules.json sum_lookup.
+  const kpCost = (szint: number) => kpTábla.find(r => r.szint === szint)?.kp ?? 0;
 
   const defOf = (id: string) => képzettségDef(data, id);
   const név = (kp: Kepzettseg) => képzettségNév(kp, data);
@@ -60,9 +61,10 @@ export function calcPrimerKp(
   const misztfortDetails: KpDetail[] = [];
 
   for (const f of karakter.fortélyok) {
-    if (!data.primerFortelyok.includes(f.id)) continue;
+    // As the engine (reactive.ts primer_fortélyok): kiérdemelt is free, KP-giving (negative) fortélyok are no cost.
+    if (f.kiérdemelt || !data.primerFortelyok.includes(f.id)) continue;
     const def = fortélyDef(data, f.id);
-    if (!def || def.kp_perfok === 0) continue;
+    if (!def || def.kp_perfok <= 0) continue;
     const cost = f.fok * def.kp_perfok;
     if (def.csoport === 'harci' || def.csoport === 'távharc') {
       kp_harci_fort += cost;

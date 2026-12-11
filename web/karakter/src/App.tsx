@@ -195,6 +195,7 @@ function App() {
         viewingCheckpoint={!!viewingCheckpointId}
         session={session} undoCount={undoStack.length} setOverlay={setOverlay}
         felszerelésJelző={felszerelésVagyAkadályJelző(karakter, data)}
+        szilánkMax={data.konstansok.szilánk_max}
       />
 
       {karakter.jk === false && !viewingCheckpointId && (

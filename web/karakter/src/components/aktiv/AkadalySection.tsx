@@ -42,8 +42,8 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
   const [picker, setPicker] = useState<AkadályForrás | null>(null);
 
   const { állapot, források } = akadályÁllapot(karakter, data);
-  // A pötty-skála a maximális lehetséges állapot (2); teli = aktuális állapot.
-  const MAX = 2;
+  // A pötty-skála a maximális lehetséges állapot; teli = aktuális állapot.
+  const MAX = Math.max(...Object.values(data.konstansok.akadály_állapot));
 
   // Default: igen (missing field = on); only an explicit false turns it off.
   const úton = karakter.felszerelés?.úton !== false;

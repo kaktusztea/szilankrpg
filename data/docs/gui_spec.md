@@ -140,7 +140,7 @@ iOS-on minden böngésző WebKit-et használ. A "Főképernyőhöz adás" (stand
 
 - `padding: 8px 12px`, háttér: `--primary`, `border-bottom: 1px solid #333`
 - Bal: "Szilánk" (`font-weight: bold, 16px, white-space: nowrap`) - double-tap → verzió info sáv (5s, sárga, 14px bold)
-- Bal mellette: Szilánk pont box (keretes, zöld szám, kattintás → Szilánk picker hub). A hub tartalma: (1) Szilánk értékválasztó 0/1/2/3, (2) elválasztókkal két külső link: "📖 Szabályrendszer" (`MD_BASE + szabalyrendszer.md`) és "📱 Webapp manuál" (`REPO_BASE + web/karakter/README.md`) - új tab, (3) két mindig nyitott próba blokk (nem összecsukható): Tulajdonságpróba (k6, célszám 3-8) és Képzettségpróba (k10, célszám 6-21) monospace. Dismissible (háttér-katt / Escape zár). Értékválasztás is zár.
+- Bal mellette: Szilánk pont box (keretes, zöld szám, kattintás → Szilánk picker hub). A hub tartalma: (1) Szilánk értékválasztó 0…`konstansok.szilánk_max`, (2) elválasztókkal két külső link: "📖 Szabályrendszer" (`MD_BASE + szabalyrendszer.md`) és "📱 Webapp manuál" (`REPO_BASE + web/karakter/README.md`) - új tab, (3) két mindig nyitott próba blokk (nem összecsukható): Tulajdonságpróba (k6, célszám 3-8) és Képzettségpróba (k10, célszám 6-21) monospace. Dismissible (háttér-katt / Escape zár). Értékválasztás is zár.
 - Jobb: gombok (`header-btns`, `gap: 6px`, `flex-shrink: 0`, `margin-left: auto`):
   - ↩ Visszavonás gomb: undo overlay-t nyit (`↩ N` alakban, N = undo stack mérete; disabled + csak `↩` ha üres). Label szöveg nélkül.
   - ✏️ Felszerelés, Verziók, Napló, Jegyzetek overlay gomb (mindkét mód) - összevont overlay (lásd 6b)
@@ -1370,7 +1370,7 @@ Az összes globális overlay-t az `AppOverlays.tsx` komponens kezeli, központi 
 
 | Mező | Típus | Leírás |
 |------|-------|--------|
-| showSzilánkPicker | boolean | Szilánk picker hub (érték 0/1/2/3 + Szabályrendszer link + próba táblák) |
+| showSzilánkPicker | boolean | Szilánk picker hub (érték 0…`szilánk_max` + Szabályrendszer link + próba táblák) |
 
 | showSlotList | boolean | Karakterek lista overlay |
 | slotDeleteTarget | {uid, név} \| null | Slot törlés megerősítő |
@@ -1396,7 +1396,7 @@ Az összes globális overlay-t az `AppOverlays.tsx` komponens kezeli, központi 
 
 ### Overlay komponensek (components/overlays/)
 - `OverlayPortal.tsx` - createPortal wrapper
-- `SzilankPickerOverlay.tsx` - Szilánk pont (0-3) + gyors-elérési hub (Szabályrendszer link, próba táblák)
+- `SzilankPickerOverlay.tsx` - Szilánk pont (0…`szilánk_max`) + gyors-elérési hub (Szabályrendszer link, próba táblák)
 
 - `NewCharConfirmOverlay.tsx` - Új karakter megerősítő
 - `SlotListOverlay.tsx` - Karaktertár (slot lista + 🧪 teszt + 📁 fájlból)

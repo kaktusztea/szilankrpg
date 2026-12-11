@@ -390,6 +390,9 @@ export interface KonstansokRaw {
   közös_nyelv: string;
   fortély_csoport_sorrend: { id: string; label: string }[];
   nyelv_fok_nevek: Record<number, string>;
+  nyelv_pont: { alapozó_szintek: number; pont_perszint: number };
+  szilánk_max: number;
+  akadály_állapot: { fém_páncél_hajlékony: number; fém_páncél_merev: number; pajzs_kis: number; pajzs_közepes: number; pajzs_nagy: number };
   /** Generált (a build a tulajdonság_kategóriák-ból deriválja: fizikai, majd szellemi). */
   tulajdonság_sorrend: string[];
   /** Tulajdonság-kategóriák (md/010_05_01_00) - az egyetlen forrás; esemenyek fizikai_próba / szellemi_próba is ebből. */
@@ -400,7 +403,7 @@ export interface KonstansokRaw {
   aura: {
     mágiaellenállás_konstans: number;
     tsz_önuralom_szorzó: number;
-    aurakiterjesztés_levonás: Record<string, number>;
+    aurakiterjesztés_levonás: { táv: string; szellemkéz: number; zóna: number }[];
     auraerősítés_tábla: { komplexitás: number; bónusz: number }[];
   };
   manőver: { max_mp_támadó: number; max_mp_védő: number; alap_hm_osztó: number; pont_szorzó: number; belharc_fok_szorzó: number; végrehajtás_TÉ_standard: number; végrehajtás_kocka: number; ellenpróba_kocka: number; ellenpróba_normál_hiány_eh: number; sikertelen_manőver_vé_csökkentés: number; sentinel_nem_kísérelhető: number; sentinel_immunis: number; globális_módosítók: ModositoTabla[]; nem_belharcos_módosítók: ModositoTabla[] };

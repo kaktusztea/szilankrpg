@@ -136,7 +136,7 @@ export function MisztikusScreen({ data, karakter, képzettségek, setKépzettsé
       <MisztikusPopups
         state={popups} képzettségek={képzettségek} fortélyok={fortélyok}
         tradícióOpciók={data.tradiciok ?? []} misztFortDefs={misztFortDefs}
-        önuralom={önuralom} aurahangolás={aurahangolás}
+        önuralom={önuralom} aurahangolás={aurahangolás} aura={konstansok.aura}
         képzNév={sectionCtx.név}
         actions={actions}
         onConfirmDelete={() => { if (popups.deleteTarget) { removeKépzettség(popups.deleteTarget); actions.closeDelete(); } }}

@@ -2,6 +2,7 @@ import type { Kepzettseg } from '../../engine/types';
 import { képzKulcs } from '../../engine/azonosito';
 import type { Fortely } from '../../engine/types';
 import type { FortelySummary } from '../../engine/data-loader';
+import type { KonstansokRaw } from '../../engine/data-types';
 import type { PopupState, TradícióOpció } from './types';
 import { FortélyFelvétel } from '../common/FortelyFelvetel';
 import {
@@ -22,6 +23,7 @@ interface Props {
   misztFortDefs: FortelySummary[];
   önuralom: number;
   aurahangolás: number;
+  aura: KonstansokRaw['aura'];
   /** Képzettség-kulcs → megjelenített név (felirat). */
   képzNév: (kulcs: string) => string;
   actions: {
@@ -47,7 +49,7 @@ interface Props {
   onConfirmDeleteFort: () => void;
 }
 
-export function MisztikusPopups({ state, képzettségek, fortélyok, tradícióOpciók, misztFortDefs, önuralom, aurahangolás, képzNév, actions, ...h }: Props) {
+export function MisztikusPopups({ state, képzettségek, fortélyok, tradícióOpciók, misztFortDefs, önuralom, aurahangolás, aura, képzNév, actions, ...h }: Props) {
   const { deleteTarget, szintTarget, promptTarget, promptValue, tradícióPicker, tradícióAltípusPicker, felvételDef, misztFokTarget, deleteFortIdx } = state;
 
   // Derived values for fok/delete popups
@@ -101,7 +103,7 @@ export function MisztikusPopups({ state, képzettségek, fortélyok, tradícióO
       )}
 
       {state.mágiaAkarata && (
-        <MagiaAkarataPopup önuralom={önuralom} aurahangolás={aurahangolás} onClose={actions.closeMágiaAkarata} />
+        <MagiaAkarataPopup önuralom={önuralom} aurahangolás={aurahangolás} aura={aura} onClose={actions.closeMágiaAkarata} />
       )}
     </>
   );

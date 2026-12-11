@@ -174,7 +174,7 @@ formula:
 
 output: fortély_bónusz_kp (primer célra is fordítható, hozzáadódik az összes_kp-hoz)
 note: Negatív kp_perfok-ú (KP-adó) kiemelt fortélyok: Analfabéta (-6), Süketség (-12),
-      Vakság (-18), Apró méretű lény (-18), Tartós sérültség (-6, maxfok 3 → fokonként +6).
+      Vakság (-18), Apró méretű lény (-18), Családos (-6), Tartós sérültség (-6, maxfok 3 → fokonként +6).
       MIND a karakter.fortélyok[] tömbből, a kp_bónusz_fortélyok aggregátumon át számol
       (a Tartós sérültség is: a fortély foka adja a fok×6 bónuszt). ÚJ ilyen fortély felvételekor
       a fortély_bónusz_kp automatikusan számol vele - nincs kód/spec módosítás.
@@ -855,12 +855,12 @@ Lovas harc                         TÉ:-9, VÉ:-9 (harci_helyzet:lovas_harc)
 Léglovas harc                      TÉ:-9, VÉ:-9 (harci_helyzet:léglovas_harc)
 Lövés hátasról                     CÉ:-3 (harci_helyzet:lovas_harc)
 Lövés reflexből fejlesztése        CÉ:-7 (harci_helyzet:lövés_reflexből)
-Testőr                             jelzés (harci_helyzet:vé_kiterjesztés) - a ×2-t maga a helyzet adja (engine/harc/shared.ts)
+Testőr                             vé_veszteség ×2 szorzó (harci_helyzet:vé_kiterjesztés); a helyzet is ×2, a szorzók max-a érvényes (engine/harc/shared.ts)
 Hárítófegyver használat            jelzés (fegyverfogás:fegyver_hárító) - hatás: calcFogas
 Csak hatástext (emlékeztető):      Gyöngyhalász, Úszás, Infralátás, Helyhez kötve fejlesztése,
                                    Kétkezesség, Vakharc fejlesztése, Mozgó cél könnyítése
                                    (fegyveres / mágia), Lövés futás közben,
-                                   Nyílpuska újratöltés fejlesztése, Taktikafókusz: Kitartott célzás
+                                   Nyílpuska újratöltés fejlesztése
 ```
 
 ---
@@ -1151,7 +1151,7 @@ note: Skála: [0, 15]. A 3. szint a "nullpont" (innen tűnnek el a súlyos levon
 ```
 input:  Nyelvtanulás képzettség szint, karakter.fortélyok[] (Nyelvismeret entries)
 formula:
-  nyelv_pont_keret = MAX(0, (nyelvtanulás_szint - 3) x 3)
+  nyelv_pont_keret = MAX(0, (nyelvtanulás_szint - nyelv_pont.alapozó_szintek) × nyelv_pont.pont_perszint)   // konstansok, 3 / 3
   nyelv_összfok = SUM( nem-kiérdemelt Nyelvismeret fortélyok foka )
                 + SUM( kiérdemelt Nyelvismeret fortélyok: max(0, fok - 1) )  // első fok ingyenes
   túllépés = MAX(0, nyelv_összfok - nyelv_pont_keret)
@@ -2278,17 +2278,6 @@ Kétkezes               -              -              -             ✓
 Kétkezes fegyver (lándzsa, stb.) → kizárólag "Egyfegyveres" fogás.
 ```
 
-### 27.5 Implementációs lépések
-
-1. ✅ `session.fegyverfogás` mező hozzáadás (Session interface + DEFAULT_SESSION)
-2. ✅ AktivScreen: Fegyverfogás picker (overlay popup, 4 opció, disabled logika)
-3. ✅ AktivScreen: Bal kéz dropdown feltételes megjelenítés (kétkezes + hárító fogásnál)
-4. ✅ AktivScreen: "2 kezes harc" és "Pajzs kézben" toggle gombok eltávolítás (beolvad a picker-be)
-5. ✅ fegyverek_v2.json: hárítófegyver rekordok (`Hárító: …`, fegyverek_fixed.json)
-6. ✅ Harc fül: Hárítófegyver VÉ bekötés (ha fegyverfogás == "fegyver_hárító") + lila sor (pancel-calc.ts → calcFogas)
-7. ✅ karakter.yaml séma: `session.fegyverfogás` mező (enum a séma kommentjében)
-8. ✅ Hárítófegyver MF VÉ bónusz (ha van Mesterfegyver a hárítóra)
-
 ---
 
 ## §28 Harc alakzatban (TERV - NEM IMPLEMENTÁLT)
@@ -2861,14 +2850,10 @@ Implementáció: `components/ScreenErrorBoundary.tsx`; App.tsx - `<ScreenErrorBo
 ## §33 Sérült státusz automatika
 
 ```
-input:  session.sebzések.length (sebCount), ÉP, sebesülés_kategóriák_száma (4)
-source: konstansok.yaml
-
+input:  session.sebzések.length (sebCount), ÉP, konstansok.sebesülés_kategóriák_száma
 formula:
   oszlopMéret = ÉP / sebesülés_kategóriák_száma
-  inS3 = sebCount > 2 × oszlopMéret
-  inS4 = sebCount > 3 × oszlopMéret
-  targetFok = inS4 ? 2 : inS3 ? 1 : 0
+  targetFok = calcSérültFok(sebCount, oszlopMéret, kategóriák)   // küszöbök: §45.4
 
 impl: engine/harc/ep-logic.ts → calcSérültFok (pure)
 side effect (HarcScreen.tsx useEffect):
@@ -2916,6 +2901,8 @@ Adatmodell:
   - UI: FelszerelesSection accordion (Verziók/Napló/Jegyzetek overlay legfelső eleme).
 
 A hosszútávú viselet Akadály-fejezete (md/010_03_07) külön, KM-mérlegeléses, nem próba-EH.
+Akadály állapot (`felszereles.ts → akadályÁllapot`): a viselt források közül a legnagyobb `konstansok.akadály_állapot` érték
+(fém páncél hajlékony / merev, pajzs kis / közepes / nagy); nem-fém páncél 0; „úton” kikapcsolva 0.
 ```
 
 ---
@@ -2936,7 +2923,7 @@ note: Az Aura leengedhető akarattal (tetszőleges mértékben, kényszer nélk�
       Speciális Aurák (tradíció-függő) a §34 keretein kívül esnek (nem implementált).
 
 reactive rules.json:
-  Aura: 2 * (tsz + tulajdonságok.önuralom)
+  Aura: konstansok.aura.tsz_önuralom_szorzó × (tsz + tulajdonságok.önuralom)
 
 impl: Misztikus fül (`MisztikusScreen.tsx`) jeleníti meg az Aura, ME, és Mágia akarata értékeket.
       A Mágiaellenállás (§34.1) = Aura + konstansok.aura.mágiaellenállás_konstans (inline számítás).
@@ -2968,8 +2955,8 @@ formula:
   Mágia_akarata = Aura + k20 + módosítók
 
 módosítók:
-  + Aurakiterjesztés távolság levonás (0 / -3 / -6 / -9 / -15)
-  + Auraerősítés formula bónusz (+1..+15, Aurahangolás próba, Komplexitás-függő)
+  + Aurakiterjesztés távolság levonás (konstansok.aura.aurakiterjesztés_levonás: táv × szellemkéz / zóna)
+  + Auraerősítés formula bónusz (konstansok.aura.auraerősítés_tábla, Aurahangolás próba, Komplexitás-függő)
   + Metódus 3. foka: +2
   + Szituáció/összhang (Előny-Hátrány skála)
   + Képzettségek másodlagos hatásai (+1 per 3 szint, max +5)
@@ -3459,36 +3446,6 @@ Lovaglás/Léglovaglás képzettségpróba körönként (Nehézség: 12-15)
 ```
 
 A webapp nem modellezi külön - informatív szöveg, KM kezeli.
-
-### 38.9 Implementációs státusz
-
-#### I. Data layer módosítások - ✅ KÉSZ
-
-1. ✅ `lovas_harc.yaml`: 0.fok hozzáadva (TÉ:-9, VÉ:-9)
-2. ✅ `leglovas_harc.yaml`: 0.fok hozzáadva (TÉ:-9, VÉ:-9)
-3. ✅ `harci_helyzetek.yaml`: teljes kizárás mátrix (Lovas↔Léglovas↔Magasabbról↔Belharc↔Földön↔Helyhez kötve↔Orvtámadás↔Takarásban↔stb.) + `tiltott_fegyverfogások` mező
-4. ✅ `taktikak.yaml`: "(Lég)Lovas roham" + "(Lég)Lovas támadás galoppból" + Roham/Öngyilkos roham `harci_helyzet/tiltott` megkötés
-5. ✅ `manoverek.yaml`: "Lovas megakasztása" (típus: "lovas") + "Hátas táncoltatása", "Lovas áttörés", "Lóhátról lerántás"
-6. ✅ `generate_tables.py`: "lovas" manőver típus validáció
-
-#### II. Engine / Webapp módosítások - ✅ KÉSZ
-
-7. ✅ AktivScreen - Taktika picker: `harci_helyzet/szükséges` megkötés logika
-8. ✅ AktivScreen - Taktika picker: Roham/Öngyilkos roham disabled ha lovas helyzet aktív
-9. ✅ AktivScreen - Manőver picker: "Lovas" kategória csoport
-10. ✅ AktivScreen - Fegyverfogás picker: data-driven `tiltott_fegyverfogások` (hárító+kétkezes disabled)
-11. ✅ AktivScreen - Helyzet hozzáadás: fogás auto-reset ha tiltott
-12. ✅ data-types.ts: `HarciHelyzetEntry` interface bővítés (id, csoport, rejtett, tiltja_taktikákat, kizár_helyzetek, tiltott_fegyverfogások)
-13. ✅ Harc fül - Fh oszlop: +2 fegyverhossz-kategória kijelzés (HarcFegyverTable `ph-bonus`)
-
-#### III. Tesztelés
-
-14. Feature teszt: lovas helyzet aktiválás → fortély TÉ/VÉ módosítók érvényesülnek
-15. Feature teszt: kizárás mátrix (N>2 helyzet) működik
-16. Feature teszt: Lovas taktikák csak lovas helyzetnél elérhetőek
-17. Feature teszt: 0.fok büntetés (-9/-9) érvényesül ha nincs fortély
-18. Feature teszt: Fegyverfogás disabled + auto-reset
-
 
 ---
 

@@ -11,6 +11,10 @@
     "1": "Alap",
     "2": "Udvari"
   },
+  "nyelv_pont": {
+    "alapozó_szintek": 3,
+    "pont_perszint": 3
+  },
   "rögzített_taktikák": [
     "Támadó",
     "Védő",
@@ -19,6 +23,14 @@
     "Teljes Védekezés"
   ],
   "közös_nyelv": "Közös (pyarroni)",
+  "szilánk_max": 3,
+  "akadály_állapot": {
+    "fém_páncél_hajlékony": 1,
+    "fém_páncél_merev": 2,
+    "pajzs_kis": 0,
+    "pajzs_közepes": 1,
+    "pajzs_nagy": 2
+  },
   "tulajdonság_kategóriák": {
     "fizikai": [
       "erő",
@@ -993,13 +1005,33 @@
   "aura": {
     "mágiaellenállás_konstans": 10,
     "tsz_önuralom_szorzó": 2,
-    "aurakiterjesztés_levonás": {
-      "érintés": 0,
-      "szoba": 0,
-      "terem": -3,
-      "mező": -6,
-      "csatatér": -9
-    },
+    "aurakiterjesztés_levonás": [
+      {
+        "táv": "Érintés / szemkontaktus",
+        "szellemkéz": 0,
+        "zóna": 0
+      },
+      {
+        "táv": "Szoba",
+        "szellemkéz": 0,
+        "zóna": -3
+      },
+      {
+        "táv": "Terem",
+        "szellemkéz": -3,
+        "zóna": -6
+      },
+      {
+        "táv": "Mező",
+        "szellemkéz": -6,
+        "zóna": -9
+      },
+      {
+        "táv": "Csatatér",
+        "szellemkéz": -9,
+        "zóna": -15
+      }
+    ],
     "auraerősítés_tábla": [
       {
         "komplexitás": 9,

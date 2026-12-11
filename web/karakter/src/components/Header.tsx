@@ -12,10 +12,10 @@ interface Props {
   setOverlay: <K extends keyof OverlayState>(key: K, value: OverlayState[K]) => void;
   /** Piros jelző pötty a ✏️ chipen: Felszerelés túllépés VAGY Akadály-állapot. */
   felszerelésJelző: boolean;
+  /** konstansok.szilánk_max */
+  szilánkMax: number;
 }
 
-/** Max Szilánk value (the picker offers 0-3). */
-const SZILÁNK_MAX = 3;
 
 /** One crystal shard mark: filled (owned) or outline (empty). */
 function SzilánkJel({ tele }: { tele: boolean }) {
@@ -27,15 +27,15 @@ function SzilánkJel({ tele }: { tele: boolean }) {
   );
 }
 
-export function Header({ testMode, gameMode, setGameMode, viewingCheckpoint, session, undoCount, setOverlay, felszerelésJelző }: Props) {
+export function Header({ testMode, gameMode, setGameMode, viewingCheckpoint, session, undoCount, setOverlay, felszerelésJelző, szilánkMax }: Props) {
   return (
     <header className="header">
-      <span className="header-szilank" role="button" tabIndex={0} aria-label={`Szilánk: ${session.szilánk} / ${SZILÁNK_MAX}`}
+      <span className="header-szilank" role="button" tabIndex={0} aria-label={`Szilánk: ${session.szilánk} / ${szilánkMax}`}
         onClick={() => setOverlay('showSzilánkPicker', true)}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOverlay('showSzilánkPicker', true); } }}>
         <span className={`szilank-label${testMode ? ' title-test' : ''}`}>Szilánk</span>
         <span className="szilank-jelek">
-          {Array.from({ length: SZILÁNK_MAX }, (_, i) => <SzilánkJel key={i} tele={i < session.szilánk} />)}
+          {Array.from({ length: szilánkMax }, (_, i) => <SzilánkJel key={i} tele={i < session.szilánk} />)}
         </span>
       </span>
       <div className="header-btns">

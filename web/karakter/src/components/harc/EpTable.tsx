@@ -59,7 +59,7 @@ export function EpTable({ ÉP, kategóriák, onSebCountChange, ftEnyhítés = 0,
   }
 
   const kitöltött = rubrikák.filter(r => r.típus !== '').length;
-  const aktKategória = kitöltött === 0 ? 1 : Math.min(4, Math.ceil(kitöltött / oszlopMéret));
+  const aktKategória = kitöltött === 0 ? 1 : Math.min(kategóriák, Math.ceil(kitöltött / oszlopMéret));
   const téLevonásLabels = téLevonások.map(v => v === 0 ? 'TÉ: 0' : `TÉ: ${Math.min(0, v + ftEnyhítés)}`);
 
   useEffect(() => {
