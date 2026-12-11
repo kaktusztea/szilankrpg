@@ -33,8 +33,8 @@ export function useFortelyActions({ data, setFortélyok, karakter, setKarakter }
     const def = fortélyDef(data, id);
     if (def && def.csoport === 'szabad') {
       if (def.többszörös_típus) { setMultiPickerDef(def); return; }
-      setSzabadTypePicker({ id, elem: '' });
-      return;
+      // Felvett / Kiérdemelt choice only for kiérdemelhető (yaml); otherwise added directly (szabad maxfok = 1)
+      if (def.kiérdemelhető) { setSzabadTypePicker({ id, elem: '' }); return; }
     }
     if (def && def.többszörös_típus) { setMultiPickerDef(def); return; }
     // maxfok > 1: defer the insert until the user picks a fok (cancel = no add, no undo)
@@ -52,7 +52,7 @@ export function useFortelyActions({ data, setFortélyok, karakter, setKarakter }
 
   function addMultiInstance(subName: string) {
     if (!multiPickerDef) return;
-    if (multiPickerDef.csoport === 'szabad' || multiPickerDef.csoport === 'kiemelt' || multiPickerDef.csoport === 'misztikus') {
+    if (multiPickerDef.kiérdemelhető) {
       setSzabadTypePicker({ id: multiPickerDef.id, elem: subName });
       setMultiPickerDef(null);
       return;

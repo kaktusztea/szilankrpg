@@ -2999,7 +2999,7 @@ Képzettség szekciók (misztikus csoport átkerült a Tul/Képz fülről):
   5. Misztikus fortélyok - a Fortélyok fülről ide áthelyezve (csoport "misztikus")
      Felvétel: közös FortélyFelvétel wizard (FortelyFelvetel.tsx)
      - Többszörös + fix lista (Belső/Külső síkok): lista picker → közvetlen felvétel
-     - Többszörös + free-text (Mentálfonál): free-text input → Kiérdemelt ha kiérdemelhető=true
+     - Többszörös + free-text (Mentálfonál): free-text input → Kiérdemelt lépés, ha kiérdemelhető=true (jelenleg egyik misztikus sem)
      - Nem többszörös: közvetlen felvétel + fok picker (ha maxfok > 1)
      Fok módosítás: koppintás a sorra → fok popup (ha maxfok > 1), egyébként "1 fok a maximum" hint
      Pöttyök: 3 pozíció (balról töltve, mint Fortélyok fülön)
@@ -3031,8 +3031,10 @@ Fortély yaml séma (data/schemas/fortely.yaml) - releváns generált mezők a f
     a `leírás` a `kiterjesztesek.json` entry-be kerül (l. §37.7).
 
   kiérdemelhető: boolean - ha true, a felvételi wizard-ban választható a "⭐ Kiérdemelt" opció
-    true: szabad (mind), kiemelt (kivéve: Analfabéta, Apró / Nagy méretű lény - csak karakteralkotáskor), misztikus: Mentálfonál
-    false: harci, távharc, általános, érzékek, misztikus (többi)
+    true: szabad (mind), kiemelt (kivéve: Analfabéta, Apró / Nagy méretű lény - csak karakteralkotáskor)
+    false: harci, távharc, általános, érzékek, misztikus (mind, Mentálfonál is)
+    Webapp: a választó csak szabad és többszörös fortélynál jelenik meg (Fortélyok fül + Misztikus fül), a mező szerint;
+    nem többszörös, nem szabad fortély mindig "felvett" (pl. Vakság: a később szerzett nem rögzíthető kiérdemeltként).
 
   md_fájl: string - relatív path az md/ könyvtáron belül (pl. "fortelyok.harci/mesterfegyver.md")
     Generálás: `generate_tables.py` - `fortelyok.{alcsoport}/{fájlnév}.md` formátumban

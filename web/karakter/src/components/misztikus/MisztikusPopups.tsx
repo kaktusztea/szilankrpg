@@ -86,7 +86,7 @@ export function MisztikusPopups({ state, képzettségek, fortélyok, tradícióO
       )}
 
       {felvételDef && (
-        <FortélyFelvétel def={felvételDef} kiérdemeltOpció={false}
+        <FortélyFelvétel def={felvételDef} kiérdemeltOpció={felvételDef.kiérdemelhető && !!felvételDef.többszörös_típus}
           felvettSpecElemek={fortélyok.filter(f => f.id === felvételDef.id).map(f => f.elem)}
           onDone={h.onFelvételDone} onCancel={actions.closeFelvétel} />
       )}

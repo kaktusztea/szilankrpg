@@ -89,6 +89,7 @@ export interface FortelySummary {
   maxfok: number;
   session_toggle: boolean;
   emlékeztető: boolean;
+  kiérdemelhető: boolean;
   kp_perfok: number;
   ingyenes_perszint: number;
   többszörös_típus: string;

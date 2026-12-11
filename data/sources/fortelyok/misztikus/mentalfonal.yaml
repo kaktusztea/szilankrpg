@@ -7,7 +7,7 @@ névkomment: ""
 maxfok: 1
 session_toggle: false
 emlékeztető: true
-kiérdemelhető: true
+kiérdemelhető: false
 többszörösség:
   spec_típus: "személy"
   spec_lista: []

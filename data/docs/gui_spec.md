@@ -1005,7 +1005,7 @@ Referencia-táblák a mágia akarata próbához, négy fül (`.miszt-magia-tab`)
 - Felvétel: dropdown → `FortelyFelvetel.tsx` wizard (többszörös/kiérdemelt/fok lépések)
 - ABC rendezés (hu locale)
 - Ha fix lista (Belső/Külső síkok): minden elem felvéve → eltűnik a dropdown-ból
-- Kiérdemelt: csak `kiérdemelhető: true` fortélyoknál (yaml mező, pl. Mentálfonál)
+- Kiérdemelt: csak `kiérdemelhető: true` többszörös fortélyoknál (yaml mező; jelenleg egyik misztikus sem)
 
 ### Játék mód
 - Csak felvett elemekkel rendelkező szekciók látszanak (cím + tartalom)
