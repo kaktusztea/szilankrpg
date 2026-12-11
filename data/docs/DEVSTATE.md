@@ -2,7 +2,7 @@
 
 > Konvenciók, build, irányelvek → **AGENTS.md**
 > Kódtérkép, fájl-felelősségek → **MAP.md**
-> Engine formulák → **engine_spec.md** (§1-§44)
+> Engine formulák, meta-kód → **engine_spec.md** (§0-§48, belépő: §0 Motor-áttekintés)
 > UI viselkedés → **gui_spec.md**
 
 ## Tartalom
@@ -66,7 +66,7 @@ Nyitott tételek: wiki [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LAT
 - Egy fegyvernek EGY rekordja van (nincs külön 1K/2K entry). `FegyverAlap`: név, kategória, fegyverhossz, akadály, súly, övön_hordható, ár (ár-modell: §43.2; a generált fegyvereknek példány-független alapár, a `fegyverek_fixed.json` kivételeké `null`), idea_default, erő_követelmény, extrák, `módok[]`. Mesterfegyver fok és Idea a karakter-példányon.
 - `FegyverMod` (aktoronként egy): aktor, jelleg (`zúzó` / `szúró` / `vágó-egyenes` / `vágó-íves`), sebzéstípus (`elsődleges` = 1. aktor / `másodlagos` = a többi), TÉ, VÉ, SP, Átütés, Sebesség, Forgatás, Erőlimit, FP. A másfélkezes fegyver minden aktorához egy `másfélkezes · 1 kézzel` mód is tartozik (max 4 mód / fegyver).
 - Fegyverhossz-kategória: egész skála `0`-`12` (generált fegyverek: 0, 1, 2, 3, 5, 7, 9, 12); a fixed rétegben `-1` = speciális (Garott) és `4` (Kopják).
-- Kétkezes harc limitek (`konstansok.yaml`): `kétkezes_harc_max_fegyverhossz: 3` (per-fegyver fegyverhossz plafon) + `kétkezes_harc_max_össz_fegyverhossz: 6` (két fegyver össz fegyverhossza) + `kétkezes_harc_harckeret_levonás_osztó: 2` (harckeret-levonás = `floor(összFegyverhossz / 2)`). Motor: `engine/ketkezes.ts`.
+- Kétkezes harc limitek (`konstansok.yaml`): `kétkezes_harc_max_fegyverhossz: 3` (per-fegyver fegyverhossz plafon) + `kétkezes_harc_max_össz_fegyverhossz: 6` (két fegyver össz fegyverhossza) + `kétkezes_harc_harckeret_levonás_osztó: 2` (harckeret-levonás = `floor(összFegyverhossz / 2)`). A limit túllépése nem tilt: a pár választható, a fegyverek TÉ / VÉ értéke 0, figyelmeztető sáv. Motor: `engine/ketkezes.ts`.
 - Fegyverviszony küszöb: Fegyverelőny/Fegyverhátrány 2 fegyverhossz-kategória különbségnél áll be (Fegyverazonosság a semleges eset). Kivétel: Beszorítva + Beszorítható extra (md/065_03_03) - a viszonyt a fegyverhossztól függetlenül felülírja (engine_spec „Fegyver-járulék post-szorzó (Beszorítva)").
 - A régi v1 (`data/patterns/*_pattern.json`, `fegyverek.json`, `pajzsok.json`, `tavfegyverek.json`) KIVEZETVE, archiválva (`archive/data_fegyverek_v1/`).
 - Részletek → engine_spec §5-§13, §17, §26-§27
@@ -82,7 +82,8 @@ Nyitott tételek: wiki [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LAT
 ### Reactive Engine
 - 57 szabály `data/rules.json`
 - Maradék TS: Fájdalomtűrés, Kétkezes harc, Fortély mods, Taktika mods
-- Egyetlen szabály TS-ből (reactive kontextus nélkül): `evalRule(data.rules, id, inputok)` - TS-képletmásolat helyett
+- Egyetlen szabály TS-ből (reactive kontextus nélkül): `evalRule(data.rules, id, inputok, konstansok)` - TS-képletmásolat helyett
+- A szabályok a konstansokat `konstansok.<kulcs>[.<alkulcs>]` bemenetként kapják (skalár és egyszintű szám-map): képletben nincs beégetett szám
 - Részletek → engine_spec §41
 
 ### Build pipeline
