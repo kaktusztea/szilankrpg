@@ -186,7 +186,7 @@ function szabályok(v: Világ, id: string, data: GameData, h: Helyzet): [string,
     if (h.rohamElérhető && h.fegyverviszony !== 'fegyverhátrány') sz.push(['taktika:roham', 1.2]);
     if (h.rohamElérhető && h.sajátÉpArány > 0.6 && h.célÉpArány < 0.35) sz.push(['taktika:öngyilkos_roham', 1.8]);
     if (h.fegyverviszony !== 'fegyverhátrány') sz.push(['taktika:fárasztás', 0.6]);
-    sz.push(['taktika:kezdeményező:1', 0.8]);
+    sz.push(['taktika:kezdeményező', 0.8]);
     if (h.sajátÉpArány > 0.8) sz.push(['taktika:kiváró', 1.0]);
     if (h.többszörösTámadás) sz.push(['taktika:plusz_támadás', 1.0]);
     if (h.sajátÉpArány > 0.5) sz.push(['taktika:támadás_erőből:1', 1.0]);
@@ -196,8 +196,8 @@ function szabályok(v: Világ, id: string, data: GameData, h: Helyzet): [string,
     sz.push(['taktika:érintő', 0.2]);
   }
   if (h.sajátÉpArány < 0.3) sz.push(['taktika:teljes_védekezés', 3.0]);
-  else if (h.sajátÉpArány > 0.7 && !h.belharcban) sz.push(['taktika:támadó:1', 1.0], ['taktika:támadó:2', 0.5]);
-  else sz.push(['taktika:védő:1', 0.8]);
+  else if (h.sajátÉpArány > 0.7 && !h.belharcban) sz.push(['taktika:támadó:3', 1.5]);
+  else sz.push(['taktika:védő:3', 0.8]);
   sz.push(['nincs_váltás', 1.0]);
   return sz;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isTaktikaAllowed, taktikaTiltásOka } from './taktika-megkotes';
+import { isTaktikaAllowed, taktikaTiltásOka, véTúllép } from './taktika-megkotes';
 import { harcFejlécÉrtékek } from '../harc/harc-fejlec-calc';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 import { taktikaDef } from '../lookup';
@@ -86,5 +86,20 @@ describe('taktikaTiltásOka', () => {
       const ok = taktikaTiltásOka(név, üresSession as typeof k.session, k, data);
       expect(engedélyezett).toBe(ok === null);
     }
+  });
+});
+
+describe('VÉ-eltolás ökölszabály ±12 (md/010_11): túllépő kombináció nem választható', () => {
+  const data = loadGameDataSync();
+  const k = data.testKarakter;
+  const s = (aktív_taktikák: { név: string; fok?: number }[]) => ({ ...k.session, aktív_taktikák, aktív_helyzetek: [] }) as typeof k.session;
+  it('Kezdeményező (-3) + Támadó MAX 5 (-10) = -13: tiltott; Támadó 3 (-6) mellé szabad', () => {
+    expect(véTúllép([{ név: 'Támadó', fok: 5 }], 'Kezdeményező', undefined, data)).toBe(true);
+    expect(véTúllép([{ név: 'Támadó', fok: 3 }], 'Kezdeményező', undefined, data)).toBe(false);
+    expect(véTúllép([{ név: 'Támadó', fok: 4 }], 'Kezdeményező', undefined, data)).toBe(false);
+    expect(taktikaTiltásOka('Kezdeményező', s([{ név: 'Támadó', fok: 5 }]), k, data)).toMatch(/VÉ-eltolás/);
+  });
+  it('Támadó MAX 6 egyedül (-12) belefér', () => {
+    expect(véTúllép([], 'Támadó', 6, data)).toBe(false);
   });
 });

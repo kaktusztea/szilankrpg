@@ -133,6 +133,8 @@ export interface TaktikaEntry {
   feltétel_kulcs: string;
   fokozatos: boolean;
   skálázható?: boolean;
+  /** `alap_max`: only the base (first) and the MAX fok can be chosen (Támadó, Védő). */
+  fokválasztás?: 'alap_max';
   módosítók?: Record<string, number>;
   hatások?: StatuszHatas[];
   fokok?: { fok: number; TÉ?: number; VÉ?: number; KÉ?: number; SP?: number; hatások?: StatuszHatas[] }[];

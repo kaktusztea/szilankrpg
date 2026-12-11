@@ -31,7 +31,7 @@ function sessionVariánsok(base: Session): [string, Session][] {
     }
   }
   for (const h of data.harciHelyzetek) ki.push([`helyzet ${h.név}`, { ...base, aktív_taktikák: [], aktív_helyzetek: [h.név] }]);
-  ki.push(['±10 plafon', { ...base, aktív_taktikák: [{ név: 'Teljes Védekezés' }, { név: 'Védő', fok: 3 }] } as Session]);
+  ki.push(['±12 plafon', { ...base, aktív_taktikák: [{ név: 'Teljes Védekezés' }, { név: 'Védő', fok: 6 }] } as Session]);
   return ki;
 }
 

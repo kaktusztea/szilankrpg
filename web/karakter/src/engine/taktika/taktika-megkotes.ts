@@ -2,9 +2,26 @@ import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { harcFejlécÉrtékek } from '../harc/harc-fejlec-calc';
 import { lookupFegyver, helyzetDef, helyzetDefId, lookupTávfegyver, taktikaDef } from '../lookup';
+import { taktikaVÉ } from './taktika-helpers';
+import type { AktívTaktika } from '../types';
 
 // Taktika megkötés-kiértékelés (session/fegyver/harcmodor/támadás/távfegyver + kombó).
 // Kiemelve a taktika-helpers.ts-ből (2026-09-30 refaktor, modularizáció).
+
+/**
+ * Would `név` at `fok` push the summed tactic VÉ shift past ±`taktika_vé_eltolás_limit` next to `mások`
+ * (md/010_11 ökölszabály: such a combination cannot be chosen)? `mások` must not contain `név`.
+ */
+export function véTúllép(mások: AktívTaktika[], név: string, fok: number | undefined, data: GameData): boolean {
+  const def = taktikaDef(data, név);
+  if (!def) return false;
+  let össz = taktikaVÉ(def, fok);
+  for (const a of mások) {
+    const d = taktikaDef(data, a.név);
+    if (d) össz += taktikaVÉ(d, a.fok);
+  }
+  return Math.abs(össz) > data.konstansok.taktika_vé_eltolás_limit;
+}
 
 /** Taktika engedélyezett-e az aktuális session alapján (= nincs tiltás oka). */
 export function isTaktikaAllowed(
@@ -92,6 +109,10 @@ export function taktikaTiltásOka(
     for (const aktív of mások) {
       if (def.kombó_lista.includes(aktív.név)) return `nem kombinálható ezzel: ${aktív.név}`;
     }
+  }
+  // VÉ ceiling only on pick-up (lowest fok); already active tactics are trimmed by useTaktikaInvalidation.
+  if (mások.length === session.aktív_taktikák.length && véTúllép(mások, név, def.fokok?.[0]?.fok, data)) {
+    return `VÉ-eltolás ±${data.konstansok.taktika_vé_eltolás_limit} fölé menne`;
   }
   return null;
 }

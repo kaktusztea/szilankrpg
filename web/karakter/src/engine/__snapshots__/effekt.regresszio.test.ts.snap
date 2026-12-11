@@ -427,29 +427,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
-  "taktika Kezdeményező 1": {
-    "f": {
-      "KÉ": 3,
-      "SFÉ": 2,
-      "harckeret": 4,
-    },
-    "t": {
-      "KÉ": 1,
-      "VÉ": -1,
-    },
-  },
-  "taktika Kezdeményező 2": {
-    "f": {
-      "KÉ": 3,
-      "SFÉ": 2,
-      "harckeret": 4,
-    },
-    "t": {
-      "KÉ": 2,
-      "VÉ": -2,
-    },
-  },
-  "taktika Kezdeményező 3": {
+  "taktika Kezdeményező": {
     "f": {
       "KÉ": 3,
       "SFÉ": 2,
@@ -458,17 +436,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     "t": {
       "KÉ": 3,
       "VÉ": -3,
-    },
-  },
-  "taktika Kezdeményező 5": {
-    "f": {
-      "KÉ": 3,
-      "SFÉ": 2,
-      "harckeret": 4,
-    },
-    "t": {
-      "KÉ": 5,
-      "VÉ": -5,
     },
   },
   "taktika Kitartott célzás": {
@@ -707,15 +674,15 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
       "VÉ": -10,
     },
   },
-  "±10 plafon": {
+  "±12 plafon": {
     "f": {
       "KÉ": 3,
       "SFÉ": 2,
       "harckeret": 4,
     },
     "t": {
-      "TÉ": -6,
-      "VÉ": 10,
+      "TÉ": -12,
+      "VÉ": 12,
     },
   },
   "üres": {
@@ -1156,29 +1123,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
-  "taktika Kezdeményező 1": {
-    "f": {
-      "KÉ": 6,
-      "SFÉ": 4,
-      "harckeret": 6,
-    },
-    "t": {
-      "KÉ": 1,
-      "VÉ": -1,
-    },
-  },
-  "taktika Kezdeményező 2": {
-    "f": {
-      "KÉ": 6,
-      "SFÉ": 4,
-      "harckeret": 6,
-    },
-    "t": {
-      "KÉ": 2,
-      "VÉ": -2,
-    },
-  },
-  "taktika Kezdeményező 3": {
+  "taktika Kezdeményező": {
     "f": {
       "KÉ": 6,
       "SFÉ": 4,
@@ -1187,17 +1132,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     "t": {
       "KÉ": 3,
       "VÉ": -3,
-    },
-  },
-  "taktika Kezdeményező 5": {
-    "f": {
-      "KÉ": 6,
-      "SFÉ": 4,
-      "harckeret": 6,
-    },
-    "t": {
-      "KÉ": 5,
-      "VÉ": -5,
     },
   },
   "taktika Kitartott célzás": {
@@ -1436,15 +1370,15 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
       "VÉ": -10,
     },
   },
-  "±10 plafon": {
+  "±12 plafon": {
     "f": {
       "KÉ": 6,
       "SFÉ": 4,
       "harckeret": 6,
     },
     "t": {
-      "TÉ": -6,
-      "VÉ": 10,
+      "TÉ": -12,
+      "VÉ": 12,
     },
   },
   "üres": {
@@ -1885,29 +1819,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     },
     "t": {},
   },
-  "taktika Kezdeményező 1": {
-    "f": {
-      "KÉ": 9,
-      "SFÉ": 6,
-      "harckeret": 8,
-    },
-    "t": {
-      "KÉ": 1,
-      "VÉ": -1,
-    },
-  },
-  "taktika Kezdeményező 2": {
-    "f": {
-      "KÉ": 9,
-      "SFÉ": 6,
-      "harckeret": 8,
-    },
-    "t": {
-      "KÉ": 2,
-      "VÉ": -2,
-    },
-  },
-  "taktika Kezdeményező 3": {
+  "taktika Kezdeményező": {
     "f": {
       "KÉ": 9,
       "SFÉ": 6,
@@ -1916,17 +1828,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
     "t": {
       "KÉ": 3,
       "VÉ": -3,
-    },
-  },
-  "taktika Kezdeményező 5": {
-    "f": {
-      "KÉ": 9,
-      "SFÉ": 6,
-      "harckeret": 8,
-    },
-    "t": {
-      "KÉ": 5,
-      "VÉ": -5,
     },
   },
   "taktika Kitartott célzás": {
@@ -2165,15 +2066,15 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
       "VÉ": -10,
     },
   },
-  "±10 plafon": {
+  "±12 plafon": {
     "f": {
       "KÉ": 9,
       "SFÉ": 6,
       "harckeret": 8,
     },
     "t": {
-      "TÉ": -6,
-      "VÉ": 10,
+      "TÉ": -12,
+      "VÉ": 12,
     },
   },
   "üres": {
@@ -2555,27 +2456,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
     },
     "t": {},
   },
-  "taktika Kezdeményező 1": {
-    "f": {
-      "KÉ": 5,
-      "harckeret": 4,
-    },
-    "t": {
-      "KÉ": 1,
-      "VÉ": -1,
-    },
-  },
-  "taktika Kezdeményező 2": {
-    "f": {
-      "KÉ": 5,
-      "harckeret": 4,
-    },
-    "t": {
-      "KÉ": 2,
-      "VÉ": -2,
-    },
-  },
-  "taktika Kezdeményező 3": {
+  "taktika Kezdeményező": {
     "f": {
       "KÉ": 5,
       "harckeret": 4,
@@ -2583,16 +2464,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
     "t": {
       "KÉ": 3,
       "VÉ": -3,
-    },
-  },
-  "taktika Kezdeményező 5": {
-    "f": {
-      "KÉ": 5,
-      "harckeret": 4,
-    },
-    "t": {
-      "KÉ": 5,
-      "VÉ": -5,
     },
   },
   "taktika Kitartott célzás": {
@@ -2808,14 +2679,14 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
       "VÉ": -10,
     },
   },
-  "±10 plafon": {
+  "±12 plafon": {
     "f": {
       "KÉ": 5,
       "harckeret": 4,
     },
     "t": {
-      "TÉ": -6,
-      "VÉ": 10,
+      "TÉ": -12,
+      "VÉ": 12,
     },
   },
   "üres": {
@@ -2878,32 +2749,11 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt3 1`] =
       "TÉ": 3,
     },
   },
-  "taktika Kezdeményező 1": {
-    "f": {},
-    "t": {
-      "KÉ": 1,
-      "VÉ": -1,
-    },
-  },
-  "taktika Kezdeményező 2": {
-    "f": {},
-    "t": {
-      "KÉ": 2,
-      "VÉ": -2,
-    },
-  },
-  "taktika Kezdeményező 3": {
+  "taktika Kezdeményező": {
     "f": {},
     "t": {
       "KÉ": 3,
       "VÉ": -3,
-    },
-  },
-  "taktika Kezdeményező 5": {
-    "f": {},
-    "t": {
-      "KÉ": 5,
-      "VÉ": -5,
     },
   },
   "taktika Kiváró": {
@@ -3030,11 +2880,11 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt3 1`] =
       "VÉ": -10,
     },
   },
-  "±10 plafon": {
+  "±12 plafon": {
     "f": {},
     "t": {
-      "TÉ": -6,
-      "VÉ": 10,
+      "TÉ": -12,
+      "VÉ": 12,
     },
   },
 }

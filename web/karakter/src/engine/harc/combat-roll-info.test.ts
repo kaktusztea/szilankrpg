@@ -224,10 +224,10 @@ describe('collectDobásInfo - a korábbi rejtett eltérések', () => {
 
   it('3. fokozatos taktika fok-szintű hatása: csak a választott fokon, „Név (fok)" forrással', () => {
     const data = klón();
-    const t = taktikaDef(data, 'Támadó')!;
+    const t = taktikaDef(data, 'Támadás erőből')!;
     t.fokok!.find(f => f.fok === 2)!.hatások = [{ cél: 'té_dobás', mód: 'előny', érték: 1 }] as never;
-    expect(té(data, { aktív_taktikák: [{ név: 'Támadó', fok: 1 }] })).toEqual([]);
-    expect(té(data, { aktív_taktikák: [{ név: 'Támadó', fok: 2 }] }).map(h => [h.forrás, h.érték])).toEqual([['Támadó (2)', 1]]);
+    expect(té(data, { aktív_taktikák: [{ név: 'Támadás erőből', fok: 1 }] })).toEqual([]);
+    expect(té(data, { aktív_taktikák: [{ név: 'Támadás erőből', fok: 2 }] }).map(h => [h.forrás, h.érték])).toEqual([['Támadás erőből (2)', 1]]);
   });
 });
 

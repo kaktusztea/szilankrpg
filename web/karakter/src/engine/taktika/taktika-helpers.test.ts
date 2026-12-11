@@ -58,5 +58,11 @@ describe('getExtraFokok', () => {
       képzettségek: [{ id: 'harcmodor', elem: 'kardvívás', szint: 9 }, { id: 'harcmodor', elem: 'közelharc', szint: 2 }],
     } as unknown as Karakter;
     expect(getExtraFokok(def, karakter, data)).toHaveLength(5);
+  });  it('alap_max: csak az alap és a MAX fok választható (Támadó/Védő, md/065_02)', () => {
+    const def = { fokok: [{ fok: 3, TÉ: 3, VÉ: -6 }], skálázható: true, fokválasztás: 'alap_max' as const };
+    const data = { konstansok: { skálázható_taktika_max_fok: [{ szint: 6, max_fok: 4 }, { szint: 9, max_fok: 5 }] } } as unknown as GameData;
+    const k = (szint: number) => ({ fortélyok: [], fegyverek: [], képzettségek: [{ id: 'harcmodor', elem: 'kardvívás', szint }] }) as unknown as Karakter;
+    expect(getExtraFokok(def, k(9), data).map(f => [f.fok, f.TÉ, f.VÉ])).toEqual([[3, 3, -6], [5, 5, -10]]);
+    expect(getExtraFokok(def, k(2), data).map(f => f.fok)).toEqual([3]);
   });
 });

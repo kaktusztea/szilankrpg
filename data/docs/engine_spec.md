@@ -1238,7 +1238,7 @@ Taktika kombó logika (`kombó_mód` + `kombó_lista`):
 - `"whitelist"` + lista: CSAK ezekkel kombinálható (üres = semmivel)
 - `"blacklist"` + lista: mindennel KIVÉVE ezeket
 
-Fokozatos taktikák: `fokozatos: true` → `fokok[]` tömb (pl. Támadó fok:1..3, mindegyik más TÉ/VÉ)
+Fokozatos taktikák: `fokozatos: true` → `fokok[]` tömb (pl. Támadás erőből fok:1..3, mindegyik más TÉ/SP). `fokválasztás: "alap_max"` (Támadó, Védő): csak az első (alap, 3) és a MAX fok választható (§21.1b).
 
 Session state bővítés (types.ts Session interface):
 - `aktív_taktikák: { név: string, fok?: number }[]` (több kombó, fokozatos taktikáknál fok)
@@ -1248,7 +1248,7 @@ Session state bővítés (types.ts Session interface):
 Kalkuláció két rétege:
 1. **Taktika módosítók** - direkt numerikus: TÉ/VÉ/KÉ/SP módosítók a Harc fülön számolva
    (hasonlóan a fortélyMod_* context mezőkhöz, pl. `taktikaMod_TÉ`, `taktikaMod_VÉ`)
-   VÉ eltolás ökölszabály: `taktikaMods['VÉ']` clamp `[-limit, +limit]` ahol limit = `konstansok.taktika_vé_eltolás_limit` (10)
+   VÉ eltolás ökölszabály: `taktikaMods['VÉ']` clamp `[-limit, +limit]` ahol limit = `konstansok.taktika_vé_eltolás_limit` (12). A túllépő kombináció nem választható (`véTúllép`: picker-tiltás + invalidáció), a clamp csak biztonsági háló.
 2. **§16 feltételes fortély módosítók** - a calcFortelyMods `feltételTeljesül` callbackje (harc-computed.ts):
    string feltétel → aktívFeltételek Set keresés; strukturált feltétel → §24 kiértékelés
 
@@ -1284,14 +1284,14 @@ Egy körben aktív harci taktika(ák). Feltétel kulcs: `taktika:név`.
 | 1 támadás | TÉ:+3 (több-tám levonás nem érvényesül) | minden más | Roham, Ö.roham, Plusz tám, Teljes Véd, Fárasztás, (Lég)Lovas roham |
 | Érintő | TÉ:+3, sebzés:0 | Védő, Kezdeményező, 1 tám, Plusz tám | más |
 | Fárasztás | VÉ csökk: 3/kör (+fortély+fegyverelőny) | - | más |
-| Kezdeményező 📶 | KÉ:+1..+3, VÉ:-1..-3 (alap max 3) | Támadó, Érintő, Visszafogott, 1 tám | más |
+| Kezdeményező | KÉ:+3, VÉ:-3 (fix) | Támadó (VÉ ±12-ig), Érintő, Visszafogott, 1 tám | más |
 | Kiváró | KÉ:átengedett, TÉ:+3 (visszacsapás) | Támadó, Visszafogott, Tám.erőből, 1 tám, Tettetés | más |
 | Öngyilkos roham | TÉ:+5, VÉ:-10, SP:+7, VÉcsökk 2x | - | más (max 1x/küzdelem) |
 | Plusz támadás | +1 támadás, VÉ:-3 azonnal | Támadó, Érintő, Tám.erőből | más |
 | Roham | TÉ:+4, VÉ:-8, SP:+5, VÉcsökk 2x | - | más |
 | Támadás erőből 📶 | TÉ:-1..-3, SP:+1..+3 (alap max 3) | Kiváró, Plusz tám, 1 tám | más |
-| Támadó 📶 | TÉ:+1..+3, VÉ:-2..-6 (alap max 3) | Kezdeményező, Kiváró, Plusz tám, 1 tám | más |
-| Védő 📶 | VÉ:+1..+3, TÉ:-2..-6 (alap max 3) | Érintő, 1 tám | más |
+| Támadó 📶 | 3: TÉ:+3, VÉ:-6; MAX: TÉ:+X, VÉ:-2X | Kezdeményező, Kiváró, Plusz tám, 1 tám | más |
+| Védő 📶 | 3: VÉ:+3, TÉ:-6; MAX: VÉ:+X, TÉ:-2X | Érintő, 1 tám | más |
 | Teljes Védekezés | VÉ:+8, nem támad/varázsol, hátrál; saját VÉcsökk: 0; ellene fix 1+k20P (+Fárasztó bónusz) | - | más |
 | Visszafogott | TÉ:-10, Hátrány-2 sebzésdobás | Kezdeményező, Kiváró, 1 tám, Tettetés | más |
 | Tettetés | - (informatív) | Kiváró, Visszafogott, 1 tám | más |
@@ -1299,8 +1299,8 @@ Egy körben aktív harci taktika(ák). Feltétel kulcs: `taktika:név`.
 | (Lég)Lovas támadás galoppból | TÉ:+3, SP:+5 (szükséges: lovas_harc / léglovas_harc, §38) | 1 tám | más |
 
 note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A tábla ÁTTEKINTŐ, nem kanonikus: a számok és a kombó-listák forrása a `data/sources/taktikak.yaml` (eltérésnél az nyer); a táblában csak a mechanika-megjegyzések miatt marad.
-      "Választható" értékek (pl. Támadó TÉ:+1..+3) → a játékos az Aktív fülön megadja a fokozatot.
-      📶 Skálázható taktikák: Harcmodor szinttől függően a felső korlát nőhet (6.sz→max4, 9.sz→max5, 12.sz→max6).
+      "Választható" értékek (pl. Támadás erőből TÉ:-1..-3, Támadó 3 / MAX) → a játékos az Aktív fülön megadja a fokozatot.
+      📶 Skálázható taktikák (Támadó, Védő, Támadás erőből): a MAX Harcmodor szinttől függ (6.sz→4, 9.sz→5, 12.sz→6).
       A "Támadás erőből" fortély megszűnt - a skálázható rendszer váltja ki.
       Roham/Ö.roham: csak az első oda-vissza csapásra érvényes.
       Fárasztás: nem támadás, nem kombinálható mással.
@@ -1387,8 +1387,10 @@ Implementáció: `engine/taktika/taktika-megkotes.ts → taktikaTiltásOka / isT
 
 ### 21.1b Skálázható taktikák
 
-A `skálázható: true` flag-gel jelölt taktikáknál (Támadó, Védő, Kezdeményező, Támadás erőből) a felső fok korlát
-a karakter Harcmodor szintjétől függően nőhet.
+A `skálázható: true` flag-gel jelölt taktikáknál (Támadó, Védő, Támadás erőből) a felső fok korlát (MAX)
+a karakter Harcmodor szintjétől függően nőhet. `fokválasztás: "alap_max"` (Támadó, Védő): a kiterjesztett listából
+csak az első (alap, `fok: 3`) és az utolsó (MAX) fok marad (`getExtraFokok`). Elérhetetlen fokot (régi mentés,
+Harcmodor-szint változás) a `useTaktikaInvalidation` az alap fokra állít.
 
 Schema: `skálázható: true` + `konstansok.skálázható_taktika_max_fok[]`
 
@@ -1402,7 +1404,7 @@ skálázható_taktika_max_fok:
 
 Kalkuláció:
 ```
-alap_max_fok = def.fokok.length (yaml-ban definiált fokok: mindegyiknél 3)
+alap_max_fok = def.fokok utolsó foka (mindegyiknél 3)
 harcmodor_szint = a karakter legmagasabb Harcmodor szintje (bármely elem; a kézben lévő fegyvertől független)
 max_fok = MAX(alap_max_fok, legmagasabb küszöb ahol harcmodor_szint >= szint)
 ```
@@ -4379,8 +4381,8 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
   `alcél: felszerelés:fegyver`. A pajzs-komponens `fegyverfogás:fegyver_pajzs` → `felszerelés:pajzs`. Az alcél a
   rejtett bázis-szabály helyett az adatban nevezi meg a komponenst (§42.4). A `rules.json` `fegyver_TÉ` stb.
   azonosítói a fegyversor KIMENET-nevei, nem effekt-célok - érintetlenek.
-- **Forrás-specifikus korlát (B döntés, 2026-10-16)**: egyetlen ilyen van, a taktika VÉ-eltolás ±10
-  (`konstansok.taktika_vé_eltolás_limit`, md/065_02 ökölszabály). A taktika-forrás additív VÉ-összegét szorítja,
+- **Forrás-specifikus korlát (B döntés, 2026-10-16)**: egyetlen ilyen van, a taktika VÉ-eltolás ±12
+  (`konstansok.taktika_vé_eltolás_limit`, md/010_11 ökölszabály; túllépő kombináció nem választható). A taktika-forrás additív VÉ-összegét szorítja,
   NEM a végső VÉ-t - ezért nem `max_limit` effekt. A gyűjtőben nevesített taktika-ág kezeli (nincs általános
   `forrás_korlát` struktúra - YAGNI; második ilyen esetnél általánosítandó). A taktika-feltételes fortély-módosító
   a fortély-csoportba tartozik, a plafonon kívül.

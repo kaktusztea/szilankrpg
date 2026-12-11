@@ -94,26 +94,12 @@
   {
     "név": "Kezdeményező",
     "id": "kezdeményező",
-    "fokozatos": true,
-    "skálázható": true,
-    "fokok": [
-      {
-        "fok": 1,
-        "KÉ": 1,
-        "VÉ": -1
-      },
-      {
-        "fok": 2,
-        "KÉ": 2,
-        "VÉ": -2
-      },
-      {
-        "fok": 3,
-        "KÉ": 3,
-        "VÉ": -3
-      }
-    ],
-    "megjegyzés": "Skálázható. Harcmodor szinttel nő a max fok.",
+    "fokozatos": false,
+    "módosítók": {
+      "KÉ": 3,
+      "VÉ": -3
+    },
+    "megjegyzés": "VÉ büntetés az ellenfél 1. támadásával szemben mindenképp.",
     "kombó_mód": "whitelist",
     "kombó_lista": [
       "Támadó",
@@ -305,24 +291,15 @@
     "id": "támadó",
     "fokozatos": true,
     "skálázható": true,
+    "fokválasztás": "alap_max",
     "fokok": [
-      {
-        "fok": 1,
-        "TÉ": 1,
-        "VÉ": -2
-      },
-      {
-        "fok": 2,
-        "TÉ": 2,
-        "VÉ": -4
-      },
       {
         "fok": 3,
         "TÉ": 3,
         "VÉ": -6
       }
     ],
-    "megjegyzés": "Skálázható. Harcmodor szinttel nő a max fok.",
+    "megjegyzés": "3 vagy MAX (Harcmodor szint szerint).",
     "megkötések": [
       {
         "típus": "harci_helyzet",
@@ -346,24 +323,15 @@
     "id": "védő",
     "fokozatos": true,
     "skálázható": true,
+    "fokválasztás": "alap_max",
     "fokok": [
-      {
-        "fok": 1,
-        "VÉ": 1,
-        "TÉ": -2
-      },
-      {
-        "fok": 2,
-        "VÉ": 2,
-        "TÉ": -4
-      },
       {
         "fok": 3,
         "VÉ": 3,
         "TÉ": -6
       }
     ],
-    "megjegyzés": "Skálázható. Harcmodor szinttel nő a max fok.",
+    "megjegyzés": "3 vagy MAX (Harcmodor szint szerint).",
     "megkötések": [
       {
         "típus": "harci_helyzet",

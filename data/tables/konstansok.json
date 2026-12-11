@@ -953,7 +953,7 @@
     1
   ],
   "vé_csökkentés_bónusz_max": 3,
-  "taktika_vé_eltolás_limit": 10,
+  "taktika_vé_eltolás_limit": 12,
   "vé_csökkentés_alap": {
     "fegyverhátrány": 0,
     "fegyverazonosság": 1,

@@ -724,7 +724,7 @@ hm_aszimmetria_osztó: 2
 vé_csökkentés_gombok: [3, 2, 1]
 # md/081 "VÉ csökkentés bónusz": a harci helyzetek VÉ csökkentés bónuszainak összege legfeljebb ennyi.
 vé_csökkentés_bónusz_max: 3
-taktika_vé_eltolás_limit: 10
+taktika_vé_eltolás_limit: 12
 
 # Sikertelen támadás VÉ csökkentésének bázisértéke Fegyverviszony szerint
 # (harcszimulacio.spec.md §5.3 - a k20P a kódban adódik hozzá, nem itt).

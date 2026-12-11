@@ -63,7 +63,7 @@ function extrapoláltFok(perFok: Record<string, number>, fok: number): TaktikaFo
 }
 
 /** Get taktika fokok including fortély bővítés extra fokok and harcmodor-level scaling. */
-export function getExtraFokok(def: Pick<TaktikaEntry, 'fokok' | 'fortély_bővítés' | 'skálázható'>, karakter: Karakter, data?: GameData): TaktikaFokDef[] {
+export function getExtraFokok(def: Pick<TaktikaEntry, 'fokok' | 'fortély_bővítés' | 'skálázható' | 'fokválasztás'>, karakter: Karakter, data?: GameData): TaktikaFokDef[] {
   if (!def.fokok?.length) return [];
   const alapFokok = def.fokok;
   let fokok = [...alapFokok];
@@ -106,7 +106,14 @@ export function getExtraFokok(def: Pick<TaktikaEntry, 'fokok' | 'fortély_bőví
     }
   }
 
+  if (def.fokválasztás === 'alap_max' && fokok.length > 2) fokok = [fokok[0], fokok[fokok.length - 1]];
   return fokok;
+}
+
+/** The VÉ shift of one tactic at the given fok (fokozatos: fok interpolation, else `módosítók`). */
+export function taktikaVÉ(def: TaktikaEntry, fok: number | undefined): number {
+  if (def.fokozatos && def.fokok) return (fok != null ? interpolateFokDef(def.fokok, fok, !!def.fortély_bővítés || !!def.skálázható)?.VÉ : undefined) ?? 0;
+  return def.módosítók?.VÉ ?? 0;
 }
 
 /** Format fok modifier values as display string. */

@@ -27,7 +27,7 @@ export function TaktikaPickerPopup({ data, karakter, session, setSession, pushUn
     const def = taktikaDef(data, név);
     if (!def) return;
     pushUndo(`Taktika: ${név}`, [{ field: 'session', prev: session }]);
-    const entry: AktívTaktika = { név, fok: def.fokozatos ? 1 : undefined };
+    const entry: AktívTaktika = { név, fok: def.fokozatos ? def.fokok?.[0]?.fok ?? 1 : undefined };
     setSession(s => ({ ...s, aktív_taktikák: [...s.aktív_taktikák, entry] }));
   }
 

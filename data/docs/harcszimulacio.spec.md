@@ -448,13 +448,13 @@ VÉ_aktuális(védő) =
       MAX(0,  származtatott.VÉ
             + fogás_VÉ(védő)                          # pajzs / hárító, §3.12
             + helyzet_VÉ(védő)                         # pl. Takarásban +5
-            + taktika_VÉ(védő)                         # §7, CLAMP ±10
+            + taktika_VÉ(védő)                         # §7, CLAMP ±12
             - állapot.vé_csökkenés )
 ```
 
-⚠ A taktikák összesített `VÉ` eltolása **`±10`-re clampelt** (`taktika_vé_eltolás_limit`).
-Ez azt jelenti: `Öngyilkos roham` (VÉ-10) egyedül a limitet éri el; kombinációk nem tudnak
-ennél mélyebbre menni.
+⚠ A taktikák összesített `VÉ` eltolása legfeljebb **`±12`** (`taktika_vé_eltolás_limit`, md/010_11): a túllépő
+kombináció nem választható, a clamp csak biztonsági háló. Pl. `Támadó` MAX 6 (VÉ-12) egyedül a limitet éri el;
+`Kezdeményező` (VÉ-3) mellé Harcmodor 9+ szinten csak `Támadó 3` választható.
 
 ### 5.2 Fegyverhossz-viszony (páronkénti!)
 
@@ -637,7 +637,7 @@ Plusz megkötések (`megkötések[]`):
 - Ha bármely aktív helyzet `tiltja_taktikákat == true` (jelenleg: **Orvtámadás**) →
   **egyetlen** taktika sem választható
 
-Skálázható taktikák (`Támadó`, `Védő`, `Kezdeményező`, `Támadás erőből`) max foka:
+Skálázható taktikák (`Támadó`, `Védő`, `Támadás erőből`) max foka (`Támadó`, `Védő`: csak `3` vagy a max fok választható):
 
 ```
 max_fok = MAX(3, legmagasabb küszöb ahol harcmodor_szint >= küszöb)
@@ -788,14 +788,14 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 | **1 támadás** | TÉ +3 | Csak ha ≥2 támadás van. A `-3` több-tám levonást gyakorlatilag kioltja | ❌ Roham, Ö.roham, Plusz tám, Teljes Véd, Fárasztás, Tettetés |
 | **Érintő** | TÉ +3 | **Sebzés = 0** | ✅ Támadó, Védő, Kezdeményező, Kiváró, 1 tám, Plusz tám |
 | **Fárasztás** | - | Nincs támadódobás, nincs sebzés. `VÉ csökk = 3 (+1 fortély) (+1 fegyverelőny)` | ❌ minden más |
-| **Kezdeményező** 📶 | fok n: KÉ +n, VÉ −n | - | ✅ Támadó, Érintő, Visszafogott, 1 tám |
+| **Kezdeményező** | KÉ +3, VÉ −3 | - | ✅ Támadó, Érintő, Visszafogott, 1 tám |
 | **Kiváró** | TÉ +3 | Átengedett KÉ (utolsó helyre sorolódik). A TÉ+3 csak az **első visszatámadásra**, és csak ha nem kapott sebet. Több ellenfél ellen ❌ | ✅ Támadó, Érintő, Visszafogott, Tám.erőből, 1 tám, Tettetés |
 | **Öngyilkos roham** | TÉ +5, VÉ −10, SP +7 | Max 1×/küzdelem. Csak az 1. oda-vissza csapás. **VÉ csökk ×2 mindkét félnek.** Sebesülés TÉ büntetés nem érvényesül. Ostorharcban ❌. Ha betalál: VÉ büntetése megszűnik és a visszatámadó nem kap +7 SP-t | ❌ minden más |
 | **Plusz támadás** | - | `+1` támadás a körben, **azonnal `VÉ −3` csökkenés** | ✅ Támadó, Érintő, Tám.erőből |
 | **Roham** | TÉ +4, VÉ −8, SP +5 | Csak az 1. oda-vissza csapás. **VÉ csökk ×2 mindkét félnek.** Min 5–10 m nekifutás. Ostorharcban ❌. Ha betalál: VÉ büntetése megszűnik, visszatámadó nem kap +5 SP-t. A körön belüli további támadások normál értékkel | ❌ minden más |
 | **Támadás erőből** 📶 | fok n: TÉ −n, SP +n | - | ✅ Kiváró, Plusz tám, 1 tám |
-| **Támadó** 📶 | fok n: TÉ +n, VÉ −2n | Orvtámadás helyzetben ❌ | ✅ Kezdeményező, Kiváró, Érintő, Plusz tám, 1 tám |
-| **Védő** 📶 | fok n: VÉ +n, TÉ −2n | Meglepetés/Orvtámadás helyzetben ❌ | ✅ Érintő, 1 tám |
+| **Támadó** 📶 | fok 3 vagy MAX (n): TÉ +n, VÉ −2n | Orvtámadás helyzetben ❌ | ✅ Kezdeményező, Kiváró, Érintő, Plusz tám, 1 tám |
+| **Védő** 📶 | fok 3 vagy MAX (n): VÉ +n, TÉ −2n | Meglepetés/Orvtámadás helyzetben ❌ | ✅ Érintő, 1 tám |
 | **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál. **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P` (a Fárasztó taktika bónuszuk megmarad) - lásd §13.9 az értelmezésről. Ha nem tud hátrálni, a KM `VÉ+3`-ig csökkentheti | ❌ minden más |
 | **Visszafogott** | TÉ −10 | `Hátrány-2` a Sebzésdobásra | ✅ Kezdeményező, Kiváró, 1 tám, Tettetés |
 | **Tettetés** | - | Informatív. Találatnál dönthet úgy, hogy nem sebez, csak VÉ csökkentést okoz | ✅ Kiváró, Visszafogott |
@@ -805,7 +805,7 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 Távharci taktikák (a közelharci szimulációban nem használatosak):
 `Kitartott célzás` CÉ+3 · `Lövéskitérés` (Akrobatika próba) · `Páros kétkezes hajítás` (2 dobás Hátrány-1)
 
-⚠ **Taktika VÉ clamp**: az összes aktív taktika `VÉ` módosítójának összege `CLAMP(±10)`.
+⚠ **Taktika VÉ clamp**: az összes aktív taktika `VÉ` módosítójának összege legfeljebb `±12` (túllépő kombináció nem választható; `CLAMP(±12)` biztonsági háló).
 
 ---
 
