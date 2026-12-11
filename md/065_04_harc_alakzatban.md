@@ -277,7 +277,7 @@ Az Alakzat számára kizárólag az alábbi taktikák engedélyezettek és azok 
 
 ```
 TÉ:+3 / VÉ:-6: Támadó taktika (fix)
-VÉ:+4 / TÉ:-8: Védő taktika (fix)
+VÉ:+5 / TÉ:-10: Védő taktika (fix)
 TÉ:+4 / VÉ:-8: Roham taktika
 
 +1 VÉ extra csökkentés: Fárasztó taktika

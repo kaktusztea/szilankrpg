@@ -22,7 +22,7 @@ Természetesen ez a másik karakter oldalán is igaz, így szélsőséges esetbe
 
 ## 🔆 Ökölszabály: Védő Érték eltolás
 
-**Védő Értékedet** legfeljebb `-10/+10` értékkel tolhatod el (taktikák kombinálása esetén is).
+**Védő Értékedet** legfeljebb `-12/+12` értékkel tolhatod el (taktikák kombinálása esetén is). Az ezt túllépő taktika-kombináció nem választható.
 
 ## 🔆 Ökölszabály: Előny/Hátrány korlátok
 
