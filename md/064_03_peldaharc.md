@@ -203,8 +203,8 @@ Meglepetés (csak az 1. támadásra)
 Tetves a gyors siker reményében [Támadó taktikát](065_02_harci_taktikak.md#támadó-taktika) jelent be a kör elején (Meglepetésnél ez megengedett):
 
 ```
-Támadó taktika 2.fok
-  TÉ: +2, VÉ: -4
+Támadó taktika 3.fok
+  TÉ: +3, VÉ: -6
 ```
 
 ### ⚜️ Kezdeményezés
@@ -223,10 +223,10 @@ Tetves a láncing ellen szúrással próbálkozik. A szúrás a Rövid kard **m�
 ```
 TÉ = 31 - 1 (szúrás: fegyver TÉ 3)
    - 3 (több támadás)
-   + 2 (Támadó taktika)      = 29
+   + 3 (Támadó taktika)      = 30
 
-TÉ dobás (Előny+1): 17
-29 + 17 = 46  vs  Gustav VÉ: 47
+TÉ dobás (Előny+1): 15
+30 + 15 = 45  vs  Gustav VÉ: 47
   → nem talált
 ```
 
@@ -235,7 +235,7 @@ Nem talált, de a lovag `VÉ`-jét csökkenti:
 ```
 VÉ csökkentés
   1 (Fegyverazonosság)
-+ 0 (k20P: 17 páratlan)
++ 0 (k20P: 15 páratlan)
 + 2 (Meglepetés bónusz)
 = 3
 
@@ -244,15 +244,15 @@ Gustav VÉ: 47 → 44
 
 ### ⚜️ Gustav támadása
 
-Tetves `VÉ`-je a Támadó taktika miatt `48 - 4 = 44`.
+Tetves `VÉ`-je a Támadó taktika miatt `48 - 6 = 42`.
 
 ```
 TÉ dobás: 10
-30 + 10 = 40  vs  44
+30 + 10 = 40  vs  42
   → nem talált
 
 VÉ csökkentés: 1 + 2 (k20P: 10) = 3
-Tetves VÉ: 44 → 41
+Tetves VÉ: 42 → 39
 ```
 
 ### ⚜️ Tetves `2.` támadása: vágás
@@ -260,14 +260,14 @@ Tetves VÉ: 44 → 41
 Most már az elsődleges sebzésjellegével, vágással támad. A Meglepetés elmúlt: a lovag már számít a csapásra, így erre a támadásra nem jár Előny.
 
 ```
-TÉ = 31 - 3 + 2 = 30
+TÉ = 31 - 3 + 3 = 31
 
 TÉ dobás: 15
-30 + 15 = 45  vs  Gustav VÉ: 44
+31 + 15 = 46  vs  Gustav VÉ: 44
   → TALÁLT
 ```
 
-A `15`-ös dobás nem éri el a `16`-ot, így a Sebzésdobásra nem jár Előny. A túldobás (`1`) kevés a [Többszörös találathoz](064_02_04_talalat.md#többszörös-találat).
+A `15`-ös dobás nem éri el a `16`-ot, így a Sebzésdobásra nem jár Előny. A túldobás (`2`) kevés a [Többszörös találathoz](064_02_04_talalat.md#többszörös-találat).
 
 ```
 Sebzés
@@ -299,7 +299,7 @@ Gustav: -6 ÉP, -3 VÉ
 ```
 Lord Gustav           Tetves
 ÉP: 34 / 40  (S1)     ÉP: 32 / 32
-VÉ: 41                VÉ: 41 (taktikával)
+VÉ: 41                VÉ: 39 (taktikával)
 ```
 
 <br />
@@ -308,7 +308,7 @@ VÉ: 41                VÉ: 41 (taktikával)
 
 ## 2. kör: a lovag visszavág
 
-Gustav már készen áll. Tetves továbbra is `Támadó taktika 2.fok`.
+Gustav már készen áll. Tetves továbbra is `Támadó taktika 3.fok`.
 
 ### ⚜️ Kezdeményezés
 
@@ -321,7 +321,7 @@ Tetves: 11 + k20 (7)           = 18
 
 ```
 TÉ dobás: 6
-30 + 6 = 36  vs  Gustav VÉ: 41
+31 + 6 = 37  vs  Gustav VÉ: 41
   → nem talált
 
 VÉ csökkentés: 1 + 1 (k20P: 6) = 2
@@ -332,7 +332,7 @@ Gustav VÉ: 41 → 39
 
 ```
 TÉ dobás: 13
-30 + 13 = 43  vs  Tetves VÉ: 41
+30 + 13 = 43  vs  Tetves VÉ: 39
   → TALÁLT
 ```
 
@@ -364,10 +364,10 @@ Tetves `S2` kategóriába került: `TÉ:-1`.
 ### ⚜️ Tetves `2.` támadása
 
 ```
-TÉ = 30 - 1 (S2) = 29
+TÉ = 31 - 1 (S2) = 30
 
 TÉ dobás: 8
-29 + 8 = 37  vs  Gustav VÉ: 39
+30 + 8 = 38  vs  Gustav VÉ: 39
   → nem talált
 
 VÉ csökkentés: 1 + 1 (k20P: 8) = 2
@@ -377,7 +377,7 @@ Gustav VÉ: 39 → 37
 ```
 Lord Gustav           Tetves
 ÉP: 34 / 40  (S1)     ÉP: 18 / 32  (S2)
-VÉ: 37                VÉ: 38 (taktikával)
+VÉ: 37                VÉ: 36 (taktikával)
 ```
 
 <br />
@@ -410,10 +410,10 @@ Szúrással támad. Ennél a manővernél a Végrehajtás egy sima támadás, �
 
 ```
 TÉ = 31 - 1 (szúrás) - 3 (több támadás)
-   + 2 (Támadó taktika) - 1 (S2)     = 28
+   + 3 (Támadó taktika) - 1 (S2)     = 29
 
 TÉ dobás: 12
-28 + 12 = 40  vs  Gustav VÉ: 37
+29 + 12 = 41  vs  Gustav VÉ: 37
   → Végrehajtás sikeres
 ```
 
@@ -478,23 +478,23 @@ A penge a lovag lábszárába mélyed. Gustav összesen `25 ÉP`-t vesztett, ezz
 ```
 TÉ = 30 - 3 (S3) = 27
 
-TÉ dobás: 9
-27 + 9 = 36  vs  Tetves VÉ: 38
+TÉ dobás: 7
+27 + 7 = 34  vs  Tetves VÉ: 36
   → nem talált
 
-VÉ csökkentés: 1 + 0 (k20P: 9) = 1
-Tetves VÉ: 38 → 37
+VÉ csökkentés: 1 + 0 (k20P: 7) = 1
+Tetves VÉ: 36 → 35
 ```
 
 ### ⚜️ Tetves `2.` támadása
 
 ```
 TÉ dobás: 16
-29 + 16 = 45  vs  Gustav VÉ: 34
-  → TALÁLT, túldobás: 11
+30 + 16 = 46  vs  Gustav VÉ: 34
+  → TALÁLT, túldobás: 12
 ```
 
-A `16`-os dobás `Előny+1`-et ad a Sebzésdobásra, a `11` túldobás pedig `+6 SP`-t (`+5`-nél és `+10`-nél `+3 / +3`).
+A `16`-os dobás `Előny+1`-et ad a Sebzésdobásra, a `12` túldobás pedig `+6 SP`-t (`+5`-nél és `+10`-nél `+3 / +3`).
 
 ```
 Sebzés (Előny+1)
@@ -545,8 +545,8 @@ A `11`-es alap mellett a `k10` legkisebb dobása (`1`) is eléri a `12`-t, így 
 ```
 Lord Gustav           Tetves
 ÉP: 7 / 40  (S4)      ÉP: 18 / 32  (S2)
-VÉ: 31                VÉ: 37 (taktikával)
-TÉ: 24                TÉ: 29 (vágás)
+VÉ: 31                VÉ: 35 (taktikával)
+TÉ: 24                TÉ: 30 (vágás)
 ```
 
 <br />
@@ -557,7 +557,7 @@ TÉ: 24                TÉ: 29 (vágás)
 
 Gustav vérzik, a `VÉ`-je is alaposan leapadt. Nincs mit veszítenie: kitart a kardja mellett, és a lehető legnagyobb Támadó taktikát választja (Kardvívás `6.szint` felett a maximum `+4`). Ha meg kell halnia, haljon lovagként!
 
-Tetves látja, hogy a prédája roskadozik. Ő is emeli a tétet, hogy gyorsan végezzen és eltűnhessen az éjszakában.
+Tetves látja, hogy prédája roskadozik. Kitart a Támadó taktika mellett, hogy gyorsan végezzen és eltűnhessen az éjszakában.
 
 ```
 Gustav: Támadó taktika 4.fok

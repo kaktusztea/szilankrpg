@@ -34,18 +34,18 @@ Alább összesen `5` ilyen különálló harcmodor képzettség általános leí
 
 #### 🌟 `6.szint`
 
-[Skálázható Harci taktikák](../../065_02_harci_taktikak.md): Támadó, Védő, Kezdeményező, Támadás erőből
+[Harci taktikák](../../065_02_harci_taktikak.md#-harcmodor-szint-max): Támadó, Védő, Támadás erőből
 
 ```
-Skálázható Harci taktikák
-+4: Maximális felső korlátjuk ennyire nő
+Támadó, Védő, Támadás erőből taktika
+MAX: +4
 ```
 
 #### 🌟 `9.szint`
 
 ```
-Skálázható Harci taktikák
-+5: Maximális felső korlátjuk ennyire nő
+Támadó, Védő, Támadás erőből taktika
+MAX: +5
 ```
 
 Ha kezedbe veszel egy fegyvert, meg tudod mondani, mekkora az [Ideája](../../068_01_02_fegyver_idea.md). Ha leplezetlen mágia van benne azt is érzékeled.
@@ -53,8 +53,8 @@ Ha kezedbe veszel egy fegyvert, meg tudod mondani, mekkora az [Ideája](../../06
 #### 🌟 `12.szint`
 
 ```
-Skálázható Harci taktikák
-+6: Maximális felső korlátjuk ennyire nő
+Támadó, Védő, Támadás erőből taktika
+MAX: +6
 ```
 
 - Bármilyen fegyvert veszel a kezedbe, annak Sebzése mágikus lesz.
