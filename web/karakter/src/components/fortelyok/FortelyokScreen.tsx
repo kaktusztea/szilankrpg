@@ -1,7 +1,7 @@
 import { SzinKor } from '../common/SzinKor';
 import { useState, useEffect, useMemo } from 'react';
 import type { FortelyokScreenProps, DeleteTarget } from './types';
-import { buildDefsByGroup, displayName, getFortelyokForCsoport, calcSzabadFelvettKp } from './helpers';
+import { buildDefsByGroup, displayName, getFortelyokForCsoport, calcSzabadFelvettKp, ingyenesKeretFigyelmeztetés } from './helpers';
 import { FortelyCsoport } from './FortelyCsoport';
 import { FokPickerPopup, MultiPicker, SzabadTypePickerPopup, EgyediFortelyPopup } from './FortelyPopups';
 import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
@@ -104,6 +104,7 @@ export function FortelyokScreen({ data, gameMode, fortélyok, setFortélyok, kar
           data={data}
           picker={szabadTypePicker}
           felvettKp={calcSzabadFelvettKp(szabadTypePicker.id, fortélyok, data.fortelySummaries, tsz)}
+          figyelmeztetés={ingyenesKeretFigyelmeztetés(szabadTypePicker.id, fortélyok, data.fortelySummaries, tsz)}
           onFelvett={() => confirmSzabad(false)}
           onKiérdemelt={() => confirmSzabad(true)}
           onCancel={() => setSzabadTypePicker(null)}

@@ -48,6 +48,20 @@ export function calcSzabadFelvettKp(
   return nonKierdemelt < tsz ? 0 : kpPerFok;
 }
 
+/** Warning for adding one more non-kiérdemelt Kultúrkör / Helyismeret (ingyenes_perszint) over its free quota, else undefined. */
+export function ingyenesKeretFigyelmeztetés(
+  id: string,
+  fortélyok: Fortely[],
+  fortelySummaries: FortelySummary[],
+  tsz: number
+): string | undefined {
+  const def = fortélyDef({ fortelySummaries }, id);
+  if (!def || def.ingyenes_perszint <= 0) return undefined;
+  const keret = ingyenesFortélyDb(def, tsz);
+  const db = fortélyok.filter(f => f.id === id && !f.kiérdemelt).length;
+  return db >= keret ? `Elfogyott az ingyenes keret (${keret} db). Efölött csak ⭐ Kiérdemeltként (KM adja) vehető fel, KP-ból nem.` : undefined;
+}
+
 export function calcNyelvPontKeret(nyelvtanulásSzint: number, np: KonstansokRaw['nyelv_pont']): number {
   return Math.max(0, (nyelvtanulásSzint - np.alapozó_szintek) * np.pont_perszint);
 }

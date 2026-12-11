@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { checkKövetelmények } from '../../engine/keret/fortely-kovetelmeny';
-import type { FortelyFokSummary } from '../../engine/data-loader';
+import type { FortelyFokSummary, FortelySummary } from '../../engine/data-loader';
+import { ingyenesKeretFigyelmeztetés } from './helpers';
 
 // Minimál fok-def gyártó a követelmények teszteléséhez.
 function fok(követelmények: FortelyFokSummary['követelmények']): FortelyFokSummary {
@@ -39,5 +40,20 @@ describe('checkKövetelmények', () => {
     const sértés = checkKövetelmények(def, [], [{ id: 'analfabéta', fok: 1, elem: ''}], data);
     expect(sértés).toHaveLength(1);
     expect(sértés[0]).toContain('Analfabéta');
+  });
+});
+
+describe('ingyenesKeretFigyelmeztetés', () => {
+  const summaries = [
+    { id: 'kultúrkör', ingyenes_perszint: 2 },
+    { id: 'hátas', ingyenes_perszint: 0 },
+  ] as unknown as FortelySummary[];
+  const kk = (elem: string, kiérdemelt = false) => ({ id: 'kultúrkör', elem, fok: 1, ...(kiérdemelt ? { kiérdemelt } : {}) });
+
+  it('warns only when the next non-kiérdemelt one would be over floor((TSz+1)/2)', () => {
+    // TSz 3 → 2 free; the kiérdemelt one does not count
+    expect(ingyenesKeretFigyelmeztetés('kultúrkör', [kk('a'), kk('b', true)], summaries, 3)).toBeUndefined();
+    expect(ingyenesKeretFigyelmeztetés('kultúrkör', [kk('a'), kk('b')], summaries, 3)).toMatch(/2 db/);
+    expect(ingyenesKeretFigyelmeztetés('hátas', [], summaries, 3)).toBeUndefined();
   });
 });

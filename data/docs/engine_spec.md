@@ -153,7 +153,8 @@ validate:
   maradék_kp ≥ 0
   primer_költés ≤ primer_limit                               // primer költés nem lépi túl
 
-note: Primer képzettség matching: exact név VAGY prefix match ("Tradíció: ..." → primer, mert "Tradíció" primer).
+note: Primer képzettség: a képzettség `id`-je szerint (kepzettsegek.json `primer` flag; a harcmodor és a távolsági harcmodor mindig primer),
+      az `elem` (pl. Tradíció altípusa) nem számít.
 
 UI kijelzés (KP sáv, szerkesztő módban):
   Bal fél:  "Maradt KP: {maradék_kp}"           // piros háttér ha < 0
@@ -3030,7 +3031,7 @@ Fortély yaml séma (data/schemas/fortely.yaml) - releváns generált mezők a f
     a `leírás` a `kiterjesztesek.json` entry-be kerül (l. §37.7).
 
   kiérdemelhető: boolean - ha true, a felvételi wizard-ban választható a "⭐ Kiérdemelt" opció
-    true: szabad (mind), kiemelt (mind), misztikus: Mentálfonál
+    true: szabad (mind), kiemelt (kivéve: Analfabéta, Apró / Nagy méretű lény - csak karakteralkotáskor), misztikus: Mentálfonál
     false: harci, távharc, általános, érzékek, misztikus (többi)
 
   md_fájl: string - relatív path az md/ könyvtáron belül (pl. "fortelyok.harci/mesterfegyver.md")

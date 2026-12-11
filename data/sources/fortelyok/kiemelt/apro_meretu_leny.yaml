@@ -7,7 +7,7 @@ névkomment: ""
 maxfok: 1
 session_toggle: false
 emlékeztető: true
-kiérdemelhető: true
+kiérdemelhető: false
 többszörösség:
   spec_típus: ""
   spec_lista: []
@@ -29,7 +29,7 @@ fokok:
     követelménytext: []
     követelmények: ""
     hatástext:
-      - text: "Csak 1. TSz-en vehető fel, kötelező az érintett fajoknak."
+      - text: "Csak 3. TSz-en (karakteralkotáskor) vehető fel, kötelező az érintett fajoknak."
       - text: "+18 KP bónusz."
       - text: "ÉP Alap: -20, Edzettség szorzó: x2. Képlet: ÉP = 8 + (Edzettség x 2)."
     módosítók: ""

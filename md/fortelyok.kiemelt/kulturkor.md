@@ -9,6 +9,8 @@
 
 Karaktered már `1.` Tapasztalati Szinten és onnan kezdve minden `2.` Tapasztalati Szinten kap "ingyen" egy általad választott és KM által jóváhagyott Kultúrkör fortélyt. Tehát `1, 3, 5, 7, stb` TSz alkalmával.
 
+Ennél többet csak a KM adhat (Kiérdemelt), `KP`-ból nem vehető.
+
 ⚡ Példa: "Kultúrkör: Tor0n"; "Kultúrkör: Py4rron"
 
 Kalandozásai során a karakter számos helyre elvetődik. Ha ott rászán időt a helyi kultúra tanulmányozására, akkor már ott is képes lesz Kultúrkör-függő képzettségeit maximális hatékonysággal kiaknázni, büntetés nélküli próbákat dobni rá. Ez minden - kultúrköri ismeretet igénylő - képzettségre igaz.

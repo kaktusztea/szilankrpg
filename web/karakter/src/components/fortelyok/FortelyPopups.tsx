@@ -51,10 +51,11 @@ export function MultiPicker({ def, fortélyok, data, onSelect, onCancel }: {
 }
 
 // --- Szabad type picker (Felvett / Kiérdemelt) ---
-export function SzabadTypePickerPopup({ picker, felvettKp, data, onFelvett, onKiérdemelt, onCancel }: {
+export function SzabadTypePickerPopup({ picker, felvettKp, figyelmeztetés, data, onFelvett, onKiérdemelt, onCancel }: {
   picker: SzabadTypePicker;
   data: GameData;
   felvettKp: number;
+  figyelmeztetés?: string;
   onFelvett: () => void;
   onKiérdemelt: () => void;
   onCancel: () => void;
@@ -63,6 +64,7 @@ export function SzabadTypePickerPopup({ picker, felvettKp, data, onFelvett, onKi
   return (
     <PopupOverlay onClose={onCancel} className="kep-prompt kep-prompt-align-center kep-prompt-gap-12">
       <label className="kep-prompt-label-bold">{label}</label>
+      {figyelmeztetés && <div className="info-panel info-panel-error">⚠ {figyelmeztetés}</div>}
       <div className="kep-prompt-flex-btns">
         <button className="he-field-btn kep-prompt-btn-lg" onClick={onFelvett}>Felvett ({felvettKp} KP)</button>
         <button className="he-field-btn kep-prompt-btn-lg" onClick={onKiérdemelt}>⭐ Kiérdemelt</button>
