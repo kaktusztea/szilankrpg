@@ -436,7 +436,7 @@ export function calcManőverPont(karakter: Karakter, data: GameData): number {
   const { tsz } = karakter;
   const harcmodorNevek = [...new Set(Object.values(data.konstansok.fegyver_kategória_harcmodor) as string[])];
   const összeg = harcmodorÖsszeg(karakter, harcmodorNevek);
-  return evalRule(data.rules, 'manőver_pont', { harcmodor_összeg: összeg, tsz });
+  return evalRule(data.rules, 'manőver_pont', { harcmodor_összeg: összeg, tsz }, data.konstansok);
 }
 
 export function getBelharcFok(karakter: Karakter): number {

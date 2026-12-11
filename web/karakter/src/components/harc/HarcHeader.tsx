@@ -13,7 +13,7 @@ interface HarcHeaderProps {
   páncélLefedettség: number;
   manöverPont: number;
   manőverAlap: number;
-  /** MA bontáshoz: HM összeg (TÉ+VÉ) - MA = ceil(HM / 10). */
+  /** MA bontáshoz: HM összeg (TÉ+VÉ) - MA = ceil(HM / manőver.alap_hm_osztó). */
   hm: number;
   maxVéCsökk: number;
   session: Session;
@@ -86,7 +86,7 @@ export function HarcHeader({
           return (
             <div className="te-history" style={{ gridTemplateColumns: `auto repeat(${téDobások.length}, auto)` }}>
               <span className="te-history-fej" style={hely(1, 1)}>TÉ</span>
-              {téDobások.map((d, i) => <span key={`te${i}`} style={hely(i + 2, 1)} className={`te-history-te te-history-oszlop-${téKor(i)}`}>{d.té}</span>)}
+              {téDobások.map((d, i) => <span key={`te${i}`} style={hely(i + 2, 1)} className={`te-history-te te-history-oszlop-${téKor(i)}`}>{d.té ?? '-'}</span>)}
               {vanSP && <>
                 <span className="te-history-fej" style={hely(1, spSor)}>SP</span>
                 {téDobások.map((d, i) => <span key={`sp${i}`} style={hely(i + 2, spSor)} className={`te-history-oszlop-${téKor(i)}`}>{d.sp ?? '-'}</span>)}
@@ -183,7 +183,7 @@ export function HarcHeader({
           <div className="ma-info-popup">
             <div className="ke-dobas-header">Manőver Alap</div>
             <div className="ma-info-formula">
-              <span className="ma-info-result">{manőverAlap}</span> = (HM / 10) ↑
+              <span className="ma-info-result">{manőverAlap}</span> = (HM / {konstansok.manőver.alap_hm_osztó}) ↑
             </div>
             <div className="ma-info-row">
               <span className="ma-info-label">HM (TÉ+VÉ) =</span>

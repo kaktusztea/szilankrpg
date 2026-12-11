@@ -129,7 +129,8 @@ export interface Session {
 
 /** Egy Támadó dobás naplóbejegyzés: TÉ eredmény + opcionális Sebzés (SP) és/vagy VÉ csökkentés eredmény. */
 export interface TéDobás {
-  té: number;
+  /** Hiányzik, ha nem volt támadó dobás (pl. sikertelen manőver V dobás nélkül). */
+  té?: number;
   sp?: number;
   veCsökkentés?: number;
 }

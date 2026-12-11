@@ -3,7 +3,7 @@ import { véVáltozás, véRegeneráció, túldobásSP, aktuálisSFÉ, sebTípus
 import { DEFAULT_SESSION } from '../types';
 import { applySebFpCserével, buildRubrikák } from './ep-logic';
 
-const k = { fegyverviszony_küszöb: 2, túldobás_lépcső: 5, túldobás_SP: 3, győzelmi_vé: 3,
+const k = { fegyverviszony_küszöb: 2, túldobás_lépcső: 5, túldobás_SP: 3, győzelmi_vé_visszanyerés: 3,
   s4_próba: { képzettség: 'fájdalomtűrés', tulajdonság: 'edzettség', nehézség: 12, kudarc_státusz: 'eszmélet (3)' },
   haldoklás_próba: { tulajdonság: 'edzettség', nehézség: 4 } };
 

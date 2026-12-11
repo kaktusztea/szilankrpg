@@ -12,7 +12,7 @@ nyelv_fok_nevek:
   1: "Alap"
   2: "Udvari"
 
-pinned_taktikák:
+rögzített_taktikák:
   - "Támadó"
   - "Védő"
   - "Kezdeményező"
@@ -98,36 +98,11 @@ fortély_csoport_sorrend:
     label: "Misztikus"
 
 # ============================================================
-# Fortély követelmény és módosító célok (string alapú)
+# Fortély feltétel prefixek (string alapú)
 # ============================================================
-
-# Követelmény típusok (fortélyoknál)
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
-fortély_követelmény_típusok:
-  - képzettség             # képzettség szint ≥ érték (név lista → VAGY; harcmodorok is)
-  - fortély                # felvett fortély fok ≥ érték (többszörösnél bármely példány)
-  - tiltó_fortély          # a megnevezett fortély megléte KIZÁRÓ ok
-  - min_fegyverméret       # harci-helyzet-kötött min fegyverhossz - WARNING, nem felvételi gate
-  - max_össz_fegyverméret  # forgatott fegyverek össz fegyverhossza ≤ érték (session-toggle tiltás)
-  - max_effektív_mgt       # Erő-korrigált páncél MGT ≤ érték (session-toggle tiltás)
-  - páncél_hajlékonyság    # nem_fém / nem_merev (session-toggle tiltás)
-
-# Módosító célok (fortély hatásoknál, egészség levonásoknál, stb.)
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
-módosító_célok:
-  - KÉ
-  - TÉ
-  - VÉ
-  - CÉ
-  - SP
-  - SFÉ
-  - harckeret
-  - manőver              # "manőver:<id>" formátum (a manoverek.yaml id-je), pl. "manőver:kibontakozás"
-  - MGT_TÉ_büntetés      # merevvért TÉ büntetés csökkentése
 
 # Feltétel prefixek (módosítók feltétel mezőjében)
 # "" = mindig aktív. Egyébként "prefix:érték" formátum.
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 feltétel_prefixek:
   - "harci_helyzet"       # pl. "harci_helyzet:meglepetés", "harci_helyzet:hátulról_támadás"
   - "taktika"             # pl. "taktika:fárasztás", "taktika:visszafogott"
@@ -178,6 +153,11 @@ harcérték_alap:
   VÉ: 30
   CÉ: -15
 
+# ÉP = alap + Edzettség × edzettség_szorzó (md/061_01)
+ép: { alap: 28, edzettség_szorzó: 4 }
+# Sebesülés-kategória felső határa az ÉP arányában (S1_max = ÉP × S1 ...)
+sebesülés_küszöb_arány: { S1: 0.25, S2: 0.5, S3: 0.75 }
+
 több_támadás_TÉ_levonás: -3
 
 # ============================================================
@@ -187,6 +167,8 @@ több_támadás_TÉ_levonás: -3
 manőver:
   max_mp_támadó: 4
   max_mp_védő: 2
+  alap_hm_osztó: 10                # manőver_alap (MA) = ceil((HM_TÉ + HM_VÉ) / alap_hm_osztó)
+  pont_szorzó: 2                   # manőver_pont (MP) = ceil(harcmodor_összeg / tsz) × pont_szorzó
   belharc_fok_szorzó: 2
   végrehajtás_TÉ_standard: 5       # a Végrehajtás fázis TÉ-módosítójának default-ja (manoverek.yaml végrehajtás_té_módosító hiányában)
   végrehajtás_kocka: 20            # Végrehajtás = támadó dobás (k20), md/066_04
@@ -345,6 +327,9 @@ páncél_védett_terület:      # százalékban
 #   - Képlet: csatolt_mgt = csatolt_db × tag_mgt_per_db (végeredmény felkerekítve)
 #   - A rules.json páncél_MGT szabály tartalmazza a feltételes lookup-ot
 
+# Csatolt elem (végtag / sisak) ára = torzó ára / páncél_csatolt_tag_ár_osztó (rules.json páncél_ár)
+páncél_csatolt_tag_ár_osztó: 5
+
 páncél_csatolt_tag_mgt:
   hajlékonyvért_nem_fém:
     pocsék: 1
@@ -368,7 +353,7 @@ páncél_méret_illeszkedés:
     mgt: 6
 
 # Általános alapanyag ár-szorzó (fém-minőség tengely), páncél + fegyver közös.
-# Olvassa: rules.json `páncél_alapanyag_ár` (reaktív) + a fegyvergenerátor (fegyver `ár` mező).
+# Olvassa: rules.json `páncél_alapanyag_ár_szorzó` (reaktív) + a fegyvergenerátor (fegyver `ár` mező).
 # Páncél md/069_06_pancel_ara.md, fegyver md/068_01_05_fegyverek_ara.md. A "fa" és "kő" csak
 # fegyvernél fordul elő (nyél/primitív anyag), páncélnál nem. Lunír: nem vásárolható (∞), referencia 100000.
 alapanyag_ár_szorzó:
@@ -399,13 +384,11 @@ páncél_fémalapanyagok:
     sfé_bónusz: "10-20"
     mgt: -6
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 páncél_ár_szorzó_kidolgozottság:
   pocsék: 0.5
   átlagos: 1
   mestermunka: 100
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 # Általános Idea ár-szorzó (páncél + fegyver közös). A páncélnál a struktúra korlátozza az elérhető
 # Idea-tartományt, így a -5 / +5 végek ott nem látszanak; a fegyver md/068_01_05 ezeket is használja.
 ár_szorzó_idea:
@@ -454,9 +437,9 @@ fegyver_ár_szorzó_hossz:
 #               ezért az osztály-szorzó 1 (nincs kivétel: a fa-bot alapanyaga definíció szerint fa)
 #   fém-hegyű : fanyelű nyél ÉS fejdarab >= 1  (olcsó fanyél + fém hegy, pl. lándzsa/alabárd)
 #   fém       : nem fanyelű nyél              (végig fém, pl. kard/buzogány) - kalibrációs 1x
-# ár_alap = ár_osztály × fejdarab_rész × fegyver_ár_szorzó_hossz, ahol fejdarab_rész = 1 a fa-osztálynál
+# ár_alap = fegyver_ár_szorzó_osztály × fejdarab_rész × fegyver_ár_szorzó_hossz, ahol fejdarab_rész = 1 a fa-osztálynál
 #   (egy fadarab, nincs fém fej), különben a fejdarab-szám (az alabárd 2 feje duplán számít).
-fegyver_ár_osztály:
+fegyver_ár_szorzó_osztály:
   fa: 1
   fém-hegyű: 0.2
   fém: 1
@@ -556,7 +539,7 @@ kétkezes_harc_bónuszok:
     mindkét_fegyver_értékei: true
     mf: "mindkettő"
 
-kétkezes_harc_fegyverlevonás_osztó: 2
+kétkezes_harc_harckeret_levonás_osztó: 2
 
 # ============================================================
 # Merevvértviselet fortély bónuszai
@@ -646,35 +629,9 @@ próba:
     max: 5                          # max helyettesített szint
 
 # ============================================================
-
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
-aura_bónusz:
-  - nehézség: 9
-    bónusz: 1
-  - nehézség: 12
-    bónusz: 3
-  - nehézség: 15
-    bónusz: 5
-  - nehézség: 18
-    bónusz: 7
-  - nehézség: 21
-    bónusz: 9
-  - nehézség: 24
-    bónusz: 11
-  - nehézség: 27
-    bónusz: 13
-  - nehézség: 30
-    bónusz: 15
-
-# ============================================================
 # Csoportok
 # ============================================================
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
-háttér_csoportok: [faj, leíró, karma]
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
-fortély_csoportok: [általános, érzékek, harci, kiemelt, mágia.metódusok, misztikus, szabad, távharc]
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
 képzettség_csoportok: [harci, fizikai, világi, alvilági, művészeti, tudományos, faj misztériumok, misztikus, mágikus szférák és arkánumaik, papi mágia]
 
 # ============================================================
@@ -771,7 +728,7 @@ harc_feloldás:
   túldobás_lépcső: 5
   túldobás_SP: 3
   # md/064_02_09 "Győzelmi szabály": hasonló tudású / erősebb ellenfél legyőzésekor visszanyert VÉ.
-  győzelmi_vé: 3
+  győzelmi_vé_visszanyerés: 3
   # md/061_04 "S4 kategóriás fájdalomtűrés": S4-be lépéskor (és utána minden sebesüléskor) képzettségpróba; kudarc → ájulás.
   s4_próba: { képzettség: "fájdalomtűrés", tulajdonság: "edzettség", nehézség: 12, kudarc_státusz: "eszmélet (3)" }
   # md/061_03 "Haldoklás": Edzettség Tulajdonságpróba, Átlagos (4); kudarc → halál.
@@ -815,6 +772,8 @@ nyílpuska_alap_támadás: "1/2 kör"
 # Aura
 aura:
   mágiaellenállás_konstans: 10
+  tsz_önuralom_szorzó: 2           # aura = tsz_önuralom_szorzó × (tsz + Önuralom)
+  # REFERENCIA: a kód még nem olvassa (md szabály-tábla, a Misztikus fül még nem gépesíti). Ha gépesül, INNEN olvasd.
   aurakiterjesztés_levonás:
     érintés: 0
     szoba: 0

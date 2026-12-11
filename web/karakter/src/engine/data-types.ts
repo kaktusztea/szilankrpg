@@ -319,6 +319,8 @@ export interface KonstansokRaw {
   harcérték_célok: string[];
   version: number;
   harcérték_alap: { KÉ: number; TÉ: number; VÉ: number; CÉ: number };
+  ép: { alap: number; edzettség_szorzó: number };
+  sebesülés_küszöb_arány: { S1: number; S2: number; S3: number };
   kp: { perszint: number; szekunder_perszint: number; fortélyfok: number; hm: number; cm: number };
   arányok: { min_tsz: number; max_tsz: number; képzettség_nemprimer_max_szint_plusz: number; képzettség_max_szint: number; tulajdonság_pont_alap: number; tulajdonság_pont_tsz_bónusz: number; max_cm_perszint: number };
   tulajdonság_pontok: Record<string, number>;
@@ -352,12 +354,13 @@ export interface KonstansokRaw {
   kétkezes_harc_bónuszok: {
     fok: number; harckeret: number; TÉ: number; VÉ: number; mindkét_fegyver_értékei: boolean; mf: string;
   }[];
-  kétkezes_harc_fegyverlevonás_osztó: number;
+  kétkezes_harc_harckeret_levonás_osztó: number;
   fegyverfogás_opciók: { id: string; név: string }[];
   sebesülés_kategória_levonás: { szint: string; módosítók: { cél: string; mód: string; érték: number }[] }[];
   fájdalomtűrés_enyhítés: { szint: number; enyhítés: number }[];
   lövéskitérés: Record<string, { max_táv: number; célszám: number }[]>;
   sebesülés_kategóriák_száma: number;
+  páncél_csatolt_tag_ár_osztó: number;
   hm_aszimmetria_osztó: number;
   vé_csökkentés_gombok: number[];
   /** md/081 "VÉ csökkentés bónusz": cap on the summed helyzet VÉ csökkentés bonuses. */
@@ -371,7 +374,7 @@ export interface KonstansokRaw {
     fegyverviszony_küszöb: number;
     túldobás_lépcső: number;
     túldobás_SP: number;
-    győzelmi_vé: number;
+    győzelmi_vé_visszanyerés: number;
     s4_próba: { képzettség: string; tulajdonság: string; nehézség: number; kudarc_státusz: string };
     haldoklás_próba: { tulajdonság: string; nehézség: number };
     elpusztíthatatlan_min_seb: number;
@@ -394,23 +397,18 @@ export interface KonstansokRaw {
   // Aura / Misztikus (§34)
   aura: {
     mágiaellenállás_konstans: number;
+    tsz_önuralom_szorzó: number;
     aurakiterjesztés_levonás: Record<string, number>;
     auraerősítés_tábla: { komplexitás: number; bónusz: number }[];
   };
-  manőver: { max_mp_támadó: number; max_mp_védő: number; belharc_fok_szorzó: number; végrehajtás_TÉ_standard: number; végrehajtás_kocka: number; ellenpróba_kocka: number; ellenpróba_normál_hiány_eh: number; sikertelen_manőver_vé_csökkentés: number; sentinel_nem_kísérelhető: number; sentinel_immunis: number; globális_módosítók: ModositoTabla[]; nem_belharcos_módosítók: ModositoTabla[] };
-  pinned_taktikák: string[];
+  manőver: { max_mp_támadó: number; max_mp_védő: number; alap_hm_osztó: number; pont_szorzó: number; belharc_fok_szorzó: number; végrehajtás_TÉ_standard: number; végrehajtás_kocka: number; ellenpróba_kocka: number; ellenpróba_normál_hiány_eh: number; sikertelen_manőver_vé_csökkentés: number; sentinel_nem_kísérelhető: number; sentinel_immunis: number; globális_módosítók: ModositoTabla[]; nem_belharcos_módosítók: ModositoTabla[] };
+  rögzített_taktikák: string[];
   fegyver_anyagok: string[];
   páncél_méret_illeszkedés: { fokozat: string; mgt: number }[];
 
-  // Referencia adat: a szabálykönyv szerkezetét dokumentálja, a kód nem olvassa.
-  // (Ha kód lesz rá, innen kell kiindulni - NE hardcode-old a listákat!)
-  aura_bónusz: { nehézség: number; bónusz: number }[];
+  // Build-script (data/gen) és ár / páncél számítás által olvasott listák, táblák.
   feltétel_prefixek: string[];
-  fortély_csoportok: string[];
-  fortély_követelmény_típusok: string[];
-  háttér_csoportok: string[];
   képzettség_csoportok: string[];
-  módosító_célok: string[];
   páncél_védett_terület: Record<string, number>;
   ár_szorzó_idea: { idea: number; ár_szorzó: number }[];
   fegyver_ár_szorzó_hossz: { hossz_min: number; hossz_max: number | null; ár_szorzó: number }[];

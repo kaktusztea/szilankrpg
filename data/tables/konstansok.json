@@ -11,7 +11,7 @@
     "1": "Alap",
     "2": "Udvari"
   },
-  "pinned_taktikák": [
+  "rögzített_taktikák": [
     "Támadó",
     "Védő",
     "Kezdeményező",
@@ -127,26 +127,6 @@
       "label": "Misztikus"
     }
   ],
-  "fortély_követelmény_típusok": [
-    "képzettség",
-    "fortély",
-    "tiltó_fortély",
-    "min_fegyverméret",
-    "max_össz_fegyverméret",
-    "max_effektív_mgt",
-    "páncél_hajlékonyság"
-  ],
-  "módosító_célok": [
-    "KÉ",
-    "TÉ",
-    "VÉ",
-    "CÉ",
-    "SP",
-    "SFÉ",
-    "harckeret",
-    "manőver",
-    "MGT_TÉ_büntetés"
-  ],
   "feltétel_prefixek": [
     "harci_helyzet",
     "taktika",
@@ -195,10 +175,21 @@
     "VÉ": 30,
     "CÉ": -15
   },
+  "ép": {
+    "alap": 28,
+    "edzettség_szorzó": 4
+  },
+  "sebesülés_küszöb_arány": {
+    "S1": 0.25,
+    "S2": 0.5,
+    "S3": 0.75
+  },
   "több_támadás_TÉ_levonás": -3,
   "manőver": {
     "max_mp_támadó": 4,
     "max_mp_védő": 2,
+    "alap_hm_osztó": 10,
+    "pont_szorzó": 2,
     "belharc_fok_szorzó": 2,
     "végrehajtás_TÉ_standard": 5,
     "végrehajtás_kocka": 20,
@@ -365,6 +356,7 @@
     "sisak": 10,
     "végtagok": 10
   },
+  "páncél_csatolt_tag_ár_osztó": 5,
   "páncél_csatolt_tag_mgt": {
     "hajlékonyvért_nem_fém": {
       "pocsék": 1,
@@ -501,7 +493,7 @@
       "ár_szorzó": 2
     }
   ],
-  "fegyver_ár_osztály": {
+  "fegyver_ár_szorzó_osztály": {
     "fa": 1,
     "fém-hegyű": 0.2,
     "fém": 1
@@ -600,7 +592,7 @@
       "mf": "mindkettő"
     }
   ],
-  "kétkezes_harc_fegyverlevonás_osztó": 2,
+  "kétkezes_harc_harckeret_levonás_osztó": 2,
   "merevvértviselet_bónuszok": [
     {
       "fok": 0,
@@ -772,55 +764,6 @@
       "max": 5
     }
   },
-  "aura_bónusz": [
-    {
-      "nehézség": 9,
-      "bónusz": 1
-    },
-    {
-      "nehézség": 12,
-      "bónusz": 3
-    },
-    {
-      "nehézség": 15,
-      "bónusz": 5
-    },
-    {
-      "nehézség": 18,
-      "bónusz": 7
-    },
-    {
-      "nehézség": 21,
-      "bónusz": 9
-    },
-    {
-      "nehézség": 24,
-      "bónusz": 11
-    },
-    {
-      "nehézség": 27,
-      "bónusz": 13
-    },
-    {
-      "nehézség": 30,
-      "bónusz": 15
-    }
-  ],
-  "háttér_csoportok": [
-    "faj",
-    "leíró",
-    "karma"
-  ],
-  "fortély_csoportok": [
-    "általános",
-    "érzékek",
-    "harci",
-    "kiemelt",
-    "mágia.metódusok",
-    "misztikus",
-    "szabad",
-    "távharc"
-  ],
   "képzettség_csoportok": [
     "harci",
     "fizikai",
@@ -1010,7 +953,7 @@
     "fegyverviszony_küszöb": 2,
     "túldobás_lépcső": 5,
     "túldobás_SP": 3,
-    "győzelmi_vé": 3,
+    "győzelmi_vé_visszanyerés": 3,
     "s4_próba": {
       "képzettség": "fájdalomtűrés",
       "tulajdonság": "edzettség",
@@ -1049,6 +992,7 @@
   "nyílpuska_alap_támadás": "1/2 kör",
   "aura": {
     "mágiaellenállás_konstans": 10,
+    "tsz_önuralom_szorzó": 2,
     "aurakiterjesztés_levonás": {
       "érintés": 0,
       "szoba": 0,

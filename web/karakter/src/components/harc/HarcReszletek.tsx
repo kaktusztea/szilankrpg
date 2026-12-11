@@ -62,7 +62,7 @@ export function HarcReszletek({ karakter, session, data, fegyverResults, kétkez
         Harckeret: {r.harckeret} ({d.harcmodorNév} {d.harcmodorSzint} + Gyor {k.tulajdonságok.gyorsaság}
         {d.páncélMGT > 0 ? ` − MGT ${d.páncélMGT}` : ''}
         {fm['harckeret'] ? ` + Fortély ${fmtMod(fm['harckeret'])}` : ''}
-        {d.sumFegyverhossz != null ? (() => { const pl = Math.floor(d.sumFegyverhossz / konstansok.kétkezes_harc_fegyverlevonás_osztó); return pl > 0 ? ` − Fegyver ${pl}` : ''; })() : ''}) ÷ Sebesség: {r.sebesség}
+        {d.sumFegyverhossz != null ? (() => { const pl = Math.floor(d.sumFegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó); return pl > 0 ? ` − Fegyver ${pl}` : ''; })() : ''}) ÷ Sebesség: {r.sebesség}
       </Section>
 
       <Section label={`TÉ: ${d.finalTÉ}`}>

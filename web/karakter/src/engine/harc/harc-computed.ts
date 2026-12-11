@@ -70,7 +70,7 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
   const fortelyMods = calcFortelyMods(k, session, data, aktívFeltételek, feltételTeljesül);
 
   const épValue = computed.get('ÉP') ?? 40;
-  const ké = (computed.get('KÉ') ?? 0) + taktikaMods['KÉ'] + fortelyMods['KÉ'];
+  const ké = (computed.get('KÉ_alap') ?? 0) + taktikaMods['KÉ'] + fortelyMods['KÉ'];
   const manöverPont = computed.get('manőver_pont') ?? 0;
   const manőverAlap = computed.get('manőver_alap') ?? 0;
   const sfé_fizikai = (session.aktív_páncél ? (computed.get('sfé_fizikai') ?? 0) : 0) + fortelyMods['SFÉ'];

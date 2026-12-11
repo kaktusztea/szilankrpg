@@ -69,11 +69,11 @@ describe('Golden #3 - rules.json alapszámítások (pak-Teth, 11. TSz, Amund)', 
   });
 
   it('ÉP = 36', () => expect(results.get('ÉP')).toBe(36));
-  it('KÉ = 16', () => expect(results.get('KÉ')).toBe(16));
+  it('KÉ_alap = 16', () => expect(results.get('KÉ_alap')).toBe(16));
   it('TÉ_alap = 18', () => expect(results.get('TÉ_alap')).toBe(18));
   it('VÉ_alap = 36', () => expect(results.get('VÉ_alap')).toBe(36));
   it('CÉ_alap = -11', () => expect(results.get('CÉ_alap')).toBe(-11));
-  it('Aura = 20 (Amund)', () => expect(results.get('Aura')).toBe(20));
+  it('Aura = 20 (Amund)', () => expect(results.get('aura')).toBe(20));
 
   // Bőr páncél, mestermunka, nincs fémalapanyag, idea=0, sisak=false, végtagvédettség=0, passzol, rongálódás=0
   it('páncél_MGT = 3', () => expect(results.get('páncél_MGT')).toBe(3));

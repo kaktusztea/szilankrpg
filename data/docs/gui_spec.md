@@ -1267,7 +1267,7 @@ Deklaratív számítási szabályok dependency graph-ban:
 | páncél_merev, páncél_fém | lookup | struktúrák tábla → merev/fém flag |
 | páncél_alapanyag_* | lookup | fémalapanyagok tábla → mgt/sfé_bónusz |
 | páncél_méret_mgt | lookup | méret tábla → érték |
-| merevvért_csökkentés | lookup | merevvért_tábla → csökkentés |
+| merevvért_TÉ_büntetés_csökkentés | lookup | merevvért_tábla → csökkentés |
 | páncél_csatolt_db | képlet | végtagvédettség + sisak |
 | páncél_lefedettség | if | if(van, 50 + végtagx10 + sisakx10, 0) |
 

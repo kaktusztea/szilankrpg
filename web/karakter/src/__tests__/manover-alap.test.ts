@@ -1,5 +1,5 @@
 /**
- * Manőver Alap (MA) - engine_spec §14: MA = CEIL((HM_TÉ + HM_VÉ) / 10)
+ * Manőver Alap (MA) - engine_spec §14: MA = CEIL((HM_TÉ + HM_VÉ) / manőver.alap_hm_osztó)
  * A kanonikus képlet a rules.json-ben él; ez a check a valódi szabály ellen fut.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -10,14 +10,16 @@ import { evaluate, buildContext, type Rule } from '../engine/reactive';
 const DATA_ROOT = resolve(__dirname, '../../../../data');
 
 let rules: Rule[];
+let konstansok: object;
 
 beforeAll(() => {
   rules = JSON.parse(readFileSync(resolve(DATA_ROOT, 'rules.json'), 'utf-8')).rules;
+  konstansok = JSON.parse(readFileSync(resolve(DATA_ROOT, 'tables/konstansok.json'), 'utf-8'));
 });
 
 /** MA kiértékelése a valódi rules.json szabállyal. */
 function ma(HM_TÉ: number, HM_VÉ: number): number | undefined {
-  const ctx = buildContext({}, 1, { harcérték_alap: {}, kp: {}, arányok: {} }, { HM_TÉ, HM_VÉ });
+  const ctx = buildContext({}, 1, konstansok, { HM_TÉ, HM_VÉ });
   return evaluate(rules, ctx).get('manőver_alap');
 }
 

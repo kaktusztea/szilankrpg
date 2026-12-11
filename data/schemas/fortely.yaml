@@ -11,7 +11,7 @@ kiérdemelhető: false          # kötelező, boolean - Felvételnél választha
 többszörösség:
   spec_típus: ""              # Pl: "fegyver", "alakzat". Üres = nem többszörös.
   spec_lista: ""              # Megengedett értékek. Pl: ["lovas ék", "testudo"]
-csoport: ""                   # lásd konstansok.yaml / fortély_csoportok
+csoport: ""                   # lásd konstansok.yaml / fortély_csoport_sorrend
 leírások:
   - text: ""
 megjegyzések:

@@ -69,14 +69,7 @@ export function buildContext(
 
   ctx.set('tsz', tsz);
 
-  // Skalár konstansok (konstansok.hm_aszimmetria_osztó) és egyszintű szám-mapek (konstansok.arányok.min_tsz,
-  // konstansok.páncél_védett_terület.torzó) - így minden számkonstans használható formulában, hardcode nélkül.
-  for (const [key, val] of Object.entries(konstansok)) {
-    if (typeof val === 'number') ctx.set(`konstansok.${key}`, val);
-    else if (val && typeof val === 'object' && !Array.isArray(val)) {
-      for (const [k2, v2] of Object.entries(val)) if (typeof v2 === 'number') ctx.set(`konstansok.${key}.${k2}`, v2);
-    }
-  }
+  for (const [key, val] of konstansBejegyzések(konstansok)) ctx.set(key, val);
 
   if (extras) {
     for (const [key, val] of Object.entries(extras)) {
@@ -89,10 +82,25 @@ export function buildContext(
 
 /**
  * A buildContext által olvasott konstansok szeletek (a `KonstansokRaw`-ból származtatva,
- * hogy a yaml ↔ típus drift itt is fordítási hiba legyen). `Pick`, hogy a tesztek
+ * hogy a yaml ↔ típus drift itt is fordítási hiba legyen). `Partial`, hogy a tesztek
  * részleges konstansok objektumot adhassanak.
  */
-type KontextusKonstansok = Pick<KonstansokRaw, 'harcérték_alap' | 'kp' | 'arányok'>;
+type KontextusKonstansok = Partial<KonstansokRaw>;
+
+/**
+ * Skalár konstansok (konstansok.hm_aszimmetria_osztó) és egyszintű szám-mapek (konstansok.arányok.min_tsz,
+ * konstansok.páncél_védett_terület.torzó) formula-kulcsként - így minden számkonstans használható formulában.
+ */
+function konstansBejegyzések(konstansok: object): [string, number][] {
+  const out: [string, number][] = [];
+  for (const [key, val] of Object.entries(konstansok)) {
+    if (typeof val === 'number') out.push([`konstansok.${key}`, val]);
+    else if (val && typeof val === 'object' && !Array.isArray(val)) {
+      for (const [k2, v2] of Object.entries(val)) if (typeof v2 === 'number') out.push([`konstansok.${key}.${k2}`, v2]);
+    }
+  }
+  return out;
+}
 
 /**
  * Build array context from character data (képzettségek, fortélyok, etc.)
@@ -197,9 +205,10 @@ export function buildArrayContext(
  * formula (manőver pont, páncél lefedettség) instead of a TS copy of it. Every declared input must be given:
  * the formula engine reads a missing variable as 0, which would hide a wrong call.
  */
-export function evalRule(rules: readonly Rule[], id: string, inputs: Record<string, number>): number {
+export function evalRule(rules: readonly Rule[], id: string, inputs: Record<string, number>, konstansok: object = {}): number {
   const rule = rules.find(x => x.id === id);
   if (!rule) throw new Error(`evalRule: unknown rules.json rule "${id}"`);
+  inputs = { ...Object.fromEntries(konstansBejegyzések(konstansok)), ...inputs };
   const missing = rule.inputs.filter(i => !(i in inputs));
   if (missing.length) throw new Error(`evalRule("${id}"): missing input(s) ${missing.join(', ')}`);
   return evalFormula(rule.formula, new Map(Object.entries(inputs)), new Map(), new Map(), new Map());

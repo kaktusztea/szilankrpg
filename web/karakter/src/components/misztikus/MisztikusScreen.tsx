@@ -31,7 +31,7 @@ export function MisztikusScreen({ data, karakter, képzettségek, setKépzettsé
   // Aura computation
   const ctx = buildContext(karakter.tulajdonságok, karakter.tsz, konstansok, {});
   const computed = evaluate(data.rules, ctx);
-  const aura = computed.get('Aura') ?? 0;
+  const aura = computed.get('aura') ?? 0;
   const me = aura + konstansok.aura.mágiaellenállás_konstans;
 
   // Section context (shared across all sections)

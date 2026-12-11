@@ -329,7 +329,7 @@ fok 1 → mindkét fegyver TÉ/VÉ összeadódik, TÉ/VÉ ±0, harckeret +2, MF:
 fok 2 → ua., harckeret +3, MF: a nagyobb fegyveré
 fok 3 → ua., harckeret +4, MF: mindkettőé összeadva
 
-fegyverlevonás = FLOOR(össz_fegyverhossz / kétkezes_harc_fegyverlevonás_osztó)   # osztó = 2
+fegyverlevonás = FLOOR(össz_fegyverhossz / kétkezes_harc_harckeret_levonás_osztó)   # osztó = 2
 harckeret    = harcmodor_szint + gyorsaság + fortély_harckeret + fok0_bónusz - fegyverlevonás
 támadások    = 1 + FLOOR(harckeret / nagyobb.Sebesség)
 SP           = a JOBB kéz (ügyesebb) fegyveréből számolva

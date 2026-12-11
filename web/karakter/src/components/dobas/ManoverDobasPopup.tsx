@@ -48,7 +48,7 @@ interface Props {
   extraKontextus?: ExtraKontextus;
   /** A sikertelen manőver (V dobás, ha volt) + a fix VÉ-csökkentésének a TÉ-chip history-ba vezetése
    *  (ugyanaz a `té_dobások` tömb, mint a Támadó dobásnál - a megjelenített érték az ellenfélé). */
-  onTéDobás?: (té: number, veCsökkentés: number) => void;
+  onTéDobás?: (té: number | undefined, veCsökkentés: number) => void;
   /** Harcképtelen (md/081, `harcképtelenForrások`): passzív módban a Megakasztás / Végrehajtás kimarad, csak az Ellenpróba. */
   harcképtelen?: boolean;
   onClose: () => void;
@@ -418,7 +418,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
           <ManoverVegeredmeny végeredmény={végeredmény} mód={mód} manőver={manőver} büntetve={bünteti_büntetve} immunisLeírás={szitImmunis ? immunisLeírás : null}
             alsóAkció={véCsökkÉrték > 0 ? (
               // Click: the V roll (if any) + the fixed VÉ csökkentés go to the TÉ-chip history, the flow closes.
-              <button type="button" className="manover-ve-csokk-btn manover-ve-csokk-pulse" onClick={() => { onTéDobás?.(vÖsszeg ?? 0, véCsökkÉrték); onClose(); }}>
+              <button type="button" className="manover-ve-csokk-btn manover-ve-csokk-pulse" onClick={() => { onTéDobás?.(vÖsszeg ?? undefined, véCsökkÉrték); onClose(); }}>
                 Ellenfél VÉ csökkentés: {véCsökkÉrték}
               </button>
             ) : helyzetGomb}

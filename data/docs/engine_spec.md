@@ -211,7 +211,7 @@ note: Tapasztalati szint tartomány: [arányok.min_tsz, arányok.max_tsz] = [3, 
 
 ```
 input:  karakter.tulajdonságok.edzettség
-formula: ÉP = 28 + (edzettség x 4)
+formula: ÉP = ép.alap + (edzettség x ép.edzettség_szorzó)   // konstansok.ép
 output: ÉP
 ```
 
@@ -220,9 +220,9 @@ output: ÉP
 ```
 input:  ÉP
 formula:
-  S1_max = ÉP / 4
-  S2_max = ÉP / 2
-  S3_max = ÉP x 3 / 4
+  S1_max = ÉP x sebesülés_küszöb_arány.S1   // konstansok: 0.25 / 0.5 / 0.75
+  S2_max = ÉP x sebesülés_küszöb_arány.S2
+  S3_max = ÉP x sebesülés_küszöb_arány.S3
   S4_max = ÉP        // triviális: maga az ÉP, NINCS rá külön reactive szabály
 
 output: [S1_max, S2_max, S3_max]   // + S4_max = ÉP (nem számított szabály)
@@ -242,10 +242,10 @@ input:  karakter.tulajdonságok.gyorsaság, karakter.tulajdonságok.intelligenci
 source: konstansok.yaml → harcérték_alap.KÉ
 
 formula:
-  KÉ = harcérték_alap.KÉ + gyorsaság + intelligencia + tsz
+  KÉ_alap = harcérték_alap.KÉ + gyorsaság + intelligencia + tsz
      + fortély_módosítók(cél="KÉ", feltétel="")
 
-output: KÉ
+output: KÉ_alap
 note: A rules.json KÉ képlete NEM tartalmazza a fortély módosítókat (körkörös függőség miatt).
       A harc-computed.ts utólag adja hozzá: computed.KÉ + taktikaMods.KÉ + fortelyMods.KÉ.
       A fortelyMods tartalmazza az alapeset (0.fok) módosítókat is (evaluateAlapesetek → flat mód, aktív feltétel).
@@ -452,7 +452,7 @@ fortelyMods['harckeret'] összegzése (§16):
 formula (kétkezes harc):
   harckeret = harcmodor_szint + gyorsaság + fortelyMods['harckeret'] + kh_alap - fegyverlevonás
   kh_alap = konstansok.kétkezes_harc_bónuszok[0].harckeret (+1) HA nincs Kétkezes harc fortély, egyébként 0
-  fegyverlevonás = FLOOR(sum_fegyverhossz / kétkezes_harc_fegyverlevonás_osztó)
+  fegyverlevonás = FLOOR(sum_fegyverhossz / kétkezes_harc_harckeret_levonás_osztó)
   Részletek: §26.5
 
 output: össz_támadás (támadások száma / kör)
@@ -562,9 +562,9 @@ formula:
 output: merevvért_TÉ_büntetés (levonandó a végső TÉ-ből)
 
 reactive rules.json:
-  merevvért_TÉ_büntetés: if(páncél_merev, max(0, páncél_MGT - merevvért_csökkentés), 0)
+  merevvért_TÉ_büntetés: if(páncél_merev, max(0, páncél_MGT - merevvért_TÉ_büntetés_csökkentés), 0)
 
-impl: páncél_merev (0/1) és merevvért_csökkentés lookup szabályokból jönnek (struktúrák tábla + merevvért_tábla).
+impl: páncél_merev (0/1) és merevvért_TÉ_büntetés_csökkentés lookup szabályokból jönnek (struktúrák tábla + merevvért_tábla).
 ```
 
 ---
@@ -655,7 +655,7 @@ Blokkolt helyzetet is fel- / leveszi. Sim: `csapás` automatikus rongálás (Tá
 input:  karakter.HM_TÉ, karakter.HM_VÉ
 
 formula:
-  manőver_alap = CEIL((HM_TÉ + HM_VÉ) / 10)
+  manőver_alap = CEIL((HM_TÉ + HM_VÉ) / manőver.alap_hm_osztó)
 
 output: manőver_alap
 note: A felvett HM pontok tizede, felfelé kerekítve. Statikus (karakteralkotási időben
@@ -669,7 +669,7 @@ input:  közelharci harcmodor szintek (konstansok.fegyver_kategória_harcmodor v
 
 formula:
   harcmodor_összeg = SUM(UNIQUE(konstansok.fegyver_kategória_harcmodor.values) → képzettség szintek)
-  manőver_pont = CEIL(harcmodor_összeg / tsz) x 2
+  manőver_pont = CEIL(harcmodor_összeg / tsz) x manőver.pont_szorzó
 
 output: manőver_pont
 note: Értéke [0; 10] tartományban mozog. Egy harci jelenet alatt használható fel, VÉ regenerálódáskor visszatöltődik.
@@ -2084,14 +2084,14 @@ formula:
 
   // Fegyverlevonás: a két fegyver fegyverhosszainak összege, osztva az osztóval (floor)
   sum_fegyverhossz = fegyver_jobb.fegyverhossz + fegyver_bal.fegyverhossz
-  fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_fegyverlevonás_osztó)
+  fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó)
 
   harckeret = harcmodorSzint + gyorsaság + fortelyMods['harckeret'] + kh_harckeret_bónusz - fegyverlevonás
 
 note: A fegyverhossz a fegyverek_v2.json-ból jön (egész, fegyverhossz-kategória skálán).
       Két limit vonatkozik a párban foghatóságra (§26.4): per-fegyver
       konstansok.kétkezes_harc_max_fegyverhossz és össz konstansok.kétkezes_harc_max_össz_fegyverhossz.
-      A fegyverlevonás osztója: konstansok.kétkezes_harc_fegyverlevonás_osztó.
+      A fegyverlevonás osztója: konstansok.kétkezes_harc_harckeret_levonás_osztó.
 ```
 
 ### 26.6 Sebzés
@@ -2192,7 +2192,7 @@ if session.kétkezes_harc:
   // TÉ/VÉ-hez + idea_TÉ / idea_VÉ (§26.8) és - merevvért_TÉ_büntetés (TÉ)
 
   harckeret = harcmodorSzint + gyorsaság + fortelyMods['harckeret'] + khFokBónusz.harckeret - fegyverlevonás
-  fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_fegyverlevonás_osztó)
+  fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó)
   támadások = 1 + FLOOR(harckeret / nagyobb_fegyver.sebesség)
 
 impl: engine/ketkezes.ts → calcKétkezesHarc (hívó: engine/harc/fegyver-calc.ts → calcKetkezes, + fegyver_override).
@@ -2924,9 +2924,9 @@ input:  karakter.tsz, karakter.tulajdonságok.önuralom
 source: 103_01_aura_jellemzoi.md
 
 formula:
-  Aura = 2 × (tsz + önuralom)
+  aura = konstansok.aura.tsz_önuralom_szorzó × (tsz + önuralom)
 
-output: Aura (mágiaellenállás alap, mágikus akarat)
+output: aura (mágiaellenállás alap, mágikus akarat)
 
 note: Az Aura leengedhető akarattal (tetszőleges mértékben, kényszer nélkül).
       0 értékű Aura → Zavar (1) Kizökkent státusz + Hátrány-2 Emberismeret próbára.
@@ -4139,7 +4139,7 @@ Támogatott operátorok és függvények:
 |------|-----------|-------|
 | Aritmetika | `+`, `-`, `*`, `/` | `tsz * 4 + 28` |
 | `floor()` | `floor(expr)` | `floor(tsz / 2)` |
-| `ceil()` | `ceil(expr)` | `ceil(harcmodor_összeg / tsz) * 2` |
+| `ceil()` | `ceil(expr)` | `ceil(harcmodor_összeg / tsz) * konstansok.manőver.pont_szorzó` |
 | `min()` | `min(a, b)` | `min(erő, limit)` |
 | `max()` | `max(a, b)` | `max(0, érték)` |
 | `abs()` | `abs(expr)` | `abs(diff)` |
@@ -4217,15 +4217,15 @@ note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc
 | páncél_alapanyag_mgt | lookup | fémalapanyagok tábla |
 | páncél_alapanyag_sfé_bónusz | lookup | fémalapanyagok tábla |
 | páncél_méret_mgt | lookup | méret_tábla |
-| merevvért_csökkentés | lookup | merevvért_tábla |
+| merevvért_TÉ_büntetés_csökkentés | lookup | merevvért_tábla |
 | páncél_csatolt_db | képlet | végtagvédettség + sisak |
 | páncél_lefedettség | if | páncél_van, végtagvédettség, sisak |
 | páncél_MGT | képlet + nested if/lookup | struktúra + alapanyag + csatolt + méret - erő |
 | merevvért_TÉ_büntetés | if | páncél_merev, MGT, csökkentés |
 | páncél_struktúra_ár | lookup | struktúrák tábla → struktúra_ár (§43.1) |
-| páncél_alapanyag_ár | if + lookup | páncél_fém → alapanyag_ár tábla (nem-fém: 1) (§43.1) |
-| páncél_kidolgozottság_ár | lookup | kidolgozottság_ár tábla (§43.1) |
-| páncél_idea_ár | lookup | idea_ár tábla (§43.1) |
+| páncél_alapanyag_ár_szorzó | if + lookup | páncél_fém → alapanyag_ár tábla (nem-fém: 1) (§43.1) |
+| páncél_kidolgozottság_ár_szorzó | lookup | kidolgozottság_ár tábla (§43.1) |
+| páncél_idea_ár_szorzó | lookup | idea_ár tábla (§43.1) |
 | páncél_torzó_ár | képlet | struktúra_ár × alapanyag_ár × idea_ár (§43.1) |
 | páncél_ár | if + képlet | páncél_van → (torzó_ár + csatolt_db × torzó_ár/5) × kidolgozottság_ár (§43.1) |
 | képzettség_max_szint_primer | képlet | max_szint, tsz |
@@ -4474,15 +4474,15 @@ Az ár egy arány-szorzó (egymáshoz viszonyított érték), nem valuta. Szabá
 
 ```
 páncél_torzó_ár = struktúra_ár × alapanyag_ár × idea_ár
-páncél_ár = (páncél_torzó_ár + csatolt_tag_db × páncél_torzó_ár / 5) × kidolgozottság_ár
+páncél_ár = (páncél_torzó_ár + csatolt_tag_db × páncél_torzó_ár / páncél_csatolt_tag_ár_osztó) × kidolgozottság_ár
 ```
 
 - Lookup-táblák: `konstansok.yaml` → `páncél_struktúrák[].struktúra_ár`, `alapanyag_ár`,
   `idea_ár`, `kidolgozottság_ár`.
 - `alapanyag_ár`: csak fém struktúránál (`páncél_fém`); nem-pozitív / hiányzó → 1 (semleges).
 - Nincs páncél (`páncél_van = 0`) → ár 0.
-- Szabályok: `rules.json` `páncél_struktúra_ár`, `páncél_alapanyag_ár`, `páncél_idea_ár`,
-  `páncél_kidolgozottság_ár`, `páncél_torzó_ár`, `páncél_ár`.
+- Szabályok: `rules.json` `páncél_struktúra_ár`, `páncél_alapanyag_ár_szorzó`, `páncél_idea_ár_szorzó`,
+  `páncél_kidolgozottság_ár_szorzó`, `páncél_torzó_ár`, `páncél_ár`.
 
 ### §43.2 Fegyver ár (generátor + fegyver-ar-calc.ts, NEM reactive)
 
@@ -4516,7 +4516,7 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
   VÉ gombjánál (`useVeCsokkenes`, amely ezt hívja).
 - Regeneráció (md/064_02_09): `vé_csökkenés = MAX(0, vé_csökkenés - r)`. Forrás: fortély `vé_regeneráció` (flat) +
   `vé_regeneráció_előző_kör` × az előző körben elvesztett (fáradás-) VÉ (Harcos elme 3. fok, Teljes Védekezés feltétellel).
-- Győzelmi szabály: `harc_feloldás.győzelmi_vé` (3) visszanyerés.
+- Győzelmi szabály: `harc_feloldás.győzelmi_vé_visszanyerés` (3).
 
 ### 44.2 Támadás feloldása
 
@@ -4868,7 +4868,7 @@ fázis sikeres a manőver szempontjából:
 
 sikertelen manőver → VÉ csökkentés a célon (md/066_04), egyszer, a manőver végén:
     érték = a manőver DEFINÍCIÓJÁBAN van V fázis ? manőver.sikertelen_manőver_vé_csökkentés (1) : 0
-    // nincs k20P, fegyverviszony, szorzó; mindegy, melyik fázis buktatta (M-találat, elhibázott V, bukott E);
+    // nincs k20P, fegyverviszony, támadó-oldali szorzó; mindegy, melyik fázis buktatta (M-találat, elhibázott V, bukott E);
     // a cél VÉ-veszteség szorzója és plafonja érvényes (§44.1). Meg nem kísérelt manőver (Erős hiány, immunis): nincs.
 ```
 

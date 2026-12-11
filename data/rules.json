@@ -3,34 +3,39 @@
   "rules": [
     {
       "id": "ÉP",
-      "formula": "28 + tulajdonságok.edzettség * 4",
+      "formula": "konstansok.ép.alap + tulajdonságok.edzettség * konstansok.ép.edzettség_szorzó",
       "inputs": [
-        "tulajdonságok.edzettség"
+        "konstansok.ép.alap",
+        "tulajdonságok.edzettség",
+        "konstansok.ép.edzettség_szorzó"
       ]
     },
     {
       "id": "S1_max",
-      "formula": "ÉP / 4",
+      "formula": "ÉP * konstansok.sebesülés_küszöb_arány.S1",
       "inputs": [
-        "ÉP"
+        "ÉP",
+        "konstansok.sebesülés_küszöb_arány.S1"
       ]
     },
     {
       "id": "S2_max",
-      "formula": "ÉP / 2",
+      "formula": "ÉP * konstansok.sebesülés_küszöb_arány.S2",
       "inputs": [
-        "ÉP"
+        "ÉP",
+        "konstansok.sebesülés_küszöb_arány.S2"
       ]
     },
     {
       "id": "S3_max",
-      "formula": "ÉP * 3 / 4",
+      "formula": "ÉP * konstansok.sebesülés_küszöb_arány.S3",
       "inputs": [
-        "ÉP"
+        "ÉP",
+        "konstansok.sebesülés_küszöb_arány.S3"
       ]
     },
     {
-      "id": "KÉ",
+      "id": "KÉ_alap",
       "formula": "konstansok.harcérték_alap.KÉ + tulajdonságok.gyorsaság + tulajdonságok.intelligencia + tsz",
       "inputs": [
         "konstansok.harcérték_alap.KÉ",
@@ -98,18 +103,20 @@
     },
     {
       "id": "manőver_alap",
-      "formula": "ceil((HM_TÉ + HM_VÉ) / 10)",
+      "formula": "ceil((HM_TÉ + HM_VÉ) / konstansok.manőver.alap_hm_osztó)",
       "inputs": [
         "HM_TÉ",
-        "HM_VÉ"
+        "HM_VÉ",
+        "konstansok.manőver.alap_hm_osztó"
       ]
     },
     {
       "id": "manőver_pont",
-      "formula": "ceil(harcmodor_összeg / tsz) * 2",
+      "formula": "ceil(harcmodor_összeg / tsz) * konstansok.manőver.pont_szorzó",
       "inputs": [
         "harcmodor_összeg",
-        "tsz"
+        "tsz",
+        "konstansok.manőver.pont_szorzó"
       ]
     },
     {
@@ -340,7 +347,7 @@
       ]
     },
     {
-      "id": "merevvért_csökkentés",
+      "id": "merevvért_TÉ_büntetés_csökkentés",
       "formula": "lookup(merevvért_tábla, fok, merevvért_fok, csökkentés)",
       "inputs": [
         "merevvért_tábla",
@@ -386,11 +393,11 @@
     },
     {
       "id": "merevvért_TÉ_büntetés",
-      "formula": "if(páncél_merev, max(0, páncél_MGT - merevvért_csökkentés), 0)",
+      "formula": "if(páncél_merev, max(0, páncél_MGT - merevvért_TÉ_büntetés_csökkentés), 0)",
       "inputs": [
         "páncél_merev",
         "páncél_MGT",
-        "merevvért_csökkentés"
+        "merevvért_TÉ_büntetés_csökkentés"
       ]
     },
     {
@@ -402,7 +409,7 @@
       ]
     },
     {
-      "id": "páncél_alapanyag_ár",
+      "id": "páncél_alapanyag_ár_szorzó",
       "formula": "if(páncél_fém, if(lookup(alapanyag_ár, anyag, páncél_fémalapanyag, érték) > 0, lookup(alapanyag_ár, anyag, páncél_fémalapanyag, érték), 1), 1)",
       "inputs": [
         "páncél_fém",
@@ -411,7 +418,7 @@
       ]
     },
     {
-      "id": "páncél_idea_ár",
+      "id": "páncél_idea_ár_szorzó",
       "formula": "lookup(idea_ár, idea, páncél_idea, érték)",
       "inputs": [
         "idea_ár",
@@ -419,7 +426,7 @@
       ]
     },
     {
-      "id": "páncél_kidolgozottság_ár",
+      "id": "páncél_kidolgozottság_ár_szorzó",
       "formula": "lookup(kidolgozottság_ár, név, páncél_kidolgozottság, érték)",
       "inputs": [
         "kidolgozottság_ár",
@@ -428,21 +435,22 @@
     },
     {
       "id": "páncél_torzó_ár",
-      "formula": "páncél_struktúra_ár * páncél_alapanyag_ár * páncél_idea_ár",
+      "formula": "páncél_struktúra_ár * páncél_alapanyag_ár_szorzó * páncél_idea_ár_szorzó",
       "inputs": [
         "páncél_struktúra_ár",
-        "páncél_alapanyag_ár",
-        "páncél_idea_ár"
+        "páncél_alapanyag_ár_szorzó",
+        "páncél_idea_ár_szorzó"
       ]
     },
     {
       "id": "páncél_ár",
-      "formula": "if(páncél_van, (páncél_torzó_ár + páncél_csatolt_db * páncél_torzó_ár / 5) * páncél_kidolgozottság_ár, 0)",
+      "formula": "if(páncél_van, (páncél_torzó_ár + páncél_csatolt_db * páncél_torzó_ár / konstansok.páncél_csatolt_tag_ár_osztó) * páncél_kidolgozottság_ár_szorzó, 0)",
       "inputs": [
         "páncél_van",
         "páncél_torzó_ár",
         "páncél_csatolt_db",
-        "páncél_kidolgozottság_ár"
+        "páncél_kidolgozottság_ár_szorzó",
+        "konstansok.páncél_csatolt_tag_ár_osztó"
       ]
     },
     {
@@ -506,9 +514,10 @@
       ]
     },
     {
-      "id": "Aura",
-      "formula": "2 * (tsz + tulajdonságok.önuralom)",
+      "id": "aura",
+      "formula": "konstansok.aura.tsz_önuralom_szorzó * (tsz + tulajdonságok.önuralom)",
       "inputs": [
+        "konstansok.aura.tsz_önuralom_szorzó",
         "tsz",
         "tulajdonságok.önuralom"
       ]

@@ -305,7 +305,6 @@ export function párFegyverviszony(v: Világ, ki: string, cél: string, data: Ga
   return { fv, közrefogva, tk: { ...t, session: fegyverviszonyBeállít(t.session, fv, data) }, ck: { ...c, session: fegyverviszonyBeállít(c.session, ellen, data) } };
 }
 
-/** One blow of `ki` on `cél`: Fegyverviszony, Támadó dobás, miss → VÉ csökkentés, hit → damage (támadás / Megakasztás). */
 /**
  * Sikertelen manőver → fix VÉ csökkentés a célon (md/066_04, `manőver.sikertelen_manőver_vé_csökkentés`); a cél
  * VÉ-veszteség szorzója és plafonja érvényes (mint minden VÉ csökkenésnél).
@@ -317,6 +316,7 @@ export function fixVéCsökkentésCélon(v: Világ, cél: string, érték: numbe
   return { világ: veszteség(cserél(v, cél, x => sessionCsere(x, r.session)), cél, r.diff), tényleges: r.diff };
 }
 
+/** One blow of `ki` on `cél`: Fegyverviszony, Támadó dobás, miss → VÉ csökkentés, hit → damage (támadás / Megakasztás). */
 export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, data: GameData, kocka: Kocka): { világ: Világ; eredmény: Record<string, unknown>; talált: boolean } {
   const t = harcos(v, ki);
   const c = harcos(v, cél);
@@ -670,6 +670,6 @@ export function stabilizál(v: Világ, l: StabilizálLépés, data: GameData) {
 export function győzelmi(v: Világ, l: GyőzelmiLépés, data: GameData) {
   const h = harcos(v, l.ki);
   if (h.halott) throw new SimHiba(`${l.ki} halott`);
-  const { session, visszanyert } = véRegeneráció(h.karakter.session, data.konstansok.harc_feloldás.győzelmi_vé);
+  const { session, visszanyert } = véRegeneráció(h.karakter.session, data.konstansok.harc_feloldás.győzelmi_vé_visszanyerés);
   return { világ: cserél(v, l.ki, x => sessionCsere(x, session)), eredmény: { visszanyert } };
 }

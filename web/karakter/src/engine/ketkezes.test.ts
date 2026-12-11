@@ -24,7 +24,7 @@ const karakter = {
 const konstansok = {
   kétkezes_harc_max_össz_fegyverhossz: 6,
   kétkezes_harc_max_fegyverhossz: 3,
-  kétkezes_harc_fegyverlevonás_osztó: 2,
+  kétkezes_harc_harckeret_levonás_osztó: 2,
   kétkezes_harc_bónuszok: [{ fok: 0, harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: false, mf: 'nincs' }],
   mesterfegyver_bónuszok: [{ fok: 0, TÉ: 0, VÉ: 0, SP: 0 }],
   fegyver_kategória_harcmodor: { kardvívó: 'kardvívás' },

@@ -70,11 +70,11 @@ describe('Golden #2 - rules.json alapszámítások (Teszt karakter, 10. TSz, Dzs
   });
 
   it('ÉP = 40', () => expect(results.get('ÉP')).toBe(40));
-  it('KÉ = 14 (Gyors kezdeményezés 2.fok)', () => expect(results.get('KÉ')).toBe(14));
+  it('KÉ_alap = 14', () => expect(results.get('KÉ_alap')).toBe(14));
   it('TÉ_alap = 34', () => expect(results.get('TÉ_alap')).toBe(34));
   it('VÉ_alap = 49', () => expect(results.get('VÉ_alap')).toBe(49));
   it('CÉ_alap = -12', () => expect(results.get('CÉ_alap')).toBe(-12));
-  it('Aura = 24 (Dzsenn)', () => expect(results.get('Aura')).toBe(24));
+  it('Aura = 24 (Dzsenn)', () => expect(results.get('aura')).toBe(24));
 
   // Bronz lánc/sodrony, idea=1, sisak, végtagvédettség=3, nem passzol, rongálódás=3
   // sfé = struktúra(10) + bronz_sfé_bónusz(-5) + idea(1) - rongálódás(3) = 3

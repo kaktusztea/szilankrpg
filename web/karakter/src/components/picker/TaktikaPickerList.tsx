@@ -21,7 +21,7 @@ interface Props {
 
 export function TaktikaPickerList({ data, karakter, session, onAddSimple, onFokválasztó, onRemove, terület }: Props) {
   const toggle = !!onRemove;
-  const pinned = (data.konstansok.pinned_taktikák ?? []) as string[];
+  const pinned = (data.konstansok.rögzített_taktikák ?? []) as string[];
   const items = data.taktikak
     // Add-only módban az aktívak kiszűrve; toggle-módban mind látszik (aktív/felvehető/tiltott).
     .filter(t => toggle || !session.aktív_taktikák.some(a => a.név === t.név))

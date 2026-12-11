@@ -12,7 +12,7 @@ interface KétkezesInput {
   fegyverek: FegyverAlap[];
   karakter: Karakter;
   konstansok: Pick<KonstansokRaw,
-    'kétkezes_harc_max_össz_fegyverhossz' | 'kétkezes_harc_max_fegyverhossz' | 'kétkezes_harc_fegyverlevonás_osztó' | 'kétkezes_harc_bónuszok'
+    'kétkezes_harc_max_össz_fegyverhossz' | 'kétkezes_harc_max_fegyverhossz' | 'kétkezes_harc_harckeret_levonás_osztó' | 'kétkezes_harc_bónuszok'
     | 'mesterfegyver_bónuszok' | 'fegyver_kategória_harcmodor' | 'harcérték_alap'>;
   harcmodorBonusz: { szint: number; TÉ: number; VÉ: number }[];
   fortelyMods: Record<string, number>;
@@ -115,7 +115,7 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   const SP = jobbElsődleges.SP + erőbónusz + mfSP + fortelyMods['SP'] + ideaSP;
 
   // Harckeret
-  const fhLevonás = Math.floor(sumFh / konstansok.kétkezes_harc_fegyverlevonás_osztó);
+  const fhLevonás = Math.floor(sumFh / konstansok.kétkezes_harc_harckeret_levonás_osztó);
   const mgt = input.páncélMGT ?? 0;
   const hk = Math.max(0, harcmodorSzint + k.tulajdonságok.gyorsaság + fortelyMods['harckeret'] + (khFok === 0 ? (khFokBónusz.harckeret ?? 0) : 0) - mgt - fhLevonás);
   const sebesség = nagyobbElsődleges.Sebesség ?? 6;

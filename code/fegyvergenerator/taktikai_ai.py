@@ -14,7 +14,7 @@ taktikai eszközökkel (belharcba kerülés, mögékerülés), mennyire tudja me
 
 Manőver-ellenpróba (EGYSZERŰSÍTETT, l. harcszimulacio.spec.md §3.13 + engine_spec §21.4):
   siker  ⟺  manőver_alap(támadó) + mp_fok + k10  >=  manőver_alap(ellenfél) + nehézség (+ helyzetfüggő_mód)
-  manőver_alap = CEIL((HM_TÉ + HM_VÉ) / 10)  - statikus, a Profilból számolható
+  manőver_alap = CEIL((HM_TÉ + HM_VÉ) / manőver.alap_hm_osztó)  - statikus, a Profilból számolható
   mp_fok       = a harcos döntése, hány Manőver Pontot fektet be (0..4, a manőver_pont limitig)
   A §13.8 hangolási spec explicit óva int a manőverek bevonásától ALAP hangolási tesztekben
   (nagy variancia) - ez a modul EZT a varianciát vizsgálja SZÁNDÉKOSAN, külön forgatókönyvben.
@@ -128,9 +128,9 @@ def manover_kovetelmeny_teljesul(mid, harcos: "S.Harcos", cel):
 
 def manover_alap(profil: "S.Profil"):
     """§3.13: statikus, a HM_TÉ/HM_VÉ-ből - a Profilnak nincs külön HM_TÉ/HM_VÉ mezője,
-    ezért a harcmodor-bónuszból közelítjük: manőver_alap ≈ CEIL((hm_te+hm_ve)/10)."""
+    ezért a harcmodor-bónuszból közelítjük: manőver_alap ≈ CEIL((hm_te+hm_ve)/alap_hm_osztó)."""
     import math
-    return math.ceil((profil.hm_te + profil.hm_ve) / 10)
+    return math.ceil((profil.hm_te + profil.hm_ve) / _load_table("konstansok.json")["manőver"]["alap_hm_osztó"])
 
 
 def manover_pont(profil: "S.Profil", harcmodor_osszeg, limit=4):

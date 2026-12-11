@@ -32,7 +32,7 @@ import pathlib  # noqa: E402
 with open(pathlib.Path(bal.DATA_DIR).parent / "konstansok.yaml", encoding="utf-8") as _fh:
     import yaml as _yaml  # noqa: E402
     _FO_K = _yaml.safe_load(_fh)
-_AR_OSZTALY = _FO_K["fegyver_ár_osztály"]
+_AR_OSZTALY = _FO_K["fegyver_ár_szorzó_osztály"]
 _AR_HOSSZ = _FO_K["fegyver_ár_szorzó_hossz"]
 _AR_ALAPANYAG = _FO_K["alapanyag_ár_szorzó"]
 _AR_IDEA = {r["idea"]: r["ár_szorzó"] for r in _FO_K["ár_szorzó_idea"]}

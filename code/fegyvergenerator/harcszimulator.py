@@ -197,12 +197,13 @@ class Profil:
     pancel_struktura: str = "csupasz"   # csupasz|posztó|fegyverkabát|bőr|lánc/sodrony|pikkely|lemez
     pancel_sfe: int = 0
     pancel_mgt: int = 0
-    pancel_sisak: bool = True           # §3.10, páncél_lefedettség = torzó 50 + sisak 10 + végtagvédettség×10
+    pancel_sisak: bool = True           # §3.10, páncél_lefedettség: konstansok.páncél_védett_terület
     pancel_vegtagvedettseg: int = 3     # 0..4 (REF-A minta: végtagvédettség 3 + sisak → 90% lefedettség)
 
 
 def ep_max(edzettseg):
-    return 28 + edzettseg * 4
+    ep = _load_table("konstansok.json")["ép"]
+    return ep["alap"] + edzettseg * ep["edzettség_szorzó"]
 
 
 def profil_szarmaztatott(p: Profil, mod: FegyverMod):
