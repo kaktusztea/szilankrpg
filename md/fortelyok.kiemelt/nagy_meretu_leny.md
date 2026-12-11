@@ -4,6 +4,13 @@ Nagy termetű lények, - mint például az Óriások különféle alfajai - szá
 
 A nagy méret, magasabb Életerőt is jelent, ezért karaktered `ÉP` értéke alaphelyzetben is jelentősen magasabb. Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../template/faj_hatter.md) ez szerepel.
 
+### KP költség
+
+```
+6 KP / fok
+(ezért fizetned kell)
+```
+
 ### 1. fok
 
 🌟 **Hatás**:
