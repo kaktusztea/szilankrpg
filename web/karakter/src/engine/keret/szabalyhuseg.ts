@@ -2,7 +2,7 @@ import type { GameData } from '../data-loader';
 import type { Karakter, Tulajdonsagok } from '../types';
 import { evaluate, buildContext } from '../reactive';
 import { HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID } from '../azonosito';
-import { calcMaxAszimmetria, calcMaxHM } from '../harc/harcertekek-helpers';
+import { calcMaxAszimmetria, calcMaxCM, calcMaxHM } from '../harc/harcertekek-helpers';
 import { calcKpDetails } from './kp-calc';
 import { képzettségLimitek } from './kepzettseg-limit';
 import { checkKövetelmények } from './fortely-kovetelmeny';
@@ -61,7 +61,7 @@ export function keretHibák(data: GameData, k: Karakter): KeretHiba[] {
     const max = primer ? lim.primer : lim.szekunder;
     if (kép.szint > max) hibák.push({ keret: `képzettség ${kép.elem ? `${kép.id}/${kép.elem}` : kép.id}`, érték: kép.szint, határ: max });
   }
-  const cmMax = k.tsz * data.konstansok.arányok.max_cm_perszint;
+  const cmMax = calcMaxCM(data, k.tsz);
   if (k.CM > cmMax) hibák.push({ keret: 'CM', érték: k.CM, határ: cmMax });
   const maxHM = calcMaxHM(data, k);
   if (k.HM_TÉ + k.HM_VÉ > maxHM) hibák.push({ keret: 'HM', érték: k.HM_TÉ + k.HM_VÉ, határ: maxHM });

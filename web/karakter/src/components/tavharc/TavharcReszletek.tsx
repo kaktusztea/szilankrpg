@@ -1,5 +1,4 @@
 import type { Karakter, PushUndo } from '../../engine/types';
-import type { GameData } from '../../engine/data-loader';
 import type { CÉBontás } from '../../engine/tavharc/tavharc-calc';
 
 interface Props {
@@ -8,10 +7,11 @@ interface Props {
   karakter: Karakter;
   setKarakter: React.Dispatch<React.SetStateAction<Karakter | null>>;
   pushUndo: PushUndo;
-  konstansok: GameData['konstansok'];
+  /** Max CM (rules.json `max_CM`, `calcMaxCM`). */
+  maxCM: number;
 }
 
-export function TavharcReszletek({ bontás, gameMode, karakter, setKarakter, pushUndo, konstansok }: Props) {
+export function TavharcReszletek({ bontás, gameMode, karakter, setKarakter, pushUndo, maxCM }: Props) {
   const { fegyverCÉ, osztó, mfCÉ, idea, fortélyCÉ, harcmodorCÉ, harcmodorNév, harcmodorSzint, önuralom, cé, céAlap, isMágikus, mágikusTulajdonságCÉ } = bontás;
   const CM = karakter.CM;
 
@@ -39,9 +39,9 @@ export function TavharcReszletek({ bontás, gameMode, karakter, setKarakter, pus
           <div className="th-cm-controls">
             <button className="fort-fok-btn th-cm-btn-size" onClick={() => { pushUndo(`CM: ${CM} → ${CM - 1}`, [{ field: 'CM', prev: CM }], Math.max(0, CM - 1)); setKarakter(prev => prev ? { ...prev, CM: Math.max(0, prev.CM - 1) } : prev); }}>−</button>
             <strong className="th-cm-value">{CM}</strong>
-            <button className="fort-fok-btn th-cm-btn-size" onClick={() => { pushUndo(`CM: ${CM} → ${CM + 1}`, [{ field: 'CM', prev: CM }], CM + 1); setKarakter(prev => prev ? { ...prev, CM: Math.min(prev.CM + 1, prev.tsz * konstansok.arányok.max_cm_perszint) } : prev); }}>+</button>
+            <button className="fort-fok-btn th-cm-btn-size" onClick={() => { pushUndo(`CM: ${CM} → ${CM + 1}`, [{ field: 'CM', prev: CM }], CM + 1); setKarakter(prev => prev ? { ...prev, CM: Math.min(prev.CM + 1, maxCM) } : prev); }}>+</button>
           </div>
-          <span className="th-cm-max">max: {karakter.tsz * konstansok.arányok.max_cm_perszint}</span>
+          <span className="th-cm-max">max: {maxCM}</span>
         </div>
       )}
     </div>

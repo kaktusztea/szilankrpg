@@ -130,8 +130,8 @@ parancsnok”):
 | Fortély | fok ≤ a fortély max foka; az adott fok felvételi követelményei (`fortelyok.json` `fokok[].követelmények`: képzettség-szint, másik fortély, tiltó fortély, faji háttér) | - | - | - |
 
 - Költség: képzettség szintje szerint összesen (`data/tables/kepzettseg_kp.json`: 1:3, 2:4, 3:6, 4:9, 5:13, 6:18, 7:24, 8:31,
-  9:39, 10:48, 11:58 ...), fortély fokonként 6 KP (néhány fortély eltér: `fortelyok.json` `kp_perfok`; a faji / ingyenes
-  fortélyok 0), HM és CM pontonként 6 KP. A tulajdonság értéke a faj keretén belül (`faj_tulajdonsag_keretek.json`).
+  9:39, 10:48, 11:58 ...), fortély fokonként 6 KP (néhány fortély eltér: `fortelyok.json` `kp_perfok`; a kiemelt ingyenes
+  fortélyok 0, a faji Érzék-fortélyok is KP-ba kerülnek), HM és CM pontonként 6 KP. A tulajdonság értéke a faj keretén belül (`faj_tulajdonsag_keretek.json`).
 - **Képzettségek és fortélyok a harcon kívülre is**: a csapatot szituációkban is tesztelni fogják (md/150, `szituáció`
   lépés), ezért minden tag kapjon a szerepéhez illő képzettségeket és nem harci fortélyokat, és a KP-keretet közel
   teljesen költse el (az `ellenoriz` `KP` sora: elköltött / keret). A szituációk leggyakoribb próbái: Akrobatika, Észlelés,

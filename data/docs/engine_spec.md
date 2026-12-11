@@ -1113,9 +1113,10 @@ formula:
 output: max_HM, max_CM, max_HM_aszimmetria
 
 reactive rules.json:
-  max_HM: sum(harci_fortélyok, fok) + harcmodor_összeg + alakzatharc_szint
+  max_HM: sum(harci_fortélyok, fok) + harcmodor_összeg + alakzatharc_szint   → TS: harcertekek-helpers.ts calcMaxHM
   max_HM_aszimmetria: floor(tsz / konstansok.hm_aszimmetria_osztó)   → TS: engine/harc/harcertekek-helpers.ts calcMaxAszimmetria
-  max_CM: tsz * konstansok.arányok.max_cm_perszint
+  max_CM: tsz * konstansok.arányok.max_cm_perszint   → TS: harcertekek-helpers.ts calcMaxCM
+  (a TS csak az inputokat építi és kiértékeli a szabályt; nincs TS-másolat)
 
 note: Minden harci fortély foka számít (a Mesterfegyver és a távolsági harci fortélyok is, md/062_04).
       A harci_fortélyok ArrayContext-ben {fok} record-ok vannak.
@@ -4133,7 +4134,7 @@ Végső kiértékelés: `new Function(...)` - biztonságos (nincs user input a f
 note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: alap / fémalapanyag / kidolgozottság / méret_illeszkedés)
       egy helyen épülnek: `engine/harc/shared.ts` `páncélSzámInputok` / `páncélStringKontextus` (harc-computed, fegyver-calc, calcPancelValues).
 | `engine/harc/fegyver-calc.ts` | Per-fegyver × per-mód buildContext (fegyver-specifikus extras) | TÉ, VÉ, SP, harckeret, támadások |
-| `engine/harc/harcertekek-helpers.ts` (calcMaxAszimmetria) | Alap context (tsz) | max_HM_aszimmetria |
+| `engine/harc/harcertekek-helpers.ts` (calcMaxHM, calcMaxCM, calcMaxAszimmetria) | Alap context (tsz) + harcmodor_összeg / alakzatharc_szint + harci_fortélyok tömb | max_HM, max_CM, max_HM_aszimmetria (Harcértékek, Távharc CM, keretHibák) |
 | `engine/harc/pancel-calc.ts` (calcPancelValues, a Harcértékek fülről) | Páncél context + lookupArrays + stringCtx | páncél SFÉ/MGT/ár kijelzés |
 | `engine/keret/kepzettseg-limit.ts` | Alap context | képzettség max szint (§19) |
 | `engine/keret/szabalyhuseg.ts` (tulajdonságPontok) | Alap context (tsz) | tulajdonság pont keret (Tulajdonságok fül fejléc, sim `ellenoriz`) |
@@ -4170,7 +4171,7 @@ note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc
 | primer_költés | képlet | primer_kp + hm + cm |
 | primer_maradék | képlet | összes_kp + fortély_bónusz_kp - primer_költés |
 | elköltött_kp | képlet | kp_képzettségek + fortélyok + hm + cm |
-| maradék_kp | képlet | összes - elköltött |
+| maradék_kp | képlet | összes_kp + fortély_bónusz_kp + összes_szekunder_kp - elköltött_kp |
 | sfé_fizikai | képlet | struktúra + alapanyag + idea - rongálódás |
 | sfé_energia | képlet | struktúra + alapanyag + idea - rongálódás |
 | páncél_struktúra_mgt | lookup | struktúrák tábla |

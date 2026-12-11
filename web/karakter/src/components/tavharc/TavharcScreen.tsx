@@ -1,7 +1,7 @@
 import { Ikon } from '../common/Ikon';
 import { aktívStátuszIdk } from '../../engine/statusz';
 import { useState, useCallback, useEffect, useMemo } from 'react';
-import { harciKepzDisplayName } from '../../engine/harc/harcertekek-helpers';
+import { harciKepzDisplayName, calcMaxCM } from '../../engine/harc/harcertekek-helpers';
 import { képzKulcs } from '../../engine/azonosito';
 import type { TavharcProps, VirtuálisFegyver, TavharcPopupState } from './types';
 import { getAlkalmatlanInfo, getAktívTfDef, távharcSession, getFortélyCÉ, calcCÉBontás, calcTámadásLabel, calcVÉ, calcÚjratöltésEnyhítés, calcSzorzóÖsszeg, calcTávSP } from '../../engine/tavharc/tavharc-calc';
@@ -147,7 +147,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
         <p className="th-no-fegyver">Nincs távfegyver felvéve</p>
       )}
 
-      <TavharcReszletek bontás={bontás} gameMode={gameMode} karakter={karakter} setKarakter={setKarakter} pushUndo={pushUndo} konstansok={konstansok} />
+      <TavharcReszletek bontás={bontás} gameMode={gameMode} karakter={karakter} setKarakter={setKarakter} pushUndo={pushUndo} maxCM={calcMaxCM(data, karakter.tsz)} />
 
       <TavharcPopups
         karakter={karakter} data={data} session={session} setKarakter={setKarakter}

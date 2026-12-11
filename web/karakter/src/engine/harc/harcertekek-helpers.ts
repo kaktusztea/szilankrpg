@@ -3,22 +3,25 @@ import { bontKépzKulcs, képzettségNév, harcmodorNév, HARCMODOR_ID, TÁVOLS�
 import type { Karakter } from '../types';
 import { harcmodorÖsszeg as calcHarcmodorÖsszeg } from '../utils';
 import { findMfFok as findMfFokCanonical } from '../mf-utils';
-import { evaluate, buildContext } from '../reactive';
+import { evaluate, buildContext, buildArrayContext } from '../reactive';
 import { lookupFegyver, fortélyDef, képzettségDef } from '../lookup';
 
 // --- HM számítás ---
 
+/** Max HM (§18): the formula lives in `rules.json` (`max_HM`); here only its inputs are built and it is evaluated. */
 export function calcMaxHM(data: GameData, k: Karakter): number {
-  const harcmodorok = getHarcmodorok(data);
-  const harciFortelyNevek = new Set(
-    data.fortelySummaries.filter(d => d.csoport === 'harci').map(d => d.id)
-  );
-  const harciFokok = k.fortélyok
-    .filter(f => harciFortelyNevek.has(f.id))
-    .reduce((s, f) => s + f.fok, 0);
-  const harcmodorÖsszeg = calcHarcmodorÖsszeg(k, harcmodorok);
-  const alakzatharcSzint = képzettségSzint(k.képzettségek, 'alakzatharc');
-  return harciFokok + harcmodorÖsszeg + alakzatharcSzint;
+  const harciFortelyNevek = new Set(data.fortelySummaries.filter(d => d.csoport === 'harci').map(d => d.id));
+  const ctx = buildContext({}, k.tsz, data.konstansok, {
+    harcmodor_összeg: calcHarcmodorÖsszeg(k, getHarcmodorok(data)),
+    alakzatharc_szint: képzettségSzint(k.képzettségek, 'alakzatharc'),
+  });
+  const arrays = buildArrayContext(k.képzettségek, k.fortélyok, [], undefined, harciFortelyNevek);
+  return evaluate(data.rules.filter(r => r.id === 'max_HM'), ctx, arrays).get('max_HM') ?? 0;
+}
+
+/** Max CM (§18): `rules.json` `max_CM` (tsz × max_cm_perszint). */
+export function calcMaxCM(data: GameData, tsz: number): number {
+  return evaluate(data.rules.filter(r => r.id === 'max_CM'), buildContext({}, tsz, data.konstansok)).get('max_CM') ?? 0;
 }
 
 /**

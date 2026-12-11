@@ -13,6 +13,7 @@ const data = {
     { id: 'mesterfegyver', név: 'Mesterfegyver', csoport: 'harci' },
     { id: 'meditáció', név: 'Meditáció', csoport: 'misztikus' },
   ],
+  rules: loadGameDataSync().rules,
 } as unknown as GameData;
 
 describe('getHarcmodorok', () => {
