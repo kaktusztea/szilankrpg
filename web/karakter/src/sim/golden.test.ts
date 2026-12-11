@@ -95,6 +95,19 @@ describe('sim bemenet-ellenőrzés', () => {
     expect(() => végrehajt(hármas, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték: [{ név: 'Kiváró' }] } as Lépés, 0, data))
       .toThrow(/több ellenfél/);
   });
+  it('Plusz támadás: +1 hely a támadási sorban, azonnali VÉ csökkenés', () => {
+    const k = structuredClone(data.testKarakter);
+    k.session.aktív_taktikák = [{ név: 'Plusz támadás' }];
+    const b = structuredClone(data.testKarakter);
+    b.session.aktív_taktikák = [];
+    const v = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: b }] }, data);
+    const { világ, napló } = futtat(v, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés' }] as Lépés[], data);
+    const sor = világ.harc!.sor;
+    expect(sor.filter(s => s.ki === 'a').length).toBe(sor.filter(s => s.ki === 'b').length + 1);
+    const vé = (napló[1].eredmény as { pluszTámadásVéCsökkenés: Record<string, number> }).pluszTámadásVéCsökkenés.a;
+    expect(vé).toBeGreaterThan(0);
+    expect(harcos(világ, 'a').karakter.session.vé_csökkenés - harcos(v, 'a').karakter.session.vé_csökkenés).toBe(vé);
+  });
   it('automatikus státusz: betöltéskor felkerül, kézi törlés megmarad, forrás-változásra újra', () => {
     // test_karakter2: metal armour → Akadály → Fizikai (1), like the app's useAkadalyStatusz.
     expect(világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');

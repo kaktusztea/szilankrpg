@@ -178,13 +178,23 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
   const támadások = Object.fromEntries(ids.map(id => [id, újratölt.includes(id) ? 0
     : táv.has(id) ? távTámadások(harcos(v, id).karakter, data).szám
       : harcFejlécÉrtékek(data, harcos(v, id).karakter).ctx?.result.támadások ?? 0]));
+  // Plusz támadás (md/065_02): +1 melee attack this round, paid with an immediate VÉ csökkenés.
+  const plusz = ids.filter(id => !táv.has(id) && támadások[id] > 0 && vanTaktika(harcos(v, id).karakter, 'plusz_támadás', data));
+  for (const id of plusz) támadások[id]++;
   const sor: HarcÁllapot['sor'] = [];
   for (let i = 1; i <= Math.max(0, ...Object.values(támadások)); i++) {
     for (const s of sorrend) if (i <= támadások[s.id]) sor.push({ ki: s.id, index: i, ...(táv.has(s.id) ? { táv: true } : {}) });
   }
   const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor, ...(vár.size ? { kiváróSeb } : {}), ...(küzdelemTaktikák ? { küzdelemTaktikák } : {}), ...(küzdelemFüggő ? { küzdelemFüggő } : {}) };
-  return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor,
-    ...(újratölt.length ? { újratölt } : {}), ...(l.fegyverért?.length ? { fegyverért: l.fegyverért } : {}) } };
+  let világ: Világ = { ...v, harc };
+  const pluszVé: Record<string, number> = {};
+  for (const id of plusz) {
+    const r = fixVéCsökkentésCélon(világ, id, data.konstansok.harc_feloldás.plusz_támadás_vé_csökkenés, data);
+    világ = r.világ;
+    pluszVé[id] = r.tényleges;
+  }
+  return { világ, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor,
+    ...(plusz.length ? { pluszTámadásVéCsökkenés: pluszVé } : {}), ...(újratölt.length ? { újratölt } : {}), ...(l.fegyverért?.length ? { fegyverért: l.fegyverért } : {}) } };
 }
 
 /**
@@ -322,7 +332,8 @@ export function fixVéCsökkentésCélon(v: Világ, cél: string, érték: numbe
   return { világ: veszteség(cserél(v, cél, x => sessionCsere(x, r.session)), cél, r.diff), tényleges: r.diff };
 }
 
-const kiváró = (k: Karakter, data: GameData) => k.session.aktív_taktikák.some(t => taktikaDef(data, t.név)?.id === 'kiváró');
+const vanTaktika = (k: Karakter, id: string, data: GameData) => k.session.aktív_taktikák.some(t => taktikaDef(data, t.név)?.id === id);
+const kiváró = (k: Karakter, data: GameData) => vanTaktika(k, 'kiváró', data);
 
 /** Kiváró TÉ +3 (md/065_02) only on the first attack of the round, and only if no wound since the kezdeményezés
  *  (where it gave up the KÉ); otherwise the blow is counted without the Kiváró. */

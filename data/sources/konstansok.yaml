@@ -746,6 +746,8 @@ harc_feloldás:
   túldobás_SP: 3
   # md/064_02_09 "Győzelmi szabály": hasonló tudású / erősebb ellenfél legyőzésekor visszanyert VÉ.
   győzelmi_vé_visszanyerés: 3
+  # md/065_02 "Plusz támadás": +1 támadás a körben, cserébe azonnali VÉ csökkenés (headless sim; a webappban informatív).
+  plusz_támadás_vé_csökkenés: 3
   # md/061_04 "S4 kategóriás fájdalomtűrés": S4-be lépéskor (és utána minden sebesüléskor) képzettségpróba; kudarc → ájulás.
   s4_próba: { képzettség: "fájdalomtűrés", tulajdonság: "edzettség", nehézség: 12, kudarc_státusz: "eszmélet (3)" }
   # md/061_03 "Haldoklás": Edzettség Tulajdonságpróba, Átlagos (4); kudarc → halál.

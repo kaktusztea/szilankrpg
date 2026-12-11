@@ -1,0 +1,46 @@
+{
+  "seed": 1,
+  "kör": 0,
+  "leírás": "Helyzetkészlet: a tőrrel (Fegyverhátrány), b kétkezes karddal. b HM_TÉ / HM_VÉ: 5 (kalibrálva: a taktika nélkül, b taktikai_ai ellen kb. 40-60%). A tesztalany: a.",
+  "környezet": {},
+  "harcosok": [
+    {
+      "id": "a",
+      "oldal": 0,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0,
+        "session.fegyverfogás": "egyfegyveres",
+        "session.kétkezes_harc": false,
+        "session.aktív_fegyver_bal_index": -1,
+        "fegyverek.0.alap": "Tőr"
+      }
+    },
+    {
+      "id": "b",
+      "oldal": 1,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0,
+        "session.fegyverfogás": "egyfegyveres",
+        "session.kétkezes_harc": false,
+        "session.aktív_fegyver_bal_index": -1,
+        "fegyverek.0.alap": "Kard, kétkezes",
+        "HM_TÉ": 5,
+        "HM_VÉ": 5
+      }
+    }
+  ]
+}

@@ -17,12 +17,15 @@
  *                                                                   szint, ...; engine/keret) + main combat values; exit 1 on a broken limit
  *   node sim.mjs kombo   <forgatókönyv.json> --ki a [--szabaly mai|negy_kerdes|szabad] [--n 100] [--top 8] [--n-donto 200]
  *                                                                   taktika combo search (sim/kombo.ts): ranking JSON
+ *   node sim.mjs strategia-kereses <helyzetkészlet mappa | forgatókönyv> --ki a [--szabaly mai|negy_kerdes|szabad] [--n 40]
+ *                        [--jelolt 15] [--n-vegso 300]                state-dependent strategy search (sim/strategia-kereses.ts)
+ *   monte --strategia a=strat.json: a state-dependent strategy (sim/szabaly-strategia.ts)
  *   --tiszta (auto, monte, kombo): every harcos starts unhurt, no situations / tactics / státuszok (sim/montecarlo.ts tisztaVilág)
  *   --szigoru: a broken creation limit is an error (default: a warning on stderr)
  *   <forgatókönyv.json>: a scenario (`harcosok` and / or `csapatok: [{oldal, fájl}]`) or a team file (data/schemas/csapat.yaml)
  * Common: --data <repo data/ folder> (default: next to the bundle, ../../../data).
  */
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { createInterface } from 'readline';
@@ -32,6 +35,8 @@ import { autoHarc, type Irányító, type Válasz } from './auto';
 import { jelenet, keretJelentés } from './strategia';
 import { monteCarlo, tisztaVilág } from './montecarlo';
 import { KOMBÓ_SZABÁLYOK, kombóKeresés, type KombóSzabály } from './kombo';
+import { stratégiaEllenőrzés, type Stratégia } from './szabaly-strategia';
+import { stratégiaKeresés } from './strategia-kereses';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 import { keretHibaSzöveg, keretHibák } from '../engine/keret/szabalyhuseg';
@@ -71,12 +76,31 @@ async function main(argv: string[]): Promise<number> {
   const szabály = opció(args, '--szabaly');
   const top = opció(args, '--top');
   const nDöntő = opció(args, '--n-donto');
+  const jelölt = opció(args, '--jelolt');
+  const nVégső = opció(args, '--n-vegso');
   const kapcsoló = (név: string) => { const i = args.indexOf(név); if (i >= 0) args.splice(i, 1); return i >= 0; };
   const tiszta = kapcsoló('--tiszta');
   const szigorú = kapcsoló('--szigoru');
   const [parancs, fkÚt, másik] = args;
   if (!parancs || !fkÚt) throw new SimHiba('használat: run | step | replay | allapot <forgatókönyv.json> ... (l. cli.ts fejléc)');
   const data = loadGameDataSync(dataRoot);
+  if (parancs === 'strategia-kereses') {
+    // fkÚt: a folder of *.forgatokonyv.json (the helyzetkészlet) or one file.
+    const fájlok = statSync(fkÚt).isDirectory()
+      ? readdirSync(fkÚt).filter(f => f.endsWith('.forgatokonyv.json')).sort().map(f => resolve(fkÚt, f)) : [fkÚt];
+    if (!kiId) throw new SimHiba('--ki <harcos id> kell');
+    const sz = (szabály ?? 'mai') as KombóSzabály;
+    if (!KOMBÓ_SZABÁLYOK.includes(sz)) throw new SimHiba(`--szabaly: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
+    const helyzetek = fájlok.map(f => ({ név: f.split('/').pop()!.replace('.forgatokonyv.json', ''), világ: forgatókönyvFájl(f, data) }));
+    for (const h of helyzetek) harcos(h.világ, kiId);
+    const e = stratégiaKeresés(data, { helyzetek, ki: kiId, szabály: sz, n: n ? Number(n) : 40, jelölt: jelölt ? Number(jelölt) : 15,
+      nVégső: nVégső ? Number(nVégső) : 300, maxKör: maxKör ? Number(maxKör) : undefined });
+    process.stderr.write(`${sz}: ${e.kombóSzám} kombó, stratégia:\n${Object.entries(e.stratégia).map(([á, k]) => `  ${á}: ${k}`).join('\n')}\n`
+      + e.helyzetek.map(h => `  ${h.helyzet}: nincs ${(h.nincs * 100).toFixed(0)}%, taktikai_ai ${(h.taktikai_ai * 100).toFixed(0)}%, stratégia ${(h.stratégia * 100).toFixed(0)}%`).join('\n')
+      + `\n  átlag: nincs ${(e.átlag.nincs * 100).toFixed(1)}%, taktikai_ai ${(e.átlag.taktikai_ai * 100).toFixed(1)}%, stratégia ${(e.átlag.stratégia * 100).toFixed(1)}%\n`);
+    ki(e);
+    return 0;
+  }
   const betöltött = forgatókönyvFájl(fkÚt, data);
   const kezdő = tiszta ? tisztaVilág(betöltött, data) : betöltött;
   if (parancs !== 'ellenoriz') {
@@ -152,14 +176,17 @@ async function main(argv: string[]): Promise<number> {
       if (naplóSeed !== undefined && !naplóÚt) throw new SimHiba('--naplo-seed mellé --naplo kell');
       const darab = n ? Number(n) : 1000;
       if (!Number.isInteger(darab) || darab < 1) throw new SimHiba('--n: pozitív egész');
+      // id=fajl.json: a state-dependent strategy (sim/szabaly-strategia.ts), the harcos is egyszeru otherwise.
+      const stratégiák: Record<string, Stratégia> = {};
       const irányítás = Object.fromEntries((stratégia ?? '').split(',').filter(Boolean).map(x => {
         const [id, st] = x.split('=');
-        if (st !== 'taktikai_ai' && st !== 'egyszeru') throw new SimHiba(`--strategia ${x}: taktikai_ai / egyszeru`);
         harcos(kezdő, id);
+        if (st?.endsWith('.json')) { stratégiák[id] = stratégiaEllenőrzés(JSON.parse(readFileSync(st, 'utf-8'))); return [id, 'egyszeru' as Irányító]; }
+        if (st !== 'taktikai_ai' && st !== 'egyszeru') throw new SimHiba(`--strategia ${x}: taktikai_ai / egyszeru / <stratégia>.json`);
         return [id, st as Irányító];
       }));
       const eredmény = monteCarlo(kezdő, data, {
-        irányítás, n: darab, seedTól: seedTól ? Number(seedTól) : undefined,
+        irányítás, stratégia: stratégiák, n: darab, seedTól: seedTól ? Number(seedTól) : undefined,
         maxKör: maxKör ? Number(maxKör) : undefined, haldoklásKör: haldoklásKör ? Number(haldoklásKör) : undefined,
         futásonként: (seed, r) => { if (naplóÚt && String(seed) === naplóSeed) writeFileSync(naplóÚt, JSON.stringify(r.napló, null, 2) + '\n'); },
       });

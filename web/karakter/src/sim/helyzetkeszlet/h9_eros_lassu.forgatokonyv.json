@@ -1,0 +1,48 @@
+{
+  "seed": 1,
+  "kör": 0,
+  "leírás": "Helyzetkészlet: a erős, lassú (kétkezes buzogány), b gyors, gyenge (rövid kard). A tesztalany: a.",
+  "környezet": {},
+  "harcosok": [
+    {
+      "id": "a",
+      "oldal": 0,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0,
+        "session.fegyverfogás": "egyfegyveres",
+        "session.kétkezes_harc": false,
+        "session.aktív_fegyver_bal_index": -1,
+        "tulajdonságok.erő": 5,
+        "tulajdonságok.gyorsaság": 1,
+        "fegyverek.0.alap": "Buzogány, kétkezes"
+      }
+    },
+    {
+      "id": "b",
+      "oldal": 1,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0,
+        "session.fegyverfogás": "egyfegyveres",
+        "session.kétkezes_harc": false,
+        "session.aktív_fegyver_bal_index": -1,
+        "tulajdonságok.erő": 1,
+        "tulajdonságok.gyorsaság": 5,
+        "fegyverek.0.alap": "Kard, rövid"
+      }
+    }
+  ]
+}

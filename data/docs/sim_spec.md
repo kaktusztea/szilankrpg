@@ -247,6 +247,27 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   Kimenet: `mátrix[i][j]` (i győzelmi aránya j ellen), `rangsor` (átlag).
 - Kimenet (stdout JSON): `kombóSzám`, `szűrés` (kombó, győzelem, 95%-os hibahatár, átlag körszám, VÉ-eltolás), `döntő`.
 
+## Szituációs tesztelés: állapotfüggő stratégia, helyzetkészlet, stratégia-keresés
+
+- **Állapotfüggő stratégia** (`sim/szabaly-strategia.ts`): szabályok listája, minden kör elején az első teljesülő szabály
+  kombója kerül fel (`AutoOpció.stratégia`, a harcos különben `egyszeru`). Feltétel-mezők: `sajátÉpArány`, `célÉpArány`,
+  `sajátVéCsökkenés`, `célVéCsökkenés`, `túlerőEllene`, `ellenfélSzám`, `kör`, `fegyverviszony`; operátor: `< <= > >= = !=`.
+  `{ "ha": { "sajátÉpArány": ["<", 0.4] }, "akkor": [{ "név": "Védő", "fok": 3 }] }`, üres `ha`: mindig. CLI:
+  `monte <fk> --strategia a=strat.json`.
+- **Helyzetkészlet** (`src/sim/helyzetkeszlet/*.forgatokonyv.json`): 9 helyzet, a tesztalany `a` (test_karakter2 tiszta
+  harci állapottal: seb, helyzet, státusz, taktika nélkül). Semleges, túlerő ellenem / mellettem, hosszú / rövid fegyver,
+  lemezvért tőr ellen, csúszós talaj, VÉ-csökkenéssel kezd, erős-lassú gyors-gyenge ellen. Ahol egyoldalú lett volna, az
+  ellenfél `HM_TÉ` / `HM_VÉ`-je kalibrálva (a taktika nélkül, az ellenfél `taktikai_ai`: kb. 40-60%).
+- **Stratégia-keresés** (`sim/strategia-kereses.ts`):
+  `node dist-sim/sim.mjs strategia-kereses <mappa | forgatókönyv> --ki a [--szabaly mai|negy_kerdes|szabad] [--n 40] [--jelolt 15] [--n-vegso 300]`.
+  4 állapot (sorrendben): túlerő ellenem, bajban (ÉP < 50% vagy saját VÉ-csökkenés >= 8), ellenfél VÉ-je lent (>= 6),
+  egyébként. Jelöltek: minden kombó fix stratégiaként (`n/2` harc / helyzet, a Tettetés kimarad: a simben informatív), a
+  legjobb `jelolt` + az üres. Mohó keresés: állapotonként a legjobb jelölt, 2 menet, ugyanazokon a seedeken; pontszám: az
+  `a` oldalának átlagos győzelmi aránya a helyzeteken. Végül `n-vegso` harccal: nincs taktika / `taktikai_ai` / a talált
+  stratégia, helyzetenként. Nem-`mai` szabálynál a bejelentés `kombóSzabad`.
+- **Plusz támadás** (md/065_02): a kezdeményezéskor +1 közelharci támadás a sorban, és azonnali VÉ csökkenés
+  (`konstansok.harc_feloldás.plusz_támadás_vé_csökkenés`, a szorzó / plafon érvényes); eredmény: `pluszTámadásVéCsökkenés`.
+
 ## MCP szerver (F4f)
 
 `web/karakter/src/sim/mcp.ts` (kezelő) + `mcp-main.ts` (stdio ciklus) → `dist-sim/sim-mcp.mjs`. JSON-RPC 2.0, soronként

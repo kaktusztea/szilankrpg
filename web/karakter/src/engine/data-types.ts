@@ -380,6 +380,7 @@ export interface KonstansokRaw {
     túldobás_lépcső: number;
     túldobás_SP: number;
     győzelmi_vé_visszanyerés: number;
+    plusz_támadás_vé_csökkenés: number;
     s4_próba: { képzettség: string; tulajdonság: string; nehézség: number; kudarc_státusz: string };
     haldoklás_próba: { tulajdonság: string; nehézség: number };
     elpusztíthatatlan_min_seb: number;

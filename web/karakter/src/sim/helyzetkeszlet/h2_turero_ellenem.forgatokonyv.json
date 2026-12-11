@@ -1,0 +1,56 @@
+{
+  "seed": 1,
+  "kör": 0,
+  "leírás": "Helyzetkészlet: Túlerő ellenem: a egyedül két gyengébb ellen. A tesztalany: a.",
+  "környezet": {},
+  "harcosok": [
+    {
+      "id": "a",
+      "oldal": 0,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0
+      }
+    },
+    {
+      "id": "b",
+      "oldal": 1,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0,
+        "tulajdonságok.erő": 1,
+        "tulajdonságok.ügyesség": 1,
+        "tulajdonságok.gyorsaság": 2
+      }
+    },
+    {
+      "id": "c",
+      "oldal": 1,
+      "karakter": "../../../../../data/karakter/test_karakter2.json",
+      "módosít": {
+        "session.aktív_taktikák": [],
+        "session.sebzések": [],
+        "session.aktív_helyzetek": [],
+        "session.aktív_státuszok": [],
+        "session.aktív_manőver": "",
+        "session.narratív_módosítók": [],
+        "session.vé_csökkenés": 0,
+        "tulajdonságok.erő": 1,
+        "tulajdonságok.ügyesség": 1,
+        "tulajdonságok.gyorsaság": 2
+      }
+    }
+  ]
+}

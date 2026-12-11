@@ -7,6 +7,7 @@ import { végrehajt, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { fárasztásTiltott, haldoklik, harcképtelen, taktikaTiltóHelyzet } from './harc';
 import type { ManőverLépés } from './manover';
 import { aiEllenMp, aiKörDöntés, célválasztás, jelenet, type AiEmlék } from './strategia';
+import { stratégiaKombó, type Stratégia } from './szabaly-strategia';
 
 /**
  * Automatic fight runner (F4c): plays rounds until one side remains (or `maxKör`), every decision by the harcos'
@@ -31,6 +32,8 @@ export interface AutoOpció {
   rögzítettTaktika?: Record<string, AktívTaktika[]>;
   /** The rögzített combos skip the kombó check (`beállít kombóSzabad`): what-if rules. */
   rögzítettSzabad?: boolean;
+  /** State-dependent combo per harcos, chosen at every round start (sim/szabaly-strategia.ts); declared like rögzítettTaktika. */
+  stratégia?: Record<string, Stratégia>;
   /** Journal index of the first step (a fight continuing an existing journal, e.g. an MCP session). */
   kezdőN?: number;
 }
@@ -119,7 +122,8 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
     const távharc: string[] = [];
     for (const h of világ.harcosok) {
       if (harcképtelen(h, data)) continue;
-      const rögzített = o.rögzítettTaktika?.[h.id];
+      const st = o.stratégia?.[h.id];
+      const rögzített = st ? stratégiaKombó(st, világ, h.id, data) : o.rögzítettTaktika?.[h.id];
       if (rögzített) {
         const érték = rögzített.filter(t => {
           const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
