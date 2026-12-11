@@ -30,7 +30,7 @@
   font-size: 15px;
   cursor: pointer;
 }
-.ve-csokkentes-fv-btn.kijelolt { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.ve-csokkentes-fv-btn.kijelolt { border-color: var(--color-taktika); box-shadow: 0 0 0 1px var(--color-taktika) inset; }
 
 /* --- Sebzés bónusz section --- */
 /* --- Statikus bónusz gomb + popup --- */

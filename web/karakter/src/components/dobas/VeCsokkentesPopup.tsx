@@ -36,10 +36,11 @@ interface Props {
   onClose: (eredmény: VéCsökkentésEredmény | null) => void;
 }
 
+// Key order = button order (Fegyverelőny first).
 const FEGYVERVISZONY_LABEL: Record<Fegyverviszony, string> = {
-  fegyverhátrány: 'Fegyverhátrány',
-  fegyverazonosság: 'Fegyverazonosság',
   fegyverelőny: 'Fegyverelőny',
+  fegyverazonosság: 'Fegyverazonosság',
+  fegyverhátrány: 'Fegyverhátrány',
 };
 
 /**
