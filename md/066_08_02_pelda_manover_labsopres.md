@@ -8,16 +8,16 @@ Tetves értékei
 KÉ: 10
 TÉ: 35
 VÉ: 52
-Manőver Alap: 4
-  (11 HM / 3)
+Manőver Alap: 2
+  (11 HM / 10)
 ```
 
 ```
 Rühes értékei
 
 VÉ: 48
-Manőver Alap: 3
- (9 HM / 3)
+Manőver Alap: 1
+ (9 HM / 10)
 ```
 
 ```
@@ -45,19 +45,19 @@ TÉ = 51
 
 ```
 Tetves dobása
- + 4 (Manőver alap)
+ + 2 (Manőver alap)
  + 2 (2 Manőver Pont bónusza)
  + k10
 
-Célszám: 11
- + 3: Rühes Manőver Alap
+Célszám: 9
+ + 1: Rühes Manőver Alap
  + 8: Gáncsolás nehézsége
 ```
 
 ```
 Próbadobás
 
-(6 + k10)  vs.  11
+(4 + k10)  vs.  9
 ```
 
 Tehát ha Tetves legalább `5`-öt dob `k10`-en, akkor az **Ellenpróba** (`E`) is sikeres és így az egész manőver is az - kikaszálta ellenfele lábát.

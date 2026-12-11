@@ -380,7 +380,7 @@ Szituáció: Tetves rontott Mászás képzettségpróbát vét a szikla feléné
   - `1`: végzetes hiba
   - `2,3`: a bevetett `2` Erő pont mérséklése miatt ezeknél nincs végzetes hiba (amúgy lenne)
 
-br />
+<br />
 
 ---
 

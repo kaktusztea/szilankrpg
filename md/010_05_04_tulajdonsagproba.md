@@ -206,7 +206,7 @@ Adott Bónusz • Nehézség
 
 Azt, hogy egy próbába hányan segíthetnek be, az helyzetfüggő, nem akarunk erre képletet megadni. A KM döntsön az ésszerűség határain belül.
 
-br />
+<br />
 
 ---
 

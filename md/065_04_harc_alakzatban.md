@@ -153,11 +153,11 @@ Csámpa
      adódó bónusz
 ```
 
-### 🔆 Alakzat VÉ értéke = 49
+### 🔆 Alakzat VÉ értéke = 53
 
 ```
 +40: Alakzat tagjainak fegyveres VÉ átlaga
- +9: TÉ bónusz Védekezőszint (8) után, mint egy
+ +9: VÉ bónusz Védekezőszint (12) után, mint egy
      extra harcmodorból képzettség szintjéből
      adódó bónusz
 +4: Tagok száma (4) után

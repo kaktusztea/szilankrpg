@@ -35,7 +35,7 @@ Mielőtt a részletekbe ugranánk, hasznos lehet egy tömör áttekintő strukt�
 - Harci helyzetek: adott, vagy kialakított harci Státuszok
 - Harci taktikák: harci jelleg általános, tudatos eltolása egy irányba
 - Manőverek: egyszeri trükkök
-  - Manőver Alap: `Összes költött HM / 3 ↑`
+  - Manőver Alap: `Összes költött HM / 10 ↑`
   - Manőver Pontok: `2 x (Harcmodorok szint összege / Tapasztalati Szint ↑)`
 
 ### Távolsági harcrendszer

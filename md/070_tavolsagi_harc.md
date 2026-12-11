@@ -28,7 +28,7 @@ Támadó          Célpont
 CÉ + k20   vs   távolsági VÉ
 ```
 
-🔆 Fontos: Célzó dobás esetén **nincs** ❗ `-4` levonás az egy körön belül végzett újabb támadásokra, mint sima fegyveres harcnál. Minden dobás ugyanazzal az eredeti `CÉ` értékkel történik.
+🔆 Fontos: Célzó dobás esetén **nincs** ❗ `-3` levonás az egy körön belül végzett újabb támadásokra, mint sima fegyveres harcnál. Minden dobás ugyanazzal az eredeti `CÉ` értékkel történik.
 
 ---
 
