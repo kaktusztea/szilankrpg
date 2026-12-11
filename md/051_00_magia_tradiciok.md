@@ -25,7 +25,7 @@ Mágikus tradíció szintje
 
 A mágikus tradíciók részét képezi a mágiatörténet, a mágikus legendák, illetve az adott tradíció alá tartozó kultúra, továbbá a **Metamágia** Arkánum képzettség, amelynek szintje egyenlő magával a **Tradíció** képzettséggel (ingyen).
 
-Magát a varázslást a beavatott csak `6.` szintű mágia Tradíciótól képes végezni, valamint ez a szint az előfeltétele az Arkánumok `3.` szintű felvételének is.
+Magát a varázslást a beavatott csak `3.` szintű mágia Tradíciótól képes végezni, valamint ez a szint az előfeltétele az Arkánumok `3.` szintű felvételének is.
 
 A fentiekből következik, hogy egy karakter leghamarabb `3.` tapasztalati szinten képes először varázsolni - amennyiben maximális mértékben növelte Tradíció képzettségét.
 
