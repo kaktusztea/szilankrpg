@@ -13,6 +13,6 @@ node_modules
 web/karakter/dist
 web/karakter/public/metadata.json
 code/fegyvergenerator/output
-web/karakter/.build_counter
+web/karakter/scripts/.build_counter
 *.tsbuildinfo
 web/karakter/dist-sim
