@@ -339,16 +339,7 @@ A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. 
 
 Eljátszod, hogy képzetlenebb vagy a valóságosnál, átverve ellenfeled - ezzel esetleg meggondolatlanabb taktikákra kényszeríted ellenfeled. Persze csak akkor működik, ha még nem láttak harcolni eddig valós tudásod szerint.
 
-### Képzettségpróba
-
-Harc legelején dobnod kell egy képzettségpróbát, hogy képes vagy-e mozgásodat úgy megváltoztatni, hogy képzetlenebbnek nézz ki:
-
-```
-Harcmodor képzettség + Ügyesség
-           vs 15
-```
-
-🔆 Hatás: Sebzés esetén dönthetsz úgy, hogy nem sebzel, "mellé csaptál".
+🔆 Hatás: Sebzés esetén dönthetsz úgy, hogy nem sebzel, "mellé csaptál" és csak `VÉ` csökkentést okozol.
 
 🔆 KM tanács: ilyenkor nem tudod bemondani a kidobott Támadó Értéket, mert akkor lebuknál a megtámadott játékosnál. Ilyenkor inkább kérdezz rá a játékos `Védő Értékére`, majd jelezd, hogy "csak VÉ csökkentés".
 
