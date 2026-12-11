@@ -291,7 +291,8 @@ formula:  // ismételve minden egyes fegyverre
   TÉ = TÉ_alap + TÉ_harcmodor + TÉ_fegyver + TÉ_mesterfegyver + TÉ_fortély - merevvért_TÉ_büntetés (§12) + TÉ_idea
 
 output: TÉ (per fegyver, per mód)
-impl: rules.json → fegyver_TÉ (a TÉ_idea-t a calcFegyverResults adja hozzá utólag)
+impl: rules.json → fegyver_TÉ; a rules.json-on KÍVÜL: a TÉ_idea-t a calcFegyverResults adja hozzá utólag,
+      a §42.3 alap-csere (alapOverride) a `fegyver_alap_TÉ` inputot cseréli (engine/harc/fegyver-calc.ts)
 ```
 
 ### 5.1 Fegyver Idea (Modell 2)
@@ -332,6 +333,7 @@ formula:  // ismételve minden egyes fegyverre
   VÉ = VÉ_alap + VÉ_harcmodor + VÉ_fegyver + VÉ_mesterfegyver + VÉ_fortély + VÉ_idea
 
 output: VÉ (per fegyver, per mód)
+impl: rules.json → fegyver_VÉ; VÉ_idea és alap-csere a rules.json-on kívül, mint a §5-ben
 note: A végső VÉ-hez hozzáadódik a pajzs VÉ bónusz (lásd §13) ha session.aktív_pajzs = true.
       Pajzs VÉ: a konstansok.pajzs_hatások 2D táblából (méret × Pajzshasználat fok), lásd §13.
       Alap (fok 0) VÉ: kis 3, közepes 10, nagy 16.
@@ -386,6 +388,7 @@ formula:  // ismételve minden egyes fegyverre
   SP = fegyver.SP + erőbónusz + SP_mesterfegyver + SP_fortély + SP_idea
 
 output: SP (per fegyver, per mód)
+impl: rules.json → fegyver_SP; SP_idea, alap-csere és a fortély SP-override (calcSpOverride) a rules.json-on kívül, mint a §5-ben
 note: fegyver.SP és fegyver.erőbónusz_limit a mód `SP` / `Erőlimit` mezője (§5 módok[]).
       A sebzésjelleg (zúzó / szúró / vágó-egyenes / vágó-íves) a mód `jelleg` mezője, nem számítás.
       SP override: ha egy fortély `mód: "override"` + `cél: "SP"` + `feltétel: "fegyver:X"` módosítót tartalmaz,
@@ -524,16 +527,17 @@ formula:
 
   csatolt_db = végtagvédettség + (1 if sisak else 0)
   csatolt_mgt = csatolt_db x tag_mgt_per_db
+  lefedettség = 50 + végtagvédettség x 10 + (10 if sisak else 0)   // %; páncél nélkül 0 (rules.json: páncél_lefedettség)
 
   méret_mgt = { "passzol": 0, "nem passzol": 3, "borzalmas": 6 }[méret_illeszkedés]
 
   MGT = struktúra.mgt + alapanyag_mgt + csatolt_mgt + méret_mgt - erő
-  MGT = MAX(0, MGT)  // nem lehet negatív
+  MGT = MAX(0, CEIL(MGT))  // felkerekítve (a csatolt tag-MGT tört lehet), nem lehet negatív
 
 output: MGT
 
 reactive rules.json:
-  páncél_MGT: if(páncél_van, max(0, struktúra_mgt + alapanyag_mgt + csatolt_db * if(merev, lookup(merev_tábla,...), if(fém, lookup(fém_tábla,...), lookup(nemfém_tábla,...))) + méret_mgt - erő), 0)
+  páncél_MGT: if(páncél_van, max(0, ceil(struktúra_mgt + alapanyag_mgt + csatolt_db * if(merev, lookup(merev_tábla,...), if(fém, lookup(fém_tábla,...), lookup(nemfém_tábla,...))) + méret_mgt - erő)), 0)
 
 impl: A raw inputok (struktúra_mgt, alapanyag_mgt, csatolt_db, méret_mgt, merev, fém) lookup szabályokból jönnek.
       A feltételes lookup (kidolgozottság → tag_mgt_per_db) a rules.json-ban van nested if() + lookup() + StringContext-tel.
@@ -1081,6 +1085,8 @@ output: { kategória, bázis, dobás, célszám, siker }
 ```
 
 Feltétel: a cél taktikája Lövéskitérés (`oldal: védő`, §21.1); nem kombinálható Kitartott célzással.
+Nem gépesített: a „Testközelben” sáv (md/073) - a sávot a megadott távolság választja; a követelmények (észleli a lövést,
+van helye kitérni) KM-döntés.
 Implementáció: `engine/tavharc/loveskiteres-calc.ts`, `engine/harc/dobasok.ts → lövéskitérésDobás`; Távharc fül:
 `TavharcLoveskiteres`; sim: `sim/tavharc.ts → lövés` (`kitérés` mező).
 
@@ -1997,12 +2003,11 @@ Fallback (ha a fegyver harcmodorja nem határozható meg): az egész OR lista é
 
 **Mesterfegyver fok feloldása** (melyik fegyverre él a fortély):
 ```
-közelharc: fok = a `mesterfegyver` fortély-példány foka, ahol elem ≈ fegyver neve VAGY elem ≈ fegyver alapnév
-           (kis- / nagybetű nem számít); nincs ilyen → 0         // engine/mf-utils.ts → findMfFok
-távharc:   fok = a példány foka, ahol elem == távfegyver alapnév (pontos egyezés)   // tavharc/mesterfegyver-calc.ts → getMfFok
-bónusz:    konstansok.mesterfegyver_bónuszok[fok] → {TÉ, VÉ, SP} (§5, §6, §8); ismeretlen fok → 0
+fok = a `mesterfegyver` fortély-példány foka, ahol elem ≈ fegyver neve VAGY elem ≈ fegyver alapnév
+      (kis- / nagybetű nem számít; távfegyvernél név = alapnév); nincs ilyen → 0
+      // egy függvény minden ágra (egykezes, kétkezes, hárító, távharc): engine/mf-utils.ts → findMfFokByName
+bónusz: konstansok.mesterfegyver_bónuszok[fok] → {TÉ, VÉ, SP} (§5, §6, §8); ismeretlen fok → 0   // getMfBónusz
 ```
-Eltérés: a két ág egyezési szabálya különbözik (case-insensitive + név / pontos alapnév); egységesítés kódfeladat.
 
 ### Követelmények fortélyonként
 
@@ -2061,7 +2066,7 @@ Fegyverválasztás (Ügyesebb kéz / Gyengébb kéz):
   különben a bal kéz fegyvere törlődik, ha: bal fegyverhossz > jobb fegyverhossz, VAGY (a) / (b) sérül
   kétkezes harc csak akkor marad bekapcsolva, ha mindkét kézben van fegyver
 ```
-Implementáció: `components/harc/UgyesebbKezSelect.tsx` (shortcut: a szabály a komponensben él, engine-be költöztetendő).
+Implementáció: `engine/ketkezes.ts → kétkezesHosszMegfelel` (a korlát egy helyen: `calcKétkezesHarc`, Ügyesebb / Gyengébb kéz választó).
 
 ### 26.5 Harckeret módosítás
 
@@ -3224,6 +3229,9 @@ egy kör: győztes = a nagyobb érték; egyenlő (két ∞ is) → döntetlen (g
 output: { győztes: próbázó | ellenfél | döntetlen, körönkénti próba-eredmények }
 ```
 
+Nem gépesített: döntetlen után új ellenpróba (KM), ill. Tulajdonság-ellenpróbánál, ha patt nem lehetséges, újradobás csak
+k6-tal, Tulajdonság nélkül (md/010_05_04).
+
 ### 37.9 Szituáció-próbák
 
 Forrás: md/150_szituaciok.md, md/szituaciok/*.md (éles). Adat: `szituaciok.yaml` (séma: `schemas/szituacio.yaml`) - a
@@ -4132,7 +4140,7 @@ Támogatott operátorok és függvények:
 |------|-----------|-------|
 | Aritmetika | `+`, `-`, `*`, `/` | `tsz * 4 + 28` |
 | `floor()` | `floor(expr)` | `floor(tsz / 2)` |
-| `ceil()` | `ceil(expr)` | `ceil(harcmodor_összeg * 2 / tsz)` |
+| `ceil()` | `ceil(expr)` | `ceil(harcmodor_összeg / tsz) * 2` |
 | `min()` | `min(a, b)` | `min(erő, limit)` |
 | `max()` | `max(a, b)` | `max(0, érték)` |
 | `abs()` | `abs(expr)` | `abs(diff)` |
@@ -4565,6 +4573,9 @@ kör_vége:
 ```
 Haldoklás-próba: §45.4.
 
+Nem gépesített (md/063_01, md/064_02_01): mozgással kezdett kör → utolsó hely a kezdeményezésben; hátrasorolódás
+(önkéntes hátrébb lépés a sorban); a KM előre dobott NJK-kezdeményezés listája; Akció átváltása mozgásra.
+
 ### 44.4 Pár-szabályok (adatból)
 
 | Szabály | Adat | Hatás a feloldásban |
@@ -4648,7 +4659,9 @@ applySeb(rubrikák, típus, érték):
   HA típus != FP:                       // valós seb előbb az FP-rubrikákat írja felül, balról
     minden FP rubrikára balról, amíg maradék > 0: rubrika = {típus, sorszám}; maradék--
   minden üres rubrikára balról, amíg maradék > 0: rubrika = {típus, sorszám}; maradék--
-  // ami nem fér el, elvész (a sor tele = haldoklás, 45.4)
+  HA típus == FP:                       // túlcsordult FP (md/061_02): a tele sor FP-it balról ÉP-vé írja
+    minden FP rubrikára balról, amíg maradék > 0: rubrika = {Z, sorszám}; maradék--
+  // ami így sem fér el, elvész (a sor tele = haldoklás, 45.4)
 
 applySebFpCserével(rubrikák, típus, érték, fpCsere, minSeb):   // Elpusztíthatatlan
   csere = (típus != FP ÉS érték >= minSeb) ? MIN(MAX(0, fpCsere), érték) : 0
@@ -4699,7 +4712,8 @@ Stabilizálás: haldokló → stabilizált (a gyógyító próbát a KM / teszte
   haldoklás-próba, de minden további valós seb megöli.
 ```
 
-Nem gépesített: Harci láz (2. fokozattól nincs S4 próba), vérzés ütemezése.
+Nem gépesített: Harci láz (2. fokozattól nincs S4 próba), vérzés ütemezése, a haldoklás-próba 2 percenkénti ütemezése,
+stabilizálás (Kirurgia képzettségpróba, Nehézség 9, md/061_03).
 Implementáció: `engine/harc/ep-logic.ts`, `engine/harc/talalat.ts → sebTípus`; a sebesülés-esemény (halál, S4 próba):
 `sim/harc.ts → sebAlkalmaz`, `haldoklásPróba`, `stabilizál`. Webapp: ÉP tábla (kézi seb / gyógyítás, Elpusztíthatatlan kapcsoló).
 
@@ -4763,7 +4777,7 @@ computeTÉ / computeVÉ`, `harc/pancel-calc.ts → calcFtEnyhites`, `harc/tamada
 Forrás: md/066_02 (MP), md/066_03 (Meglepetés / Orvtámadás), md/066_04 (fázisok, Ellenpróba), md/066_05-07, md/081.
 Adat: `manoverek.yaml` (manőverenként: `nehézség`, `fázisok`, `fázis_cselekvő`, `ellenpróba_bünteti`, `megakasztás_túldobás`,
 `végrehajtás_té_módosító`, `követelmények`, `helyzetfüggő_módosítók`, `gépi_hatás`, `típus`), `konstansok.yaml → manőver`
-(`max_mp_támadó`, `max_mp_védő`, `belharc_fok_szorzó`, `végrehajtás_kocka`, `ellenpróba_kocka`, `ellenpróba_normál_hiány_eh`,
+(`max_mp_támadó`, `max_mp_védő`, `belharc_fok_szorzó`, `végrehajtás_kocka`, `ellenpróba_kocka`, `ellenpróba_normál_hiány_eh`, `sikertelen_manőver_vé_csökkentés`,
 `sentinel_nem_kísérelhető`, `sentinel_immunis`, `globális_módosítók`, `nem_belharcos_módosítók`), `rules.json: manőver_pont`.
 A manőver-lista és az alap Nehézségek: §21.4.
 
@@ -4839,7 +4853,7 @@ M (Megakasztás): a cselekvő (alap: a cél) soron kívüli támadása a §44.2 
     - találat: rendes sebzés (§44.2 4-5.)
 V (Végrehajtás): az alkalmazó támadása: TÉ + végrehajtás_té_módosító + k20 (E/H) vs a cél aktuális VÉ-je
     - találat: nincs seb (sebző manővernél a találat adatai - mód, túldobás, k20 - megmaradnak az E utáni sebzéshez)
-    - elhibázott V: VÉ csökkentés, mint sima sikertelen támadásnál (§44.2 3.)
+    - elhibázott V: a manőver sikertelen; a §44.2 3. VÉ csökkentés helyett a fix érték jár (lent)
 E (Ellenpróba):
     módosító(oldal) = MP + (belharcos manőver ? Belharcos fok × belharc_fok_szorzó : 0) + szitModÖsszeg(oldal)
     alap     = alkalmazó Manőver Alap + módosító(alkalmazó)
@@ -4852,6 +4866,11 @@ fázis sikeres a manőver szempontjából:
     E és ellenpróba_bünteti → bármely eredmény "sikeres" (a kudarc csak büntetést hoz: `büntetve`)
     M és megakasztás_túldobás → bármely eredmény "sikeres" (a találat a többlettel az E-re hat)
     egyébként: cselekvő == alkalmazó → a találat / elérés a siker; cselekvő == cél → a cél hibázása a siker
+
+sikertelen manőver → VÉ csökkentés a célon (md/066_04), egyszer, a manőver végén:
+    érték = a manőver DEFINÍCIÓJÁBAN van V fázis ? manőver.sikertelen_manőver_vé_csökkentés (1) : 0
+    // nincs k20P, fegyverviszony, szorzó; mindegy, melyik fázis buktatta (M-találat, elhibázott V, bukott E);
+    // a cél VÉ-veszteség szorzója és plafonja érvényes (§44.1). Meg nem kísérelt manőver (Erős hiány, immunis): nincs.
 ```
 
 ### 47.6 Végeredmény és hatás

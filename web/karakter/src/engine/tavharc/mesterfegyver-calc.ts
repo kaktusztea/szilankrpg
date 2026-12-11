@@ -2,13 +2,13 @@ import type { GameData } from '../data-loader';
 import { képzettségSzint, képzettségNév, TÁVOLSÁGI_HARCMODOR_ID } from '../azonosito';
 import type { Karakter } from '../types';
 import { fortélyDef, lookupTávfegyver } from '../lookup';
+import { findMfFokByName } from '../mf-utils';
 
 // Távharc Mesterfegyver logika (fok + követelmény-ellenőrzés/-szöveg).
 // Kiemelve a tavharc/helpers.ts-ből (2026-09-30 refaktor, modularizáció).
-// Megj.: a harcertekek/helpers.ts-nek külön getMfFok-ja van (más szignatúra) - szándékosan nem összevonva.
 
 export function getMfFok(k: Karakter, alap: string): number {
-  return k.fortélyok.find(f => f.id === 'mesterfegyver' && f.elem === alap)?.fok ?? 0;
+  return findMfFokByName(k, alap, alap);  // same matching as közelharc (§25)
 }
 
 export function mfKövetelményHiba(k: Karakter, data: GameData, alap: string): boolean {

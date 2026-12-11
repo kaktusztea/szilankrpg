@@ -306,6 +306,17 @@ export function párFegyverviszony(v: Világ, ki: string, cél: string, data: Ga
 }
 
 /** One blow of `ki` on `cél`: Fegyverviszony, Támadó dobás, miss → VÉ csökkentés, hit → damage (támadás / Megakasztás). */
+/**
+ * Sikertelen manőver → fix VÉ csökkentés a célon (md/066_04, `manőver.sikertelen_manőver_vé_csökkentés`); a cél
+ * VÉ-veszteség szorzója és plafonja érvényes (mint minden VÉ csökkenésnél).
+ */
+export function fixVéCsökkentésCélon(v: Világ, cél: string, érték: number, data: GameData): { világ: Világ; tényleges: number } {
+  const ck = harcos(v, cél).karakter;
+  const ch = harcFejlécÉrtékek(data, ck);
+  const r = véVáltozás(ck.session, érték, ch.hc.véVeszSzorzó, ch.hc.maxVéCsökk);
+  return { világ: veszteség(cserél(v, cél, x => sessionCsere(x, r.session)), cél, r.diff), tényleges: r.diff };
+}
+
 export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, data: GameData, kocka: Kocka): { világ: Világ; eredmény: Record<string, unknown>; talált: boolean } {
   const t = harcos(v, ki);
   const c = harcos(v, cél);
@@ -377,8 +388,9 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
     téDobás, támadóÉrték, védőVÉ: vé, ...(rongál ? { pajzsRongálás: -1 } : {}), ...(pusztakezes != null ? { pusztakezesVÉ: true, fegyveresVÉ: ch.aktívVÉ } : pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
   };
 
-  if (!sebzésFajta && támadóÉrték < vé && l.fajta === 'megakasztás') {
-    // A missed Megakasztás causes NO VÉ csökkentés (md/066_04).
+  if (!sebzésFajta && támadóÉrték < vé && (l.fajta === 'megakasztás' || l.fajta === 'végrehajtás')) {
+    // A missed Megakasztás causes NO VÉ csökkentés; a missed Végrehajtás fails the manőver, whose fixed
+    // VÉ csökkentés comes at its end (md/066_04, manőverFázis).
     return { világ, eredmény: { ...dobásRész, kimenet: 'nem_talált' }, talált: false };
   }
   if (!sebzésFajta && támadóÉrték < vé) {

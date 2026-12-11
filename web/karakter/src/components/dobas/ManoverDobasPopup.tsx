@@ -1,6 +1,5 @@
 import { LekerulGomb } from './LekerulGomb';
 import { useEffect, useRef, useState } from 'react';
-import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { PopupOverlay } from '../PopupOverlay';
@@ -8,8 +7,6 @@ import { ElonyLepteto } from './ElonyLepteto';
 import { ForrasLista } from './ForrasLista';
 import { KeziBonuszBtn } from './KeziBonuszBtn';
 import { ExtrakInfo } from './ExtrakInfo';
-import { VeCsokkentesPopup } from './VeCsokkentesPopup';
-import type { Fegyverviszony } from '../../engine/harc/ve-csokkentes-calc';
 import type { FegyverExtraDef } from '../../engine/data-types';
 import type { ExtraKontextus } from '../../engine/extrak-info-calc';
 import { netElőnySzint } from '../../engine/harc/combat-roll-info';
@@ -18,7 +15,7 @@ import type { ProbaDobás } from '../../engine/dice';
 import {
   type Mód, type FázisEredmény, type ManőverDef, type KövetelményDöntés,
   követelményÁllapot, ellenpróbaTöbblet, parseFázisok, könnyítettFázisok, helyzetKönnyítés, aktívFegyverInfo,
-  getBelharcFok, gépiHelyzetVáltozás, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, rontottVFázis,
+  getBelharcFok, gépiHelyzetVáltozás, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény, ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, sikertelenManőverVéCsökkentés,
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
 } from '../../engine/harc/manover-dobas-calc';
 import {
@@ -45,19 +42,11 @@ interface Props {
   téHatások?: DobásHatás[];
   /** Own Manőver Ellenpróba E/H sources (every active source with `cél: manőver_ellenpróba`) - added to the Normál requirement-miss Hátrány, clamp [-2,+2]. */
   ellenpróbaHatások?: DobásHatás[];
-  /** `konstansok.yaml` → `vé_csökkentés_alap` (Fegyverviszony bázis) - a rontott V fázis VÉ-csökkentéséhez. */
-  véCsökkentésAlap?: Record<Fegyverviszony, number>;
-  /** Taktika-eredetű szorzó a Fegyverviszony-alapú VÉ csökkentésre (pl. Roham: 2) - mint a Támadó dobásnál. */
-  véCsökkentésSzorzó?: number;
-  /** A szorzót adó taktika(k) neve - a VÉ-csökkentés bontásban jelenik meg. */
-  véCsökkentésSzorzóForrás?: string;
-  /** Harci helyzet-eredetű flat VÉ-csökkentés bővítések (pl. Meglepetés +2). */
-  helyzetVéCsökkentés?: { forrás: string; érték: number }[];
   /** Az aktív fegyver extrái + definíciói + kontextus a VÉ-csökkentés warninghoz. */
   fegyverExtrák?: { id: string }[];
   extraDefs?: Record<string, FegyverExtraDef>;
   extraKontextus?: ExtraKontextus;
-  /** A rontott V fázis dobásának + a hozzá választott VÉ-csökkentésnek a TÉ-chip history-ba vezetése
+  /** A sikertelen manőver (V dobás, ha volt) + a fix VÉ-csökkentésének a TÉ-chip history-ba vezetése
    *  (ugyanaz a `té_dobások` tömb, mint a Támadó dobásnál - a megjelenített érték az ellenfélé). */
   onTéDobás?: (té: number, veCsökkentés: number) => void;
   /** Harcképtelen (md/081, `harcképtelenForrások`): passzív módban a Megakasztás / Végrehajtás kimarad, csak az Ellenpróba. */
@@ -72,7 +61,7 @@ const ELLENEM_LEÍRÁS: Record<EllenemHelyzet, string> = {
   nincs: '', meglepetés: 'Nincs Megakasztás, nincs ellen-MP', orvtámadás: 'Csak Ellenpróba, nincs ellen-MP',
 };
 
-export function ManoverDobasPopup({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ, aktívVÉ, téHatások = [], ellenpróbaHatások = [], véCsökkentésAlap, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés = [], fegyverExtrák, extraDefs, extraKontextus, onTéDobás, harcképtelen = false, onClose }: Props) {
+export function ManoverDobasPopup({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ, aktívVÉ, téHatások = [], ellenpróbaHatások = [], fegyverExtrák, extraDefs, extraKontextus, onTéDobás, harcképtelen = false, onClose }: Props) {
   const könnyítés = mód === 'aktív' ? helyzetKönnyítés(session) : { meglepetés: false, orvtámadás: false };
   const vanKönnyítés = könnyítés.meglepetés || könnyítés.orvtámadás;
   const aktívFegyver = mód === 'aktív' ? aktívFegyverInfo(karakter, session, data) : null;
@@ -96,7 +85,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   // oldali táblák + globális módosítók (+ KM körülmény, belharcos manővernél nem); passzív: passzív-oldali táblák (fegyver-extrák, pl. Fegyvertörés-immunis).
   const módosítóTáblák = szitTáblákMódszerint(manőver.helyzetfüggő_módosítók, mód, data, manőver.típus === 'belharcos');
   // A popupon belül egyszerre legfeljebb egy al-popup nyitott (TÉ magyarázat / MP / Helyzetfüggő módosítók / VÉ csökkentés).
-  const [alPopup, setAlPopup] = useState<'té' | 'szit' | 'véCsökk' | 'ellenem' | null>(null);
+  const [alPopup, setAlPopup] = useState<'té' | 'szit' | 'ellenem' | null>(null);
   // Outside click in the middle of the multi-phase flow asks first (accidental tap would lose the phases)
   const [megszakításKérdés, setMegszakításKérdés] = useState(false);
   const alZár = () => setAlPopup(null);
@@ -155,13 +144,10 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   const bünteti_büntetve = végeredmény === 'sikeres' && manőver.ellenpróba_bünteti
     && fázisok.some((f, i) => f === 'E' && eredmények[i] === 'nem');
 
-  // Rontott Végrehajtás (V) → VÉ csökkentés, mint egy sima sikertelen támadás (md/066_04:
-  // „Sikertelen Manőver és VÉ csökkentés"). CSAK aktív módban és csak V fázisnál (a Megakasztás
-  // rontása NEM okoz VÉ-csökkentést). A VÉ-csökkenés az ELLENFELET éri (én támadok), ezért CSAK
-  // megjelenítés - nem írjuk a saját session.vé_csökkenés-t (mint a Támadó dobásnál). A k20 a már
-  // eldobott V (támadó) dobásból jön - l. rontottVFázis.
-  const vRontott = rontottVFázis(fázisok, eredmények, mód, vDobás != null);
-  const véCsökkGombLátszik = vRontott && !!véCsökkentésAlap;
+  // Sikertelen manőver → fix VÉ csökkentés az ELLENFÉLEN, ha a definíciójában van Végrehajtás (md/066_04).
+  // CSAK aktív módban és ha legalább egy fázis lezajlott (a meg nem kísérelt manővernél nincs); csak megjelenítés.
+  const véCsökkÉrték = mód === 'aktív' && végeredmény === 'sikertelen' && eredmények.some(e => e !== 'pending')
+    ? sikertelenManőverVéCsökkentés(manőver, mk) : 0;
 
   // Az „Extrák" gomb kontextusa a manőver-módhoz igazítva: a manőver_állapot-feltételes extrák
   // (pl. Fegyvertörés-immunis passzív oldalon) és a manőver-al-feltételes hatások helyes státuszt
@@ -430,12 +416,10 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
 
         {végeredmény !== 'folyamatban' && (
           <ManoverVegeredmeny végeredmény={végeredmény} mód={mód} manőver={manőver} büntetve={bünteti_büntetve} immunisLeírás={szitImmunis ? immunisLeírás : null}
-            alsóAkció={véCsökkGombLátszik ? (
-              <button type="button" className="manover-ve-csokk-btn manover-ve-csokk-pulse" onClick={() => setAlPopup('véCsökk')}>
-                VÉ csökkentés
-                {véCsökkentésSzorzó && véCsökkentésSzorzó !== 1 && (
-                  <span className="manover-ve-csokk-hint"> × {véCsökkentésSzorzó}{véCsökkentésSzorzóForrás ? ` (${véCsökkentésSzorzóForrás})` : ''}</span>
-                )}
+            alsóAkció={véCsökkÉrték > 0 ? (
+              // Click: the V roll (if any) + the fixed VÉ csökkentés go to the TÉ-chip history, the flow closes.
+              <button type="button" className="manover-ve-csokk-btn manover-ve-csokk-pulse" onClick={() => { onTéDobás?.(vÖsszeg ?? 0, véCsökkÉrték); onClose(); }}>
+                Ellenfél VÉ csökkentés: {véCsökkÉrték}
               </button>
             ) : helyzetGomb}
             lekerülGomb={mód === 'aktív' ? <LekerulGomb akció="manőver" data={data} session={session} setSession={setSession} /> : undefined} />
@@ -473,31 +457,6 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     )}
     {alPopup === 'té' && (
       <ManoverTePopup módosító={manőver.végrehajtás_té_módosító} standard={mk.végrehajtás_TÉ_standard} aktívTÉ={aktívTÉ} onClose={alZár} />
-    )}
-    {alPopup === 'véCsökk' && véCsökkentésAlap && vDobás && (
-      <VeCsokkentesPopup
-        k20={vDobás.eredmény}
-        kijelölt={sessionFegyverviszony(session, data)}
-        alapTáblázat={véCsökkentésAlap}
-        véCsökkentésSzorzó={véCsökkentésSzorzó}
-        véCsökkentésSzorzóForrás={véCsökkentésSzorzóForrás}
-        helyzetVéCsökkentés={helyzetVéCsökkentés}
-        fegyverExtrák={fegyverExtrák}
-        extraDefs={extraDefs}
-        extraKontextus={extraKontextus}
-        onClose={(eredmény) => {
-          // A manőver-flow a rontott V után itt ér véget: az EREDMÉNY-ablakból (eredmény != null)
-          // mellékattintva az egész flow-t zárjuk. A Fegyverviszony-választó fázisból (eredmény null)
-          // csak a VÉ-popupot - vissza a végeredmény-sávhoz.
-          if (eredmény) {
-            // A rontott V dobás + a választott VÉ-csökkentés a TÉ-chip history-ba (mint a Támadó dobás).
-            onTéDobás?.(vÖsszeg ?? 0, eredmény.végső);
-            onClose();
-          } else {
-            alZár();
-          }
-        }}
-      />
     )}
     </>
   );

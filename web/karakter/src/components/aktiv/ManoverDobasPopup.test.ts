@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseFázisok, fázisSikeres, manőverFázisSikeres, rontottVFázis, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '../../engine/harc/manover-dobas-calc';
+import { parseFázisok, fázisSikeres, manőverFázisSikeres, sikertelenManőverVéCsökkentés, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '../../engine/harc/manover-dobas-calc';
 import type { FázisEredmény } from '../../engine/harc/manover-dobas-calc';
 
 describe('parseFázisok', () => {
@@ -39,28 +39,15 @@ describe('fázisSikeres', () => {
   });
 });
 
-describe('rontottVFázis (sikertelen V → VÉ csökkentés, md/066_04)', () => {
-  const P = (s: string) => parseFázisok(s);
-  const E = (...e: FázisEredmény[]) => e;
-
-  it('aktív mód, V rontott (nem), van V-dobás → true', () => {
-    expect(rontottVFázis(P('M,V,E'), E('nem', 'nem', 'pending'), 'aktív', true)).toBe(true);
+describe('sikertelenManőverVéCsökkentés (md/066_04)', () => {
+  const mk = { sikertelen_manőver_vé_csökkentés: 1 };
+  it('a definícióban van Végrehajtás → fix 1', () => {
+    expect(sikertelenManőverVéCsökkentés({ fázisok: 'M,V,E' }, mk)).toBe(1);
+    expect(sikertelenManőverVéCsökkentés({ fázisok: 'V,E' }, mk)).toBe(1);
   });
-  it('V talált (igen) → false', () => {
-    expect(rontottVFázis(P('M,V,E'), E('nem', 'igen', 'pending'), 'aktív', true)).toBe(false);
-  });
-  it('nincs V-dobás → false (nincs k20 a VÉ-csökkentéshez)', () => {
-    expect(rontottVFázis(P('M,V,E'), E('nem', 'nem', 'pending'), 'aktív', false)).toBe(false);
-  });
-  it('passzív mód → false (engem támadnak, nem én dobok V-t)', () => {
-    expect(rontottVFázis(P('M,V,E'), E('nem', 'nem', 'pending'), 'passzív', true)).toBe(false);
-  });
-  it('nincs V fázis (csak E) → false', () => {
-    expect(rontottVFázis(P('E'), E('nem'), 'aktív', true)).toBe(false);
-  });
-  it('rontott Megakasztás (M nem) NEM okoz VÉ-csökkentést, ha V nem fut (md/066_04 🔆)', () => {
-    // M-only fázissor: a V hiányzik, így a rontott M-re sem jár VÉ-csökkentés.
-    expect(rontottVFázis(P('M'), E('nem'), 'aktív', true)).toBe(false);
+  it('nincs Végrehajtás (nem támadó, pl. Felállás földről: M,E) → 0', () => {
+    expect(sikertelenManőverVéCsökkentés({ fázisok: 'M,E' }, mk)).toBe(0);
+    expect(sikertelenManőverVéCsökkentés({ fázisok: 'E' }, mk)).toBe(0);
   });
 });
 

@@ -368,10 +368,6 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           aktívVÉ={aktívVÉ}
           téHatások={dobásInfo().téHatások}
           ellenpróbaHatások={collectManőverEllenpróbaHatások(session, karakter, data, hc.feltételTeljesül)}
-          véCsökkentésAlap={data.konstansok.vé_csökkentés_alap}
-          véCsökkentésSzorzó={véCsökkentésSzorzó}
-          véCsökkentésSzorzóForrás={véCsökkentésSzorzóForrás}
-          helyzetVéCsökkentés={hc.helyzetVéCsökkentés}
           fegyverExtrák={aktívFegyverDef?.extrák}
           extraDefs={data.fegyverExtrák}
           extraKontextus={hc.extraKontextus}

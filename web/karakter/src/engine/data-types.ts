@@ -397,7 +397,7 @@ export interface KonstansokRaw {
     aurakiterjesztés_levonás: Record<string, number>;
     auraerősítés_tábla: { komplexitás: number; bónusz: number }[];
   };
-  manőver: { max_mp_támadó: number; max_mp_védő: number; belharc_fok_szorzó: number; végrehajtás_TÉ_standard: number; végrehajtás_kocka: number; ellenpróba_kocka: number; ellenpróba_normál_hiány_eh: number; sentinel_nem_kísérelhető: number; sentinel_immunis: number; globális_módosítók: ModositoTabla[]; nem_belharcos_módosítók: ModositoTabla[] };
+  manőver: { max_mp_támadó: number; max_mp_védő: number; belharc_fok_szorzó: number; végrehajtás_TÉ_standard: number; végrehajtás_kocka: number; ellenpróba_kocka: number; ellenpróba_normál_hiány_eh: number; sikertelen_manőver_vé_csökkentés: number; sentinel_nem_kísérelhető: number; sentinel_immunis: number; globális_módosítók: ModositoTabla[]; nem_belharcos_módosítók: ModositoTabla[] };
   pinned_taktikák: string[];
   fegyver_anyagok: string[];
   páncél_méret_illeszkedés: { fokozat: string; mgt: number }[];

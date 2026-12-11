@@ -10,7 +10,8 @@ import { FokRadios, ColumnPicker, IdeaSkala, type IdeaElőnézet } from '../comm
 import { lookupFegyver } from '../../engine/lookup';
 import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
 import { ideaDelta } from '../../engine/utils';
-import { fegyverÁr } from './fegyver-ar-calc';
+import { fegyverÁr, isFémFegyver } from './fegyver-ar-calc';
+import { getMfBónusz } from '../../engine/mf-utils';
 import { árFormátum } from '../formatters';
 import { calcPancelValues } from '../../engine/harc/pancel-calc';
 import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
@@ -80,11 +81,9 @@ export function Popups({
     const fd = fp ? lookupFegyver(data.fegyverek, fp.alap) : undefined;
     if (!fp || !fd) return [];
     const mód = elsődlegesMód(fd);
-    const mf = konstansok.mesterfegyver_bónuszok?.find(b => b.fok === getMfFok(data, k, fp.alap)) ?? { TÉ: 0, VÉ: 0, SP: 0 };
+    const mf = getMfBónusz(konstansok, getMfFok(data, k, fp.alap));
     const d = ideaDelta(fp.idea, fd.idea_default, data.fegyverIdeaTabla);
-    // Non-metal weapons (wood / stone): the price uses the factory material (same rule as the weapon card)
-    const fém = (konstansok.fegyver_anyagok as string[]).includes(fd.alapanyag);
-    const ár = fegyverÁr(fd.ár_alap, fém ? fp.anyag : fd.alapanyag, fp.idea, konstansok);
+    const ár = fegyverÁr(fd.ár_alap, isFémFegyver(fd.alapanyag, konstansok) ? fp.anyag : fd.alapanyag, fp.idea, konstansok);
     return [
       { címke: 'TÉ', érték: String(mód.TÉ + mf.TÉ + d.TÉ), változás: d.TÉ },
       { címke: 'VÉ', érték: String(mód.VÉ + mf.VÉ + d.VÉ), változás: d.VÉ },

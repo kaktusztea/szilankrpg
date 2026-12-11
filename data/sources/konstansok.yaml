@@ -192,6 +192,7 @@ manőver:
   végrehajtás_kocka: 20            # Végrehajtás = támadó dobás (k20), md/066_04
   ellenpróba_kocka: 10             # Ellenpróba = Manőver Alap + k10, md/066_04
   ellenpróba_normál_hiány_eh: -2   # Normál követelmény-hiány: Hátrány-2 az Ellenpróbán, md/066_04
+  sikertelen_manőver_vé_csökkentés: 1  # sikertelen manőver (Végrehajtás fázisú) → fix VÉ csökkentés a célon, md/066_04
   # Helyzetfüggő módosító sentinel: ha egy KIVÁLASZTOTT sor értéke ez, a Manőver az adott
   # körülmények közt NEM kísérelhető meg (nem dobás-módosító, hanem jelző). L. md/066_04.
   sentinel_nem_kísérelhető: 99

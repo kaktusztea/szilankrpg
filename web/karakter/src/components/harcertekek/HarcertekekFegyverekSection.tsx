@@ -5,7 +5,7 @@ import type { GameData } from '../../engine/data-loader';
 import { ideaDelta } from '../../engine/utils';
 import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
 import { FegyverChip } from './HarcertekekFegyverChip';
-import { fegyverÁr } from './fegyver-ar-calc';
+import { fegyverÁr, isFémFegyver } from './fegyver-ar-calc';
 import { árFormátum } from '../formatters';
 import { getMfFok, mfKövetelményHiba, mfKövetelményText } from '../../engine/harc/harcertekek-helpers';
 import { SpecPicker, type PickerSource } from '../SpecPicker';
@@ -127,9 +127,8 @@ function FegyverCard({ index, fegyver, data, karakter, konstansok, onIdeaTarget,
   const mfFok = getMfFok(data, karakter, fegyver.alap);
   const hasError = mfKövetelményHiba(data, karakter, fegyver.alap);
   const errorText = mfKövetelményText(data, karakter, fegyver.alap);
-  // Fém-e a fegyver? A gyári alapanyag a fém-enumban (fegyver_anyagok) van-e. Nem-fém (fa/kő) anyaga
-  // nem hangolható (egy fabotot nem csinálsz mithrillből) → az anyag chip tiltott, az ár a gyári anyaggal számol.
-  const fém = fd ? (konstansok.fegyver_anyagok as string[]).includes(fd.alapanyag) : true;
+  // Non-metal (wood / stone): the anyag chip is disabled, the price uses the factory material.
+  const fém = fd ? isFémFegyver(fd.alapanyag, konstansok) : true;
 
   const [szerkNyitva, setSzerkNyitva] = useState(false);
   const mfMax = Math.max(0, ...(konstansok.mesterfegyver_bónuszok ?? []).map(b => b.fok));

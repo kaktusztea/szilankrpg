@@ -3,6 +3,7 @@ import type { KonstansokRaw, GameData, FegyverAlap } from './data-types';
 import { ideaDelta } from './utils';
 import { HARCMODOR_ID, harcmodorNév, képzettségSzint, fortélyFok } from './azonosito';
 import { lookupFegyver, fortélyDef } from './lookup';
+import { findMfFokByName } from './mf-utils';
 import type { FegyverResultMód } from './harc/types';
 
 interface KétkezesInput {
@@ -32,6 +33,15 @@ interface KétkezesResult extends FegyverResultMód {
   módok: FegyverResultMód[];
 }
 
+/** Kétkezes fegyverhossz-korlát (§26.4): egyik fegyver sem nagyobb a per-fegyver maxnál, és az összeg sem a max-nál. */
+export function kétkezesHosszMegfelel(
+  jobbFh: number, balFh: number,
+  k: Pick<KonstansokRaw, 'kétkezes_harc_max_fegyverméret' | 'kétkezes_harc_max_egy_fegyver'>,
+): boolean {
+  return jobbFh <= k.kétkezes_harc_max_egy_fegyver && balFh <= k.kétkezes_harc_max_egy_fegyver
+    && jobbFh + balFh <= k.kétkezes_harc_max_fegyverméret;
+}
+
 export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null {
   const { jobbFp, balFp, fegyverek, karakter: k, konstansok, harcmodorBonusz, fortelyMods } = input;
   const jobbDef = lookupFegyver(fegyverek, jobbFp.alap);
@@ -41,9 +51,7 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   const jobbFh = jobbDef.fegyverhossz;
   const balFh = balDef.fegyverhossz;
   const sumFh = jobbFh + balFh;
-  // Kétkezes limit: (1) egyik fegyver sem lehet nagyobb a per-fegyver maxnál, (2) az összeg sem a max-nál.
-  if (jobbFh > konstansok.kétkezes_harc_max_egy_fegyver || balFh > konstansok.kétkezes_harc_max_egy_fegyver) return null;
-  if (sumFh > konstansok.kétkezes_harc_max_fegyverméret) return null;
+  if (!kétkezesHosszMegfelel(jobbFh, balFh, konstansok)) return null;
 
   const khFok = fortélyFok(k.fortélyok, 'kétkezes_harc');
   const nagyobb = jobbFh >= balFh ? jobbDef : balDef;
@@ -61,8 +69,8 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   const hb = harcmodorBonusz.find(b => b.szint === harcmodorSzint);
 
   // MF
-  const mfNagyobb = k.fortélyok.find(f => f.id === 'mesterfegyver' && (f.elem === nagyobb.név || f.elem === nagyobbFp.alap))?.fok ?? 0;
-  const mfKisebb = k.fortélyok.find(f => f.id === 'mesterfegyver' && (f.elem === kisebb.név || f.elem === kisebbFp.alap))?.fok ?? 0;
+  const mfNagyobb = findMfFokByName(k, nagyobb.név, nagyobbFp.alap);
+  const mfKisebb = findMfFokByName(k, kisebb.név, kisebbFp.alap);
 
   const khBónusz = konstansok.kétkezes_harc_bónuszok;
   const khFokEntry = khBónusz?.find(b => b.fok === khFok);

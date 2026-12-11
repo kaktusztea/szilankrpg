@@ -584,17 +584,11 @@ export function ellenpróbaBiztosKudarc(dobásVégső: number, nehézség: numbe
 }
 
 /**
- * A rontott Végrehajtás (V) fázis VÉ-csökkentést okoz, mint egy sima sikertelen támadás
- * (md/066_04 „Sikertelen Manőver és VÉ csökkentés"). CSAK aktív módban és KIZÁRÓLAG a V fázisra:
- * a Megakasztás (M) rontása kifejezetten NEM okoz VÉ-csökkentést (md/066_04 🔆). A `vanVDobás` azt
- * jelzi, hogy van eldobott V (támadó) k20 - ez adja a VÉ-csökkentés kockatagját (k20P).
+ * A sikertelen manőver VÉ-csökkentése a célon (md/066_04): ha a manőver DEFINÍCIÓJÁBAN van Végrehajtás (V)
+ * fázis, fix `sikertelen_manőver_vé_csökkentés` (1), egyébként 0. Nincs k20P, fegyverviszony, szorzó; bármelyik fázis buktatta.
  */
-export function rontottVFázis(
-  fázisok: ('M' | 'V' | 'E')[], eredmények: FázisEredmény[], mód: Mód, vanVDobás: boolean,
-): boolean {
-  if (mód !== 'aktív' || !vanVDobás) return false;
-  const i = fázisok.indexOf('V');
-  return i >= 0 && eredmények[i] === 'nem';
+export function sikertelenManőverVéCsökkentés(manőver: Pick<ManőverDef, 'fázisok'>, mk: Pick<GameData['konstansok']['manőver'], 'sikertelen_manőver_vé_csökkentés'>): number {
+  return parseFázisok(manőver.fázisok).includes('V') ? mk.sikertelen_manőver_vé_csökkentés : 0;
 }
 
 /** The applier's Ellenpróba E/H sources: Normál requirement miss + the own `manőver_ellenpróba` sources (popup + sim). */

@@ -2,6 +2,7 @@ import type { HarcBaseProps } from './types';
 import type { Karakter } from '../../engine/types';
 import { getFegyverhossz, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
 import { FegyverSelectField } from './FegyverSelectField';
+import { kétkezesHosszMegfelel } from '../../engine/ketkezes';
 
 function isSpeciális(karakter: Karakter, idx: number): boolean {
   if (idx < 0) return true;
@@ -16,8 +17,7 @@ export function UgyesebbKezSelect({ data, karakter, session, setSession, pushUnd
     if (session.aktív_fegyver_bal_index < 0) return true;
     const balFh = getFegyverhossz(data, karakter.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '');
     const fFh = getFegyverhossz(data, karakter.fegyverek[f.idx]?.alap ?? '');
-    if (fFh > data.konstansok.kétkezes_harc_max_egy_fegyver || balFh > data.konstansok.kétkezes_harc_max_egy_fegyver) return false;
-    return fFh + balFh <= data.konstansok.kétkezes_harc_max_fegyverméret;
+    return kétkezesHosszMegfelel(fFh, balFh, data.konstansok);
   });
 
   return (
@@ -35,8 +35,7 @@ export function UgyesebbKezSelect({ data, karakter, session, setSession, pushUnd
           if (balIdx >= 0) {
             const jobbFh = getFegyverhossz(data, karakter.fegyverek[idx]?.alap ?? '');
             const balFh = getFegyverhossz(data, karakter.fegyverek[balIdx]?.alap ?? '');
-            if (balFh > jobbFh || balFh + jobbFh > data.konstansok.kétkezes_harc_max_fegyverméret
-                || jobbFh > data.konstansok.kétkezes_harc_max_egy_fegyver || balFh > data.konstansok.kétkezes_harc_max_egy_fegyver) {
+            if (balFh > jobbFh || !kétkezesHosszMegfelel(jobbFh, balFh, data.konstansok)) {
               balIdx = -1;
             }
           }

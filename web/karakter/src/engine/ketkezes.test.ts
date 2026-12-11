@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Karakter } from './types';
-import { calcKétkezesHarc } from './ketkezes';
+import { calcKétkezesHarc, kétkezesHosszMegfelel } from './ketkezes';
 import type { FegyverAlap } from './data-types';
 
 // Minimal weapon defs - only the fields calcKétkezesHarc reads.
@@ -133,5 +133,14 @@ describe('Beszorítva invariáns: a kétkezes ág nem érhet el beszorítható f
     const maxEgyFegyver = data.konstansok.kétkezes_harc_max_egy_fegyver as number;
     expect(beszoríthatóHosszak.length).toBeGreaterThan(0);
     expect(maxEgyFegyver).toBeLessThan(minBeszorítható);
+  });
+});
+
+describe('kétkezesHosszMegfelel (§26.4)', () => {
+  const k = { kétkezes_harc_max_egy_fegyver: 3, kétkezes_harc_max_fegyverméret: 6 };
+  it('per-fegyver és össz korlát', () => {
+    expect(kétkezesHosszMegfelel(3, 3, k)).toBe(true);
+    expect(kétkezesHosszMegfelel(4, 1, k)).toBe(false);   // egy fegyver túl hosszú
+    expect(kétkezesHosszMegfelel(3, 4, k)).toBe(false);
   });
 });

@@ -6,6 +6,7 @@ import { buildPajzsFegyverNév } from '../../engine/utils';
 import { getFegyverhossz, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
 import { FegyverSelectField } from './FegyverSelectField';
 import { lookupFegyver } from '../../engine/lookup';
+import { kétkezesHosszMegfelel } from '../../engine/ketkezes';
 
 function getKétkezesBalOpciók(
   fegyverOpciók: { név: string; idx: number }[],
@@ -23,9 +24,7 @@ function getKétkezesBalOpciók(
     if (jobbIdx < 0) return true;
     const balFh = fDef?.fegyverhossz ?? 0;
     if (balFh > jobbFh) return false;
-    // Per-fegyver limit: egyik fegyver sem lehet nagyobb a kétkezes max-nál.
-    if (balFh > data.konstansok.kétkezes_harc_max_egy_fegyver || jobbFh > data.konstansok.kétkezes_harc_max_egy_fegyver) return false;
-    return balFh + jobbFh <= data.konstansok.kétkezes_harc_max_fegyverméret;
+    return kétkezesHosszMegfelel(jobbFh, balFh, data.konstansok);
   });
 }
 

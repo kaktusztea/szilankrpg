@@ -8,11 +8,11 @@ import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/ha
 import {
   aktívFegyverInfo, ellenpróbaTöbblet, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, helyzetKönnyítés, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
   manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP, manőverVégeredmény, parseFázisok, szitModKezdőÁllapot,
-  szitModÁllapot, szitTáblákMódszerint,
+  sikertelenManőverVéCsökkentés, szitModÁllapot, szitTáblákMódszerint,
 } from '../engine/harc/manover-dobas-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type ManőverFolyamat, type Világ } from './vilag';
-import { csapás, harcképtelen, lekerülLe, párEllenőrzés, párFegyverviszony, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
+import { csapás, fixVéCsökkentésCélon, harcképtelen, lekerülLe, párEllenőrzés, párFegyverviszony, sebAlkalmaz, sorbólKövetkező, taktikaTiltóHelyzet } from './harc';
 
 /**
  * Manőver (md/066_03-04): `manőver` starts it (choices committed before the rolls: MP, requirements, helyzetfüggő
@@ -216,6 +216,10 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   else világ = mpKöltés(mpKöltés(világ, m.ki, m.mp), m.cél, m.ellenMp);
   let gépi: string[] = [];
   let sebzés: Record<string, unknown> | undefined;
+  // Sikertelen manőver → fix VÉ csökkentés a célon, ha a definíciójában van Végrehajtás (md/066_04).
+  let véCsökkentés: number | undefined;
+  const véCsökkentésÉrték = vég === 'sikertelen' ? sikertelenManőverVéCsökkentés(def, data.konstansok.manőver) : 0;
+  if (véCsökkentésÉrték > 0) ({ világ, tényleges: véCsökkentés } = fixVéCsökkentésCélon(világ, m.cél, véCsökkentésÉrték, data));
   if (vég === 'sikeres') ({ világ, alkalmazott: gépi, sebzés } = gépiHatások(világ, m, def, l, data, kocka));
   // `lekerül: manőver` (Orvtámadás) goes off after the manőver's damage (its bonuses count for that blow).
   if (vég !== 'folyamatban') világ = lekerülLe(világ, m.ki, data, 'manőver');
@@ -229,6 +233,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
       // `gépi_hatás` is applied here; the rest of the `hatás` text is the tester's (e.g. `beállít`).
       ...(vég === 'sikeres' ? { hatás: def.hatás, gépiHatás: gépi } : {}),
       ...(sebzés ? { sebzés } : {}),
+      ...(véCsökkentés !== undefined ? { véCsökkentés } : {}),
     },
   };
 }

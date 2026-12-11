@@ -50,6 +50,16 @@ describe('applySeb', () => {
     expect(result[0].típus).toBe('FP');
     expect(result[1].típus).toBe('FP');
   });
+  it('túlcsordult FP: a tele táblán az FP-ket balról Zúzott sebbé írja (md/061_02)', () => {
+    const rubrikák = [
+      { típus: 'V' as const, sorszám: 1 },
+      { típus: 'FP' as const, sorszám: 2 },
+      { típus: 'FP' as const, sorszám: 2 },
+    ];
+    const result = applySeb(rubrikák, 'FP', 1);
+    expect(result.map(r => r.típus)).toEqual(['V', 'Z', 'FP']);
+    expect(result[1].sorszám).toBe(3);
+  });
 });
 
 describe('applyGyógy', () => {

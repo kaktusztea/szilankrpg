@@ -8,6 +8,7 @@ import { elsődlegesMód } from './fegyver-calc';
 import { helyzetDefId, lookupFegyver } from '../lookup';
 import { evaluate, buildContext } from '../reactive';
 import { páncélStringKontextus, páncélSzámInputok } from './shared';
+import { findMfFokByName } from '../mf-utils';
 
 /** The armour's own values (Harcértékek fül; no session: worn or not does not matter here). */
 export function calcPancelValues(k: Karakter, data: GameData): { sfé_fizikai: number; sfé_energia: number; mgt: number; ár: number } {
@@ -96,9 +97,9 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
       if (isHárító(hDef)) {
         hárítóVÉ = elsődlegesMód(hDef!).VÉ;
         hárítóNév = hFp.név || hFp.alap;  // instance nickname for display
-        const hMfEntry = k.fortélyok.find(f => f.id === 'mesterfegyver' && (f.elem === hDef!.név || f.elem === hFp.alap));
-        if (hMfEntry) {
-          const hMf = konstansok.mesterfegyver_bónuszok.find(b => b.fok === hMfEntry.fok);
+        const hMfFok = findMfFokByName(k, hDef!.név, hFp.alap);
+        if (hMfFok) {
+          const hMf = konstansok.mesterfegyver_bónuszok.find(b => b.fok === hMfFok);
           if (hMf) hárítóVÉ += hMf.VÉ;
         }
       }

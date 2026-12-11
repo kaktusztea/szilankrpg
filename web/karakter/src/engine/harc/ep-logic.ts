@@ -42,6 +42,12 @@ export function applySeb(rubrikák: Rubrika[], típus: SebTípus, érték: numbe
   for (let i = 0; i < result.length && maradék > 0; i++) {
     if (result[i].típus === '') { result[i] = { típus, sorszám }; maradék--; }
   }
+  // Túlcsordult FP (md/061_02): a tele táblán a túlcsorduló FP-seb balról ÉP-vé (Zúzott) írja az FP-ket.
+  if (típus === 'FP') {
+    for (let i = 0; i < result.length && maradék > 0; i++) {
+      if (result[i].típus === 'FP') { result[i] = { típus: 'Z', sorszám }; maradék--; }
+    }
+  }
   return result;
 }
 

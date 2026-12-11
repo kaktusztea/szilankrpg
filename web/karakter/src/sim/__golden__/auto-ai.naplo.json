@@ -1197,9 +1197,17 @@
       },
       "összeg": 8,
       "célszám": 9,
-      "végeredmény": "sikertelen"
+      "végeredmény": "sikertelen",
+      "véCsökkentés": 1
     },
-    "változás": []
+    "változás": [
+      {
+        "harcos": "b",
+        "mező": "session.vé_csökkenés",
+        "előtte": 1,
+        "utána": 2
+      }
+    ]
   },
   {
     "n": 25,
@@ -1233,8 +1241,8 @@
       {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
-        "előtte": 1,
-        "utána": 0
+        "előtte": 2,
+        "utána": 1
       }
     ]
   },
@@ -1427,7 +1435,7 @@
         "eredmény": 14
       },
       "támadóÉrték": 55,
-      "védőVÉ": 53,
+      "védőVÉ": 52,
       "pajzsVÉNemSzámít": 0,
       "kimenet": "talált",
       "sebzésEh": 0,
@@ -1455,8 +1463,8 @@
       {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
-        "előtte": 0,
-        "utána": 3
+        "előtte": 1,
+        "utána": 4
       },
       {
         "harcos": "b",

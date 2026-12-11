@@ -17,3 +17,8 @@ export function fegyverÁr(árAlap: number | null, anyag: string, idea: number, 
   const ideaSzorzó = k.ár_szorzó_idea.find(r => r.idea === idea)?.ár_szorzó ?? 1;
   return árAlap * anyagSzorzó * ideaSzorzó;
 }
+
+/** Fém fegyver-e: a gyári alapanyag a fém-enumban (`fegyver_anyagok`). Nem-fém (fa / kő) anyaga nem hangolható, az ár a gyári anyaggal számol. */
+export function isFémFegyver(alapanyag: string, k: Pick<KonstansokRaw, 'fegyver_anyagok'>): boolean {
+  return (k.fegyver_anyagok as string[]).includes(alapanyag);
+}
