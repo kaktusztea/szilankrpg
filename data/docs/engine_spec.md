@@ -1270,7 +1270,7 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
     - Erős `harci_helyzet` hiány (`helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
     - Használt fegyvermód (csak sim, `fegyverMódHiány`): a V lépés (V nélkül a sebző E lépés) választott `mód`-jának is teljesítenie kell az Erős fegyver-követelményeket (a mód `jelleg`-ével, mint egyetlen mód) - különben SimHiba. Pl. Precíz támadás - pontra lovagi karddal csak a szúró móddal. A webapp nem tudja, melyik móddal dobsz: ott csak a fegyver dönt.
     - 0. lépés UI: minden követelmény listázva (gépieknél ✓/✗ auto-eredmény), 3 gomb: „Teljesül mind" (tiltva, ha gépi Normál hiány), „Normál hiány" (→ Hátrány-2), „Erős hiány" (→ auto-kudarc). Gépi Erős hiány → azonnali auto-kudarc, döntés nem választható.
-  - `gépi_hatás` (sikeres manőver gépi következménye; `{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?}`, build-validált): `helyzet_be` / `helyzet_ki` (`érték` = harci helyzet neve), `seb` (`érték` ÉP + `seb_típus` S/V/Z/FP), `sebzés` (fegyveres sebzés, mint találatnál; `sfé: false` = a célpont SFÉ-je nem érvényesül, `érték` = + ÉP bónusz az SFÉ után - Precíz támadás: mindkettő `sfé: false`, pontra `érték: 5`), `támadás_vesztés` (a cél következő támadása elvész), `halál`. A webapp ebből csak a SAJÁT oldal harci helyzet változását alkalmazza, gombbal (`gépiHelyzetVáltozás`; aktív = `kire: ki`, passzív = `kire: cél`); minden mást (sebzés, seb, támadás-vesztés, halál) a játékos / KM visz fel a hatás-szöveg alapján. A sim mindet alkalmazza (§44.2).
+  - `gépi_hatás` (sikeres manőver gépi következménye; `{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?, csupasz?}`, build-validált): `helyzet_be` / `helyzet_ki` (`érték` = harci helyzet neve), `seb` (`érték` ÉP + `seb_típus` S/V/Z/FP), `sebzés` (fegyveres sebzés, mint találatnál; `sfé: false` = a célpont SFÉ-je nem érvényesül, `csupasz: true` = a sebzésjelleg-módosító a `csupasz` oszlop szerint, `érték` = + ÉP bónusz az SFÉ után - Precíz támadás: mindkettő `sfé: false`, páncéltalan területre `csupasz: true`, pontra `érték: 5`), `támadás_vesztés` (a cél következő támadása elvész), `halál`. A webapp ebből csak a SAJÁT oldal harci helyzet változását alkalmazza, gombbal (`gépiHelyzetVáltozás`; aktív = `kire: ki`, passzív = `kire: cél`); minden mást (sebzés, seb, támadás-vesztés, halál) a játékos / KM visz fel a hatás-szöveg alapján. A sim mindet alkalmazza (§44.2).
 Taktikák Hatás pool: módosítók zölddel + ✔ jel a végén (beszámított jelzés).
 
 ### 21.1 Harci Taktikák
@@ -1433,7 +1433,7 @@ A helyzetek listája, `infó` szövege és gépi `hatások[]`-a: `data/sources/h
 Data layer mezők:
   tiltja_taktikákat: bool - ha true, ÖSSZES taktika disabled amíg ez a helyzet aktív.
   lekerül: ["támadás" | "manőver"] - a tulajdonos ezen akciója után lekerül (harci helyzet és státusz is; `lekerülők` / `lekerülőkLe`, helyzet-helpers.ts). Webapp: villanó „Lekerül: ..." gomb (`LekerulGomb`) a rögzített támadás után a Harc fülön, ill. az aktív manőver végeredményénél (siker és kudarc); sim: automatikus. Pl. Orvtámadás: mindkettő (md/065_03_01, md/066_03).
-    Implementált: Orvtámadás (true). Hozzáadáskor aktív taktikák automatikusan törlődnek.
+    Implementált: Orvtámadás (true). lekerül: Orvtámadás, Meglepetés (mindkettő támadás + manőver). Hozzáadáskor aktív taktikák automatikusan törlődnek.
   kizár_helyzetek: string[] - id-kat tartalmaz. Ezen helyzetek nem adhatók hozzá / eltávolítódnak hozzáadáskor.
     Pl. Orvtámadás → ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
     Többfokú helyzetek: kölcsönösen kizárják egymást (blokkolt_1/2_*, leszorítva_1/2_*, vakharc_1/2_*, tűz_ruhán_1/2_*,
@@ -4496,7 +4496,7 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
    (`-3`) akkor is, ha a támadónak 1 támadása van.
 8. Sebző manőver (`gépi_hatás` `sebzés`, Precíz támadás) sikeres Ellenpróba után: ugyanez a találat-ág, Támadó dobás nélkül. A
    túldobás és a k20 Előny a Végrehajtás dobásából jön (a mód is a V-é); V nélkül (Orvtámadás: csak E) és harcképtelen célnál
-   egyik sincs. `sfé: false` → `végső = MAX(0, SP) + érték` (az `érték` ÉP bónusz az SFÉ után, eredmény: `épBónusz`). Sikertelen E: nincs sebzés.
+   egyik sincs. `sfé: false` → `végső = MAX(0, SP) + érték`; `csupasz: true` → a páncél mátrix a `csupasz` oszlop (az `érték` ÉP bónusz az SFÉ után, eredmény: `épBónusz`). Sikertelen E: nincs sebzés.
 
 ### 44.3 Kör (md/063_01, md/064_02_01)
 

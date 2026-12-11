@@ -694,6 +694,7 @@ akció_feloldás(támadó, védő, tám_index):
     # --- E) SFÉ ---
     sfé = MAX(0, védő.származtatott.SFÉ_fizikai - támadó.fegyver.Átütés)
     HA sikeres Precíz támadás manőver (páncéltalan területre / pontra):  sfé = 0  (pontra: + 5 ÉP)
+    HA páncéltalan területre:  jelleg_bónusz a `csupasz` oszlop szerint (md/066_05)
     végső_sp = MAX(0, sp - sfé)
 
     # --- F) Alkalmazás ---
@@ -822,7 +823,7 @@ Forrás: `data/tables/harci_helyzetek.json` (40 db). Csak a közelharcra hatók.
 | Hátulról támadás | pozitív | Előny+1 té_dobás; **védő pajzs VÉ nem számít** |
 | Magasabbról | pozitív | Előny+1 té_dobás (lovas harcban NEM jár) |
 | Levegőből támadás | pozitív | Előny+2 té_dobás; Roham pluszban; Fárasztó OK |
-| Meglepetés | pozitív | Előny+1 té_dobás; **VÉ csökkentés +2**; automatikusan nyert kezdeményezés |
+| Meglepetés | pozitív | Előny+1 té_dobás; **VÉ csökkentés +2**; automatikusan nyert kezdeményezés; csak az 1. támadásra / manőverre (utána lekerül) |
 | Orvtámadás | pozitív | Előny+2 té_dobás; áldozat VÉ-je = puszta kezes Közelharc érték; **tiltja minden taktikát**; kizárja: Hátulról, Meglepetés |
 | Láthatatlan – részlegesen | pozitív | Előny+1 té_dobás; VÉ csökk +1; VÉ +5; ellene Fárasztás nem alkalmazható |
 | Láthatatlan – teljesen | pozitív | Előny+2 té_dobás; VÉ csökk +2; VÉ +10; ellene Fárasztás nem alkalmazható |

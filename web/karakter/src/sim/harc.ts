@@ -266,6 +266,8 @@ export interface CsapásOpció {
   előző?: ElőzőDobás | null;
   /** false: the target's SFÉ does not apply (Precíz támadás, gépi_hatás `sfé`). */
   sfé?: boolean;
+  /** true: the sebzésjelleg modifier uses the `csupasz` column (Precíz támadás - páncéltalan, gépi_hatás `csupasz`). */
+  csupasz?: boolean;
   /** ÉP added after SFÉ (Precíz támadás - pontra: +5, gépi_hatás `érték`). */
   épBónusz?: number;
   tétel?: HarcÁllapot['sor'][number] | null;
@@ -419,7 +421,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
     // No Támadó dobás (Orvtámadás / harcképtelen target manőver): no túldobás SP, no k20 Előny.
     const túl = k20 == null ? 0 : túldobásSP(támadóÉrték, vé, kf);
     const sebEh = l.sebzésEh ?? clampEHSzint((k20 == null ? 0 : sebzésAlapElőny(k20, mód.sebzéstípus)) + netElőnySzint(info.sebzésHatások));
-    const páncél = karakterPáncélosztály(c.karakter, c.karakter.session, data.sebzésjellegPáncélMátrix);
+    const páncél = l.csupasz ? 'csupasz' : karakterPáncélosztály(c.karakter, c.karakter.session, data.sebzésjellegPáncélMátrix);
     const pd = páncélSpDelta(data.sebzésjellegPáncélMátrix, mód.mód?.jelleg, páncél, fegyverDef?.extrák, data.fegyverExtrák,
       { ...th.hc.extraKontextus, aktorNév: mód.mód?.aktor ?? th.hc.extraKontextus.aktorNév });
     const sebDobás = sebzésDobás(sebEh, kocka);

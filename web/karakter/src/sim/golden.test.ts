@@ -392,7 +392,7 @@ describe('sim Orvtámadás (md/065_03_01)', () => {
 });
 
 describe('sim Precíz támadás sebzése (md/066_05)', () => {
-  type S = { sebzés?: { végrehajtás: unknown; túldobásSP: number; sebzésEh: number; sfé: number; épBónusz?: number; végsőSP: number; sp: number } };
+  type S = { sebzés?: { végrehajtás: unknown; túldobásSP: number; sebzésEh: number; sfé: number; épBónusz?: number; végsőSP: number; sp: number; páncélosztály: string } };
   const világ = (helyzetek: string[]) => {
     const k = structuredClone(data.testKarakter);
     // One Kard, lovag (modes: 0 = vágó, 1 = szúró).
@@ -421,6 +421,7 @@ describe('sim Precíz támadás sebzése (md/066_05)', () => {
     const ok = végrehajt(vv, { lépés: 'manőver_fázis', dobások: [10, 14] }, 2, data);
     const s = (ok.bejegyzés.eredmény as unknown as S).sebzés!;
     expect(s.végrehajtás).toMatchObject({ k20: 20 });
+    expect(s.páncélosztály).toBe('csupasz'); // uncovered area: the csupasz column (md/066_05)
     expect(s.sebzésEh).toBeGreaterThan(0);
     const nem = végrehajt(vv, { lépés: 'manőver_fázis', dobások: [1] }, 2, data);
     expect([(nem.bejegyzés.eredmény as unknown as S).sebzés, sebek(nem.világ)]).toEqual([undefined, 0]);

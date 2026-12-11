@@ -1219,6 +1219,14 @@
     },
     "változás": [
       {
+        "harcos": "a",
+        "mező": "session.aktív_helyzetek",
+        "előtte": [
+          "Meglepetés"
+        ],
+        "utána": []
+      },
+      {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
         "előtte": 0,
@@ -1360,9 +1368,7 @@
       {
         "harcos": "a",
         "mező": "session.aktív_helyzetek",
-        "előtte": [
-          "Meglepetés"
-        ],
+        "előtte": [],
         "utána": []
       }
     ]
@@ -2944,6 +2950,14 @@
         "utána": 4
       },
       {
+        "harcos": "a",
+        "mező": "session.aktív_helyzetek",
+        "előtte": [
+          "Meglepetés"
+        ],
+        "utána": []
+      },
+      {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
         "előtte": 10,
@@ -3248,9 +3262,7 @@
       {
         "harcos": "a",
         "mező": "session.aktív_helyzetek",
-        "előtte": [
-          "Meglepetés"
-        ],
+        "előtte": [],
         "utána": []
       }
     ]

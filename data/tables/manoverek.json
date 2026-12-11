@@ -1252,10 +1252,10 @@
     "fázisok": "V,E",
     "hatás": {
       "aktív": [
-        "A csapás páncéllal nem fedett területet ér: sebzés, a célpont SFÉ-je nem érvényesül."
+        "A csapás páncéllal nem fedett területet ér: sebzés, a célpont SFÉ-je nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
       ],
       "passzív": [
-        "Ellenfeled páncéllal nem fedett testrészedre mér csapást: az SFÉ-d nem érvényesül."
+        "Ellenfeled páncéllal nem fedett testrészedre mér csapást: az SFÉ-d nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
       ]
     },
     "id": "precíz_támadás_páncéltalan",
@@ -1263,7 +1263,8 @@
       {
         "típus": "sebzés",
         "kire": "cél",
-        "sfé": false
+        "sfé": false,
+        "csupasz": true
       }
     ],
     "követelmények": [

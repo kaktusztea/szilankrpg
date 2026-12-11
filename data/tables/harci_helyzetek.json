@@ -851,7 +851,7 @@
   },
   {
     "név": "Meglepetés",
-    "infó": "Előny+1 TÉ; VÉ csökkentés: +2",
+    "infó": "Előny+1 TÉ; VÉ csökkentés: +2 (csak az 1. támadásra)",
     "megjegyzések": [
       {
         "text": "Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni, akkor Meglepetésről beszélünk."
@@ -886,6 +886,10 @@
     "csoport": "pozitív",
     "rejtett": false,
     "tiltja_taktikákat": false,
+    "lekerül": [
+      "támadás",
+      "manőver"
+    ],
     "kizár_helyzetek": [],
     "feltétel_kulcs": "harci_helyzet:meglepetés"
   },

@@ -432,7 +432,7 @@ harci_helyzetek:
   tiltja_taktikákat: false
   kizár_helyzetek: ["lovas_harc", "léglovas_harc", "földön_fekve", "levegőből", "belharci_helyzet", "elvesztett_egyensúly", "harci_szekér"]
 - név: "Meglepetés"
-  infó: "Előny+1 TÉ; VÉ csökkentés: +2"
+  infó: "Előny+1 TÉ; VÉ csökkentés: +2 (csak az 1. támadásra)"
   megjegyzések:
   - text: "Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni, akkor Meglepetésről beszélünk."
   - text: "Pajzs VÉ csak akkor számít, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik."
@@ -451,6 +451,7 @@ harci_helyzetek:
   csoport: "pozitív"
   rejtett: false
   tiltja_taktikákat: false
+  lekerül: ["támadás", "manőver"]
   kizár_helyzetek: []
 - név: "Orvtámadás"
   infó: "Előny+2 TÉ;  Áldozat VÉ: Közelharc Puszta kézzel"

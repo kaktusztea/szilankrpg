@@ -281,7 +281,7 @@ function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, l: Man
         const vh = m.végrehajtás;
         const r = csapás(világ, m.ki, m.cél, {
           fajta: 'sebzés', előző: vh ?? null, mód: vh?.mód ?? l.mód, sebzésEh: l.sebzésEh, sebzésKézi: l.sebzésKézi,
-          elpusztíthatatlan: l.elpusztíthatatlan, sfé: h.sfé, épBónusz: h.érték != null ? Number(h.érték) : undefined,
+          elpusztíthatatlan: l.elpusztíthatatlan, sfé: h.sfé, csupasz: h.csupasz, épBónusz: h.érték != null ? Number(h.érték) : undefined,
         }, data, kocka);
         világ = r.világ;
         sebzés = r.eredmény;

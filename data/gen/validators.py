@@ -213,10 +213,12 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                         errors.append(f"{ctx}: hibás feltétel '{f}' (képzettség_szint:<létező képzettség>:<min>-<max>)")
         for gh in m.get('gépi_hatás') or []:
             t = gh.get('típus')
-            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus', 'sfé'} or gh.get('kire') not in ('alkalmazó', 'cél'):
-                errors.append(f"{ctx}: gépi_hatás {{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?}} kell: {gh}")
+            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus', 'sfé', 'csupasz'} or gh.get('kire') not in ('alkalmazó', 'cél'):
+                errors.append(f"{ctx}: gépi_hatás {{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?, csupasz?}} kell: {gh}")
             elif 'sfé' in gh and (t != 'sebzés' or not isinstance(gh['sfé'], bool)):
                 errors.append(f"{ctx}: gépi_hatás sfé (bool) csak sebzés típusnál: {gh}")
+            elif 'csupasz' in gh and (t != 'sebzés' or not isinstance(gh['csupasz'], bool)):
+                errors.append(f"{ctx}: gépi_hatás csupasz (bool) csak sebzés típusnál: {gh}")
             elif t == 'sebzés' and 'érték' in gh and (not isinstance(gh['érték'], int) or isinstance(gh['érték'], bool) or gh['érték'] < 0):
                 errors.append(f"{ctx}: gépi_hatás sebzés érték: +ÉP bónusz (nemnegatív egész): {gh}")
             elif t in ('helyzet_be', 'helyzet_ki'):

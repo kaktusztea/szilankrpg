@@ -609,4 +609,6 @@ export interface ManoverGépiHatás {
   seb_típus?: 'S' | 'V' | 'Z' | 'FP';
   /** `sebzés`: false = the target's SFÉ does not apply (Precíz támadás). */
   sfé?: boolean;
+  /** `sebzés`: true = the sebzésjelleg modifier uses the `csupasz` column (uncovered area, md/066_05). */
+  csupasz?: boolean;
 }

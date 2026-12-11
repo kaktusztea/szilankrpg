@@ -492,12 +492,12 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "A csapás páncéllal nem fedett területet ér: sebzés, a célpont SFÉ-je nem érvényesül."
+      - "A csapás páncéllal nem fedett területet ér: sebzés, a célpont SFÉ-je nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
     passzív:
-      - "Ellenfeled páncéllal nem fedett testrészedre mér csapást: az SFÉ-d nem érvényesül."
+      - "Ellenfeled páncéllal nem fedett testrészedre mér csapást: az SFÉ-d nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
   id: "precíz_támadás_páncéltalan"
   gépi_hatás:
-    - { típus: "sebzés", kire: "cél", sfé: false }
+    - { típus: "sebzés", kire: "cél", sfé: false, csupasz: true }
   követelmények:
     - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás 6.szint" }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély" }

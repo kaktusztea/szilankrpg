@@ -1038,6 +1038,14 @@
         "mező": "session.manőver_pont_használt",
         "előtte": 1,
         "utána": 2
+      },
+      {
+        "harcos": "b",
+        "mező": "session.aktív_helyzetek",
+        "előtte": [
+          "Meglepetés"
+        ],
+        "utána": []
       }
     ]
   },
@@ -1229,11 +1237,8 @@
       {
         "harcos": "b",
         "mező": "session.aktív_helyzetek",
-        "előtte": [
-          "Meglepetés"
-        ],
+        "előtte": [],
         "utána": [
-          "Meglepetés",
           "Földön fekve"
         ]
       }
@@ -1319,7 +1324,6 @@
       "té": 51,
       "téEh": 0,
       "téHatások": [
-        "Meglepetés: előny 1",
         "Földön fekve: hátrány -2"
       ],
       "téDobás": {
