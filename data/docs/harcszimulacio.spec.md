@@ -9,6 +9,8 @@
 
 **Verzió**: 2026-09-27 · Forrásállapot: `konstansok.yaml` version + `golden.test.ts` (15 unit teszt zöld)
 
+**Viszony az engine_spec-hez** (2026-12-11): a motor-szabályok kanonikus forrása az [engine_spec.md](engine_spec.md) (a webapp és a headless sim ezt valósítja meg). Ez a dokumentum a Python balansz-eszközök (`code/fegyvergenerator/`, `code/balance/`) önhordó harc-spec-je: a §3-§9 szabály-kivonat, a §11-§17 (referencia statblokkok, célválasztás, ambiguitás-regiszter, önteszt, következetlenségek) csak itt él. **Átfedés vagy eltérés esetén az engine_spec a mérvadó**; az eltérést itt kell javítani (vagy a §16-ban jelezni). A fejezetek elején a megfelelő engine_spec szekció.
+
 ---
 
 ## §0 Használati szerződés
@@ -141,6 +143,8 @@ harcos:
 ---
 
 ## §3 Származtatott értékek - formulák
+
+> Kanonikus: [engine_spec §3-§14, §26](engine_spec.md#3-életerő-pont-ép) (fegyverenkénti értékek: §5-§9, páncél: §10-§12, pajzs: §13, kétkezes: §26)
 
 Sorrend kötött: a `páncél_MGT` kell a `harckeret`hez, a `harckeret` a `támadások`hoz.
 
@@ -369,6 +373,8 @@ FT_enyhítés = a legnagyobb küszöb, amit a Fájdalomtűrés szint elér:
 
 ## §4 Kockaprimitívek
 
+> Kanonikus: [engine_spec §48](engine_spec.md#48-kocka-primitívek-harc-és-próba-közös)
+
 ```
 k20()            → egyenletes 1..20
 k10()            → egyenletes 1..10
@@ -421,6 +427,8 @@ kap clampet `[-2, +2]`.
 ---
 
 ## §5 A VÉ csökkentés rendszere - a harcrendszer motorja
+
+> Kanonikus: [engine_spec §44.1-§44.2](engine_spec.md#441-vé-könyvelés-véváltozás-véregeneráció), fegyverviszony: [engine_spec §44.5](engine_spec.md#445-fegyverviszony-feloldása-pár-szinten), aktuális harcértékek: [engine_spec §46](engine_spec.md#46-aktuális-harcértékek-pipeline)
 
 Ez a legfontosabb és leggyakrabban félreértett alrendszer. A harc **nem** attól dől el,
 hogy elfogy az ÉP, hanem attól, hogy összeomlik a VÉ, és a túldobás miatt a sebzés
@@ -566,6 +574,8 @@ fordíthatja pozitívba.
 ---
 
 ## §6 Kör feloldási algoritmus
+
+> Kanonikus: [engine_spec §44.3](engine_spec.md#443-kör-md063_01-md064_02_01), taktika-érvényesség: [engine_spec §21.1](engine_spec.md#211-harci-taktikák), rubrika: [engine_spec §45](engine_spec.md#45-ép-rubrika-könyvelés-haldoklás)
 
 ```
 harc(csapatok, max_kör = 40):
@@ -766,6 +776,8 @@ ellen; kudarc → elájul (`Eszmélet (3)`). Sikernél csak a következő sebes�
 
 ## §7 Taktikák - gépi tábla
 
+> Kanonikus: [engine_spec §21.1](engine_spec.md#211-harci-taktikák)
+
 Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 
 ### Közelharci taktikák
@@ -797,6 +809,8 @@ Távharci taktikák (a közelharci szimulációban nem használatosak):
 ---
 
 ## §8 Harci helyzetek - gépi tábla
+
+> Kanonikus: [engine_spec §21.2](engine_spec.md#212-harci-helyzetek)
 
 Forrás: `data/tables/harci_helyzetek.json` (40 db). Csak a közelharcra hatók.
 
@@ -853,6 +867,8 @@ VÉ kiterjesztés, Közrefogás.
 ---
 
 ## §9 Státuszok - a közelharcra hatók
+
+> Kanonikus: [engine_spec §22](engine_spec.md#22-státuszok-és-hatások), Sérült automatika: [engine_spec §33](engine_spec.md#33-sérült-státusz-automatika)
 
 Forrás: `data/tables/statuszok.json`. Formátum: `"Név (fok)"`.
 

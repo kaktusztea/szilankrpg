@@ -125,8 +125,8 @@ képzettség / fortély "Kapcsolódó szituációk" linkjeit (`kapcsolódik`).
 
 `ellenpróba`: `{ próbázó, ellenfél, darab? }` - két próba-lépés (`tulajdonságpróba` / `képzettségpróba`, `nehézség` /
 `ellenpróba` / `dobások` nélkül). Eredmény: `{ próbázó, ellenfél, győztes }`, `darab > 1`-nél `{ körök, győztes }`.
-A nagyobb összeg nyer; Biztos siker minden dobást ver, tiltott / Lehetetlen mindenkinek kikap. Döntetlen: `győztes: null` -
-a hatás is döntetlen, a KM indokolt esetben újabb ellenpróbát rendelhet el (md/030_06_01 "Döntetlen ellenpróba"; a teszter: új lépés). Összetett ellenpróba: a több megnyert kör nyer (md/030_06_01).
+Szabály (győztes, Biztos siker / Lehetetlen, döntetlen, összetett): engine_spec §37.8; szituáció-ág, módosítók, nehézség:
+§37.9. Döntetlen: `győztes: null` (a KM újabb ellenpróbát rendelhet el - a teszter: új lépés).
 
 Nincs gépi próbája (üres `próbák`, `szituáció` lépésre hiba): 14 / 47 szituáció. A harciak a meglévő lépésekkel játszhatók
 le (`manőver`, `támadás`, `lövés`, `kezdeményezés`): a recept a szituáció `megjegyzés`-e (a hibaüzenet is kiírja), lejátszva:
@@ -137,13 +137,9 @@ le (`manőver`, `támadás`, `lövés`, `kezdeményezés`): a recept a szituáci
 A döntéseket (ki kit támad, milyen taktikával, passzol-e) a teszter hozza; a sim a szabályt és a sorrendet tartja be.
 Taktika / helyzet / fegyverfogás: `beállít` (`session.aktív_taktikák`, `session.aktív_helyzetek`, ...).
 
-**Automatikus Közrefogás** (F4g, md/065_03_02): pozíció nincs, ezért közelítés - közrefogott, akit ebben vagy az előző
-körben 2+ különböző, harcképes ellenfél támadott közelharcban (`harc.támadók` / `előzőTámadók`; a folyó támadás támadója
-is számít). A közrefogott harcos Fegyverelőnye semleges: ha ő támad Fegyverelőnyből, és ha őt Fegyverhátrányból támadják,
-mindkettő Fegyverazonosság (eredmény: `közrefogva: true`). A kézi `Közrefogás` helyzet (a közrefogó oldalán) változatlanul
-működik. **Beszorítva** (md/065_03_03): a Beszorítható (enyhén / nagyon) fegyverrel beszorított harcos Fegyverhátrányban van,
-az ellenfele Fegyverelőnyben, a fegyverhossztól függetlenül; ha mindkettő ilyen, Fegyverazonosság. A sorrend: fegyverhossz →
-Beszorítva → Közrefogás. A `taktikai_ai` helyzetfelmérése ugyanezt a viszonyt használja (Közrefogás nélkül). Lövés nem számít támadónak. A `jelenet` harcosonként mutatja: `közrefogva`, `támadói`.
+**Fegyverviszony, Beszorítva, automatikus Közrefogás** (F4g): szabály és sorrend: engine_spec §44.5. A közrefogás a
+`harc.támadók` / `előzőTámadók` nyilvántartásból számol; eredmény: `közrefogva: true`. A `taktikai_ai` helyzetfelmérése
+ugyanezt a viszonyt használja (Közrefogás nélkül). A `jelenet` harcosonként mutatja: `közrefogva`, `támadói`.
 
 | Lépés | Mezők | Mit csinál |
 |---|---|---|

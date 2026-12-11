@@ -1,22 +1,105 @@
 # Engine Spec - Szilánk RPG Karakteralkotó kalkulációk
 
-Ez a dokumentum leírja a webes karakteralkotó engine összes számítását.
-Minden formulánál megadjuk az inputokat (honnan jönnek), a képletet, és az outputot.
+Ez a dokumentum leírja a motor (webapp + headless sim) minden olyan mechanikáját, ami nem fejezhető ki a data layerben
+(yaml / `rules.json`): meta-kóddal, hogy a motor a kód olvasása nélkül újraírható legyen. Minden formulánál megadjuk az
+inputokat (honnan jönnek), a képletet / algoritmust és az outputot. Belépő: [§0 Motor-áttekintés](#0-motor-áttekintés).
 
 ## Tartalom (téma szerint)
 
 A § szám a szekció stabil azonosítója (kód- és doksi-hivatkozásokban), NEM sorrend - új szekció a végére kerül.
+
+### Motor (újrafelhasználható szabály-mechanika)
 
 - **Karakteralkotás**: [§1 KP (Karakteralkotó Pontok)](#1-kp-karakteralkotó-pontok) · [§2 Tulajdonság pontok](#2-tulajdonság-pontok) · [§3 Életerő Pont (ÉP)](#3-életerő-pont-ép) · [§18 HM / CM limitek](#18-hm--cm-limitek) · [§19 Képzettség limitek](#19-képzettség-limitek) · [§20 Faj háttér és tulajdonság keretek](#20-faj-háttér-és-tulajdonság-keretek)
 - **Fortélyok**: [§16 Fortély módosítók alkalmazása](#16-fortély-módosítók-alkalmazása) · [§24 Kalkulált feltételek (fortély módosítókban)](#24-kalkulált-feltételek-fortély-módosítókban) · [§25 Fortély követelmények](#25-fortély-követelmények) · [§35b Fortély schema mezők](#35b-fortély-schema-mezők)
 - **Harcértékek (közelharc)**: [§4 Kezdeményező Érték (KÉ)](#4-kezdeményező-érték-ké) · [§5 Támadó Érték (TÉ) - fegyverenként](#5-támadó-érték-té---fegyverenként) · [§6 Védő Érték (VÉ) - fegyverenként](#6-védő-érték-vé---fegyverenként) · [§8 Sebzés Pont (SP) - fegyverenként](#8-sebzés-pont-sp---fegyverenként) · [§9 Harckeret (támadások száma) - fegyverenként](#9-harckeret-támadások-száma---fegyverenként) · [§23 Több támadás TÉ levonás](#23-több-támadás-té-levonás) · [§26 Kétkezes harc](#26-kétkezes-harc) · [§27 Fegyverfogás](#27-fegyverfogás) · [§36 Harci képzettségek - Harcértékek fül](#36-harci-képzettségek---harcértékek-fül) · [§14 Manőver Alap / Manőver Pont](#14-manőver-alap--manőver-pont)
 - **Páncél, pajzs, felszerelés**: [§10 Páncél SFÉ](#10-páncél-sfé) · [§11 Páncél MGT](#11-páncél-mgt) · [§12 Merevvért TÉ büntetés](#12-merevvért-té-büntetés) · [§13 Pajzs bónuszok és büntetések](#13-pajzs-bónuszok-és-büntetések) · [§15 Felszerelés (próba-Hátrány)](#15-felszerelés-próba-hátrány) · [§43 Fegyver és páncél ár-modell](#43-fegyver-és-páncél-ár-modell)
 - **Távharc**: [§7 Célzó Érték (CÉ) - fegyverenként](#7-célzó-érték-cé---fegyverenként) · [§17 Távharc kalkulátor (CÉ + VÉ)](#17-távharc-kalkulátor-cé--vé)
-- **Harci helyzetek, taktikák, státuszok, effektek**: [§21 Aktív fül - Taktikák, Manőverek, Helyzetek](#21-aktív-fül---taktikák-manőverek-helyzetek) · [§22 Státuszok és Hatások](#22-státuszok-és-hatások) · [§33 Sérült státusz automatika](#33-sérült-státusz-automatika) · [§38 Lovas harc rendszer](#38-lovas-harc-rendszer) · [§42 Egységes effekt-modell (implementálva; kis maradék: 42.6)](#42-egységes-effekt-modell-implementálva-kis-maradék-426)
 - **Próbák**: [§37 Próbadobások és Célszámok](#37-próbadobások-és-célszámok)
-- **Misztikum**: [§34 Aura](#34-aura) · [§35 Misztikus fül - webapp](#35-misztikus-fül---webapp)
-- **Alkalmazás, adatkezelés, motor**: [§41 Reactive Engine implementáció](#41-reactive-engine-implementáció) · [§29 Undo Stack](#29-undo-stack) · [§30 Local Storage Cache](#30-local-storage-cache) · [§30b Karakter Schema verziókezelés](#30b-karakter-schema-verziókezelés) · [§31 Multi-karakter mentés](#31-multi-karakter-mentés) · [§31b Karakter verziók (checkpoint)](#31b-karakter-verziók-checkpoint) · [§32 Screen hibahatár (ScreenErrorBoundary)](#32-screen-hibahatár-screenerrorboundary) · [§40 Karakter URL Export (megosztás)](#40-karakter-url-export-megosztás)
-- **Tervek (nem implementált)**: [§28 Harc alakzatban (TERV - NEM IMPLEMENTÁLT)](#28-harc-alakzatban-terv---nem-implementált) · [§39 Méreggenerátor (TERV - NEM IMPLEMENTÁLT)](#39-méreggenerátor-terv---nem-implementált)
+- **Harci helyzetek, taktikák, státuszok, effektek**: [§21 Aktív fül - Taktikák, Manőverek, Helyzetek](#21-aktív-fül---taktikák-manőverek-helyzetek) · [§22 Státuszok és Hatások](#22-státuszok-és-hatások) · [§33 Sérült státusz automatika](#33-sérült-státusz-automatika) · [§38 Lovas harc rendszer](#38-lovas-harc-rendszer) · [§42 Egységes effekt-modell (implementálva; kis maradék: 42.6)](#42-egységes-effekt-modell-implementálva-kis-maradék-426)
+- **Misztikum**: [§34 Aura](#34-aura)
+- **Harc-feloldás (két fél között)**: [§44 Harc-feloldás két fél között (headless sim)](#44-harc-feloldás-két-fél-között-headless-sim) · [§45 ÉP rubrika-könyvelés, haldoklás](#45-ép-rubrika-könyvelés-haldoklás) · [§46 Aktuális harcértékek (pipeline)](#46-aktuális-harcértékek-pipeline) · [§47 Manőver feloldás (fázis-algoritmus)](#47-manőver-feloldás-fázis-algoritmus)
+- **Motor-mag**: [§0 Motor-áttekintés](#0-motor-áttekintés) · [§41 Reactive Engine implementáció](#41-reactive-engine-implementáció) · [§48 Kocka-primitívek (harc és próba közös)](#48-kocka-primitívek-harc-és-próba-közös)
+
+### Webapp-réteg (UI, adatkezelés - nem a motor része)
+
+- **Fülek**: [§35 Misztikus fül - webapp](#35-misztikus-fül---webapp)
+- **Alkalmazás, adatkezelés**: [§29 Undo Stack](#29-undo-stack) · [§30 Local Storage Cache](#30-local-storage-cache) · [§30b Karakter Schema verziókezelés](#30b-karakter-schema-verziókezelés) · [§31 Multi-karakter mentés](#31-multi-karakter-mentés) · [§31b Karakter verziók (checkpoint)](#31b-karakter-verziók-checkpoint) · [§32 Screen hibahatár (ScreenErrorBoundary)](#32-screen-hibahatár-screenerrorboundary) · [§40 Karakter URL Export (megosztás)](#40-karakter-url-export-megosztás)
+
+### Tervek (nem implementált)
+
+- [§28 Harc alakzatban (TERV - NEM IMPLEMENTÁLT)](#28-harc-alakzatban-terv---nem-implementált) · [§39 Méreggenerátor (TERV - NEM IMPLEMENTÁLT)](#39-méreggenerátor-terv---nem-implementált)
+
+## §0 Motor-áttekintés
+
+Belépő a motor újrafelhasználásához: mi adat, mi állapot, és milyen sorrendben áll össze egy érték. A részletek a hivatkozott §-okban.
+
+### 0.1 Rétegek
+
+```
+md/ (szabálykönyv, éles)                  - a szabály forrása; a gépi kivonat ehhez igazodik
+data/sources/*.yaml + data/schemas/*.yaml - kanonikus ADAT (fegyverek, fortélyok, taktikák, helyzetek, státuszok,
+                                            hatások, manőverek, szituációk, konstansok, ...)
+data/gen/*.py (+ gate-ek)                 - yaml → data/tables/*.json, validálás (séma, hivatkozás, md-egyezés)
+data/rules.json                           - reactive KÉPLETEK (§41): karakterből számolt alapértékek (ÉP, KÉ, TÉ_alap, ...)
+engine/ (TS, pure)                        - minden, ami nem fejezhető ki adatként: ez a dokumentum írja le (meta-kód)
+webapp (components/, hooks/) | sim/       - két hívó ugyanarra a motorra: egy-karakteres lap / több-szereplős headless harc
+```
+
+A motor által betöltött táblák egy listában: `engine/game-data-fajlok.ts` (a böngésző és a Node-betöltő is ezt olvassa).
+Generált JSON-t nem kézzel javítunk: a yaml-ban / md-ben cserélünk, majd regenerálunk.
+
+### 0.2 Állapot
+
+```
+Karakter (tartós, mentett): tsz, tulajdonságok, HM_TÉ / HM_VÉ, CM, képzettségek, fortélyok, hátterek, fegyverek,
+                            távfegyverek, páncél, pajzs, felszerelés, (lény_regeneráció)          - §1-§20, §31
+Session (harci pillanatkép, a karakter része): aktív fegyver-indexek (jobb / bal / táv), fegyverfogás, kétkezes_harc,
+                            aktív_pajzs / aktív_páncél, aktív_taktikák (fokkal), aktív_helyzetek, aktív_státuszok
+                            (+ auto_státuszok), aktív_manőver, sebzések (rubrikák), vé_csökkenés, manőver_pont_használt,
+                            pajzs_bénítás                                                          - §22.6, §44-§47
+Világ (csak sim): harcosok (karakter-másolat + oldal + halott / stabilizált), kör, kezdeményezési sor, folyó manőver,
+                            körönkénti nyilvántartások (támadók, VÉ-veszteség, Roham-csere)        - sim_spec
+```
+
+Minden motor-függvény pure: (adat, karakter, session) → érték, illetve (állapot, lépés, kocka) → új állapot. A kockát a hívó
+adja (§48), így a sim determinisztikusan visszajátszható.
+
+### 0.3 Kiértékelési lánc (egy harcérték)
+
+```
+1. reactive alap          rules.json képletek a karakterből (§41)              pl. TÉ_alap, VÉ_alap, ÉP, KÉ
+2. fegyverenkénti érték   + fegyver-járulék, harcmodor-bónusz, Mesterfegyver, Idea, páncél / pajzs, kétkezes, fogás
+                          (§5-§14, §26, §27)
+3. effektek               fortély (§16, §24), taktika (§21.1), harci helyzet (§21.2), státusz (§22), fegyver-extra (§42.8)
+                          egységes effekt-alakban, feltétellel szűrve (§42.1, §42.4), a MÓD szerinti precedenciával:
+                          override → flat + scaled → szorzó → min / max limit → előny / hátrány → letilt (§42.3)
+4. harci állapot          sebesülés-levonás, aktív fegyver-kontextus, VÉ-csökkenés, több-támadás levonás (§46)
+5. dobás                  érték + kocka (E/H szint a 3. lépés kocka-hatásaiból, §48) vs célszám / ellenfél értéke
+6. feloldás               találat, VÉ-könyvelés, sebzés, rubrikák, státusz-automatika (§44, §45, §33); manőver (§47);
+                          próba / ellenpróba / szituáció (§37)
+```
+
+Próbánál ugyanez rövidebben: tulajdonság / képzettség szint + kiterjesztés / helyzetfüggő módosítók (§37) + E/H (státusz,
+felszerelés, fortély, §22, §33.1) → próba-dobás.
+
+### 0.4 Szekció-sablon (új vagy átírt mechanikához)
+
+~~~
+### §N Cím
+Forrás: md/...                 (szabálykönyv)
+Adat:   <yaml / json kulcsok>   (amit a data layer ad - NEM másolva; legfeljebb jelölt példa-sor)
+```
+input:  ...
+lépések / formula (meta-kód: sorrend, szélső esetek, clamp, kerekítés)
+output: ...
+```
+Nem gépesített: ... (KM-döntés)
+Implementáció: `fájl.ts → függvény` (egy sor; a kód-hivatkozás kiegészítés, nem a leírás helyettesítője)
+~~~
+
+Mérce: a mechanika a specből a kód olvasása nélkül újraírható legyen. Adat-táblát nem másolunk be (elavul); ha a kód
+egy szabályt egy UI-komponensben vagy hookban tart, a spec ezt `shortcut`-ként jelöli.
 
 ---
 ## §1 KP (Karakteralkotó Pontok)
@@ -149,6 +232,7 @@ note: JK-nál ÉP mindig 4-gyel osztható. NJK-nál maradék balról jobbra oszt
       TÉ levonások → konstansok.yaml → egészség_kategória_levonás
       Reactive: rules.json CSAK S1_max, S2_max, S3_max szabályt tartalmaz. Az S4 felső határa = ÉP,
       ezért nincs külön szabály. A Sérült fok automatika (§33) oszlopMéret = ÉP/4 alapon dolgozik.
+      Rubrika-könyvelés, haldoklás: §45. A sebesülés-kategória TÉ-levonás képlete (Fájdalomtűrés-enyhítéssel): §46.1.
 ```
 
 ---
@@ -979,6 +1063,27 @@ Adatforrások:
   - konstansok.yaml → mesterfegyver_bónuszok (CÉ mező)
 ```
 
+
+### 17.8 Lövéskitérés (védekező próba)
+
+Forrás: md/073 (Lövéskitérés taktika), md/078 (lövedék-kategóriák). Adat: `konstansok.yaml → lövéskitérés`
+(kategóriánként sávok: `{max_táv, célszám}`), fortély-cél `lövéskitérés`.
+
+```
+input:  a cél (kitérő) karakter, a bejövő lövés kategóriája (lövéskitérés kulcs), távolság (m)
+sáv     = az első sáv, ahol távolság <= max_táv; az utolsón túl az utolsó sáv
+bázis   = Akrobatika szint + Gyorsaság + fortély `lövéskitérés` összege
+siker   = bázis + k10 >= sáv.célszám          // E/H nincs
+siker   → a lövés elveszett (nincs Célzó dobás)
+kudarc  → a cél mozgás-szorzója "Sikertelenül szándékosan kitérő cél" (§17.3), majd a rendes Célzó dobás
+esély (UI) = CLAMP((11 - (célszám - bázis)) / 10, 0, 1)
+output: { kategória, bázis, dobás, célszám, siker }
+```
+
+Feltétel: a cél taktikája Lövéskitérés (`oldal: védő`, §21.1); nem kombinálható Kitartott célzással.
+Implementáció: `engine/tavharc/loveskiteres-calc.ts`, `engine/harc/dobasok.ts → lövéskitérésDobás`; Távharc fül:
+`TavharcLoveskiteres`; sim: `sim/tavharc.ts → lövés` (`kitérés` mező).
+
 ---
 
 ## §18 HM / CM limitek
@@ -1186,7 +1291,7 @@ Egy körben aktív harci taktika(ák). Feltétel kulcs: `taktika:név`.
 | (Lég)Lovas roham | TÉ:+6, SP:+10 (szükséges: lovas_harc / léglovas_harc, §38) | - | más |
 | (Lég)Lovas támadás galoppból | TÉ:+3, SP:+5 (szükséges: lovas_harc / léglovas_harc, §38) | 1 tám | más |
 
-note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A tábla a data layer kivonata.
+note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A tábla ÁTTEKINTŐ, nem kanonikus: a számok és a kombó-listák forrása a `data/sources/taktikak.yaml` (eltérésnél az nyer); a táblában csak a mechanika-megjegyzések miatt marad.
       "Választható" értékek (pl. Támadó TÉ:+1..+3) → a játékos az Aktív fülön megadja a fokozatot.
       📶 Skálázható taktikák: Harcmodor szinttől függően a felső korlát nőhet (6.sz→max4, 9.sz→max5, 12.sz→max6).
       A "Támadás erőből" fortély megszűnt - a skálázható rendszer váltja ki.
@@ -1233,6 +1338,42 @@ taktika, `getExtraFokok`; legalább az alap legmagasabb fok, pl. Támadó: 3); a
 
 **Kikényszerítés**: a kötelező taktika zárolt (nem kapcsolható ki, a foka nem állítható). `kötelezőTaktikaKényszer` (idempotens) visszaírja a hiányzó / eltérő fokú kötelező taktikát; a `useTaktikaInvalidation` futtatja státusz-, fegyver- és képzettség-változásra, így a `MAX` fok követi a fegyverváltást / harcmodor-szintet. A kötelező taktika nem esik ki megkötés miatt (a státusz erősebb), helyette a vele nem kombinálható többi taktika esik ki; a kombó-szabály a felvételt is tiltja. `kötelezőTaktikaOka` = a kötelezővé tevő státusz felirata (UI-zár). Státusz megszűnésekor `kötelezőTaktikaSzinkron` törli a taktikát.
 
+#### Engedélyezés és invalidáció (meta-kód)
+
+```
+taktikaTiltásOka(taktika, session, karakter) → null (engedélyezett) | az ELSŐ nem teljesült feltétel szövege:
+  1. bármely aktív harci helyzet `tiltja_taktikákat` (pl. Orvtámadás)          → tiltott
+  2. ismeretlen taktika                                                            → tiltott
+  3. szűrő_harcmodorok nem üres ÉS (nincs aktív távfegyver VAGY harcmodora ∉ lista)  → tiltott
+  4. megkötések[], sorban:
+       harci_helyzet / tiltott        : a helyzet aktív                          → tiltott
+       harci_helyzet / szükséges      : egyik felsorolt helyzet sem aktív        → tiltott
+       harcmodor / tiltott            : az aktív (jobb kéz) fegyver kategóriájának harcmodora == érték → tiltott
+       támadások / min                : az aktív fegyver támadásszáma (§46.2) < érték → tiltott
+       távfegyver_kategória / szükséges: nincs aktív távfegyver VAGY kategóriája ∉ érték → tiltott
+  5. kombó - a TÖBBI aktív taktikához (a taktika önmagát nem méri):
+       bármely másik aktív A: A.kombó_mód == whitelist ÉS taktika ∉ A.kombó_lista → tiltott
+                              A.kombó_mód == blacklist ÉS taktika ∈ A.kombó_lista → tiltott
+       a taktika whitelist, üres listával, és van más aktív   → tiltott
+       a taktika whitelist: bármely másik ∉ saját lista        → tiltott
+       a taktika blacklist: bármely másik ∈ saját lista        → tiltott
+  6. különben engedélyezett
+  // a per_küzdelem megkötés (Öngyilkos roham) itt nem él: csak a sim érvényesíti (§44.4)
+
+invalidáció - minden változáskor: fortélyok, aktív (jobb / bal / táv) fegyver, fegyverfogás, harci helyzetek,
+                                   státuszok, fegyverek, képzettségek:
+  session = kötelezőTaktikaKényszer(session)            // a kötelező taktikák a kötelező fokon bent vannak
+  minden aktív taktikára:
+    kötelező                                            → marad (a státusz erősebb a megkötésnél)
+    taktikaTiltásOka != null                            → kiesik
+    fokozatos ÉS fok > alap legmagasabb fok:
+      nincs fortély_bővítés                             → kiesik
+      fok > alapMax + bővítő fortély foka × extra_fokok_per_fok → kiesik
+    különben                                            → marad
+```
+
+Implementáció: `engine/taktika/taktika-megkotes.ts → taktikaTiltásOka / isTaktikaAllowed`, `hooks/useTaktikaInvalidation.ts`.
+
 ### 21.1b Skálázható taktikák
 
 A `skálázható: true` flag-gel jelölt taktikáknál (Támadó, Védő, Kezdeményező, Támadás erőből) a felső fok korlát
@@ -1276,77 +1417,7 @@ Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat
 
 Picker csoportok (csoport mező): "pozitív" (zöld `#4caf50`), "semleges" (narancs `#ff9800`), "negatív" (piros `#f44336`), "távharc"
 Rejtett elemek (rejtett: true): nem jelennek meg a picker-ben (automatikus/levezetett).
-A táblák a `harci_helyzetek.json` kivonatai (a hatás-szöveg az `infó` mező); a gépi hatások a `hatások[]`-ban.
-
-#### Pozitív helyzetek (065_01_01)
-
-| Helyzet | id | Infó (data: `infó`) |
-|---------|-----|---------|
-| Beszorított ellenfél | ellenfél_beszorított | Előny+1 TÉ dobásra. |
-| Beszorított ellenfél - hosszú fegyverrel | ellenfél_beszorított_hosszú_fegyverrel | Előny+2 TÉ dobásra. |
-| Hátulról támadás | hátulról | Előny+1 TÉ dobásra. Pajzs VÉ NEM számít. |
-| Láthatatlan - részlegesen | láthatatlan_1_részlegesen | Előny+1 TÉ, VÉ csökkentés bónusz +1, VÉ: +5. Ellened Fárasztó nem alkalmazható. |
-| Láthatatlan - teljesen | láthatatlan_2_teljesen | Előny+2 TÉ, VÉ csökkentés bónusz +2, VÉ: +10. Ellened Fárasztó nem alkalmazható. |
-| Levegőből támadás | levegőből | Előny+2 TÉ dobásra. Roham pluszban. Fárasztó taktika OK. |
-| Magasabbról | magasabbról | Előny+1 TÉ dobásra. |
-| Meglepetés | meglepetés | Előny+1 TÉ; VÉ csökkentés bónusz +2 |
-| Orvtámadás | orvtámadás | Előny+2 TÉ;  Áldozat VÉ: Közelharc Puszta kézzel |
-| Lovas harc | lovas_harc | Lóhátról harcolás. Lovas harc fortély bónuszok aktívak. |
-| Léglovas harc | léglovas_harc | Repülő hátas hátáról harcolás. Léglovas harc fortély bónuszok aktívak. |
-| Harci szekér | harci_szekér | Szekérről harcolás. Harci kocsihajtas fortély bónuszok aktívak. |
-| Páros harc | páros_harc | Koordinált 2 fős harc. Páros harc fortély bónuszok aktívak. |
-| Közönség előtt | közönség_előtt | Gladiátori harc közönség előtt. Gladiátor fortély bónuszok aktívak. |
-
-#### Semleges helyzetek (065_01_02)
-
-| Helyzet | id | Infó (data: `infó`) |
-|---------|-----|---------|
-| Belharci helyzet | belharci_helyzet | Közelharc harcmodor + max 1 fegyverhossz. Belharcos fortély bónuszok. Egyéb fegyver: fegyver TÉ/VÉ=0. |
-| Fegyverrántás váratlanul | fegyverrántás_b_váratlanul | KÉ dobás: fegyverméret Hátrány (KM dönt, a KÉ popup ⚠ megjegyzése: `megjegyzés_dobásra`). Fegyverrántás fortély: Előny+1 / +2 `ké_dobás`-ra. |
-| Fegyverrántás meglepetésből | fegyverrántás_a_meglepetésből | Előny+1 `ké_dobás`. Kizárja a Fegyverrántás váratlanul helyzetet (és fordítva); a fortély lépése nem jár. |
-| Közrefogás | közrefogás | Semlegesíti ellenfél Fegyverelőnyét → Fegyverazonosság. |
-| Vadállatok elleni harc | vadállatok | Informatív: Közelharc + Belharcos 2.fok bónuszai relevánsak. |
-| Takarásban harcolás | takarásban | Hátrány-1 TÉ, VÉ: +5. |
-| Védő Érték kiterjesztése másra | vé_kiterjesztés | Többszörös támadás elvesztése, VÉ veszteség duplázódik. Testőr fortély mérsékli. |
-| Szörnyeteg elleni harc | szörnyeteg_elleni_harc | Bestia/szörny elleni küzdelem. Gladiátor fortély bónuszok aktívak. |
-
-#### Negatív helyzetek (065_01_03)
-
-| Helyzet | id | Infó (data: `infó`) |
-|---------|-----|---------|
-| Blokkolt - közepesen | blokkolt_1_közepesen | Hátrány-1 TÉ dobásra, mozgás feleződik. |
-| Blokkolt - erősen | blokkolt_2_erősen | Hátrány-2 TÉ dobásra, mozgás feleződik. |
-| Csúszós talaj | csúszós_talaj | Hátrány-1 Támadó dobásra. |
-| Elvesztett egyensúly | elvesztett_egyensúly | Hátrány-1 Támadó dobásra, többsz. tám. elvesztés, mozgás feleződik. Akrobatika(12) megoldja. |
-| Földön fekve | földön_fekve | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik. |
-| Helyhez kötve | helyhez_kötve | Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt. |
-| Leszorítva - harcol | leszorítva_1_harcol | Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel. Feszítés, Leszorítás okozza (a leszorítón: Helyhez kötve). Körönkénti próba rontásakor → tehetetlen. |
-| Leszorítva - tehetetlen | leszorítva_2_tehetetlen | Minden támadás elvesztése (`max_limit 0`), KÉ: automatikus kudarc, manőver nem végezhető, VÉ veszteség duplázódik, mozgás lecövekelt, varázslás / pszí elvesztése. Sikeres próbával → harcol. |
-| Lények méret különbsége | méret_különbség | Méretkülönbség [0-6] fokozat: +1 VÉ csökkentés / különbség. |
-| Gyengébb kéz | gyengébb_kéz | Hátrány-1 Támadó dobásra. Kétkezesség fortély kioltja. |
-| Vakharc - félhomályban | vakharc_1_félhomályban | Hátrány-1 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
-| Vakharc - sötétben | vakharc_2_sötétben | Hátrány-2 TÉ dobásra. Vakharc fejlesztése/Infralátás/Ultralátás mérsékli. |
-| Tűz ruhán - ég | tűz_ruhán_1_ég | Hátrány-1 Támadó dobásra, (-5+k20) SP/kör. Eloltás: 1 kör. |
-| Tűz ruhán - lángol | tűz_ruhán_2_lángol | Hátrány-2 Támadó dobásra, (0+k20) SP/kör. Eloltás: harcban lehetetlen, kívül 2 kör + segítség. |
-| Vér elvakít | vér_elvakít | Hátrány-1 Támadó dobásra, Hátrány-1 Érzék(Látás). 1 Akció: kitörlés. |
-
-#### Távharci helyzetek
-
-| Helyzet | id | Infó (data: `infó`) |
-|---------|-----|---------|
-| Hajítás alkalmatlan fegyverrel | hajítás_alkalmatlan_fegyverrel | Hátrány-2 Sebzésdobás, Hátrány-2 CÉ, Fegyver CÉ=0, SP: fegyver-5. Fortély mérsékli. |
-| Hajítás nem dobásra készített tárgyakkal | hajítás_nem_dobásra_készített | Hátrány-1 Sebzésdobás, Hátrány-1 CÉ, Fegyver CÉ=0, SP:(-5+k20). Fortély mérsékli. |
-| Lövés reflexből | lövés_reflexből | Váratlan lövés/hajítás. Hátrány-1 CÉ dobásra. Lövés reflexből fejlesztése fortély kioltja. |
-| Nyílpuska újratöltés | nyílpuska_újratöltés | Nyílpuskával csak minden 2. körben lehetséges lőni. |
-
-#### Rejtett (automatikus, nem picker-ben)
-
-| Helyzet | id | Infó (data: `infó`) |
-|---------|-----|---------|
-| Képzetlen fegyverhasználat | képzetlen_fegyverhasználat | Harcmodor 3.szint alatti: lásd Harcmodor képzettség büntetések. |
-| Fegyverelőny | fegyverelőny | VÉ csökkentés: 2+k20P. |
-| Fegyverhátrány | fegyverhátrány | VÉ csökkentés: k20P. |
-| Pusztakezes harc | pusztakezes_harc | Negatív fegyver harcértékek. Természetes fegyver fortély segít. |
+A helyzetek listája, `infó` szövege és gépi `hatások[]`-a: `data/sources/harci_helyzetek.yaml` (az md/065_01_01-03 és a távharci md-k gépi kivonata) - itt nem másoljuk. Példa-sor (szerkezet): `{név: "Hátulról támadás", id: hátulról, csoport: pozitív, hatások: [té_dobás előny +1, letilt ellenfél_pajzs_vé]}`. A hatás-mechanika: §42; a pár-szintű hatások: §44.4.
 
 #### Kombinálási/tiltási szabályok
 
@@ -1379,65 +1450,10 @@ Data layer mezők:
 Egy körben max 1 aktív manőver. MP költséggel hajtható végre. Nehézség [4;12] (lovas manővernél 0 is: Hátas táncoltatása).
 Fázisok: M=Megakasztás, V=Végrehajtás, E=Ellenpróba.
 
-#### Általános manőverek (066_05)
+A manőverek listája (id, típus, `nehézség`, `fázisok`, követelmények, helyzetfüggő módosítók, hatás): `data/sources/manoverek.yaml` (md/066_05 általános, 066_06 belharcos, 066_07 lovas) - itt nem másoljuk. Nehézség-tartomány: [4; 12], lovas manővernél 0 is.
 
-| Manőver | id | Nehézség | Fázisok |
-|---------|-----|---------|---------|
-| Átsiklás | átsiklás | 6 | E |
-| Áttörés | áttörés | 5 | M,V,E |
-| Csonkolás (kéz) | csonkolás_kéz | 8 | V,E |
-| Csonkolás (láb) | csonkolás_láb | 10 | V,E |
-| Ellenfél elfogása | ellenfél_elfogása | 10 | V,E |
-| Fegyvertörés | fegyvertörés | 12 | V,E |
-| Felállás földről | felállás_földről | 6 | M,E |
-| Forgószél | forgószél | 9 | V,E |
-| Földrevitel | földrevitel | 8 | V,E |
-| Kibontakozás | kibontakozás | 5 | E |
-| Lábkirántás szálfegyverrel | lábkirántás_szálfegyverrel | 6 | V,E |
-| Lánccsapda | lánccsapda | 9 | V,E |
-| Lánccsapdából szabadítás | lánccsapdából_szabadítás | 7 | E |
-| Lefegyverzés | lefegyverzés | 10 | V,E |
-| Leütés hátulról | leütés_hátulról | 6 | E |
-| Mesterjel | mesterjel | 10 | V,E |
-| Mögékerülés | mögékerülés | 8 | E |
-| Pajzzsal felöklelés | pajzzsal_felöklelés | 7 | V,E |
-| Piszkos trükk | piszkos_trükk | 7 | V,E |
-| Precíz támadás - páncéltalan területre | precíz_támadás_páncéltalan | 5 | V,E |
-| Precíz támadás - pontra | precíz_támadás_pontra | 10 | V,E |
-| Rávetődés hátulról - észrevétlenül | rávetődés_hátulról_észrevétlenül | 6 | E |
-| Rávetődés hátulról - egyszerűen | rávetődés_hátulról_egyszerűen | 6 | V,E |
-| Távoltartás | távoltartás | 5 | M,E |
-| Terelés | terelés | 8 | E |
-| Véreztetés (1) | véreztetés_1 | 10 | V,E |
-| Véreztetés (2) | véreztetés_2 | 12 | V,E |
+A feloldás algoritmusa (fázissor, követelmények, MP, Helyzetfüggő módosítók, Ellenpróba, végeredmény): [§47](#47-manőver-feloldás-fázis-algoritmus).
 
-#### Belharcos manőverek (066_06)
-
-| Manőver | id | Nehézség | Fázisok |
-|---------|-----|---------|---------|
-| Átdobás | átdobás | 7 | V,E |
-| Belharcba kerülés | belharcba_kerülés | 9 | M,E |
-| Belharcból kibontakozás | belharcból_kibontakozás | 5 | M,E |
-| Feszítés, Leszorítás | feszítés_leszorítás | 8 | V,E |
-| Leszorításból kijövetel | leszorításból_kijövetel | 8 | V,E |
-| Gáncsolás | gáncsolás | 7 | V,E |
-| Kéztörés | kéztörés | 9 | V,E |
-| Lábtörés | lábtörés | 10 | V,E |
-| Lefejelés | lefejelés | 7 | V,E |
-| Leforgatás/Irányítás | leforgatás_irányítás | 10 | V,E |
-| Nyaktörés | nyaktörés | 12 | V,E |
-
-#### Lovas manőverek (066_07, §38)
-
-| Manőver | id | Nehézség | Fázisok |
-|---------|-----|---------|---------|
-| Hátas táncoltatása | hátas_táncoltatása | 0 | M |
-| Lóhátról lerántás | lóhátról_lerántás | 6 | M,V,E |
-| Lovas áttörés | lovas_áttörés | 4 | V,E |
-| Lovas megakasztása | lovas_megakasztása | 4 | M,E |
-
-A táblák a `manoverek.json` kivonatai (alap Nehézség). A követelmények (Normál/Erős), a helyzetfüggő
-módosítók és a hatások a `manoverek.yaml`-ban és a szabálykönyvben (md/066_05 - 066_07) élnek.
 
 note: A manőverek nem adnak statikus harcérték módosítókat - ellenpróba alapúak (Manőver Alap + MP + k10 vs Nehézség + ellenfél Manőver Alap).
       Kivétel: fortélyok amik manőver Ellenpróba bónuszt adnak (cél: `manőver:<id>`, mód: flat, +2):
@@ -1979,145 +1995,18 @@ Tehát: "Kard, hosszú" (kardvívó kategória) MF → csak Kardvívás ≥ X vi
 "Hosszú íj" (Harcmodor: Íjászat) MF → csak Íjászat ≥ X vizsgálat.
 Fallback (ha a fegyver harcmodorja nem határozható meg): az egész OR lista érvényes.
 
+**Mesterfegyver fok feloldása** (melyik fegyverre él a fortély):
+```
+közelharc: fok = a `mesterfegyver` fortély-példány foka, ahol elem ≈ fegyver neve VAGY elem ≈ fegyver alapnév
+           (kis- / nagybetű nem számít); nincs ilyen → 0         // engine/mf-utils.ts → findMfFok
+távharc:   fok = a példány foka, ahol elem == távfegyver alapnév (pontos egyezés)   // tavharc/mesterfegyver-calc.ts → getMfFok
+bónusz:    konstansok.mesterfegyver_bónuszok[fok] → {TÉ, VÉ, SP} (§5, §6, §8); ismeretlen fok → 0
+```
+Eltérés: a két ág egyezési szabálya különbözik (case-insensitive + név / pontos alapnév); egységesítés kódfeladat.
+
 ### Követelmények fortélyonként
 
-A `fortelyok.json` kivonata (csak a gépi `követelmények`; "Harcmodor" = bármely közelharci harcmodor:
-Közelharc/Kardvívás/Rombolás/Lándzsavívás/Ostorharc, Mesterfegyvernél a fegyver saját harcmodora).
-
-#### Általános fortélyok
-
-| Fortély | Fok | Követelmények |
-|---------|-----|---------------|
-| Biztos kezű mászó | 1 | Mászás ≥ 6 |
-| Gyöngyhalász | 0 | Úszás fortély ≥ 1 |
-| Gyöngyhalász | 1 | Úszás fortély ≥ 2 |
-| Keresés/rejtés | 1 | Észlelés ≥ 3 |
-| Keresés/rejtés | 2 | Észlelés ≥ 3 |
-| Kocsihajtás | 1 | Lovaglás/Léglovaglás ≥ 3 |
-| Kézműves: Fegyverkovács | 1 | Kovács fortély ≥ 1 |
-| Kézműves: Fegyverkovács | 2 | Kovács fortély ≥ 1 |
-| Kézműves: Páncélkovács | 1 | Kovács fortély ≥ 1 |
-| Kézműves: Páncélkovács | 2 | Kovács fortély ≥ 1 |
-| Műhelymester | 1 | Kézművesség ≥ 9 |
-| Pók | 1 | Mászás ≥ 6 |
-| Suhanó árnyék | 1 | Lopakodás/rejtőzés ≥ 6 |
-| Szájról olvasás | 1 | Nyelvismeret fortély ≥ 2 |
-| Százarcú | 1 | Álcázás/Álruha ≥ 4 |
-| Százarcú | 2 | Álcázás/Álruha ≥ 8 |
-| Vezető: Bölcsészprofesszor | 1 | Lexikum ≥ 6 |
-| Vezető: Bölcsészprofesszor | 2 | Lexikum ≥ 9 |
-| Vezető: Hajóskapitány | 1 | Hajózás ≥ 6 |
-| Vezető: Hajóskapitány | 2 | Hajózás ≥ 9 |
-| Vezető: Nyomozó | 1 | Nyomozás ≥ 6 |
-| Vezető: Nyomozó | 2 | Nyomozás ≥ 9 |
-| Vezető: Orvosprofesszor | 1 | Kirurgia ≥ 6 |
-| Vezető: Orvosprofesszor | 2 | Kirurgia ≥ 9 |
-| Vezető: Rendező | 1 | Előadóművészet ≥ 6 |
-| Vezető: Rendező | 2 | Előadóművészet ≥ 9 |
-| Vezető: Tudósprofesszor | 1 | Kvantikum ≥ 6 |
-| Vezető: Tudósprofesszor | 2 | Kvantikum ≥ 9 |
-| Villámgyors keresés/rejtés | 1 | Észlelés ≥ 3; Keresés/rejtés fortély ≥ 1 |
-| Zártörő | 1 | Zárnyitás ≥ 6 |
-
-#### Szabad fortélyok
-
-| Fortély | Fok | Követelmények |
-|---------|-----|---------------|
-| Irodalom | 1 | Kultúrkör fortély ≥ 1; Nyelvismeret fortély ≥ 2 |
-| Jogismeret | 1 | NEM: Analfabéta fortély |
-| Kalligráfia | 1 | NEM: Analfabéta fortély |
-| Különleges faj boncolása | 1 | Élettan fortély ≥ 1 |
-| Tánc: speciális/belső stílus | 1 | Etikett ≥ 9; Előadóművészet ≥ 6; Kultúrkör fortély ≥ 1; Tánc fortély ≥ 1 |
-
-#### Harci fortélyok (benne a távharci alcsoport)
-
-| Fortély | Fok | Követelmények |
-|---------|-----|---------------|
-| Alakzat: támadó | 1 | Harcmodor ≥ 6 |
-| Alakzat: támadó | 2 | Harcmodor ≥ 9 |
-| Alakzat: védekező | 1 | Harcmodor ≥ 6 |
-| Alakzat: védekező | 2 | Harcmodor ≥ 9 |
-| Alkalmatlan fegyver hajítása | 1 | Harcmodor ≥ 6; Hajítás ≥ 3 |
-| Alkalmatlan fegyver hajítása | 2 | Harcmodor ≥ 9; Hajítás ≥ 6 |
-| Alkalmatlan tárgyak hajítása | 1 | Hajítás ≥ 6 |
-| Alkalmatlan tárgyak hajítása | 2 | Hajítás ≥ 9 |
-| Belharcos | 1 | Közelharc ≥ 6 |
-| Belharcos | 2 | Közelharc ≥ 9 |
-| Elpusztíthatatlan | 1 | Fájdalomtűrés ≥ 7 |
-| Elpusztíthatatlan | 2 | Fájdalomtűrés ≥ 10 |
-| Fegyverrántás | 1 | Harcmodor ≥ 4 |
-| Fegyverrántás | 2 | Harcmodor ≥ 8 |
-| Fárasztás | 1 | Harcmodor ≥ 6 |
-| Gladiátor bestiái | 1 | Harcmodor ≥ 6 |
-| Gladiátor közönsége | 1 | Harcmodor ≥ 6 |
-| Gyors hajítás | 1 | Hajítás ≥ 5 |
-| Gyors lövés | 1 | Íjászat ≥ 5 |
-| Harci akrobatika | 1 | Akrobatika ≥ 6; páncél: nem_fém; effektív MGT ≤ 5; össz fegyverhossz ≤ 3 |
-| Harci akrobatika | 2 | Akrobatika ≥ 9; páncél: nem_fém; effektív MGT ≤ 5; össz fegyverhossz ≤ 3 |
-| Harci akrobatika | 3 | Akrobatika ≥ 12; páncél: nem_merev; effektív MGT ≤ 10; össz fegyverhossz ≤ 3 |
-| Harci kocsihajtás | 1 | Kocsihajtás fortély ≥ 1; Lovaglás/Léglovaglás ≥ 6 |
-| Harci kocsihajtás | 2 | Kocsihajtás fortély ≥ 1; Lovaglás/Léglovaglás ≥ 9 |
-| Harckeret növelés | 1 | Harcmodor ≥ 6 |
-| Harckeret növelés | 2 | Harcmodor ≥ 9 |
-| Harckeret növelés | 3 | Harcmodor ≥ 12 |
-| Harcos elme | 1 | Harcmodor ≥ 6 |
-| Harcos elme | 2 | Harcmodor ≥ 9 |
-| Harcos elme | 3 | Harcmodor ≥ 12 |
-| Helyhez kötve fejlesztése | 1 | Harcmodor ≥ 3 |
-| Helyhez kötve fejlesztése | 2 | Harcmodor ≥ 6 |
-| Kaszabolás | 1 | közelharc/kardvívás/rombolás/lándzsavívás/ostorharc ≥ 4 |
-| Kaszabolás | 2 | Harcmodor ≥ 8 |
-| Lovas harc | 1 | Harcmodor ≥ 6; Lovaglás ≥ 6; fegyverhossz ≥ 3 (harci_helyzet:lovas_harc) |
-| Lovas harc | 2 | Harcmodor ≥ 9; Lovaglás ≥ 9; fegyverhossz ≥ 3 (harci_helyzet:lovas_harc) |
-| Lovas harc | 3 | Harcmodor ≥ 12; Lovaglás ≥ 12; fegyverhossz ≥ 3 (harci_helyzet:lovas_harc) |
-| Léglovas harc | 1 | Léglovaglás ≥ 3; fegyverhossz ≥ 3 (harci_helyzet:léglovas_harc) |
-| Léglovas harc | 2 | Léglovaglás ≥ 6; fegyverhossz ≥ 3 (harci_helyzet:léglovas_harc) |
-| Léglovas harc | 3 | Léglovaglás ≥ 9; fegyverhossz ≥ 3 (harci_helyzet:léglovas_harc) |
-| Lövés futás közben | 1 | Íjászat/Lövészet/Hajítás ≥ 5 |
-| Lövés hátasról | 1 | Lovaglás/Léglovaglás ≥ 6; Íjászat/Lövészet/Hajítás ≥ 6 |
-| Lövés hátasról | 2 | Lovaglás/Léglovaglás ≥ 9; Íjászat/Lövészet/Hajítás ≥ 9 |
-| Lövés reflexből fejlesztése | 1 | Íjászat/Lövészet/Hajítás ≥ 5 |
-| Manőverfókusz: Fegyvertörés | 1 | Közelharc/Kardvívás/Rombolás/Lándzsavívás ≥ 9; Mesterfegyver fortély ≥ 1 |
-| Manőverfókusz: Földrevitel | 1 | Harcmodor ≥ 6 |
-| Manőverfókusz: Lefegyverzés | 1 | Kardvívás/Lándzsavívás/Ostorharc ≥ 9; Mesterfegyver fortély ≥ 1 |
-| Manőverfókuszok: Szike | 1 | Harcmodor ≥ 6; Élettan fortély ≥ 1 |
-| Manőverfókuszok: Belharcmozgás | 1 | Harcmodor ≥ 6 |
-| Merevvértviselet | 1 | Kardvívás/Rombolás/Lándzsavívás ≥ 3 |
-| Merevvértviselet | 2 | Kardvívás/Rombolás/Lándzsavívás ≥ 3 |
-| Merevvértviselet | 3 | Kardvívás/Rombolás/Lándzsavívás ≥ 3 |
-| Mesterfegyver | 1 | Harcmodor ≥ 4 |
-| Mesterfegyver | 2 | Harcmodor ≥ 8 |
-| Mesterfegyver | 3 | Harcmodor ≥ 12 |
-| Mesterlövész | 1 | Lövészet ≥ 5 |
-| Mozgó cél könnyítése (fegyveres) | 1 | Íjászat/Lövészet/Hajítás ≥ 5 |
-| Nyílpuska újratöltés fejlesztése | 1 | Lövészet ≥ 6 |
-| Nyílpuska újratöltés fejlesztése | 2 | Lövészet ≥ 9 |
-| Orgyilkos | 1 | Harcmodor ≥ 6 |
-| Orgyilkos | 2 | Harcmodor ≥ 9 |
-| Orgyilkos | 3 | Harcmodor ≥ 9 |
-| Pajzshasználat | 1 | Harcmodor ≥ 3 |
-| Pajzshasználat | 2 | Harcmodor ≥ 5 |
-| Pajzshasználat | 3 | Harcmodor ≥ 8 |
-| Páros harc | 1 | Harcmodor ≥ 3 |
-| Páros harc | 2 | Harcmodor ≥ 6 |
-| Páros harc | 3 | Harcmodor ≥ 9 |
-| Taktikafókusz: Kitartott célzás | 1 | Íjászat/Lövészet ≥ 5 |
-| Taktikafókusz: Roham | 1 | Közelharc/Kardvívás/Rombolás/Lándzsavívás ≥ 4 |
-| Taktikafókusz: Visszafogott | 1 | Közelharc/Kardvívás/Rombolás/Lándzsavívás ≥ 6 |
-| Testőr | 1 | Harcmodor ≥ 6 |
-| Testőr | 2 | Harcmodor ≥ 9 |
-| Vezető: Alakzatparancsnok | 1 | Alakzatharc ≥ 6; Befolyásolás ≥ 3 |
-| Vezető: Alakzatparancsnok | 2 | Alakzatharc ≥ 9; Befolyásolás ≥ 3 |
-| Vezető: Fejvadász strategis | 1 | Lopakodás/rejtőzés ≥ 6 |
-| Vezető: Fejvadász strategis | 2 | Lopakodás/rejtőzés ≥ 9 |
-| Vezető: Lovaskapitány | 1 | Lovaglás ≥ 6; Befolyásolás ≥ 3 |
-| Vezető: Lovaskapitány | 2 | Lovaglás ≥ 9; Befolyásolás ≥ 3 |
-| Vezető: Léglovaskapitány | 1 | Léglovaglás ≥ 6; Befolyásolás ≥ 3 |
-| Vezető: Léglovaskapitány | 2 | Léglovaglás ≥ 9; Befolyásolás ≥ 3 |
-| Vezető: Testőrparancsnok | 1 | közelharc/kardvívás/rombolás/lándzsavívás/ostorharc ≥ 6; Észlelés ≥ 6 |
-| Vezető: Testőrparancsnok | 2 | közelharc/kardvívás/rombolás/lándzsavívás/ostorharc ≥ 6; Észlelés ≥ 9 |
-| Vezető: Íjászparancsnok | 1 | Íjászat/Lövészet/Ostromlövészet ≥ 6 |
-| Vezető: Íjászparancsnok | 2 | Íjászat/Lövészet/Ostromlövészet ≥ 9 |
+A fortélyok fokonkénti gépi `követelmények`-e: `data/sources/fortelyok/*.yaml` (`fokok[].követelmények`) - itt nem másoljuk. A kiértékelés szabályai fent; a felvételi hiány-jelzés: `engine/keret/fortely-kovetelmeny.ts → checkKövetelmények`. Példa-sor (szerkezet): Alakzat: támadó, 1. fok → `{típus: képzettség, név: [harcmodor/közelharc, harcmodor/kardvívás, ...], érték: 6}` (a lista VAGY: bármely közelharci harcmodor; Mesterfegyvernél a fegyver saját harcmodora szűkít, l. fent).
 
 ---
 
@@ -2157,12 +2046,22 @@ A **nagyobb fegyver** harcmodora számít (képzettség szint lookup).
 Két külön limit (mindkettőnek teljesülnie kell, egyébként a fegyverek nem foghatók párban - a
 calcKétkezesHarc null-t ad, a Fegyverfogás pickerben a "Kétkezes harc" disabled):
   (a) Per-fegyver: egyik fegyver fegyverhossza sem lehet nagyobb, mint
-      konstansok.kétkezes_harc_max_egy_fegyver (jelenleg: 3).
+      konstansok.kétkezes_harc_max_egy_fegyver.
       (A nagyobb, kétkezes fegyverek nem foghatók párban.)
   (b) Össz:        a két fegyver össz fegyverhossza max
-      konstansok.kétkezes_harc_max_fegyverméret (jelenleg: 6).
+      konstansok.kétkezes_harc_max_fegyverméret.
 Fegyverhossz értékek: fegyverek_v2.json fegyverhossz mező (egész, fegyverhossz-kategória skálán).
 ```
+
+Fegyverválasztás (Ügyesebb kéz / Gyengébb kéz):
+```
+Ügyesebb kéz választható fegyverei, ha van bal kéz fegyver: azok, amelyekkel (a) és (b) teljesül.
+Ügyesebb kéz váltáskor:
+  Puszta kéz / nincs fegyver → egyfegyveres fogás, kétkezes harc ki, bal kéz törlése
+  különben a bal kéz fegyvere törlődik, ha: bal fegyverhossz > jobb fegyverhossz, VAGY (a) / (b) sérül
+  kétkezes harc csak akkor marad bekapcsolva, ha mindkét kézben van fegyver
+```
+Implementáció: `components/harc/UgyesebbKezSelect.tsx` (shortcut: a szabály a komponensben él, engine-be költöztetendő).
 
 ### 26.5 Harckeret módosítás
 
@@ -2188,7 +2087,7 @@ formula:
 note: A fegyverhossz a fegyverek_v2.json-ból jön (egész, fegyverhossz-kategória skálán).
       Két limit vonatkozik a párban foghatóságra (§26.4): per-fegyver
       konstansok.kétkezes_harc_max_egy_fegyver és össz konstansok.kétkezes_harc_max_fegyverméret.
-      A fegyverlevonás osztója: konstansok.kétkezes_harc_fegyverlevonás_osztó (jelenleg: 2).
+      A fegyverlevonás osztója: konstansok.kétkezes_harc_fegyverlevonás_osztó.
 ```
 
 ### 26.6 Sebzés
@@ -3308,6 +3207,50 @@ Előny/Hátrány dobás (webapp): `engine/dice.ts → rollElőnyHátrányDie(szi
 Implementáció: `KepzettsegProbaPopup.tsx` (Játék mód, képzettség accordion 🎲).
 Pure helperek (teszteltek, `kepzettseg-proba-calc.ts`; `előnyHátrányLabel` a `dice.ts`-ben): `kiterjesztésMódosító(típus, fok, konstansok)`, `calcMultiKiterjesztésMod(kitek, fokok, konstansok)`, `buildFortélyFokok(fortélyok)`, `előnyHátrányLabel(szint)`; a siker-feltétel: `proba-common.ts → probaSiker(bázis, dobás, célszám)`.
 
+### 37.8 Ellenpróba
+
+Forrás: md/030_06_01 (Ellenpróba, Döntetlen ellenpróba, Összetett ellenpróba).
+
+```
+input:  két próba (Tulajdonság- vagy Képzettségpróba, §37.1 / §37.2), mindkettő célszám nélkül
+        (a próba összes opciója él: E/H, érzék, kiterjesztés, helyettesítés, vállalás, összetett ...)
+érték(próba):
+  dobott próba              → összeg (bázis + kocka + módosítók)
+  Biztos siker (dobás nélkül) → +∞   (minden dobást ver)
+  tiltott / Lehetetlen       → -∞   (mindenkinek kikap)
+egy kör: győztes = a nagyobb érték; egyenlő (két ∞ is) → döntetlen (győztes: nincs)
+  döntetlen: a hatás is döntetlen; a KM indokolt esetben új ellenpróbát rendelhet el
+összetett ellenpróba: darab = páratlan, 1..9 kör; győztes = aki több kört nyert (egyenlő → döntetlen)
+output: { győztes: próbázó | ellenfél | döntetlen, körönkénti próba-eredmények }
+```
+
+### 37.9 Szituáció-próbák
+
+Forrás: md/150_szituaciok.md, md/szituaciok/*.md (éles). Adat: `szituaciok.yaml` (séma: `schemas/szituacio.yaml`) - a
+szituációnként felsorolt próba-ágak; 47 szituációból 14-nek nincs gépi próbája (szöveges, vagy harci lépésekkel
+játszható le: a `megjegyzés` a recept).
+
+```
+input:  szituáció, ág (egy ágnál elhagyható), oldalanként: ki, tulajdonság (ha az ág többet kínál),
+        képzettség-elem (ha az ág csak az alapot adja: "harcmodor" → "harcmodor/<elem>"), nevesített módosítók,
+        + a próba saját opciói (§37)
+ág → próba-típus: `képzettség` van → Képzettségpróba, különben Tulajdonságpróba; tulajdonság ∈ ág.tulajdonság
+módosítók: az ág `módosítók[]` listájából névvel választva; egy `csoport`-ból legfeljebb egy
+  dobás-módosító = Σ (nem `nehézségre` jelölt) + a próba saját `módosító`-ja
+  célszám-módosító = Σ (`nehézségre: true`)            // az md "célszám módosító"-ja
+HA az ágnak nincs ellenpróbája:
+  nehézség = ág.nehézség[sor] (tábla: {érték, feltétel})  VAGY  a KM által adott érték (tábla nélküli ágnál)
+  célszám = nehézség.érték + célszám-módosító; a próba a §37.1 / §37.2 szerint
+HA az ágnak ellenpróbája van (ág.ellenpróba: képzettség?, tulajdonság[], módosítók[]):
+  nincs nehézség; a másik fél ugyanígy állítja össze a próbáját (a `nehézségre` módosítók itt nem értelmezettek);
+  feloldás: §37.8 (összetett ellenpróba: darab)
+output: { szituáció, ág, nehézség | ellenpróba-módosítók, a próba / ellenpróba eredménye }
+```
+
+Webapp: a szituációk a képzettség / fortély „Kapcsolódó szituációk” linkjei (`kapcsolódik`); a próba a Próba-hubon kézi.
+Implementáció: a próba-feloldás `engine/proba/proba-allapot.ts` (ellenpróba: `ellenpróba: true` → nincs célszám);
+az ág- és módosító-választás és az összevetés: `sim/szituacio.ts`.
+
 ---
 
 ## §38 Lovas harc rendszer
@@ -3335,22 +3278,7 @@ Fortéllyal (1-3.fok):
 
 ### 38.2 Fortélyok (meglévő data layer)
 
-| Fortély | Fok | TÉ/VÉ | Feltétel | Állapot |
-|---------|-----|--------|----------|---------|
-| Lovas harc | 0 (alapeset) | -9/-9 | `harci_helyzet:lovas_harc` | ✅ yaml kész |
-| Lovas harc | 1 | +3/+3 | `harci_helyzet:lovas_harc` | ✅ yaml kész |
-| Lovas harc | 2 | +6/+6 | `harci_helyzet:lovas_harc` | ✅ yaml kész |
-| Lovas harc | 3 | +9/+9 | `harci_helyzet:lovas_harc` | ✅ yaml kész |
-| Léglovas harc | 0 (alapeset) | -9/-9 | `harci_helyzet:léglovas_harc` | ✅ yaml kész |
-| Léglovas harc | 1 | +3/+3 | `harci_helyzet:léglovas_harc` | ✅ yaml kész |
-| Léglovas harc | 2 | +6/+6 | `harci_helyzet:léglovas_harc` | ✅ yaml kész |
-| Léglovas harc | 3 | +9/+9 | `harci_helyzet:léglovas_harc` | ✅ yaml kész |
-| Harci kocsihajtás | 0 | - | `harci_helyzet:harci_szekér` | - (nincs Alapeset büntetés) |
-| Harci kocsihajtás | 1 | +8/+8 | `harci_helyzet:harci_szekér` | ✅ yaml kész |
-| Harci kocsihajtás | 2 | +12/+12 | `harci_helyzet:harci_szekér` | ✅ yaml kész |
-| Lövés hátasról | 0 (alapeset) | CÉ:-3 (léptetés; ügetés -7, vágta -13 csak szöveg) | `harci_helyzet:lovas_harc` | ✅ yaml kész |
-| Lövés hátasról | 1 | CÉ:-3 ügetés / -7 vágta | `harci_helyzet:lovas_harc` | ✅ yaml kész |
-| Lövés hátasról | 2 | CÉ:-3 vágta | `harci_helyzet:lovas_harc` | ✅ yaml kész |
+Lovas harc, Léglovas harc, Harci kocsihajtás, Lövés hátasról: fokonkénti TÉ / VÉ / CÉ módosítók `harci_helyzet:<lovas_harc | léglovas_harc | harci_szekér>` feltétellel, a 0. fok Alapeset-büntetés (§16.1) - értékek: `data/sources/fortelyok/` (itt nem másoljuk).
 
 note: A "Lövés hátasról" CÉ levonása függ a hátas tempójától (léptetés/ügetés/vágta).
       A webapp nem modellezi a tempót automatikusan - a KM/játékos választja a megfelelő fokot.
@@ -4502,6 +4430,33 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
   `validate_statuszok` / `validate_harci_helyzet_hatasok` / `validate_hatasok_katalogus` / taktika → effekt_módok.
   (A feltétel-predikátumok `{forrás, operátor: ">", érték}` operátora összehasonlító reláció, NEM effekt - marad.)
 
+
+### 42.8 Fegyver-extrák státusza (Extrák gomb)
+
+Adat: `extrak.yaml` → `fegyver_extrak.json` (extránként: `feltétel[]`, `hatás[]`, opcionális `állapot`: aktív | passzív).
+A numerikus hatás a §42.3 precedenciával számít be; ez a rész az extra **állapotát** dönti el (megjelenítés, KM-jelzés).
+
+```
+feltétel(f, kontextus) → true | false | km:
+  harci_helyzet / taktika   → `harci_helyzet:<id>` / `taktika:<id>` az aktív feltétel-kulcsok között
+  fortély                    → a fortély felvett foka > 0
+  státusz                    → a státusz aktív
+  aktor                      → az aktív fegyvermód aktor-neve tartalmazza az értéket
+  forgatás                   → az aktív mód forgatása (egykezes / kétkezes) == érték
+  cél_páncél                 → a választott cél-páncél kategória == érték; még nincs választva → km
+  minden más (narratív, cél_felszereles, ellenfél_fegyver_sebzésjelleg, ...) → km
+
+státusz(extra):
+  HA manőver-kontextusban vagyunk ÉS extra.állapot meg van adva ÉS != a manőver módja → inaktív
+  HA minden hatás `szöveges`                       → km
+  HA nincs feltétel                                → aktív
+  ÉS-kapcsolat: van false → inaktív; különben van km → km; különben aktív
+manőver-ablakban csak azok az extrák látszanak, amelyeknek van `feltétel: manőver:<az aktív manőver>` hatása
+```
+
+Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a numerikus alkalmazás:
+`engine/extrak-effekt.ts`, `engine/effekt.ts`.
+
 ---
 ## §43 Fegyver és páncél ár-modell
 
@@ -4578,10 +4533,37 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
 
 ### 44.3 Kör (md/063_01, md/064_02_01)
 
-Kör eleje: regeneráció. Kezdeményezés: `KÉ + k20` csökkenő sorrend (egyenlő = egyidejű), `letilt ké_dobás` → utolsó.
-Támadási sor: mindenki 1. támadása KÉ-sorrendben, aztán a 2., ... A harcképtelen harcos sorra kerülő támadása kimarad.
-Haldoklás-próba: `harc_feloldás.haldoklás_próba` Tulajdonságpróba (Edzettség vs 4, Átlagos); a Haldoklás státusz próba-tiltása erre nem
-vonatkozik.
+```
+kör_eleje:
+  minden nem halott harcosra:
+    r = fortély vé_regeneráció + fortély vé_regeneráció_előző_kör × az előző körben elvesztett VÉ   // Harcos elme
+    vé_csökkenés = MAX(0, vé_csökkenés - r)                                                         // §44.1
+    utána lény-regeneráció (karakter.lény_regeneráció): vé_teljes → vé_csökkenés = 0;
+      ép → ennyi seb gyógyul (§45.3: előbb ÉP, a maradék FP)
+  az előző kör támadói (közrefogás, §44.5) és a küzdelem-szintű taktika-számlálók megmaradnak
+
+kezdeményezés(résztvevők):
+  per_küzdelem taktika-korlát: minden új deklarálású korlátos taktika +1; > max → érvénytelen (Öngyilkos roham 1x)
+  minden résztvevőre:
+    HA `letilt ké_dobás` (automatikus kudarc, md/081) → ké = -∞ (utolsó), dobás nincs
+    különben ké = KÉ (§46) + kézi módosító + k20 (E/H: KÉ-dobás hatások, clamp ±2)
+  sorrend = ké szerint csökkenő; egyenlő ké → egyidejű (a megadott sorrendben)
+  támadások(harcos) = 0, ha az előző körben újratöltős lövést adott le (md/075: a kör az újratöltés);
+                      távharcosnál a távfegyver harckerete (§17.4); különben az aktív fegyver támadásszáma (§46.2)
+  sor = minden i = 1..MAX(támadások)-ra: a sorrend szerint azok i. támadása, akiknek van i.
+  // "Lövész nyúl a fegyveréért" (md/150): a támadó KÉ-je - távolság (m), a lövész E/H-ja - hátrány (1 / 2)
+
+támadási sor:
+  a soron következő harcos csak a sor elején álló lehet; a harcképtelen / halott elején állók kimaradnak (elvesztik)
+  akció: támadás (§44.2) | manőver (§47, a támadást használja el) | passz | lövés (§17)
+  Kaszabolás: a harcképtelenné vált cél után bónusz-támadás a sor ELEJÉRE (fortély bónusz_támadás: max db / kör)
+
+kör_vége:
+  a fel nem használt támadások elvesznek (egy Akció / kör)
+  `lejárat: első_csere` taktikák (Roham) lekerülnek, ha a csere nem történt meg
+  kör += 1
+```
+Haldoklás-próba: §45.4.
 
 ### 44.4 Pár-szabályok (adatból)
 
@@ -4609,3 +4591,325 @@ regeneráció a fortéllyal; a zónák (szörny 4.) a KM-re (kézi `beállít` /
 
 Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), csatamágia (md/076), vérzés ütemezése
 (KM; kézi `seb` lépéssel).
+
+### 44.5 Fegyverviszony feloldása (pár-szinten)
+
+Forrás: md/064_02_03 (Fegyverelőny), md/065_03_02 (Közrefogás), md/065_03_03 (Beszorítva).
+Adat: `konstansok.yaml → harc_feloldás.fegyverviszony_küszöb`, fortély-cél `fegyverhossz` (Lovas / Léglovas harc +2),
+a fegyver Fegyverhátrányba tevő extrája (Beszorítható), helyzet `letilt ellenfél_fegyverelőny` (Közrefogás).
+
+```
+input: támadó (T), védő (V) - a viszony mindig a TÁMADÓ szemszögéből
+1. hossz:   d = fegyverhossz(T) - fegyverhossz(V)       // az aktív fegyver kategóriája + fortély `fegyverhossz` (§46.2 fegyvere)
+            d >= küszöb → fegyverelőny;  d <= -küszöb → fegyverhátrány;  különben fegyverazonosság
+            bármelyik félnek nincs számolható fegyvere → fegyverazonosság
+2. Beszorítva (felülírja a hosszt):
+            T és V is beszorított → fegyverazonosság; csak T → fegyverhátrány; csak V → fegyverelőny
+3. Közrefogás:
+            kézi: V-n `letilt ellenfél_fegyverelőny` helyzet (Közrefogás) ÉS fv == fegyverelőny → fegyverazonosság
+            automatikus: fv == fegyverelőny ÉS T közrefogott   → fegyverazonosság
+                         fv == fegyverhátrány ÉS V közrefogott (T-vel együtt számolva) → fegyverazonosság
+            közrefogott(X) = X-et ebben vagy az előző körben ≥ 2 különböző, harcképes, ellenséges harcos támadta
+                             közelharcban (lövés nem számít)
+output: fv (T szemszögéből); V-é az ellentéte (előny ↔ hátrány, azonosság marad).
+        A pár helyzete csak a támadás idejére érvényes (a session nem változik tartósan).
+```
+
+Shortcut: pozíció-modell nincs, ezért a „két oldalról” = „2+ támadó”. A webappban (egy-karakteres lap) a Fegyverviszony
+kézi helyzet; a Beszorítva-átmenetet a `useFegyverviszonyAuto` hook állítja (csak az átmenetkor, a kézi választást nem írja
+felül). Implementáció: `engine/harc/talalat.ts → fegyverviszony / beszorítvaFegyverviszony`, `sim/harc.ts →
+párFegyverviszony / közrefogott`.
+
+---
+
+## §45 ÉP rubrika-könyvelés, haldoklás
+
+Forrás: md/061_03 (Sebesülés, Haldoklás), md/061_04 (S4 próba), md/fortelyok.harci/elpusztithatatlan.
+Adat: `rules.json: ÉP`, `konstansok.yaml → sebesülés_kategóriák_száma`, `harc_feloldás.{elpusztíthatatlan_min_seb, bunyó,
+s4_próba, haldoklás_próba}`, fortély-cél `seb_fp_csere`.
+
+### 45.1 Rubrika-modell
+
+```
+rubrikák:  ÉP hosszú sor, balról jobbra töltődik; elem = { típus: '' | S | V | Z | FP, sorszám }
+           (üres = típus '', sorszám 0). Tárolva csak a kitöltöttek: session.sebzések = [{típus, sorszám}].
+oszlopMéret = ÉP / sebesülés_kategóriák_száma          // S1..S4 oszlopok (§3.1)
+seb       = a kitöltött rubrikák száma (FP-vel együtt)
+sorszám:  egy sebesülés-esemény azonosítója = a legkisebb még nem használt pozitív egész
+sebTípus(jelleg): zúzó → Z, szúró → S, minden más (vágó-*) → V
+```
+
+### 45.2 Seb felvitele
+
+```
+applySeb(rubrikák, típus, érték):
+  sorszám = legkisebb szabad sorszám
+  maradék = érték
+  HA típus != FP:                       // valós seb előbb az FP-rubrikákat írja felül, balról
+    minden FP rubrikára balról, amíg maradék > 0: rubrika = {típus, sorszám}; maradék--
+  minden üres rubrikára balról, amíg maradék > 0: rubrika = {típus, sorszám}; maradék--
+  // ami nem fér el, elvész (a sor tele = haldoklás, 45.4)
+
+applySebFpCserével(rubrikák, típus, érték, fpCsere, minSeb):   // Elpusztíthatatlan
+  csere = (típus != FP ÉS érték >= minSeb) ? MIN(MAX(0, fpCsere), érték) : 0
+  r = applySeb(rubrikák, típus, érték - csere)        // a valós rész előbb (az FP-ket írja felül)
+  HA csere > 0: r = applySeb(r, FP, csere)            // az FP rész utána, új sorszámmal
+  fpCsere = fortély-cél seb_fp_csere összege (1. fok 1, 2. fok 2), minSeb = elpusztíthatatlan_min_seb
+
+Bunyó (a sebző fegyver a harc_feloldás.bunyó.fegyverek között):
+  épRész = FLOOR(SP / bunyó.fp_ép_arány)              // sebzésenként: 9 FP → 1 ÉP + 8 FP
+  applySeb(applySeb(rubrikák, Z, épRész), FP, SP - épRész)
+```
+
+### 45.3 Gyógyulás
+
+```
+applyGyógy(rubrikák, szűrő: 'ÉP' | 'FP', érték):
+  jobbról balra haladva töröl `érték` db rubrikát, amelynek típusa illik a szűrőre
+    (ÉP = S | V | Z, FP = FP)
+  utána tömörítés: a megmaradt kitöltött rubrikák balra csúsznak, sorrendjük marad
+```
+
+### 45.4 Sérült fok, haldoklás, halál
+
+```
+calcSérültFok(seb, oszlopMéret, kategóriák):
+  HA seb >= kategóriák × oszlopMéret → 3   // minden rubrika tele: Haldoklás
+  HA seb > 3 × oszlopMéret           → 2
+  HA seb > 2 × oszlopMéret           → 1
+  egyébként                           → 0
+  // a fok a Sérült (n) státuszt állítja automatikusan (§33); a 3/2 szorzók a 4 kategóriás modellhez kötöttek
+
+haldoklik(karakter) = minden rubrika kitöltött (ÉP 0)
+
+seb a célon (egy esemény), valós = a nem-FP rész (Elpusztíthatatlan csere és bunyó FP-része nélkül):
+  voltHaldokló = haldoklik(cél)  (a seb ELŐTT)
+  rubrikák frissítése (45.2)
+  HA találatból jött: VÉ csökkenés vé_csökkenés_találatnál (§44.1)
+  HA valós > 0 ÉS (voltHaldokló VAGY stabilizált) → halott
+  Sérült státusz frissítése (calcSérültFok)
+  HA SP > 0 ÉS nem halott ÉS nem haldoklik ÉS seb > (kategóriák - 1) × oszlopMéret:   // S4-ben van
+    S4 próba = képzettségpróba (s4_próba: képzettség, tulajdonság, nehézség) a próba-feloldóval (§37)
+    kudarc → státusz s4_próba.kudarc_státusz (Eszmélet (3))
+    // S4-be lépéskor és minden további seb után S4-ben (md/061_04)
+
+Haldoklás-próba: Tulajdonságpróba (haldoklás_próba.tulajdonság vs .nehézség), E/H nélkül; kudarc → halott.
+  A Haldoklás státusz próba-tiltása erre nem vonatkozik. Ütemezés: KM (sim: `haldoklásKör`).
+Stabilizálás: haldokló → stabilizált (a gyógyító próbát a KM / teszter dönti el); a stabilizáltnak nem kell
+  haldoklás-próba, de minden további valós seb megöli.
+```
+
+Nem gépesített: Harci láz (2. fokozattól nincs S4 próba), vérzés ütemezése.
+Implementáció: `engine/harc/ep-logic.ts`, `engine/harc/talalat.ts → sebTípus`; a sebesülés-esemény (halál, S4 próba):
+`sim/harc.ts → sebAlkalmaz`, `haldoklásPróba`, `stabilizál`. Webapp: ÉP tábla (kézi seb / gyógyítás, Elpusztíthatatlan kapcsoló).
+
+---
+
+## §46 Aktuális harcértékek (pipeline)
+
+A harc közben érvényes KÉ / TÉ / VÉ / SP egy helyen áll össze: a Harc fül fejléce, az NJK switcher és a sim ugyanezt
+használja. A fegyverenkénti értékek (§5, §6, §8, §9, §13, §26, §27) már tartalmazzák a fortély- (§16), a fegyver- és a
+harcmodor-hatásokat; itt jön a harci állapot.
+
+Adat: `konstansok.yaml → sebesülés_kategóriák_száma, egészség_kategória_levonás, fájdalomtűrés_enyhítés,
+több_támadás_TÉ_levonás`.
+
+### 46.1 Sebesülés-levonás
+
+```
+téLevonások[i] = egészség_kategória_levonás[i] → a (cél: TÉ, mód: flat) módosító értéke, egyébként 0   // S1..S4
+aktKat = seb == 0 ? 0 : MIN(3, CEIL(seb / oszlopMéret) - 1)     // 0-alapú: S1..S4
+ftEnyhítés = a fájdalomtűrés_enyhítés tábla utolsó olyan sorának értéke, ahol Fájdalomtűrés szint >= sor.szint (különben 0)
+téLevonás = téLevonások[aktKat] == 0 ? 0 : MIN(0, téLevonások[aktKat] + ftEnyhítés)   // az enyhítés nem visz pluszba
+```
+
+### 46.2 Aktív fegyver-kontextus
+
+```
+melyik fegyver-eredmény (result) adja a fejlécet, és milyen extrákkal:
+  kétkezes harc aktív          → result = kétkezes eredmény (§26),   veBónusz = pajzsVÉ,         téExtra = 0
+  fegyverfogás aktív (§27)     → result = jobb kéz fegyvere,          veBónusz = fogás.VÉ_bónusz, téExtra = fogás.TÉ_büntetés
+  aktív_fegyver_index == -2    → result = pajzs mint fegyver (§13.1), veBónusz = pajzsVÉ,         téExtra = 0
+  egyébként                    → result = jobb kéz fegyvere (nincs: Puszta kéz), veBónusz = pajzsVÉ, téExtra = 0
+```
+
+### 46.3 Összerakás
+
+```
+taktikaMods = a taktika-effektek összege célonként (§21.1, §42)
+helyzetMods = a harci helyzet effektek összege (§21.2, §42)
+
+aktívTÉ = result.TÉ + téLevonás + taktikaMods.TÉ + téExtra
+          + (result.támadások > 1 ? több_támadás_TÉ_levonás : 0)                       // §23
+aktívVÉ = MAX(0, result.VÉ + veBónusz + taktikaMods.VÉ + helyzetMods.VÉ - session.vé_csökkenés)
+maxVéCsökk = MAX(0, result.VÉ + veBónusz + taktikaMods.VÉ + helyzetMods.VÉ)  // a VÉ csökkenés plafonja (§44.1)
+
+sebző fegyver = kétkezesben a bal kéz fegyvere, ha a `letilt ügyesebb_kéz_sebzés` helyzet aktív (Gyengébb kéz, md/065_05);
+                egyébként a result fegyvere
+aktívSP = sebző.SP + taktikaMods.SP          // a fegyvertábla SP-je a taktika SP-t nem tartalmazza
+KÉ      = a reactive KÉ + fortély / taktika / helyzet / státusz módosítók (§4)
+```
+
+A fegyvermód (§8 `módok[]`) a dobásnál választható: a választott mód TÉ / SP értéke = az elsődleges mód korrigált értéke +
+(választott mód nyers értéke - elsődleges mód nyers értéke), így a korrekciók megmaradnak.
+
+Implementáció: `engine/harc/harc-fejlec-calc.ts → harcFejlécÉrtékek`, `harc/aktiv-fegyver-ctx.ts`, `harc/shared.ts →
+computeTÉ / computeVÉ`, `harc/pancel-calc.ts → calcFtEnyhites`, `harc/tamadas-allapot.ts → támadóMód`.
+
+---
+
+## §47 Manőver feloldás (fázis-algoritmus)
+
+Forrás: md/066_02 (MP), md/066_03 (Meglepetés / Orvtámadás), md/066_04 (fázisok, Ellenpróba), md/066_05-07, md/081.
+Adat: `manoverek.yaml` (manőverenként: `nehézség`, `fázisok`, `fázis_cselekvő`, `ellenpróba_bünteti`, `megakasztás_túldobás`,
+`végrehajtás_té_módosító`, `követelmények`, `helyzetfüggő_módosítók`, `gépi_hatás`, `típus`), `konstansok.yaml → manőver`
+(`max_mp_támadó`, `max_mp_védő`, `belharc_fok_szorzó`, `végrehajtás_kocka`, `ellenpróba_kocka`, `ellenpróba_normál_hiány_eh`,
+`sentinel_nem_kísérelhető`, `sentinel_immunis`, `globális_módosítók`, `nem_belharcos_módosítók`), `rules.json: manőver_pont`.
+A manőver-lista és az alap Nehézségek: §21.4.
+
+Szereplők: az **alkalmazó** (aktív mód) és a **cél** (passzív mód). Körönként legfeljebb 1 manőver alkalmazónként; a manőver
+az alkalmazó egy támadását használja el.
+
+### 47.1 Fázissor
+
+```
+fázisok = a `fázisok` mező betűi (M, V, E) az előfordulás sorrendjében, ismétlés és `*` jelölő nélkül
+HA az alkalmazón Orvtámadás helyzet: fázisok = [E]            // md/066_03
+HA az alkalmazón Meglepetés helyzet: fázisok -= M
+HA a cél harcképtelen:              fázisok = [E]            // md/081: M auto-kudarc, V auto-siker
+// passzív módban (webapp) ugyanez az `ellenem` kézi kapcsolóból, mert az áldozat sessionje nem tartja nyilván
+
+cselekvő(fázis) = fázis_cselekvő[fázis] ?? (M → cél, V / E → alkalmazó)    // pl. Távoltartás: M → alkalmazó
+```
+
+### 47.2 Követelmények (0. lépés)
+
+```
+követelményTeljesül(köv) → true | false | null (null = csak a KM dönthet):
+  egyéb                → null
+  vagy                 → bármelyik true → true; mind false → false; különben null
+  harci_helyzet        → a `kire` (alkalmazó / cél) sessionjében bármelyik `érték` helyzet aktív (`nincs`: egyik sem);
+                         a cél sessionje nélkül (webapp) null
+  fegyver_kategória    → aktív fegyver kategóriája == érték   (aktív fegyver nélkül null)
+  fegyver_sebzéstípus  → az elsődleges mód (`bármely_mód`: bármely mód) jellegének kezdőbetűje == érték (S/V/Z)
+  képzettség           → szint >= érték; "harcmodor" elem nélkül = a HASZNÁLT harcmodor szintje (fegyver nélkül null)
+  fortély              → felvett fok >= érték
+
+Erős harci_helyzet követelmény gépileg hiányzik → a manőver nem választható (semmi nem fogy el).
+kezdőDöntés = (van gépileg hiányzó Erős) ? 'erős' : (minden sor true) ? 'mind' : 'pending' (a KM dönt)
+  KM-döntés: 'mind' | 'normál' (Normál hiány) | 'erős' (Erős hiány); gépileg hiányzó Normál mellett 'mind' nem választható.
+  nincs követelmény → 'mind'
+döntés == 'erős' → a manőver sikertelen (nem kísérelhető meg)
+döntés == 'normál' → Hátrány (ellenpróba_normál_hiány_eh) az alkalmazó Ellenpróbáján
+A ténylegesen használt fegyvermódnak is teljesítenie kell az Erős követelményeket (pl. Precíz támadás - pontra: szúrás).
+```
+
+### 47.3 Manőver Pont
+
+```
+MP-készlet = rules.json manőver_pont(harcmodor_összeg, tsz) - session.manőver_pont_használt
+max elkölthető: alkalmazó MIN(készlet, max_mp_támadó); cél MIN(készlet, max_mp_védő);
+                a cél 0, ha az alkalmazón Meglepetés vagy Orvtámadás van
+Az MP mindkét oldalon a manőver végén fogy el (bármely kimenetel); megszakított manővernél megmarad.
+```
+
+### 47.4 Helyzetfüggő módosítók
+
+```
+táblák(alkalmazó) = manőver táblái (mód_oldal != passzív) + globális_módosítók + (nem belharcos ? nem_belharcos_módosítók : [])
+táblák(cél)       = manőver táblái (mód_oldal == passzív)        // pl. fegyver-extrák: Lefegyverezhetőbb, Fegyvertörés-immunis
+tábla mód: single (egy sor választható, -1 = egyik sem) | multi (soronként be / ki)
+kezdőállapot: single → az első sor, amelynek `feltétel`-e teljesül; multi → soronként a feltétel; utána kézzel felülírható
+  feltétel prefixek: taktika / harci_helyzet / fegyverfogás (aktív feltétel), fegyver_extra, fegyver_kategória,
+  fegyver_sebzésjelleg (elsődleges mód), képzettség_szint:<képz>:<min>-<max>, cél_harci_helyzet, cél_páncél_lefedettség:<min>-<max>
+  (az utóbbi kettő csak ha a cél ismert: sim); ismeretlen prefix → false
+sentinelek (nem aritmetikai módosítók):
+  kiválasztott sor értéke == sentinel_nem_kísérelhető → lehetetlen: az alkalmazó Ellenpróbája biztos kudarc
+  kiválasztott sor értéke == sentinel_immunis         → immunis: a manőver sikertelen (a sor feltételéből a fegyver-extra a magyarázat)
+szitModÖsszeg = a kiválasztott sorok összege (sentinel esetén 0)
+```
+
+### 47.5 Fázisok feloldása
+
+```
+M (Megakasztás): a cselekvő (alap: a cél) soron kívüli támadása a §44.2 szerint, de:
+    - a több-támadás TÉ levonás (§23) NEM vonatkozik rá
+    - elhibázott Megakasztás nem okoz VÉ csökkentést
+    - Teljes Védekezés taktikájú cselekvőnél a Megakasztás elmarad (eredmény: nem talált)
+    - találat: rendes sebzés (§44.2 4-5.)
+V (Végrehajtás): az alkalmazó támadása: TÉ + végrehajtás_té_módosító + k20 (E/H) vs a cél aktuális VÉ-je
+    - találat: nincs seb (sebző manővernél a találat adatai - mód, túldobás, k20 - megmaradnak az E utáni sebzéshez)
+    - elhibázott V: VÉ csökkentés, mint sima sikertelen támadásnál (§44.2 3.)
+E (Ellenpróba):
+    módosító(oldal) = MP + (belharcos manőver ? Belharcos fok × belharc_fok_szorzó : 0) + szitModÖsszeg(oldal)
+    alap     = alkalmazó Manőver Alap + módosító(alkalmazó)
+    többlet  = (megakasztás_túldobás ÉS M cselekvője a cél ÉS az M talált) ? megakasztás_túldobás : 0   // md/066_06
+    célszám  = nehézség + többlet + cél Manőver Alap + módosító(cél)
+    E/H      = Normál követelmény-hiány Hátrány + az alkalmazó `manőver_ellenpróba` hatásai (§42), clamp ±2
+    lehetetlen (47.4) → kudarc; egyébként siker = alap + k(ellenpróba_kocka, E/H) >= célszám
+
+fázis sikeres a manőver szempontjából:
+    E és ellenpróba_bünteti → bármely eredmény "sikeres" (a kudarc csak büntetést hoz: `büntetve`)
+    M és megakasztás_túldobás → bármely eredmény "sikeres" (a találat a többlettel az E-re hat)
+    egyébként: cselekvő == alkalmazó → a találat / elérés a siker; cselekvő == cél → a cél hibázása a siker
+```
+
+### 47.6 Végeredmény és hatás
+
+```
+végeredmény:
+  immunis VAGY döntés == 'erős'                    → sikertelen
+  van követelmény ÉS döntés == 'pending'            → folyamatban
+  bármely lezárt fázis nem sikeres                  → sikertelen (a további fázisok elmaradnak)
+  van még dobatlan fázis                            → folyamatban
+  egyébként                                         → sikeres
+sikeres:
+  gépi_hatás: helyzet_be / helyzet_ki a `kire` (alkalmazó / cél) helyzetlistáján; `sebzés`: a §44.2 8. pont szerint
+  a `hatás` többi része szöveg (KM)
+lezárás után (bármely kimenetel): MP elköltése (47.3), a `lekerül: manőver` helyzetek lekerülnek (pl. Orvtámadás)
+```
+
+Nem gépesített: a `hatás` szövegének nem gépi része, az `egyéb` követelmények, a webappban a cél oldala (VÉ, helyzetek,
+páncél) - ott kézi.
+Implementáció: `engine/harc/manover-dobas-calc.ts` (a popup és a sim közös szabálylogikája), `engine/harc/dobasok.ts →
+manőverDobás`; a fázisok összekötése és az M / V csapás: `sim/manover.ts`, `sim/harc.ts → csapás`; webapp: `ManoverDobasPopup`.
+
+---
+
+## §48 Kocka-primitívek (harc és próba közös)
+
+Forrás: md/010_05_04, md/030_06_01 (E/H próbán), md/065 (KÉ, Támadó, Sebzés), md/072 (Célzó), md/066_04 (manőver), md/073.
+Adat: `konstansok.yaml → próba.előny_hátrány_max`, `próba.<típus>.kocka`, `manőver.végrehajtás_kocka / ellenpróba_kocka`.
+
+```
+E/H szint (Előny / Hátrány):
+  forrás-hatások: {mód: előny | hátrány | enyhít, érték}   // az előny pozitív, a hátrány negatív érték
+  szint = CLAMP(Σ érték, -2, +2)                            // "szöveges" hatás nem számít
+  // egy dobáson a források (taktika, helyzet, státusz, fortély, felszerelés, extrák) a §42 gyűjtőiből jönnek
+
+E/H dobás (k = oldalszám):
+  db = |szint| + 1 kocka
+  szint >= 0 → a legnagyobb, szint < 0 → a legkisebb számít
+
+dobások:
+  KÉ dobás       = E/H k20                                  (§44.3)
+  Támadó dobás   = E/H k20                                  (§44.2)
+  Célzó dobás    = E/H k20                                  (§17)
+  Sebzésdobás    = E/H k20                                  (§44.2)
+  Manőver V      = E/H k(manőver.végrehajtás_kocka)  (20)   (§47.5)
+  Manőver E      = E/H k(manőver.ellenpróba_kocka)   (10)   (§47.5)
+  Lövéskitérés   = k10, E/H nélkül                          (§17.8)
+  Tulajdonság- / Képzettségpróba: §37.1 / §37.2 (k6 / k10)
+
+származtatott értékek a már eldobott k20-ból (nincs külön dobás):
+  k20P(r)               = r ∈ {10, 20} → 2;  r páros → 1;  r páratlan → 0
+                          // a sikertelen támadás VÉ-csökkentésének kockatagja (§44.2 3.)
+  sebzésElőnyK20ból(r)  = r == 20 → +2;  16 <= r <= 19 → +1;  különben 0
+  sebzésAlapElőny(r, mód) = sebzésElőnyK20ból(r) + (mód == másodlagos ? -1 : 0)
+                          // a Támadó / Célzó k20 Előnye a Sebzésdobásra; a sebzés-hatásokkal együtt clamp ±2
+```
+
+Az E/H-skála határa a kocka-rétegben (`EH_SZINT_MAX`) a `konstansok.próba.előny_hátrány_max` szinkron másolata, az egyezést
+teszt őrzi. Implementáció: `engine/dice.ts` (`rollElőnyHátrányDie`, `clampEHSzint`, `k20P`), `engine/harc/dobasok.ts`,
+`engine/effekt.ts → kockaSzint`, `engine/harc/combat-roll-info.ts → sebzésElőnyK20ból`, `engine/harc/tamadas-allapot.ts →
+sebzésAlapElőny`. A komponensek nem dobhatnak közvetlenül (eslint-szabály); a sim a seedelt `kocka`-t adja át.

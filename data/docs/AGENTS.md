@@ -141,7 +141,7 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 | Séma változás | `data/schemas/*.yaml` + `engine/types.ts` |
 | Komponens | `gui_spec.md` + `components/{screen}/` |
 | Fortély/képzettség | `engine_spec.md §16/§25` + `data/sources/fortelyok/` |
-| **Szabály-hangolás / balance / tesztharc** | `harcszimulacio.spec.md` - önhordó harcrendszer spec (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, referencia statblokkok, ambiguitás-regiszter). Önteszt: `python3 code/balance/harcszimulacio_selftest.py` |
+| **Szabály-hangolás / balance / tesztharc** | `harcszimulacio.spec.md` - a Python balansz-eszközök önhordó harcrendszer spec-je; a motor-szabályok kanonikus forrása az `engine_spec.md`, eltérésnél az nyer (statblokk, körfeloldás, VÉ könyvelés, taktika/helyzet/státusz táblák, referencia statblokkok, ambiguitás-regiszter). Önteszt: `python3 code/balance/harcszimulacio_selftest.py` |
 | **Headless teszt / sim** | `SIM_START.md` - belépő AI agenteknek (első olvasmány, a kézikönyv fejezeteire irányít); `sim_spec.md` - forgatókönyv, lépések, napló, CLI, golden naplók; `sim_agent_manual.md` - használati kézikönyv AI agenteknek; `sim_user_manual.md` - felhasználói kézikönyv (MCP bekötés, prompt-minták) |
 | Új feature | Releváns `features/*.md` ha létezik |
 | Refaktor / halott kód / duplikáció | `web/karakter/refactorlog/*.md` (korábbi refaktorok tanulságai + kipróbált detektáló scriptek) |
