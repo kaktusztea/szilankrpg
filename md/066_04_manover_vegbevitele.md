@@ -159,7 +159,13 @@ A fenti módosító akkor is megjelenhet, ha az Ellenfél az alkalmazót már l�
 
 ### Sikertelen Manőver és VÉ csökkentés
 
-A sikertelen Manőver ugyanúgy és ugyanakkora **VÉ csökkentést** okoz, mintha egy sima sikertelen támadás történt volna.
+```
+1 VÉ csökkentés
+(ha van V fázis leírásban)
+
+0 VÉ csökkentés
+(ha nincs V fázis leírásban)
+```
 
 ---
 
