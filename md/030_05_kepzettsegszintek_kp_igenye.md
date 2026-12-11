@@ -15,7 +15,7 @@ Az egyes képzettségszintek `KP` igénye az alábbi táblázatban található:
  6.szint:  18 KP   (+5KP)  (Kismester)
  7.szint:  24 KP   (+6KP)
  8.szint:  31 KP   (+7KP)
- 9.szint:  39 KP   (+8KP)  (Mester) 
+ 9.szint:  39 KP   (+8KP)  (Mester)
 10.szint:  48 KP   (+9KP)
 11.szint:  58 KP   (+10KP)
 12.szint:  69 KP   (+11KP) (Nagymester)
