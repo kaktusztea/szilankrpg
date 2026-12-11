@@ -1222,15 +1222,15 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
     "ép": 36,
   },
   "kp": {
-    "elköltöttKp": 825,
+    "elköltöttKp": 819,
     "kpCm": 30,
     "kpFortélyok": 156,
     "kpHm": 12,
-    "kpKépzettségek": 627,
-    "maradékKp": 0,
+    "kpKépzettségek": 621,
+    "maradékKp": 6,
     "primerKeret": 572,
-    "primerKöltés": 569,
-    "primerMaradt": 3,
+    "primerKöltés": 561,
+    "primerMaradt": 11,
     "specKp": 0,
     "szekunderKp": 253,
     "összesKp": 572,
@@ -1262,8 +1262,8 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
     "kp_harcmodor": 18,
     "kp_hm_cm": 42,
     "kp_miszt_fort": 48,
-    "kp_misztikus": 212,
-    "kp_világi": 231,
+    "kp_misztikus": 201,
+    "kp_világi": 234,
     "misztfortDetails": [
       {
         "fok": 1,
@@ -1298,14 +1298,14 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
     ],
     "misztikusDetails": [
       {
-        "kp": 55,
+        "kp": 58,
         "név": "Tradíció: Szakrális (Amhe-Ramun)",
         "szint": 11,
       },
       {
-        "kp": 46,
+        "kp": 39,
         "név": "Arkánum: Asztrálmágia",
-        "szint": 10,
+        "szint": 9,
       },
       {
         "kp": 31,
@@ -1313,9 +1313,9 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
         "szint": 8,
       },
       {
-        "kp": 38,
+        "kp": 31,
         "név": "Arkánum: Térmágia",
-        "szint": 9,
+        "szint": 8,
       },
       {
         "kp": 24,
@@ -1328,7 +1328,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
         "szint": 6,
       },
     ],
-    "total": 569,
+    "total": 561,
     "világiDetails": [
       {
         "kp": 31,
@@ -1336,7 +1336,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
         "szint": 8,
       },
       {
-        "kp": 46,
+        "kp": 48,
         "név": "Fájdalomtűrés",
         "szint": 10,
       },
@@ -1356,7 +1356,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
         "szint": 6,
       },
       {
-        "kp": 38,
+        "kp": 39,
         "név": "Befolyásolás",
         "szint": 9,
       },
