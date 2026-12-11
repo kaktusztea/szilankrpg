@@ -17,7 +17,8 @@ describe('evalRule', () => {
 
   it('páncél_lefedettség = páncél_van ? 50 + végtag*10 + sisak*10 : 0', () => {
     for (const páncél_van of [0, 1]) for (const v of [0, 2, 4]) for (const sisak of [0, 1]) {
-      expect(evalRule(RULES, 'páncél_lefedettség', { páncél_van, páncél_végtagvédettség: v, páncél_sisak: sisak }))
+      const védett = { 'konstansok.páncél_védett_terület.torzó': 50, 'konstansok.páncél_védett_terület.végtagok': 10, 'konstansok.páncél_védett_terület.sisak': 10 };
+      expect(evalRule(RULES, 'páncél_lefedettség', { páncél_van, páncél_végtagvédettség: v, páncél_sisak: sisak, ...védett }))
         .toBe(páncél_van ? 50 + v * 10 + sisak * 10 : 0);
     }
   });

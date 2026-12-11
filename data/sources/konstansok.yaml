@@ -102,7 +102,7 @@ fortély_csoport_sorrend:
 # ============================================================
 
 # Követelmény típusok (fortélyoknál)
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 fortély_követelmény_típusok:
   - képzettség             # képzettség szint ≥ érték (név lista → VAGY; harcmodorok is)
   - fortély                # felvett fortély fok ≥ érték (többszörösnél bármely példány)
@@ -113,7 +113,7 @@ fortély_követelmény_típusok:
   - páncél_hajlékonyság    # nem_fém / nem_merev (session-toggle tiltás)
 
 # Módosító célok (fortély hatásoknál, egészség levonásoknál, stb.)
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 módosító_célok:
   - KÉ
   - TÉ
@@ -127,7 +127,7 @@ módosító_célok:
 
 # Feltétel prefixek (módosítók feltétel mezőjében)
 # "" = mindig aktív. Egyébként "prefix:érték" formátum.
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 feltétel_prefixek:
   - "harci_helyzet"       # pl. "harci_helyzet:meglepetés", "harci_helyzet:hátulról_támadás"
   - "taktika"             # pl. "taktika:fárasztás", "taktika:visszafogott"
@@ -238,7 +238,6 @@ tulajdonság_érték: { min: -5, max: 7 }
 arányok:
   min_tsz: 3                                # kalandozás a 3. szinten kezdődik (1-2. szint = előtörténet)
   max_tsz: 21
-  max_hm_diff_szintlépésenként: 0.5       # kerekítés: lefelé
   képzettség_nemprimer_max_szint_plusz: 3
   képzettség_max_szint: 15
   tulajdonság_pont_alap: 64                # alap tulajdonság pont keret
@@ -328,7 +327,7 @@ páncél_struktúrák:
     ár_szorzó: 1000
     idea_plusz_minusz: 3
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 páncél_védett_terület:      # százalékban
   torzó: 50
   sisak: 10
@@ -400,13 +399,13 @@ páncél_fémalapanyagok:
     sfé_bónusz: "10-20"
     mgt: -6
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 páncél_ár_szorzó_kidolgozottság:
   pocsék: 0.5
   átlagos: 1
   mestermunka: 100
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 # Általános Idea ár-szorzó (páncél + fegyver közös). A páncélnál a struktúra korlátozza az elérhető
 # Idea-tartományt, így a -5 / +5 végek ott nem látszanak; a fegyver md/068_01_05 ezeket is használja.
 ár_szorzó_idea:
@@ -648,7 +647,7 @@ próba:
 
 # ============================================================
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 aura_bónusz:
   - nehézség: 9
     bónusz: 1
@@ -671,11 +670,11 @@ aura_bónusz:
 # Csoportok
 # ============================================================
 
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 háttér_csoportok: [faj, leíró, karma]
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 fortély_csoportok: [általános, érzékek, harci, kiemelt, mágia.metódusok, misztikus, szabad, távharc]
-# REFERENCIA: a kód nem olvassa (dokumentációs adat). Ha kód lesz rá, INNEN olvasd, ne hardcode-old!
+# rules.json → páncél_lefedettség (és a Python harcszimulátor) innen olvassa.
 képzettség_csoportok: [harci, fizikai, világi, alvilági, művészeti, tudományos, faj misztériumok, misztikus, mágikus szférák és arkánumaik, papi mágia]
 
 # ============================================================

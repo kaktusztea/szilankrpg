@@ -195,14 +195,12 @@ input:  karakter.tulajdonságok (mind a 8), karakter.tsz
 source: konstansok.yaml → tulajdonság_pontok, arányok.tulajdonság_pont_alap
 
 formula:
-  keret = tulajdonság_pont_alap + FLOOR(tsz / 2)
+  keret = tulajdonság_pont_alap + FLOOR(tsz x tulajdonság_pont_tsz_bónusz)
   elköltött = SUM( lookup(tulajdonság_érték → tulajdonság_pontok) )  // mind a 8-ra
   maradék = keret - elköltött
 
 output: tulajdonság_pont_keret, elköltött_tulajdonság_pont, maradék_tulajdonság_pont
 note: 6 (26 pont) és 7 (33 pont) értékek csak faji/mágikus módosítóval érhetőek el
-note: A FLOOR(tsz / 2) a rules.json-ban rögzített; a konstansok.yaml → arányok.tulajdonság_pont_tsz_bónusz (0.5)
-      dokumentációs érték, a szabály NEM olvassa.
 note: Tapasztalati szint tartomány: [arányok.min_tsz, arányok.max_tsz] = [3, 21].
       A kalandozás a 3. szinten kezdődik (1-2. szint = előtörténet). Forrás: konstansok.yaml → arányok.min_tsz / arányok.max_tsz.
 ```
@@ -527,7 +525,8 @@ formula:
 
   csatolt_db = végtagvédettség + (1 if sisak else 0)
   csatolt_mgt = csatolt_db x tag_mgt_per_db
-  lefedettség = 50 + végtagvédettség x 10 + (10 if sisak else 0)   // %; páncél nélkül 0 (rules.json: páncél_lefedettség)
+  lefedettség = védett.torzó + végtagvédettség x védett.végtagok + (sisak ? védett.sisak : 0)   // %; páncél nélkül 0
+      // védett = konstansok.páncél_védett_terület (rules.json: páncél_lefedettség)
 
   méret_mgt = { "passzol": 0, "nem passzol": 3, "borzalmas": 6 }[méret_illeszkedés]
 

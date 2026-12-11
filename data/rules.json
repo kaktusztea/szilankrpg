@@ -89,10 +89,11 @@
     },
     {
       "id": "tulajdonság_pont_keret",
-      "formula": "konstansok.arányok.tulajdonság_pont_alap + floor(tsz / 2)",
+      "formula": "konstansok.arányok.tulajdonság_pont_alap + floor(tsz * konstansok.arányok.tulajdonság_pont_tsz_bónusz)",
       "inputs": [
         "konstansok.arányok.tulajdonság_pont_alap",
-        "tsz"
+        "tsz",
+        "konstansok.arányok.tulajdonság_pont_tsz_bónusz"
       ]
     },
     {
@@ -356,11 +357,14 @@
     },
     {
       "id": "páncél_lefedettség",
-      "formula": "if(páncél_van, 50 + páncél_végtagvédettség * 10 + páncél_sisak * 10, 0)",
+      "formula": "if(páncél_van, konstansok.páncél_védett_terület.torzó + páncél_végtagvédettség * konstansok.páncél_védett_terület.végtagok + páncél_sisak * konstansok.páncél_védett_terület.sisak, 0)",
       "inputs": [
         "páncél_van",
         "páncél_végtagvédettség",
-        "páncél_sisak"
+        "páncél_sisak",
+        "konstansok.páncél_védett_terület.torzó",
+        "konstansok.páncél_védett_terület.végtagok",
+        "konstansok.páncél_védett_terület.sisak"
       ]
     },
     {

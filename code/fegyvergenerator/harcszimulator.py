@@ -218,7 +218,8 @@ def profil_szarmaztatott(p: Profil, mod: FegyverMod):
     mv_buntetes = max(0, p.pancel_mgt - mv_csokk) if merev else 0
 
     # §3.10/§10.1: Merevvértviselet 3.fok VÉ+3, HA merev páncél ÉS lefedettség >= 70%
-    lefedettseg = 50 + (10 if p.pancel_sisak else 0) + p.pancel_vegtagvedettseg * 10
+    vt = _load_table("konstansok.json")["páncél_védett_terület"]
+    lefedettseg = vt["torzó"] + (vt["sisak"] if p.pancel_sisak else 0) + p.pancel_vegtagvedettseg * vt["végtagok"]
     mv_ve_bonusz = 3 if (merev and p.merevvert_fok >= 3 and lefedettseg >= 70) else 0
 
     te = te_alap + hm_bonusz + mod.te + mf["TÉ"] - mv_buntetes

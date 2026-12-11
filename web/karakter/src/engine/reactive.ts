@@ -69,19 +69,13 @@ export function buildContext(
 
   ctx.set('tsz', tsz);
 
-  for (const [key, val] of Object.entries(konstansok.harcérték_alap)) {
-    ctx.set(`konstansok.harcérték_alap.${key}`, val as number);
-  }
-  for (const [key, val] of Object.entries(konstansok.kp)) {
-    ctx.set(`konstansok.kp.${key}`, val as number);
-  }
-  for (const [key, val] of Object.entries(konstansok.arányok)) {
-    ctx.set(`konstansok.arányok.${key}`, val as number);
-  }
-  // Top-level skalár konstansok (pl. konstansok.hm_aszimmetria_osztó) - így minden
-  // egyszerű számkonstans használható formulában, hardcode nélkül.
+  // Skalár konstansok (konstansok.hm_aszimmetria_osztó) és egyszintű szám-mapek (konstansok.arányok.min_tsz,
+  // konstansok.páncél_védett_terület.torzó) - így minden számkonstans használható formulában, hardcode nélkül.
   for (const [key, val] of Object.entries(konstansok)) {
     if (typeof val === 'number') ctx.set(`konstansok.${key}`, val);
+    else if (val && typeof val === 'object' && !Array.isArray(val)) {
+      for (const [k2, v2] of Object.entries(val)) if (typeof v2 === 'number') ctx.set(`konstansok.${key}.${k2}`, v2);
+    }
   }
 
   if (extras) {

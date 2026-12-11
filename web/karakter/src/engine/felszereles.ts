@@ -107,6 +107,7 @@ export function felszerelésSorok(karakter: Karakter, data: GameData): Felszerel
     const merev = struktúra?.merev ?? false;
     const fedésOk = evalRule(data.rules, 'páncél_lefedettség', {
       páncél_van: karakter.páncél.alap ? 1 : 0, páncél_végtagvédettség: karakter.páncél.végtagvédettség, páncél_sisak: karakter.páncél.sisak ? 1 : 0,
+      ...Object.fromEntries(Object.entries(data.konstansok.páncél_védett_terület).map(([k, v]) => [`konstansok.páncél_védett_terület.${k}`, v])),
     }) >= fp.páncél_fedés_min;
     const külső = külsőSet.has('páncél');
     sorok.push({
