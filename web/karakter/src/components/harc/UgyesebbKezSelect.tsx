@@ -2,7 +2,6 @@ import type { HarcBaseProps } from './types';
 import type { Karakter } from '../../engine/types';
 import { getFegyverhossz, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
 import { FegyverSelectField } from './FegyverSelectField';
-import { kétkezesHosszMegfelel } from '../../engine/ketkezes';
 
 function isSpeciális(karakter: Karakter, idx: number): boolean {
   if (idx < 0) return true;
@@ -12,19 +11,11 @@ function isSpeciális(karakter: Karakter, idx: number): boolean {
 type Props = HarcBaseProps & { fegyverOpciók: { név: string; idx: number }[] };
 
 export function UgyesebbKezSelect({ data, karakter, session, setSession, pushUndo, fegyverOpciók }: Props) {
-  const options = fegyverOpciók.filter(f => {
-    if (f.idx < 0) return true;
-    if (session.aktív_fegyver_bal_index < 0) return true;
-    const balFh = getFegyverhossz(data, karakter.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '');
-    const fFh = getFegyverhossz(data, karakter.fegyverek[f.idx]?.alap ?? '');
-    return kétkezesHosszMegfelel(fFh, balFh, data.konstansok);
-  });
-
   return (
     <FegyverSelectField
       label="Ügyesebb kéz"
       selectedIdx={session.aktív_fegyver_index}
-      options={options}
+      options={fegyverOpciók}
       onChange={idx => {
         pushUndo(`Fegyver: ${fegyverOpciók.find(f => f.idx === idx)?.név ?? 'Puszta kéz'}`, [{ field: 'session', prev: session }]);
         setSession(s => {
@@ -35,7 +26,7 @@ export function UgyesebbKezSelect({ data, karakter, session, setSession, pushUnd
           if (balIdx >= 0) {
             const jobbFh = getFegyverhossz(data, karakter.fegyverek[idx]?.alap ?? '');
             const balFh = getFegyverhossz(data, karakter.fegyverek[balIdx]?.alap ?? '');
-            if (balFh > jobbFh || !kétkezesHosszMegfelel(jobbFh, balFh, data.konstansok)) {
+            if (balFh > jobbFh) {
               balIdx = -1;
             }
           }

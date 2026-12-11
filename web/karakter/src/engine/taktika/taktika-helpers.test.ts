@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { formatFokMods, getExtraFokok } from './taktika-helpers';
 import { interpolateFokDef } from '../utils';
 import type { Karakter } from '../types';
+import type { GameData } from '../data-loader';
 
 describe('interpolateFokDef', () => {
   const fokok = [
@@ -48,5 +49,14 @@ describe('getExtraFokok', () => {
     expect(result).toHaveLength(4); // 2 base + 2 extra
     expect(result[3].fok).toBe(4);
     expect(result[3].TÉ).toBe(-20);
+  });
+  it('skálázható: a legmagasabb Harcmodor szint dönt, a kézben lévő fegyvertől függetlenül (md/065_02)', () => {
+    const def = { fokok: [{ fok: 1, TÉ: 1 }, { fok: 2, TÉ: 2 }, { fok: 3, TÉ: 3 }], skálázható: true };
+    const data = { konstansok: { skálázható_taktika_max_fok: [{ szint: 6, max_fok: 4 }, { szint: 9, max_fok: 5 }] } } as unknown as GameData;
+    const karakter = {
+      fortélyok: [], fegyverek: [],
+      képzettségek: [{ id: 'harcmodor', elem: 'kardvívás', szint: 9 }, { id: 'harcmodor', elem: 'közelharc', szint: 2 }],
+    } as unknown as Karakter;
+    expect(getExtraFokok(def, karakter, data)).toHaveLength(5);
   });
 });

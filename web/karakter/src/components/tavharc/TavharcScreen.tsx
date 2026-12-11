@@ -192,6 +192,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
         const extraKontextus = {
           aktívFeltételek: buildAktívFeltételek(ts, data),
           fortélyFokok: new Map(k.fortélyok.map(f => [f.id, f.fok])),
+          fegyverMfFok: mfFok,
           aktívStátuszok: aktívStátuszIdk(session.aktív_státuszok),
           aktívManőver: session.aktív_manőver || undefined,
         };

@@ -2,8 +2,8 @@ import type { GameData } from '../data-loader';
 import type { TaktikaEntry } from '../data-types';
 import type { Karakter } from '../types';
 import { interpolateFokDef } from '../utils';
-import { képzettségSzint, fortélyFok } from '../azonosito';
-import { lookupFegyver, helyzetDef, taktikaDef } from '../lookup';
+import { fortélyFok } from '../azonosito';
+import { helyzetDef, taktikaDef } from '../lookup';
 
 /** Harci terület szűrő a taktika / helyzet pickerekhez: a dobó popup csak a saját területét mutatja. */
 export type HarcTerület = 'közelharc' | 'távharc';
@@ -82,11 +82,8 @@ export function getExtraFokok(def: Pick<TaktikaEntry, 'fokok' | 'fortély_bőví
   if (def.skálázható && data) {
     const entries = data.konstansok.skálázható_taktika_max_fok;
     if (entries) {
-      // Find the active weapon's harcmodor level
-      const fp = karakter.fegyverek[karakter.session?.aktív_fegyver_index ?? -1];
-      const fd = fp ? lookupFegyver(data.fegyverek, fp.alap) : null;
-      const harcmodorNév = fd ? (data.konstansok.fegyver_kategória_harcmodor[fd.kategória] ?? 'közelharc') : 'közelharc';
-      const harcmodorSzint = képzettségSzint(karakter.képzettségek, `harcmodor/${harcmodorNév}`);
+      // The character's highest Harcmodor level, whatever weapon is in hand (md/065_02 "Skálázható taktikák")
+      const harcmodorSzint = Math.max(0, ...karakter.képzettségek.filter(k => k.id === 'harcmodor').map(k => k.szint));
 
       // Find highest applicable absolute max_fok
       let maxFok = 0;

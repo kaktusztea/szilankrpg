@@ -6,7 +6,6 @@ import { buildPajzsFegyverNév } from '../../engine/utils';
 import { getFegyverhossz, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
 import { FegyverSelectField } from './FegyverSelectField';
 import { lookupFegyver } from '../../engine/lookup';
-import { kétkezesHosszMegfelel } from '../../engine/ketkezes';
 
 function getKétkezesBalOpciók(
   fegyverOpciók: { név: string; idx: number }[],
@@ -22,9 +21,7 @@ function getKétkezesBalOpciók(
     const fDef = lookupFegyver(data.fegyverek, alap);
     if (isHárító(fDef)) return false;
     if (jobbIdx < 0) return true;
-    const balFh = fDef?.fegyverhossz ?? 0;
-    if (balFh > jobbFh) return false;
-    return kétkezesHosszMegfelel(jobbFh, balFh, data.konstansok);
+    return (fDef?.fegyverhossz ?? 0) <= jobbFh;
   });
 }
 

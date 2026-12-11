@@ -34,6 +34,8 @@ export interface ExtraKontextus {
   fortélyFokok: Map<string, number>;
   /** Aktív státusz-nevek - a `státusz` típusú feltételhez (a session tier-t nem tárol). */
   aktívStátuszok: Set<string>;
+  /** Mesterfegyver foka AZ ADOTT fegyverre (a fortély elemhez kötött) - a `fortély: mesterfegyver` feltételhez. */
+  fegyverMfFok?: number;
   /** Az aktív fegyvermód aktora (pl. "vágóél-íves-rövid") - az `aktor` típusú feltételhez. */
   aktorNév?: string;
   /** Az aktív mód forgatása ("egykezes"/"kétkezes") - a `forgatás` típusú feltételhez. */
@@ -57,9 +59,11 @@ export function extraFeltételTeljesül(f: ExtraFeltétel, ctx: ExtraKontextus):
     case 'taktika':
       return ctx.aktívFeltételek.has(`taktika:${f.id ?? f.érték}`);
     case 'fortély': {
-      const fok = ctx.fortélyFokok.get(String(f.érték ?? f.név));
-      // A `név`/`érték` a fortély neve; küszöb-fok nélkül a puszta felvétel is teljesül.
-      return fok != null && fok > 0;
+      // `név` = fortély, `érték` = minimum fok (default 1). Mesterfegyver: only the grade on THIS weapon counts.
+      const név = String(f.név ?? f.id);
+      const fok = név === 'mesterfegyver' ? ctx.fegyverMfFok : ctx.fortélyFokok.get(név);
+      if (fok === undefined) return név === 'mesterfegyver' ? undefined : false;
+      return fok >= Math.max(1, Number(f.érték ?? 1));
     }
     case 'státusz':
       return ctx.aktívStátuszok.has(String(f.név ?? f.érték));

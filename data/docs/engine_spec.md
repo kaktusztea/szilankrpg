@@ -1377,6 +1377,10 @@ invalidáció - minden változáskor: fortélyok, aktív (jobb / bal / táv) feg
     különben                                            → marad
 ```
 
+Nem gépesített (md/065_02, KM): a taktikát kör elején, Kezdeményezés előtt kell bejelenteni, kör közben csak a `⇄`
+jelű taktika változtatható; Kiváró: több ellenfél ellen nem, és csak ha az átengedett támadás nem sebez; Érintő:
+a KM egyes fegyvereknél (láncos buzogány, ostorharc) megtilthatja.
+
 Implementáció: `engine/taktika/taktika-megkotes.ts → taktikaTiltásOka / isTaktikaAllowed`, `hooks/useTaktikaInvalidation.ts`.
 
 ### 21.1b Skálázható taktikák
@@ -1397,7 +1401,7 @@ skálázható_taktika_max_fok:
 Kalkuláció:
 ```
 alap_max_fok = def.fokok.length (yaml-ban definiált fokok: mindegyiknél 3)
-harcmodor_szint = aktív fegyver harcmodorának szintje
+harcmodor_szint = a karakter legmagasabb Harcmodor szintje (bármely elem; a kézben lévő fegyvertől független)
 max_fok = MAX(alap_max_fok, legmagasabb küszöb ahol harcmodor_szint >= szint)
 ```
 
@@ -2047,25 +2051,24 @@ A **nagyobb fegyver** harcmodora számít (képzettség szint lookup).
 ### 26.4 Fegyverhossz korlát
 
 ```
-Két külön limit (mindkettőnek teljesülnie kell, egyébként a fegyverek nem foghatók párban - a
-calcKétkezesHarc null-t ad, a Fegyverfogás pickerben a "Kétkezes harc" disabled):
+Két külön limit. A párosítás ezek sérülésekor is választható, de a fegyverek saját TÉ / VÉ értéke
+(alap + Idea) 0, és a Harc fülön figyelmeztető sáv jelenik meg (md/065_05: „fegyverek harcértéke: 0”):
   (a) Per-fegyver: egyik fegyver fegyverhossza sem lehet nagyobb, mint
       konstansok.kétkezes_harc_max_fegyverhossz.
-      (A nagyobb, kétkezes fegyverek nem foghatók párban.)
   (b) Össz:        a két fegyver össz fegyverhossza max
       konstansok.kétkezes_harc_max_össz_fegyverhossz.
 Fegyverhossz értékek: fegyverek_v2.json fegyverhossz mező (egész, fegyverhossz-kategória skálán).
 ```
+Hárítófegyverrel nem lehet kétkezes harcot végezni (md/065_05): a bal kéz választójából kiszűrve (§27).
 
 Fegyverválasztás (Ügyesebb kéz / Gyengébb kéz):
 ```
-Ügyesebb kéz választható fegyverei, ha van bal kéz fegyver: azok, amelyekkel (a) és (b) teljesül.
 Ügyesebb kéz váltáskor:
   Puszta kéz / nincs fegyver → egyfegyveres fogás, kétkezes harc ki, bal kéz törlése
-  különben a bal kéz fegyvere törlődik, ha: bal fegyverhossz > jobb fegyverhossz, VAGY (a) / (b) sérül
+  különben a bal kéz fegyvere törlődik, ha: bal fegyverhossz > jobb fegyverhossz
   kétkezes harc csak akkor marad bekapcsolva, ha mindkét kézben van fegyver
 ```
-Implementáció: `engine/ketkezes.ts → kétkezesHosszMegfelel` (a korlát egy helyen: `calcKétkezesHarc`, Ügyesebb / Gyengébb kéz választó).
+Implementáció: `engine/ketkezes.ts → kétkezesHosszMegfelel` (`calcKétkezesHarc`, a figyelmeztetés: `HarcFegyverSection`).
 
 ### 26.5 Harckeret módosítás
 
@@ -2141,7 +2144,7 @@ note: Idea-delta szimmetria a 26.3 TÉ/VÉ-logikával:
       kéz (aktív_fegyver_index / aktív_fegyver_bal_index) szerinti - a kettő nem feltétlenül esik egybe,
       ezért a jobbIdea külön számítódik a nagyobbIdea/kisebbIdea mellett.
 ```
-- Aktív fül: Fegyverfogás picker (§27), "Kétkezes harc" disabled ha össz fegyverhossz > limit, valamelyik fegyver fegyverhossza > per-fegyver limit, vagy nincs nem-hárító fegyver
+- Aktív fül: Fegyverfogás picker (§27), "Kétkezes harc" disabled ha nincs nem-hárító fegyver (a hossz-limit csak figyelmeztet, §26.4)
 - Harc fül: kétkezes harc aktív → összevont harcértékek megjelenítése (lila keret, normál sorok halványítva)
 - Harc fül: Fh oszlop kétkezesnél: `x(y)` formátum (x=nagyobb fegyver fegyverhossza, y=össz fegyverhossz)
 
@@ -2228,11 +2231,11 @@ Picker elérhetőség:
   - Kétkezes fegyver jobb kézben → csak "egyfegyveres" aktív, többi disabled
   - Nincs pajzs a karakteren → "fegyver_pajzs" disabled
   - Nincs hárítófegyver / nincs "Hárítófegyver használat" fortély → "fegyver_hárító" disabled
-  - Össz fegyverhossz > konstansok.kétkezes_harc_max_össz_fegyverhossz, valamelyik fegyver fegyverhossza > konstansok.kétkezes_harc_max_fegyverhossz, VAGY nincs nem-hárító fegyver bal kézhez → "kétkezes" disabled
+  - Nincs nem-hárító fegyver bal kézhez → "kétkezes" disabled (a hossz-limit nem tilt, §26.4)
 
 Bal kéz dropdown:
   - Csak "kétkezes" és "fegyver_hárító" fogásnál jelenik meg
-  - "kétkezes": karakter fegyverek (fegyverhossz-limit szűrt, hárítófegyverek kiszűrve, pajzs kiszűrve, puszta kéz kiszűrve)
+  - "kétkezes": karakter fegyverek (nem hosszabb a jobb kéz fegyverénél, hárítófegyverek kiszűrve, pajzs kiszűrve, puszta kéz kiszűrve)
   - "fegyver_hárító": hárítófegyverek listája
 ```
 
@@ -4446,7 +4449,7 @@ A numerikus hatás a §42.3 precedenciával számít be; ez a rész az extra **�
 ```
 feltétel(f, kontextus) → true | false | km:
   harci_helyzet / taktika   → `harci_helyzet:<id>` / `taktika:<id>` az aktív feltétel-kulcsok között
-  fortély                    → a fortély felvett foka > 0
+  fortély                    → a fortély (`név`) foka ≥ `érték` (default 1); mesterfegyver: az ADOTT fegyverre felvett fok, fegyver-kontextus nélkül km
   státusz                    → a státusz aktív
   aktor                      → az aktív fegyvermód aktor-neve tartalmazza az értéket
   forgatás                   → az aktív mód forgatása (egykezes / kétkezes) == érték

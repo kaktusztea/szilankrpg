@@ -51,7 +51,8 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   const jobbFh = jobbDef.fegyverhossz;
   const balFh = balDef.fegyverhossz;
   const sumFh = jobbFh + balFh;
-  if (!kétkezesHosszMegfelel(jobbFh, balFh, konstansok)) return null;
+  // Over the length limit the pair is still allowed, but the weapons' own TÉ/VÉ count as 0 (md/065_05)
+  const túlHosszú = !kétkezesHosszMegfelel(jobbFh, balFh, konstansok);
 
   const khFok = fortélyFok(k.fortélyok, 'kétkezes_harc');
   const nagyobb = jobbFh >= balFh ? jobbDef : balDef;
@@ -91,8 +92,8 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
 
   // Harcértékek
   const ovrN = input.alapOverride?.(nagyobb), ovrK = input.alapOverride?.(kisebb);
-  const alapTÉ = (ovrN?.get('TÉ') ?? nagyobbElsődleges.TÉ) + (khFokBónusz.mindkét_fegyver_értékei ? (ovrK?.get('TÉ') ?? kisebbElsődleges.TÉ) : 0);
-  const alapVÉ = (ovrN?.get('VÉ') ?? nagyobbElsődleges.VÉ) + (khFokBónusz.mindkét_fegyver_értékei ? (ovrK?.get('VÉ') ?? kisebbElsődleges.VÉ) : 0);
+  const alapTÉ = túlHosszú ? 0 : (ovrN?.get('TÉ') ?? nagyobbElsődleges.TÉ) + (khFokBónusz.mindkét_fegyver_értékei ? (ovrK?.get('TÉ') ?? kisebbElsődleges.TÉ) : 0);
+  const alapVÉ = túlHosszú ? 0 : (ovrN?.get('VÉ') ?? nagyobbElsődleges.VÉ) + (khFokBónusz.mindkét_fegyver_értékei ? (ovrK?.get('VÉ') ?? kisebbElsődleges.VÉ) : 0);
 
   // Példány-Idea delta (Modell 2): CSAK a beszámító fegyver Ideája hat. A nagyobb TÉ/VÉ mindig
   // számít; a kisebbé csak `mindkét_fegyver_értékei` mellett; az SP-t kizárólag a jobb kéz sebzi.
@@ -100,8 +101,8 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   const nagyobbIdea = ideaDelta(nagyobbFp.idea, nagyobb.idea_default, tábla);
   const kisebbIdea = ideaDelta(kisebbFp.idea, kisebb.idea_default, tábla);
   const jobbIdea = ideaDelta(jobbFp.idea, jobbDef.idea_default, tábla);
-  const ideaTÉ = nagyobbIdea.TÉ + (khFokBónusz.mindkét_fegyver_értékei ? kisebbIdea.TÉ : 0);
-  const ideaVÉ = nagyobbIdea.VÉ + (khFokBónusz.mindkét_fegyver_értékei ? kisebbIdea.VÉ : 0);
+  const ideaTÉ = túlHosszú ? 0 : nagyobbIdea.TÉ + (khFokBónusz.mindkét_fegyver_értékei ? kisebbIdea.TÉ : 0);
+  const ideaVÉ = túlHosszú ? 0 : nagyobbIdea.VÉ + (khFokBónusz.mindkét_fegyver_értékei ? kisebbIdea.VÉ : 0);
   const ideaSP = jobbIdea.SP;
 
   const TÉ = konstansok.harcérték_alap.TÉ + k.tulajdonságok.erő + k.tulajdonságok.ügyesség + k.tulajdonságok.gyorsaság

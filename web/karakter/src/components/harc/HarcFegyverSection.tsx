@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { HarcBaseProps } from './types';
-import { kétkezesKövetelményHiány } from '../../engine/ketkezes';
+import { kétkezesHosszMegfelel, kétkezesKövetelményHiány } from '../../engine/ketkezes';
 import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
-import { buildFegyverOpciók, kétkezesLehetséges, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
+import { buildFegyverOpciók, getFegyverhossz, kétkezesLehetséges, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
 import { UgyesebbKezSelect } from './UgyesebbKezSelect';
 import { GyengebbKezSelect } from './GyengebbKezSelect';
 import { SessionToggles } from './SessionToggles';
@@ -82,6 +82,9 @@ export function HarcFegyverSection({ data, karakter, session, setSession, pushUn
 
   // Kétkezes harc fortély harcmodor-követelményei a kézben lévő fegyverpárra (figyelmeztetés, nem tilt).
   const kétkezesHiány = kétkezesKövetelményHiány(karakter, session, data);
+  const fh = (idx: number) => getFegyverhossz(data, karakter.fegyverek[idx]?.alap ?? '');
+  const kétkezesTúlHosszú = session.kétkezes_harc && session.aktív_fegyver_bal_index >= 0
+    && !kétkezesHosszMegfelel(fh(session.aktív_fegyver_index), fh(session.aktív_fegyver_bal_index), data.konstansok);
 
   return (
     <div className={`harc-fegyver-section${összecsukva ? ' osszecsukva' : ''}`}>
@@ -109,6 +112,11 @@ export function HarcFegyverSection({ data, karakter, session, setSession, pushUn
       {kétkezesHiány.length > 0 && (
         <div className="harc-ketkezes-warning" role="status">
           ⚠ Kétkezes harc követelmény: {kétkezesHiány.join('; ')}
+        </div>
+      )}
+      {kétkezesTúlHosszú && (
+        <div className="harc-ketkezes-warning" role="status">
+          ⚠ Túl hosszú fegyverpár (max {data.konstansok.kétkezes_harc_max_fegyverhossz} / össz {data.konstansok.kétkezes_harc_max_össz_fegyverhossz}): a fegyverek TÉ és VÉ értéke 0
         </div>
       )}
     </div>

@@ -65,20 +65,20 @@ describe('calcKétkezesHarc', () => {
     expect(calcKétkezesHarc({ ...baseInput, jobbFp: { alap: 'nincsilyen' } })).toBeNull();
   });
 
-  it('returns null when the summed weapon length exceeds the limit', () => {
-    // kard 3 + tőr 1 = 4; per-fegyver oké (3≤3, 1≤3), de a sum-limit 3 alá esik → null
-    expect(calcKétkezesHarc({ ...baseInput, konstansok: { ...konstansok, kétkezes_harc_max_össz_fegyverhossz: 3 } })).toBeNull();
+  it('over the summed length limit: allowed, but the weapons own TÉ/VÉ count as 0 (md/065_05)', () => {
+    // kard 3 + tőr 1 = 4 > sum-limit 3
+    const ok = calcKétkezesHarc(baseInput)!;
+    const r = calcKétkezesHarc({ ...baseInput, konstansok: { ...konstansok, kétkezes_harc_max_össz_fegyverhossz: 3 } })!;
+    expect(r.alap_TÉ).toBe(0);
+    expect(r.alap_VÉ).toBe(0);
+    expect(r.TÉ).toBe(ok.TÉ - ok.alap_TÉ!);
   });
 
-  it('returns null when a single weapon exceeds the per-weapon limit (even if the sum fits)', () => {
-    // nagyKard fegyverhossz 4 > max_egy_fegyver 3; tőrrel a sum 5 ≤ max_fegyverméret 6 (beleférne)
+  it('over the per-weapon limit: allowed, weapons own TÉ/VÉ 0 (even if the sum fits)', () => {
     const nagyKard = { ...kard, név: 'Nagy kard', fegyverhossz: 4 } as unknown as FegyverAlap;
-    const input = {
-      ...baseInput,
-      jobbFp: { alap: 'Nagy kard' }, balFp: { alap: 'Tőr' },
-      fegyverek: [nagyKard, tőr],
-    };
-    expect(calcKétkezesHarc(input)).toBeNull(); // a 4-es fegyver a per-fegyver limit miatt tiltott
+    const r = calcKétkezesHarc({ ...baseInput, jobbFp: { alap: 'Nagy kard' }, balFp: { alap: 'Tőr' }, fegyverek: [nagyKard, tőr] })!;
+    expect(r.alap_TÉ).toBe(0);
+    expect(r.alap_VÉ).toBe(0);
   });
 
   it('idea-delta: CSAK a beszámító fegyver Ideája hat (Modell 2)', () => {

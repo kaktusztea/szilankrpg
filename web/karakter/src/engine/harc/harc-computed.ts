@@ -15,6 +15,7 @@ import { aktívTiltások, tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJ
 import { alkalmazEffektek } from '../extrak-effekt';
 import type { HarcComputed } from './types';
 import { lookupFegyver } from '../lookup';
+import { findMfFokByName } from '../mf-utils';
 
 export function calcHarcComputed(data: GameData, karakter: Karakter, session: Session): HarcComputed {
   const k = karakter;
@@ -128,6 +129,7 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
       aktívFeltételek,
       fortélyFokok: new Map(k.fortélyok.map(f => [f.id, f.fok])),
       aktívStátuszok: aktívStátuszIdk(session.aktív_státuszok),
+      fegyverMfFok: aktívFegyverDef ? findMfFokByName(k, aktívFegyverDef.név, aktívFegyverFp?.alap ?? aktívFegyverDef.név) : undefined,
       aktorNév: aktívFegyverDef?.módok?.[0]?.aktor,
       forgatás: aktívFegyverDef?.módok?.[0]?.Forgatás,
       aktívManőver: session.aktív_manőver || undefined,

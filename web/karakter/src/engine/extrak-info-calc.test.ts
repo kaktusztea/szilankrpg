@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { extrakInfoTételek, type ExtraKontextus } from './extrak-info-calc';
+import { extrakInfoTételek, extraFeltételTeljesül, type ExtraKontextus } from './extrak-info-calc';
 import type { FegyverExtraDef } from './data-types';
 
 // A valós extrak.yaml alakjait tükröző fixtures.
@@ -162,6 +162,21 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
     it('csakManőver=false (default): a teljes lista marad', () => {
       const t = extrakInfoTételek(vegyes, defs, ctx({ aktívManőver: 'precíz_támadás' }));
       expect(t.map(x => x.id)).toEqual(['pontos', 'kopjas_roham', 'panceltalant_jobban_sebez']);
+    });
+  });
+
+  describe('fortély feltétel: név + minimum fok (érték)', () => {
+    const mf = { típus: 'fortély', név: 'mesterfegyver', érték: 1 };
+    it('Mesterfegyver: csak az adott fegyverre felvett fok számít', () => {
+      expect(extraFeltételTeljesül(mf, ctx({ fegyverMfFok: 1 }))).toBe(true);
+      expect(extraFeltételTeljesül(mf, ctx({ fegyverMfFok: 0, fortélyFokok: new Map([['mesterfegyver', 3]]) }))).toBe(false);
+      expect(extraFeltételTeljesül(mf, ctx())).toBeUndefined(); // no weapon context → KM
+    });
+    it('más fortély: a fok >= érték', () => {
+      const f = { típus: 'fortély', név: 'lovas_harc', érték: 2 };
+      expect(extraFeltételTeljesül(f, ctx({ fortélyFokok: new Map([['lovas_harc', 1]]) }))).toBe(false);
+      expect(extraFeltételTeljesül(f, ctx({ fortélyFokok: new Map([['lovas_harc', 2]]) }))).toBe(true);
+      expect(extraFeltételTeljesül(f, ctx())).toBe(false);
     });
   });
 });
