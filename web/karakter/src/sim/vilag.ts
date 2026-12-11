@@ -53,6 +53,8 @@ export interface HarcÁllapot {
   küzdelemTaktikák?: Record<string, Record<string, number>>;
   /** `per_küzdelem` taktikák already counted and still carried over (not re-declared by a `beállít` since): not counted again. */
   küzdelemFüggő?: Record<string, string[]>;
+  /** Kiváró harcosok' wounds at the kezdeményezés (JSON of session.sebzések): its TÉ +3 is lost once they change. */
+  kiváróSeb?: Record<string, string>;
   /** Who used a manőver this round (md/066_03: max 1 / round). */
   manőverHasznált?: string[];
   /** The manőver in progress (one `manőver_fázis` step per phase; nothing else may happen meanwhile). */

@@ -57,6 +57,44 @@ describe('sim bemenet-ellenőrzés', () => {
   it('kényszerített dobás a kocka tartományán kívül', () => {
     expect(hiba({ lépés: 'tulajdonságpróba', ki: 'a', tulajdonság: 'erő', nehézség: 8 }, [7])).toThrow(SimHiba);
   });
+  it('taktika beállítása: fok, kombó, ismeretlen név (mint a webapp picker)', () => {
+    const t = (érték: unknown) => hiba({ lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték });
+    expect(t([{ név: 'Védő', fok: 1 }])).toThrow(/elérhető: 3/);
+    expect(t([{ név: 'Támadó', fok: 3 }, { név: 'Védő', fok: 3 }])).toThrow(/nem kombinálható/);
+    expect(t([{ név: 'Nincs ilyen' }])).toThrow(/ismeretlen taktika/);
+    expect(t([{ név: 'Kezdeményező' }, { név: 'Támadó', fok: 3 }])).not.toThrow();
+    expect(t([])).not.toThrow();
+  });
+  it('taktika beállítása: VÉ-plafon ±12 (Harcmodor 12 → Támadó MAX 6)', () => {
+    const k = structuredClone(data.testKarakter);
+    for (const x of k.képzettségek) if (x.id === 'harcmodor') x.szint = 12;
+    const v = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }] }, data);
+    const t = (érték: unknown) => () => végrehajt(v, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték } as Lépés, 0, data);
+    expect(t([{ név: 'Támadó', fok: 6 }])).not.toThrow();
+    expect(t([{ név: 'Kezdeményező' }, { név: 'Támadó', fok: 6 }])).toThrow(/±12/);
+    expect(t([{ név: 'Kezdeményező' }, { név: 'Támadó', fok: 3 }])).not.toThrow();
+  });
+  it('Kiváró: átengedett KÉ, TÉ +3 csak seb nélkül, több ellenfél ellen tiltott', () => {
+    const k = structuredClone(data.testKarakter);
+    k.session.aktív_taktikák = [{ név: 'Kiváró' }];
+    const harcosok = [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: data.testKarakter }];
+    const eleje: Lépés[] = [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés' }, { lépés: 'passz', ki: 'b' }] as Lépés[];
+    const tám = { lépés: 'támadás', ki: 'a', cél: 'b' } as Lépés;
+    const té = (seb: Lépés[], seed: number) => {
+      const { napló } = futtat(kezdőVilág({ seed, kör: 0, környezet: {}, harcosok }, data), [...eleje, ...seb, tám], data);
+      const sorrend = (napló[1].eredmény as { sorrend: { id: string }[] }).sorrend.map(s => s.id);
+      return { sorrend, té: (napló[napló.length - 1].eredmény as { té: number }).té };
+    };
+    for (const seed of [1, 2, 3, 4, 5]) expect(té([], seed).sorrend).toEqual(['b', 'a']);
+    // Control: the same blow with the Kiváró taken off just before it.
+    const le = { lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték: [] } as Lépés;
+    const seb = { lépés: 'seb', ki: 'a', érték: 3, típus: 'Z' } as Lépés;
+    expect(té([], 1).té - té([le], 1).té).toBe(3);
+    expect(té([seb], 1).té).toBe(té([seb, le], 1).té);
+    const hármas = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [...harcosok, { id: 'c', oldal: 1, karakter: data.testKarakter }] }, data);
+    expect(() => végrehajt(hármas, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték: [{ név: 'Kiváró' }] } as Lépés, 0, data))
+      .toThrow(/több ellenfél/);
+  });
   it('automatikus státusz: betöltéskor felkerül, kézi törlés megmarad, forrás-változásra újra', () => {
     // test_karakter2: metal armour → Akadály → Fizikai (1), like the app's useAkadalyStatusz.
     expect(világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');

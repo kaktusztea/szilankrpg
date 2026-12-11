@@ -164,9 +164,13 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
     const dobás = kéDobás(eh, kocka);
     return { id, alap: hc.ké, kézi, eh, dobás, ké: hc.ké + kézi + dobás.eredmény };
   });
-  // Highest first; a tie stays in the given order and is marked simultaneous.
-  const rendezett = [...dobások].sort((a, b) => b.ké - a.ké);
-  const sorrend = rendezett.map((d, i) => ({ id: d.id, ké: d.ké, ...(i > 0 && d.ké === rendezett[i - 1].ké ? { egyidejű: true } : {}) }));
+  // Highest first; a tie stays in the given order and is marked simultaneous. Kiváró (md/065_02) gives up the KÉ: after the rest.
+  const vár = new Set(ids.filter(id => kiváró(harcos(v, id).karakter, data)));
+  const rendezett = [...dobások].sort((a, b) => Number(vár.has(a.id)) - Number(vár.has(b.id)) || b.ké - a.ké);
+  const sorrend = rendezett.map((d, i) => ({ id: d.id, ké: d.ké,
+    ...(i > 0 && d.ké === rendezett[i - 1].ké && vár.has(d.id) === vár.has(rendezett[i - 1].id) ? { egyidejű: true } : {}) }));
+  // Kiváró TÉ +3 needs no wound since now (csapás → kiváróNélkül).
+  const kiváróSeb = Object.fromEntries([...vár].map(id => [id, JSON.stringify(harcos(v, id).karakter.session.sebzések)]));
   const táv = new Set(l.távharc ?? []);
   for (const id of táv) if (!ids.includes(id)) throw new SimHiba(`távharc: "${id}" nem résztvevő`);
   // md/075: after a reloading nyílpuska shot the whole next round is the reload (no attack at all).
@@ -178,7 +182,7 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
   for (let i = 1; i <= Math.max(0, ...Object.values(támadások)); i++) {
     for (const s of sorrend) if (i <= támadások[s.id]) sor.push({ ki: s.id, index: i, ...(táv.has(s.id) ? { táv: true } : {}) });
   }
-  const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor, ...(küzdelemTaktikák ? { küzdelemTaktikák } : {}), ...(küzdelemFüggő ? { küzdelemFüggő } : {}) };
+  const harc = { ...(v.harc ?? ÜRES_HARC), sorrend: sorrend.map(s => (Number.isFinite(s.ké) ? s : { ...s, ké: 0 })), sor, ...(vár.size ? { kiváróSeb } : {}), ...(küzdelemTaktikák ? { küzdelemTaktikák } : {}), ...(küzdelemFüggő ? { küzdelemFüggő } : {}) };
   return { világ: { ...v, harc }, eredmény: { dobások: dobások.map(d => ({ ...d, ké: Number.isFinite(d.ké) ? d.ké : null })), sorrend: harc.sorrend, sor,
     ...(újratölt.length ? { újratölt } : {}), ...(l.fegyverért?.length ? { fegyverért: l.fegyverért } : {}) } };
 }
@@ -318,6 +322,16 @@ export function fixVéCsökkentésCélon(v: Világ, cél: string, érték: numbe
   return { világ: veszteség(cserél(v, cél, x => sessionCsere(x, r.session)), cél, r.diff), tényleges: r.diff };
 }
 
+const kiváró = (k: Karakter, data: GameData) => k.session.aktív_taktikák.some(t => taktikaDef(data, t.név)?.id === 'kiváró');
+
+/** Kiváró TÉ +3 (md/065_02) only on the first attack of the round, and only if no wound since the kezdeményezés
+ *  (where it gave up the KÉ); otherwise the blow is counted without the Kiváró. */
+function kiváróNélkül(v: Világ, ki: string, k: Karakter, első: boolean, data: GameData): Karakter {
+  if (!kiváró(k, data)) return k;
+  if (első && v.harc?.kiváróSeb?.[ki] === JSON.stringify(k.session.sebzések)) return k;
+  return { ...k, session: { ...k.session, aktív_taktikák: k.session.aktív_taktikák.filter(t => taktikaDef(data, t.név)?.id !== 'kiváró') } };
+}
+
 /** One blow of `ki` on `cél`: Fegyverviszony, Támadó dobás, miss → VÉ csökkentés, hit → damage (támadás / Megakasztás). */
 export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, data: GameData, kocka: Kocka): { világ: Világ; eredmény: Record<string, unknown>; talált: boolean } {
   const t = harcos(v, ki);
@@ -327,7 +341,8 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   const kimaradt = l.kimaradt ?? [];
   const kf = data.konstansok.harc_feloldás;
 
-  const { fv, közrefogva, tk, ck } = párFegyverviszony(v, ki, cél, data);
+  const { fv, közrefogva, tk: tk0, ck } = párFegyverviszony(v, ki, cél, data);
+  const tk = kiváróNélkül(v, ki, tk0, l.fajta === 'támadás' && tétel?.index === 1, data);
   if (világ.harc) {
     const eddig = világ.harc.támadók?.[cél] ?? [];
     if (!eddig.includes(ki)) világ = { ...világ, harc: { ...világ.harc, támadók: { ...világ.harc.támadók, [cél]: [...eddig, ki] } } };

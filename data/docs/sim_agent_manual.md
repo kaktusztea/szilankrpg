@@ -186,12 +186,15 @@ seed dobja). Az összes mező: `sim_spec.md`.
 
 | Lépés | Példa |
 |---|---|
-| `beállít` | `{"lépés":"beállít","ki":"a","mező":"session.aktív_taktikák","érték":[{"név":"Támadó","fok":2}]}` |
+| `beállít` | `{"lépés":"beállít","ki":"a","mező":"session.aktív_taktikák","érték":[{"név":"Támadó","fok":3}]}` |
 
 Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `session.aktív_taktikák` (`[{név, fok?}]`),
 `session.aktív_helyzetek` (helyzetnevek), `session.aktív_státuszok` (pl. `"vérző (1)"`), `session.aktív_fegyver_index`,
 `session.aktív_távfegyver_index`, `session.fegyverfogás` (`egyfegyveres` / `fegyver_pajzs` / `fegyver_hárító` / `kétkezes`),
 `fegyverek`, `távfegyverek`, `tulajdonságok.<név>`.
+`session.aktív_taktikák`-nál a sim a webapp-választó szabályait tartja: megkötés, kombináció, elérhető fok (Támadó / Védő:
+`3` vagy a Harcmodor szint szerinti MAX), VÉ-eltolás legfeljebb ±12. Tiltott választás = hiba. Szabályon kívüli
+"mi lenne, ha" teszthez a forgatókönyv `módosít` mezőjével tedd fel (azt a sim nem ellenőrzi).
 
 ### 5.2 Próbák
 
@@ -311,7 +314,7 @@ A protokoll soronként egy JSON:
 
 | `fajta` | Mikor | Válasz |
 |---|---|---|
-| `kör` | Minden kör elején, a kezdeményezés előtt | `{"lépések": [ ...csak beállít / próba, csak a saját harcosodra ], "távharc": true?}` - pl. taktikaváltás: `{"lépések":[{"lépés":"beállít","ki":"b","mező":"session.aktív_taktikák","érték":[{"név":"Védő","fok":1}]}]}`; semmi: `{}` |
+| `kör` | Minden kör elején, a kezdeményezés előtt | `{"lépések": [ ...csak beállít / próba, csak a saját harcosodra ], "távharc": true?}` - pl. taktikaváltás: `{"lépések":[{"lépés":"beállít","ki":"b","mező":"session.aktív_taktikák","érték":[{"név":"Védő","fok":3}]}]}`; semmi: `{}` |
 | `támadás` | A harcosod sorhelyén | **Egy** lépés a te harcosodtól: `támadás`, `lövés` (ha `távharc`-ot jelentettél), `manőver`, `passz`, `területlövés`. A manőver fázisait a sim lefuttatja. |
 | `ellenMp` | Egy manőver ellened, ha a támadó nem adta meg | Egy szám (0..2, a maradék MP-dből) |
 
@@ -331,7 +334,7 @@ A protokoll soronként egy JSON:
      "ÉP": {"max": 40, "maradék": 27}, "TÉ": 52, "VÉ": 61, "KÉ": 19, "fegyver": "Kard, lovag", "fegyverhossz": 3,
      "támadások": 2, "SP": 11, "átütés": 0, "sebzésjelleg": "vágó-egyenes", "SFÉ": 3, "páncélosztály": "lanc",
      "véRegeneráció": 1, "fájdalomtűrés": 7, "vé_csökkenés": 6, "manőverPont": 4,
-     "taktikák": [{"név": "Támadó", "fok": 1}], "helyzetek": ["Hátulról támadás"], "státuszok": ["sérült (1)"],
+     "taktikák": [{"név": "Támadó", "fok": 3}], "helyzetek": ["Hátulról támadás"], "státuszok": ["sérült (1)"],
      "manőverek": [{"id": "lefegyverzés", "nehézség": 10, "fázisok": "V,E", "követelmény": "KM dönt"}]}
   ]
 }
@@ -347,7 +350,7 @@ A protokoll soronként egy JSON:
 
 ```text
 ← {"kérdés":{"fajta":"kör","ki":"b","jelenet":{...}}}
-→ {"lépések":[{"lépés":"beállít","ki":"b","mező":"session.aktív_taktikák","érték":[{"név":"Védő","fok":1}]}]}
+→ {"lépések":[{"lépés":"beállít","ki":"b","mező":"session.aktív_taktikák","érték":[{"név":"Védő","fok":3}]}]}
 ← {"kérdés":{"fajta":"ellenMp","ki":"b","manőver":"földrevitel","támadó":"a","jelenet":{...}}}
 → 2
 ← {"kérdés":{"fajta":"támadás","ki":"b","jelenet":{...}}}

@@ -474,7 +474,7 @@
       "érték": [
         {
           "név": "Védő",
-          "fok": 1
+          "fok": 3
         }
       ]
     },
@@ -493,7 +493,7 @@
         "utána": [
           {
             "név": "Védő",
-            "fok": 1
+            "fok": 3
           }
         ]
       }
@@ -660,7 +660,7 @@
           "SP": 11
         }
       ],
-      "té": 41,
+      "té": 37,
       "téEh": 1,
       "téHatások": [
         "Hátulról támadás: előny 1"
@@ -672,7 +672,7 @@
         ],
         "eredmény": 4
       },
-      "támadóÉrték": 45,
+      "támadóÉrték": 41,
       "védőVÉ": 53,
       "pajzsVÉNemSzámít": 0,
       "kimenet": "nem_talált",
@@ -754,7 +754,7 @@
           "SP": 11
         }
       ],
-      "té": 41,
+      "té": 37,
       "téEh": 1,
       "téHatások": [
         "Hátulról támadás: előny 1"
@@ -766,7 +766,7 @@
         ],
         "eredmény": 7
       },
-      "támadóÉrték": 48,
+      "támadóÉrték": 44,
       "védőVÉ": 53,
       "pajzsVÉNemSzámít": 0,
       "kimenet": "nem_talált",
@@ -989,7 +989,7 @@
           "SP": 11
         }
       ],
-      "té": 41,
+      "té": 37,
       "téEh": 1,
       "téHatások": [
         "Hátulról támadás: előny 1"
@@ -1001,7 +1001,7 @@
         ],
         "eredmény": 4
       },
-      "támadóÉrték": 45,
+      "támadóÉrték": 41,
       "védőVÉ": 52,
       "pajzsVÉNemSzámít": 0,
       "kimenet": "nem_talált",
@@ -1149,7 +1149,7 @@
           "SP": 11
         }
       ],
-      "té": 46,
+      "té": 42,
       "téEh": 1,
       "téHatások": [
         "Hátulról támadás: előny 1"
@@ -1161,7 +1161,7 @@
         ],
         "eredmény": 11
       },
-      "támadóÉrték": 57,
+      "támadóÉrték": 53,
       "védőVÉ": 52,
       "pajzsVÉNemSzámít": 0,
       "kimenet": "talált",
@@ -1256,7 +1256,7 @@
       "érték": [
         {
           "név": "Védő",
-          "fok": 1
+          "fok": 3
         }
       ]
     },
@@ -1269,13 +1269,13 @@
         "előtte": [
           {
             "név": "Védő",
-            "fok": 1
+            "fok": 3
           }
         ],
         "utána": [
           {
             "név": "Védő",
-            "fok": 1
+            "fok": 3
           }
         ]
       }
@@ -1392,10 +1392,6 @@
       {
         "kocka": 20,
         "érték": 9
-      },
-      {
-        "kocka": 20,
-        "érték": 7
       }
     ],
     "eredmény": {
@@ -1422,7 +1418,7 @@
           "SP": 11
         }
       ],
-      "té": 41,
+      "té": 37,
       "téEh": 1,
       "téHatások": [
         "Hátulról támadás: előny 1"
@@ -1434,270 +1430,28 @@
         ],
         "eredmény": 14
       },
-      "támadóÉrték": 55,
+      "támadóÉrték": 51,
       "védőVÉ": 52,
       "pajzsVÉNemSzámít": 0,
-      "kimenet": "talált",
-      "sebzésEh": 0,
-      "sebzésDobás": {
-        "rolls": [
-          7
-        ],
-        "eredmény": 7
-      },
-      "alapSP": 11,
-      "túldobásSP": 0,
-      "páncélosztály": "lanc",
-      "páncélDelta": -2,
-      "sp": 16,
-      "sfé": 3,
-      "átütés": 0,
-      "végsőSP": 13,
-      "véCsökkenés": 3,
-      "s4Próba": null,
-      "elpusztíthatatlanFP": 1,
-      "bónuszTámadás": false,
-      "események": []
+      "kimenet": "nem_talált",
+      "véCsökkentés": {
+        "fegyverviszony": "fegyverazonosság",
+        "bázis": 1,
+        "k20": 14,
+        "k20p": 1,
+        "szorzó": 1,
+        "flat": 0,
+        "végső": 2,
+        "méretBónusz": 0,
+        "tényleges": 2
+      }
     },
     "változás": [
       {
         "harcos": "b",
         "mező": "session.vé_csökkenés",
         "előtte": 1,
-        "utána": 4
-      },
-      {
-        "harcos": "b",
-        "mező": "session.sebzések",
-        "előtte": [
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          }
-        ],
-        "utána": [
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "Z",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 2
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "V",
-            "sorszám": 4
-          },
-          {
-            "típus": "FP",
-            "sorszám": 3
-          }
-        ]
-      },
-      {
-        "harcos": "b",
-        "mező": "session.aktív_státuszok",
-        "előtte": [
-          "hangulat (1)",
-          "fizikai (1)"
-        ],
-        "utána": [
-          "hangulat (1)",
-          "fizikai (1)",
-          "sérült (1)"
-        ]
-      },
-      {
-        "harcos": "b",
-        "mező": "session.auto_státuszok",
-        "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
-        "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
-          "sérült": {
-            "fok": 1,
-            "alatta": 0
-          }
-        }
+        "utána": 3
       }
     ]
   },

@@ -1457,7 +1457,7 @@ Data layer mezők:
     Támadó: harci_helyzet/tiltott/Orvtámadás · Védő: …/Meglepetés, Orvtámadás · Támadás erőből: harcmodor/tiltott/Ostorharc
     1 támadás: támadások/min/2
     Kiértékelt típusok (taktika-megkotes.ts): harci_helyzet (tiltott/szükséges), harcmodor (tiltott), támadások (min),
-    távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1; a webappban informatív, a headless sim érvényesíti, §44.4).
+    távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1); a webappban mindkettő informatív, a headless sim érvényesíti (§44.4). A sim a Kiváró KÉ-átengedését és feltételes TÉ +3-át is modellezi (sim_spec `kezdeményezés`, `beállít`).
 
 ### 21.4 Manőverek
 

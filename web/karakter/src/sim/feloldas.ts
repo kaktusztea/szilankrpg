@@ -1,5 +1,8 @@
 import type { GameData } from '../engine/data-loader';
-import type { Tulajdonsagok } from '../engine/types';
+import type { Karakter, Tulajdonsagok } from '../engine/types';
+import { taktikaDef } from '../engine/lookup';
+import { getExtraFokok } from '../engine/taktika/taktika-helpers';
+import { taktikaTiltásOka, véTúllép } from '../engine/taktika/taktika-megkotes';
 import type { DobásHatás } from '../engine/harc/combat-roll-info';
 import { EH_SZINT_MAX, type Kocka } from '../engine/dice';
 import { képzKulcs } from '../engine/azonosito';
@@ -12,7 +15,7 @@ import { autoStátuszCélok, autoStátuszok, harcos, mezőÍr, type Világ } fro
 import { SZITUÁCIÓ_KULCSOK, ellenpróba, szituáció, type EllenpróbaLépés, type PróbaEredmény, type PróbaLépés, type SzituációLépés } from './szituacio';
 import { MANŐVER_KULCSOK, manőver, manőverFázis, manőverMegszakít, type ManőverFázisLépés, type ManőverLépés, type ManőverMegszakítLépés } from './manover';
 import { TÁVHARC_KULCSOK, lövés, területlövés, type LövésLépés, type TerületlövésLépés } from './tavharc';
-import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, kezdeményezés, kihúzás, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
+import { függőManőverHiba, HARC_KULCSOK, győzelmi, haldoklásPróba, harcképtelen, kezdeményezés, kihúzás, körEleje, passz, rohamLejár, sebLépés, stabilizál, támadás, type HarcLépés } from './harc';
 
 /**
  * Lépések (one action of the tester) and their resolution: (világ, lépés, kocka) → új világ + napló-bejegyzés.
@@ -126,7 +129,7 @@ export function végrehajt(
     case 'képzettségpróba': eredmény = képzettségpróba(világ, lépés, data, kocka); break;
     case 'szituáció': eredmény = szituáció(lépés, data, futtatPróba); break;
     case 'ellenpróba': eredmény = ellenpróba(lépés, futtatPróba); break;
-    case 'beállít': ({ világ: új, változás } = beállít(világ, lépés)); break;
+    case 'beállít': ({ világ: új, változás } = beállít(világ, lépés, data)); break;
     case 'manőver': ({ világ: új, eredmény } = manőver(világ, lépés, data)); break;
     case 'manőver_fázis': ({ világ: új, eredmény } = manőverFázis(világ, lépés, data, kocka)); break;
     case 'lövés': ({ világ: új, eredmény } = lövés(világ, lépés, data, kocka)); break;
@@ -321,10 +324,36 @@ function kimenet(
 
 // ---------------------------------------------------------------- állapot
 
-function beállít(világ: Világ, l: BeállítLépés): { világ: Világ; változás: Változás[] } {
+/** The taktikák must be a legal pick, as in the webapp picker: megkötések, kombó, available fok, VÉ ceiling. */
+function taktikaHiba(karakter: Karakter, ellenfélSzám: number, data: GameData): string | null {
+  const lista = karakter.session.aktív_taktikák;
+  for (let i = 0; i < lista.length; i++) {
+    const t = lista[i];
+    const előtte = lista.slice(0, i);
+    const ok = taktikaTiltásOka(t.név, { ...karakter.session, aktív_taktikák: előtte }, karakter, data);
+    if (ok) return `${t.név}: ${ok}`;
+    const def = taktikaDef(data, t.név)!;
+    if (def.fokozatos) {
+      const fokok = getExtraFokok(def, karakter, data).map(f => f.fok);
+      if (t.fok == null || !fokok.includes(t.fok)) return `${t.név}: fok ${t.fok ?? 'hiányzik'}, elérhető: ${fokok.join(' / ')}`;
+    }
+    // Informative in the webapp (needs the scene): "Több ellenféllel való harc esetén" not allowed (Kiváró).
+    if (ellenfélSzám > 1 && def.megkötések?.some(m => m.típus === 'többes_harc' && m.mód === 'tiltott')) return `${t.név}: több ellenfél (${ellenfélSzám}) ellen nem választható`;
+    if (véTúllép(előtte, t.név, t.fok, data)) return `${t.név}: VÉ-eltolás ±${data.konstansok.taktika_vé_eltolás_limit} fölé menne`;
+  }
+  return null;
+}
+
+function beállít(világ: Világ, l: BeállítLépés, data: GameData): { világ: Világ; változás: Változás[] } {
   const karakter = structuredClone(harcos(világ, l.ki).karakter);
   let előtte: unknown;
   try { előtte = mezőÍr(karakter, l.mező, l.érték); } catch (e) { throw new SimHiba(`beállít: ${(e as Error).message}`); }
+  if (l.mező === 'session.aktív_taktikák') {
+    const én = harcos(világ, l.ki);
+    const ellenfélSzám = világ.harcosok.filter(h => h.oldal !== én.oldal && !harcképtelen(h, data)).length;
+    const hiba = taktikaHiba(karakter, ellenfélSzám, data);
+    if (hiba) throw new SimHiba(`beállít: ${hiba}`);
+  }
   // Setting the taktikák is a new declaration: per_küzdelem limits count them again (sim/harc.ts taktikaKorlát).
   let harc = világ.harc;
   if (l.mező === 'session.aktív_taktikák' && harc?.küzdelemFüggő?.[l.ki]) {

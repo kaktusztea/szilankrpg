@@ -42,6 +42,8 @@ interface Helyzet {
   célÉpArány: number;
   /** Positive: the opponents outnumber the harcos. */
   túlerőEllene: number;
+  /** Harcképes opponents (Kiváró: only against one, md/065_02). */
+  ellenfélSzám: number;
   belharcban: boolean;
   erőKülönbség: number;
   többszörösTámadás: boolean;
@@ -107,6 +109,7 @@ function helyzetFelmérés(v: Világ, id: string, data: GameData, emlék: AiEml�
     sajátÉpArány: épArány(k, data),
     célÉpArány: ck ? épArány(ck, data) : 1,
     túlerőEllene: élők.filter(h => h.oldal !== én.oldal).length - élők.filter(h => h.oldal === én.oldal).length,
+    ellenfélSzám: élők.filter(h => h.oldal !== én.oldal).length,
     belharcban: helyzetek(k).includes(BELHARCI),
     erőKülönbség: ck ? k.tulajdonságok.erő - ck.tulajdonságok.erő : 0,
     többszörösTámadás: (th.ctx?.result.támadások ?? 1) >= 2,
@@ -187,7 +190,7 @@ function szabályok(v: Világ, id: string, data: GameData, h: Helyzet): [string,
     if (h.rohamElérhető && h.sajátÉpArány > 0.6 && h.célÉpArány < 0.35) sz.push(['taktika:öngyilkos_roham', 1.8]);
     if (h.fegyverviszony !== 'fegyverhátrány') sz.push(['taktika:fárasztás', 0.6]);
     sz.push(['taktika:kezdeményező', 0.8]);
-    if (h.sajátÉpArány > 0.8) sz.push(['taktika:kiváró', 1.0]);
+    if (h.sajátÉpArány > 0.8 && h.ellenfélSzám === 1) sz.push(['taktika:kiváró', 1.0]);
     if (h.többszörösTámadás) sz.push(['taktika:plusz_támadás', 1.0]);
     if (h.sajátÉpArány > 0.5) sz.push(['taktika:támadás_erőből:1', 1.0]);
     if (h.sajátÉpArány < 0.5) sz.push(['taktika:visszafogott', 0.8]);
