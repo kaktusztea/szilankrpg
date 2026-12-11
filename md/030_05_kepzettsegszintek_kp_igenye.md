@@ -15,13 +15,13 @@ Az egyes képzettségszintek `KP` igénye az alábbi táblázatban található:
  6.szint:  18 KP   (+5KP)  (Kismester)
  7.szint:  24 KP   (+6KP)
  8.szint:  31 KP   (+7KP)
- 9.szint:  38 KP   (+7KP)  (Mester)
-10.szint:  46 KP   (+8KP)
-11.szint:  55 KP   (+9KP)
-12.szint:  65 KP   (+10KP) (Nagymester)
-13.szint:  76 KP   (+11KP)
-14.szint:  88 KP   (+12KP)
-15.szint: 101 KP   (+13KP) (Legenda)
+ 9.szint:  39 KP   (+8KP)  (Mester) 
+10.szint:  48 KP   (+9KP)
+11.szint:  58 KP   (+10KP)
+12.szint:  69 KP   (+11KP) (Nagymester)
+13.szint:  81 KP   (+12KP)
+14.szint:  94 KP   (+13KP)
+15.szint: 108 KP   (+14KP) (Legenda)
 ```
 
 <!-- tag: md_codeblock_kepzettsegkp_end -->
