@@ -29,7 +29,7 @@ fokok:
     követelménytext: []
     követelmények: ""
     hatástext:
-      - text: "Csak 3. TSz-en (karakteralkotáskor) vehető fel, kötelező az érintett fajoknak."
+      - text: "Csak karakteralkotáskor (a kezdő TSz-en) vehető fel, kötelező az érintett fajoknak."
       - text: "+18 KP bónusz."
       - text: "ÉP Alap: -20, Edzettség szorzó: x2. Képlet: ÉP = 8 + (Edzettség x 2)."
     módosítók: ""

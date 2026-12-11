@@ -30,6 +30,6 @@ fokok:
     követelmények: ""
     hatástext:
       - text: "Nem tudsz írni/olvasni."
-      - text: "Csak 3. TSz-en (karakteralkotáskor) vehető fel."
+      - text: "Csak karakteralkotáskor (a kezdő TSz-en) vehető fel."
       - text: "+6 KP bónusz (primer ismeretekre is fordítható)."
     módosítók: ""

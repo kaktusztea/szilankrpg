@@ -1,6 +1,6 @@
 ## 🟣 Nagy méretű lény (3)
 
-Nagy termetű lények, - mint például az Óriások különféle alfajai - számára `3.` Tapasztalati Szinten kötelező fortély (karakteralkotáskor). Később nem vehető fel, a lény méretétől függően `3` fokra osztottuk.
+Nagy termetű lények, - mint például az Óriások különféle alfajai - számára karakteralkotáskor (a kezdő Tapasztalati Szinten) kötelező fortély. Később nem vehető fel, a lény méretétől függően `3` fokra osztottuk.
 
 A nagy méret, magasabb Életerőt is jelent, ezért karaktered `ÉP` értéke alaphelyzetben is jelentősen magasabb. Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../template/faj_hatter.md) ez szerepel.
 

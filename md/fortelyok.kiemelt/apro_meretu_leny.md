@@ -1,6 +1,6 @@
 ## 🟣 Apró méretű lény (1)
 
-Apró termetű lények - mint például az Erdőpille - számára `3.` Tapasztalati Szinten kötelező fortély (karakteralkotáskor). Később nem is vehető fel.
+Apró termetű lények - mint például az Erdőpille - számára karakteralkotáskor (a kezdő Tapasztalati Szinten) kötelező fortély. Később nem is vehető fel.
 
 Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../021_faj_hatterek.md) ez szerepel.
 
@@ -12,7 +12,7 @@ Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../021
 
 🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `18 KP` bónuszt!
 
-🔆 Csak `3.` tapasztalati szinten (karakteralkotáskor) vehető fel
+🔆 Csak karakteralkotáskor (a kezdő Tapasztalati Szinten) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 

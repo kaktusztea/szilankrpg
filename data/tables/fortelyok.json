@@ -7056,7 +7056,7 @@
         "fok": 1,
         "hatás": [
           "Nem tudsz írni/olvasni.",
-          "Csak 3. TSz-en (karakteralkotáskor) vehető fel.",
+          "Csak karakteralkotáskor (a kezdő TSz-en) vehető fel.",
           "+6 KP bónusz (primer ismeretekre is fordítható)."
         ],
         "követelmény": [],
@@ -7088,7 +7088,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Csak 3. TSz-en (karakteralkotáskor) vehető fel, kötelező az érintett fajoknak.",
+          "Csak karakteralkotáskor (a kezdő TSz-en) vehető fel, kötelező az érintett fajoknak.",
           "+18 KP bónusz.",
           "ÉP Alap: -20, Edzettség szorzó: x2. Képlet: ÉP = 8 + (Edzettség x 2)."
         ],
@@ -7362,7 +7362,7 @@
         "fok": 1,
         "hatás": [
           "Hallás érzékre permanens Érzékvesztés - teljes Státusz.",
-          "Csak 3. TSz-en (karakteralkotáskor) vehető fel.",
+          "Csak karakteralkotáskor (a kezdő TSz-en) vehető fel.",
           "+12 KP bónusz (primer ismeretekre is fordítható)."
         ],
         "követelmény": [],
@@ -7446,7 +7446,7 @@
         "fok": 1,
         "hatás": [
           "Látás érzékre permanens Érzékvesztés - teljes Státusz.",
-          "Csak 3. TSz-en (karakteralkotáskor) vehető fel.",
+          "Csak karakteralkotáskor (a kezdő TSz-en) vehető fel.",
           "+18 KP bónusz (primer ismeretekre is fordítható)."
         ],
         "követelmény": [],

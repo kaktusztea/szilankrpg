@@ -24,7 +24,7 @@ Fortély: 6 KP / fok
 
 A Fortélyokat nehézségük és összetettségük szerint csoportosítjuk. Lehetnek `1`, vagy több fokúak, minden fok költsége: `6 KP`.
 
-Több fokú fortélyoknál szintlépéskor egyszerre csak `1` fokot lehet fejlődni, még akkor is, ha lenne elég `KP` többre is. **Ez alól kivétel a 3. szint (karakteralkotás kezdete).**
+Több fokú fortélyoknál szintlépéskor egyszerre csak `1` fokot lehet fejlődni, még akkor is, ha lenne elég `KP` többre is. **Ez alól kivétel a karakteralkotás (a kezdő Tapasztalati Szint).**
 
 A fortélyoknak lehetnek **követelményei**:\
 Tulajdonságok elvárt értékei, képzettségek elvárt szintje, esetleg más fortélyok megléte, vagy valamilyen nem számszerűsíthető körülmény.
