@@ -6,6 +6,7 @@ import { autoHarc, type AutoEredmény, type Irányító, type Kérdés, type Vá
 import { végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
 import { monteCarlo, tisztaVilág } from './montecarlo';
+import { KOMBÓ_SZABÁLYOK, kombóKeresés, type KombóSzabály } from './kombo';
 import { jelenet, keretJelentés } from './strategia';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 
@@ -58,6 +59,12 @@ const ESZKÖZÖK = [
       fajl: szöveg({ type: 'string', description: 'forgatókönyv útvonala' }), n: { type: 'integer', description: 'alap 100' }, seed_tol: { type: 'integer', description: 'alap 1' },
       tiszta: { type: 'boolean', description: 'tiszta lappal indul' }, iranyitas: { type: 'object', description: '{ "<id>": "taktikai_ai" | "egyszeru" }' },
       max_kor: { type: 'integer', description: 'alap 40' }, haldoklas_kor: { type: 'integer', description: 'alap 0' } } } },
+  { name: 'kombo', description: 'Taktika-kombókereső: a `ki` harcos minden szabályos kombója (közelharc, max 4 taktika, körönként újra bejelentve) n egyszeru párharcot vív, majd a legjobb `top` körmérkőzést (csak 1 v 1, tükrözött karakter). szabaly: mai (mai kombólisták) / negy_kerdes (javaslat) / szabad (csak megkötések, ±VÉ). Lassú: kombónként n harc (~15 ms / harc).',
+    inputSchema: { type: 'object', required: ['fajl', 'ki'], properties: {
+      fajl: szöveg({ type: 'string', description: 'forgatókönyv útvonala' }), ki: { type: 'string', description: 'harcos id' },
+      szabaly: { type: 'string', enum: ['mai', 'negy_kerdes', 'szabad'], description: 'alap mai' }, n: { type: 'integer', description: `alap 100, max ${MONTE_MAX}` },
+      top: { type: 'integer', description: 'körmérkőzés mérete, alap 8 (0: nincs)' }, n_donto: { type: 'integer', description: `páronként, alap 200, max ${MONTE_MAX}` },
+      tiszta: { type: 'boolean', description: 'tiszta lappal indul' }, max_kor: { type: 'integer', description: 'alap 40' } } } },
   { name: 'ellenoriz', description: 'Karakteralkotási keretek (KP, tulajdonság pont, képzettség szint, CM, HM, faj-határ) és fő harcértékek tagonként - csapatfájlhoz vagy forgatókönyvhöz.',
     inputSchema: { type: 'object', required: ['fajl'], properties: { fajl: szöveg({ type: 'string', description: 'csapatfájl vagy forgatókönyv útvonala' }) } } },
   { name: 'replay', description: 'Egy napló visszajátszása a mai szabályokkal: rendben, vagy az eltérések.',
@@ -142,6 +149,21 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
       const kezdő = a.tiszta ? tisztaVilág(betöltött, data) : betöltött;
       return monteCarlo(kezdő, data, { n, seedTól: a.seed_tol === undefined ? undefined : Number(a.seed_tol), irányítás: irányítás(a.iranyitas, false, kezdő),
         maxKör: a.max_kor === undefined ? undefined : Number(a.max_kor), haldoklásKör: a.haldoklas_kor === undefined ? undefined : Number(a.haldoklas_kor) });
+    },
+    kombo: a => {
+      const betöltött = forgatókönyvFájl(út(a.fajl), data);
+      const kezdő = a.tiszta ? tisztaVilág(betöltött, data) : betöltött;
+      const ki = String(a.ki);
+      harcos(kezdő, ki);
+      const szabály = (a.szabaly ?? 'mai') as KombóSzabály;
+      if (!KOMBÓ_SZABÁLYOK.includes(szabály)) throw new SimHiba(`szabaly: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
+      const egész = (x: unknown, alap: number, min: number, név: string) => {
+        const v = x === undefined ? alap : Number(x);
+        if (!Number.isInteger(v) || v < min || v > MONTE_MAX) throw new SimHiba(`${név}: ${min}..${MONTE_MAX}`);
+        return v;
+      };
+      return kombóKeresés(kezdő, data, { ki, szabály, n: egész(a.n, 100, 1, 'n'), top: egész(a.top, 8, 0, 'top'), nDöntő: egész(a.n_donto, 200, 1, 'n_donto'),
+        maxKör: a.max_kor === undefined ? undefined : Number(a.max_kor) });
     },
     ellenoriz: a => keretJelentés(forgatókönyvFájl(út(a.fajl), data), data),
     replay: a => {

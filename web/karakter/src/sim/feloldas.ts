@@ -67,7 +67,8 @@ export interface KépzettségpróbaLépés extends PróbaLépésKözös {
 }
 
 /** Set a karakter field (path under the karakter, e.g. "session.aktív_státuszok", "tulajdonságok.erő"). */
-export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: string; érték: unknown }
+/** `kombóSzabad`: session.aktív_taktikák without the kombó / fok / VÉ check (what-if combo search, sim/kombo.ts). */
+export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: string; érték: unknown; kombóSzabad?: boolean }
 
 export interface KörVégeLépés { lépés: 'kör_vége' }
 
@@ -96,7 +97,7 @@ const KÖZÖS_KULCSOK = ['lépés', 'ki', 'nehézség', 'ellenpróba', 'összete
 const KULCSOK: Record<Lépés['lépés'], string[]> = {
   tulajdonságpróba: [...KÖZÖS_KULCSOK, 'tulajdonság', 'fortélyBónuszok'],
   képzettségpróba: [...KÖZÖS_KULCSOK, 'képzettség', 'tulajdonság', 'kiterjesztések', 'helyzetfüggő', 'helyettesítés', 'vállalás', 'fizikai'],
-  beállít: ['lépés', 'ki', 'mező', 'érték'],
+  beállít: ['lépés', 'ki', 'mező', 'érték', 'kombóSzabad'],
   kör_vége: ['lépés'],
   ...SZITUÁCIÓ_KULCSOK,
   ...MANŐVER_KULCSOK,
@@ -325,7 +326,7 @@ function kimenet(
 // ---------------------------------------------------------------- állapot
 
 /** The taktikák must be a legal pick, as in the webapp picker: megkötések, kombó, available fok, VÉ ceiling. */
-function taktikaHiba(karakter: Karakter, ellenfélSzám: number, data: GameData): string | null {
+export function taktikaHiba(karakter: Karakter, ellenfélSzám: number, data: GameData): string | null {
   const lista = karakter.session.aktív_taktikák;
   for (let i = 0; i < lista.length; i++) {
     const t = lista[i];
@@ -348,7 +349,7 @@ function beállít(világ: Világ, l: BeállítLépés, data: GameData): { vilá
   const karakter = structuredClone(harcos(világ, l.ki).karakter);
   let előtte: unknown;
   try { előtte = mezőÍr(karakter, l.mező, l.érték); } catch (e) { throw new SimHiba(`beállít: ${(e as Error).message}`); }
-  if (l.mező === 'session.aktív_taktikák') {
+  if (l.mező === 'session.aktív_taktikák' && !l.kombóSzabad) {
     const én = harcos(világ, l.ki);
     const ellenfélSzám = világ.harcosok.filter(h => h.oldal !== én.oldal && !harcképtelen(h, data)).length;
     const hiba = taktikaHiba(karakter, ellenfélSzám, data);

@@ -54,5 +54,6 @@ describe('MCP szerver (F4f): JSON-RPC kezelő', () => {
     expect(eszköz('ellenoriz', { fajl: 'pelda.csapat.json' }).adat.length).toBe(2);
     expect(eszköz('monte', { fajl: 'harc-alap.forgatokonyv.json', n: 100000 }).hiba).toBe(true);
     expect(eszköz('monte', { fajl: 'harc-alap.forgatokonyv.json', n: 2, tiszta: true, max_kor: 10 }).adat.n).toBe(2);
+    expect(eszköz('kombo', { fajl: 'harc-alap.forgatokonyv.json', ki: 'a', n: 1, top: 0, tiszta: true, max_kor: 3 }).adat.kombóSzám).toBeGreaterThan(1);
   });
 });

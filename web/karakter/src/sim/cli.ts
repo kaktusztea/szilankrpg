@@ -15,7 +15,9 @@
  *                        [--naplo-seed S --naplo napló.json]          Monte Carlo: N automatic fights (taktikai_ai), statistics
  *   node sim.mjs ellenoriz <csapat.json | forgatókönyv.json>         per harcos: creation limits (KP, tulajdonság pont, képzettség
  *                                                                   szint, ...; engine/keret) + main combat values; exit 1 on a broken limit
- *   --tiszta (auto, monte): every harcos starts unhurt, no situations / tactics / státuszok (sim/montecarlo.ts tisztaVilág)
+ *   node sim.mjs kombo   <forgatókönyv.json> --ki a [--szabaly mai|negy_kerdes|szabad] [--n 100] [--top 8] [--n-donto 200]
+ *                                                                   taktika combo search (sim/kombo.ts): ranking JSON
+ *   --tiszta (auto, monte, kombo): every harcos starts unhurt, no situations / tactics / státuszok (sim/montecarlo.ts tisztaVilág)
  *   --szigoru: a broken creation limit is an error (default: a warning on stderr)
  *   <forgatókönyv.json>: a scenario (`harcosok` and / or `csapatok: [{oldal, fájl}]`) or a team file (data/schemas/csapat.yaml)
  * Common: --data <repo data/ folder> (default: next to the bundle, ../../../data).
@@ -29,6 +31,7 @@ import { loadGameDataSync } from './load-gamedata';
 import { autoHarc, type Irányító, type Válasz } from './auto';
 import { jelenet, keretJelentés } from './strategia';
 import { monteCarlo, tisztaVilág } from './montecarlo';
+import { KOMBÓ_SZABÁLYOK, kombóKeresés, type KombóSzabály } from './kombo';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 import { keretHibaSzöveg, keretHibák } from '../engine/keret/szabalyhuseg';
@@ -64,6 +67,10 @@ async function main(argv: string[]): Promise<number> {
   const n = opció(args, '--n');
   const seedTól = opció(args, '--seed-tol');
   const naplóSeed = opció(args, '--naplo-seed');
+  const kiId = opció(args, '--ki');
+  const szabály = opció(args, '--szabaly');
+  const top = opció(args, '--top');
+  const nDöntő = opció(args, '--n-donto');
   const kapcsoló = (név: string) => { const i = args.indexOf(név); if (i >= 0) args.splice(i, 1); return i >= 0; };
   const tiszta = kapcsoló('--tiszta');
   const szigorú = kapcsoló('--szigoru');
@@ -160,6 +167,24 @@ async function main(argv: string[]): Promise<number> {
       process.stderr.write(`${eredmény.n} harc - győzelem: ${sor(eredmény.győzelem)}; kör: átlag ${eredmény.körök.átlag}, medián ${eredmény.körök.medián}\n`
         + Object.entries(eredmény.oldalak).map(([o, s]) => `  oldal ${o} (${s.létszám} fő): talpon átl. ${s.átlagTalpon}, kiesett átl. ${s.átlagKiesett}, átl. ÉP ${(s.átlagÉpArány * 100).toFixed(0)}%`).join('\n') + '\n'
         + Object.entries(eredmény.harcosok).map(([id, h]) => `  ${id} (oldal ${h.oldal}): túlélt ${(h.túlélt * 100).toFixed(1)}%, halott ${(h.halott * 100).toFixed(1)}%, átl. ÉP ${(h.átlagÉpArány * 100).toFixed(0)}%`).join('\n') + '\n');
+      ki(eredmény);
+      return 0;
+    }
+    case 'kombo': {
+      if (!kiId) throw new SimHiba('--ki <harcos id> kell');
+      harcos(kezdő, kiId);
+      const sz = (szabály ?? 'mai') as KombóSzabály;
+      if (!KOMBÓ_SZABÁLYOK.includes(sz)) throw new SimHiba(`--szabaly: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
+      const szám = (x: string | undefined, alap: number, név: string) => {
+        const v = x === undefined ? alap : Number(x);
+        if (!Number.isInteger(v) || v < 0) throw new SimHiba(`${név}: nem negatív egész`);
+        return v;
+      };
+      const eredmény = kombóKeresés(kezdő, data, { ki: kiId, szabály: sz, n: szám(n, 100, '--n') || 1, top: szám(top, 8, '--top'),
+        nDöntő: szám(nDöntő, 200, '--n-donto') || 1, maxKör: maxKör ? Number(maxKör) : undefined, seedTól: seedTól ? Number(seedTól) : undefined });
+      process.stderr.write(`${eredmény.kombóSzám} kombó (${sz}), legjobb 10:\n`
+        + eredmény.szűrés.slice(0, 10).map(s => `  ${(s.győzelem * 100).toFixed(1)}% ±${(s.hibahatár * 100).toFixed(1)}  ${s.kombó}`).join('\n') + '\n'
+        + (eredmény.döntő ? `körmérkőzés:\n${eredmény.döntő.rangsor.map(r => `  ${(r.átlagGyőzelem * 100).toFixed(1)}%  ${r.kombó}`).join('\n')}\n` : ''));
       ki(eredmény);
       return 0;
     }

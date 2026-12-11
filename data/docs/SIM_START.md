@@ -14,7 +14,7 @@ manővert, távharcot, teljes csatát, Monte Carlo statisztikát. A webapp **saj
 
 | Ha... | Akkor |
 |---|---|
-| az eszközeid között van `szilank-sim` MCP szerver (eszközök: `betolt`, `lepes`, `nezet`, `allapot`, `harc_indit`, `harc_valasz`, `monte`, `ellenoriz`, `replay`, `naplo_mentes`) | Azt használd. A világot munkamenetben tartja. Relatív útvonal = a repó gyökeréhez képest. Kézikönyv: 11. fejezet. |
+| az eszközeid között van `szilank-sim` MCP szerver (eszközök: `betolt`, `lepes`, `nezet`, `allapot`, `harc_indit`, `harc_valasz`, `monte`, `kombo`, `ellenoriz`, `replay`, `naplo_mentes`) | Azt használd. A világot munkamenetben tartja. Relatív útvonal = a repó gyökeréhez képest. Kézikönyv: 11. fejezet. |
 | csak `szilank_sim_nem_elerheto` eszközt látsz | A szerver nem indult. Az eszköz leírása megmondja az okát (pl. `npm ci` kell). Szólj a felhasználónak. |
 | van shelled (nincs MCP) | CLI: `cd web/karakter && npm run sim:build` (egyszer, ~3 s), utána `node dist-sim/sim.mjs <parancs>`. |
 
@@ -50,7 +50,7 @@ node dist-sim/sim.mjs monte $FK --n 50 --tiszta                    # 50 automati
 |---|---|
 | Forgatókönyv írása, karakter betöltése, `módosít`, NJK | 3. |
 | Csapat generálása (heterogén karakterek, KP-keretek, `ellenoriz`) | 3.1 |
-| CLI parancsok (`run`, `step`, `auto`, `monte`, `nezet`, `allapot`, `replay`, `ellenoriz`) | 4. |
+| CLI parancsok (`run`, `step`, `auto`, `monte`, `kombo`, `nezet`, `allapot`, `replay`, `ellenoriz`) | 4. |
 | Egy konkrét lépés mezői (próba, szituáció, támadás, manőver, lövés, `beállít`...) | 5. (gyors), teljes mezőlista: [sim_spec.md](sim_spec.md) |
 | Saját harcos irányítása teljes csatában, a többit az AI viszi (**fő mód agentnek**) | 6. (kérdés-válasz protokoll, `jelenet`, taktikai repertoár) |
 | A beépített ellenfél-AI viselkedése (kihasználható) | 7. |

@@ -164,6 +164,7 @@ anyanyelv: `nyelvek.json`. Kész minta-karakter: `data/karakter/test_karakter2.j
 | `step <fk> [--naplo n.json]` | Párbeszéd: stdin soronként egy JSON lépés, stdout soronként egy napló-bejegyzés (vagy `{"hiba"}`). `--naplo`-val folytatható: a meglévő naplót előbb visszajátssza. |
 | `auto <fk> [--strategia a=taktikai_ai,b=kulso] [--max-kor 40] [--haldoklas-kor N] [--naplo n.json]` | Teljes csata. Irányítók: `taktikai_ai` (beépített AI), `egyszeru` (döntés nélkül mindig támad), `kulso` (rólad kérdez, 6. fejezet). |
 | `monte <fk> [--n 1000] [--seed-tol 1] [--max-kor 40] [--tiszta] [--naplo-seed S --naplo n.json]` | Monte Carlo: N automatikus harc (beállított `taktikai_ai`), statisztika (győzelmi arány, körszám, túlélés, döntések gyakorisága). |
+| `kombo <fk> --ki a [--szabaly mai\|negy_kerdes\|szabad] [--n 100] [--top 8] [--n-donto 200] [--tiszta]` | Taktika-kombókereső: a harcos minden szabályos kombója `egyszeru` párharcban (körönként újra bejelentve), majd a legjobbak körmérkőzése. Részletek: sim_spec.md "Taktika-kombókereső". |
 | `nezet <fk> [n.json]` | Tömör jelenet-nézet (a napló végén): kör, ki következik, folyamatban lévő manőver, harcosonként a döntéshez kellő adatok. |
 | `allapot <fk> <n.json> [--lepes N] [--harcos id]` | A teljes világ (vagy egy karakter JSON-ja) N lépés után. A karakter JSON a webappba betölthető. |
 | `replay <fk> <n.json>` | Egy napló újrajátszása a mai szabályokkal; kilépési kód 1, ha más jön ki. |

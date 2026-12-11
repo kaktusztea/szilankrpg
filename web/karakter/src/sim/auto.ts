@@ -1,4 +1,6 @@
 import type { GameData } from '../engine/data-loader';
+import type { AktívTaktika } from '../engine/types';
+import { taktikaDef } from '../engine/lookup';
 import { SimHiba, mulberry32 } from './kocka';
 import { harcos, type Világ } from './vilag';
 import { végrehajt, type Lépés, type NaplóBejegyzés } from './feloldas';
@@ -24,6 +26,11 @@ export interface AutoOpció {
   irányítás?: Record<string, Irányító>;
   maxKör?: number;
   haldoklásKör?: number;
+  /** Taktikák declared again at every round start (combo search, sim/kombo.ts). A taktika over its per_küzdelem limit
+   *  is left out; a combo the rules refuse that round → no taktika. */
+  rögzítettTaktika?: Record<string, AktívTaktika[]>;
+  /** The rögzített combos skip the kombó check (`beállít kombóSzabad`): what-if rules. */
+  rögzítettSzabad?: boolean;
   /** Journal index of the first step (a fight continuing an existing journal, e.g. an MCP session). */
   kezdőN?: number;
 }
@@ -112,6 +119,17 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
     const távharc: string[] = [];
     for (const h of világ.harcosok) {
       if (harcképtelen(h, data)) continue;
+      const rögzített = o.rögzítettTaktika?.[h.id];
+      if (rögzített) {
+        const érték = rögzített.filter(t => {
+          const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
+          return typeof max !== 'number' || (világ.harc?.küzdelemTaktikák?.[h.id]?.[t.név] ?? 0) < max;
+        });
+        try { lép({ lépés: 'beállít', ki: h.id, mező: 'session.aktív_taktikák', érték, ...(o.rögzítettSzabad ? { kombóSzabad: true } : {}) }); } catch (e) {
+          if (!(e instanceof SimHiba)) throw e;
+          lép({ lépés: 'beállít', ki: h.id, mező: 'session.aktív_taktikák', érték: [] });
+        }
+      }
       if (irányító(h.id) === 'egyszeru') continue;
       if (irányító(h.id) === 'taktikai_ai') {
         const d = aiKörDöntés(világ, h.id, data, rnd, emlék);

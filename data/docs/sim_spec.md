@@ -102,7 +102,7 @@ egyválasztós / többválasztós tábla; a táblák az eredmény `módosítóT�
 `beállít`: `{ ki, mező, érték }` - a karakter egy LÉTEZŐ mezőjének felülírása pont-elválasztott úttal
 (`session.aktív_státuszok`, `tulajdonságok.erő`, `fortélyok`). Új mezőt nem vesz fel.
 `session.aktív_taktikák`: a webapp-választó szabályai szerint ellenőrzi (`taktikaTiltásOka`, elérhető fok:
-`getExtraFokok`, VÉ-plafon: `véTúllép`); tiltott választás = `SimHiba`. Kiváró több harcképes ellenfél ellen: hiba. A forgatókönyv `módosít` mezőjét nem ellenőrzi.
+`getExtraFokok`, VÉ-plafon: `véTúllép`); tiltott választás = `SimHiba`. Kiváró több harcképes ellenfél ellen: hiba. A forgatókönyv `módosít` mezőjét nem ellenőrzi. `kombóSzabad: true`: nincs ellenőrzés (a kombókereső nem-`mai` szabálymódja; a megkötéseket és a ±VÉ-t ott a kombó-generálás tartja).
 Kiváró TÉ +3: csak a kör 1. támadására, és csak ha a kezdeményezés óta nem kapott sebet (`harc.kiváróSeb`); különben a csapás Kiváró nélkül számol.
 
 `kör_vége`: kör számláló +1; a le nem adott támadások elvesznek (eredmény: `kimaradtTámadások`).
@@ -231,6 +231,22 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   automatikus státuszok visszakerülnek), a fegyverválasztás marad - így a karakterek döntenek, nem az elmentett állapotuk.
 - Sebesség: ~0,13 s / harc (két harcos, ~5 kör) - 1000 harc ~2 perc; 3 a 2 ellen ~0,3 s / harc.
 
+## Taktika-kombókereső
+
+`node dist-sim/sim.mjs kombo <forgatókönyv> --ki a [--szabaly mai|negy_kerdes|szabad] [--n 100] [--top 8] [--n-donto 200] [--tiszta] [--max-kor 40]`
+(`sim/kombo.ts`)
+
+- Kombók: a `ki` harcos közelharci taktikái (a megkötésein átmenők), legfeljebb 4, a fokozatosak fokaival (Támadó / Védő: 3 és
+  MAX; a többi: első / 3 / utolsó). Az üres kombó (`nincs`) is szerepel. Szabály: `mai` = a `beállít` ellenőrzése (kombólisták,
+  fok, ±VÉ), `negy_kerdes` = a "Négy kérdés" javaslat (kérdésenként egy taktika; a besorolás a kódban), `szabad` = nincs
+  kombószabály. Mindegyikben: a "csak magában" taktika (üres whitelist) egyedül, VÉ-eltolás ±limit.
+- Szűrés: kombónként `n` harc, minden harcos `egyszeru`; a `ki` kombója minden kör elején újra bejelentve (`AutoOpció.rögzítettTaktika`;
+  a `per_küzdelem` korlátot elérő taktika kimarad, a tiltott bejelentés helyett nincs taktika; nem-`mai` módban `kombóSzabad`).
+  Előszűrés: minden kombó `n/4` harc, a legjobb `max(4 × top, 30)` újra `n`-nel (a sor `n` mezője mutatja); a körmérkőzésbe csak teljes `n`-es kerül. Az ellenfelek a forgatókönyv taktikájával.
+- Körmérkőzés (`top` > 1, csak 1 v 1): a legjobb `top` kombó páronként `n-donto` harc, az ellenfél a `ki` karakterének másolata.
+  Kimenet: `mátrix[i][j]` (i győzelmi aránya j ellen), `rangsor` (átlag).
+- Kimenet (stdout JSON): `kombóSzám`, `szűrés` (kombó, győzelem, 95%-os hibahatár, átlag körszám, VÉ-eltolás), `döntő`.
+
 ## MCP szerver (F4f)
 
 `web/karakter/src/sim/mcp.ts` (kezelő) + `mcp-main.ts` (stdio ciklus) → `dist-sim/sim-mcp.mjs`. JSON-RPC 2.0, soronként
@@ -253,6 +269,7 @@ szerver indul egyetlen `szilank_sim_nem_elerheto` eszközzel, amelynek leírása
 | `harc_indit` | `munkamenet`, `iranyitas?` (`{ id: taktikai_ai \| egyszeru \| kulso }`), `max_kor?`, `haldoklas_kor?` | `{ kérdés }` (mint az `auto` `kulso` kérdése) vagy `{ eredmény }` |
 | `harc_valasz` | `munkamenet`, `valasz` | a következő `{ kérdés }` vagy `{ eredmény }` |
 | `monte` | `fajl`, `n?` (alap 100, max 500), `seed_tol?`, `tiszta?`, `iranyitas?`, `max_kor?`, `haldoklas_kor?` | mint a CLI `monte` |
+| `kombo` | `fajl`, `ki`, `szabaly?` (alap `mai`), `n?` (alap 100), `top?` (alap 8), `n_donto?` (alap 200), `tiszta?`, `max_kor?` | mint a CLI `kombo` (n, n_donto max 500) |
 | `ellenoriz` | `fajl` | mint a CLI `ellenoriz` |
 | `replay` | `fajl`, `naplo`, `tiszta?` | `{ rendben, eltérések }` |
 
