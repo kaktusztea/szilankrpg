@@ -12,7 +12,7 @@ interface KétkezesInput {
   fegyverek: FegyverAlap[];
   karakter: Karakter;
   konstansok: Pick<KonstansokRaw,
-    'kétkezes_harc_max_fegyverméret' | 'kétkezes_harc_max_egy_fegyver' | 'kétkezes_harc_fegyverlevonás_osztó' | 'kétkezes_harc_bónuszok'
+    'kétkezes_harc_max_össz_fegyverhossz' | 'kétkezes_harc_max_fegyverhossz' | 'kétkezes_harc_fegyverlevonás_osztó' | 'kétkezes_harc_bónuszok'
     | 'mesterfegyver_bónuszok' | 'fegyver_kategória_harcmodor' | 'harcérték_alap'>;
   harcmodorBonusz: { szint: number; TÉ: number; VÉ: number }[];
   fortelyMods: Record<string, number>;
@@ -36,10 +36,10 @@ interface KétkezesResult extends FegyverResultMód {
 /** Kétkezes fegyverhossz-korlát (§26.4): egyik fegyver sem nagyobb a per-fegyver maxnál, és az összeg sem a max-nál. */
 export function kétkezesHosszMegfelel(
   jobbFh: number, balFh: number,
-  k: Pick<KonstansokRaw, 'kétkezes_harc_max_fegyverméret' | 'kétkezes_harc_max_egy_fegyver'>,
+  k: Pick<KonstansokRaw, 'kétkezes_harc_max_össz_fegyverhossz' | 'kétkezes_harc_max_fegyverhossz'>,
 ): boolean {
-  return jobbFh <= k.kétkezes_harc_max_egy_fegyver && balFh <= k.kétkezes_harc_max_egy_fegyver
-    && jobbFh + balFh <= k.kétkezes_harc_max_fegyverméret;
+  return jobbFh <= k.kétkezes_harc_max_fegyverhossz && balFh <= k.kétkezes_harc_max_fegyverhossz
+    && jobbFh + balFh <= k.kétkezes_harc_max_össz_fegyverhossz;
 }
 
 export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null {

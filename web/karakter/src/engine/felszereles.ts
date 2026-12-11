@@ -100,7 +100,7 @@ export function felszerelésSorok(karakter: Karakter, data: GameData): Felszerel
     });
   }
 
-  // Páncél (auto): a "Páncél viselve" (session.aktív_páncél) + legalább páncél_fedés_min lefedettség.
+  // Páncél (auto): a "Páncél viselve" (session.aktív_páncél) + legalább páncél_lefedettség_min lefedettség.
   // A session.aktív_páncél az EGYETLEN igazságforrás (összekötve a Harc fül "Páncél viselve" toggle-jével).
   if (karakter.páncél.alap) {
     const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
@@ -108,7 +108,7 @@ export function felszerelésSorok(karakter: Karakter, data: GameData): Felszerel
     const fedésOk = evalRule(data.rules, 'páncél_lefedettség', {
       páncél_van: karakter.páncél.alap ? 1 : 0, páncél_végtagvédettség: karakter.páncél.végtagvédettség, páncél_sisak: karakter.páncél.sisak ? 1 : 0,
       ...Object.fromEntries(Object.entries(data.konstansok.páncél_védett_terület).map(([k, v]) => [`konstansok.páncél_védett_terület.${k}`, v])),
-    }) >= fp.páncél_fedés_min;
+    }) >= fp.páncél_lefedettség_min;
     const külső = külsőSet.has('páncél');
     sorok.push({
       név: `Páncél (${karakter.páncél.alap})`,
@@ -184,8 +184,8 @@ interface AkadályÁllapot {
  * Akadály-állapot a tartós viselet/cipelés szabálya szerint (md/010_03_07).
  *
  * Kiváltók (bármelyik a legnagyobbat adja - NEM additív):
- * - 1. állapot: hajlékony FÉM páncél (>= páncél_fedés_min lefedettség) VAGY közepes pajzs
- * - 2. állapot: merev FÉM páncél (>= páncél_fedés_min lefedettség) VAGY nagy pajzs
+ * - 1. állapot: hajlékony FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY közepes pajzs
+ * - 2. állapot: merev FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY nagy pajzs
  *
  * ponytail: a páncél/pajzs "viselve" eldöntését a felszerelésSorok `számít` flagje adja (egy
  * igazságforrás a Felszerelés accordionnal) - csak a viselt forrás számít az állapotba. A nem-fém

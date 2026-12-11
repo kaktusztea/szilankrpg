@@ -32,7 +32,7 @@ tulajdonság_kategóriák:
 # meghaladja a keretet, a túllépés Hátrányt ad a Fizikai próbadobásokra (NEM a harckeretre).
 felszerelés:
   keret_bázis: 2                 # keret = keret_bázis + Erő
-  páncél_fedés_min: 50           # a páncél csak ekkora (vagy nagyobb) lefedettségnél számít
+  páncél_lefedettség_min: 50           # a páncél csak ekkora (vagy nagyobb) lefedettségnél számít
   # méret-kategória -> felszerelés pont (kézi tárgyak + a tárgyra/pajzsra leképezett érték)
   méret_pont:
     nincs: 0
@@ -55,7 +55,7 @@ felszerelés:
     kis: 0
     közepes: 1
     nagy: 2
-  # páncél merevség -> pont (hajlékonyvért vs merevvért, ha a fedés eléri a páncél_fedés_min-t)
+  # páncél merevség -> pont (hajlékonyvért vs merevvért, ha a fedés eléri a páncél_lefedettség_min-t)
   páncél_pont:
     hajlékony: 1
     merev: 2
@@ -248,7 +248,7 @@ arányok:
 # Egészség kategória levonások
 # ============================================================
 
-egészség_kategória_levonás:
+sebesülés_kategória_levonás:
   - szint: S1
     módosítók: []
   - szint: S2
@@ -513,11 +513,11 @@ fegyver_kategória_harcmodor:
 # Kétkezes harc bónuszai
 # ============================================================
 
-kétkezes_harc_max_fegyverméret: 6
+kétkezes_harc_max_össz_fegyverhossz: 6
 
 # Kétkezes harcban egyetlen fegyver fegyverhossza sem lehet ennél nagyobb (a nagyobb, kétkezes
 # fegyverek nem foghatók párban). Az össz-limit (max_fegyverméret) ezen felül is érvényes.
-kétkezes_harc_max_egy_fegyver: 3
+kétkezes_harc_max_fegyverhossz: 3
 
 # Fegyverfogás opciók
 fegyverfogás_opciók:

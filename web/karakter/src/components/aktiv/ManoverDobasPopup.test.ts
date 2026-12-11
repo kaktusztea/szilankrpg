@@ -131,13 +131,13 @@ describe('Ellenpróba oldalak (md/066_04, 066_08_01 Lefegyverzés példa)', () =
 
 describe('gépiHelyzetVáltozás (manoverek.yaml gépi_hatás, popup gomb + sim)', () => {
   const h = [
-    { típus: 'helyzet_be' as const, kire: 'ki' as const, érték: 'Belharci helyzet' },
+    { típus: 'helyzet_be' as const, kire: 'alkalmazó' as const, érték: 'Belharci helyzet' },
     { típus: 'helyzet_be' as const, kire: 'cél' as const, érték: 'Belharci helyzet' },
-    { típus: 'helyzet_ki' as const, kire: 'ki' as const, érték: 'Földön fekve' },
+    { típus: 'helyzet_ki' as const, kire: 'alkalmazó' as const, érték: 'Földön fekve' },
     { típus: 'seb' as const, kire: 'cél' as const, érték: 5, seb_típus: 'Z' as const },
   ];
   it('csak a saját oldal helyzetei; meglévőt nem duplikál, hiányzót nem vesz le', () => {
-    expect(gépiHelyzetVáltozás(h, 'ki', ['Földön fekve'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: ['+ Belharci helyzet', '- Földön fekve'] });
+    expect(gépiHelyzetVáltozás(h, 'alkalmazó', ['Földön fekve'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: ['+ Belharci helyzet', '- Földön fekve'] });
     expect(gépiHelyzetVáltozás(h, 'cél', ['Belharci helyzet'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: [] });
   });
 });

@@ -142,11 +142,11 @@ formula:
   kiemelt_kp      = SUM( ingyenes keret FELETTI kiemelt fortélyok fizetős KP-ja )   // impl: §41
   elköltött_kp    = kp_képzettségek + kp_fortélyok + kp_hm + kp_cm + kiemelt_kp
 
-  maradék_kp = (összes_kp + spec_kp + összes_szekunder_kp) - elköltött_kp
+  maradék_kp = (összes_kp + fortély_bónusz_kp + összes_szekunder_kp) - elköltött_kp
 
 output: elköltött_kp, maradék_kp
 validate:
-  primer_limit = összes_kp + spec_kp                         // primer célra CSAK ebből költhető
+  primer_limit = összes_kp + fortély_bónusz_kp                         // primer célra CSAK ebből költhető
   primer_költés = SUM( primer képzettségek KP-ja )
                 + SUM( primer fortélyok fok x kp.fortélyfok )
                 + kp_hm + kp_cm
@@ -170,20 +170,20 @@ formula:
   // TELJESEN ADATVEZÉRELT: a KP-t ADÓ fortélyok azok, amelyeknek kp_perfok < 0 (negatív).
   // A bónusz nagysága magából a fortély-adatból jön, NEM hardcode névlistából és NEM külön konstansból.
   kp_bónusz_fortélyok = [ f IN karakter.fortélyok WHERE kp_perfok(f.név) < 0 ]
-  spec_kp = SUM( f.fok x ABS(kp_perfok(f.név)) )  FOR f IN kp_bónusz_fortélyok
+  fortély_bónusz_kp = SUM( f.fok x ABS(kp_perfok(f.név)) )  FOR f IN kp_bónusz_fortélyok
 
-output: spec_kp (primer célra is fordítható, hozzáadódik az összes_kp-hoz)
+output: fortély_bónusz_kp (primer célra is fordítható, hozzáadódik az összes_kp-hoz)
 note: Negatív kp_perfok-ú (KP-adó) kiemelt fortélyok: Analfabéta (-6), Süketség (-12),
       Vakság (-18), Apró méretű lény (-18), Tartós sérültség (-6, maxfok 3 → fokonként +6).
       MIND a karakter.fortélyok[] tömbből, a kp_bónusz_fortélyok aggregátumon át számol
       (a Tartós sérültség is: a fortély foka adja a fok×6 bónuszt). ÚJ ilyen fortély felvételekor
-      a spec_kp automatikusan számol vele - nincs kód/spec módosítás.
+      a fortély_bónusz_kp automatikusan számol vele - nincs kód/spec módosítás.
       KIVEZETVE (holtkód-tisztítás, l. refactorlog 2026-10-02):
         - a konstansok.kp_bónusz blokk (redundáns volt a fortély |kp_perfok|-kal);
         - a karakter.fortélyok_speciális mező (a tartós_sérülés_fok-ra sosem volt UI-setter,
           a Tartós sérültség KP-ja mindig a fortélyok[] ágon jött).
 impl: reactive.ts → buildArrayContext 'kp_bónusz_fortélyok' (perFok < 0 szűrés),
-      rules.json → spec_kp = sum(kp_bónusz_fortélyok, bónusz_kp).
+      rules.json → fortély_bónusz_kp = sum(kp_bónusz_fortélyok, bónusz_kp).
 ```
 
 ---
@@ -227,7 +227,7 @@ formula:
 
 output: [S1_max, S2_max, S3_max]   // + S4_max = ÉP (nem számított szabály)
 note: JK-nál ÉP mindig 4-gyel osztható. NJK-nál maradék balról jobbra osztandó.
-      TÉ levonások → konstansok.yaml → egészség_kategória_levonás
+      TÉ levonások → konstansok.yaml → sebesülés_kategória_levonás
       Reactive: rules.json CSAK S1_max, S2_max, S3_max szabályt tartalmaz. Az S4 felső határa = ÉP,
       ezért nincs külön szabály. A Sérült fok automatika (§33) oszlopMéret = ÉP/4 alapon dolgozik.
       Rubrika-könyvelés, haldoklás: §45. A sebesülés-kategória TÉ-levonás képlete (Fájdalomtűrés-enyhítéssel): §46.1.
@@ -290,7 +290,7 @@ formula:  // ismételve minden egyes fegyverre
 
 output: TÉ (per fegyver, per mód)
 impl: rules.json → fegyver_TÉ; a rules.json-on KÍVÜL: a TÉ_idea-t a calcFegyverResults adja hozzá utólag,
-      a §42.3 alap-csere (alapOverride) a `fegyver_alap_TÉ` inputot cseréli (engine/harc/fegyver-calc.ts)
+      a §42.3 alap-csere (alapOverride) a `fegyver_mód_TÉ` inputot cseréli (engine/harc/fegyver-calc.ts)
 ```
 
 ### 5.1 Fegyver Idea (Modell 2)
@@ -695,7 +695,7 @@ note:
   Pure logika: `engine/felszereles.ts` (`felszerelésMax`, `felszerelésTerhelés`,
   `felszerelésSorok`, `felszerelésHátrány`, `fizikaiTulajdonság`), konstans:
   `konstansok.yaml` → `felszerelés` (méret/súly/forgatás/pajzs/páncél pont-táblák,
-  `páncél_fedés_min`, `hátrány_sáv`); a Fizikai Tulajdonságok: `konstansok.yaml` → `tulajdonság_kategóriák.fizikai`. A fegyver pontja
+  `páncél_lefedettség_min`, `hátrány_sáv`); a Fizikai Tulajdonságok: `konstansok.yaml` → `tulajdonság_kategóriák.fizikai`. A fegyver pontja
   VAGY-VAGY: `max(hossz_pont, súly_pont)`. A hatás a próba-EH ágba megy (§33.1), NEM a
   harckeretbe - a régi `felszerelés_mgt` → harckeret reactive út KIVEZETVE.
   Fegyverenkénti „számít-e": `FegyverPeldany.felszerelésben` flag (Harcértékek fül chip);
@@ -1266,11 +1266,11 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
   - `megakasztás_túldobás` (opcionális, pl. Belharcba kerülés: `4`, md/066_06 „Nagy siker"): a találó Megakasztás NEM zárja le a manővert (`manőverFázisSikeres` M-ág), az Ellenpróba dönt, de a célszáma `+többlet` (`ellenpróbaTöbblet`: csak ha az M talált; aktív: párbaj-sor / auto-kudarc határ / lezárt érték, passzív: a kiírt Célszám). A lezárt M fejléce ilyenkor is kudarc-ikon.
   - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`maxKölthető = 0`). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
     - Erősség: 🟨 `normál` (hiány → Ellenpróba `Hátrány-2`, nem halmozódik; a saját státusz E/H-ja a `manőver_ellenpróba` célra - pl. Eszmélet: Bódultság `-1`, Kábultság `-2` - előjelesen hozzáadódik, clamp `[-2,+2]`, `collectManőverEllenpróbaHatások`) · 🟥 `erős` (hiány → auto-kudarc, nem dobható; dominál a Normál felett).
-    - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi fegyver (aktív (jobb kéz) fegyver kell, nélküle manuális: `típus: fegyver_kategória` - `érték` a kategória; `típus: fegyver_sebzéstípus` - `érték` V/S/Z, a jelleg kezdőbetűje, alap az elsődleges mód, `bármely_mód: true` = a fegyver bármelyik módja) · gépi VAGY (`típus: vagy`, `feltételek`: legalább 2 gépi al-feltétel erősség nélkül - bármelyik teljesül → teljesül, mind hamis → hiány, különben manuális; a felirat `leírás` vagy az al-feltételek ` VAGY `-gyal; pl. Precíz támadás - pontra: Szúró mód VAGY ostorharc) · gépi harci helyzet (`típus: harci_helyzet`, `kire: ki|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
+    - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi fegyver (aktív (jobb kéz) fegyver kell, nélküle manuális: `típus: fegyver_kategória` - `érték` a kategória; `típus: fegyver_sebzéstípus` - `érték` V/S/Z, a jelleg kezdőbetűje, alap az elsődleges mód, `bármely_mód: true` = a fegyver bármelyik módja) · gépi VAGY (`típus: vagy`, `feltételek`: legalább 2 gépi al-feltétel erősség nélkül - bármelyik teljesül → teljesül, mind hamis → hiány, különben manuális; a felirat `leírás` vagy az al-feltételek ` VAGY `-gyal; pl. Precíz támadás - pontra: Szúró mód VAGY ostorharc) · gépi harci helyzet (`típus: harci_helyzet`, `kire: alkalmazó|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
     - Erős `harci_helyzet` hiány (`helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
     - Használt fegyvermód (csak sim, `fegyverMódHiány`): a V lépés (V nélkül a sebző E lépés) választott `mód`-jának is teljesítenie kell az Erős fegyver-követelményeket (a mód `jelleg`-ével, mint egyetlen mód) - különben SimHiba. Pl. Precíz támadás - pontra lovagi karddal csak a szúró móddal. A webapp nem tudja, melyik móddal dobsz: ott csak a fegyver dönt.
     - 0. lépés UI: minden követelmény listázva (gépieknél ✓/✗ auto-eredmény), 3 gomb: „Teljesül mind" (tiltva, ha gépi Normál hiány), „Normál hiány" (→ Hátrány-2), „Erős hiány" (→ auto-kudarc). Gépi Erős hiány → azonnali auto-kudarc, döntés nem választható.
-  - `gépi_hatás` (sikeres manőver gépi következménye; `{típus, kire: ki|cél, érték?, seb_típus?, sfé?}`, build-validált): `helyzet_be` / `helyzet_ki` (`érték` = harci helyzet neve), `seb` (`érték` ÉP + `seb_típus` S/V/Z/FP), `sebzés` (fegyveres sebzés, mint találatnál; `sfé: false` = a célpont SFÉ-je nem érvényesül, `érték` = + ÉP bónusz az SFÉ után - Precíz támadás: mindkettő `sfé: false`, pontra `érték: 5`), `támadás_vesztés` (a cél következő támadása elvész), `halál`. A webapp ebből csak a SAJÁT oldal harci helyzet változását alkalmazza, gombbal (`gépiHelyzetVáltozás`; aktív = `kire: ki`, passzív = `kire: cél`); minden mást (sebzés, seb, támadás-vesztés, halál) a játékos / KM visz fel a hatás-szöveg alapján. A sim mindet alkalmazza (§44.2).
+  - `gépi_hatás` (sikeres manőver gépi következménye; `{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?}`, build-validált): `helyzet_be` / `helyzet_ki` (`érték` = harci helyzet neve), `seb` (`érték` ÉP + `seb_típus` S/V/Z/FP), `sebzés` (fegyveres sebzés, mint találatnál; `sfé: false` = a célpont SFÉ-je nem érvényesül, `érték` = + ÉP bónusz az SFÉ után - Precíz támadás: mindkettő `sfé: false`, pontra `érték: 5`), `támadás_vesztés` (a cél következő támadása elvész), `halál`. A webapp ebből csak a SAJÁT oldal harci helyzet változását alkalmazza, gombbal (`gépiHelyzetVáltozás`; aktív = `kire: ki`, passzív = `kire: cél`); minden mást (sebzés, seb, támadás-vesztés, halál) a játékos / KM visz fel a hatás-szöveg alapján. A sim mindet alkalmazza (§44.2).
 Taktikák Hatás pool: módosítók zölddel + ✔ jel a végén (beszámított jelzés).
 
 ### 21.1 Harci Taktikák
@@ -1530,7 +1530,7 @@ FOR EACH fegyver (sor / kéz):
       alap_<cél> → mod.érték
   FOR EACH a fegyver BIZTOSAN aktív extrájának hatása (mód override, alcél felszerelés:fegyver, al-feltétel nélkül):
       alap_<cél> → hatás.érték   // pl. Puszta kéz belharcban: TÉ/VÉ/SP 0 (több override: az utolsó)
-  fegyver_alap_TÉ/VÉ/SP = a csere utáni alap → reactive fegyver_TÉ/VÉ/SP; Puszta kéz SP: Természetes fegyver felülír
+  fegyver_mód_TÉ/VÉ/SP = a csere utáni alap → reactive fegyver_TÉ/VÉ/SP; Puszta kéz SP: Természetes fegyver felülír
   sor.tiltások = a fegyver aktív tiltás-id-i (fegyvertábla ⚠ jelzés)
 ```
 
@@ -2050,10 +2050,10 @@ A **nagyobb fegyver** harcmodora számít (képzettség szint lookup).
 Két külön limit (mindkettőnek teljesülnie kell, egyébként a fegyverek nem foghatók párban - a
 calcKétkezesHarc null-t ad, a Fegyverfogás pickerben a "Kétkezes harc" disabled):
   (a) Per-fegyver: egyik fegyver fegyverhossza sem lehet nagyobb, mint
-      konstansok.kétkezes_harc_max_egy_fegyver.
+      konstansok.kétkezes_harc_max_fegyverhossz.
       (A nagyobb, kétkezes fegyverek nem foghatók párban.)
   (b) Össz:        a két fegyver össz fegyverhossza max
-      konstansok.kétkezes_harc_max_fegyverméret.
+      konstansok.kétkezes_harc_max_össz_fegyverhossz.
 Fegyverhossz értékek: fegyverek_v2.json fegyverhossz mező (egész, fegyverhossz-kategória skálán).
 ```
 
@@ -2090,7 +2090,7 @@ formula:
 
 note: A fegyverhossz a fegyverek_v2.json-ból jön (egész, fegyverhossz-kategória skálán).
       Két limit vonatkozik a párban foghatóságra (§26.4): per-fegyver
-      konstansok.kétkezes_harc_max_egy_fegyver és össz konstansok.kétkezes_harc_max_fegyverméret.
+      konstansok.kétkezes_harc_max_fegyverhossz és össz konstansok.kétkezes_harc_max_össz_fegyverhossz.
       A fegyverlevonás osztója: konstansok.kétkezes_harc_fegyverlevonás_osztó.
 ```
 
@@ -2228,7 +2228,7 @@ Picker elérhetőség:
   - Kétkezes fegyver jobb kézben → csak "egyfegyveres" aktív, többi disabled
   - Nincs pajzs a karakteren → "fegyver_pajzs" disabled
   - Nincs hárítófegyver / nincs "Hárítófegyver használat" fortély → "fegyver_hárító" disabled
-  - Össz fegyverhossz > konstansok.kétkezes_harc_max_fegyverméret, valamelyik fegyver fegyverhossza > konstansok.kétkezes_harc_max_egy_fegyver, VAGY nincs nem-hárító fegyver bal kézhez → "kétkezes" disabled
+  - Össz fegyverhossz > konstansok.kétkezes_harc_max_össz_fegyverhossz, valamelyik fegyver fegyverhossza > konstansok.kétkezes_harc_max_fegyverhossz, VAGY nincs nem-hárító fegyver bal kézhez → "kétkezes" disabled
 
 Bal kéz dropdown:
   - Csak "kétkezes" és "fegyver_hárító" fogásnál jelenik meg
@@ -2892,7 +2892,7 @@ Számítás (md/010_03_06_felszereles.md):
   terhelés  = Σ (a "számító" források pontja)                 [felszerelésTerhelés]
     fegyver: max(hossz_pont, súly_pont), ha felszerelésben=true
     pajzs:   méret→pont, ha nincs kizárt_auto-ban
-    páncél:  struktúra (hajlékony:1/merev:2), ha aktív és lefedettség ≥ páncél_fedés_min, nincs kizárva
+    páncél:  struktúra (hajlékony:1/merev:2), ha aktív és lefedettség ≥ páncél_lefedettség_min, nincs kizárva
     kézi:    tárgy méret→pont
   túllépés  = terhelés - keret                                [felszerelésHátrány]
     ≤0 → nincs; 1 → Hátrány-1; 2 → Hátrány-2; >2 → auto kudarc + nem harcol
@@ -4119,7 +4119,7 @@ Automatikusan bejárja:
 |-----------|----------|-------------|
 | `képzettségek` | `[{szint}]` | `kp_képzettségek` sum_lookup |
 | `fortélyok` | `[{fok}]` - KP-t költő, nem kiérdemelt, nem ingyenes | `kp_fortélyok` sum |
-| `kp_bónusz_fortélyok` | `[{bónusz_kp}]` - negatív kp_perfok-úak | `spec_kp` sum |
+| `kp_bónusz_fortélyok` | `[{bónusz_kp}]` - negatív kp_perfok-úak | `fortély_bónusz_kp` sum |
 | `kp_tábla` | `[{szint, kp}]` | sum_lookup tábla |
 | `harci_fortélyok` | `[{fok, is_mesterfegyver}]` | `max_HM` sum_where |
 | `kiemelt_fortélyok` | `[{fizetős_kp}]` - ingyenes keret feletti | `kiemelt_kp` sum |
@@ -4199,12 +4199,12 @@ note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc
 | kp_fortélyok | sum | fortélyok fok |
 | kp_hm | képlet | HM_TÉ, HM_VÉ |
 | kp_cm | képlet | CM |
-| spec_kp | sum | kp_bónusz_fortélyok (negatív kp_perfok, Tartós sérültség is) |
+| fortély_bónusz_kp | sum | kp_bónusz_fortélyok (negatív kp_perfok, Tartós sérültség is) |
 | kiemelt_kp | sum | kiemelt_fortélyok |
 | kp_primer_képzettségek | sum_lookup | primer_képzettségek, kp_tábla |
 | kp_primer_fortélyok | sum | primer_fortélyok |
 | primer_költés | képlet | primer_kp + hm + cm |
-| primer_keret | képlet | összes_kp + spec_kp - primer_költés |
+| primer_maradék | képlet | összes_kp + fortély_bónusz_kp - primer_költés |
 | elköltött_kp | képlet | kp_képzettségek + fortélyok + hm + cm + kiemelt |
 | maradék_kp | képlet | összes - elköltött |
 | sfé_fizikai | képlet | struktúra + alapanyag + idea - rongálódás |
@@ -4724,13 +4724,13 @@ A harc közben érvényes KÉ / TÉ / VÉ / SP egy helyen áll össze: a Harc f�
 használja. A fegyverenkénti értékek (§5, §6, §8, §9, §13, §26, §27) már tartalmazzák a fortély- (§16), a fegyver- és a
 harcmodor-hatásokat; itt jön a harci állapot.
 
-Adat: `konstansok.yaml → sebesülés_kategóriák_száma, egészség_kategória_levonás, fájdalomtűrés_enyhítés,
+Adat: `konstansok.yaml → sebesülés_kategóriák_száma, sebesülés_kategória_levonás, fájdalomtűrés_enyhítés,
 több_támadás_TÉ_levonás`.
 
 ### 46.1 Sebesülés-levonás
 
 ```
-téLevonások[i] = egészség_kategória_levonás[i] → a (cél: TÉ, mód: flat) módosító értéke, egyébként 0   // S1..S4
+téLevonások[i] = sebesülés_kategória_levonás[i] → a (cél: TÉ, mód: flat) módosító értéke, egyébként 0   // S1..S4
 aktKat = seb == 0 ? 0 : MIN(3, CEIL(seb / oszlopMéret) - 1)     // 0-alapú: S1..S4
 ftEnyhítés = a fájdalomtűrés_enyhítés tábla utolsó olyan sorának értéke, ahol Fájdalomtűrés szint >= sor.szint (különben 0)
 téLevonás = téLevonások[aktKat] == 0 ? 0 : MIN(0, téLevonások[aktKat] + ftEnyhítés)   // az enyhítés nem visz pluszba

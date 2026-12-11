@@ -184,7 +184,7 @@ export interface ManoverKövetelmény {
   /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik) */
   érték?: number | string | string[];
   /** harci_helyzet: kinek a helyzete (alkalmazó / célpont); `nincs`: egyik sem lehet aktív. */
-  kire?: 'ki' | 'cél';
+  kire?: 'alkalmazó' | 'cél';
   nincs?: boolean;
   /** fegyver_sebzéstípus: any mode of the weapon (not just the primary) - the sim checks the mode actually used. */
   bármely_mód?: boolean;
@@ -324,7 +324,7 @@ export interface KonstansokRaw {
   tulajdonság_pontok: Record<string, number>;
   felszerelés: {
     keret_bázis: number;
-    páncél_fedés_min: number;
+    páncél_lefedettség_min: number;
     méret_pont: Record<string, number>;
     súly_pont: Record<string, number>;
     forgatás_pont: Record<string, number>;
@@ -347,14 +347,14 @@ export interface KonstansokRaw {
   fegyver_kategória_harcmodor: Record<string, string>;
   fegyver_idea_plusz_minusz: number;
   több_támadás_TÉ_levonás: number;
-  kétkezes_harc_max_fegyverméret: number;
-  kétkezes_harc_max_egy_fegyver: number;
+  kétkezes_harc_max_össz_fegyverhossz: number;
+  kétkezes_harc_max_fegyverhossz: number;
   kétkezes_harc_bónuszok: {
     fok: number; harckeret: number; TÉ: number; VÉ: number; mindkét_fegyver_értékei: boolean; mf: string;
   }[];
   kétkezes_harc_fegyverlevonás_osztó: number;
   fegyverfogás_opciók: { id: string; név: string }[];
-  egészség_kategória_levonás: { szint: string; módosítók: { cél: string; mód: string; érték: number }[] }[];
+  sebesülés_kategória_levonás: { szint: string; módosítók: { cél: string; mód: string; érték: number }[] }[];
   fájdalomtűrés_enyhítés: { szint: number; enyhítés: number }[];
   lövéskitérés: Record<string, { max_táv: number; célszám: number }[]>;
   sebesülés_kategóriák_száma: number;
@@ -600,7 +600,7 @@ export interface SzituációDef {
 /** manoverek.yaml `gépi_hatás`: harci helyzet on / off, a fixed ÉP wound, weapon damage as on a hit, the target's next attack lost, death. */
 export interface ManoverGépiHatás {
   típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'sebzés' | 'támadás_vesztés' | 'halál';
-  kire: 'ki' | 'cél';
+  kire: 'alkalmazó' | 'cél';
   /** Harci helyzet name / ÉP (`seb`) / ÉP bonus on top of the weapon damage (`sebzés`). */
   érték?: string | number;
   seb_típus?: 'S' | 'V' | 'Z' | 'FP';

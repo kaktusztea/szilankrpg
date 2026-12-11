@@ -35,7 +35,7 @@
   },
   "felszerelés": {
     "keret_bázis": 2,
-    "páncél_fedés_min": 50,
+    "páncél_lefedettség_min": 50,
     "méret_pont": {
       "nincs": 0,
       "kicsi": 0,
@@ -256,7 +256,7 @@
     "tulajdonság_pont_tsz_bónusz": 0.5,
     "max_cm_perszint": 2
   },
-  "egészség_kategória_levonás": [
+  "sebesülés_kategória_levonás": [
     {
       "szint": "S1",
       "módosítók": []
@@ -546,8 +546,8 @@
     "ostorharc": "ostorharc",
     "pajzs": "közelharc"
   },
-  "kétkezes_harc_max_fegyverméret": 6,
-  "kétkezes_harc_max_egy_fegyver": 3,
+  "kétkezes_harc_max_össz_fegyverhossz": 6,
+  "kétkezes_harc_max_fegyverhossz": 3,
   "fegyverfogás_opciók": [
     {
       "id": "egyfegyveres",

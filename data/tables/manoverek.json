@@ -372,7 +372,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_ki",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Földön fekve"
       }
     ],
@@ -380,7 +380,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "földön_fekve"
         ],
@@ -471,7 +471,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "fegyverhátrány"
         ],
@@ -546,7 +546,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "fegyverhátrány"
         ],
@@ -794,12 +794,12 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_ki",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Fegyver lánccsapdában"
       },
       {
         "típus": "helyzet_ki",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Helyhez kötve"
       }
     ],
@@ -930,7 +930,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "orvtámadás"
         ],
@@ -1063,7 +1063,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Hátulról támadás"
       }
     ],
@@ -1490,7 +1490,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Belharci helyzet"
       },
       {
@@ -1500,7 +1500,7 @@
       },
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Hátulról támadás"
       }
     ],
@@ -1508,7 +1508,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "orvtámadás"
         ],
@@ -1542,7 +1542,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Belharci helyzet"
       },
       {
@@ -1552,7 +1552,7 @@
       },
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Hátulról támadás"
       }
     ],
@@ -1560,7 +1560,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "hátulról"
         ],
@@ -1618,7 +1618,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "fegyverelőny"
         ],
@@ -1883,7 +1883,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -1943,7 +1943,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Belharci helyzet"
       },
       {
@@ -1969,7 +1969,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2052,7 +2052,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_ki",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Belharci helyzet"
       },
       {
@@ -2073,7 +2073,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2135,7 +2135,7 @@
       },
       {
         "típus": "helyzet_be",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Helyhez kötve"
       }
     ],
@@ -2151,7 +2151,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2206,7 +2206,7 @@
     "gépi_hatás": [
       {
         "típus": "helyzet_ki",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": "Leszorítva - harcol"
       },
       {
@@ -2219,7 +2219,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2228,7 +2228,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "leszorítva_1_harcol"
         ],
@@ -2299,7 +2299,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2365,7 +2365,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2431,7 +2431,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2497,7 +2497,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2555,7 +2555,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2638,7 +2638,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "belharci_helyzet"
         ],
@@ -2734,7 +2734,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "lovas_harc",
           "léglovas_harc"
@@ -2779,7 +2779,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "lovas_harc",
           "léglovas_harc"
@@ -2872,7 +2872,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "lovas_harc",
           "léglovas_harc"
@@ -2888,7 +2888,7 @@
       {
         "erősség": "erős",
         "típus": "harci_helyzet",
-        "kire": "ki",
+        "kire": "alkalmazó",
         "érték": [
           "fegyverelőny"
         ],

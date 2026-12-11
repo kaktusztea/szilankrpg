@@ -55,10 +55,10 @@ export function calcKpDetails(data: GameData, karakter: Karakter): KpDetails {
 
   return {
     maradékKp: computed.get('maradék_kp') ?? 0,
-    primerMaradt: computed.get('primer_keret') ?? 0,
+    primerMaradt: computed.get('primer_maradék') ?? 0,
     összesKp: computed.get('összes_kp') ?? 0,
     szekunderKp: computed.get('összes_szekunder_kp') ?? 0,
-    specKp: computed.get('spec_kp') ?? 0,
+    specKp: computed.get('fortély_bónusz_kp') ?? 0,
     kpKépzettségek: computed.get('kp_képzettségek') ?? 0,
     kpFortélyok: computed.get('kp_fortélyok') ?? 0,
     kpHm: computed.get('kp_hm') ?? 0,
@@ -66,6 +66,6 @@ export function calcKpDetails(data: GameData, karakter: Karakter): KpDetails {
     kiemeltKp: computed.get('kiemelt_kp') ?? 0,
     elköltöttKp: computed.get('elköltött_kp') ?? 0,
     primerKöltés: computed.get('primer_költés') ?? 0,
-    primerKeret: (computed.get('összes_kp') ?? 0) + (computed.get('spec_kp') ?? 0),
+    primerKeret: (computed.get('összes_kp') ?? 0) + (computed.get('fortély_bónusz_kp') ?? 0),
   };
 }

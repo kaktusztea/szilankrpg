@@ -636,11 +636,11 @@ export function manőverVégeredmény(
 }
 
 /**
- * The harci helyzet changes of a successful manőver's `gépi_hatás` on one side (`kire`: the applier `ki` or the
+ * The harci helyzet changes of a successful manőver's `gépi_hatás` on one side (`kire`: the applier `alkalmazó` or the
  * target `cél`): the new `aktív_helyzetek` + the changes as "+ név" / "- név". Same for the popup button and the sim.
  */
 export function gépiHelyzetVáltozás(
-  hatások: ManoverGépiHatás[], kire: 'ki' | 'cél', helyzetek: string[],
+  hatások: ManoverGépiHatás[], kire: 'alkalmazó' | 'cél', helyzetek: string[],
 ): { helyzetek: string[]; változás: string[] } {
   let új = helyzetek;
   const változás: string[] = [];

@@ -191,9 +191,9 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                     errors.append(f"{ctx}: vagy követelmény {{erősség, feltételek: [>=2 gépi (képzettség / fortély / fegyver_*), erősség nélkül], leírás?}} kell: {k}")
             if k.get('típus') == 'harci_helyzet':
                 ids = k.get('érték')
-                if (set(k) - {'erősség', 'típus', 'kire', 'érték', 'nincs', 'leírás'} or k.get('kire') not in ('ki', 'cél')
+                if (set(k) - {'erősség', 'típus', 'kire', 'érték', 'nincs', 'leírás'} or k.get('kire') not in ('alkalmazó', 'cél')
                         or not isinstance(ids, list) or not ids or not isinstance(k.get('nincs', False), bool)):
-                    errors.append(f"{ctx}: harci_helyzet követelmény {{erősség, kire: ki|cél, érték: [id...], nincs?, leírás?}} kell: {k}")
+                    errors.append(f"{ctx}: harci_helyzet követelmény {{erősség, kire: alkalmazó|cél, érték: [id...], nincs?, leírás?}} kell: {k}")
                 else:
                     for i in ids:
                         if i not in helyzet_ids: errors.append(f"{ctx}: harci_helyzet követelmény ismeretlen helyzet-id: {i!r}")
@@ -213,8 +213,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                         errors.append(f"{ctx}: hibás feltétel '{f}' (képzettség_szint:<létező képzettség>:<min>-<max>)")
         for gh in m.get('gépi_hatás') or []:
             t = gh.get('típus')
-            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus', 'sfé'} or gh.get('kire') not in ('ki', 'cél'):
-                errors.append(f"{ctx}: gépi_hatás {{típus, kire: ki|cél, érték?, seb_típus?, sfé?}} kell: {gh}")
+            if set(gh) - {'típus', 'kire', 'érték', 'seb_típus', 'sfé'} or gh.get('kire') not in ('alkalmazó', 'cél'):
+                errors.append(f"{ctx}: gépi_hatás {{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?}} kell: {gh}")
             elif 'sfé' in gh and (t != 'sebzés' or not isinstance(gh['sfé'], bool)):
                 errors.append(f"{ctx}: gépi_hatás sfé (bool) csak sebzés típusnál: {gh}")
             elif t == 'sebzés' and 'érték' in gh and (not isinstance(gh['érték'], int) or isinstance(gh['érték'], bool) or gh['érték'] < 0):

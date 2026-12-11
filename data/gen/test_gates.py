@@ -115,7 +115,7 @@ class AktivFulGates(unittest.TestCase):
     def test_manover_harci_helyzet_kovetelmeny_bukik(self):
         for k in ({'érték': ['nincs_ilyen']}, {'érték': []}, {'érték': ['földön_fekve'], 'kire': 'más'}, {'érték': ['földön_fekve'], 'x': 1}):
             m = copy.deepcopy(self.A.manoverek)
-            m[0]['követelmények'] = [{'erősség': 'erős', 'típus': 'harci_helyzet', 'kire': 'ki', **k}]
+            m[0]['követelmények'] = [{'erősség': 'erős', 'típus': 'harci_helyzet', 'kire': 'alkalmazó', **k}]
             bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
 
     def test_gepi_hatas_sebzes_sfe_bukik(self):

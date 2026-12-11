@@ -20,7 +20,7 @@ beforeAll(() => {
 
 function sp(erő: number, limit: number, arány: number): number | undefined {
   const ctx = buildContext({ erő }, 1, { harcérték_alap: {}, kp: {}, arányok: {} }, {
-    fegyver_alap_SP: 5, fegyver_erőbónusz_limit: limit,
+    fegyver_mód_SP: 5, fegyver_erőbónusz_limit: limit,
     fegyver_fortély_SP_erőbónusz_arány: arány, fegyver_mf_SP: 0, fegyver_fortély_SP: 0,
   });
   return evaluate(rules, ctx).get('fegyver_SP');

@@ -320,8 +320,8 @@ Adat-állapot (§16/10): `Kard, másfélkezes` és `Kard, mesterkard` követi a 
 nagyobb = a nagyobb Fegyverhossz-ú fegyver (egyenlőségnél a jobb kéz)
 harcmodor = a NAGYOBB fegyver kategóriájából
 össz_fegyverhossz = jobb.Fegyverhossz + bal.Fegyverhossz
-HA valamelyik fegyver Fegyverhossza > kétkezes_harc_max_egy_fegyver (3)  →  a fegyverek harcértéke 0
-HA össz_fegyverhossz > kétkezes_harc_max_fegyverméret (6)  →  a fegyverek harcértéke 0 (nem használható együtt)
+HA valamelyik fegyver Fegyverhossza > kétkezes_harc_max_fegyverhossz (3)  →  a fegyverek harcértéke 0
+HA össz_fegyverhossz > kétkezes_harc_max_össz_fegyverhossz (6)  →  a fegyverek harcértéke 0 (nem használható együtt)
 
 fok = "Kétkezes harc" fortély foka (0 = nincs fortély)
 fok 0 → csak a nagyobb fegyver TÉ/VÉ, plusz TÉ:-3 / VÉ:-3, harckeret +1, MF: nincs

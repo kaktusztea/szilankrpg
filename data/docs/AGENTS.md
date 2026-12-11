@@ -99,6 +99,7 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 - **Kulcsok és kanonikus azonosító-értékek**: minden betű-futam vagy csupa NAGY (mozaikszó: `TÉ`, `VÉ`, `SP`, `KÉ`, `SFÉ`, `MGT`, `HM`…) VAGY csupa kicsi. A nem-mozaikszó tokenek csupa kisbetűsek (`sebesség`, `átütés`, `sebzésjelleg`, `forgatás`). Mozaikszó+szó összetétel OK: `SP_override`, `TÉ_büntetés_csökkentés`, `HM_TÉ`.
 - **Proper entitás-nevek KIVÉTEL** (jogosan Nagy-kezdőbetűsek, mint a fegyver-/faj-nevek): a `név`/`kat`/`alapnév` értékek, és a `prefix:Név` referenciák név-része, ahol még név szerinti a hivatkozás (fortély/képzettség 2026-10-17 óta id). A `szituaciok.yaml` `kapcsolódik` elemei `képzettség:<id>[/<elem>]` / `fortély:<id>`.
 - **Gépi ellenőrzés**: `data/gen/naming_lint.py` → a `generate_tables.py` build-gate-je, a `data/sources` yaml fájljaira (a fegyvergenerátor `data/sources/fegyverek/` almappáját is beleértve). Sértés → build hiba. Önállóan: `python3 data/gen/naming_lint.py`. Új kivétel kell? → a `naming_lint.py` `NAME_KEYED_FILES` / `NAME_VALUE_KEYS` listái.
+- **VÉ csökkentés / csökkenés**: `vé_csökkentés_*` = amit a támadó okoz (alap, bónusz, gombok); `vé_csökkenés_*` = amit a cél elszenved (találatnál, `session.vé_csökkenés`). Új kulcsnál ezt kövesd.
 
 ### UI konvenciók
 - CSS class (prefix: `he-`, `aktiv-`, `naplo-`, stb.) - NEM inline style

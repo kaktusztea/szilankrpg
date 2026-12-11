@@ -40,7 +40,7 @@ export function KpInfoPopup({ kp, tsz, intelligencia, emlékezet, perszint, szek
 
       <Section label="Primer bontás" colorClass="kp-info-label-primer">
         <Row name="Primer keret" value={kp.primerKeret} />
-        <Formula>összes_kp + spec_kp</Formula>
+        <Formula>összes_kp + fortély_bónusz_kp</Formula>
         <Row name="Primer költés" value={kp.primerKöltés} />
         <ResultRow name="Primer keret delta" value={kp.primerMaradt} />
       </Section>

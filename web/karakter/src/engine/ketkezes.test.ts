@@ -22,8 +22,8 @@ const karakter = {
 } as unknown as Karakter;
 
 const konstansok = {
-  kétkezes_harc_max_fegyverméret: 6,
-  kétkezes_harc_max_egy_fegyver: 3,
+  kétkezes_harc_max_össz_fegyverhossz: 6,
+  kétkezes_harc_max_fegyverhossz: 3,
   kétkezes_harc_fegyverlevonás_osztó: 2,
   kétkezes_harc_bónuszok: [{ fok: 0, harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: false, mf: 'nincs' }],
   mesterfegyver_bónuszok: [{ fok: 0, TÉ: 0, VÉ: 0, SP: 0 }],
@@ -67,7 +67,7 @@ describe('calcKétkezesHarc', () => {
 
   it('returns null when the summed weapon length exceeds the limit', () => {
     // kard 3 + tőr 1 = 4; per-fegyver oké (3≤3, 1≤3), de a sum-limit 3 alá esik → null
-    expect(calcKétkezesHarc({ ...baseInput, konstansok: { ...konstansok, kétkezes_harc_max_fegyverméret: 3 } })).toBeNull();
+    expect(calcKétkezesHarc({ ...baseInput, konstansok: { ...konstansok, kétkezes_harc_max_össz_fegyverhossz: 3 } })).toBeNull();
   });
 
   it('returns null when a single weapon exceeds the per-weapon limit (even if the sum fits)', () => {
@@ -115,14 +115,14 @@ describe('calcKétkezesHarc', () => {
 
 /**
  * Invariáns (Beszorítva, md/065_03_03): a beszorítás-bünti fegyverenként, a fegyver hossza szerint él.
- * A kétkezes harcban EGYETLEN fegyver sem lehet hosszabb `kétkezes_harc_max_egy_fegyver`-nél, a beszorítható
+ * A kétkezes harcban EGYETLEN fegyver sem lehet hosszabb `kétkezes_harc_max_fegyverhossz`-nél, a beszorítható
  * extrát viszont csak a legkisebb beszorítható fegyverhossztól (ma 5) örökli egy fegyver. Amíg a max-egy-fegyver
  * limit e hossz ALATT van, kétkezes párba beszorítható fegyver nem kerülhet → a kétkezes ágat NEM kell bekötni.
  * Ha ez az invariáns megdől (limit ≥ legkisebb beszorítható hossz), a `calcKétkezesHarc`-ba per-fegyver
  * járulék-felezést kell tenni (l. calcFegyverResults post-lépés). A teszt adat-vezérelt (nincs hardcode).
  */
 describe('Beszorítva invariáns: a kétkezes ág nem érhet el beszorítható fegyvert', () => {
-  it('kétkezes_harc_max_egy_fegyver < legkisebb beszorítható fegyverhossz', async () => {
+  it('kétkezes_harc_max_fegyverhossz < legkisebb beszorítható fegyverhossz', async () => {
     const { loadGameDataSync } = await import('../__tests__/load-gamedata');
     const data = loadGameDataSync();
     const rows = (data.fegyverek as { fegyverhossz: number; extrák?: { id: string }[] }[]);
@@ -130,14 +130,14 @@ describe('Beszorítva invariáns: a kétkezes ág nem érhet el beszorítható f
       .filter(f => (f.extrák ?? []).some(e => e.id.startsWith('beszorithato')))
       .map(f => f.fegyverhossz);
     const minBeszorítható = Math.min(...beszoríthatóHosszak);
-    const maxEgyFegyver = data.konstansok.kétkezes_harc_max_egy_fegyver as number;
+    const maxEgyFegyver = data.konstansok.kétkezes_harc_max_fegyverhossz as number;
     expect(beszoríthatóHosszak.length).toBeGreaterThan(0);
     expect(maxEgyFegyver).toBeLessThan(minBeszorítható);
   });
 });
 
 describe('kétkezesHosszMegfelel (§26.4)', () => {
-  const k = { kétkezes_harc_max_egy_fegyver: 3, kétkezes_harc_max_fegyverméret: 6 };
+  const k = { kétkezes_harc_max_fegyverhossz: 3, kétkezes_harc_max_össz_fegyverhossz: 6 };
   it('per-fegyver és össz korlát', () => {
     expect(kétkezesHosszMegfelel(3, 3, k)).toBe(true);
     expect(kétkezesHosszMegfelel(4, 1, k)).toBe(false);   // egy fegyver túl hosszú

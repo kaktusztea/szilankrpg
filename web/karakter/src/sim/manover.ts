@@ -260,7 +260,7 @@ function gépiHatások(v: Világ, m: ManőverFolyamat, def: ManoverEntry, l: Man
   const alkalmazott: string[] = [];
   let sebzés: Record<string, unknown> | undefined;
   for (const h of def.gépi_hatás ?? []) {
-    const id = h.kire === 'ki' ? m.ki : m.cél;
+    const id = h.kire === 'alkalmazó' ? m.ki : m.cél;
     switch (h.típus) {
       case 'helyzet_be':
       case 'helyzet_ki': {

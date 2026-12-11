@@ -88,9 +88,9 @@ function calcModResult(
   fCtx.set('fegyver_harcmodor_TÉ', hb?.TÉ ?? 0);
   fCtx.set('fegyver_harcmodor_VÉ', hb?.VÉ ?? 0);
   fCtx.set('fegyver_harcmodor_szint', harcmodorSzint);
-  fCtx.set('fegyver_alap_TÉ', alapTÉ);
-  fCtx.set('fegyver_alap_VÉ', alapVÉ);
-  fCtx.set('fegyver_alap_SP', alapSP);
+  fCtx.set('fegyver_mód_TÉ', alapTÉ);
+  fCtx.set('fegyver_mód_VÉ', alapVÉ);
+  fCtx.set('fegyver_mód_SP', alapSP);
   fCtx.set('fegyver_erőbónusz_limit', mód.Erőlimit);
   fCtx.set('fegyver_sebesség', mód.Sebesség ?? 6);
   fCtx.set('fegyver_mf_TÉ', mf.TÉ);

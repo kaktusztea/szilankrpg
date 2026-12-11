@@ -63,9 +63,9 @@ describe('könnyítettFázisok', () => {
 });
 
 describe('követelményTeljesül - harci_helyzet típus', () => {
-  const orvKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'ki', érték: ['orvtámadás'] };
-  const orvVagyKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'ki', érték: ['orvtámadás', 'hátulról'] };
-  const nincsKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'ki', érték: ['belharci_helyzet'], nincs: true };
+  const orvKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'alkalmazó', érték: ['orvtámadás'] };
+  const orvVagyKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'alkalmazó', érték: ['orvtámadás', 'hátulról'] };
+  const nincsKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'alkalmazó', érték: ['belharci_helyzet'], nincs: true };
   const célKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'cél', érték: ['földön_fekve'] };
   const egyébKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Orvtámadás harci helyzet' };
 

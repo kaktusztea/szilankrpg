@@ -111,7 +111,7 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
 
   // ÉP sáv
   const oszlopMéret = épValue / konstansok.sebesülés_kategóriák_száma;
-  const téLevonások = konstansok.egészség_kategória_levonás
+  const téLevonások = konstansok.sebesülés_kategória_levonás
     .map(ek => {
       const téMod = ek.módosítók.find(m => m.cél === 'TÉ' && m.mód === 'flat');
       return téMod?.érték ?? 0;

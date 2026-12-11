@@ -296,7 +296,7 @@ A Harc fül „⚔️ Manőver" gombjáról indul: előbb mód (Aktív = én haj
 - **Harcképtelen**: aktív mód nem indul (info popup); passzív módban a Megakasztás / Végrehajtás kimarad (`könnyítettFázisok`), chip: „Harcképtelen: a Megakasztás automatikus kudarc, a Végrehajtás automatikus siker (az ellenfélé) - csak az Ellenpróbát dobod".
 - **Nagy siker** (`megakasztás_túldobás`, pl. Belharcba kerülés): találó Megakasztás után a popup NEM zárul le, az E fázis jön; sárga sor: „Megakasztás talált: csak legalább 4-gyel túldobva sikeres (Nagy siker)", a célszám `+4` (aktív: párbaj-sor, passzív: Célszám). A lezárt M fejléce kudarc-ikon.
 - **Manőver Pont lépés (mindkét mód, első lépés)**: az aktív / passzív választás után azonnal, a követelmény-lépés előtt: karikás fok-választó `0`, `+1` … max (aktív 4, passzív 2, de legfeljebb a karakter maradék MP-je; `manőverMaxMP`). Választás után egysoros összegzés („Manőver Pont +N"), az első fázis-eredményig visszanyitható. Ha nincs elkölthető MP (vagy Ellenem: Meglepetés / Orvtámadás), a lépés kimarad. Levonás: amikor a manőver végigér (bármilyen eredménnyel, legalább egy lejátszott fázissal); megszakított flow (bezárt popup) esetén az MP megmarad. Erős követelmény-hiánynál / immunis fegyvernél (nincs lejátszott fázis) sem vonódik le.
-- **Gépi hatás gomb (sikeres manőver)**: ha a manőver `gépi_hatás`-a a saját oldalon (aktív: `kire: ki`, passzív: `kire: cél`) harci helyzetet tesz fel / vesz le, a végeredmény-sáv alján gomb: „Harci helyzet: + Belharci helyzet" → egy kattintással a session `aktív_helyzetek`-be írja (`gépiHelyzetVáltozás`), utána „Harci helyzet beállítva" (letiltva). A többi gépi hatás (seb, támadás-vesztés, halál) csak a sim-ben automatikus; az appban a `hatás` szöveg írja le.
+- **Gépi hatás gomb (sikeres manőver)**: ha a manőver `gépi_hatás`-a a saját oldalon (aktív: `kire: alkalmazó`, passzív: `kire: cél`) harci helyzetet tesz fel / vesz le, a végeredmény-sáv alján gomb: „Harci helyzet: + Belharci helyzet" → egy kattintással a session `aktív_helyzetek`-be írja (`gépiHelyzetVáltozás`), utána „Harci helyzet beállítva" (letiltva). A többi gépi hatás (seb, támadás-vesztés, halál) csak a sim-ben automatikus; az appban a `hatás` szöveg írja le.
 - **Ellenem (passzív, ritka eset)**: kis „Ellenem" kapszula a fejléc alatt (csak amíg az első fázis-eredmény / dobás előtt állítható, vagy ha be van állítva) → al-popup: Alap / Meglepetés / Orvtámadás. Meglepetés → nincs Megakasztás, Orvtámadás → csak Ellenpróba, mindkettőnél nincs ellen-MP (md/066_03).
 - **Header**: `Manőver név (fázisbetűk)` - pl. „Lánccsapda (V E)". A fázisokat a `parseFázisok` tiszta betűiből (M/V/E) képezi, szóközzel. Jobb oldalt Aktív/Passzív címke.
 - **Fejléc-chip (fázis-tudatos VÉ/TÉ)**: a cím melletti chip pótolja a popup által eltakart HarcHeader VÉ/TÉ-dobozt. Passzív módban mindig `VÉ: x`. Aktív módban a jelenleg aktív fázistól függ: Megakasztás (M) fázisban `VÉ` (az ellenfél támad a VÉ-d ellen), V/E fázisban `TÉ: <nyers> (+<Végrehajtás-bónusz>)` bontva (a `(+N)` halvány/kisebb, hogy a Végrehajtás-fázis `aktívTÉ + N` chip-értéke ne tűnjön ellentmondásosnak; `N = 0`-nál nincs `(+0)`). Nincs aktív fázis (vég / követelmény-lépés) esetén a manőver Megakasztás-tartalma dönt. Logika: `fejlécChip` (`manover-dobas-calc.ts`).
@@ -760,7 +760,7 @@ Fullscreen overlay, a Tulajdonságok fejléc Becenév-kapszulájának Előtört�
 - Jobb: `Primer keret: Y` - zöld háttér (normál), piros ha Y < 0 (primer túllépés)
 - Primer keret = primer_limit - primer_költés
 - Primer költés = primer képzettségek KP + primer fortélyok KP + kp_hm + kp_cm
-- Primer limit = összes_kp + spec_kp
+- Primer limit = összes_kp + fortély_bónusz_kp
 - Dinamikusan frissül minden módosításnál
 - Játék módban eltűnik
 - **Kattintható** (cursor: pointer): klikk → KP info popup (`PopupOverlay`)
@@ -1062,7 +1062,7 @@ Egyetlen görgethető nézetben, felülről lefelé. A szekciók összecsukható
   - AUTO sorok: a felvett fegyverek + pajzs + páncél (read-only név). A méret-chip picker 2 opciós: `nincs` ↔ a tárgy FIX értéke. „nincs" → fegyvernél `FegyverPeldany.felszerelésben=false`, pajzs/páncélnál `felszerelés.kizárt_auto`. A nem-számító sor halvány (`.felsz-row-off`).
   - Kézi sorok: szabad `név` input + méret-chip picker 4 opciós (`nincs`=törlés, `kicsi/közepes/nagy`). Tárolás: `felszerelés.tárgyak[]`.
   - Mindig 1 üres sor alul; a `név`-be írva új tárgy jön létre (default közepes) → új üres sor nyílik.
-- Pont: kicsi:0, közepes:1, nagy:2; fegyver `max(hossz_pont, súly_pont)` (VAGY-VAGY); páncél csak ≥ `páncél_fedés_min` lefedettségnél. Konstans: `konstansok.yaml` `felszerelés`.
+- Pont: kicsi:0, közepes:1, nagy:2; fegyver `max(hossz_pont, súly_pont)` (VAGY-VAGY); páncél csak ≥ `páncél_lefedettség_min` lefedettségnél. Konstans: `konstansok.yaml` `felszerelés`.
 - Picker: `OverlayPortal` (createPortal, Escape zár, backdrop zár), kiválasztás = bezárás.
 
 ### 0b. Akadály (accordion, alapból csukva) - a Felszerelés alatt
@@ -1244,7 +1244,7 @@ Deklaratív számítási szabályok dependency graph-ban:
 | kp_hm | képlet | (HM_TÉ + HM_VÉ) x kp.hm |
 | kp_cm | képlet | CM x kp.cm |
 | elköltött_kp | képlet | kp_képzettségek + kp_fortélyok + kp_hm + kp_cm + kiemelt_kp |
-| maradék_kp | képlet | összes_kp + spec_kp + összes_szekunder_kp - elköltött_kp |
+| maradék_kp | képlet | összes_kp + fortély_bónusz_kp + összes_szekunder_kp - elköltött_kp |
 | sfé_fizikai | képlet | struktúra + alapanyag + idea - rongálódás |
 | sfé_energia | képlet | struktúra + alapanyag + idea - rongálódás |
 | páncél_MGT | képlet | max(0, struktúra_mgt + alapanyag_mgt + csatolt_mgt + méret_mgt - erő) |
@@ -1256,12 +1256,12 @@ Deklaratív számítási szabályok dependency graph-ban:
 | fegyver_SP | képlet | fegyver + min(erő, limit) + MF + fortély |
 | fegyver_harckeret | képlet | max(0, harcmodor + gyor - MGT + fortély) |
 | fegyver_támadások | képlet | 1 + floor(harckeret / sebesség) |
-| spec_kp | sum | KP bónusz fortélyok (negatív kp_perfok, Tartós sérültség is) |
+| fortély_bónusz_kp | sum | KP bónusz fortélyok (negatív kp_perfok, Tartós sérültség is) |
 | kiemelt_kp | sum | ingyenes keret feletti kiemelt fortélyok KP-ja |
 | kp_primer_képzettségek | sum_lookup | primer képzettség szintek → KP tábla |
 | kp_primer_fortélyok | sum | primer fortélyok fok x kp_perfok |
 | primer_költés | képlet | kp_primer_képzettségek + kp_primer_fortélyok + kp_hm + kp_cm |
-| primer_keret | képlet | összes_kp + spec_kp - primer_költés |
+| primer_maradék | képlet | összes_kp + fortély_bónusz_kp - primer_költés |
 | páncél_struktúra_mgt | lookup | struktúrák tábla → mgt |
 | páncél_struktúra_sfé_* | lookup | struktúrák tábla → sfé_fizikai/energia |
 | páncél_merev, páncél_fém | lookup | struktúrák tábla → merev/fém flag |

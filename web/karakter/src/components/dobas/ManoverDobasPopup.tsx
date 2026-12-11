@@ -169,11 +169,11 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
   }, [végeredmény, vanLejátszottFázis, költöttMP, setSession]);
 
   // Successful manőver: the own side's harci helyzet changes of `gépi_hatás` (aktív = applier, passzív = target) by a button.
-  const sajátHelyzet = gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], mód === 'aktív' ? 'ki' : 'cél', session.aktív_helyzetek);
+  const sajátHelyzet = gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], mód === 'aktív' ? 'alkalmazó' : 'cél', session.aktív_helyzetek);
   const [helyzetAlkalmazva, setHelyzetAlkalmazva] = useState(false);
   const helyzetGomb = (végeredmény === 'sikeres' && sajátHelyzet.változás.length > 0) || helyzetAlkalmazva ? (
     <button type="button" className="manover-ve-csokk-btn" disabled={helyzetAlkalmazva}
-      onClick={() => { setSession(prev => ({ ...prev, aktív_helyzetek: gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], mód === 'aktív' ? 'ki' : 'cél', prev.aktív_helyzetek).helyzetek })); setHelyzetAlkalmazva(true); }}>
+      onClick={() => { setSession(prev => ({ ...prev, aktív_helyzetek: gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], mód === 'aktív' ? 'alkalmazó' : 'cél', prev.aktív_helyzetek).helyzetek })); setHelyzetAlkalmazva(true); }}>
       {helyzetAlkalmazva ? 'Harci helyzet beállítva' : `Harci helyzet: ${sajátHelyzet.változás.join(', ')}`}
     </button>
   ) : undefined;

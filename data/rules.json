@@ -122,10 +122,10 @@
     },
     {
       "id": "maradék_kp",
-      "formula": "összes_kp + spec_kp + összes_szekunder_kp - elköltött_kp",
+      "formula": "összes_kp + fortély_bónusz_kp + összes_szekunder_kp - elköltött_kp",
       "inputs": [
         "összes_kp",
-        "spec_kp",
+        "fortély_bónusz_kp",
         "összes_szekunder_kp",
         "elköltött_kp"
       ]
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "id": "spec_kp",
+      "id": "fortély_bónusz_kp",
       "formula": "sum(kp_bónusz_fortélyok, bónusz_kp)",
       "inputs": [
         "kp_bónusz_fortélyok"
@@ -202,11 +202,11 @@
       ]
     },
     {
-      "id": "primer_keret",
-      "formula": "összes_kp + spec_kp - primer_költés",
+      "id": "primer_maradék",
+      "formula": "összes_kp + fortély_bónusz_kp - primer_költés",
       "inputs": [
         "összes_kp",
-        "spec_kp",
+        "fortély_bónusz_kp",
         "primer_költés"
       ]
     },
@@ -447,7 +447,7 @@
     },
     {
       "id": "fegyver_TÉ",
-      "formula": "konstansok.harcérték_alap.TÉ + tulajdonságok.erő + tulajdonságok.ügyesség + tulajdonságok.gyorsaság + HM_TÉ + fegyver_harcmodor_TÉ + fegyver_alap_TÉ + fegyver_mf_TÉ + fegyver_fortély_TÉ - merevvért_TÉ_büntetés",
+      "formula": "konstansok.harcérték_alap.TÉ + tulajdonságok.erő + tulajdonságok.ügyesség + tulajdonságok.gyorsaság + HM_TÉ + fegyver_harcmodor_TÉ + fegyver_mód_TÉ + fegyver_mf_TÉ + fegyver_fortély_TÉ - merevvért_TÉ_büntetés",
       "inputs": [
         "konstansok.harcérték_alap.TÉ",
         "tulajdonságok.erő",
@@ -455,7 +455,7 @@
         "tulajdonságok.gyorsaság",
         "HM_TÉ",
         "fegyver_harcmodor_TÉ",
-        "fegyver_alap_TÉ",
+        "fegyver_mód_TÉ",
         "fegyver_mf_TÉ",
         "fegyver_fortély_TÉ",
         "merevvért_TÉ_büntetés"
@@ -463,23 +463,23 @@
     },
     {
       "id": "fegyver_VÉ",
-      "formula": "konstansok.harcérték_alap.VÉ + tulajdonságok.gyorsaság + tulajdonságok.ügyesség + HM_VÉ + fegyver_harcmodor_VÉ + fegyver_alap_VÉ + fegyver_mf_VÉ + fegyver_fortély_VÉ",
+      "formula": "konstansok.harcérték_alap.VÉ + tulajdonságok.gyorsaság + tulajdonságok.ügyesség + HM_VÉ + fegyver_harcmodor_VÉ + fegyver_mód_VÉ + fegyver_mf_VÉ + fegyver_fortély_VÉ",
       "inputs": [
         "konstansok.harcérték_alap.VÉ",
         "tulajdonságok.gyorsaság",
         "tulajdonságok.ügyesség",
         "HM_VÉ",
         "fegyver_harcmodor_VÉ",
-        "fegyver_alap_VÉ",
+        "fegyver_mód_VÉ",
         "fegyver_mf_VÉ",
         "fegyver_fortély_VÉ"
       ]
     },
     {
       "id": "fegyver_SP",
-      "formula": "fegyver_alap_SP + floor(min(tulajdonságok.erő, fegyver_erőbónusz_limit) * (1 + fegyver_fortély_SP_erőbónusz_arány)) + fegyver_mf_SP + fegyver_fortély_SP",
+      "formula": "fegyver_mód_SP + floor(min(tulajdonságok.erő, fegyver_erőbónusz_limit) * (1 + fegyver_fortély_SP_erőbónusz_arány)) + fegyver_mf_SP + fegyver_fortély_SP",
       "inputs": [
-        "fegyver_alap_SP",
+        "fegyver_mód_SP",
         "tulajdonságok.erő",
         "fegyver_erőbónusz_limit",
         "fegyver_fortély_SP_erőbónusz_arány",
