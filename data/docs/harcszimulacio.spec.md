@@ -798,7 +798,7 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 | **Védő** 📶 | fok n: VÉ +n, TÉ −2n | Meglepetés/Orvtámadás helyzetben ❌ | ✅ Érintő, 1 tám |
 | **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál. **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P` (a Fárasztó taktika bónuszuk megmarad) - lásd §13.9 az értelmezésről. Ha nem tud hátrálni, a KM `VÉ+3`-ig csökkentheti | ❌ minden más |
 | **Visszafogott** | TÉ −10 | `Hátrány-2` a Sebzésdobásra | ✅ Kezdeményező, Kiváró, 1 tám, Tettetés |
-| **Tettetés** | - | Informatív. `Harcmodor + Ügyesség` próba `15` ellen | ✅ Kiváró, Visszafogott |
+| **Tettetés** | - | Informatív. Találatnál dönthet úgy, hogy nem sebez, csak VÉ csökkentést okoz | ✅ Kiváró, Visszafogott |
 | **(Lég)Lovas roham** | TÉ +6, SP +10 | 1 oda-vissza csapás. **VÉ büntetés NINCS.** `Lovaglás` próba `12`. Csak lovas/léglovas helyzetben | ❌ minden más |
 | **(Lég)Lovas támadás galoppból** | TÉ +3, SP +5 | 1 oda-vissza csapás. VÉ büntetés NINCS. `Lovaglás` próba `9`. Csak lovas/léglovas helyzetben | ❌ minden más |
 

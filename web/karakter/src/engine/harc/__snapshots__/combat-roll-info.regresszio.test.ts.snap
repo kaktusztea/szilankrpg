@@ -990,6 +990,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "taktika Tettetés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [
+        {
+          "forrás": "Tettetés",
+          "szöveg": "Képzetlenebbnek tetteted magad. Találatnál dönthetsz úgy, hogy nem sebzel, csak VÉ csökkentést okozol.",
+        },
+      ],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "taktika Támadás erőből 1": {
     "c": {
       "céHatások": [],
@@ -2143,6 +2162,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
           "érték": 5,
         },
       ],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
+  "taktika Tettetés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [
+        {
+          "forrás": "Tettetés",
+          "szöveg": "Képzetlenebbnek tetteted magad. Találatnál dönthetsz úgy, hogy nem sebzel, csak VÉ csökkentést okozol.",
+        },
+      ],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
       "téHatások": [],
       "téMegjegyzések": [],
     },
@@ -3304,6 +3342,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "taktika Tettetés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [
+        {
+          "forrás": "Tettetés",
+          "szöveg": "Képzetlenebbnek tetteted magad. Találatnál dönthetsz úgy, hogy nem sebzel, csak VÉ csökkentést okozol.",
+        },
+      ],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "taktika Támadás erőből 1": {
     "c": {
       "céHatások": [],
@@ -4374,6 +4431,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "taktika Tettetés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [
+        {
+          "forrás": "Tettetés",
+          "szöveg": "Képzetlenebbnek tetteted magad. Találatnál dönthetsz úgy, hogy nem sebzel, csak VÉ csökkentést okozol.",
+        },
+      ],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "taktika Támadás erőből 1": {
     "c": {
       "céHatások": [],
@@ -5407,6 +5483,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
           "érték": 5,
         },
       ],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
+  "taktika Tettetés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [
+        {
+          "forrás": "Tettetés",
+          "szöveg": "Képzetlenebbnek tetteted magad. Találatnál dönthetsz úgy, hogy nem sebzel, csak VÉ csökkentést okozol.",
+        },
+      ],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
       "téHatások": [],
       "téMegjegyzések": [],
     },
