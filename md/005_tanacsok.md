@@ -6,6 +6,16 @@ Nyilván minden mesélő és parti más, de pár jótanács segíthet, hogy a `S
 
 ---
 
+## Időnyomás és követése
+
+Itt a **narratív utat** javasoljuk. Gyakran előfordul, hogy akció közben limitált idő áll rendelkezésre egy cselekménysorozat elvégzésére. Ilyenkor ne bajlódjunk másodpercekkel, percekkel. A KM rajzoljon fel inkább `X` darab szegmenst, amelyek egy óralapot osztanak fel. Minden jelentősebb cselekmény elhasznál ezekből egy darabot.
+
+Egy időszelet lehet `1` harci kör, de akár `3` is, vagy egy rövidebb üldözéses jelenet, esetleg párbeszéd - NEM fix időmennyiséget jelölnek, hanem narratív jeleneteket. Amint a szegmensek elfogytak, az idő is letelt, a játékosok kifutottak az időből. A hátralevő szegmensek számát a játékosok is ismerjék - így az izgalom végig ott lebeg majd a fejük felett.
+
+<br />
+
+---
+
 ### "Nem svédasztal"
 
 Ismerős szituáció, mikor egy akadállyal szembesülve a játékos az alábbiakat mondja:
