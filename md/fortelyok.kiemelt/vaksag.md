@@ -6,9 +6,9 @@ Vak karakter indítása esetén a karakter **látás** érzékére permanens [É
 +18 KP bónusz Vakságért
 ```
 
-🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `12 KP` bónuszt!
+🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `KP` bónuszt!
 
-🔆 Csak `1.` tapasztalati szinten vehető fel
+🔆 Csak `3.` tapasztalati szinten (karakteralkotáskor) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 
@@ -16,6 +16,6 @@ Vak karakter indítása esetén a karakter **látás** érzékére permanens [É
 
 ### Vakság magasabb tapasztalati szinten
 
-**Fontos**: ha a karakter később (nem `1.szinten`, karakteralkotáskor) vakul meg, akkor természetesen NEM jár a `KP` bónusz.
+**Fontos**: ha a karakter később (nem `3.szinten`, karakteralkotáskor) vakul meg, akkor természetesen NEM jár a `KP` bónusz.
 
 ---

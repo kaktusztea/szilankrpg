@@ -17,13 +17,13 @@ Tartós sérültségért
 
 🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `KP`-kat!
 
-🔆 Csak `1.` tapasztalati szinten vehető fel
+🔆 Csak `3.` tapasztalati szinten (karakteralkotáskor) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 
 ### Sérülés magasabb tapasztalati szinten
 
-**Fontos**: ha a karakter később, tehát **nem** `1.szinten`, karakteralkotáskor sérül le tartósan, akkor természetesen NEM jár a fenti `KP` bónusz.
+**Fontos**: ha a karakter később, tehát **nem** `3.szinten`, karakteralkotáskor sérül le tartósan, akkor természetesen NEM jár a fenti `KP` bónusz.
 
 ### Későbbi gyógyulás
 

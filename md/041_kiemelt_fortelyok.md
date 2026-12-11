@@ -2,7 +2,7 @@
 
 <!-- tag: kiemelt_fortely -->
 
-A Kiemelt Fortélyok alá három, egyedi ismeret tartozik, amelyek nem sorolhatóak be más fortélyok közé. Mindegyik többször felvehető. Egyedi szabályaikat lásd a leírásukban.
+A Kiemelt Fortélyok alá `10`, egyedi ismeret tartozik, amelyek nem sorolhatóak be más fortélyok közé. Mindegyik többször felvehető. Egyedi szabályaikat lásd a leírásukban.
 
 #### [Nyelvismeret](fortelyok.kiemelt/nyelvismeret.md) 🔁
 
