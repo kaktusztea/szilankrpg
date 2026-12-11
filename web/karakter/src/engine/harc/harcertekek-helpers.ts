@@ -14,7 +14,7 @@ export function calcMaxHM(data: GameData, k: Karakter): number {
     data.fortelySummaries.filter(d => d.csoport === 'harci').map(d => d.id)
   );
   const harciFokok = k.fortélyok
-    .filter(f => harciFortelyNevek.has(f.id) && f.id !== 'mesterfegyver')
+    .filter(f => harciFortelyNevek.has(f.id))
     .reduce((s, f) => s + f.fok, 0);
   const harcmodorÖsszeg = calcHarcmodorÖsszeg(k, harcmodorok);
   const alakzatharcSzint = képzettségSzint(k.képzettségek, 'alakzatharc');

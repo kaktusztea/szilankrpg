@@ -4,7 +4,6 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
 {
   "kp": {
     "elköltöttKp": 1512,
-    "kiemeltKp": 0,
     "kpCm": 6,
     "kpFortélyok": 996,
     "kpHm": 168,
@@ -215,7 +214,6 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
 {
   "kp": {
     "elköltöttKp": 2004,
-    "kiemeltKp": 0,
     "kpCm": 6,
     "kpFortélyok": 1488,
     "kpHm": 168,
@@ -847,13 +845,12 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
     "ép": 40,
   },
   "kp": {
-    "elköltöttKp": 714,
-    "kiemeltKp": 6,
+    "elköltöttKp": 708,
     "kpCm": 6,
     "kpFortélyok": 192,
     "kpHm": 168,
     "kpKépzettségek": 342,
-    "maradékKp": 2,
+    "maradékKp": 8,
     "primerKeret": 516,
     "primerKöltés": 516,
     "primerMaradt": 0,
@@ -1226,7 +1223,6 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
   },
   "kp": {
     "elköltöttKp": 825,
-    "kiemeltKp": 0,
     "kpCm": 30,
     "kpFortélyok": 156,
     "kpHm": 12,

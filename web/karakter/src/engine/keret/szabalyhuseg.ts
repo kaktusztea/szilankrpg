@@ -8,6 +8,12 @@ import { képzettségLimitek } from './kepzettseg-limit';
 import { checkKövetelmények } from './fortely-kovetelmeny';
 import { EGYEDI_FORTÉLY_ID, fortélyNév } from '../azonosito';
 import { fortélyDef } from '../lookup';
+import type { FortelySummary } from '../data-loader';
+
+/** Szintenként ingyenes fortély (ingyenes_perszint): az eddig járó ingyenes darabszám TSz-ig (1. TSz-től minden n.). */
+export function ingyenesFortélyDb(def: Pick<FortelySummary, 'ingyenes_perszint'>, tsz: number): number {
+  return def.ingyenes_perszint > 0 ? Math.floor((tsz + 1) / def.ingyenes_perszint) : 0;
+}
 
 /**
  * Character creation limits (the editor's red warnings in one place): KP / primer keret, tulajdonság pont, tulajdonság
@@ -61,6 +67,12 @@ export function keretHibák(data: GameData, k: Karakter): KeretHiba[] {
   if (k.HM_TÉ + k.HM_VÉ > maxHM) hibák.push({ keret: 'HM', érték: k.HM_TÉ + k.HM_VÉ, határ: maxHM });
   const aszim = calcMaxAszimmetria(data, k.tsz);
   if (Math.abs(k.HM_TÉ - k.HM_VÉ) > aszim) hibák.push({ keret: 'HM aszimmetria', érték: Math.abs(k.HM_TÉ - k.HM_VÉ), határ: aszim });
+  // Kultúrkör / Helyismeret: over the free quota only kiérdemelt (KM-given), not bought with KP.
+  for (const d of data.fortelySummaries.filter(x => x.ingyenes_perszint > 0)) {
+    const db = k.fortélyok.filter(f => f.id === d.id && !f.kiérdemelt).length;
+    const keret = ingyenesFortélyDb(d, k.tsz);
+    if (db > keret) hibák.push({ keret: `${d.név} ingyenes keret`, érték: db, határ: keret });
+  }
   const fajFortélyok = data.fajFortélyok[k.hátterek?.faj ?? ''] ?? {};
   for (const f of k.fortélyok) {
     const def = f.id === EGYEDI_FORTÉLY_ID ? undefined : fortélyDef(data, f.id);

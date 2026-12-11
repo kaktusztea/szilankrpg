@@ -383,7 +383,8 @@
     {
       "id": "kultúrkör",
       "elem": "pier",
-      "fok": 1
+      "fok": 1,
+      "kiérdemelt": true
     },
     {
       "id": "lövés_reflexből_fejlesztése",

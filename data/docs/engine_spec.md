@@ -127,20 +127,20 @@ output: összes_szekunder_kp
 ```
 input:  karakter.képzettségek[].szint, karakter.fortélyok[].fok, karakter.HM_TÉ, karakter.HM_VÉ, karakter.CM
 source: tables/kepzettseg_kp.json, schemas/kepzettseg.yaml (primer flag),
-        konstansok.yaml → kp.fortélyfok, kp.hm, kp.cm
+        fortelyok.json → kp_perfok, konstansok.yaml → kp.hm, kp.cm
 
 formula:
   kp_képzettségek = SUM( lookup(képzettség.szint → kepzettseg_kp.json) )
-  kp_fortélyok    = SUM( fortély.fok ) x kp.fortélyfok
+  kp_fortélyok    = SUM( fortély.fok x kp_perfok(fortély) )
                     // kivéve: kiérdemelt fortélyok (kiérdemelt=true → 0 KP, nem számít primer költésbe sem)
-                    // kivéve: szabad fortélyok ingyenes kerete (első TSz db → 0 KP)
-                    // kivéve: ingyenes_perszint > 0 fortélyok (Kultúrkör, Helyismeret → 0 KP)
-                    //         kiérdemelt NEM foglalja az ingyenes keretet
+                    // kivéve: szabad fortélyok ingyenes kerete (első TSz db → 0 KP; az egyedi fortély is szabad)
+                    // kivéve: ingyenes_perszint > 0 fortélyok (Kultúrkör, Helyismeret → 0 KP, kp_perfok: 0)
+                    //         KP-ért NEM vehetők: a kvóta (floor((TSz+1) / ingyenes_perszint)) feletti
+                    //         nem-kiérdemelt példány szabályhűség-hiba (keretHibák); kiérdemelt NEM foglalja a kvótát
                     // szabad fortélyok keret feletti KP: szekunder KP-ból fizetendő (nem primer)
   kp_hm           = (HM_TÉ + HM_VÉ) x kp.hm
   kp_cm           = CM x kp.cm
-  kiemelt_kp      = SUM( ingyenes keret FELETTI kiemelt fortélyok fizetős KP-ja )   // impl: §41
-  elköltött_kp    = kp_képzettségek + kp_fortélyok + kp_hm + kp_cm + kiemelt_kp
+  elköltött_kp    = kp_képzettségek + kp_fortélyok + kp_hm + kp_cm
 
   maradék_kp = (összes_kp + fortély_bónusz_kp + összes_szekunder_kp) - elköltött_kp
 
@@ -148,7 +148,7 @@ output: elköltött_kp, maradék_kp
 validate:
   primer_limit = összes_kp + fortély_bónusz_kp                         // primer célra CSAK ebből költhető
   primer_költés = SUM( primer képzettségek KP-ja )
-                + SUM( primer fortélyok fok x kp.fortélyfok )
+                + SUM( primer fortélyok fok x kp_perfok )
                 + kp_hm + kp_cm
   maradék_kp ≥ 0
   primer_költés ≤ primer_limit                               // primer költés nem lépi túl
@@ -169,7 +169,8 @@ source: fortelyok.json (fortély kp_perfok mező)
 formula:
   // TELJESEN ADATVEZÉRELT: a KP-t ADÓ fortélyok azok, amelyeknek kp_perfok < 0 (negatív).
   // A bónusz nagysága magából a fortély-adatból jön, NEM hardcode névlistából és NEM külön konstansból.
-  kp_bónusz_fortélyok = [ f IN karakter.fortélyok WHERE kp_perfok(f.név) < 0 ]
+  kp_bónusz_fortélyok = [ f IN karakter.fortélyok WHERE kp_perfok(f.név) < 0 AND NOT f.kiérdemelt ]
+  // kiérdemelt = később (nem karakteralkotáskor) kapott: az md szerint NEM jár érte KP bónusz
   fortély_bónusz_kp = SUM( f.fok x ABS(kp_perfok(f.név)) )  FOR f IN kp_bónusz_fortélyok
 
 output: fortély_bónusz_kp (primer célra is fordítható, hozzáadódik az összes_kp-hoz)
@@ -182,7 +183,7 @@ note: Negatív kp_perfok-ú (KP-adó) kiemelt fortélyok: Analfabéta (-6), Sük
         - a konstansok.kp_bónusz blokk (redundáns volt a fortély |kp_perfok|-kal);
         - a karakter.fortélyok_speciális mező (a tartós_sérülés_fok-ra sosem volt UI-setter,
           a Tartós sérültség KP-ja mindig a fortélyok[] ágon jött).
-impl: reactive.ts → buildArrayContext 'kp_bónusz_fortélyok' (perFok < 0 szűrés),
+impl: reactive.ts → buildArrayContext 'kp_bónusz_fortélyok' (perFok < 0, nem kiérdemelt),
       rules.json → fortély_bónusz_kp = sum(kp_bónusz_fortélyok, bónusz_kp).
 ```
 
@@ -1099,7 +1100,7 @@ input:  karakter.HM_TÉ, karakter.HM_VÉ, karakter.CM, karakter.tsz,
 source: konstansok.yaml → arányok
 
 formula:
-  max_HM = SUM(harci_fortély_fokok, Mesterfegyver nélkül) + SUM(5_közelharci_harcmodor_szint + alakzatharc_szint)
+  max_HM = SUM(harci_fortély_fokok) + SUM(5_közelharci_harcmodor_szint + alakzatharc_szint)
   max_CM = tsz x arányok.max_cm_perszint
 
   // HM elosztás: 1 HM → VAGY 1 TÉ, VAGY 1 VÉ (nem mindkettő!)
@@ -1111,12 +1112,12 @@ formula:
 output: max_HM, max_CM, max_HM_aszimmetria
 
 reactive rules.json:
-  max_HM: sum_where(harci_fortélyok, fok, is_mesterfegyver, 0) + harcmodor_összeg + alakzatharc_szint
+  max_HM: sum(harci_fortélyok, fok) + harcmodor_összeg + alakzatharc_szint
   max_HM_aszimmetria: floor(tsz / konstansok.hm_aszimmetria_osztó)   → TS: engine/harc/harcertekek-helpers.ts calcMaxAszimmetria
   max_CM: tsz * konstansok.arányok.max_cm_perszint
 
-note: A Mesterfegyver fortély fokai NEM számítanak a max_HM-be.
-      A harci_fortélyok ArrayContext-ben {fok, is_mesterfegyver} record-ok vannak.
+note: Minden harci fortély foka számít (a Mesterfegyver és a távolsági harci fortélyok is, md/062_04).
+      A harci_fortélyok ArrayContext-ben {fok} record-ok vannak.
       alakzatharc_szint: a KP/HM számításban (engine/keret/kp-calc.ts) a valós szint; a per-fegyver
       kalkulációban (fegyver-calc.ts) 0 - ott a max_HM nem kell.
       HM szerkesztés: Harcértékek fülön (enforce: HM_TÉ+HM_VÉ ≤ max_HM).
@@ -4078,11 +4079,10 @@ Automatikusan bejárja:
 | Tömb neve | Tartalom | Felhasználás |
 |-----------|----------|-------------|
 | `képzettségek` | `[{szint}]` | `kp_képzettségek` sum_lookup |
-| `fortélyok` | `[{fok}]` - KP-t költő, nem kiérdemelt, nem ingyenes | `kp_fortélyok` sum |
-| `kp_bónusz_fortélyok` | `[{bónusz_kp}]` - negatív kp_perfok-úak | `fortély_bónusz_kp` sum |
+| `fortélyok` | `[{kp}]` - fok×kp_perfok; KP-t költő, nem kiérdemelt, nem ingyenes | `kp_fortélyok` sum |
+| `kp_bónusz_fortélyok` | `[{bónusz_kp}]` - negatív kp_perfok-úak, nem kiérdemelt | `fortély_bónusz_kp` sum |
 | `kp_tábla` | `[{szint, kp}]` | sum_lookup tábla |
-| `harci_fortélyok` | `[{fok, is_mesterfegyver}]` | `max_HM` sum_where |
-| `kiemelt_fortélyok` | `[{fizetős_kp}]` - ingyenes keret feletti | `kiemelt_kp` sum |
+| `harci_fortélyok` | `[{fok}]` | `max_HM` sum |
 | `primer_képzettségek` | `[{szint}]` - primer flag-gel | `kp_primer_képzettségek` sum_lookup |
 | `primer_fortélyok` | `[{kp}]` - fok×kp_perfok | `kp_primer_fortélyok` sum |
 | `struktúrák` | `[{név, mgt, sfé_fizikai, sfé_energia, merev, fém}]` | páncél lookup |
@@ -4106,7 +4106,7 @@ Támogatott operátorok és függvények:
 | `if()` | `if(cond, then, else)` | `if(páncél_merev, MGT, 0)` |
 | `sum()` | `sum(tömb, mező)` | `sum(fortélyok, fok)` |
 | `sum_lookup()` | `sum_lookup(tömb, mező, tábla, kulcs, érték)` | `sum_lookup(képzettségek, szint, kp_tábla, szint, kp)` |
-| `sum_where()` | `sum_where(tömb, összegMező, szűrőMező, szűrőÉrték)` | `sum_where(harci_fortélyok, fok, is_mesterfegyver, 0)` |
+| `sum_where()` | `sum_where(tömb, összegMező, szűrőMező, szűrőÉrték)` | `sum_where(harci_fortélyok, fok, X, 0)` (jelenleg nincs rules.json-használója) |
 | `count()` | `count(tömb)` | `count(képzettségek)` |
 | `lookup()` | `lookup(tömb, kulcsMező, kulcsÉrték, értékMező)` | `lookup(struktúrák, név, páncél_alap, mgt)` |
 
@@ -4153,19 +4153,18 @@ note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc
 | manőver_alap | képlet | HM_TÉ, HM_VÉ |
 | manőver_pont | képlet | harcmodor_összeg, tsz |
 | max_CM | képlet | tsz |
-| max_HM | sum_where | harci_fortélyok, harcmodor_összeg, alakzatharc |
+| max_HM | sum | harci_fortélyok, harcmodor_összeg, alakzatharc |
 | max_HM_aszimmetria | képlet | tsz, konstansok.hm_aszimmetria_osztó |
 | kp_képzettségek | sum_lookup | képzettségek, kp_tábla |
-| kp_fortélyok | sum | fortélyok fok |
+| kp_fortélyok | sum | fortélyok kp (fok×kp_perfok) |
 | kp_hm | képlet | HM_TÉ, HM_VÉ |
 | kp_cm | képlet | CM |
 | fortély_bónusz_kp | sum | kp_bónusz_fortélyok (negatív kp_perfok, Tartós sérültség is) |
-| kiemelt_kp | sum | kiemelt_fortélyok |
 | kp_primer_képzettségek | sum_lookup | primer_képzettségek, kp_tábla |
 | kp_primer_fortélyok | sum | primer_fortélyok |
 | primer_költés | képlet | primer_kp + hm + cm |
 | primer_maradék | képlet | összes_kp + fortély_bónusz_kp - primer_költés |
-| elköltött_kp | képlet | kp_képzettségek + fortélyok + hm + cm + kiemelt |
+| elköltött_kp | képlet | kp_képzettségek + fortélyok + hm + cm |
 | maradék_kp | képlet | összes - elköltött |
 | sfé_fizikai | képlet | struktúra + alapanyag + idea - rongálódás |
 | sfé_energia | képlet | struktúra + alapanyag + idea - rongálódás |

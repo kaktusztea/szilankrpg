@@ -22,7 +22,7 @@ export function PrimerKpBox({ data, karakter, képzettségek }: Props) {
     <div className="debug-box primer-kp-box">
       <strong className="debug-box-title">Primer KP bontás</strong>
       <KpRow label="HM + CM" value={kpData.kp_hm_cm} pct={pct(kpData.kp_hm_cm)} />
-      <KpRow label="Harcmodor képzettségek" value={kpData.kp_harcmodor} pct={pct(kpData.kp_harcmodor)} />
+      <KpRow label="Harci képzettségek" value={kpData.kp_harcmodor} pct={pct(kpData.kp_harcmodor)} />
       <DetailList items={kpData.harcmodorDetails} type="kep" />
       <KpRow label="Misztikus képzettségek" value={kpData.kp_misztikus} pct={pct(kpData.kp_misztikus)} />
       <DetailList items={kpData.misztikusDetails} type="kep" />

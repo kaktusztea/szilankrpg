@@ -765,13 +765,13 @@ Fullscreen overlay, a Tulajdonságok fejléc Becenév-kapszulájának Előtört�
 - Játék módban eltűnik
 - **Kattintható** (cursor: pointer): klikk → KP info popup (`PopupOverlay`)
   - Cím: "KP képlet bontás"
-  - Szekciók: Keret (Összes KP + formula, Szekunder KP + formula, Speciális KP, Összes keret összeg), Elköltött (Képzettségek, Fortélyok, HM, CM, Kiemelt, összeg), Eredmény (Maradt KP: zöld/piros), Primer bontás (keret, költés, delta)
+  - Szekciók: Keret (Összes KP + formula, Szekunder KP + formula, Speciális KP, Összes keret összeg), Elköltött (Képzettségek, Fortélyok, HM, CM, összeg), Eredmény (Maradt KP: zöld/piros), Primer bontás (keret, költés, delta)
   - Formula sorok: dőlt, dim szín, kis betű (11px)
   - Stílus: `.kp-info-popup` (max-width: 320px), `.kp-info-section` (border-bottom elválasztó), `.kp-info-val` (monospace, bold, jobbra igazított), `.kp-info-pos`/`.kp-info-neg` (zöld/piros)
 
 ### Primer KP bontás doboz (Tul/Képz fül alja)
 Részletes kategóriánkénti KP bontás: `.debug-box` stílus (dashed border, szürke szín, 12px betű).
-- HM + CM, Harcmodor képzettségek, Misztikus képzettségek, Primer világi képzettségek, Harci fortélyok, Misztikus fortélyok
+- HM + CM, Harci képzettségek (harcmodorok + harci csoport), Misztikus képzettségek, Primer világi képzettségek, Harci fortélyok, Misztikus fortélyok
 - Per-item részletezés behúzva (`· név (szint.sz): X KP`)
 - Összeg sor: „Össz primer: X KP" (border-top elválasztó)
 
@@ -854,10 +854,10 @@ Minden csoport "Új fortély..." gombjára nyíló overlay popup (azonos minta m
 - Dropdown disabled ha keret elfogyott
 
 ### KP logika (fortélyok)
-- `kp_perfok` yaml mező: `6` (normál), `0` (ingyenes/kiemelt), negatív (KP-t ad)
+- `kp_perfok` yaml mező: `6` (normál), `0` (ingyenes/kiemelt, pl. Kultúrkör, Helyismeret, Nyelvismeret), negatív (KP-t ad; kiérdemelt példány nem ad)
 - `ingyenes_perszint` yaml mező: `0` (nincs ingyenes), `2` (minden 2. TSz-en 1 db ingyenes, kezdve 1.TSz)
 - Ingyenes keret képlet: `floor((TSz + 1) / ingyenes_perszint)`
-- Az ingyenes keret feletti példányok `kp_perfok` KP-ba kerülnek
+- Az ingyenes keret feletti nem-kiérdemelt példány KP-ért NEM vehető: szabályhűség-hiba, a sor piros (csak kiérdemeltként, KM adja)
 - Többszörös fortélyok KP számítása a base name alapján (`"Kultúrkör - erv"` → lookup `"Kultúrkör"`)
 
 ### Viselkedés Szerkesztő módban
@@ -1237,13 +1237,13 @@ Deklaratív számítási szabályok dependency graph-ban:
 | tulajdonság_pont_keret | képlet | alap + floor(tsz/2) |
 | manőver_pont | képlet | ceil(harcmodor_összeg / tsz) x 2 |
 | max_CM | képlet | tsz x max_cm_perszint |
-| max_HM | sum_where | harci fortélyok (MF nélkül) + harcmodorok + alakzatharc |
+| max_HM | sum | harci fortélyok (MF is) + harcmodorok + alakzatharc |
 | max_HM_aszimmetria | képlet | floor(tsz / 2) |
 | kp_képzettségek | sum_lookup | képzettség szintek → KP tábla lookup → összeg |
-| kp_fortélyok | sum | fortély fokok összege x fortélyfok konstans |
+| kp_fortélyok | sum | fortély fok x kp_perfok összege |
 | kp_hm | képlet | (HM_TÉ + HM_VÉ) x kp.hm |
 | kp_cm | képlet | CM x kp.cm |
-| elköltött_kp | képlet | kp_képzettségek + kp_fortélyok + kp_hm + kp_cm + kiemelt_kp |
+| elköltött_kp | képlet | kp_képzettségek + kp_fortélyok + kp_hm + kp_cm |
 | maradék_kp | képlet | összes_kp + fortély_bónusz_kp + összes_szekunder_kp - elköltött_kp |
 | sfé_fizikai | képlet | struktúra + alapanyag + idea - rongálódás |
 | sfé_energia | képlet | struktúra + alapanyag + idea - rongálódás |
@@ -1257,7 +1257,6 @@ Deklaratív számítási szabályok dependency graph-ban:
 | fegyver_harckeret | képlet | max(0, harcmodor + gyor - MGT + fortély) |
 | fegyver_támadások | képlet | 1 + floor(harckeret / sebesség) |
 | fortély_bónusz_kp | sum | KP bónusz fortélyok (negatív kp_perfok, Tartós sérültség is) |
-| kiemelt_kp | sum | ingyenes keret feletti kiemelt fortélyok KP-ja |
 | kp_primer_képzettségek | sum_lookup | primer képzettség szintek → KP tábla |
 | kp_primer_fortélyok | sum | primer fortélyok fok x kp_perfok |
 | primer_költés | képlet | kp_primer_képzettségek + kp_primer_fortélyok + kp_hm + kp_cm |

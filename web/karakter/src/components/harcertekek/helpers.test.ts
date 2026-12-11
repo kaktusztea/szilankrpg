@@ -22,11 +22,11 @@ describe('getHarcmodorok', () => {
 });
 
 describe('calcMaxHM', () => {
-  it('sums harci fortély fokok (excl. Mesterfegyver) + harcmodor szintek + Alakzatharc', () => {
+  it('sums harci fortély fokok (incl. Mesterfegyver) + harcmodor szintek + Alakzatharc', () => {
     const k = {
       fortélyok: [
         { id: 'támadó_fokozás', fok: 3, elem: '' },
-        { id: 'mesterfegyver', fok: 2, elem: ''},  // excluded
+        { id: 'mesterfegyver', fok: 2, elem: ''},  // counts too
         { id: 'meditáció', fok: 1, elem: '' },       // not harci → excluded
       ],
       képzettségek: [
@@ -35,8 +35,8 @@ describe('calcMaxHM', () => {
         { id: 'alakzatharc', elem: '', szint: 1 },
       ],
     } as unknown as Karakter;
-    // 3 (fortély) + (4+2) harcmodor + 1 alakzatharc = 10
-    expect(calcMaxHM(data, k)).toBe(10);
+    // (3+2) fortély + (4+2) harcmodor + 1 alakzatharc = 12
+    expect(calcMaxHM(data, k)).toBe(12);
   });
 });
 

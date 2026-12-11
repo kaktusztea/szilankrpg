@@ -113,7 +113,6 @@ export function buildArrayContext(
   harciFortelyNevek?: Set<string>,
   opts?: {
     tsz?: number;
-    ingyenesFortelyok?: { id: string; ingyenes_perszint: number; kp_perfok: number }[];
     /** Primer képzettség-id-k (a karakter képzettség `id`-je szerint). */
     primerKepNevek?: Set<string>;
     primerFortNevek?: Set<string>;
@@ -142,12 +141,13 @@ export function buildArrayContext(
     }
     return true;
   });
-  arrays.set('fortélyok', kpFortélyok.map(f => ({ fok: f.fok })));
+  arrays.set('fortélyok', kpFortélyok.map(f => ({ kp: f.fok * (fortelyKpMap?.get(f.id) ?? 6) })));
 
-  // kp_bónusz_fortélyok: fortélyok with negative kp_perfok (they GIVE KP)
+  // kp_bónusz_fortélyok: fortélyok with negative kp_perfok (they GIVE KP); kiérdemelt (gained later) gives none
   if (fortelyKpMap) {
     const bónusz: Record<string, number | string>[] = [];
     for (const f of fortélyok) {
+      if (f.kiérdemelt) continue;
       const perFok = fortelyKpMap.get(f.id) ?? 6;
       if (perFok < 0) {
         bónusz.push({ bónusz_kp: f.fok * Math.abs(perFok) });
@@ -161,21 +161,7 @@ export function buildArrayContext(
   // harci_fortélyok: for max_HM calculation
   if (harciFortelyNevek) {
     const harci = fortélyok.filter(f => harciFortelyNevek.has(f.id));
-    arrays.set('harci_fortélyok', harci.map(f => ({ fok: f.fok, is_mesterfegyver: f.id === 'mesterfegyver' ? 1 : 0 })));
-  }
-
-  // kiemelt_fortélyok: for kiemelt_kp calculation (ingyenes keret felettiek)
-  if (opts?.ingyenesFortelyok && opts.tsz !== undefined) {
-    const kiemelt: Record<string, number | string>[] = [];
-    for (const d of opts.ingyenesFortelyok) {
-      const ingyenesDb = Math.floor((opts.tsz + 1) / d.ingyenes_perszint);
-      const felvettDb = fortélyok.filter(f => f.id === d.id && !f.kiérdemelt).reduce((s, f) => s + f.fok, 0);
-      const fizetősDb = Math.max(0, felvettDb - ingyenesDb);
-      if (fizetősDb > 0) {
-        kiemelt.push({ fizetős_kp: fizetősDb * d.kp_perfok });
-      }
-    }
-    arrays.set('kiemelt_fortélyok', kiemelt);
+    arrays.set('harci_fortélyok', harci.map(f => ({ fok: f.fok })));
   }
 
   // primer_képzettségek: for primer költés calculation

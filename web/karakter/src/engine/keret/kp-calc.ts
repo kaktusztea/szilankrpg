@@ -1,5 +1,5 @@
 import type { GameData } from '../data-loader';
-import { HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID, képzettségSzint } from '../azonosito';
+import { EGYEDI_FORTÉLY_ID, HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID, képzettségSzint } from '../azonosito';
 import type { Karakter } from '../types';
 import { evaluate, buildContext, buildArrayContext } from '../reactive';
 import { harcmodorÖsszeg as calcHarcmodorÖsszeg } from '../utils';
@@ -14,7 +14,6 @@ export interface KpDetails {
   kpFortélyok: number;
   kpHm: number;
   kpCm: number;
-  kiemeltKp: number;
   elköltöttKp: number;
   primerKöltés: number;
   primerKeret: number;
@@ -42,13 +41,12 @@ export function calcKpDetails(data: GameData, karakter: Karakter): KpDetails {
   // Primer képzettség-id-k (a karakter képzettség `id`-je szerint). A harcmodorok (közel + táv) mindig primerek.
   const primerKepNevek = new Set([...data.kepzettsegDefs.filter(d => d.primer).map(d => d.id), HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID]);
 
-  const ingyenesFortelyok = data.fortelySummaries.filter(d => d.ingyenes_perszint > 0);
   const arrays = buildArrayContext(képzettségek, fortélyok, data.kepzettsegKp, fortelyKpMap, harciFortelyNevek, {
     tsz,
-    ingyenesFortelyok,
     primerKepNevek,
     primerFortNevek: new Set(data.primerFortelyok),
-    szabadFortelyNevek: new Set(data.fortelySummaries.filter(d => d.csoport === 'szabad').map(d => d.id)),
+    // The egyedi (custom) fortély is a szabad fortély too: it uses the same free quota (as the Fortélyok UI).
+    szabadFortelyNevek: new Set([...data.fortelySummaries.filter(d => d.csoport === 'szabad').map(d => d.id), EGYEDI_FORTÉLY_ID]),
   });
 
   const computed = evaluate(data.rules, ctx, arrays);
@@ -63,7 +61,6 @@ export function calcKpDetails(data: GameData, karakter: Karakter): KpDetails {
     kpFortélyok: computed.get('kp_fortélyok') ?? 0,
     kpHm: computed.get('kp_hm') ?? 0,
     kpCm: computed.get('kp_cm') ?? 0,
-    kiemeltKp: computed.get('kiemelt_kp') ?? 0,
     elköltöttKp: computed.get('elköltött_kp') ?? 0,
     primerKöltés: computed.get('primer_költés') ?? 0,
     primerKeret: (computed.get('összes_kp') ?? 0) + (computed.get('fortély_bónusz_kp') ?? 0),

@@ -30,7 +30,6 @@ export function KpInfoPopup({ kp, tsz, intelligencia, emlékezet, perszint, szek
         <Row name="Fortélyok" value={kp.kpFortélyok} />
         <Row name="HM" value={kp.kpHm} />
         <Row name="CM" value={kp.kpCm} />
-        {kp.kiemeltKp > 0 && <Row name="Kiemelt" value={kp.kiemeltKp} />}
         <SumRow name="Összes elköltött" value={kp.elköltöttKp} />
       </Section>
 

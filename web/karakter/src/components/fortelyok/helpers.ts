@@ -4,6 +4,9 @@ import { fortélyNév, EGYEDI_FORTÉLY_ID } from '../../engine/azonosito';
 import type { Fortely } from '../../engine/types';
 import type { KonstansokRaw } from '../../engine/data-types';
 import { fortélyDef } from '../../engine/lookup';
+import { ingyenesFortélyDb } from '../../engine/keret/szabalyhuseg';
+
+export { ingyenesFortélyDb };
 
 export function displayName(f: Fortely, data: Pick<GameData, 'fortelySummaries'>): string {
   const név = fortélyNév(f, data);
@@ -83,17 +86,11 @@ export function isSlotIngyenes(
     return nonKierdemeltIdx < tsz;
   }
   if (def && def.ingyenes_perszint > 0) {
-    const ingyenesDb = ingyenesFortélyDb(def, tsz);
-    const sameTypeSlots = slotok.filter(s => s.id === def.id);
-    const posInType = sameTypeSlots.indexOf(slot);
-    return posInType < ingyenesDb;
+    // Kiérdemelt (KM-given) does not use the quota; over-quota ones cannot be bought (szabalyhuseg keretHibák).
+    if (slot.kiérdemelt) return true;
+    return slotok.filter(s => s.id === def.id && !s.kiérdemelt).indexOf(slot) < ingyenesFortélyDb(def, tsz);
   }
   return false;
-}
-
-/** Szintenként ingyenes fortély (ingyenes_perszint): az eddig járó ingyenes darabszám TSz-ig. */
-export function ingyenesFortélyDb(def: Pick<FortelySummary, 'ingyenes_perszint'>, tsz: number): number {
-  return def.ingyenes_perszint > 0 ? Math.floor((tsz + 1) / def.ingyenes_perszint) : 0;
 }
 
 export function buildDefsByGroup(fortelySummaries: FortelySummary[]): Map<string, FortelySummary[]> {

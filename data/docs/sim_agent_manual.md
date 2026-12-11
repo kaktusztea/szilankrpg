@@ -125,7 +125,7 @@ parancsnok”):
 | Tulajdonság pont | 64 + ⌊szint / 2⌋; érték → pont: -5:0 ... 0:5, 1:6, 2:8, 3:11, 4:15, 5:20 | 66 | 68 | 69 |
 | Képzettség max szint | primer (és harcmodor): szint; szekunder: szint + 3 (max 15) | 5 / 8 | 8 / 11 | 11 / 14 |
 | CM | ≤ 2 × szint | 10 | 16 | 22 |
-| HM összeg | HM_TÉ + HM_VÉ ≤ harcmodor-szintek összege + harci fortély fokok (Mesterfegyver nélkül) + Alakzatharc | - | - | - |
+| HM összeg | HM_TÉ + HM_VÉ ≤ harcmodor-szintek összege + harci fortély fokok (Mesterfegyver is) + Alakzatharc | - | - | - |
 | HM aszimmetria | \|HM_TÉ - HM_VÉ\| ≤ ⌊szint / 2⌋ | 2 | 4 | 5 |
 | Fortély | fok ≤ a fortély max foka; az adott fok felvételi követelményei (`fortelyok.json` `fokok[].követelmények`: képzettség-szint, másik fortély, tiltó fortély, faji háttér) | - | - | - |
 

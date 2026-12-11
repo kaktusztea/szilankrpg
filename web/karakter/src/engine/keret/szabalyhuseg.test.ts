@@ -30,6 +30,15 @@ describe('keretHibák', () => {
     expect(h.find(x => x.keret === 'fortély Kaszabolás fok')).toMatchObject({ érték: 9 });
     expect(keretHibaSzöveg({ keret: 'fortély X', hiány: 'Y ≥ 1' })).toBe('fortély X: Y ≥ 1');
   });
+  it('Kultúrkör: az ingyenes kvóta (floor((TSz+1)/2)) feletti nem kiérdemelt példány hiba, a kiérdemelt nem', () => {
+    const k = structuredClone(data.testKarakter);
+    k.tsz = 3;
+    const kk = (elem: string, kiérdemelt = false) => ({ id: 'kultúrkör', elem, fok: 1, kiérdemelt });
+    k.fortélyok = [...k.fortélyok.filter(f => f.id !== 'kultúrkör'), kk('a'), kk('b'), kk('c', true)];
+    expect(keretHibák(data, k).find(x => x.keret === 'Kultúrkör ingyenes keret')).toBeUndefined();
+    k.fortélyok.push(kk('d'));
+    expect(keretHibák(data, k).find(x => x.keret === 'Kultúrkör ingyenes keret')).toMatchObject({ érték: 3, határ: 2 });
+  });
   it('tulajdonság pont keret a rules.json-ból (64 + szint / 2)', () => {
     expect(tulajdonságPontok(data, data.testKarakter.tulajdonságok, 10).keret).toBe(data.konstansok.arányok.tulajdonság_pont_alap + 5);
   });

@@ -34,7 +34,7 @@ export function FortelyRow({
 
   const fokDef = def?.fokok.find(f => f.fok === slot.fok);
   const label = displayName(slot, data);
-  const giftBadge = def && def.kp_perfok < 0 ? ` 🎁${Math.abs(def.kp_perfok * slot.fok)}KP` : '';
+  const giftBadge = def && def.kp_perfok < 0 && !slot.kiérdemelt ? ` 🎁${Math.abs(def.kp_perfok * slot.fok)}KP` : '';
   const hiányzóKöv = checkKövetelmények(fokDef, képzettségek, fortélyok, data, fegyverHarcmodorNév, fajFortélyok, slot.id);
   const követelményHiba = hiányzóKöv.length > 0;
   const isNyelv = slot.id === 'nyelvismeret';
@@ -86,7 +86,9 @@ export function FortelyRow({
 
       {overLimit && isOpen && (
         <div className="info-panel info-panel-error">
-          A felvehető Nyelvismeret fokok száma a Nyelvtanulás képzettség szintjétől függ. Túllépted a keretet! Max tanulható fok: {nyelvPontKeret ?? 0}
+          {nyelvPontKeret !== undefined
+            ? <>A felvehető Nyelvismeret fokok száma a Nyelvtanulás képzettség szintjétől függ. Túllépted a keretet! Max tanulható fok: {nyelvPontKeret}</>
+            : <>Túllépted a szintenként ingyenes keretet. Efölött csak kiérdemeltként (KM adja) vehető fel, KP-ért nem.</>}
         </div>
       )}
 

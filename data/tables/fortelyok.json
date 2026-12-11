@@ -7142,7 +7142,7 @@
     "session_toggle": false,
     "emlékeztető": true,
     "kiérdemelhető": true,
-    "kp_perfok": 6,
+    "kp_perfok": 0,
     "ingyenes_perszint": 2,
     "többszörös_típus": "terület",
     "többszörös_lista": [],
@@ -7180,7 +7180,7 @@
     "session_toggle": false,
     "emlékeztető": true,
     "kiérdemelhető": true,
-    "kp_perfok": 6,
+    "kp_perfok": 0,
     "ingyenes_perszint": 2,
     "többszörös_típus": "kultúrkör",
     "többszörös_lista": [

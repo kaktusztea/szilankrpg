@@ -81,7 +81,7 @@ export function FortelyCsoport({
               gameMode={gameMode}
               isOpen={isOpen || (!gameMode && kiterjesztHiányos)}
               kiterjesztHiányos={kiterjesztHiányos}
-              overLimit={slot.id === 'nyelvismeret' && nyelvOverSet.has(slot)}
+              overLimit={slot.id === 'nyelvismeret' ? nyelvOverSet.has(slot) : !!def && def.ingyenes_perszint > 0 && !isIngyenes}
               nyelvPontKeret={slot.id === 'nyelvismeret' ? nyelvPontKeret : undefined}
               nyelvFokLabels={nyelvFokLabels}
               képzettségek={képzettségek}

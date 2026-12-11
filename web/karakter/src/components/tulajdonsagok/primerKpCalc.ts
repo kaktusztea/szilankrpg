@@ -44,7 +44,7 @@ export function calcPrimerKp(
   for (const kp of képzettségek) {
     if (kp.szint <= 0) continue;
     const cost = kpCost(kp.szint);
-    if (isHarcmodorId(kp.id)) {
+    if (isHarcmodorId(kp.id) || defOf(kp.id)?.csoport === 'harci') {
       kp_harcmodor += cost;
       harcmodorDetails.push({ név: név(kp), szint: kp.szint, kp: cost });
     } else if (defOf(kp.id)?.csoport === 'misztikus') {
@@ -66,7 +66,7 @@ export function calcPrimerKp(
     const def = fortélyDef(data, f.id);
     if (!def || def.kp_perfok <= 0) continue;
     const cost = f.fok * def.kp_perfok;
-    if (def.csoport === 'harci' || def.csoport === 'távharc') {
+    if (def.csoport === 'harci') {
       kp_harci_fort += cost;
       harcifortDetails.push({ név: def.név, fok: f.fok, kp: cost, spec: f.elem || '' });
     } else if (def.csoport === 'misztikus') {

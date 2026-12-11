@@ -146,10 +146,9 @@
     },
     {
       "id": "kp_fortélyok",
-      "formula": "sum(fortélyok, fok) * konstansok.kp.fortélyfok",
+      "formula": "sum(fortélyok, kp)",
       "inputs": [
-        "fortélyok",
-        "konstansok.kp.fortélyfok"
+        "fortélyok"
       ]
     },
     {
@@ -174,13 +173,6 @@
       "formula": "sum(kp_bónusz_fortélyok, bónusz_kp)",
       "inputs": [
         "kp_bónusz_fortélyok"
-      ]
-    },
-    {
-      "id": "kiemelt_kp",
-      "formula": "sum(kiemelt_fortélyok, fizetős_kp)",
-      "inputs": [
-        "kiemelt_fortélyok"
       ]
     },
     {
@@ -219,13 +211,12 @@
     },
     {
       "id": "elköltött_kp",
-      "formula": "kp_képzettségek + kp_fortélyok + kp_hm + kp_cm + kiemelt_kp",
+      "formula": "kp_képzettségek + kp_fortélyok + kp_hm + kp_cm",
       "inputs": [
         "kp_képzettségek",
         "kp_fortélyok",
         "kp_hm",
-        "kp_cm",
-        "kiemelt_kp"
+        "kp_cm"
       ]
     },
     {
@@ -267,7 +258,7 @@
     },
     {
       "id": "max_HM",
-      "formula": "sum_where(harci_fortélyok, fok, is_mesterfegyver, 0) + harcmodor_összeg + alakzatharc_szint",
+      "formula": "sum(harci_fortélyok, fok) + harcmodor_összeg + alakzatharc_szint",
       "inputs": [
         "harci_fortélyok",
         "harcmodor_összeg",
