@@ -77,7 +77,7 @@ Sebzés jellege
  → Elsődleges sebzési forma
    az alapértelmezett
  → Másodlagos támadási formával
-   TÉ:-2 módosító
+   Hátrány-1 Sebzésdobásra
 
 ```
 
