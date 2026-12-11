@@ -59,7 +59,7 @@ export function ingyenesKeretFigyelmeztetés(
   if (!def || def.ingyenes_perszint <= 0) return undefined;
   const keret = ingyenesFortélyDb(def, tsz);
   const db = fortélyok.filter(f => f.id === id && !f.kiérdemelt).length;
-  return db >= keret ? `Elfogyott az ingyenes keret (${keret} db). Efölött csak ⭐ Kiérdemeltként (KM adja) vehető fel, KP-ból nem.` : undefined;
+  return db >= keret ? `Elfogyott az ingyenes keret (${keret} db).\nEfölött csak ⭐ Kiérdemeltként (KM adja) vehető fel, KP-ból nem.` : undefined;
 }
 
 export function calcNyelvPontKeret(nyelvtanulásSzint: number, np: KonstansokRaw['nyelv_pont']): number {

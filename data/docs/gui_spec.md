@@ -844,7 +844,7 @@ Minden csoport "Új fortély..." gombjára nyíló overlay popup (azonos minta m
 - Keret felett: 6 KP/db (szekunder KP-ból)
 - Kiérdemelt fortélyok (`kiérdemelt: true`): ⭐ jelölés (fok>1: ⭐➕), nem fogyasztják se a keretet se a KP-t
 - Felvételkor popup: "Felvett" / "⭐ Kiérdemelt" választó (csak `kiérdemelhető: true` fortélyoknál)
-  - Kultúrkör / Helyismeret (`ingyenes_perszint`): ha a nem-kiérdemelt példányok elérték az ingyenes keretet, a popup piros figyelmeztetést mutat (`ingyenesKeretFigyelmeztetés`): efölött csak ⭐ Kiérdemelt, KP-ból nem
+  - Kultúrkör / Helyismeret (`ingyenes_perszint`): ha a nem-kiérdemelt példányok elérték az ingyenes keretet, a popup piros figyelmeztetést mutat (`ingyenesKeretFigyelmeztetés`): efölött csak ⭐ Kiérdemelt, KP-ból nem; a gomb felirata ilyenkor "Felvett (kereten felül)" (választható marad, felvétel után a sor piros)
 - **Egyedi fortély popup** (`EgyediFortelyPopup`): név input (max 20) + "Kiterjeszti (opcionális)" képzettség lista (ABC rendezés, hu locale, toggle gombok)
 
 ### Nyelvismeret pont keret

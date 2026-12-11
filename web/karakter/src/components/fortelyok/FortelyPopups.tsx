@@ -64,9 +64,9 @@ export function SzabadTypePickerPopup({ picker, felvettKp, figyelmeztetés, data
   return (
     <PopupOverlay onClose={onCancel} className="kep-prompt kep-prompt-align-center kep-prompt-gap-12">
       <label className="kep-prompt-label-bold">{label}</label>
-      {figyelmeztetés && <div className="info-panel info-panel-error">⚠ {figyelmeztetés}</div>}
+      {figyelmeztetés && <div className="info-panel info-panel-error overlay-desc-pre">⚠ {figyelmeztetés}</div>}
       <div className="kep-prompt-flex-btns">
-        <button className="he-field-btn kep-prompt-btn-lg" onClick={onFelvett}>Felvett ({felvettKp} KP)</button>
+        <button className="he-field-btn kep-prompt-btn-lg" onClick={onFelvett}>{figyelmeztetés ? 'Felvett (kereten felül)' : `Felvett (${felvettKp} KP)`}</button>
         <button className="he-field-btn kep-prompt-btn-lg" onClick={onKiérdemelt}>⭐ Kiérdemelt</button>
       </div>
     </PopupOverlay>
