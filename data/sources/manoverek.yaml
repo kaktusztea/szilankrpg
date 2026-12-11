@@ -181,6 +181,7 @@ manőverek:
   típus: "általános"
   nehézség: 9
   fázisok: "V,E"
+  nincs_vé_csökkentés: true
   hatás:
     aktív:
       - "Köríves támadás több ellenfélre egyszerre."

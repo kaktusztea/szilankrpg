@@ -42,6 +42,7 @@
     ],
     "követelmények": [],
     "fázis_cselekvő": {},
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -108,6 +109,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -175,6 +177,7 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "gépi_hatás": []
   },
@@ -241,6 +244,7 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "gépi_hatás": []
   },
@@ -273,6 +277,7 @@
     "követelmények": [],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "gépi_hatás": []
   },
@@ -351,6 +356,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -431,6 +437,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -439,6 +446,7 @@
     "típus": "általános",
     "nehézség": 9,
     "fázisok": "V,E",
+    "nincs_vé_csökkentés": true,
     "hatás": {
       "aktív": [
         "Köríves támadás több ellenfélre egyszerre.",
@@ -576,6 +584,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -648,6 +657,7 @@
     ],
     "követelmények": [],
     "fázis_cselekvő": {},
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -712,6 +722,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -774,6 +785,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -811,6 +823,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -895,6 +908,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -965,6 +979,7 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -1041,6 +1056,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -1100,6 +1116,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -1179,6 +1196,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -1222,6 +1240,7 @@
     "helyzetfüggő_módosítók": [],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -1344,6 +1363,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null
   },
   {
@@ -1471,6 +1491,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null
   },
   {
@@ -1522,6 +1543,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -1574,6 +1596,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -1653,6 +1676,7 @@
       }
     ],
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -1722,6 +1746,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -1788,6 +1813,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -1854,6 +1880,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -1920,6 +1947,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2031,6 +2059,7 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "végrehajtás_té_módosító": 5
   },
   {
@@ -2106,6 +2135,7 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2184,6 +2214,7 @@
     ],
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2265,6 +2296,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2336,6 +2368,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2402,6 +2435,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2468,6 +2502,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2534,6 +2569,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2608,6 +2644,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -2690,6 +2727,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2744,6 +2782,7 @@
     ],
     "helyzetfüggő_módosítók": [],
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -2800,6 +2839,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5
   },
@@ -2835,6 +2875,7 @@
     },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []
@@ -2909,6 +2950,7 @@
       }
     ],
     "ellenpróba_bünteti": false,
+    "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
     "végrehajtás_té_módosító": 5,
     "gépi_hatás": []

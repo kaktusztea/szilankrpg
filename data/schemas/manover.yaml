@@ -16,6 +16,7 @@ manőverek:
       # Default (ha nincs megadva): M → ellenfél, V → én, E → én (az alkalmazó szemszögéből).
       # Pl. Távoltartás: { M: "én" } - a Megakasztást az alkalmazó adja.
     megakasztás_túldobás: 0    # opcionális (int). Ha a Megakasztás talál, a manőver NEM zárul le: az Ellenpróba ennyi túldobással még sikeres (pl. Belharcba kerülés: 4, md/066_06 Nagy siker). Hiányzik = a találat lezárja a manővert.
+    nincs_vé_csökkentés: false # opcionális. true = a sikertelen manőver sem okoz VÉ csökkentést (pl. Forgószél: több célpont).
     ellenpróba_bünteti: false  # opcionális. true = az Ellenpróba NEM buktató: sikertelenül is sikeres a manőver, de büntetés jár (pl. Átsiklás, Kibontakozás).
     # Gépi hatás (sikeres manőver után, headless sim; a `hatás` szöveg marad a KM-nek). Csak a feltétel nélküli hatások.
     # típus: "helyzet_be" | "helyzet_ki" (érték: harci helyzet neve) | "seb" (érték: ÉP, seb_típus: S/V/Z/FP)

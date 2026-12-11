@@ -567,7 +567,7 @@ fordíthatja pozitívba.
 |---|---|
 | `Plusz támadás` taktika | a választás pillanatában `vé_csökkenés += 3` |
 | `Teljes Védekezés` taktikát alkalmazó **maga szenved el** | `1 + k20P` az ellenfelei minden támadásától, fegyverhossz-viszonytól **függetlenül** (a Fárasztó taktika bónuszuk megmarad) - §13.9 |
-| Sikertelen manőver | fix `1` (`manőver.sikertelen_manőver_vé_csökkentés`), ha a manőver leírásában van Végrehajtás fázis (akkor is, ha egy helyzet miatt kimaradt), egyébként `0`; nincs k20P (`md/066_04`, engine_spec §47.5) |
+| Sikertelen manőver | fix `1` (`manőver.sikertelen_manőver_vé_csökkentés`), ha a manőver leírásában van Végrehajtás fázis (akkor is, ha egy helyzet miatt kimaradt) és nincs `nincs_vé_csökkentés` (Forgószél), egyébként `0`; nincs k20P (`md/066_04`, engine_spec §47.5) |
 | Sikertelen **Megakasztás** (M fázis, az ellenfél extra támadása) | ❗ **NEM** okoz VÉ csökkentést (explicit kivétel, `md/066_04`) |
 | `Precíz támadás` manőverekkel (páncéltalan területre / pontra) végzett támadás | VÉ csökkentést **NEM** okoz |
 

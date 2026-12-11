@@ -44,6 +44,7 @@ describe('sikertelenManőverVéCsökkentés (md/066_04)', () => {
   it('a definícióban van Végrehajtás → fix 1', () => {
     expect(sikertelenManőverVéCsökkentés({ fázisok: 'M,V,E' }, mk)).toBe(1);
     expect(sikertelenManőverVéCsökkentés({ fázisok: 'V,E' }, mk)).toBe(1);
+    expect(sikertelenManőverVéCsökkentés({ fázisok: 'V,E', nincs_vé_csökkentés: true }, mk)).toBe(0); // Forgószél
   });
   it('nincs Végrehajtás (nem támadó, pl. Felállás földről: M,E) → 0', () => {
     expect(sikertelenManőverVéCsökkentés({ fázisok: 'M,E' }, mk)).toBe(0);

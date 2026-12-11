@@ -52,6 +52,7 @@ export interface ManőverDef {
   fázis_info: { aktív: Record<string, string>; passzív: Record<string, string> };
   fázis_cselekvő: Record<string, 'én' | 'ellenfél'>;
   ellenpróba_bünteti: boolean;
+  nincs_vé_csökkentés?: boolean;
   /** Találó Megakasztás után az Ellenpróba ennyi túldobással még sikeres (md/066_06 Nagy siker). */
   megakasztás_túldobás?: number | null;
   típus: string;
@@ -586,8 +587,10 @@ export function ellenpróbaBiztosKudarc(dobásVégső: number, nehézség: numbe
 /**
  * A sikertelen manőver VÉ-csökkentése a célon (md/066_04): ha a manőver DEFINÍCIÓJÁBAN van Végrehajtás (V)
  * fázis, fix `sikertelen_manőver_vé_csökkentés` (1), egyébként 0. Nincs k20P, fegyverviszony, szorzó; bármelyik fázis buktatta.
+ * Kivétel: `nincs_vé_csökkentés` (Forgószél) → 0.
  */
-export function sikertelenManőverVéCsökkentés(manőver: Pick<ManőverDef, 'fázisok'>, mk: Pick<GameData['konstansok']['manőver'], 'sikertelen_manőver_vé_csökkentés'>): number {
+export function sikertelenManőverVéCsökkentés(manőver: Pick<ManőverDef, 'fázisok' | 'nincs_vé_csökkentés'>, mk: Pick<GameData['konstansok']['manőver'], 'sikertelen_manőver_vé_csökkentés'>): number {
+  if (manőver.nincs_vé_csökkentés) return 0;
   return parseFázisok(manőver.fázisok).includes('V') ? mk.sikertelen_manőver_vé_csökkentés : 0;
 }
 

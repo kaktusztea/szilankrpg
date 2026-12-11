@@ -4870,7 +4870,8 @@ fázis sikeres a manőver szempontjából:
     egyébként: cselekvő == alkalmazó → a találat / elérés a siker; cselekvő == cél → a cél hibázása a siker
 
 sikertelen manőver → VÉ csökkentés a célon (md/066_04), egyszer, a manőver végén:
-    érték = a manőver DEFINÍCIÓJÁBAN van V fázis ? manőver.sikertelen_manőver_vé_csökkentés (1) : 0
+    érték = manőver.nincs_vé_csökkentés (Forgószél: több célpont) ? 0
+          : a manőver DEFINÍCIÓJÁBAN van V fázis ? manőver.sikertelen_manőver_vé_csökkentés (1) : 0
     // nincs k20P, fegyverviszony, támadó-oldali szorzó; mindegy, melyik fázis buktatta (M-találat, elhibázott V, bukott E);
     // a cél VÉ-veszteség szorzója és plafonja érvényes (§44.1). Meg nem kísérelt manőver (Erős hiány, immunis): nincs.
 ```
