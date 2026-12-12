@@ -15,6 +15,14 @@ SUM: +2 Pozitív
 
 A fegyver tulajdonosának előnyös hatások.
 
+### Belharcos fegyver
+
+```
+id: belharcos_fegyver
+Állapot: aktív
+Hatás: "Belharci helyzet" harci helyzetben büntetés nélkül forgatható
+```
+
 ### Fegyvertörés-immunis
 
 ```
@@ -52,7 +60,7 @@ A feltételek nélkül nem jár a bónusz. Lásd még: [Harci iskola](fortelyok.
 
 ```
 id: lancos_pajzs_ve_felezes
-Állapot: passzív
+Állapot: aktív
 Feltétel: cél pajzsot használ
 Hatás: pajzs adta VÉ feleződik
 ```
@@ -84,7 +92,7 @@ Kimondottan alkalmas csonkolásra.
 ```
 id: manover_labkirantas_konnyebb_kampos_veggel
 Állapot: Aktív
-Feltétel: 'kampós' aktor + aktív fél
+Feltétel: 'kampós' aktor + azzal az aktorral támadsz
 Hatás: Lábkirántás manőver Ellenpróba: +2
 ```
 
@@ -214,11 +222,10 @@ Kimondottan pajzs megrongálására alkalmas fegyver.
 id: pancelszuro_belharcban
 Állapot: aktív
 Feltétel: Belharci helyzet
-Hatás:    Belharc fegyverhossz-korlát nem vonatkozik rá
-          + földön fekvő ellenfélnél: célpont páncél SFÉ: 0
+Hatás:    földön fekvő ellenfélnél: célpont páncél SFÉ: 0
 ```
 
-Belharcban a fegyverhossza ellenére is használható, földön lévő ellenfélnél a rések közt szúr.
+Belharcban földön lévő ellenfélnél a rések közt szúr.
 
 ### Páncéltalant jobban sebez
 
@@ -341,7 +348,7 @@ Hatás:    passzív fél (akié a fegyver)
           Lefegyverzés manőver Ellenpróba: -2
 ```
 
-Az ilyen fegyvert az ellenfél könnyebben kiüti a kezedből, könnyebben eltöri.
+Az ilyen fegyvert az ellenfél könnyebben kiüti a kezedből.
 
 ### Önsebzés-kockázat
 
@@ -399,7 +406,7 @@ Feltétel: -
 Hatás:    célpont páncél SFÉ: duplán számít
 ```
 
-A lövedék páncél ellen különösen hatékony. Példa: Dobócsillag, Parittya.
+A lövedék páncél ellen kifejezetten gyenge. Példa: Dobócsillag, Parittya.
 
 ### Távharc Újratöltés (Shad0ni)
 

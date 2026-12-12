@@ -21,7 +21,7 @@
 - mindegyik Belharcos Manőverre
 - kivétel: **Belharcba kerülés** (annak épp az az Erős követelménye, hogy még ne legyél belharcban)
 - Közelharc harcmodor
-- Max `1` fegyverhossz-kategória fegyver (kivétel: "Páncélszúró belharcban" Extrás fegyver)
+- "Belharcos fegyver" fegyver-extra a forgatott fegyveren
 
 ## Ellenpróba módosítói belharcos manővereknél
 
