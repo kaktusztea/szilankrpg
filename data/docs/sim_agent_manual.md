@@ -410,7 +410,9 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 
 - **Taktika**: kör elején állapot szerint (a helyzetkészleten talált stratégia, `AI_STRATÉGIA`): túlerő ellene → Plusz
   támadás + Támadás erőből 1; bajban (ÉP < 50% vagy VÉ-csökkenés ≥ 8) → Plusz támadás + Támadó MAX; ha a te VÉ-d lement
-  (≥ 6) → Roham; egyébként Kiváró (több ellenfél ellen taktika nélkül).
+  (≥ 6) → Roham; egyébként Kiváró (több ellenfél ellen taktika nélkül). A Roham / Öngyilkos roham nekifutást kér (md/065_02):
+  aki ebben a harcban már közelharcban volt (támadott vagy támadták), annak a bejelentése hiba, kivéve egy sikeres
+  Kibontakozás után. Az AI ilyenkor a következő szabályra lép, tehát a gyakorlatban csak az 1. körben rohamoz.
 - **Manőver**: kör elején **súlyozott véletlennel** dönt, tesz-e manővert (Belharcba kerülés, ha legalább 3 kategóriával rövidebb, belharcos
   fegyvere van; Mögékerülés túlerőben; földrevitelek; Felállás, ha a földön fekszik).
 - Célpont: mindig a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél.

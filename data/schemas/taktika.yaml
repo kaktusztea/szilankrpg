@@ -33,7 +33,8 @@ taktikák:
     támadódobás: ""            # opcionális, enum: "vé_csökkentés" | "nincs"
     lejárat: ""                # opcionális, enum: "első_csere" - a taktika az első oda-vissza csapás után lejár (Roham; headless sim)
     # Megkötések: kontextuális feltételek a taktika alkalmazhatóságára
-    # típus: "harci_helyzet" | "harcmodor" | "szituáció" | "támadások" | "többes_harc" | "per_küzdelem"
+    # típus: "harci_helyzet" | "harcmodor" | "szituáció" | "támadások" | "többes_harc" | "per_küzdelem" | "nekifutás"
+    #   nekifutás (mód: "szükséges"): min 5-10 m nekifutás kell, közelharcban álló nem jelentheti be (Roham, md/065_02; headless sim)
     # mód: "tiltott" | "szükséges" | "min" | "max"
     # érték: string | string[] | number (opcionális, típus-függő)
     megkötések:                # opcionális, lista

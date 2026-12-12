@@ -4,7 +4,7 @@ import { taktikaDef } from '../engine/lookup';
 import { SimHiba, mulberry32 } from './kocka';
 import { harcos, type Világ } from './vilag';
 import { végrehajt, type Lépés, type NaplóBejegyzés } from './feloldas';
-import { fárasztásTiltott, haldoklik, harcképtelen, taktikaTiltóHelyzet } from './harc';
+import { fárasztásTiltott, haldoklik, harcképtelen, nekifutásHiányzik, taktikaTiltóHelyzet } from './harc';
 import type { ManőverLépés } from './manover';
 import { aiEllenMp, aiKörDöntés, célválasztás, jelenet, type AiEmlék } from './strategia';
 import { AI_STRATÉGIA, stratégiaKombó, type Stratégia } from './szabaly-strategia';
@@ -128,7 +128,7 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
       if (rögzített) {
         const érték = rögzített.filter(t => {
           const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
-          return typeof max !== 'number' || (világ.harc?.küzdelemTaktikák?.[h.id]?.[t.név] ?? 0) < max;
+          return (typeof max !== 'number' || (világ.harc?.küzdelemTaktikák?.[h.id]?.[t.név] ?? 0) < max) && !nekifutásHiányzik(világ, h.id, t.név, data);
         });
         try { lép({ lépés: 'beállít', ki: h.id, mező: 'session.aktív_taktikák', érték, ...(o.rögzítettSzabad ? { kombóSzabad: true } : {}) }); } catch (e) {
           if (!(e instanceof SimHiba)) throw e;

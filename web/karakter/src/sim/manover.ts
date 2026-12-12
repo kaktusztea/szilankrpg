@@ -221,6 +221,9 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   const véCsökkentésÉrték = vég === 'sikertelen' ? sikertelenManőverVéCsökkentés(def, data.konstansok.manőver) : 0;
   if (véCsökkentésÉrték > 0) ({ világ, tényleges: véCsökkentés } = fixVéCsökkentésCélon(világ, m.cél, véCsökkentésÉrték, data));
   if (vég === 'sikeres') ({ világ, alkalmazott: gépi, sebzés } = gépiHatások(világ, m, def, l, data, kocka));
+  // Kibontakozás always gets clear (md/066_05): out of melee, so a Roham (nekifutás) is possible again.
+  if (vég === 'sikeres' && def.id === 'kibontakozás' && világ.harc?.közelharcban)
+    világ = { ...világ, harc: { ...világ.harc, közelharcban: világ.harc.közelharcban.filter(x => x !== m.ki) } };
   // `lekerül: manőver` (Orvtámadás) goes off after the manőver's damage (its bonuses count for that blow).
   if (vég !== 'folyamatban') világ = lekerülLe(világ, m.ki, data, 'manőver');
   const büntetve = vég === 'sikeres' && def.ellenpróba_bünteti && m.fázisok.some((f, j) => f === 'E' && eredmények[j] === 'nem');

@@ -121,7 +121,7 @@ export function körEleje(v: Világ, data: GameData) {
   const fpRegeneráció: Record<string, number> = {};
   let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}),
     ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}), ...(v.harc?.küzdelemTaktikák ? { küzdelemTaktikák: v.harc.küzdelemTaktikák } : {}),
-    ...(v.harc?.küzdelemFüggő ? { küzdelemFüggő: v.harc.küzdelemFüggő } : {}) } };
+    ...(v.harc?.küzdelemFüggő ? { küzdelemFüggő: v.harc.küzdelemFüggő } : {}), ...(v.harc?.közelharcban ? { közelharcban: v.harc.közelharcban } : {}) } };
   for (const h of v.harcosok) {
     if (h.halott) continue;
     // Harcos elme (md/fortelyok.harci/harcos_elme): fix + (3. fok) the previous round's lost VÉ.
@@ -209,6 +209,7 @@ function taktikaKorlát(v: Világ, ids: string[], data: GameData) {
   for (const id of ids) {
     const korlátos: string[] = [];
     for (const t of harcos(v, id).karakter.session.aktív_taktikák) {
+      if (nekifutásHiányzik(v, id, t.név, data)) throw new SimHiba(`${id}: ${t.név} - nekifutás kell (min 5-10 m), már közelharcban (md/065_02)`);
       const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
       if (typeof max !== 'number') continue;
       korlátos.push(t.név);
@@ -220,6 +221,11 @@ function taktikaKorlát(v: Világ, ids: string[], data: GameData) {
     if (korlátos.length || függő?.[id]) függő = { ...függő, [id]: korlátos };
   }
   return { küzdelemTaktikák: számláló, küzdelemFüggő: függő };
+}
+
+/** A `nekifutás` taktika (Roham, Öngyilkos roham) declared by one already in melee this fight (`harc.közelharcban`). */
+export function nekifutásHiányzik(v: Világ, id: string, név: string, data: GameData) {
+  return !!v.harc?.közelharcban?.includes(id) && !!taktikaDef(data, név)?.megkötések?.some(m => m.típus === 'nekifutás');
 }
 
 /** The attack queue with dead / out-of-fight heads dropped (they lose their turn). */
@@ -356,7 +362,9 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   const tk = kiváróNélkül(v, ki, tk0, l.fajta === 'támadás' && tétel?.index === 1, data);
   if (világ.harc) {
     const eddig = világ.harc.támadók?.[cél] ?? [];
-    if (!eddig.includes(ki)) világ = { ...világ, harc: { ...világ.harc, támadók: { ...világ.harc.támadók, [cél]: [...eddig, ki] } } };
+    const kh = világ.harc.közelharcban ?? [];
+    const közelharcban = kh.includes(ki) && kh.includes(cél) ? kh : [...new Set([...kh, ki, cél])];
+    világ = { ...világ, harc: { ...világ.harc, közelharcban, ...(eddig.includes(ki) ? {} : { támadók: { ...világ.harc.támadók, [cél]: [...eddig, ki] } }) } };
   }
   const th = harcFejlécÉrtékek(data, tk);
   const ch = harcFejlécÉrtékek(data, ck);

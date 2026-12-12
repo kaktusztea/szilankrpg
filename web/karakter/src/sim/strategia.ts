@@ -109,7 +109,7 @@ function helyzetFelmérés(v: Világ, id: string, data: GameData, emlék: AiEml�
     belharcban: helyzetek(k).includes(BELHARCI),
     erőKülönbség: ck ? k.tulajdonságok.erő - ck.tulajdonságok.erő : 0,
     többszörösTámadás: (th.ctx?.result.támadások ?? 1) >= 2,
-    rohamElérhető: !emlék.rohamHasznált.has(id),
+    rohamElérhető: !emlék.rohamHasznált.has(id) && !v.harc?.közelharcban?.includes(id),
     harcmodorSzint: th.ctx?.result.hk_harcmodor ?? 0,
   };
 }

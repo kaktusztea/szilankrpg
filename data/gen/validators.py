@@ -102,7 +102,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
     """Validate aktív fül YAML sources against schemas."""
     errors = []
     # Taktikák
-    valid_megkotes_tipus = {'harci_helyzet', 'harcmodor', 'szituáció', 'támadások', 'többes_harc', 'per_küzdelem', 'távfegyver_kategória'}
+    valid_megkotes_tipus = {'harci_helyzet', 'harcmodor', 'szituáció', 'támadások', 'többes_harc', 'per_küzdelem', 'távfegyver_kategória', 'nekifutás'}
     valid_megkotes_mod = {'tiltott', 'szükséges', 'min', 'max'}
     for i, t in enumerate(taktikak):
         ctx = f"taktikák[{i}] ({t.get('név', '?')})"
@@ -138,8 +138,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                 errors.append(f"{mctx}: 'típus' invalid: '{mk.get('típus')}' (érvényes: {valid_megkotes_tipus})")
             if mk.get('mód') not in valid_megkotes_mod:
                 errors.append(f"{mctx}: 'mód' invalid: '{mk.get('mód')}' (érvényes: {valid_megkotes_mod})")
-            # érték kötelező kivéve többes_harc
-            if mk.get('típus') != 'többes_harc' and 'érték' not in mk:
+            # érték kötelező kivéve többes_harc, nekifutás
+            if mk.get('típus') not in ('többes_harc', 'nekifutás') and 'érték' not in mk:
                 errors.append(f"{mctx}: hiányzó 'érték' (típus: {mk.get('típus')})")
     # Harci helyzetek
     tiltas_ids = set()

@@ -645,6 +645,17 @@ describe('sim kezdeményezés: per_küzdelem taktika-korlát, „Lövész nyúl 
     expect(tovább.harc?.küzdelemTaktikák?.a?.['Öngyilkos roham']).toBe(1);
     expect(harcos(tovább, 'a').karakter.session.aktív_taktikák.map(t => t.név)).toEqual(['Öngyilkos roham']);
   });
+  it('Roham (nekifutás): közelharci csere után hiba, Kibontakozás után újra mehet', () => {
+    const roham = { lépés: 'beállít', ki: 'a', mező: 'session.aktív_taktikák', érték: [{ név: 'Roham' }] } as Lépés;
+    const csere = futtat(tisztaVilág(világ, data), [roham, { lépés: 'kezdeményezés' }, { lépés: 'támadás', ki: 'a', cél: 'b' } as Lépés,
+      { lépés: 'kör_vége' }, { lépés: 'kör_eleje' }], data).világ;
+    expect(csere.harc?.közelharcban).toEqual(expect.arrayContaining(['a', 'b']));
+    expect(() => futtat(csere, [roham, { lépés: 'kezdeményezés' }], data)).toThrow(/nekifutás/);
+    const ki = futtat(csere, [{ lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'kibontakozás', követelmény: 'mind' } as Lépés,
+      { lépés: 'manőver_fázis', eh: 0, dobások: [1] } as Lépés], data).világ;
+    expect(ki.harc?.közelharcban).toEqual(['b']);
+    expect(() => futtat(ki, [roham, { lépés: 'kezdeményezés' }], data)).not.toThrow();
+  });
   it('fegyverért: a támadó KÉ-je − távolság, a lövész KÉ dobása Hátrány', () => {
     const r = végrehajt(tisztaVilág(világ, data), { lépés: 'kezdeményezés', fegyverért: [{ lövész: 'b', támadó: 'a', távolság: 6, hátrány: 2 }] } as Lépés, 0, data);
     const d = (r.bejegyzés.eredmény as { dobások: { id: string; kézi: number; eh: number }[] }).dobások;

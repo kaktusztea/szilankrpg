@@ -49,6 +49,9 @@ export interface HarcÁllapot {
   /** Melee attackers per target in this / the previous round (automatic Közrefogás, sim/harc.ts `közrefogott`). */
   támadók?: Record<string, string[]>;
   előzőTámadók?: Record<string, string[]>;
+  /** Who has been in a melee exchange (attacker or target) this fight, kept across rounds; a successful Kibontakozás takes
+   *  the disengaging one off. A `nekifutás` taktika (Roham, Öngyilkos roham: min 5-10 m run-up, md/065_02) is refused for them. */
+  közelharcban?: string[];
   /** `per_küzdelem` taktika declarations so far (harcos → taktika név → count), kept across rounds (sim/harc.ts taktikaKorlát). */
   küzdelemTaktikák?: Record<string, Record<string, number>>;
   /** `per_küzdelem` taktikák already counted and still carried over (not re-declared by a `beállít` since): not counted again. */

@@ -88,6 +88,8 @@ taktikák:
   - típus: "harcmodor"
     mód: "tiltott"
     érték: "ostorharc"
+  - típus: "nekifutás"
+    mód: "szükséges"
   - típus: "per_küzdelem"
     mód: "max"
     érték: 1
@@ -126,6 +128,8 @@ taktikák:
   - típus: "harcmodor"
     mód: "tiltott"
     érték: "ostorharc"
+  - típus: "nekifutás"
+    mód: "szükséges"
   - típus: "harci_helyzet"
     mód: "tiltott"
     érték: "Lovas harc"

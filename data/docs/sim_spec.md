@@ -168,7 +168,9 @@ ugyanezt a viszonyt használja (Közrefogás nélkül). A `jelenet` harcosonkén
   `pajzsVÉNemSzámít` (Hátulról támadás), `pusztakezesVÉ` + `fegyveresVÉ` (Orvtámadás: a `védőVÉ` puszta kézzel, pajzs nélkül), `véCsökkentés.méretBónusz` / `.teljesVédekezés`, `elpusztíthatatlanFP`, `bunyó` (`fp` / `ép`).
 - Pár-szabályok (engine_spec §44.4): a Fegyverelőny / Fegyverhátrány helyzetet a sim a támadás idejére maga állítja (a kézi
   ilyen helyzetet felülírja); a Roham / Öngyilkos roham a cél visszacsapása után (vagy kör végén) lekerül a támadóról - a
-  naplóban `session.aktív_taktikák` változásként. A lénykategória a faj `méret_kategória`-jából jön (`beállít hátterek.faj`).
+  naplóban `session.aktív_taktikák` változásként. A `nekifutás` megkötésű taktika (Roham, Öngyilkos roham: min 5-10 m nekifutás,
+  md/065_02) csak annak jelenthető be, aki ebben a harcban még nem volt közelharci cserében (`harc.közelharcban`, támadóként
+  vagy célként); a sikeres Kibontakozás leveszi róla. Az AI-stratégia az így be nem jelenthető szabályt átugorja. A lénykategória a faj `méret_kategória`-jából jön (`beállít hátterek.faj`).
 - Harcos-szintű állapot a napló `változás` soraiban: `session.*` mezők, `halott`, `stabilizált`. VÉ: `session.vé_csökkenés`
   (egy számláló: a találat VÉ csökkenése is ideiglenes).
 

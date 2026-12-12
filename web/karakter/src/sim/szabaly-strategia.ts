@@ -2,7 +2,7 @@ import type { GameData } from '../engine/data-loader';
 import type { AktívTaktika } from '../engine/types';
 import { SimHiba } from './kocka';
 import { harcos, type Világ } from './vilag';
-import { harcképtelen, hosszFegyverviszony } from './harc';
+import { harcképtelen, hosszFegyverviszony, nekifutásHiányzik } from './harc';
 import { célválasztás, épArány } from './strategia';
 import { taktikaDef } from '../engine/lookup';
 import { getExtraFokok } from '../engine/taktika/taktika-helpers';
@@ -38,10 +38,11 @@ export function harcÁllapot(v: Világ, id: string, data: GameData): Record<Áll
 const teljesül = (x: number | string, op: Operátor, y: number | string) =>
   op === '=' ? x === y : op === '!=' ? x !== y : op === '<' ? x < y : op === '<=' ? x <= y : op === '>' ? x > y : x >= y;
 
-/** The combo of the first matching rule (none → no taktika). */
+/** The combo of the first matching rule whose taktikák can be declared now (a Roham in melee cannot: nekifutás); none → no taktika. */
 export function stratégiaKombó(s: Stratégia, v: Világ, id: string, data: GameData): AktívTaktika[] {
   const á = harcÁllapot(v, id, data);
-  const akkor = s.find(r => Object.entries(r.ha).every(([m, [op, érték]]) => teljesül(á[m as ÁllapotMező], op, érték)))?.akkor ?? [];
+  const akkor = s.find(r => Object.entries(r.ha).every(([m, [op, érték]]) => teljesül(á[m as ÁllapotMező], op, érték))
+    && !r.akkor.some(t => nekifutásHiányzik(v, id, t.név, data)))?.akkor ?? [];
   const k = harcos(v, id).karakter;
   return akkor.map(t => {
     if (t.fok !== 'max') return t as AktívTaktika;
