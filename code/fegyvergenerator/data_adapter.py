@@ -188,7 +188,7 @@ def selftest():
 
     # T2: Belharci helyzet fegyver_override létezik, feltétele a tiltás-keretre hivatkozik
     fo = helyzet_fegyver_override("belharci_helyzet")
-    t2 = fo is not None and fo["feltétel"][0]["forrás"] == "tiltás:belharc_fegyverhossz"
+    t2 = fo is not None and fo["feltétel"][0]["forrás"] == "tiltás:belharc_fegyver"
     print(f"  {'✔' if t2 else '✘ HIBA'}  T2  Belharci helyzet fegyver_override betöltve")
     ok &= t2
 

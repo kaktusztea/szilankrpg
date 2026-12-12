@@ -73,19 +73,14 @@ export function célválasztás(v: Világ, id: string, data: GameData): string |
   return jelöltek[0]?.id ?? null;
 }
 
-function belharcMaxHossz(data: GameData): number {
-  const t = data.harciHelyzetek.find(h => h.név === BELHARCI)?.tiltások?.find(x => x.id === 'belharc_fegyverhossz');
-  return Number(t?.feltétel?.[0]?.érték ?? 1);
-}
-
 function fegyverKategória(k: Karakter, data: GameData): string | undefined {
   return lookupFegyver(data.fegyverek, harcFejlécÉrtékek(data, k).ctx?.result.fegyver_név ?? '')?.kategória;
 }
 
-/** Python `belharcos_fegyver`: short (Belharci helyzet limit) Közelharc-category weapon. */
+/** Python `belharcos_fegyver`: Közelharc-category weapon with the `belharcos_fegyver` extra. */
 function belharcosFegyver(k: Karakter, data: GameData): boolean {
-  const h = harcFejlécÉrtékek(data, k);
-  return !!h.ctx && fegyverhossz(h) <= belharcMaxHossz(data) && fegyverKategória(k, data) === 'közelharci';
+  const f = lookupFegyver(data.fegyverek, harcFejlécÉrtékek(data, k).ctx?.result.fegyver_név ?? '');
+  return !!f && f.kategória === 'közelharci' && !!f.extrák?.some(e => e.id === 'belharcos_fegyver');
 }
 
 /** Python `helyzet_felmeres`. */
@@ -232,7 +227,7 @@ export function aiEllenMp(v: Világ, célId: string, mid: string, támadóId: st
   if (max <= 0) return 0;
   const ch = harcFejlécÉrtékek(data, c);
   let veszély = 0.3;
-  if (mid === 'belharcba_kerülés' && ch.ctx && fegyverhossz(ch) > belharcMaxHossz(data)) veszély = 0.8;
+  if (mid === 'belharcba_kerülés' && ch.ctx && !belharcosFegyver(c, data)) veszély = 0.8;
   if (mid === 'mögékerülés') veszély = 0.5;
   const r = rnd();
   if (r > veszély) return 0;

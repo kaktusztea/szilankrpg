@@ -132,13 +132,13 @@
       }
     ]
   },
-  "pancelszuro_belharcban": {
-    "id": "pancelszuro_belharcban",
-    "név": "Páncélszúró belharcban",
+  "belharcos_fegyver": {
+    "id": "belharcos_fegyver",
+    "név": "Belharcos fegyver",
     "csoport": "harci_helyzet",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "leírás": "Belharcban a fegyverhossz-korlát rá nem vonatkozik; földön lévő ellenfélnél a rések közt szúr - a páncél SFÉ-je 0.",
+    "leírás": "Belharci helyzetben büntetés nélkül forgatható (a nem belharcos fegyver TÉ/VÉ-je belharcban 0).",
     "feltétel": [
       {
         "típus": "harci_helyzet",
@@ -147,9 +147,25 @@
     ],
     "hatás": [
       {
-        "cél": "tiltás:belharc_fegyverhossz",
+        "cél": "tiltás:belharc_fegyver",
         "mód": "letilt"
-      },
+      }
+    ]
+  },
+  "pancelszuro_belharcban": {
+    "id": "pancelszuro_belharcban",
+    "név": "Páncélszúró belharcban",
+    "csoport": "harci_helyzet",
+    "állapot": "aktív",
+    "előjel": "pozitív",
+    "leírás": "Földön lévő ellenfélnél belharcban a rések közt szúr - a páncél SFÉ-je 0.",
+    "feltétel": [
+      {
+        "típus": "harci_helyzet",
+        "id": "belharci_helyzet"
+      }
+    ],
+    "hatás": [
       {
         "cél": "SFÉ",
         "alcél": "felszerelés:páncél",

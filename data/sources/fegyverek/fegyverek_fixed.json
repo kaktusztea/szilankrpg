@@ -7,7 +7,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": ["belharcos_fegyver"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -57,7 +57,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": ["belharcos_fegyver"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -82,7 +82,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": ["belharcos_fegyver"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -182,7 +182,7 @@
     "akadály": 0,
     "övön_hordható": false,
     "ár": null,
-    "extrák": [],
+    "extrák": ["belharcos_fegyver"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -207,7 +207,7 @@
     "akadály": 0,
     "övön_hordható": false,
     "ár": null,
-    "extrák": ["manover_attores_alkalmas"],
+    "extrák": ["belharcos_fegyver", "manover_attores_alkalmas"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -232,7 +232,7 @@
     "akadály": 0,
     "övön_hordható": false,
     "ár": null,
-    "extrák": ["manover_attores_alkalmas"],
+    "extrák": ["belharcos_fegyver", "manover_attores_alkalmas"],
     "módok": [
       {
         "aktor": "kivétel",

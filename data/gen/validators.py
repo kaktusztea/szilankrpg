@@ -156,7 +156,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
             if t.get('id') in tiltas_ids: errors.append(f"{tctx}: duplikált tiltás id '{t.get('id')}'")
             tiltas_ids.add(t.get('id'))
             felt = t.get('feltétel')
-            if not isinstance(felt, list) or not felt: errors.append(f"{tctx}: 'feltétel' nem üres lista kell")
+            # üres lista = minden fegyverre él (pl. belharc_fegyver: csak extra oldja fel)
+            if not isinstance(felt, list): errors.append(f"{tctx}: 'feltétel' lista kell")
             for p in felt or []:
                 if p.get('forrás') not in TILTAS_FORRASOK:
                     errors.append(f"{tctx}: ismeretlen forrás '{p.get('forrás')}' (engedett: {sorted(TILTAS_FORRASOK)})")

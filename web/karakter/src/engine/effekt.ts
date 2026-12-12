@@ -273,8 +273,8 @@ export function arányÖsszeg(effektek: Effekt[], cél: string, arányForrás: s
 
 // ─── Tiltás-keret (engine_spec §42.4) ───────────────────────────────────────────────────────────
 // Egy harci helyzet nevesített `tiltások[]`-a fegyverenként értékelődik ki (forrás: fegyver.fegyverhossz /
-// fegyver.harcmodor). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver egy extrája
-// `{cél: "tiltás:<id>", mód: letilt}` hatással feloldja (pl. Tőr, páncélszúró: pancelszuro_belharcban).
+// fegyver.harcmodor; üres feltétel = minden fegyverre él). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver
+// egy extrája `{cél: "tiltás:<id>", mód: letilt}` hatással feloldja (pl. belharcos_fegyver → belharc_fegyver).
 
 interface AktívTiltás { id: string; leírás: string; helyzet: string }
 

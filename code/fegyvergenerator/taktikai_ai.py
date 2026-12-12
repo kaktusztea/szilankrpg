@@ -167,8 +167,8 @@ BELHARC_KEZDEMENYEZES_KULONBSEG = 3
 
 
 def belharcos_fegyver(mod: "S.FegyverMod"):
-    """'Belharcba kerülés' manőver követelménye: rövid, Közelharc-kategóriájú fegyver."""
-    return mod.fegyverhossz <= S.BELHARC_MAX_HOSSZ and mod.kategoria == "közelharci"
+    """'Belharcba kerülés' manőver követelménye: Belharcos fegyver extra + Közelharc-kategória."""
+    return S.BELHARCOS_EXTRA in mod.extrak and mod.kategoria == "közelharci"
 
 
 def helyzet_felmeres(harcos: "S.Harcos", csapatok):
@@ -235,7 +235,7 @@ def mogekerules_helyzetfuggo_mod(ctx):
 def ellenfel_mp_counter_dontes(cel: "S.Harcos", mid):
     """Visszaadja, a célpont hány MP-t fektet be counter-ként (0..2)."""
     veszelyesseg = 0.3   # alap, kis eséllyel mindig résen van
-    if mid == "belharcba_kerülés" and cel.mod.fegyverhossz > S.BELHARC_MAX_HOSSZ:
+    if mid == "belharcba_kerülés" and not belharcos_fegyver(cel.mod):
         veszelyesseg = 0.8   # hosszú fegyveresnek katasztrofális, ha belharcba kerül
     if mid == "mögékerülés":
         veszelyesseg = 0.5

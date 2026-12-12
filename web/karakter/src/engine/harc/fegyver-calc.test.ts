@@ -57,19 +57,19 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
     return { ...m, fegyver_név: név, módok: [{ ...m }] } as unknown as FegyverResult;
   };
 
-  it('tiltásokFegyverre: hossz > 1 és nem-Közelharc tiltás; a páncélszúró extrája feloldja a hossz-tiltást', () => {
+  it('tiltásokFegyverre: Belharcos fegyver extra nélkül és nem-Közelharc tiltás; az extra feloldja a fegyver-tiltást', () => {
     const ids = (n: string) => tiltásokFegyverre(def(n), belharc, data, af).map(t => t.id).sort();
-    expect(ids('Tőr')).toEqual([]);                                             // hossz 1, Közelharc
-    expect(ids('Kard, hosszú')).toEqual(['belharc_fegyverhossz', 'belharc_harcmodor']);
-    expect(ids('Hárító: Köpeny')).toEqual(['belharc_harcmodor']);                // hossz 0, Kardvívás
-    expect(ids('Tőr, páncélszúró')).toEqual([]);                                 // hossz 2, de pancelszuro_belharcban
+    expect(ids('Tőr')).toEqual([]);                                             // belharcos_fegyver, Közelharc
+    expect(ids('Kard, hosszú')).toEqual(['belharc_fegyver', 'belharc_harcmodor']);
+    expect(ids('Hárító: Köpeny')).toEqual(['belharc_fegyver', 'belharc_harcmodor']); // nincs extra, Kardvívás
+    expect(ids('Tőr, páncélszúró')).toEqual([]);                                 // hossz 2, de belharcos_fegyver
     expect(tiltásokFegyverre(def('Kard, hosszú'), nincs, data, new Set())).toEqual([]);
   });
 
   it('jelölFegyverTiltások: soronként a saját tiltások (a bemenet globális tiltás-kulcsa nem számít)', () => {
     const r = ['Tőr', 'Kard, hosszú', 'Tőr, páncélszúró'].map(sor);
-    jelölFegyverTiltások(r, belharc, data, new Set([...af, 'tiltás:belharc_fegyverhossz']));
-    expect(r.map(x => x.tiltások)).toEqual([[], ['belharc_fegyverhossz', 'belharc_harcmodor'], []]);
+    jelölFegyverTiltások(r, belharc, data, new Set([...af, 'tiltás:belharc_fegyver']));
+    expect(r.map(x => x.tiltások)).toEqual([[], ['belharc_fegyver', 'belharc_harcmodor'], []]);
     jelölFegyverTiltások(r, nincs, data, new Set());
     expect(r.map(x => x.tiltások)).toEqual([[], [], []]);
   });

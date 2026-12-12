@@ -140,7 +140,7 @@ feltétel_prefixek:
   - "fegyver_sebzésjelleg"  # pl. "fegyver_sebzésjelleg:vágó-íves" - az aktív fegyver ELSŐDLEGES módjának jellege (fegyverek_v2.json)
   - "ellenfél_fegyver_sebzésjelleg"  # pl. "ellenfél_fegyver_sebzésjelleg:zúzó" - egységes effekt-modell (engine_spec §42)
   - "ellenfél_harci_helyzet"  # pl. "ellenfél_harci_helyzet:földön_fekve" - az ELLENFÉL helyzete (KM; engine_spec §42)
-  - "tiltás"              # pl. "tiltás:belharc_fegyverhossz" - aktív nevesített tiltás (harci_helyzetek.yaml tiltások[], engine_spec §42.4)
+  - "tiltás"              # pl. "tiltás:belharc_fegyver" - aktív nevesített tiltás (harci_helyzetek.yaml tiltások[], engine_spec §42.4)
 
 # Egységes effekt-mód enum (engine_spec §42.2) - az effekt-adat `mód`/`operátor` értékei.
 # A `előny`/`hátrány` a `előny_hátrány` MÓD-KATEGÓRIA két operátor-neve (előjeles érték).

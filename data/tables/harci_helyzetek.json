@@ -1,7 +1,7 @@
 [
   {
     "név": "Belharci helyzet",
-    "infó": "Közelharc harcmodor + max 1 fegyverhossz. Belharcos fortély bónuszok. Egyéb fegyver: fegyver TÉ/VÉ=0.",
+    "infó": "Közelharc harcmodor + Belharcos fegyver extra. Belharcos fortély bónuszok. Egyéb fegyver: fegyver TÉ/VÉ=0.",
     "megjegyzések": [
       {
         "text": "Ha a képzett harcosnak sikerül ellenfele fegyvere mögé, testközelébe kerülni, ebből előnyt kovácsolhat."
@@ -40,15 +40,9 @@
     ],
     "tiltások": [
       {
-        "id": "belharc_fegyverhossz",
-        "leírás": "Max 1 fegyverhossz-kategória",
-        "feltétel": [
-          {
-            "forrás": "fegyver.fegyverhossz",
-            "operátor": ">",
-            "érték": 1
-          }
-        ]
+        "id": "belharc_fegyver",
+        "leírás": "Belharcos fegyver extra kell",
+        "feltétel": []
       },
       {
         "id": "belharc_harcmodor",
@@ -65,7 +59,7 @@
     "fegyver_override": {
       "feltétel": [
         {
-          "forrás": "tiltás:belharc_fegyverhossz",
+          "forrás": "tiltás:belharc_fegyver",
           "operátor": "==",
           "érték": true
         }

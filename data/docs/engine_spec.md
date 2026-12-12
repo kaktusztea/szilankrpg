@@ -1491,8 +1491,8 @@ Aktiváláskor:
 
   Belharcos (aki aktiválja):
     - Közelharc harcmodor kötelező (a fortély bónuszaihoz)
-    - Max 1 fegyverhosszú fegyver (tőr, kés, puszta kéz) - tiltás `belharc_fegyverhossz`
-      Kivétel: a `pancelszuro_belharcban` extrás fegyver (Tőr, páncélszúró) - az extra feloldja a tiltást
+    - Belharcos fegyver (`belharcos_fegyver` extra, fegyverenként kiosztva: tőr, kés, puszta kéz, pajzsok, …)
+      - tiltás `belharc_fegyver` (minden fegyverre él, az extra oldja fel)
     - Közelharc harcmodor - tiltás `belharc_harcmodor`
     - Puszta kéz harcértékei: TÉ=0, VÉ=0, SP=0, sebzés FP (1ÉP/5FP) - a Puszta kéz `puszta_kez_belharcban`
       extrája (feltétel: Belharci helyzet, hatás: TÉ/VÉ/SP override 0, alcél felszerelés:fegyver).
@@ -1507,20 +1507,20 @@ Aktiváláskor:
 
 #### Fegyver override mechanizmus (harci helyzet → fegyver harcértékek nullázás)
 
-Egyes harci helyzetek (`harci_helyzetek.yaml`) tartalmazhatnak `fegyver_override` mezőt, ami a fegyverek alapértékét cseréli (pl. Belharc: a túl hosszú fegyver TÉ/VÉ = 0). A kiértékelés **soronként** (kétkezesnél **kezenként**) történik: minden fegyver a SAJÁT hossza / harcmodora / extrái szerint - a feltétel a helyzet nevesített tiltására hivatkozik (§42.4 tiltás-keret).
+Egyes harci helyzetek (`harci_helyzetek.yaml`) tartalmazhatnak `fegyver_override` mezőt, ami a fegyverek alapértékét cseréli (pl. Belharc: a nem belharcos fegyver TÉ/VÉ = 0). A kiértékelés **soronként** (kétkezesnél **kezenként**) történik: minden fegyver a SAJÁT hossza / harcmodora / extrái szerint - a feltétel a helyzet nevesített tiltására hivatkozik (§42.4 tiltás-keret).
 
 ```yaml
 # harci_helyzetek.yaml példa:
 - név: "Belharci helyzet"
   id: "belharci_helyzet"
   tiltások:
-    - { id: "belharc_fegyverhossz", leírás: "Max 1 fegyverhossz-kategória",
-        feltétel: [{ forrás: "fegyver.fegyverhossz", operátor: ">", érték: 1 }] }
+    - { id: "belharc_fegyver", leírás: "Belharcos fegyver extra kell",
+        feltétel: [] }   # üres = minden fegyverre él; a belharcos_fegyver extra oldja fel
     - { id: "belharc_harcmodor", leírás: "Közelharc harcmodor kötelező",
         feltétel: [{ forrás: "fegyver.harcmodor", operátor: "!=", érték: "Közelharc" }] }
   fegyver_override:
     feltétel:
-      - { forrás: "tiltás:belharc_fegyverhossz", operátor: "==", érték: true }
+      - { forrás: "tiltás:belharc_fegyver", operátor: "==", érték: true }
     módosítók:
       - { cél: "TÉ", alcél: "felszerelés:fegyver", érték: 0, mód: "override" }
       - { cél: "VÉ", alcél: "felszerelés:fegyver", érték: 0, mód: "override" }
@@ -1915,7 +1915,7 @@ Boolean↔number normalizálás: `true` = 1, `false` = 0 (reactive engine number
 - Merevvértviselet fok 3 (VÉ): `páncél_merev == true` ÉS `páncél_lefedettség >= 70`
 - Kétkezesség fok 1 (harckeret): `kétkezes_harc == true`
 - Belharcos fok 1-2 (KÉ/TÉ/VÉ): `harci_helyzet:belharci_helyzet == true` ÉS `tiltás:belharc_harcmodor == false`
-  ÉS `tiltás:belharc_fegyverhossz == false`. A TÉ/VÉ/SP/harckeret fortély-módosítók SORONKÉNT értékelődnek ki
+  ÉS `tiltás:belharc_fegyver == false`. A TÉ/VÉ/SP/harckeret fortély-módosítók SORONKÉNT értékelődnek ki
   (`calcHarcComputed` → `calcFegyverResults(…, fortélyModsSorra)`): a `fegyver_kategória:` és `tiltás:` kulcsok a sor
   fegyverére vonatkoznak (Belharcos: csak a nem tiltott sor; Pajzshasználat `fegyver_kategória:pajzs`: csak a pajzs sora).
   A KÉ és a kétkezes eredmény a kézben lévő fegyver(ek) kulcsaival (kétkezesnél bármelyik kéz tiltása elég, §42.4)
@@ -4309,9 +4309,9 @@ Több szorzó (DÖNTÉS 2026-10-16, "keverék" szabály; md/081 "Szorzó hatáso
   Példa: Belharc `{cél: TÉ, alcél: felszerelés:fegyver, mód: override, érték: 0}`; Láncos `{cél: VÉ, alcél:
   felszerelés:pajzs, mód: szorzó, érték: 0.5}`.
 - **Tiltás-keret** (`tiltás:<id>`, 2026-10-16): egy harci helyzet nevesített `tiltások[]`-a `{id, leírás, feltétel[]}`;
-  a feltétel FEGYVERENKÉNT értékelődik ki (forrás: `fegyver.fegyverhossz`, `fegyver.harcmodor`). Hivatkozás: feltételben
+  a feltétel FEGYVERENKÉNT értékelődik ki (forrás: `fegyver.fegyverhossz`, `fegyver.harcmodor`; üres lista = minden fegyverre él). Hivatkozás: feltételben
   `{forrás: "tiltás:<id>", operátor: "==", érték: true|false}` (pl. Belharc `fegyver_override`, Belharcos fortély).
-  Feloldás: a fegyver extrája `{cél: "tiltás:<id>", mód: letilt}` hatással (pl. `pancelszuro_belharcban`). UI: a fegyver
+  Feloldás: a fegyver extrája `{cél: "tiltás:<id>", mód: letilt}` hatással (pl. `belharcos_fegyver` → `belharc_fegyver`). UI: a fegyver
   aktív tiltásai a fegyvertábla ⚠ jelzése, a kézben lévőké az Aktív fül helyzet-chipjén (`getTiltásWarnings`).
   Build-gate: tiltás-szerkezet + engedett forrás (`validate_aktiv_ful`), minden `tiltás:`/`ellenfél_harci_helyzet:`
   hivatkozás létező célra mutat (`validate_effekt_hivatkozasok`, `fortelyok.py`). Kód: `engine/effekt.ts`.

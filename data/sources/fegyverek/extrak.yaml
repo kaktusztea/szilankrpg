@@ -89,16 +89,26 @@ extrak:
     hatás:
       - {cél: VÉ, alcél: "felszerelés:fegyver", mód: override, érték: 0}
 
+  - id: belharcos_fegyver
+    név: "Belharcos fegyver"
+    csoport: harci_helyzet
+    állapot: aktív
+    előjel: pozitív
+    leírás: "Belharci helyzetben büntetés nélkül forgatható (a nem belharcos fegyver TÉ/VÉ-je belharcban 0)."
+    feltétel:
+      - {típus: harci_helyzet, id: belharci_helyzet}
+    hatás:
+      - {cél: "tiltás:belharc_fegyver", mód: letilt}   # a Belharci helyzet fegyver-tiltása erre a fegyverre nem él
+
   - id: pancelszuro_belharcban
     név: "Páncélszúró belharcban"
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
-    leírás: "Belharcban a fegyverhossz-korlát rá nem vonatkozik; földön lévő ellenfélnél a rések közt szúr - a páncél SFÉ-je 0."
+    leírás: "Földön lévő ellenfélnél belharcban a rések közt szúr - a páncél SFÉ-je 0."
     feltétel:
       - {típus: harci_helyzet, id: belharci_helyzet}
     hatás:
-      - {cél: "tiltás:belharc_fegyverhossz", mód: letilt}   # a Belharc hossz-tiltása erre a fegyverre nem él
       - {cél: SFÉ, alcél: "felszerelés:páncél", mód: override, érték: 0, feltétel: "ellenfél_harci_helyzet:földön_fekve"}   # KM: az ellenfél állapota
 
   - id: puszta_kez_belharcban
