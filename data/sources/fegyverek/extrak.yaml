@@ -151,7 +151,7 @@ extrak:
   - id: lancos_pajzs_ve_felezes
     név: "Láncos: pajzs VÉ felezés"
     csoport: harci_helyzet
-    állapot: passzív
+    állapot: aktív
     előjel: pozitív
     leírás: "A láncos fej megkerüli a pajzsot - a pajzs adta VÉ feleződik."
     feltétel:
@@ -289,8 +289,8 @@ extrak:
     állapot: passzív
     előjel: negatív
     leírás: >
-      Az ilyen fegyvert az ellenfél könnyebben kiüti kezedből, könnyebben eltöri.
-      Lefegyverzés / Fegyvertörés manővernél a passzív fél (akié a fegyver) dobása -2.
+      Az ilyen fegyvert az ellenfél könnyebben kiüti kezedből.
+      Lefegyverzés manővernél a passzív fél (akié a fegyver) dobása -2.
     feltétel:
       - {típus: forgatás, érték: egykezes}
     hatás:
@@ -326,7 +326,7 @@ extrak:
     állapot: aktív
     előjel: pozitív
     leírás: >
-      A fegyver kampós vége a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad.
+      A fegyver kampós vége (ha a kampós aktorral támadsz) a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad.
       Jelenleg nincs fegyver, ami használja (pl. glaive-szerű penge).
     feltétel:
       - {típus: aktor, érték: kampós}
@@ -394,7 +394,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: negatív
-    leírás: "A célpont páncél SFÉ-je duplán számít e lövedék ellen (pl. Dobócsillag, Parittya)."
+    leírás: "A lövedék páncél ellen különösen hatékonytalan: a célpont páncél SFÉ-je duplán számít (pl. Dobócsillag, Parittya)."
     hatás:
       - {cél: SFÉ, mód: szorzó, érték: 2}
 
