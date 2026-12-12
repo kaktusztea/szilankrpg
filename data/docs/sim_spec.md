@@ -60,6 +60,8 @@ node dist-sim/sim-mcp.mjs [--data <dir>]                              # MCP szer
 - **Automatikus státuszok** (mint az appban a `useAkadalyStatusz` / `useSérültStátusz` hook): Akadály → Fizikai, ÉP → Sérült.
   Betöltéskor felkerülnek; lépés után csak akkor alkalmazódnak újra, ha a forrás célszintje változott - így a kézi
   státusz-módosítás (pl. `beállít`) megmarad, mint az appban. A naplóban külön `változás` sor, `"ok": "auto: fizikai"`.
+  Az Akadály csak 1 nap viselet után hat (md/010_03_07): a simben a hiányzó `felszerelés.úton` = `false` (az appban `true`),
+  bekapcsolni a karakterfájlban vagy `módosít: { "felszerelés.úton": true }`-val lehet.
 - `módosít` (F4g, heterogén csapat egy sablonból): `{ "mező.útvonal": érték }` a karakter (sablon) egy-egy létező mezőjére,
   mint a `beállít` lépés (tömbindex is: `fegyverek.0.alap`); új mezőt nem vesz fel. A validáció a módosítás után fut.
 - `njk: "átlag"`: Átlag NJK, 0 MP (md/066_02 „NJK Manőver Pontok”; a `--tiszta` után is). Nélküle a karakter saját MP-je

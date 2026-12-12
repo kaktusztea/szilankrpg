@@ -4,7 +4,7 @@
   "leírás": "F2 golden: közelharc két (azonos) karakterrel - kezdeményezés, támadási sor, elhibázott támadás (VÉ csökkentés), találat (túldobás, SFÉ, ÉP), VÉ regeneráció (Harcos elme), S4 próba, haldoklás, Kaszabolás bónusz, Győzelmi szabály, haldoklás-próba, passz.",
   "környezet": {},
   "harcosok": [
-    { "id": "a", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json" },
-    { "id": "b", "oldal": 1, "karakter": "../../../../../data/karakter/test_karakter2.json" }
+    { "id": "a", "oldal": 0, "karakter": "../../../../../data/karakter/test_karakter2.json", "módosít": { "felszerelés.úton": true } },
+    { "id": "b", "oldal": 1, "karakter": "../../../../../data/karakter/test_karakter2.json", "módosít": { "felszerelés.úton": true } }
   ]
 }

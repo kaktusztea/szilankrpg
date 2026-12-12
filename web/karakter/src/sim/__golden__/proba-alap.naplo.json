@@ -499,12 +499,8 @@
         "érték": 5
       },
       {
-        "kocka": 10,
-        "érték": 1
-      },
-      {
         "kocka": 6,
-        "érték": 6
+        "érték": 1
       }
     ],
     "eredmény": {
@@ -567,29 +563,26 @@
       "bázis": 10,
       "célszám": 16,
       "ellenpróba": false,
-      "ehSzint": -1,
-      "ehForrásSzint": -1,
-      "ehForrások": [
-        "Fizikai (Fáradtság, Fejfájás): -1"
-      ],
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
       "érzék": null,
       "érzékOpciók": [],
       "szituációs": [],
       "kimenet": "dobás",
       "dobás": {
         "rolls": [
-          5,
-          1
+          5
         ],
-        "eredmény": 1
+        "eredmény": 5
       },
-      "összeg": 11,
+      "összeg": 15,
       "siker": false,
       "felirat": "Sikertelen",
       "összetett": null,
       "vállalás": {
-        "k6": 6,
-        "kritikusHiba": false
+        "k6": 1,
+        "kritikusHiba": true
       }
     },
     "változás": []
@@ -646,11 +639,9 @@
       "bázis": 6,
       "célszám": 10,
       "ellenpróba": false,
-      "ehSzint": -1,
-      "ehForrásSzint": -1,
-      "ehForrások": [
-        "Fizikai (Fáradtság, Fejfájás): -1"
-      ],
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
       "érzék": null,
       "érzékOpciók": [],
       "szituációs": [],
@@ -675,10 +666,6 @@
       {
         "kocka": 10,
         "érték": 2
-      },
-      {
-        "kocka": 10,
-        "érték": 8
       }
     ],
     "eredmény": {
@@ -721,19 +708,16 @@
       "bázis": 2,
       "célszám": 12,
       "ellenpróba": false,
-      "ehSzint": -1,
-      "ehForrásSzint": -1,
-      "ehForrások": [
-        "Fizikai (Fáradtság, Fejfájás): -1"
-      ],
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
       "érzék": null,
       "érzékOpciók": [],
       "szituációs": [],
       "kimenet": "dobás",
       "dobás": {
         "rolls": [
-          2,
-          8
+          2
         ],
         "eredmény": 2
       },
@@ -998,11 +982,9 @@
       "bázis": 0,
       "célszám": 12,
       "ellenpróba": false,
-      "ehSzint": -1,
-      "ehForrásSzint": -1,
-      "ehForrások": [
-        "Fizikai (Fáradtság, Fejfájás): -1"
-      ],
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
       "érzék": null,
       "érzékOpciók": [],
       "szituációs": [],
@@ -1039,11 +1021,9 @@
       "bázis": 1,
       "célszám": 12,
       "ellenpróba": false,
-      "ehSzint": -1,
-      "ehForrásSzint": -1,
-      "ehForrások": [
-        "Fizikai (Fáradtság, Fejfájás): -1"
-      ],
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
       "érzék": null,
       "érzékOpciók": [],
       "szituációs": [],
@@ -1067,10 +1047,6 @@
       {
         "kocka": 10,
         "érték": 10
-      },
-      {
-        "kocka": 10,
-        "érték": 8
       }
     ],
     "eredmény": {
@@ -1133,23 +1109,20 @@
       "bázis": 7,
       "célszám": null,
       "ellenpróba": true,
-      "ehSzint": -1,
-      "ehForrásSzint": -1,
-      "ehForrások": [
-        "Fizikai (Fáradtság, Fejfájás): -1"
-      ],
+      "ehSzint": 0,
+      "ehForrásSzint": 0,
+      "ehForrások": [],
       "érzék": null,
       "érzékOpciók": [],
       "szituációs": [],
       "kimenet": "dobás",
       "dobás": {
         "rolls": [
-          10,
-          8
+          10
         ],
-        "eredmény": 8
+        "eredmény": 10
       },
-      "összeg": 15,
+      "összeg": 17,
       "siker": null,
       "felirat": null,
       "összetett": null,
@@ -1175,8 +1148,7 @@
         "harcos": "teszt",
         "mező": "session.aktív_státuszok",
         "előtte": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "utána": [
           "érzékvesztés: Látás (2)"

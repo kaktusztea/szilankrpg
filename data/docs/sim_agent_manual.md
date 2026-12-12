@@ -78,6 +78,7 @@ npm run sim:build          # → dist-sim/sim.mjs (CLI) + dist-sim/sim-mcp.mjs (
   Ezt a lépések változtatják. Ha a harc előtt mást akarsz (pl. tiszta lap), a karakter JSON-ban állítsd be, vagy egy
   `beállít` lépéssel.
 - Automatikus státuszok (mint az appban): Akadály → Fizikai, ÉP → Sérült. Ezeket a sim maga teszi fel.
+  Az Akadály csak `felszerelés.úton: true` mellett (egész napos menetelés után) jár, a hiányzó mező a simben "nincs úton".
 
 ---
 

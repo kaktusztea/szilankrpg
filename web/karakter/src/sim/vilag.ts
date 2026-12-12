@@ -163,6 +163,8 @@ export function kezdőVilág(f: Forgatókönyv, data: GameData): Világ {
     k.session = { ...DEFAULT_SESSION, ...k.session };
     // Optional karakter field: present (as "none") so a scenario's `módosít` can set it.
     k.lény_regeneráció ??= { vé_teljes: false, ép: 0 };
+    // Akadály (md/010_03_07) needs a day of travel: in a scene default to "not travelling" unless the file says úton: true.
+    if (k.felszerelés) k.felszerelés.úton ??= false;
     for (const [mező, érték] of Object.entries(módosít ?? {})) {
       try { mezőÍr(k, mező, érték); } catch (e) { throw new SimHiba(`${h.id}: módosít: ${(e as Error).message}`); }
     }

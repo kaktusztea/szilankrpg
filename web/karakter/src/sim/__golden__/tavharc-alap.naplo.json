@@ -268,29 +268,18 @@
         "harcos": "b",
         "mező": "session.aktív_státuszok",
         "előtte": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "utána": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ]
       },
       {
         "harcos": "b",
         "mező": "session.auto_státuszok",
-        "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
+        "előtte": {},
         "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
           "sérült": {
             "fok": 1,
             "alatta": 0
@@ -695,29 +684,18 @@
         "harcos": "a",
         "mező": "session.aktív_státuszok",
         "előtte": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "utána": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ]
       },
       {
         "harcos": "a",
         "mező": "session.auto_státuszok",
-        "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
+        "előtte": {},
         "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
           "sérült": {
             "fok": 1,
             "alatta": 0
@@ -1077,12 +1055,10 @@
         "mező": "session.aktív_státuszok",
         "előtte": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ],
         "utána": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (3)"
         ]
       },
@@ -1090,20 +1066,12 @@
         "harcos": "b",
         "mező": "session.auto_státuszok",
         "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
           "sérült": {
             "fok": 1,
             "alatta": 0
           }
         },
         "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
           "sérült": {
             "fok": 3,
             "alatta": 0

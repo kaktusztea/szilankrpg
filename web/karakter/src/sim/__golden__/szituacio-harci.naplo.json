@@ -645,10 +645,6 @@
       {
         "kocka": 20,
         "érték": 2
-      },
-      {
-        "kocka": 20,
-        "érték": 7
       }
     ],
     "eredmény": {
@@ -671,11 +667,10 @@
           "id": "b",
           "alap": 19,
           "kézi": 0,
-          "eh": -1,
+          "eh": 0,
           "dobás": {
             "rolls": [
-              2,
-              7
+              2
             ],
             "eredmény": 2
           },
@@ -3094,29 +3089,18 @@
         "harcos": "b",
         "mező": "session.aktív_státuszok",
         "előtte": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "utána": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ]
       },
       {
         "harcos": "b",
         "mező": "session.auto_státuszok",
-        "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
+        "előtte": {},
         "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
           "sérült": {
             "fok": 1,
             "alatta": 0
@@ -3411,12 +3395,10 @@
         "mező": "session.aktív_státuszok",
         "előtte": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ],
         "utána": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "ok": "auto: sérült"
       }
@@ -4185,29 +4167,18 @@
         "harcos": "b",
         "mező": "session.aktív_státuszok",
         "előtte": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "utána": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ]
       },
       {
         "harcos": "b",
         "mező": "session.auto_státuszok",
-        "előtte": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
+        "előtte": {},
         "utána": {
-          "fizikai": {
-            "fok": 1,
-            "alatta": 0
-          },
           "sérült": {
             "fok": 1,
             "alatta": 0
@@ -4588,12 +4559,10 @@
         "mező": "session.aktív_státuszok",
         "előtte": [
           "hangulat (1)",
-          "fizikai (1)",
           "sérült (1)"
         ],
         "utána": [
-          "hangulat (1)",
-          "fizikai (1)"
+          "hangulat (1)"
         ],
         "ok": "auto: sérült"
       }
@@ -7757,14 +7726,6 @@
       {
         "kocka": 20,
         "érték": 19
-      },
-      {
-        "kocka": 20,
-        "érték": 6
-      },
-      {
-        "kocka": 20,
-        "érték": 12
       }
     ],
     "eredmény": {
@@ -7773,11 +7734,10 @@
           "id": "a",
           "alap": 19,
           "kézi": -6,
-          "eh": -1,
+          "eh": 0,
           "dobás": {
             "rolls": [
-              6,
-              13
+              6
             ],
             "eredmény": 6
           },
@@ -7787,22 +7747,21 @@
           "id": "b",
           "alap": 19,
           "kézi": 0,
-          "eh": -2,
+          "eh": -1,
           "dobás": {
             "rolls": [
-              19,
-              6,
-              12
+              13,
+              19
             ],
-            "eredmény": 6
+            "eredmény": 13
           },
-          "ké": 25
+          "ké": 32
         }
       ],
       "sorrend": [
         {
           "id": "b",
-          "ké": 25
+          "ké": 32
         },
         {
           "id": "a",

@@ -108,15 +108,17 @@ describe('sim bemenet-ellenőrzés', () => {
     expect(vé).toBeGreaterThan(0);
     expect(harcos(világ, 'a').karakter.session.vé_csökkenés - harcos(v, 'a').karakter.session.vé_csökkenés).toBe(vé);
   });
-  it('automatikus státusz: betöltéskor felkerül, kézi törlés megmarad, forrás-változásra újra', () => {
-    // test_karakter2: metal armour → Akadály → Fizikai (1), like the app's useAkadalyStatusz.
-    expect(világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');
-    const kézi = végrehajt(világ, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_státuszok', érték: [] }, 0, data);
+  it('automatikus státusz: úton alapból nem, bekapcsolva felkerül, kézi törlés megmarad, forrás-változásra újra', () => {
+    // Missing úton = not travelling in the sim → no Akadály status on load.
+    expect(világ.harcosok[0].karakter.session.aktív_státuszok).not.toContain('fizikai (1)');
+    // test_karakter2: metal armour + úton → Akadály → Fizikai (1), like the app's useAkadalyStatusz.
+    const felsz = { ...data.testKarakter.felszerelés, úton: true };
+    const úton = végrehajt(világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: felsz }, 0, data);
+    expect(úton.világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');
+    const kézi = végrehajt(úton.világ, { lépés: 'beállít', ki: 'a', mező: 'session.aktív_státuszok', érték: [] }, 1, data);
     expect(kézi.világ.harcosok[0].karakter.session.aktív_státuszok).toEqual([]);
-    // Akadály off (not travelling, md/010_03_07) → source 0, then on again → re-applied.
-    const felsz = data.testKarakter.felszerelés;
-    const nyugton = végrehajt(kézi.világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: { ...felsz, úton: false } }, 1, data);
-    const vissza = végrehajt(nyugton.világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: felsz }, 2, data);
+    const nyugton = végrehajt(kézi.világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: { ...felsz, úton: false } }, 2, data);
+    const vissza = végrehajt(nyugton.világ, { lépés: 'beállít', ki: 'a', mező: 'felszerelés', érték: felsz }, 3, data);
     expect(vissza.világ.harcosok[0].karakter.session.aktív_státuszok).toContain('fizikai (1)');
     expect(vissza.bejegyzés.változás.at(-1)?.ok).toBe('auto: fizikai');
   });
