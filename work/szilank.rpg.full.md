@@ -813,7 +813,7 @@ Mielőtt a részletekbe ugranánk, hasznos lehet egy tömör áttekintő strukt�
 - Harci helyzetek: adott, vagy kialakított harci Státuszok
 - Harci taktikák: harci jelleg általános, tudatos eltolása egy irányba
 - Manőverek: egyszeri trükkök
-  - Manőver Alap: `Összes költött HM / 3 ↑`
+  - Manőver Alap: `Összes költött HM / 10 ↑`
   - Manőver Pontok: `2 x (Harcmodorok szint összege / Tapasztalati Szint ↑)`
 
 ### Távolsági harcrendszer
@@ -872,6 +872,16 @@ Egy szubjektív lista, hogy mely alrendszerek adják a `Szilánk` "egyedi DNS"-�
 ## Tanácsok
 
 Nyilván minden mesélő és parti más, de pár jótanács segíthet, hogy a `Szilánk` rendszerének használatakor könnyebben gördüljön a játék.
+
+<br />
+
+---
+
+## Időnyomás és követése
+
+Itt a **narratív utat** javasoljuk. Gyakran előfordul, hogy akció közben limitált idő áll rendelkezésre egy cselekménysorozat elvégzésére. Ilyenkor ne bajlódjunk másodpercekkel, percekkel. A KM rajzoljon fel inkább `X` darab szegmenst, amelyek egy óralapot osztanak fel. Minden jelentősebb cselekmény elhasznál ezekből egy darabot.
+
+Egy időszelet lehet `1` harci kör, de akár `3` is, vagy egy rövidebb üldözéses jelenet, esetleg párbeszéd - NEM fix időmennyiséget jelölnek, hanem narratív jeleneteket. Amint a szegmensek elfogytak, az idő is letelt, a játékosok kifutottak az időből. A hátralevő szegmensek számát a játékosok is ismerjék - így az izgalom végig ott lebeg majd a fejük felett.
 
 <br />
 
@@ -949,6 +959,8 @@ A szabályrendszer dokumentumaiban speciális unicode karaktereket használunk j
 - "egyes rész páratlan" → `0`
 - "egyes rész páros" → `1`
 - `10,20` dobott érték → `2`
+- `VÉ` csökkentésnél a Támadó dobás `k20` a forrás
+- Előny/Hátrány esetén a számító kocka a forrás
 
 ✨ Mágia
 
@@ -1195,7 +1207,7 @@ Most a [Képzettségek listáját](030_01_kepzettseglista.md) tekintsd át, majd
 
 Karakteralkotó Pontjaidat [Fortélyok](040_fortelyok.md) felvételére is költheted, amelyek változóan, `[1-4]` fokúak is lehetnek. Ezek nem szélesen skálázandó, hanem "szűk", biztos tudást adhatnak, vagy egy képzettség egy meglevő aspektusának erősítését végezhetik - jellemzően `+2` bónuszt adva fokonként.
 
-A [Kiemelt Fortélyok](041_kiemelt_fortelyok.md) három egyedi ismeretet adnak, amelyekre nem kell `KP`-t költened.
+A [Kiemelt Fortélyok](041_kiemelt_fortelyok.md) egyedi ismeretet adnak, speciális `KP` kezeléssel.
 
 A [Szabad Fortélyok](042_szabad_fortelyok.md) - melyekből Tapasztalati Szintenként `1 db` **ingyen jár** - specializált, egy, vagy több képzettséget [kiterjesztő](030_08_01_kepzettsegek_fortelyok_kapcsolata.md#2-k%C3%A9pzetts%C3%A9gek-kiterjeszt%C3%A9se-fort%C3%A9lyokkal) ismeretek.
 
@@ -2572,7 +2584,7 @@ Adott Bónusz • Nehézség
 
 Azt, hogy egy próbába hányan segíthetnek be, az helyzetfüggő, nem akarunk erre képletet megadni. A KM döntsön az ésszerűség határain belül.
 
-br />
+<br />
 
 ---
 
@@ -2777,6 +2789,7 @@ A játékosnak a fenti **Karakteralkotó Pontjaiból** kell felvennie a követke
 Az alábbi [Kiemelt fortélyok](041_kiemelt_fortelyok.md) után további `KP` javadalmazást kaphatsz (kizárólag) karakteralkotáskor.
 
 - [Analfabéta](fortelyok.kiemelt/analfabeta.md)
+- [Apró méretű lény](fortelyok.kiemelt/apro_meretu_leny.md)
 - [Családos](fortelyok.kiemelt/csalados.md)
 - [Süketség](fortelyok.kiemelt/suketseg.md)
 - [Tartós sérültség](fortelyok.kiemelt/tartos_serultseg.md)
@@ -3074,7 +3087,7 @@ Természetesen ez a másik karakter oldalán is igaz, így szélsőséges esetbe
 
 ## 🔆 Ökölszabály: Védő Érték eltolás
 
-**Védő Értékedet** legfeljebb `-10/+10` értékkel tolhatod el (taktikák kombinálása esetén is).
+**Védő Értékedet** legfeljebb `-12/+12` értékkel tolhatod el (taktikák kombinálása esetén is). Az ezt túllépő taktika-kombináció nem választható.
 
 ## 🔆 Ökölszabály: Előny/Hátrány korlátok
 
@@ -8946,18 +8959,18 @@ Alább összesen `5` ilyen különálló harcmodor képzettség általános leí
 
 #### 🌟 `6.szint`
 
-[Skálázható Harci taktikák](../../065_02_harci_taktikak.md): Támadó, Védő, Kezdeményező, Támadás erőből
+[Harci taktikák](../../065_02_harci_taktikak.md#-harcmodor-szint-max): Támadó, Védő, Támadás erőből
 
 ```
-Skálázható Harci taktikák
-+4: Maximális felső korlátjuk ennyire nő
+Támadó, Védő, Támadás erőből taktika
+MAX: +4
 ```
 
 #### 🌟 `9.szint`
 
 ```
-Skálázható Harci taktikák
-+5: Maximális felső korlátjuk ennyire nő
+Támadó, Védő, Támadás erőből taktika
+MAX: +5
 ```
 
 Ha kezedbe veszel egy fegyvert, meg tudod mondani, mekkora az [Ideája](../../068_01_02_fegyver_idea.md). Ha leplezetlen mágia van benne azt is érzékeled.
@@ -8965,8 +8978,8 @@ Ha kezedbe veszel egy fegyvert, meg tudod mondani, mekkora az [Ideája](../../06
 #### 🌟 `12.szint`
 
 ```
-Skálázható Harci taktikák
-+6: Maximális felső korlátjuk ennyire nő
+Támadó, Védő, Támadás erőből taktika
+MAX: +6
 ```
 
 - Bármilyen fegyvert veszel a kezedbe, annak Sebzése mágikus lesz.
@@ -12110,13 +12123,13 @@ Az egyes képzettségszintek `KP` igénye az alábbi táblázatban található:
  6.szint:  18 KP   (+5KP)  (Kismester)
  7.szint:  24 KP   (+6KP)
  8.szint:  31 KP   (+7KP)
- 9.szint:  38 KP   (+7KP)  (Mester)
-10.szint:  46 KP   (+8KP)
-11.szint:  55 KP   (+9KP)
-12.szint:  65 KP   (+10KP) (Nagymester)
-13.szint:  76 KP   (+11KP)
-14.szint:  88 KP   (+12KP)
-15.szint: 101 KP   (+13KP) (Legenda)
+ 9.szint:  39 KP   (+8KP)  (Mester)
+10.szint:  48 KP   (+9KP)
+11.szint:  58 KP   (+10KP)
+12.szint:  69 KP   (+11KP) (Nagymester)
+13.szint:  81 KP   (+12KP)
+14.szint:  94 KP   (+13KP)
+15.szint: 108 KP   (+14KP) (Legenda)
 ```
 
 <!-- tag: md_codeblock_kepzettsegkp_end -->
@@ -12514,7 +12527,7 @@ Szituáció: Tetves rontott Mászás képzettségpróbát vét a szikla feléné
   - `1`: végzetes hiba
   - `2,3`: a bevetett `2` Erő pont mérséklése miatt ezeknél nincs végzetes hiba (amúgy lenne)
 
-br />
+<br />
 
 ---
 
@@ -13266,7 +13279,7 @@ Fortély: 6 KP / fok
 
 A Fortélyokat nehézségük és összetettségük szerint csoportosítjuk. Lehetnek `1`, vagy több fokúak, minden fok költsége: `6 KP`.
 
-Több fokú fortélyoknál szintlépéskor egyszerre csak `1` fokot lehet fejlődni, még akkor is, ha lenne elég `KP` többre is. **Ez alól kivétel az 1. szint (karakteralkotás).**
+Több fokú fortélyoknál szintlépéskor egyszerre csak `1` fokot lehet fejlődni, még akkor is, ha lenne elég `KP` többre is. **Ez alól kivétel a karakteralkotás (a kezdő Tapasztalati Szint).**
 
 A fortélyoknak lehetnek **követelményei**:\
 Tulajdonságok elvárt értékei, képzettségek elvárt szintje, esetleg más fortélyok megléte, vagy valamilyen nem számszerűsíthető körülmény.
@@ -13302,7 +13315,7 @@ Erről a [Képzettségek és fortélyok kapcsolata](030_08_01_kepzettsegek_forte
 
 <!-- tag: kiemelt_fortely -->
 
-A Kiemelt Fortélyok alá három, egyedi ismeret tartozik, amelyek nem sorolhatóak be más fortélyok közé. Mindegyik többször felvehető. Egyedi szabályaikat lásd a leírásukban.
+A Kiemelt Fortélyok alá egyedi ismeretek tartoznak, amelyek nem sorolhatóak be más fortélyok közé.
 
 #### [Nyelvismeret](fortelyok.kiemelt/nyelvismeret.md) 🔁
 
@@ -17283,7 +17296,7 @@ Jellemzően NJK ismeret
 
 Nem tudsz írni és olvasni.
 
-A Szilánk karakterei alapból tudnak írni/olvasni. Amennyiben olyan karaktert szeretnél, aki írás- és olvasástudatlan, akkor felveheted ezt a kiemelt fortélyt (csak `1.` Tapasztalati Szinten).
+A Szilánk karakterei alapból tudnak írni/olvasni. Amennyiben olyan karaktert szeretnél, aki írás- és olvasástudatlan, akkor felveheted ezt a kiemelt fortélyt (csak karakteralkotáskor, a kezdő Tapasztalati Szinten).
 
 ### KP bónusz
 
@@ -17308,7 +17321,7 @@ Amennyiben karaktered később mégis megtanulnál írni/olvasni, töröld ezt a
 
 ## 🟣 Apró méretű lény (1)
 
-Apró termetű lények - mint például az Erdőpille - számára `1.` Tapasztalati Szinten kötelező fortély. Később nem is vehető fel.
+Apró termetű lények - mint például az Erdőpille - számára karakteralkotáskor (a kezdő Tapasztalati Szinten) kötelező fortély. Később nem is vehető fel.
 
 Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../021_faj_hatterek.md) ez szerepel.
 
@@ -17320,7 +17333,7 @@ Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../021
 
 🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `18 KP` bónuszt!
 
-🔆 Csak `1.` tapasztalati szinten vehető fel
+🔆 Csak karakteralkotáskor (a kezdő Tapasztalati Szinten) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 
@@ -17438,6 +17451,8 @@ Az előírt mennyiség felett a KM egy kaland végén tetszés szerint adhat a k
 ```
 
 Karaktered már `1.` Tapasztalati Szinten és onnan kezdve minden `2.` Tapasztalati Szinten kap "ingyen" egy általad választott és KM által jóváhagyott Kultúrkör fortélyt. Tehát `1, 3, 5, 7, stb` TSz alkalmával.
+
+Ennél többet csak a KM adhat (Kiérdemelt), `KP`-ból nem vehető.
 
 ⚡ Példa: "Kultúrkör: Tor0n"; "Kultúrkör: Py4rron"
 
@@ -17574,9 +17589,16 @@ Lexikum képzettségpróba
 
 ## 🟣 Nagy méretű lény (3)
 
-Nagy termetű lények, - mint például az Óriások különféle alfajai - számára `1.` Tapasztalati Szinten kötelező fortély. Később nem vehető fel, a lény méretétől függően `3` fokra osztottuk.
+Nagy termetű lények, - mint például az Óriások különféle alfajai - számára karakteralkotáskor (a kezdő Tapasztalati Szinten) kötelező fortély. Később nem vehető fel, a lény méretétől függően `3` fokra osztottuk.
 
 A nagy méret, magasabb Életerőt is jelent, ezért karaktered `ÉP` értéke alaphelyzetben is jelentősen magasabb. Nyilvánvalóan csak olyan lény veheti fel, amelynek [Faj Hátterénél](../template/faj_hatter.md) ez szerepel.
+
+### KP költség
+
+```
+6 KP / fok
+(ezért fizetned kell)
+```
 
 ### 1. fok
 
@@ -17718,7 +17740,7 @@ Süket karakter indítása esetén a karakter **hallás** érzékére permanens 
 
 🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `12 KP` bónuszt!
 
-🔆 Csak `1.` tapasztalati szinten vehető fel
+🔆 Csak karakteralkotáskor (a kezdő Tapasztalati Szinten) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 
@@ -17726,7 +17748,7 @@ Süket karakter indítása esetén a karakter **hallás** érzékére permanens 
 
 ### Süketség magasabb tapasztalati szinten
 
-**Fontos**: ha a karakter később (nem `1.szinten`, karakteralkotáskor) süketül meg teljesen, akkor természetesen NEM jár a `KP` bónusz.
+**Fontos**: ha a karakter később (nem karakteralkotáskor) süketül meg teljesen, akkor természetesen NEM jár a `KP` bónusz.
 
 ---
 
@@ -17754,13 +17776,13 @@ Tartós sérültségért
 
 🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `KP`-kat!
 
-🔆 Csak `1.` tapasztalati szinten vehető fel
+🔆 Csak karakteralkotáskor (a kezdő Tapasztalati Szinten) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 
 ### Sérülés magasabb tapasztalati szinten
 
-**Fontos**: ha a karakter később, tehát **nem** `1.szinten`, karakteralkotáskor sérül le tartósan, akkor természetesen NEM jár a fenti `KP` bónusz.
+**Fontos**: ha a karakter később, tehát **nem** karakteralkotáskor sérül le tartósan, akkor természetesen NEM jár a fenti `KP` bónusz.
 
 ### Későbbi gyógyulás
 
@@ -17787,9 +17809,9 @@ Vak karakter indítása esetén a karakter **látás** érzékére permanens [É
 +18 KP bónusz Vakságért
 ```
 
-🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `12 KP` bónuszt!
+🔆 Speciális fortély, mert nincs `KP` költsége, sőt, felvételéért cserébe **kapsz** `KP` bónuszt!
 
-🔆 Csak `1.` tapasztalati szinten vehető fel
+🔆 Csak karakteralkotáskor (a kezdő Tapasztalati Szinten) vehető fel
 
 🔆 Az így kapott KP [primer ismeretekre](../010_09_primer_szekunder_ismeretek.md) is fordítható.
 
@@ -17797,7 +17819,7 @@ Vak karakter indítása esetén a karakter **látás** érzékére permanens [É
 
 ### Vakság magasabb tapasztalati szinten
 
-**Fontos**: ha a karakter később (nem `1.szinten`, karakteralkotáskor) vakul meg, akkor természetesen NEM jár a `KP` bónusz.
+**Fontos**: ha a karakter később (nem karakteralkotáskor) vakul meg, akkor természetesen NEM jár a `KP` bónusz.
 
 ---
 
@@ -19875,7 +19897,7 @@ Mágikus tradíció szintje
 
 A mágikus tradíciók részét képezi a mágiatörténet, a mágikus legendák, illetve az adott tradíció alá tartozó kultúra, továbbá a **Metamágia** Arkánum képzettség, amelynek szintje egyenlő magával a **Tradíció** képzettséggel (ingyen).
 
-Magát a varázslást a beavatott csak `6.` szintű mágia Tradíciótól képes végezni, valamint ez a szint az előfeltétele az Arkánumok `3.` szintű felvételének is.
+Magát a varázslást a beavatott csak `3.` szintű mágia Tradíciótól képes végezni, valamint ez a szint az előfeltétele az Arkánumok `3.` szintű felvételének is.
 
 A fentiekből következik, hogy egy karakter leghamarabb `3.` tapasztalati szinten képes először varázsolni - amennyiben maximális mértékben növelte Tradíció képzettségét.
 
@@ -21205,7 +21227,7 @@ Edzettség Tulajdonságpróba
 Nehézség: 4 (Átlagos)
 ```
 
-Ha a karakter `ÉP` értéke `0`-ra zuhan, akkor haldokolni kezd és a [Sérült - Haldoklás](082_statuszok.md#%EF%B8%8F-s%C3%A9r%C3%BClt-3-haldokl%C3%A1s) Státuszt kapja. Ha további sebet kap, meghal.
+Ha a karakter `ÉP` értéke `0`-ra zuhan, akkor haldokolni kezd és a [Sérült - Haldoklás](082_statuszok.md#%EF%B8%8F-s%C3%A9r%C3%BClt-3-haldokl%C3%A1s) Státuszt kapja. Ha további `ÉP` sebet kap, meghal.
 
 Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
 
@@ -21218,7 +21240,7 @@ Kirurgia
 Nehézség: 9 (Átlagos)
 ```
 
-Ha egy karaktert stabilizáltak, akkor nem kell `Edzettség` próbát dobnia, de továbbra is igaz rá, hogy minden további sebzés azonnal végez vele.
+Ha egy karaktert stabilizáltak, akkor nem kell `Edzettség` próbát dobnia, de továbbra is igaz rá, hogy minden további `ÉP` seb azonnal végez vele.
 
 <br />
 
@@ -21302,7 +21324,7 @@ Siker esetén ezt a próbát a következő sebesüléskor kell csak újradobnia.
 
 ### ⚡ Példa Fájdalomtűrés `TÉ` módosítóira
 
-Tetves, a tolvaj Fájdalomtűrése `5.szintű`, ez `2` pontot enyhít.\
+Tetves, a tolvaj Fájdalomtűrése `6.szintű`, ez `2` pontot enyhít.\
 Ekkor az ő sebesülés táblázata így néz ki:
 
 ```
@@ -21722,7 +21744,7 @@ A `CM` pontok a [Célzó Érték](071_tavharc_ce.md) (`CÉ`) általános növel�
 ```
 Maximum felvehető
 CM összesen:
-  2 / TSz
+  2 x TSz
 ```
 
 <br />
@@ -21734,7 +21756,7 @@ CM összesen:
 ```
 (TÉ HM)  diff  (VÉ HM)
 
-Max: (TSz / 2)
+Max: (TSz / 2) ↓
 ```
 
 Azaz a `TÉ` és `VÉ` értékekre költött `HM` pontok különbsége nem lehet nagyobb, mint: `Tapasztalati Szint / 2  ↓`
@@ -22105,7 +22127,7 @@ Sebzés jellege
  → Elsődleges sebzési forma
    az alapértelmezett
  → Másodlagos támadási formával
-   TÉ:-2 módosító
+   Hátrány-1 Sebzésdobásra
 
 ```
 
@@ -22122,7 +22144,8 @@ Sebzés jellege
 ### 😵 VÉ csökkentés ( TÉ < VÉ )
 
 ```
-k20P == k20 egyes része páratlan/páros/nullás
+k20P == Támadó dobás k20 "egyes"
+        része páratlan/páros/nullás
 
 0: 1,3,5,7,9,11,13,15,17,19
 1: 2,4,6,8,12,14,16,18
@@ -22422,6 +22445,8 @@ Egy tapasztalt harcos magasabb `Védő Értékkel` indul, így ő tovább képes
 Az, hogy milyen mértékben csökkented ellenfeled `Védő Értékét`, az fegyvereitek fegyverhossz-kategória-különbségétől függ. Értelemszerűen a nagyobb fegyverhossz-kategóriával rendelkező előnyben van. A fegyverméretekről bővebben [itt olvashatsz](068_01_00_fegyverek_altalanos_szabalyai.md).
 
 A fentiek adminisztrálása elsőre plusz teherként tűnhet fel, valójában viszont a csökkenő `VÉ` rövidebb harcokat eredményez - főleg több ellenfél ellen küzdve, ami gyors vereséghez vezethet.
+
+A `k20P` értékét a sikertelen Támadó dobás `k20` kockájáról olvasod le (Előny/Hátrány esetén a számító kockából), nincs külön dobás. Lásd: [Szimbólumok → k20P](006_szimbolumok_jelzok.md).
 
 Az aktuális fegyverméretek különbségét [Harci helyzetekkel](065_03_04_fegyver_harci_helyzetek.md) (harci státuszokkal) modellezzük.
 
@@ -23012,36 +23037,65 @@ Felszerelés keretben
 
 ⚡Lássunk egy konkrét összecsapást, hiszen egy példa többet ér száz oldal szabályleírásnál!
 
+- [A szereplők](#a-szereplők)
+- [1. kör: rajtaütés](#1-kör-rajtaütés)
+- [2. kör: a lovag visszavág](#2-kör-a-lovag-visszavág)
+- [3. kör: a láncing alá](#3-kör-a-láncing-alá)
+- [4. kör: mindent egy lapra](#4-kör-mindent-egy-lapra)
+- [Összegzés](#összegzés)
+
+---
+
+## A szereplők
+
 ### Lord Gustav, Domvik lovagja
 
 ```
-KÉ: 12  TÉ: 37  VÉ: 54
-ÉP: 40
-Erő: +3
-Edzettség: +3
-Manőver Alap: 3
+Tapasztalati szint: 8
+
+Erő: +3       Edzettség: +3
+Ügyesség: +1  Gyorsaság: +0
+Intelligencia: +0  Önuralom: +2
+
+Kardvívás: 8.szint  (TÉ/VÉ: +5)
+Fájdalomtűrés: 8.szint
+HM: TÉ 4, VÉ 4
+Mesterfegyver (Hosszú kard): 1.fok
 ```
 
 ```
 Fegyver: Hosszú kard  (fegyverhossz: 3)
-Sebzés: k20+5 (V/S)  (Erőbónusszal)
-
-Fájdalomtűrés (8)
-  → 3 könnyítés a TÉ levonásokra
+  Vágó-egyenes (elsődleges)
+    TÉ: 6, VÉ: 6, SP: +5, Sebesség: 7
 ```
 
 ```
-Páncél (80% lefedettség)
-• Láncing torzó (MGT:8)
-  +3 tag: felkarok, combok, lábszár
-• Átlagos minőség (1 MGT / tag)
-• Alapanyag: Acél (+0)
-• Erő: -3
-
+Páncél: acél láncing, átlagos kidolgozottság
+  Torzó + 3 tag (felkar, alkar, comb)
+  Lefedettség: 80%
+  Fedetlen: lábszár, fej
 SFÉ: 10
-MGT: 8 = 8 + (3 x 1) -3
- → Harckeretre -8  → T/K: 1
+MGT: 8 = 8 (lánc torzó) + 3 x 1 (tagok) - 3 (Erő)
 ```
+
+#### Harcértékek (Lord Gustav)
+
+```
+KÉ = 0 + 0 (Gyors) + 0 (Int) + 8 (TSz)            =  8
+TÉ = 10 + 3 (Erő) + 1 (Ügy) + 0 (Gyors)
+   + 4 (HM) + 5 (Kardvívás) + 6 (fegyver) + 1 (Mf) = 30
+VÉ = 30 + 1 (Ügy) + 0 (Gyors)
+   + 4 (HM) + 5 (Kardvívás) + 6 (fegyver) + 1 (Mf) = 47
+SP = k20 + 5 (fegyver) + 3 (Erő) + 1 (Mf)          = k20 + 9
+ÉP = 28 + 3 x 4 (Edzettség)                        = 40
+
+Harckeret = 8 (Kardvívás) + 0 (Gyors) - 8 (MGT) = 0
+  → 1 támadás / kör
+Manőver Alap = 8 HM / 10 ↑ = 1
+Manőver Pont = 2 x (8 / 8) = 2
+```
+
+🔆 Gustav egész nap láncingben járta a várost, így az [Akadály](010_03_07_akadaly.md) miatt `Fizikai (1)` Státusz van rajta: `Hátrány-1` a Kezdeményező dobására.
 
 #### Életerő Pontok (Lord Gustav: 40)
 
@@ -23064,7 +23118,7 @@ MGT: 8 = 8 + (3 x 1) -3
 
 ```
 TÉ levonás összes
-(3 könnyítéssel)
+(Fájdalomtűrés 8: 3 enyhítés)
 
 S1:    -
 S2:    -
@@ -23077,27 +23131,49 @@ S4:  -6 TÉ
 ### Tetves, a bérgyilkos
 
 ```
-KÉ: 10  TÉ: 35  VÉ: 52
-ÉP: 32
-Edzettség: +1
-Manőver Alap: 3
+Tapasztalati szint: 7
+
+Erő: +1       Edzettség: +1
+Ügyesség: +3  Gyorsaság: +3
+Intelligencia: +1  Önuralom: +1
+
+Kardvívás: 7.szint  (TÉ/VÉ: +4)
+Fájdalomtűrés: 6.szint
+HM: TÉ 5, VÉ 3
+Mesterfegyver (Rövid kard): 1.fok
 ```
 
 ```
-Fegyver: Rövidkard (fegyverhossz: 2)
-Sebzés: k20+2 (V/S)
-
-Fájdalomtűrés (6)
- → 2 könnyítés a TÉ levonásokra
-
-Harcmodor: 6.szint
- → Precíz támadás manőverek
-   alkalmazhatóak
+Fegyver: Rövid kard  (fegyverhossz: 2)
+  Vágó-egyenes (elsődleges)
+    TÉ: 4, VÉ: 4, SP: +3, Sebesség: 6
+  Szúró (másodlagos)
+    TÉ: 3, VÉ: 3, SP: +4
+  Erőbónusz limit: 2
 ```
 
 ```
 Páncél: -
 SFÉ: -
+```
+
+#### Harcértékek (Tetves)
+
+```
+KÉ = 0 + 3 (Gyors) + 1 (Int) + 7 (TSz)            = 11
+TÉ = 10 + 1 (Erő) + 3 (Ügy) + 3 (Gyors)
+   + 5 (HM) + 4 (Kardvívás) + 4 (fegyver) + 1 (Mf) = 31
+   - 3 (több támadás)                              = 28
+VÉ = 30 + 3 (Ügy) + 3 (Gyors)
+   + 3 (HM) + 4 (Kardvívás) + 4 (fegyver) + 1 (Mf) = 48
+SP vágás = k20 + 3 (fegyver) + 1 (Erő) + 1 (Mf)    = k20 + 5
+SP szúrás = k20 + 4 (fegyver) + 1 (Erő) + 1 (Mf)   = k20 + 6
+ÉP = 28 + 1 x 4 (Edzettség)                        = 32
+
+Harckeret = 7 (Kardvívás) + 3 (Gyors) - 0 (MGT) = 10
+  → 1 + (10 / 6) ↓ = 2 támadás / kör
+Manőver Alap = 8 HM / 10 ↑ = 1
+Manőver Pont = 2 x (7 / 7) = 2
 ```
 
 #### Életerő Pontok (Tetves: 32)
@@ -23119,7 +23195,7 @@ SFÉ: -
 
 ```
 TÉ levonás összes
-(2 könnyítéssel)
+(Fájdalomtűrés 6: 2 enyhítés)
 
 S1:    -
 S2:  -1 TÉ
@@ -23127,296 +23203,510 @@ S3:  -4 TÉ
 S4:  -7 TÉ
 ```
 
+---
+
+### 🔆 Fegyverviszony
+
+A két fegyver hossza `3` és `2`: a különbség kisebb `2`-nél, így mindketten [Fegyverazonosság](065_03_04_fegyver_harci_helyzetek.md#fegyverviszony) helyzetben vannak.
+
+```
+VÉ csökkentés sikertelen támadásnál:
+  1 + k20P
+
+k20P: a Támadó dobás k20-a alapján
+  (Előny/Hátrány esetén a számító kocka)
+  0: páratlan   (1, 3, 5 ... 19)
+  1: páros      (2, 4, 6, 8, 12 ... 18)
+  2: 10 és 20
+```
+
 <br />
 
 ---
 ---
 
-## Lord Gustav és Tetves részletes összecsapása
+## 1. kör: rajtaütés
 
-Lord Gustav elmélázva sétál ki a könyvtárból, mikor Tetves, a bérgyilkos veti rá magát. Jó pénzt ígértek neki a lovag haláláért. Gustav szerencsére időben észbe kap (**Lopakodás/rejtőzés** vs. **Észlelés** próbát a lovag nyeri) így Tetves csak a [Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) `Előny+1` TÉ dobásra bónuszát - és az automatikusan nyert kezdeményezést - kapja meg.
-
-### 🔆Fegyverméret
-
-- Mivel kettőjük fegyverének mérete közt nincs meg a `2 fegyverhossz-kategória` méretkülönbség, ezért mindketten [Fegyverazonosság](065_03_04_fegyver_harci_helyzetek.md#️-fegyverazonosság) harci helyzetben vannak.
-- Tehát sikertelen (nem sebző) támadások esetén `1 + k20P` értékkel csökkentik egymás **Védő Értékét**.
-
-<br />
-
----
-
-### Gustav első sebe  (`S1` kategória)
-
-#### ⚜️Tetves támadása meglepetésből
-
-Tetvesnek a Meglepetés harci helyzet miatt **TÉ dobásra** `Előny+1` bónusza van, tehát kétszer dob, plusz maximális Támadó taktikát használ:
+Lord Gustav elmélázva lép ki a könyvtárból az esti utcára, mikor Tetves a sötétből rávetődik. Jó pénzt ígértek neki a lovag haláláért. Az orvtámadás nem sikerül tökéletesen: Gustav az utolsó pillanatban észreveszi (**Lopakodás/rejtőzés** vs **Észlelés** ellenpróbát a lovag nyeri). Tetves így nem [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás), csak [Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) helyzetből támad:
 
 ```
-TÉ dobás: 4 és 17
- → jobb számít: 17
-
-Max Támadó taktika
- → TÉ:+3; VÉ: -6
-
-Teljes TÉ
- → 35 + 3 + 17 = 55
+Meglepetés (csak az 1. támadásra)
+  Előny+1 TÉ dobásra
+  VÉ csökkentés bónusz: +2
 ```
 
-A `TÉ: 55` pont meghaladja a lovag `Védő Értékét (54)`: **Talált**!
-
-#### ⚜️Tetves Sebzésdobása
-
-Erre is `Előny+1` bónusz jár, mert Támadó dobása `16` és `19` között volt.
+Tetves a gyors siker reményében [Támadó taktikát](065_02_harci_taktikak.md#támadó-taktika) jelent be a kör elején (Meglepetésnél ez megengedett):
 
 ```
-Tetves Sebzés dobás: 9 és 14
-  → k20(14) + 2(fegyver)
-  → Szúró támadás, láncing ellen: +2 SP
-  → 18 SP
+Támadó taktika 3.fok
+  TÉ: +3, VÉ: -6
 ```
 
-#### ⚜️Végső SP és az ÉP sebesülés
-
-Gustav láncinge `SFÉ: 10` értékkel védi.
+### ⚜️ Kezdeményezés
 
 ```
-8 SP = 18 - 10 (SFÉ)
-  → -8 ÉP
-  → -3 VÉ
+Gustav: KÉ 8 + k20 (6, Hátrány-1) = 14
+Tetves: KÉ 11 + k20 (12)                 = 23
+```
+
+Sorrend: Tetves `1.` támadása, Gustav támadása, Tetves `2.` támadása.
+
+### ⚜️ Tetves `1.` támadása: szúrás
+
+Tetves a láncing ellen szúrással próbálkozik. A szúrás a Rövid kard **másodlagos** sebzésjellege, és a fegyver `TÉ` értéke is kisebb (`3`).
+
+```
+TÉ = 31 - 1 (szúrás: fegyver TÉ 3)
+   - 3 (több támadás)
+   + 3 (Támadó taktika)      = 30
+
+TÉ dobás (Előny+1): 15
+30 + 15 = 45  vs  Gustav VÉ: 47
+  → nem talált
+```
+
+Nem talált, de a lovag `VÉ`-jét csökkenti:
+
+```
+VÉ csökkentés
+  1 (Fegyverazonosság)
++ 0 (k20P: 15 páratlan)
++ 2 (Meglepetés bónusz)
+= 3
+
+Gustav VÉ: 47 → 44
+```
+
+### ⚜️ Gustav támadása
+
+Tetves `VÉ`-je a Támadó taktika miatt `48 - 6 = 42`.
+
+```
+TÉ dobás: 10
+30 + 10 = 40  vs  42
+  → nem talált
+
+VÉ csökkentés: 1 + 2 (k20P: 10) = 3
+Tetves VÉ: 42 → 39
+```
+
+### ⚜️ Tetves `2.` támadása: vágás
+
+Most már az elsődleges sebzésjellegével, vágással támad. A Meglepetés elmúlt: a lovag már számít a csapásra, így erre a támadásra nem jár Előny.
+
+```
+TÉ = 31 - 3 + 3 = 31
+
+TÉ dobás: 15
+31 + 15 = 46  vs  Gustav VÉ: 44
+  → TALÁLT
+```
+
+A `15`-ös dobás nem éri el a `16`-ot, így a Sebzésdobásra nem jár Előny. A túldobás (`2`) kevés a [Többszörös találathoz](064_02_04_talalat.md#többszörös-találat).
+
+```
+Sebzés
+  13 (k20)
++  5 (Rövid kard vágás)
+-  2 (vágó-egyenes láncing ellen)
+= 16 SP
+- 10 SFÉ
+=  6 ÉP seb
+
+Gustav: -6 ÉP, -3 VÉ
 ```
 
 ```
 |  S1  |  S2  |  S3  |  S4  |
 | ---- | ---- | ---- | ---- |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
-|  1S  |      |      |      |
+|  1V  |      |      |      |
+|  1V  |      |      |      |
+|  1V  |      |      |      |
+|  1V  |      |      |      |
+|  1V  |      |      |      |
+|  1V  |      |      |      |
+|      |      |      |      |
+|      |      |      |      |
 |      |      |      |      |
 |      |      |      |      |
 ```
 
-A lovag ezzel a sebesüléssel még az `S1` egészség-kategóriában marad, így `TÉ` büntetést egyelőre nem kap. Ugyanennek a sebnek a hatására egy sokkal gyengébb fizikumú (`ÉP: 28`) ember már majdnem átcsúszna az `S2` kategóriába.
-
 ```
-Lord Gustav
-aktuális állapot
-
-TÉ: 37
-VÉ: 51
-ÉP: 32
+Lord Gustav           Tetves
+ÉP: 34 / 40  (S1)     ÉP: 32 / 32
+VÉ: 41                VÉ: 39 (taktikával)
 ```
 
 <br />
 
 ---
 
-### Gustav második sebe – Precíz támadás - páncéltalan területre  (`S3` kategória)
+## 2. kör: a lovag visszavág
 
-Folytatódik a harc, több sikertelen oda-vissza támadás, Gustav nem támad túl jókat és `VÉ`-je közben lecsökken `46`-ra. Tetves felméri a helyzetet: a láncing túl jól védi a lovagot. Elhatározza, hogy a páncél által **nem fedett** területet veszi célba – a lovag lábszárát, amelyet nem borít láncing. Bejelenti a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manővert.
+Gustav már készen áll. Tetves továbbra is `Támadó taktika 3.fok`.
 
-#### ⚜️Precíz támadás - páncéltalan területre manőver
+### ⚜️ Kezdeményezés
 
-A manőver **Nehézsége**: `5`. Gustav vértjének lefedettsége `80%`, ez Helyzetfüggő módosító: `-3` Tetves Ellenpróbájára.
+```
+Gustav: 8 + k20 (8, Hátrány-1) = 16
+Tetves: 11 + k20 (7)           = 18
+```
 
-A manőver fázisai: `Végrehajtás, Ellenpróba`.
+### ⚜️ Tetves `1.` támadása
+
+```
+TÉ dobás: 6
+31 + 6 = 37  vs  Gustav VÉ: 41
+  → nem talált
+
+VÉ csökkentés: 1 + 1 (k20P: 6) = 2
+Gustav VÉ: 41 → 39
+```
+
+### ⚜️ Gustav támadása
+
+```
+TÉ dobás: 13
+30 + 13 = 43  vs  Tetves VÉ: 39
+  → TALÁLT
+```
+
+```
+Sebzés
+   4 (k20)
++  9 (kard + Erő + Mf)
++  1 (vágó-egyenes páncél nélkül)
+= 14 SP  → 14 ÉP seb
+
+Tetves: -14 ÉP, -3 VÉ
+```
+
+Tetves `S2` kategóriába került: `TÉ:-1`.
+
+```
+|  S1  |  S2  |  S3  |  S4  |
+| ---- | ---- | ---- | ---- |
+|  1V  |  1V  |      |      |
+|  1V  |  1V  |      |      |
+|  1V  |  1V  |      |      |
+|  1V  |  1V  |      |      |
+|  1V  |  1V  |      |      |
+|  1V  |  1V  |      |      |
+|  1V  |      |      |      |
+|  1V  |      |      |      |
+```
+
+### ⚜️ Tetves `2.` támadása
+
+```
+TÉ = 31 - 1 (S2) = 30
+
+TÉ dobás: 8
+30 + 8 = 38  vs  Gustav VÉ: 39
+  → nem talált
+
+VÉ csökkentés: 1 + 1 (k20P: 8) = 2
+Gustav VÉ: 39 → 37
+```
+
+```
+Lord Gustav           Tetves
+ÉP: 34 / 40  (S1)     ÉP: 18 / 32  (S2)
+VÉ: 37                VÉ: 36 (taktikával)
+```
+
+<br />
+
+---
+
+## 3. kör: a láncing alá
+
+Tetves rájön, hogy a láncing szinte mindent felfog. A lovag lábszárát nem fedi páncél, ezért az `1.` támadása helyett a [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manővert jelenti be, és előre elkölti mindkét Manőver Pontját.
+
+### ⚜️ Kezdeményezés
+
+```
+Gustav: 8 + k20 (5, Hátrány-1) = 13
+Tetves: 11 + k20 (9)           = 20
+```
+
+### ⚜️ Tetves manővere: Precíz támadás - páncéltalan területre
+
+```
+Nehézség: 5
+Fázisok: Végrehajtás, Ellenpróba
+Helyzetfüggő módosító: -3 (80% lefedettség)
+Manőver Pont: 2 (Tetves), 0 (Gustav)
+```
 
 #### `1.` Végrehajtás
 
-Tetves sima támadást dob (a Precíz támadás manővernél ❗**nem jár** a szokásos `TÉ:+5` manőver bónusz❗):
+Szúrással támad. Ennél a manővernél a Végrehajtás egy sima támadás, ❗**nincs** `TÉ:+5` bónusz.
 
 ```
-Tetves TÉ dobás: k20 → 15
-Teljes TÉ: 35 + 15 = 50
-  vs
-Gustav aktuális VÉ: 46
+TÉ = 31 - 1 (szúrás) - 3 (több támadás)
+   + 3 (Támadó taktika) - 1 (S2)     = 29
 
-50 >= 46 → Végrehajtás sikeres!
+TÉ dobás: 12
+29 + 12 = 41  vs  Gustav VÉ: 37
+  → Végrehajtás sikeres
 ```
 
 #### `2.` Ellenpróba
 
-Tetves `2 Manőver Pontot` költ előre, hogy növelje esélyeit (`+2` a dobásához).
-
 ```
-Tetves dobása:
-  Manőver Alap(3) + k10(7) + MP(2) + Lefedettség 80%(-3) = 9
+Tetves dobása
+  1 (Manőver Alap)
++ 7 (k10)
++ 2 (Manőver Pont)
+- 3 (lefedettség 80%)
+= 7
 
-  vs
+Célszám
+  1 (Gustav Manőver Alap)
++ 5 (Nehézség)
+= 6
 
-Célszám:
-  Manőver Alap ellenfél(3) + Nehézség(5) = 8
-```
-
-`9 vs 8`: **Sikeres!**
-
-#### ⚜️Tetves Sebzésdobása
-
-A manőver sikeres, a csapás fedetlen területet ért – az `SFÉ` **nem számít**!
-
-```
-Tetves Sebzés dobás: k20 → 15
-  15 + 2(fegyver) + 2(Szúró)
-  → 19 SP
-
-SFÉ nem érvényesül (fedetlen terület)!
-  → 19 SP = 19 ÉP seb
-  → -3 VÉ
+7 >= 6  → Ellenpróba sikeres
 ```
 
-#### ⚜️Hatás
+#### ⚜️ Sebzés: SFÉ nélkül
 
-Ez brutális! A láncinget megkerülő szúrás a lovag fedetlen lábszárába hatol. Gustav egyből az `S3` egészség-kategóriába zuhan (összesen `27 ÉP`-t vesztett)!
+A szúrás másodlagos sebzésjelleg: `Hátrány-1` a Sebzésdobásra.
+
+```
+Sebzés (Hátrány-1)
+  11 (k20)
++  6 (Rövid kard szúrás)
++  2 (szúró páncél nélkül: fedetlen terület)
+= 19 SP
+SFÉ nem érvényesül (fedetlen terület)
+= 19 ÉP seb
+
+Gustav: -19 ÉP, -3 VÉ
+```
+
+A penge a lovag lábszárába mélyed. Gustav összesen `25 ÉP`-t vesztett, ezzel `S3` kategóriába zuhan:
+
+- `TÉ:-3` (Fájdalomtűréssel enyhítve)
+- `Sérült (1)` Státusz: `Hátrány-1` minden Tulajdonság- és Képzettségpróbára
 
 ```
 |  S1  |  S2  |  S3  |  S4  |
 | ---- | ---- | ---- | ---- |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |      |      |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |      |      |
+|  2S  |  2S  |      |      |
+|  2S  |  2S  |      |      |
 |  2S  |  2S  |      |      |
 |  2S  |  2S  |      |      |
 ```
 
-Magas Fájdalomtűrésének köszönhetően a `TÉ` büntetése "csak" `-3`.
+🔆 A fedetlen területen a sebzésjellegnél is a csupasz oszlop számít. Ugyanez a szúrás a láncing ellen `11 + 6 + 0 = 17 SP`, az `SFÉ` után csak `7 ÉP` lett volna.
 
-Látható, hogy a **Precíz támadás - páncéltalan területre** manőver milyen veszélyes: a láncing `SFÉ: 10` értéke teljesen kikerülhető, ha a támadó elég ügyes hozzá! Ugyanez a csapás a láncing ellen csak `19 - 10 = 9 SP` lett volna.
+### ⚜️ Gustav támadása
 
 ```
-Lord Gustav
-aktuális állapot
+TÉ = 30 - 3 (S3) = 27
 
-TÉ: 34
-VÉ: 40
-ÉP: 13
+TÉ dobás: 7
+27 + 7 = 34  vs  Tetves VÉ: 36
+  → nem talált
+
+VÉ csökkentés: 1 + 0 (k20P: 7) = 1
+Tetves VÉ: 36 → 35
+```
+
+### ⚜️ Tetves `2.` támadása
+
+```
+TÉ dobás: 16
+30 + 16 = 46  vs  Gustav VÉ: 34
+  → TALÁLT, túldobás: 12
+```
+
+A `16`-os dobás `Előny+1`-et ad a Sebzésdobásra, a `12` túldobás pedig `+6 SP`-t (`+5`-nél és `+10`-nél `+3 / +3`).
+
+```
+Sebzés (Előny+1)
+   9 (k20)
++  5 (Rövid kard vágás)
+-  2 (vágó-egyenes láncing ellen)
++  6 (Többszörös találat)
+= 18 SP
+- 10 SFÉ
+=  8 ÉP seb
+
+Gustav: -8 ÉP, -3 VÉ
+```
+
+Gustav összesen `33 ÉP`-t vesztett: `S4` kategória.
+
+- `TÉ:-6`
+- `Sérült (2)` Státusz: `Hátrány-2` minden Tulajdonság- és Képzettségpróbára
+
+```
+|  S1  |  S2  |  S3  |  S4  |
+| ---- | ---- | ---- | ---- |
+|  1V  |  2S  |  2S  |  3V  |
+|  1V  |  2S  |  2S  |  3V  |
+|  1V  |  2S  |  2S  |  3V  |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |  2S  |      |
+|  1V  |  2S  |  3V  |      |
+|  2S  |  2S  |  3V  |      |
+|  2S  |  2S  |  3V  |      |
+|  2S  |  2S  |  3V  |      |
+|  2S  |  2S  |  3V  |      |
+```
+
+#### ⚜️ `S4` Fájdalomtűrés próba
+
+[`S4` kategóriába lépéskor](061_04_fajdalomtures_sebesuleskor.md) egyszeri képzettségpróba jár, különben a karakter elájul.
+
+```
+Fájdalomtűrés (8) + Edzettség (3) + k10
+  vs  12 (Nehéz)
+
+Hátrány-2 (Sérült (2))
+```
+
+A `11`-es alap mellett a `k10` legkisebb dobása (`1`) is eléri a `12`-t, így a próba biztosan sikerül, a Hátrány nem számít. A lovag talpon marad.
+
+```
+Lord Gustav           Tetves
+ÉP: 7 / 40  (S4)      ÉP: 18 / 32  (S2)
+VÉ: 31                VÉ: 35 (taktikával)
+TÉ: 24                TÉ: 30 (vágás)
 ```
 
 <br />
 
 ---
 
-### Gustav harmadik sebe  (`S4` kategória)
+## 4. kör: mindent egy lapra
 
-Gustav helyzete komoly. Bár sikerül sebet ejtenie támadóján (`8 ÉP`-t), a sors nem kedvez a lovagnak. A gyilkos válaszul belevág az oldalába a láncingen keresztül, borda hasad. A csapás erős (`15 SP`), de a láncing sokat (`10`) felfog.
+Gustav vérzik, a `VÉ`-je is alaposan leapadt. Nincs mit veszítenie: kitart a kardja mellett, és a lehető legnagyobb Támadó taktikát választja (Kardvívás `6.szint` felett a maximum `+4`). Ha meg kell halnia, haljon lovagként!
+
+Tetves látja, hogy prédája roskadozik. Kitart a Támadó taktika mellett, hogy gyorsan végezzen és eltűnhessen az éjszakában.
 
 ```
-Tetves Sebzés dobás:
-  k20 → 11
-  11 + 2(fegyver) + 2(Szúró)
-  → 15 SP
-  15 - 10 (SFÉ) = 5 SP
+Gustav: Támadó taktika 4.fok
+  TÉ: +4, VÉ: -8
+  VÉ = 47 - 16 (csökkenés) - 8 = 23
 
-Hatás:
-  -5 ÉP
-  -3 VÉ
+Tetves: Támadó taktika 3.fok
+  TÉ: +3, VÉ: -6
+  VÉ = 48 - 7 (csökkenés) - 6 = 35
 ```
 
-Gustavnak `8 ÉP`-je marad és `S4`-es kategóriába zuhan, ahol már `-6 TÉ` büntetés jár!\
-Eddig összesen `32 ÉP`-t vesztett!
+### ⚜️ Kezdeményezés
+
+```
+Gustav: 8 + k20 (3, Hátrány-1) = 11
+Tetves: 11 + k20 (10)          = 21
+```
+
+### ⚜️ Tetves `1.` támadása
+
+```
+TÉ = 31 - 3 (több támadás)
+   + 3 (Támadó taktika) - 1 (S2)  = 30
+
+TÉ dobás: 4
+30 + 4 = 34  vs  Gustav VÉ: 23
+  → TALÁLT, túldobás: 11 → +6 SP
+```
+
+A gyenge dobás ellenére talál, mert a lovag `VÉ`-je nagyon alacsony. Sebzésnek viszont `1`-et dob:
+
+```
+Sebzés
+   1 (k20)
++  5 (Rövid kard vágás)
+-  2 (vágó-egyenes láncing ellen)
++  6 (Többszörös találat)
+= 10 SP
+- 10 SFÉ
+=  0 ÉP seb
+
+Gustav: 0 ÉP seb, -3 VÉ
+```
+
+A csapás lecsúszik a láncingről. A lovag `VÉ`-je ettől még csökken (`23 → 20`): a találat sebzés nélkül is `VÉ:-3`.
+
+### ⚜️ Gustav támadása
+
+```
+TÉ = 30 - 6 (S4) + 4 (Támadó taktika) = 28
+
+TÉ dobás: 18
+28 + 18 = 46  vs  Tetves VÉ: 35
+  → TALÁLT, túldobás: 11 → +6 SP
+```
+
+A `18`-as dobás `Előny+1`-et ad a Sebzésdobásra:
+
+```
+Sebzés (Előny+1)
+  17 (k20)
++  9 (kard + Erő + Mf)
++  1 (vágó-egyenes páncél nélkül)
++  6 (Többszörös találat)
+= 33 SP  → 33 ÉP seb
+```
+
+Tetvesnek `18 ÉP`-je volt, `0 ÉP`-re zuhan, [Haldokolni kezd](061_03_sebesules.md#haldoklás).
 
 ```
 |  S1  |  S2  |  S3  |  S4  |
 | ---- | ---- | ---- | ---- |
-|  1S  |  2S  |  2S  |  3V  |
-|  1S  |  2S  |  2S  |  3V  |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  2S  |      |
-|  1S  |  2S  |  3V  |      |
-|  2S  |  2S  |  3V  |      |
-|  2S  |  2S  |  3V  |      |
+|  1V  |  1V  |  2V  |  2V  |
+|  1V  |  1V  |  2V  |  2V  |
+|  1V  |  1V  |  2V  |  2V  |
+|  1V  |  1V  |  2V  |  2V  |
+|  1V  |  1V  |  2V  |  2V  |
+|  1V  |  1V  |  2V  |  2V  |
+|  1V  |  2V  |  2V  |  2V  |
+|  1V  |  2V  |  2V  |  2V  |
 ```
 
-Mivel `S4` kategóriába került, azonnal jön az automatikus **Fájdalomtűrés** próba `12` (Nehéz) ellen **Edzettség** Tulajdonsággal. Gustav `11`-et dob – magas Edzettségével (`+3`) ez `14`: sikerült! A lovag talpon marad puszta akaraterejéből.
+Tetves `2.` támadására már nem kerül sor: harcképtelenül rogy össze, értetlenül bámulva a hasából kimeredő kardra.
 
-```
-Lord Gustav
-aktuális állapot
-
-TÉ: 31
-VÉ: 34
-ÉP: 8
-```
-
-Gustav helyzete reménytelen, támolyog, alig áll a lábán. A játékos bejelenti, hogy utolsó esélyként Gustav teljes **támadó taktikát** (`+3 TÉ; -6 VÉ`) alkalmaz, ha meg kell halni, tegye azt lovagként!
-
-Nem tudja, de ellenfele – látva elcsigázottságát –, szintén teljes támadó taktikát alkalmaz, hogy következő csapása biztos a túlvilágra küldje prédáját és gyorsan eltűnhessen az éjszakában. Az elgondolás jó... de az istenek ma máshogy akarták.
-
-```
-Lord Gustav VÉ: 28
-  (34 - 6 Támadó taktika)
-```
+A háttérben vasalt csizmák csattogása hallatszik: jó érzékkel későn, de befut az őrjárat.
 
 <br />
 
 ---
 
-### A gyilkos veszte
-
-Tetves nyeri a kezdeményezést, viszont **Támadó dobása** csak `4` (összesen: `41`!), ami bőven talál (tekintve, hogy a lovag `VÉ`-je csak `28` a Támadó taktika miatt).
-
-Sebzésnek `1`-et dob `k20`-on – a lehető legrosszabbat.
-
-Mivel a Támadó dobásnál `13`-mal ütötte túl ellenfelét, ezért a **Többszörös találatból** további `+6 SP` jár (`+5`-nél, `+10`-nél).
+## Összegzés
 
 ```
-TÉ = 41 (35-1+3+4)
-  vs VÉ = 28
-  → túldobás: 13 → +6 SP (2x3)
+Lord Gustav (győztes)
+  ÉP: 7 / 40  (S4)
+  3 seb: 6 + 19 + 8 ÉP
 
-Tetves Sebzés dobás:
- → k20(1) + 2(fegyver) + 2(Szúró) + 6(bónusz)
- → 11 SP - 10 SFÉ = 1 SP
- → -1 ÉP, -3 VÉ
+Tetves
+  ÉP: 0 / 32  Haldoklás
+  2 seb: 14 + 33 ÉP
 ```
 
-Gustav `7 ÉP`-re zuhan, de a láncing szinte mindent felfogott! Tetves csapásának java lecsusszan a felé dobogó lovag vértjéről, aki visszatámadva... `18`-at dob támadására. Tetves is elveszített már **Védő Értékéből** a harc során, alaphelyzetben aktuális `VÉ`-je `40`, de most ugye neki is `-6` büntetése van erre (Támadó taktika miatt `40-6=34`).
+### ⚜️ Mi történik ezután?
 
-```
-34 = Tetves VÉ
-52 = Gustav támadása (31+3+18)
-   → túldobás: 18 → +9 SP (3x3)
-```
+- **Győzelmi szabály**: Gustav egy hasonló tudású ellenfelet győzött le, ezért `VÉ:+3` [visszatér](064_02_09_ve_regeneralodas.md).
+- **Haldoklás**: Tetves `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen. Ha elrontja, meghal. Gustav (vagy az őrség) **Kirurgia** képzettségpróbával (`9`) stabilizálhatja, ha élve akarja kihallgatni a megbízójáról.
 
-A `18`-as Támadó dobás `Előny+1`-et ad a Sebzésdobásra is!
+### ⚜️ Tanulságok
 
-```
-Gustav sebzése:
-  → k20 Előny+1: (11, 17) → 17
-  → 17 + 5(kard+Erő) + 1(Vágó) + 9(többszörös)
-  → 32 SP
-```
-
-Tetvesnek nincs vértje, ezért a `32 SP` teljesen beszámít → `32 ÉP` és `-3 VÉ`.\
-A gyilkos összesen `40 ÉP`-t vesztett (a korábbi `8 ÉP`-vel együtt) – túl a `32 ÉP` maximumán, tehát `0` alá zuhant!
-
-```
-|  S1  |  S2  |  S3  |  S4  |
-| ---- | ---- | ---- | ---- |
-|  1V  |  2V  |  2V  |  2V  |
-|  1V  |  2V  |  2V  |  2V  |
-|  1V  |  2V  |  2V  |  2V  |
-|  1V  |  2V  |  2V  |  2V  |
-|  1V  |  2V  |  2V  |  2V  |
-|  1V  |  2V  |  2V  |  2V  |
-|  2V  |  2V  |  2V  |  2V  |
-|  2V  |  2V  |  2V  |  2V  |
-```
-
-Míg Gustav `3 db` sebet (`32 ÉP`) és egy utolsó karcolást (`1 ÉP`) is elviselt és talpon maradt `7 ÉP`-vel, addig a gyengébb fizikumú Tetves ennyitől elvesztette minden `ÉP`-jét. Eszméletlenül rogy össze, miután értetlenül bámul a hasából kimeredő kardra. Ha nem látják el, szép lassan elvérzik.
-
-A lovag kínkeservesen feltápászkodik, hite, bátorsága és a láncing megmentette az életét – bár a fedetlen lábszárán kapott szúrás emlékeztetni fogja, hogy a legjobb páncél sem véd mindenhol. A háttérben vasalt csizmák csattogása hallatszik, az őrjárat érkezik futva - jó érzékkel későn -, de sok dolguk már nem akad...
+- **VÉ csökkentés**: négy kör alatt Gustav `VÉ`-je `47`-ről `20`-ra fogyott. A sikertelen támadások is számítanak: így talált be végül Tetves gyenge, `4`-es dobása is.
+- **Több támadás**: Tetves fürgébb (`2` támadás), ezért gyorsabban koptatja ellenfele `VÉ`-jét, de minden támadása `TÉ:-3`.
+- **Páncél**: a láncing `SFÉ`-je négy találatból háromnál `10` pontot nyelt el. Egyetlen sebzés volt igazán súlyos: a páncélt megkerülő Precíz támadás.
+- **Támadó taktika**: a végső körben mindkét fél a `VÉ`-jéből fizetett a `TÉ`-ért. A kockák Gustavnak kedveztek.
+- **Fájdalomtűrés**: a lovag magas Fájdalomtűrése miatt `S4`-ben is csak `TÉ:-6` levonást kapott, és az eszméletvesztés veszélye sem fenyegette.
 
 ---
 
@@ -23523,9 +23813,9 @@ Bővebben lásd: [Hárítófegyver használat](fortelyok.harci/haritofegyver_has
 - [Roham taktika](#roham-taktika)
 - [Támadás erőből taktika](#t%C3%A1mad%C3%A1s-er%C5%91b%C5%91l-taktika)
 - [Támadó taktika](#t%C3%A1mad%C3%B3-taktika)
-- [Védő taktika](#v%C3%A9d%C5%91-taktika)
 - [Teljes Védekezés taktika](#teljes-v%C3%A9dekez%C3%A9s-taktika)
 - [Tettetés](#tettetés)
+- [Védő taktika](#v%C3%A9d%C5%91-taktika)
 - [Visszafogott taktika](#visszafogott-taktika-)
 
 A Harci taktikák egy adott kör során a **harci jelleg** általános eltolását valósítják meg egy adott irányba. Ez az eltolás tudatos, egy tendenciát modellez, ezért is térnek el a **Harci taktikák** és a [Harci helyzetek](065_03_00_harci_helyzetek.md) (amelyeket harci **Státuszokként** értelmezünk).
@@ -23539,120 +23829,19 @@ Hatásuk a kör végéig tart és nem lehet kör közben módosítani, kivéve a
 
 [Lásd itt](010_11_bonuszok_alkalmazasi_sorrendje_okolszabalyok.md#-ökölszabály-védő-érték-eltolás)
 
-<br />
+### 🔆 Harcmodor szint: MAX
 
----
-
-## Skálázható taktikák
-
-Összesen 4 harci taktika tartozik ebbe az alcsoportba: Kezdeményező, Támadó, Védő, Támadás erőből.
-
-Ezek mind statikus formában adnak skálázható eltolást egyes harcértékekre - alapesetben maximum "+3"-at. Ez a felső korlát nő a karakter legmagasabb Harcmodor képzettségének szintjétől függően:
+A Támadó, a Védő és a Támadás erőből taktika felső korlátja (`MAX`) alapesetben `3`. Ez a karakter legmagasabb [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) képzettségének szintjétől függően nő:
 
 ```
-max +4: 6.szint
-max +5: 9.szint
-max +6: 12.szint
+MAX 4: 6.szint
+MAX 5: 9.szint
+MAX 6: 12.szint
 ```
-
-### Kezdeményező taktika
-
-```
-KÉ:+1, VÉ:-1
-KÉ:+2, VÉ:-2
-KÉ:+3, VÉ:-3
-...
-```
-
-📶 Skálázható: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) szinttől függően a felső korlát nőhet.
-
-✅ **Támadó taktikával** együtt, de ügyelj a [Védő Érték eltolás ökölszabályra](#-%C3%B6k%C3%B6lszab%C3%A1ly-v%C3%A9d%C5%91-%C3%A9rt%C3%A9k-eltol%C3%A1sra)!
-
-✅ **Érintő, Visszafogott, 1 támadás taktikával** együtt
-
-❌ Más taktikával együtt
-
-Mindenképp szeretnéd magadhoz ragadni a Kezdeményezést.
-
-🔆 A `VÉ` büntetés az ellenfél `1.` támadásával szemben érvényesül - mindenképp.
-
----
-
-### Támadó taktika
-
-```
-TÉ:+1, VÉ:-2
-TÉ:+2, VÉ:-4
-TÉ:+3, VÉ:-6
-...
-```
-
-📶 Skálázható: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) szinttől függően a felső korlát nőhet.
-
-✅ [Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) szituációban
-
-❌ [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) szituációban
-
-✅ **Kezdeményező, Kiváró, Plusz támadás, 1 támadás taktikával** együtt
-
-❌ Más taktikával együtt
-
-A támadásra helyezed a hangsúlyt. Lehetőségeidhez mérten folyamatosan nyomulsz előre.
-
----
-
-### Védő taktika
-
-```
-VÉ:+1, TÉ:-2
-VÉ:+2, TÉ:-4
-VÉ:+3, TÉ:-6
-...
-```
-
-📶 Skálázható: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) szinttől függően a felső korlát nőhet.
-
-❌ [Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) szituációban
-
-❌ [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) szituációban
-
-✅ **Érintő, 1 támadás taktikával** együtt
-
-❌ Más taktikával együtt
-
-A védekezésedre helyezed a hangsúlyt, ekkor kisebb vehemenciával támadsz.
 
 <br />
 
 ---
-
-### Támadás erőből taktika
-
-Lassabbat, de nagyobbat ütsz. `TÉ`-ből átrakhatsz `SP` értékedre `1:1` váltószámmal maximum `3`-ig.
-
-```
-TÉ:-1, SP:+1
-TÉ:-2, SP:+2
-TÉ:-3, SP:+3
-...
-```
-
-📶 Skálázható: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) szinttől függően a felső korlát nőhet.
-
-✅ **Kiváró, Plusz támadás, 1 támadás taktikával** együtt
-
-❌ Más taktikával együtt
-
-❌ Ostorharc harcmodorban
-
-<br />
-
----
----
-
-## Nem skálázható taktikák
-
-Ezek a taktikák fix módosítókat adnak alkalmazásukkor.
 
 ### 1 támadás taktika
 
@@ -23713,6 +23902,24 @@ Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiá
 🔗 Kapcsolódik: **[Fárasztás](fortelyok.harci/farasztas.md)** harci fortély
 
 Fárasztani kívánod ellenfeledet, ellenállását megtörni anélkül, hogy sebet ejtenél rajta. Leginkább körbevett ellenfél esetén van értelme: a pribékek kifáraszthatják a "vadat", míg vezetőjük felkészül.
+
+---
+
+### Kezdeményező taktika
+
+```
+KÉ:+3, VÉ:-3
+```
+
+✅ **Támadó taktikával** együtt, de ügyelj a [Védő Érték eltolás ökölszabályra](#-%C3%B6k%C3%B6lszab%C3%A1ly-v%C3%A9d%C5%91-%C3%A9rt%C3%A9k-eltol%C3%A1sra)! Ha a Támadó `MAX`-szal együtt `VÉ:-12` alá mennél, csak `Támadó 3`-mal kombinálható.
+
+✅ **Érintő, Visszafogott, 1 támadás taktikával** együtt
+
+❌ Más taktikával együtt
+
+Mindenképp szeretnéd magadhoz ragadni a Kezdeményezést.
+
+🔆 A `VÉ` büntetés az ellenfél `1.` támadásával szemben érvényesül - mindenképp.
 
 ---
 
@@ -23826,6 +24033,48 @@ Első oda-vissza csapásnál:
 
 ---
 
+### Támadás erőből taktika
+
+Lassabbat, de nagyobbat ütsz. `TÉ`-ből átrakhatsz `SP` értékedre `1:1` váltószámmal maximum `MAX`-ig.
+
+```
+TÉ:-1, SP:+1
+TÉ:-2, SP:+2
+TÉ:-3, SP:+3
+...
+```
+
+📶 Skálázható, a felső korlát `MAX`: [Harcmodor szint szerint](#-harcmodor-szint-max).
+
+✅ **Kiváró, Plusz támadás, 1 támadás taktikával** együtt
+
+❌ Más taktikával együtt
+
+❌ Ostorharc harcmodorban
+
+---
+
+### Támadó taktika
+
+```
+3:   TÉ:+3, VÉ:-6
+MAX: TÉ:+X, VÉ:-2X
+```
+
+📶 Vagy `3`, vagy `MAX` választható. `MAX`: [Harcmodor szint szerint](#-harcmodor-szint-max).
+
+✅ [Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) szituációban
+
+❌ [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) szituációban
+
+✅ **Kezdeményező, Kiváró, Plusz támadás, 1 támadás taktikával** együtt
+
+❌ Más taktikával együtt
+
+A támadásra helyezed a hangsúlyt. Lehetőségeidhez mérten folyamatosan nyomulsz előre.
+
+---
+
 ### Teljes Védekezés Taktika
 
 ```
@@ -23848,20 +24097,11 @@ A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. 
 
 ---
 
-## Tettetés
+### Tettetés
 
 Eljátszod, hogy képzetlenebb vagy a valóságosnál, átverve ellenfeled - ezzel esetleg meggondolatlanabb taktikákra kényszeríted ellenfeled. Persze csak akkor működik, ha még nem láttak harcolni eddig valós tudásod szerint.
 
-### Képzettségpróba
-
-Harc legelején dobnod kell egy képzettségpróbát, hogy képes vagy-e mozgásodat úgy megváltoztatni, hogy képzetlenebbnek nézz ki:
-
-```
-Harcmodor képzettség + Ügyesség
-           vs 15
-```
-
-🔆 Hatás: Sebzés esetén dönthetsz úgy, hogy nem sebzel, "mellé csaptál".
+🔆 Hatás: Sebzés esetén dönthetsz úgy, hogy nem sebzel, "mellé csaptál" és csak `VÉ` csökkentést okozol.
 
 🔆 KM tanács: ilyenkor nem tudod bemondani a kidobott Támadó Értéket, mert akkor lebuknál a megtámadott játékosnál. Ilyenkor inkább kérdezz rá a játékos `Védő Értékére`, majd jelezd, hogy "csak VÉ csökkentés".
 
@@ -23870,6 +24110,27 @@ Az ellenfélnek aktívan jeleznie kell, hogy gyanakszik. Ekkor egy [Harci járta
 ✅ **Kiváró, Visszafogott, 1 támadás taktikával** együtt
 
 ❌ Más taktikával együtt
+
+---
+
+### Védő taktika
+
+```
+3:   VÉ:+3, TÉ:-6
+MAX: VÉ:+X, TÉ:-2X
+```
+
+📶 Vagy `3`, vagy `MAX` választható. `MAX`: [Harcmodor szint szerint](#-harcmodor-szint-max).
+
+❌ [Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) szituációban
+
+❌ [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) szituációban
+
+✅ **Érintő, 1 támadás taktikával** együtt
+
+❌ Más taktikával együtt
+
+A védekezésedre helyezed a hangsúlyt, ekkor kisebb vehemenciával támadsz.
 
 ---
 
@@ -24091,8 +24352,9 @@ Előny+1 TÉ dobásra
 Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni, akkor **Meglepetésről** beszélünk.
 
 ```
-Előny+1 TÉ dobásra
-VÉ csökkentés bónusz: +2
+Csak az 1. támadásra:
+  Előny+1 TÉ dobásra
+  VÉ csökkentés bónusz: +2
 ```
 
 🔆 [Meglepetés és Manőverek viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---meglepetés)
@@ -25088,11 +25350,11 @@ Csámpa
      adódó bónusz
 ```
 
-### 🔆 Alakzat VÉ értéke = 49
+### 🔆 Alakzat VÉ értéke = 53
 
 ```
 +40: Alakzat tagjainak fegyveres VÉ átlaga
- +9: TÉ bónusz Védekezőszint (8) után, mint egy
+ +9: VÉ bónusz Védekezőszint (12) után, mint egy
      extra harcmodorból képzettség szintjéből
      adódó bónusz
 +4: Tagok száma (4) után
@@ -25212,7 +25474,7 @@ Az Alakzat számára kizárólag az alábbi taktikák engedélyezettek és azok 
 
 ```
 TÉ:+3 / VÉ:-6: Támadó taktika (fix)
-VÉ:+4 / TÉ:-8: Védő taktika (fix)
+VÉ:+5 / TÉ:-10: Védő taktika (fix)
 TÉ:+4 / VÉ:-8: Roham taktika
 
 +1 VÉ extra csökkentés: Fárasztó taktika
@@ -25788,7 +26050,13 @@ A fenti módosító akkor is megjelenhet, ha az Ellenfél az alkalmazót már l�
 
 ### Sikertelen Manőver és VÉ csökkentés
 
-A sikertelen Manőver ugyanúgy és ugyanakkora **VÉ csökkentést** okoz, mintha egy sima sikertelen támadás történt volna.
+```
+1 VÉ csökkentés
+(ha van V fázis leírásban)
+
+0 VÉ csökkentés
+(ha nincs V fázis leírásban)
+```
 
 ---
 
@@ -26279,7 +26547,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
 
 🔆 `50%` alatti lefedettségnél (nincs Torzó elem) az `SFÉ` amúgy sem érvényesül, nincs szükség a manőverre.
 
-**Hatás**: A csapás páncéllal nem fedett területet ér, sebezz, ahogy szoktál. Az ellenfél `SFÉ` értéke **nem** érvényesül.
+**Hatás**: A csapás páncéllal nem fedett területet ér, sebezz, ahogy szoktál. Az ellenfél `SFÉ` értéke **nem** érvényesül, a [sebzésjelleg-módosító](068_01_04_fegyverek_sebzese.md#️-sebzésjelleg-szerinti-sebzésmódosító) a `csupasz` oszlop szerint jár.
 
 **Kapcsolódik**: [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély
 
@@ -26707,14 +26975,14 @@ Rühes értékei:
 KÉ: 10
 TÉ: 35
 VÉ: 52
-Manőver Alap = 4 (11 HM / 3) ↑
+Manőver Alap = 2 (11 HM / 10) ↑
 ```
 
 Ellenfelének értékei:
 
 ```
 VÉ: 48
-Manőver Alap = 3 (9 HM / 3) ↑
+Manőver Alap = 1 (9 HM / 10) ↑
 ```
 
 ```
@@ -26742,22 +27010,22 @@ Ez nagyobb mint az ellenfél VÉ
 ```
 Rühes dobása:
 
-4 (Manőver Alap) + k10
+2 (Manőver Alap) + k10
 
-Célszám: 13 (3 + 10)
-  +3: Ellenfél Manőver Alap
+Célszám: 11 (1 + 10)
+  +1: Ellenfél Manőver Alap
  +10: Lefegyverzés Nehézsége
 ```
 
 ```
 A próbadobás így
 
-(4 + k10)  vs.  13
+(2 + k10)  vs.  11
 ```
 
 Tehát ha Rühes `9`-et dob `k10`-en, akkor az **Ellenpróba** fázis is sikeres és ezzel az egész manőver szintén: ellenfele kardja kihullik annak kezéből. Látható, hogy a **Lefegyverzés** a [Manőver Pontok](066_02_manover_pontok.md) használata nélkül nagyjából azonos tudású ellenfelek között nem könnyű művelet.
 
-Ha Rühes `4` Manőver Pontot költött volna el, akkor már `+4` járna a próbadobására ( `8+k10`) és így már `5`-ös dobással is sikert érhetne el. Ha viszont ellenfele is elköltött volna `2` pontot, akkor az ő `+2` bónusza mérsékelné Rühes `+4`-es bónuszát és ismét csak a `7`-es dobással (vagy felette) lenne csak eredményes kedvenc tolvajunk.
+Ha Rühes `4` Manőver Pontot költött volna el, akkor már `+4` járna a próbadobására ( `6+k10`) és így már `5`-ös dobással is sikert érhetne el. Ha viszont ellenfele is elköltött volna `2` pontot, akkor az ő `+2` bónusza mérsékelné Rühes `+4`-es bónuszát és ismét csak a `7`-es dobással (vagy felette) lenne csak eredményes kedvenc tolvajunk.
 
 ---
 
@@ -26780,16 +27048,16 @@ Tetves értékei
 KÉ: 10
 TÉ: 35
 VÉ: 52
-Manőver Alap: 4
-  (11 HM / 3)
+Manőver Alap: 2
+  (11 HM / 10)
 ```
 
 ```
 Rühes értékei
 
 VÉ: 48
-Manőver Alap: 3
- (9 HM / 3)
+Manőver Alap: 1
+ (9 HM / 10)
 ```
 
 ```
@@ -26817,19 +27085,19 @@ TÉ = 51
 
 ```
 Tetves dobása
- + 4 (Manőver alap)
+ + 2 (Manőver alap)
  + 2 (2 Manőver Pont bónusza)
  + k10
 
-Célszám: 11
- + 3: Rühes Manőver Alap
+Célszám: 9
+ + 1: Rühes Manőver Alap
  + 8: Gáncsolás nehézsége
 ```
 
 ```
 Próbadobás
 
-(6 + k10)  vs.  11
+(4 + k10)  vs.  9
 ```
 
 Tehát ha Tetves legalább `5`-öt dob `k10`-en, akkor az **Ellenpróba** (`E`) is sikeres és így az egész manőver is az - kikaszálta ellenfele lábát.
@@ -27938,6 +28206,8 @@ Vágó-íves          +3    +2    0    -2    -4
 🔆 Vágó-egyenes: fedetlen ellen jó, fémen rossz
 
 🔆 Vágó-íves: fedetlen ellen a legjobb, fémen a legrosszabb
+
+🔆 [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manőver esetén a `csupasz` oszlop számít.
 
 <br />
 
@@ -30056,7 +30326,7 @@ Támadó          Célpont
 CÉ + k20   vs   távolsági VÉ
 ```
 
-🔆 Fontos: Célzó dobás esetén **nincs** ❗ `-4` levonás az egy körön belül végzett újabb támadásokra, mint sima fegyveres harcnál. Minden dobás ugyanazzal az eredeti `CÉ` értékkel történik.
+🔆 Fontos: Célzó dobás esetén **nincs** ❗ `-3` levonás az egy körön belül végzett újabb támadásokra, mint sima fegyveres harcnál. Minden dobás ugyanazzal az eredeti `CÉ` értékkel történik.
 
 ---
 
