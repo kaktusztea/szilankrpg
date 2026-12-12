@@ -407,8 +407,10 @@ A felmérés alapján próbálj:
 
 A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert kihasználható:
 
-- Kör elején **súlyozott véletlennel** dönt: taktikaváltás (állapotfüggő súlyok: jó ÉP-nél Támadó, rossznál Védő / Teljes
-  Védekezés, rohamot egyszer egy harcban) VAGY egy manőver (Belharcba kerülés, ha legalább 3 kategóriával rövidebb, belharcos
+- **Taktika**: kör elején állapot szerint (a helyzetkészleten talált stratégia, `AI_STRATÉGIA`): túlerő ellene → Plusz
+  támadás + Támadás erőből 1; bajban (ÉP < 50% vagy VÉ-csökkenés ≥ 8) → Plusz támadás + Támadó MAX; ha a te VÉ-d lement
+  (≥ 6) → Roham; egyébként Kiváró (több ellenfél ellen taktika nélkül).
+- **Manőver**: kör elején **súlyozott véletlennel** dönt, tesz-e manővert (Belharcba kerülés, ha legalább 3 kategóriával rövidebb, belharcos
   fegyvere van; Mögékerülés túlerőben; földrevitelek; Felállás, ha a földön fekszik).
 - Célpont: mindig a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél.
 - Ellen-MP: véletlenszerű, a manőver veszélyessége szerint.

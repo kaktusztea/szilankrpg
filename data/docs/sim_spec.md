@@ -199,8 +199,11 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   a kör hossza nem rögzített, md/063_01). Utolsó stdout sor: `{ eredmény: { győztes (oldal | null), kör, lépések, harcosok } }`.
 - Minden döntés közönséges lépés (`beállít` taktika, `manőver` + automatikus `manőver_fázis`, `támadás`, `passz`,
   `haldoklás_próba`): a `--naplo` visszajátszható, golden napló is lehet.
-- **`taktikai_ai`** (`sim/strategia.ts`): a `code/fegyvergenerator/taktikai_ai.py` portja. Kör elején súlyozott véletlen:
-  taktikaváltás (az összes közelharci taktika, állapotfüggő súlyok) VAGY manőver-terv (Belharcba kerülés, Belharcból
+- **`taktikai_ai`** (`sim/strategia.ts`): a `code/fegyvergenerator/taktikai_ai.py` portja. Taktika: kör elején az
+  `AI_STRATÉGIA` (`sim/szabaly-strategia.ts`, a helyzetkészleten talált állapotfüggő stratégia, l. "Szituációs tesztelés"):
+  túlerő ellene → Plusz támadás + Támadás erőből 1; bajban → Plusz támadás + Támadó MAX; az ellenfél VÉ-je lent → Roham;
+  egyébként Kiváró (ha a kombó nem választható, pl. Kiváró több ellenfél ellen: taktika nélkül). Manőver: súlyozott
+  véletlen (a Python súlyai; a taktika-sorok súlya "nincs manőver" ebben a körben) - manőver-terv (Belharcba kerülés, Belharcból
   kibontakozás, Mögékerülés, Földrevitel, Gáncsolás, Átdobás, Lábkirántás, Felállás, Rávetődés x2) - a manőver az első
   saját támadás helyén. Célpont: a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél. Ellen-MP: súlyozott
   véletlen (Python `ellenfel_mp_counter_dontes`). A Python közelítései helyett: követelmény = engine (a KM-döntést a Python

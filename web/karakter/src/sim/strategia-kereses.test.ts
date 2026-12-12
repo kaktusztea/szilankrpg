@@ -5,7 +5,7 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { forgatókönyvFájl, harcos, kezdőVilág } from './vilag';
 import { autoFuttat } from './auto';
 import { SimHiba } from './kocka';
-import { stratégiaEllenőrzés, stratégiaKombó, type Stratégia } from './szabaly-strategia';
+import { AI_STRATÉGIA, stratégiaEllenőrzés, stratégiaKombó, type Stratégia } from './szabaly-strategia';
 import { stratégiaKeresés } from './strategia-kereses';
 
 const data = loadGameDataSync();
@@ -31,6 +31,19 @@ describe('állapotfüggő stratégia', () => {
     const be = r.napló.filter(b => b.lépés.lépés === 'beállít' && b.lépés.ki === 'a');
     expect(be.length).toBeGreaterThan(0);
     expect((be[0].lépés as { érték: unknown }).érték).toEqual([{ név: 'Kiváró' }]);
+  });
+});
+
+describe('taktikai_ai: AI_STRATÉGIA', () => {
+  const v = kezdőVilág({ seed: 1, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: k }] }, data);
+  it('"max" fok: a karakter legmagasabb elérhető foka', () => {
+    const s: Stratégia = [{ ha: {}, akkor: [{ név: 'Támadó', fok: 'max' }] }];
+    expect(stratégiaKombó(s, v, 'a', data)).toEqual([{ név: 'Támadó', fok: 4 }]); // test karakter: Harcmodor 8 → MAX 4
+  });
+  it('a taktikai_ai körönként az AI_STRATÉGIA kombóját jelenti be', () => {
+    const r = autoFuttat(v, data, { irányítás: { a: 'taktikai_ai', b: 'egyszeru' }, maxKör: 1 });
+    const be = r.napló.find(b => b.lépés.lépés === 'beállít' && b.lépés.ki === 'a');
+    expect((be?.lépés as { érték: unknown }).érték).toEqual(stratégiaKombó(AI_STRATÉGIA, v, 'a', data));
   });
 });
 

@@ -7,7 +7,7 @@ import { képzettségSzint } from '../engine/azonosito';
 import { buildRubrikák } from '../engine/harc/ep-logic';
 import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
-import { fegyverhossz, haldoklik, harcképtelen, hosszFegyverviszony, közrefogott, párFegyverviszony, taktikaTiltóHelyzet } from './harc';
+import { fegyverhossz, haldoklik, harcképtelen, hosszFegyverviszony, közrefogott, párFegyverviszony } from './harc';
 import { harcos, type Harcos, type Világ } from './vilag';
 import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
 import { calcKpDetails } from '../engine/keret/kp-calc';
@@ -16,7 +16,7 @@ import type { ManőverLépés } from './manover';
 
 /**
  * Built-in decision maker: a port of the Python `code/fegyvergenerator/taktikai_ai.py` (2026-12-04). At the start of every
- * round a weighted random choice: change taktika OR plan a manőver; target: the able opponent with the least ÉP, then the
+ * round a weighted random choice: plan a manőver or not (the taktika comes from AI_STRATÉGIA, sim/auto.ts); target: the able opponent with the least ÉP, then the
  * lowest VÉ; the victim's counter MP is weighted random too. The situation is read from the real sim state (instead of the
  * Python model's approximations: requirements = engine, MP = the real pool, helyzetfüggő = the manőver's own table).
  * Melee only (as the Python AI). Decisions are steps (`beállít`, `manőver`), so a run is replayable.
@@ -86,10 +86,6 @@ function fegyverKategória(k: Karakter, data: GameData): string | undefined {
 function belharcosFegyver(k: Karakter, data: GameData): boolean {
   const h = harcFejlécÉrtékek(data, k);
   return !!h.ctx && fegyverhossz(h) <= belharcMaxHossz(data) && fegyverKategória(k, data) === 'közelharci';
-}
-
-function taktikaNév(data: GameData, id: string): string {
-  return data.taktikak.find(t => t.id === id)?.név ?? id;
 }
 
 /** Python `helyzet_felmeres`. */
@@ -223,14 +219,9 @@ export function aiKörDöntés(v: Világ, id: string, data: GameData, rnd: Rnd, 
     const l = manőverLépés(akció.slice('manőver:'.length), v, id, h.cél, data, h);
     return l ? { lépések: [], manőver: l, akció } : { lépések: [], akció: `${akció} (Erős követelmény hiányzik)` };
   }
-  if (akció.startsWith('taktika:')) {
-    if (taktikaTiltóHelyzet(harcos(v, id).karakter.session, data)) return { lépések: [], akció: `${akció} (helyzet tiltja)` };
-    const [, tid, fok] = akció.split(':');
-    if (tid === 'roham' || tid === 'öngyilkos_roham') emlék.rohamHasznált.add(id);
-    const taktika = { név: taktikaNév(data, tid), ...(fok ? { fok: Number(fok) } : {}) };
-    return { lépések: [{ lépés: 'beállít', ki: id, mező: 'session.aktív_taktikák', érték: [taktika] }], akció };
-  }
-  return { lépések: [], akció };
+  // A taktika roll only means "no manőver this round" (the Python weights keep the manőver rate); the taktika itself is
+  // set by sim/auto.ts from AI_STRATÉGIA (sim/szabaly-strategia.ts).
+  return { lépések: [], akció: akció.startsWith('taktika:') ? 'nincs_manőver' : akció };
 }
 
 /** Python `ellenfel_mp_counter_dontes`: the victim's counter MP (0..its max). */

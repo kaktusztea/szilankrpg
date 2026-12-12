@@ -3,7 +3,8 @@ import type { AktívTaktika } from '../engine/types';
 import { harcos, type Világ } from './vilag';
 import { monteCarlo } from './montecarlo';
 import { kombók, kombóNév, type KombóSzabály } from './kombo';
-import type { Stratégia, StratégiaSzabály } from './szabaly-strategia';
+import { ÁLLAPOTOK, stratégiaÁllapotokból, type Stratégia } from './szabaly-strategia';
+export { ÁLLAPOTOK, stratégiaÁllapotokból };
 
 /**
  * Strategy search over a scenario set (szituációs tesztelés): the `ki` harcos (in every scenario) plays a state-dependent
@@ -11,16 +12,6 @@ import type { Stratégia, StratégiaSzabály } from './szabaly-strategia';
  * (built-in taktikai_ai). Candidates: the best fixed combos (pre-screen); then greedy coordinate ascent per state,
  * every evaluation on the same seeds (common random numbers). Score: mean win rate of `ki`'s side over the scenarios.
  */
-export const ÁLLAPOTOK: { név: string; ha: StratégiaSzabály['ha'][] }[] = [
-  { név: 'túlerő ellenem', ha: [{ túlerőEllene: ['>=', 1] }] },
-  { név: 'bajban (ÉP < 50% vagy saját VÉ-csökkenés >= 8)', ha: [{ sajátÉpArány: ['<', 0.5] }, { sajátVéCsökkenés: ['>=', 8] }] },
-  { név: 'ellenfél VÉ-je lent (>= 6)', ha: [{ célVéCsökkenés: ['>=', 6] }] },
-  { név: 'egyébként', ha: [{}] },
-];
-
-export const stratégiaÁllapotokból = (p: AktívTaktika[][]): Stratégia =>
-  ÁLLAPOTOK.flatMap((á, i) => á.ha.map(ha => ({ ha, akkor: p[i] })));
-
 export interface KeresésOpció {
   helyzetek: { név: string; világ: Világ }[];
   ki: string;
