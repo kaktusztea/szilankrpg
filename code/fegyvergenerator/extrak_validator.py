@@ -6,6 +6,7 @@ Az egységes effekt-modell (engine_spec.md §42) vokabulárját ellenőrzi:
   - feltétel[]: minden elem {típus, ...} REFERENCIA, a típus a feltetel_tipus_enum-ból
   - hatás[]: mód a mod_enum-ból; cél string; entitás-cél ("prefix:érték") prefixe a cel_prefix_enum-ból;
     al-feltétel ("prefix:érték") prefixe az alfeltetel_prefix_enum-ból
+  - táp: egész vagy null, és egyezik az md/068_01_03 `Táp:` sorával (az md kézzel szerkesztett, ne váljon el)
 
 A vokabulár a SÉMÁBÓL jön - a szkriptben NINCS beégetett adat.
 
@@ -13,11 +14,13 @@ Futtatás:  python3 code/fegyvergenerator/extrak_validator.py     (0 = OK, 1 = h
 Bekötve:   a modell.py a tesztek ELŐTT lefuttatja.
 """
 import pathlib
+import re
 import sys
 
 import yaml
 
 DATA = pathlib.Path(__file__).resolve().parent.parent.parent / "data" / "sources" / "fegyverek"
+EXTRAK_MD = DATA.parents[2] / "md" / "068_01_03_fegyver_extrak.md"
 
 
 def _load(nev):
@@ -34,6 +37,12 @@ def _prefix_ok(ertek, enum, cimke, hibak, prefix_kotelezo):
     prefix = ertek.split(":", 1)[0]
     if prefix not in enum:
         hibak.append(f"{cimke}: ismeretlen prefix {prefix!r} ({ertek!r}) - megengedett: {sorted(enum)}")
+
+
+def md_tap():
+    """id → táp az md kódblokkjaiból (`id: x` után közvetlenül `Táp: +4`); '-' → None (nem számít a SUM-ba)."""
+    md = EXTRAK_MD.read_text(encoding="utf-8")
+    return {m[1]: (None if m[2] == "-" else int(m[2])) for m in re.finditer(r"^id: (\S+)\nTáp:\s+(\S+)", md, re.M)}
 
 
 def validate():
@@ -55,6 +64,7 @@ def validate():
 
     doc = _load("extrak.yaml")
     hibak = []
+    md_t = md_tap()
     if not isinstance(doc, dict) or not isinstance(doc.get("extrak"), list):
         return ["extrak.yaml: hiányzó vagy hibás top-level 'extrak' lista"]
 
@@ -76,6 +86,14 @@ def validate():
             hibak.append(f"{c}.állapot: érvénytelen {e['állapot']!r} - megengedett: {sorted(allapot_enum)}")
         if "előjel" in e and e["előjel"] not in elojel_enum:
             hibak.append(f"{c}.előjel: érvénytelen {e['előjel']!r} - megengedett: {sorted(elojel_enum)}")
+        if "táp" in e:
+            t = e["táp"]
+            if t is not None and (isinstance(t, bool) or not isinstance(t, int)):
+                hibak.append(f"{c}.táp: egész szám vagy null kell ({t!r})")
+            elif eid not in md_t:
+                hibak.append(f"{c}.táp: az id nincs az md-ben ({EXTRAK_MD.name})")
+            elif md_t[eid] != t:
+                hibak.append(f"{c}.táp: yaml {t!r} ≠ md {md_t[eid]!r} ({EXTRAK_MD.name})")
 
         for f in e.get("feltétel", []) or []:
             if not isinstance(f, dict) or "típus" not in f:

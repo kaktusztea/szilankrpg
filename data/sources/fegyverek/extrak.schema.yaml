@@ -59,6 +59,7 @@ rekord:
   csoport:  {kötelező: true,  típus: str,  forrás: csoport_enum}
   állapot:  {kötelező: true,  típus: str,  forrás: allapot_enum,  megjegyzés: "az extra oldalisága (aktív/passzív) - a régi manőver_állapot feltételt váltotta ki"}
   előjel:   {kötelező: true,  típus: str,  forrás: elojel_enum,   megjegyzés: "a hatás értékelése a tulajdonosra nézve (pozitív/negatív/semleges)"}
+  táp:      {kötelező: true,  típus: int,  megjegyzés: "balansz-súly (±2 kis, ±4 érdemi, ±6 döntő); a fegyver SUM-ja az extrái tápjának összege. null = nem számít (felkészítés). Az md 068_01_03 `Táp:` sorával egyeznie kell (extrak_validator)"}
   leírás:   {kötelező: false, típus: str}
   feltétel: {kötelező: false, típus: list, elem: feltétel}
   hatás:    {kötelező: true,  típus: list, elem: hatás}

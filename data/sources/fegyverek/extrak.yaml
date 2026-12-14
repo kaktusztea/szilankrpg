@@ -29,6 +29,7 @@ extrak:
     csoport: felkészítés
     állapot: aktív
     előjel: pozitív
+    táp: null   # felkészítés: a SUM-ba nem számít
     leírás: >
       Belső harci iskola + Mesterfegyver-tudás kell. Enélkül a felkészítetlen
       alapértékek érvényesek; felkészítve a Mesterfegyver fortély e fegyverre adott bónusza megduplázódik.
@@ -45,6 +46,7 @@ extrak:
     csoport: harci_helyzet
     állapot: passzív
     előjel: negatív
+    táp: -2
     leírás: "Közepesen hosszú fegyver (hossz 5): beszorítva a technikák csak részben vihetők ki, fegyver TÉ/VÉ feleződik. Fegyverviszony: Fegyverhátrány; az ellenfél Fegyverelőnyben. Ha az ellenfél is beszorított Beszorítható fegyverrel: Fegyverazonosság."
     feltétel:
       - {típus: harci_helyzet, id: beszorítva}
@@ -59,6 +61,7 @@ extrak:
     csoport: harci_helyzet
     állapot: passzív
     előjel: negatív
+    táp: -4
     leírás: "Hosszú fegyver (hossz 7+): beszorítva nem forgatható rendesen, fegyver TÉ/VÉ:0. Fegyverviszony: Fegyverhátrány; az ellenfél Fegyverelőnyben. Ha az ellenfél is beszorított Beszorítható fegyverrel: Fegyverazonosság."
     feltétel:
       - {típus: harci_helyzet, id: beszorítva}
@@ -72,6 +75,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "Vérttelen célon nagyobb sebet ejt. Példa: Meneth, Béltépő"
     feltétel:
       - {típus: cél_páncél, érték: vérttelen}
@@ -83,6 +87,7 @@ extrak:
     csoport: harci_helyzet
     állapot: passzív
     előjel: negatív
+    táp: -6
     leírás: "Páncélos ellenfél ellen a hárítási hátrány kiütközik - VÉ:0. Páncéltalan ellen a kontakt-fenyegetés miatt a bázis VÉ marad."
     feltétel:
       - {típus: cél_páncél, érték: páncélos}
@@ -94,6 +99,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "Belharci helyzetben büntetés nélkül forgatható (a nem belharcos fegyver TÉ/VÉ-je belharcban 0)."
     feltétel:
       - {típus: harci_helyzet, id: belharci_helyzet}
@@ -105,6 +111,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Földön lévő ellenfélnél belharcban a rések közt szúr - a páncél SFÉ-je 0."
     feltétel:
       - {típus: harci_helyzet, id: belharci_helyzet}
@@ -116,6 +123,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: semleges
+    táp: 0
     leírás: "Puszta kéz Belharci helyzetben: TÉ, VÉ, SP = 0 (a fegyvertelen büntetés megszűnik). Természetes fegyver fortéllyal az SP 1 marad."
     feltétel:
       - {típus: harci_helyzet, id: belharci_helyzet}
@@ -129,6 +137,7 @@ extrak:
     csoport: harci_helyzet
     állapot: passzív
     előjel: negatív
+    táp: -4
     leírás: "Ha pikával harcolsz és közrefognak, a fegyver az egyik (választott) támadó ellen 0 harcértékű."
     feltétel:
       - {típus: harci_helyzet, id: közrefogás}
@@ -142,6 +151,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "Lovas roham taktikában a kopja alap Sebzéséhez +10 SP bónusz adódik (harci és tornakopja is)."
     feltétel:
       - {típus: taktika, id: lovas_roham}
@@ -153,6 +163,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "A láncos fej megkerüli a pajzsot - a pajzs adta VÉ feleződik."
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
@@ -164,6 +175,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +6
     leírás: "Hajlékony fegyver a pajzs mögé csap, a pajzs adta VÉ NEM számít ellene (teljes megkerülés)."
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
@@ -175,6 +187,7 @@ extrak:
     csoport: harci_helyzet
     állapot: passzív
     előjel: pozitív
+    táp: +4
     leírás: "Hajlékony (nem merev) fegyver, a Fegyvertörés manőver nem fog rajta."
     hatás:
       - {cél: manőver_ellenpróba, mód: letilt, feltétel: "manőver:fegyvertörés"}
@@ -184,6 +197,7 @@ extrak:
     csoport: tulajdonság
     állapot: passzív
     előjel: negatív
+    táp: -4
     leírás: "Fanyelű fegyver: Fegyvertörés manővernél a passzív fél (akié a fegyver) dobása -2 (az ő fegyverét könnyebb eltörni)."
     feltétel:
       - {típus: narratív, név: "Ellenfél fegyvere fém"}
@@ -195,6 +209,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: negatív
+    táp: -6
     leírás: "Páncél ellen különösen rossz, a célpont páncél SFÉ-je duplán számít."
     feltétel:
       - {típus: cél_páncél, érték: páncélos}
@@ -206,6 +221,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: >
       Kimondottan pajzs megrongálására alkalmas fegyver. Ha a cél pajzsot használ és a
       Támadó dobás k20 eredménye 11-20, a cél Pajzs-VÉ-je véglegesen -1 (javíttatni kell).
@@ -221,6 +237,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: >
       Kisebb hajítófegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
       Célzó dobás a pajzsot találja: Pajzs-VÉ -3 és Blokkolt - közepesen harci helyzet, a kihúzásig (az Akció elvész).
@@ -237,6 +254,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: >
       Hajított szálfegyver (dárda, pilum): a pajzsba fúródva a nyele lehúzza a pajzsot, és használhatatlanná teszi. Ha a cél pajzsot használ és a
       Célzó dobás a pajzsot találja: Pajzs-VÉ -5 és Blokkolt - erősen harci helyzet, a kihúzásig (az Akció elvész).
@@ -252,6 +270,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -4
     leírás: "Sebző találat után (tehát átment a páncélon) ~40% esély, hogy beakad és harc közben nem húzható ki (KM dönti el)."
     hatás:
       - {cél: "beakadás", mód: szöveges}
@@ -261,6 +280,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -2
     leírás: "A Beakad (40%) enyhébb változata: sebző találat után (tehát átment a páncélon) ~20% esély, hogy beakad és harc közben nem húzható ki (KM dönti el)."
     hatás:
       - {cél: "beakadás", mód: szöveges}
@@ -270,6 +290,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -2
     leírás: >
       Az Önsebzés-kockázat: nagy enyhébb változata (pl. láncos fej): a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól
       függő küszöb (Mf nélkül 1-4, Mf:1.fok 1, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen).
@@ -281,6 +302,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -6
     leírás: >
       Köz- és önveszélyes: a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól függő küszöb (Mf nélkül 1-10,
       Mf:1.fok 1-2, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen). Részletek: md/068_06.
@@ -293,6 +315,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: >
       Precíziós szúróhegy: a Precíz támadás manőverek (páncéltalan területre / pontra) Ellenpróbájára bónusz: +2.
       Csak pengehegy aktor + egykezes forgatás mellett értelmes, és csak a Manőverfókuszok: Szike fortéllyal jár (a fortély aktiválja az extrát).
@@ -309,6 +332,7 @@ extrak:
     csoport: tulajdonság
     állapot: passzív
     előjel: negatív
+    táp: -4
     leírás: >
       Az ilyen fegyvert az ellenfél könnyebben kiüti kezedből.
       Lefegyverzés manővernél a passzív fél (akié a fegyver) dobása -2.
@@ -322,6 +346,7 @@ extrak:
     csoport: tulajdonság
     állapot: passzív
     előjel: pozitív
+    táp: +4
     leírás: >
       A fegyvert az ellenfél nehezebben üti ki a kezedből.
       Lefegyverzés manővernél a passzív fél (akié a fegyver) dobása +2 (nehezebb lefegyverezni).
@@ -333,6 +358,7 @@ extrak:
     csoport: tulajdonság
     állapot: passzív
     előjel: negatív
+    táp: -2
     leírás: >
       Fegyvered nem túl alkalmas zúzó fegyverek támadásainak hárítására.
       Elszenvedett VÉ csökkenésed duplázódik.
@@ -346,6 +372,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Kimondottan alkalmas lefegyverzésre: a Lefegyverzés manőver Ellenpróbájára +2. Csak a Manőverfókusz: Lefegyverzés fortéllyal jár (a fortély aktiválja az extrát)."
     feltétel:
       - {típus: fortély, név: "manőverfókusz_lefegyverzés"}
@@ -357,6 +384,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -1
     leírás: "Nem kimondottan alkalmas lefegyverzésre: a Lefegyverzés manőver Ellenpróbájára -2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: -2, feltétel: "manőver:lefegyverzés"}
@@ -366,6 +394,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -2
     leírás: "Nem alkalmas lefegyverzésre: a Lefegyverzés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető)."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 99, feltétel: "manőver:lefegyverzés"}
@@ -375,6 +404,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Kimondottan alkalmas fegyvertörésre: a Fegyvertörés manőver Ellenpróbájára +2. Csak a Manőverfókusz: Fegyvertörés fortéllyal jár (a fortély aktiválja az extrát)."
     feltétel:
       - {típus: fortély, név: "manőverfókusz_fegyvertörés"}
@@ -386,6 +416,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -1
     leírás: "Nem kimondottan alkalmas fegyvertörésre: a Fegyvertörés manőver Ellenpróbájára -2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: -2, feltétel: "manőver:fegyvertörés"}
@@ -395,6 +426,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -2
     leírás: "Nem alkalmas fegyvertörésre: a Fegyvertörés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető)."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 99, feltétel: "manőver:fegyvertörés"}
@@ -404,6 +436,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: >
       Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere: a magasság és a ló lendülete
       nagyobb sebet ad. Lovas harc helyzetben SP +2 (a Sebzés popup automatikusan beszámítja).
@@ -417,6 +450,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására: a Lóhátról lerántás manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:lóhátról_lerántás"}
@@ -426,6 +460,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott): a Rávetődés hátulról - észrevétlenül manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:rávetődés_hátulról_észrevétlenül"}
@@ -435,6 +470,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Hosszú, tömör fegyver, amivel az ellenfél irányítható (pl. pika): a Terelés manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:terelés"}
@@ -444,6 +480,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: >
       A fegyver alkalmas az ellenfél lábának kirántására (kampó, horog, seprésre alkalmas nyél): a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad.
       Jelenleg nincs fegyver, ami használja.
@@ -455,6 +492,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Könnyebb vele a harcolók vonalán áttörni: az Áttörés manőver Ellenpróbájára +2. Csak a Manőverfókuszok: Kitörés fortéllyal jár (a fortély aktiválja az extrát)."
     feltétel:
       - {típus: fortély, név: "manőverfókuszok_kitörés"}
@@ -466,6 +504,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Kimondottan alkalmas csonkolásra: a Csonkolás (kéz/láb) manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:csonkolás_kéz"}
@@ -476,6 +515,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Kimondottan alkalmas támadó lovasok megakasztására: a Lovas megakasztása manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:lovas_megakasztása"}
@@ -485,6 +525,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: 0
     leírás: "Kimondottan alkalmas Mesterjel bevésésére az ellenfél ruházatába: a Mesterjel manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:mesterjel"}
@@ -494,6 +535,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "Kimondottan alkalmas a páncél résein beszúrásra: a Precíz támadás - pontra manőver 100% páncélfedésnél is használható."
     hatás:
       - {cél: "manőver_követelmény", mód: szöveges, feltétel: "manőver:precíz_támadás_pontra"}
@@ -503,6 +545,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +2
     leírás: "Kimondottan alkalmas az ellenfél távoltartására: a Távoltartás manőver Ellenpróbájára +2."
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:távoltartás"}
@@ -513,6 +556,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: negatív
+    táp: -6
     leírás: "A lövedék páncél ellen különösen hatékonytalan: a célpont páncél SFÉ-je duplán számít (pl. Dobócsillag, Parittya)."
     hatás:
       - {cél: SFÉ, mód: szorzó, érték: 2}
@@ -522,6 +566,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "Ha a célpont az 1. Cellában van, automatikusan jár a Közeli lövés fortély CÉ:+10 bónusza."
     hatás:
       - {cél: CÉ, mód: szöveges}
@@ -531,6 +576,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: 0
     leírás: "Az értékek csak a készítő-birtokos kezében érvényesek; másnak az \"Elf íj - nem elf kézben\" értékei."
     hatás:
       - {cél: CÉ, mód: szöveges}
@@ -540,6 +586,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +4
     leírás: "Míg ki nem fogy a tár, sebesség-büntetés nélkül lő; utána újratöltés 1 kör (KM)."
     hatás:
       - {cél: sebesség, mód: szöveges}
@@ -549,6 +596,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
+    táp: -4
     leírás: "Újratöltés: 1 emberrel 3 kör, 2 emberrel 1 kör (KM)."
     hatás:
       - {cél: sebesség, mód: szöveges}
@@ -558,6 +606,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
+    táp: +6
     leírás: "Aquir kézben találatkor azonnali halált okoz; az Átütés is csak aquir kézben érvényes (KM)."
     hatás:
       - {cél: halál, mód: szöveges}
@@ -567,6 +616,7 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: semleges
+    táp: 0
     leírás: "k20 Sebzésdobásnál: 20 → 1 ÉP, egyébként 0 ÉP (a méreg/altató a lényeg, KM)."
     hatás:
       - {cél: SP, mód: szöveges}
