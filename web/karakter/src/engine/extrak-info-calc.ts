@@ -46,6 +46,8 @@ export interface ExtraKontextus {
   aktívManőver?: string;
   /** A Manőver ablak módja (aktív = én hajtom végre, passzív = ellenem irányul) - a `manőver_állapot` feltételhez. */
   manőverÁllapot?: 'aktív' | 'passzív';
+  /** `konstansok.manőver.sentinel_nem_kísérelhető`: ilyen értékű manőver-hatás nem bónusz, hanem „nem kísérelhető meg" jelző. */
+  sentinelNemKísérelhető?: number;
 }
 
 /**
@@ -121,7 +123,7 @@ function manőverreIllik(def: FegyverExtraDef, aktívManőver: string | undefine
 const ALCÉL_ELŐTAG: Record<string, string> = { 'felszerelés:fegyver': 'Fegyver-', 'felszerelés:pajzs': 'Pajzs-', 'felszerelés:páncél': 'Páncél-' };
 
 /** Egyetlen hatás olvasható összefoglalója (numerikus alkalmazás nélkül). */
-function hatásSzöveg(h: ExtraHatás): string {
+function hatásSzöveg(h: ExtraHatás, sentinel?: number): string {
   // Al-feltétel az ellenfél helyzetére (KM-döntés): a felirat megnevezi, mikor él a hatás.
   const ellenfél = h.feltétel?.startsWith('ellenfél_harci_helyzet:')
     ? ` (ha az ellenfél: ${h.feltétel.split(':')[1].replace(/_/g, ' ')})` : '';
@@ -129,7 +131,8 @@ function hatásSzöveg(h: ExtraHatás): string {
   // (pl. "Precíz támadás: manőver_ellenpróba +2") - különben csak a leírásból derülne ki.
   const manőver = h.feltétel?.startsWith('manőver:')
     ? `${olvashatóId(h.feltétel.split(':')[1])}: ` : '';
-  return manőver + hatásAlapSzöveg(h) + ellenfél;
+  const alap = h.mód === 'flat' && sentinel != null && h.érték === sentinel ? 'nem kísérelhető meg' : hatásAlapSzöveg(h);
+  return manőver + alap + ellenfél;
 }
 
 /** id-token → olvasható felirat: aláhúzás→szóköz, első betű nagy (pl. "precíz_támadás" → "Precíz támadás"). */
@@ -156,9 +159,9 @@ function hatásAlapSzöveg(h: ExtraHatás): string {
 }
 
 /** Egy extra hatásainak összevont szövege. */
-function hatásokSzöveg(hatások: ExtraHatás[] | undefined): string {
+function hatásokSzöveg(hatások: ExtraHatás[] | undefined, sentinel?: number): string {
   if (!hatások?.length) return '';
-  return hatások.map(hatásSzöveg).join(', ');
+  return hatások.map(h => hatásSzöveg(h, sentinel)).join(', ');
 }
 
 /**
@@ -193,7 +196,7 @@ export function extrakInfoTételek(
       név: def.név,
       leírás: (def.leírás ?? '').trim(),
       státusz,
-      hatásSzöveg: hatásokSzöveg(def.hatás),
+      hatásSzöveg: hatásokSzöveg(def.hatás, ctx.sentinelNemKísérelhető),
     });
   }
   return ki;

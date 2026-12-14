@@ -1022,7 +1022,7 @@
       {
         "erősség": "erős",
         "típus": "egyéb",
-        "leírás": "Legfeljebb 2 fegyverhossz-kategória hosszú hegyes szúrófegyver"
+        "leírás": "Legfeljebb 3 fegyverhossz-kategória hosszú hegyes szúrófegyver"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -1399,7 +1399,7 @@
       {
         "erősség": "normál",
         "típus": "egyéb",
-        "leírás": "Közelharc VAGY Kardvívás 6.szint"
+        "leírás": "Közelharc VAGY Kardvívás VAGY Lándzsavívás 6.szint"
       },
       {
         "erősség": "erős",
@@ -1543,7 +1543,19 @@
         "leírás": "Orvtámadás harci helyzet"
       }
     ],
-    "helyzetfüggő_módosítók": [],
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Fegyver",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 2,
+            "leírás": "Fegyver extra: Manőver Rávetődés hátulról alkalmas",
+            "feltétel": "fegyver_extra:manover_ravetodes_hatulrol_alkalmas"
+          }
+        ]
+      }
+    ],
     "fázis_info": {
       "aktív": {},
       "passzív": {}
@@ -1743,6 +1755,17 @@
           {
             "érték": -4,
             "leírás": "Jelentősen nagyobb (KM)"
+          }
+        ]
+      },
+      {
+        "kategória": "Fegyver",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 2,
+            "leírás": "Fegyver extra: Manőver Terelés alkalmas",
+            "feltétel": "fegyver_extra:manover_tereles_alkalmas"
           }
         ]
       }
@@ -2839,7 +2862,19 @@
         "leírás": "Közvetlen harcérintkezés"
       }
     ],
-    "helyzetfüggő_módosítók": [],
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Fegyver",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 2,
+            "leírás": "Fegyver extra: Manőver Lóhátról lerántás alkalmas",
+            "feltétel": "fegyver_extra:manover_lohatrol_lerantas_alkalmas"
+          }
+        ]
+      }
+    ],
     "fázis_info": {
       "aktív": {},
       "passzív": {}
@@ -2895,12 +2930,12 @@
     "hatás": {
       "aktív": [
         "Feltétel: GYALOGOS végzi lovas ellen.",
-        "Feltétel: szúró szálfegyver + Fegyverelőny szükséges.",
+        "Feltétel: szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges.",
         "Sebző dobás a lovasra, aki elveszíti támadását."
       ],
       "passzív": [
         "Feltétel: gyalogos ellenfeled végzi ellened (lovas vagy).",
-        "Feltétel: szúró szálfegyver + Fegyverelőny szükséges (nála).",
+        "Feltétel: szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges (nála).",
         "Sebző dobást kapsz, és elveszíted a támadásodat."
       ]
     },
@@ -2931,7 +2966,7 @@
       {
         "erősség": "erős",
         "típus": "egyéb",
-        "leírás": "Szúró szálfegyver használata"
+        "leírás": "Szúró szálfegyver VAGY romboló fegyver használata"
       },
       {
         "erősség": "erős",

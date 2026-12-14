@@ -20,6 +20,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
       }
     ],
     "módok": [
@@ -132,6 +136,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
       }
     ],
     "módok": [
@@ -213,7 +221,7 @@
       },
       {
         "id": "beakadas_kockazat",
-        "név": "Beakad (~50%)"
+        "név": "Beakad (40%)"
       }
     ],
     "módok": [
@@ -526,6 +534,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "pancelszuro_belharcban",
+        "név": "Páncélszúró belharcban"
       }
     ],
     "módok": [
@@ -622,6 +634,10 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "pancelszuro_belharcban",
+        "név": "Páncélszúró belharcban"
       }
     ],
     "módok": [
@@ -657,10 +673,6 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
-      },
-      {
-        "id": "manover_preciz_tamadas_pontosabb",
-        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -720,7 +732,7 @@
       },
       {
         "id": "beakadas_kockazat",
-        "név": "Beakad (~50%)"
+        "név": "Beakad (40%)"
       },
       {
         "id": "manover_preciz_tamadas_pontosabb",
@@ -809,6 +821,14 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
       {
         "id": "lohatrol_hatekony",
         "név": "Lóhátról hatékony"
@@ -1038,7 +1058,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-rövid",
@@ -1089,6 +1118,10 @@
       {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
@@ -1190,6 +1223,14 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
         "id": "lohatrol_hatekony",
         "név": "Lóhátról hatékony"
       }
@@ -1240,6 +1281,10 @@
       {
         "id": "lefegyverzesre_alkalmas",
         "név": "Lefegyverzésre alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
       }
     ],
     "módok": [
@@ -1285,6 +1330,10 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      },
       {
         "id": "beszorithato_enyhen",
         "név": "Beszorítható (enyhén)"
@@ -1362,6 +1411,10 @@
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
         "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
       },
       {
         "id": "beszorithato_enyhen",
@@ -1494,6 +1547,14 @@
         "név": "Fegyvertörésre kevésbé alkalmas"
       },
       {
+        "id": "zuzo_ellen_rosszabb",
+        "név": "Zúzó fegyver ellen rosszabb"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
         "id": "manover_mesterjel_alkalmas",
         "név": "Manőver Mesterjel alkalmas"
       }
@@ -1544,6 +1605,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
       }
     ],
     "módok": [
@@ -1730,6 +1795,10 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
+      },
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
       }
     ],
     "módok": [
@@ -1775,6 +1844,14 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
       {
         "id": "lohatrol_hatekony",
         "név": "Lóhátról hatékony"
@@ -1913,7 +1990,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-rövid",
@@ -1968,6 +2054,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
       },
       {
         "id": "manover_preciz_tamadas_pontosabb",
@@ -2065,6 +2155,10 @@
         "név": "Manőver Lábkirántás könnyebb"
       },
       {
+        "id": "manover_lohatrol_lerantas_alkalmas",
+        "név": "Manőver Lóhátról lerántás alkalmas"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -2152,6 +2246,10 @@
       {
         "id": "manover_labkirantas_konnyebb",
         "név": "Manőver Lábkirántás könnyebb"
+      },
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
       },
       {
         "id": "beszorithato_nagyon",
@@ -2252,6 +2350,10 @@
         "név": "Lefegyverzésre kevésbé alkalmas"
       },
       {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -2303,6 +2405,10 @@
         "név": "Lefegyverzésre kevésbé alkalmas"
       },
       {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -2352,6 +2458,10 @@
       {
         "id": "lefegyverzesre_alkalmatlan",
         "név": "Lefegyverzésre alkalmatlan"
+      },
+      {
+        "id": "manover_tereles_alkalmas",
+        "név": "Manőver Terelés alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
@@ -2409,6 +2519,10 @@
         "név": "Lefegyverzésre alkalmatlan"
       },
       {
+        "id": "manover_tereles_alkalmas",
+        "név": "Manőver Terelés alkalmas"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -2459,6 +2573,10 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
       {
         "id": "beszorithato_enyhen",
         "név": "Beszorítható (enyhén)"
@@ -2516,6 +2634,10 @@
         "név": "Lefegyverzésre kevésbé alkalmas"
       },
       {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -2565,6 +2687,10 @@
       {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
       },
       {
         "id": "pajzsrongáló",
@@ -2636,6 +2762,10 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
@@ -2758,6 +2888,10 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "onsebzes_kockazat",
+        "név": "Önsebzés-kockázat"
+      },
+      {
         "id": "lancos_pajzs_ve_felezes",
         "név": "Láncos: pajzs VÉ felezés"
       }
@@ -2826,7 +2960,12 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
     "módok": [
       {
         "aktor": "buzogányfej-szöges",
@@ -2860,6 +2999,10 @@
       {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
       },
       {
         "id": "pajzsrongáló",
@@ -2899,6 +3042,10 @@
       {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
       },
       {
         "id": "beszorithato_enyhen",
@@ -2962,7 +3109,7 @@
     "extrák": [
       {
         "id": "beakadas_kockazat",
-        "név": "Beakad (~50%)"
+        "név": "Beakad (40%)"
       },
       {
         "id": "pajzsrongáló",
@@ -3002,6 +3149,10 @@
       {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       },
       {
         "id": "beszorithato_nagyon",
@@ -3051,6 +3202,10 @@
         "név": "Fegyvertörésre alkalmatlan"
       },
       {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
         "id": "pajzs_megkerulese",
         "név": "Pajzs megkerülése"
       },
@@ -3096,6 +3251,10 @@
       {
         "id": "fegyvertoresre_alkalmatlan",
         "név": "Fegyvertörésre alkalmatlan"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
       },
       {
         "id": "beszorithato_nagyon",
@@ -3157,6 +3316,14 @@
         "név": "Fegyvertörésre alkalmatlan"
       },
       {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -3201,6 +3368,14 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
+        "id": "manover_ravetodes_hatulrol_alkalmas",
+        "név": "Manőver Rávetődés hátulról alkalmas"
       }
     ],
     "módok": [
@@ -3232,7 +3407,16 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
+      }
+    ],
     "módok": [
       {
         "aktor": "kivétel",
@@ -3266,6 +3450,10 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
       }
     ],
     "módok": [
@@ -3301,6 +3489,10 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
       }
     ],
     "módok": [

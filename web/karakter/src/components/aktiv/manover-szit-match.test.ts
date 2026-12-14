@@ -65,6 +65,18 @@ describe('szitFeltételTeljesül', () => {
     expect(extraHordozóNév('manover_preciz_tamadas_pontosabb', karakter, session(), makeData())).toBe('Tőrkard');
   });
 
+  it('fegyver_extra: a bal kéz fegyvere (hárító fogás / kétkezes harc) is hordozhatja', () => {
+    const data = { ...makeData(), fegyverek: [...makeData().fegyverek,
+      { név: 'Hárító: Tonfa', kategória: 'közelharci', fegyverhossz: 0, akadály: 0, övön_hordható: true, ár: null,
+        extrák: [{ id: 'manover_lefegyverzes_ellene_nehezebb', név: 'Lefegyverzés ellene nehezebb' }], módok: [] }] } as unknown as GameData;
+    const k = { ...karakter, fegyverek: [{ alap: 'Tőrkard' }, { alap: 'Hárító: Tonfa' }] } as unknown as Karakter;
+    const X = 'fegyver_extra:manover_lefegyverzes_ellene_nehezebb';
+    // the bal kéz index alone is not enough: the fogás must use it
+    expect(szitFeltételTeljesül(X, k, session({ aktív_fegyver_bal_index: 1 } as never), data)).toBe(false);
+    expect(szitFeltételTeljesül(X, k, session({ aktív_fegyver_bal_index: 1, fegyverfogás: 'fegyver_hárító' } as never), data)).toBe(true);
+    expect(extraHordozóNév('manover_lefegyverzes_ellene_nehezebb', k, session({ aktív_fegyver_bal_index: 1, kétkezes_harc: true } as never), data)).toBe('Hárító: Tonfa');
+  });
+
   it('fegyver_kategória: az aktív fegyver kategóriája', () => {
     expect(szitFeltételTeljesül('fegyver_kategória:kardvívó', karakter, session(), makeData())).toBe(true);
     expect(szitFeltételTeljesül('fegyver_kategória:romboló', karakter, session(), makeData())).toBe(false);

@@ -23,6 +23,7 @@ automatikusan az éles `md/068_0x_*.md` fegyvertáblákra - azok kézzel hangolt
 import datetime
 
 import modell as bal
+import json_export
 from parameterek import P
 
 F = bal.Fegyver
@@ -45,17 +46,13 @@ def _megj(r):
 def _extrak(r):
     """Extrák cella: az extrák NEVE, ';' jellel elválasztva.
 
-    Saját (fegyverek.yaml) + ÖRÖKÖLT: fegyverhossz-kategória (Beszorítható, övön hordható),
+    Saját (fegyverek.yaml) + PARAMÉTERBŐL SZÁRMAZTATOTT (json_export.extra_id_lista) + ÖRÖKÖLT: fegyverhossz-kategória (Beszorítható, övön hordható),
     szálfegyver-nyélanyag (pl. fanyelű → Fegyvertörés könnyebb), hajlékony (pajzs-megkerülés, fegyvertörés-immun),
     láncos (pajzs VÉ felezés). Plusz az akadály mező szöveges jelölése (NEM extrak.yaml-id, nincs harcérték-hatása)
     és a fegyverhossz-ból levezetett Felszerelés pont (l. Felsz.pont oszlop is - itt csak akkor jelenik meg, ha nem 0).
     """
     fv = r["fegyver"]
-    ids = list(r.get("extrak", []))
-    ids += list(bal.FEGYVERHOSSZ[fv["hossz"]].get("extrak", []))
-    ids += list(bal.SZALFEGYVER_NYELANYAG[fv.get("szálfegyver_nyélanyag", "sima")].get("extrak", []))
-    ids += list(bal.HAJLEKONY[fv.get("hajlékony", 0)].get("extrak", []))
-    ids += list(bal.LANCOS[fv.get("láncos", 0)].get("extrak", []))
+    ids = json_export.extra_id_lista(r)   # saját + örökölt + paraméterből származtatott, az extrak_kivétel nélkül
     cimkek = [_extra_cimke(mid) for mid in ids]
     felszerelés_pont = bal.FEGYVERHOSSZ[fv["hossz"]].get("felszerelés_pont", 0)
     if felszerelés_pont:

@@ -7,7 +7,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver"],
+    "extrák": ["belharcos_fegyver", "sfe_duplazodik", "manover_ravetodes_hatulrol_alkalmas"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -32,7 +32,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": ["manover_lefegyverzes_ellene_nehezebb", "fegyvertores_immunis"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -57,7 +57,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver"],
+    "extrák": ["belharcos_fegyver", "fegyvertores_immunis"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -82,7 +82,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver"],
+    "extrák": ["belharcos_fegyver", "manover_lefegyverzes_ellene_nehezebb"],
     "módok": [
       {
         "aktor": "kivétel",

@@ -36,6 +36,7 @@ from statistics import mean
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import modell as FB   # AKTOR, TIPUS_PANCEL, PANCEL, Fegyver, FEGYVER_RECORDS
+import json_export   # extra_id_lista: a fegyver teljes extra-listája (egy forrás a webapp JSON-nal)
 
 DATA_TABLES = pathlib.Path(__file__).resolve().parent.parent.parent / "data" / "tables"
 
@@ -164,7 +165,7 @@ def generator_fegyverek(ero=2):
                 jelleg=m["tipus"], erolimit=m["erőbónusz_limit"],
                 sebzes_hatrany=m["sebzes_hatrany"],
                 fegyverhossz=f.hossz,
-                extrak=tuple(rec.get("extrak", [])),
+                extrak=tuple(json_export.extra_id_lista(rec)),   # saját + örökölt + paraméterből származtatott
             ))
         if modok:
             eredmeny[rec["név"]] = modok

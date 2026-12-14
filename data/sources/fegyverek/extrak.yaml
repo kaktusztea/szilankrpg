@@ -248,11 +248,20 @@ extrak:
       - {cél: "ellenfél_harci_helyzet:blokkolt_2_erősen", mód: szöveges}
 
   - id: beakadas_kockazat
-    név: "Beakad (~50%)"
+    név: "Beakad (40%)"
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
-    leírás: "Sebző találat után (tehát átment a páncélon) ~50% esély, hogy beakad és harc közben nem húzható ki (KM dönti el)."
+    leírás: "Sebző találat után (tehát átment a páncélon) ~40% esély, hogy beakad és harc közben nem húzható ki (KM dönti el)."
+    hatás:
+      - {cél: "beakadás", mód: szöveges}
+
+  - id: beakadas_kockazat_kicsi
+    név: "Beakad (20%)"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: negatív
+    leírás: "A Beakad (40%) enyhébb változata: sebző találat után (tehát átment a páncélon) ~20% esély, hogy beakad és harc közben nem húzható ki (KM dönti el)."
     hatás:
       - {cél: "beakadás", mód: szöveges}
 
@@ -392,6 +401,33 @@ extrak:
     hatás:
       - {cél: TÉ, mód: flat, érték: 2}
 
+  - id: manover_lohatrol_lerantas_alkalmas
+    név: "Manőver Lóhátról lerántás alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: pozitív
+    leírás: "A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására: a Lóhátról lerántás manőver Ellenpróbájára +2."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:lóhátról_lerántás"}
+
+  - id: manover_ravetodes_hatulrol_alkalmas
+    név: "Manőver Rávetődés hátulról alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: pozitív
+    leírás: "Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott): a Rávetődés hátulról - észrevétlenül manőver Ellenpróbájára +2."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:rávetődés_hátulról_észrevétlenül"}
+
+  - id: manover_tereles_alkalmas
+    név: "Manőver Terelés alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: pozitív
+    leírás: "Hosszú, tömör fegyver, amivel az ellenfél irányítható (pl. pika): a Terelés manőver Ellenpróbájára +2."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:terelés"}
+
   - id: manover_labkirantas_konnyebb
     név: "Manőver Lábkirántás könnyebb"
     csoport: tulajdonság
@@ -516,7 +552,7 @@ extrak:
       - {cél: halál, mód: szöveges}
 
   - id: tavharc_fuvocso_kicsi_hatas
-    név: "Távharc Fúvócső (kicsi) hatas"
+    név: "Távharc Fúvócső (kicsi) hatás"
     csoport: tulajdonság
     állapot: aktív
     előjel: semleges

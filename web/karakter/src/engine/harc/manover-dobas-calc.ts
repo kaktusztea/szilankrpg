@@ -92,15 +92,19 @@ export function aktívFegyverInfo(karakter: Karakter, session: Session, data: Ga
 }
 
 /**
- * Az extrát hordozó, éppen HASZNÁLT felszerelés neve: az aktív (jobb kéz) fegyver, VAGY a használt
- * pajzs (pajzs toggle / fegyver+pajzs fogás / pajzs mint fegyver). null, ha egyik sem hordozza.
+ * Az extrát hordozó, éppen HASZNÁLT felszerelés neve: az aktív (jobb kéz) fegyver, a bal kéz fegyvere
+ * (kétkezes harc / fegyver+hárító fogás, pl. a hárító passzív extrái), VAGY a használt pajzs
+ * (pajzs toggle / fegyver+pajzs fogás / pajzs mint fegyver). null, ha egyik sem hordozza.
  * A pajzs a karakter.fegyverek-en KÍVÜL él (karakter.pajzs), ezért külön kell nézni.
  */
 export function extraHordozóNév(extraId: string, karakter: Karakter, session: Session, data: GameData): string | null {
   const idx = session.aktív_fegyver_index;
-  const fp = idx >= 0 ? karakter.fegyverek[idx] : null;
-  const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : null;
-  if (fdef?.extrák?.some(e => e.id === extraId)) return fdef.név;
+  const balIdx = (session.kétkezes_harc || session.fegyverfogás === 'fegyver_hárító') ? session.aktív_fegyver_bal_index : -1;
+  for (const i of [idx, balIdx]) {
+    const fp = i >= 0 ? karakter.fegyverek[i] : null;
+    const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : null;
+    if (fdef?.extrák?.some(e => e.id === extraId)) return fdef.név;
+  }
   const pajzsHasznált = session.aktív_pajzs || session.fegyverfogás === 'fegyver_pajzs' || idx === -2;
   const pajzsNév = pajzsHasznált ? buildPajzsFegyverNév(karakter) : null;
   const pdef = pajzsNév ? lookupFegyver(data.fegyverek, pajzsNév) : null;
