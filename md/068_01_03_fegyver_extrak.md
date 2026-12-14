@@ -119,6 +119,17 @@ Hatás:    ⭕ TÉ:+2 (hangolandó)
 
 Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Paraméterből jön (lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)).
 
+### Manőver Lóhátról lerántás alkalmas
+
+```
+id: manover_lohatrol_lerantas_alkalmas
+Táp:     +2
+Állapot: Aktív
+Hatás: Lóhátról lerántás manőver Ellenpróba: +2
+```
+
+A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására (pl. alabárd).
+
 ### Manőver Áttörés alkalmas
 
 ```
@@ -164,6 +175,28 @@ Hatás:   passzív fél (akié a fegyver)
 ```
 
 Az ilyen fegyvert nehezebben ütik ki a kezedből.
+
+### Manőver Rávetődés hátulról alkalmas
+
+```
+id: manover_ravetodes_hatulrol_alkalmas
+Táp:     +2
+Állapot: Aktív
+Hatás: Rávetődés hátulról - észrevétlenül manőver Ellenpróba: +2
+```
+
+Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott: a hurok a nyakra feszül).
+
+### Manőver Terelés alkalmas
+
+```
+id: manover_tereles_alkalmas
+Táp:     +2
+Állapot: Aktív
+Hatás: Terelés manőver Ellenpróba: +2
+```
+
+Hosszú, tömör fegyver, amivel az ellenfél irányítható (pl. pika).
 
 ### Manőver Lovas megakasztása
 
@@ -364,15 +397,27 @@ Tölténytáras nyílpuska. Példa: Kharei nyílpuska.
 
 A fegyver tulajdonosának hátrányos hatások (a fegyver ára, ellensúlya).
 
-### Beakad (~50%)
+### Beakad (40%)
 
 ```
 id: beakadas_kockazat
-Táp:     -6
+Táp:     -4
 Állapot: Aktív
-Hatás: sebző találat után ~50% esély, hogy beakad és
+Hatás: sebző találat után ~40% esély, hogy beakad és
        harc közben nem húzható ki (KM dönti el)
 ```
+
+### Beakad (20%)
+
+```
+id: beakadas_kockazat_kicsi
+Táp:     -2
+Állapot: Aktív
+Hatás: sebző találat után ~20% esély, hogy beakad és
+       harc közben nem húzható ki (KM dönti el)
+```
+
+A "Beakad (40%)" enyhébb változata: bárdoknál, baltáknál, amelyek ritkábban ragadnak be.
 
 ### Beszorítható (enyhén)
 

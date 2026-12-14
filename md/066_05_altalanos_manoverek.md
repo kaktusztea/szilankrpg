@@ -371,7 +371,7 @@ Lásd a [Lovas, léglovas manőverek](067_04_lovas_manoverek.md) oldalán.
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény: Mesterfegyver – `2.fok`
-- 🟥 Erős követelmény: legfeljebb `2` fegyverhossz-kategória hosszú hegyes szúrófegyver
+- 🟥 Erős követelmény: legfeljebb `3` fegyverhossz-kategória hosszú hegyes szúrófegyver
 - Helyzetfüggő módosítók:
   - Jel bonyolultsága:
     - `0`: Egyszerű jel
@@ -491,7 +491,7 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
-- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) VAGY [Lándzsavívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
   - Célpont páncél lefedettség `100%` alatti (kivéve: [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) fegyver-extrával)
@@ -529,6 +529,9 @@ Ha sikeres **Észlelés + Érzékenység** vs. **Lopakodás/rejtőzés + Ügyess
 - Nehézség: `6`
 - Fázisok: `Ellenpróba`
 - 🟥 Erős követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet
+- Helyzetfüggő módosítók:
+  - Fegyver:
+    - `+2`: [Manőver Rávetődés hátulról alkalmas](068_01_03_fegyver_extrak.md#manőver-rávetődés-hátulról-alkalmas) fegyver-extra
 
 **Hatás**:
 
@@ -596,6 +599,8 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
     - `-1`: Kissé nagyobb (KM)
     - `-2`: Nagyobb (KM)
     - `-4`: Jelentősen nagyobb (KM)
+  - Fegyver:
+    - `+2`: [Manőver Terelés alkalmas](068_01_03_fegyver_extrak.md#manőver-terelés-alkalmas) fegyver-extra
 
 **Hatás**: arra tereled az ellenfelet, amerre akarod. Hátrálásnál nem kell használni, az megy magától.
 
