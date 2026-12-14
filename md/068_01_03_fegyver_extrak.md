@@ -516,7 +516,22 @@ Hatás:    passzív fél (akié a fegyver)
 
 Az ilyen fegyvert az ellenfél könnyebben kiüti a kezedből.
 
-### Önsebzés-kockázat
+### Önsebzés-kockázat: enyhe
+
+```
+id: onsebzes_kockazat_enyhe
+Táp:     -2
+Állapot: Aktív
+Hatás: támadó k20 egyben esélydobás:
+       Küszöb alá dobva magadat sebzed
+   Mf nélkül: 1-4
+   Mf 1.fok: 1
+   Mf 2-3.fok: nincs
+```
+
+Az "Önsebzés-kockázat: erős" enyhébb változata: a fej (pl. lánc) visszacsaphat, de ritkábban. Példa: Buzogány, láncos.
+
+### Önsebzés-kockázat: erős
 
 ```
 id: onsebzes_kockazat
