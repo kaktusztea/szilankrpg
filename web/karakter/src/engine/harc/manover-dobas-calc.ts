@@ -108,6 +108,19 @@ export function extraHordozóNév(extraId: string, karakter: Karakter, session: 
 }
 
 /**
+ * Az extra `fortély` típusú feltételei teljesülnek-e a karakternél (a fortély "aktivátor": pl. a Manőverfókusz
+ * csak a hozzá tartozó `…alkalmas` extrát kapcsolja be, önmagában nem ad bónuszt). A Mesterfegyver fortély
+ * fegyverenkénti (a fegyver elemhez kötött), azt itt nem vizsgáljuk. Ismeretlen extra-def / nincs feltétel → true.
+ */
+function extraFortélyokTeljesülnek(extraId: string, karakter: Karakter, data: GameData): boolean {
+  return (data.fegyverExtrák?.[extraId]?.feltétel ?? []).every(f => {
+    if (f.típus !== 'fortély') return true;
+    const id = String(f.név ?? f.id);
+    return id === 'mesterfegyver' || fortélyFok(karakter.fortélyok, id) >= Math.max(1, Number(f.érték ?? 1));
+  });
+}
+
+/**
  * Egy helyzetfüggő módosító sor `feltétel` STRING-je (`"prefix:érték"`) teljesül-e a jelen manőver-
  * kontextusban. Támogatott prefixek: `fegyver_extra:<id>` (az aktív fegyver VAGY a használt pajzs hordozza-e),
  * `taktika:<id>` / `harci_helyzet:<id>` / `fegyverfogás:<id>` (aktív feltételek), `fegyver_kategória:<kat>`,
@@ -128,7 +141,7 @@ export function szitFeltételTeljesül(
     const [min, max] = érték.split('-').map(Number);
     return célLefedettség != null && célLefedettség >= min && célLefedettség <= max;
   }
-  if (prefix === 'fegyver_extra') return extraHordozóNév(érték, karakter, session, data) !== null;
+  if (prefix === 'fegyver_extra') return extraHordozóNév(érték, karakter, session, data) !== null && extraFortélyokTeljesülnek(érték, karakter, data);
   if (prefix === 'fegyver_kategória') {
     const idx = session.aktív_fegyver_index;
     const fp = idx >= 0 ? karakter.fegyverek[idx] : null;

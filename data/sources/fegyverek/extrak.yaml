@@ -275,10 +275,11 @@ extrak:
     előjel: pozitív
     leírás: >
       Precíziós szúróhegy: a Precíz támadás manőverek (páncéltalan területre / pontra) Ellenpróbájára bónusz: +2.
-      Csak pengehegy aktor + egykezes forgatás mellett értelmes.
+      Csak pengehegy aktor + egykezes forgatás mellett értelmes, és csak a Manőverfókuszok: Szike fortéllyal jár (a fortély aktiválja az extrát).
     feltétel:
       - {típus: aktor, érték: pengehegy}
       - {típus: forgatás, érték: egykezes}
+      - {típus: fortély, név: "manőverfókuszok_szike"}
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:precíz_támadás_páncéltalan"}
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:precíz_támadás_pontra"}
@@ -320,16 +321,72 @@ extrak:
     hatás:
       - {cél: vé_veszteség, mód: szorzó, érték: 2}
 
-  - id: manover_labkirantas_konnyebb_kampos_veggel
-    név: "Manőver Lábkirántás könnyebb (kampós véggel)"
+  - id: lefegyverzesre_alkalmas
+    név: "Lefegyverzésre alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: pozitív
+    leírás: "Kimondottan alkalmas lefegyverzésre: a Lefegyverzés manőver Ellenpróbájára +2. Csak a Manőverfókusz: Lefegyverzés fortéllyal jár (a fortély aktiválja az extrát)."
+    feltétel:
+      - {típus: fortély, név: "manőverfókusz_lefegyverzés"}
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:lefegyverzés"}
+
+  - id: lefegyverzesre_kevesbe_alkalmas
+    név: "Lefegyverzésre kevésbé alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: negatív
+    leírás: "Nem kimondottan alkalmas lefegyverzésre: a Lefegyverzés manőver Ellenpróbájára -2."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: -2, feltétel: "manőver:lefegyverzés"}
+
+  - id: lefegyverzesre_alkalmatlan
+    név: "Lefegyverzésre alkalmatlan"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: negatív
+    leírás: "Nem alkalmas lefegyverzésre: a Lefegyverzés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető)."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 99, feltétel: "manőver:lefegyverzés"}
+
+  - id: fegyvertoresre_alkalmas
+    név: "Fegyvertörésre alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: pozitív
+    leírás: "Kimondottan alkalmas fegyvertörésre: a Fegyvertörés manőver Ellenpróbájára +2. Csak a Manőverfókusz: Fegyvertörés fortéllyal jár (a fortély aktiválja az extrát)."
+    feltétel:
+      - {típus: fortély, név: "manőverfókusz_fegyvertörés"}
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:fegyvertörés"}
+
+  - id: fegyvertoresre_kevesbe_alkalmas
+    név: "Fegyvertörésre kevésbé alkalmas"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: negatív
+    leírás: "Nem kimondottan alkalmas fegyvertörésre: a Fegyvertörés manőver Ellenpróbájára -2."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: -2, feltétel: "manőver:fegyvertörés"}
+
+  - id: fegyvertoresre_alkalmatlan
+    név: "Fegyvertörésre alkalmatlan"
+    csoport: tulajdonság
+    állapot: aktív
+    előjel: negatív
+    leírás: "Nem alkalmas fegyvertörésre: a Fegyvertörés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető)."
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: 99, feltétel: "manőver:fegyvertörés"}
+
+  - id: manover_labkirantas_konnyebb
+    név: "Manőver Lábkirántás könnyebb"
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
     leírás: >
-      A fegyver kampós vége (ha a kampós aktorral támadsz) a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad.
-      Jelenleg nincs fegyver, ami használja (pl. glaive-szerű penge).
-    feltétel:
-      - {típus: aktor, érték: kampós}
+      A fegyver alkalmas az ellenfél lábának kirántására (kampó, horog, seprésre alkalmas nyél): a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad.
+      Jelenleg nincs fegyver, ami használja.
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:lábkirántás_szálfegyverrel"}
 
@@ -338,7 +395,9 @@ extrak:
     csoport: tulajdonság
     állapot: aktív
     előjel: pozitív
-    leírás: "Könnyebb vele a harcolók vonalán áttörni: az Áttörés manőver Ellenpróbájára +2."
+    leírás: "Könnyebb vele a harcolók vonalán áttörni: az Áttörés manőver Ellenpróbájára +2. Csak a Manőverfókuszok: Kitörés fortéllyal jár (a fortély aktiválja az extrát)."
+    feltétel:
+      - {típus: fortély, név: "manőverfókuszok_kitörés"}
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:áttörés"}
 

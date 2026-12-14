@@ -4850,7 +4850,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Fegyvertörés Manőverre +2 MP bónusz Ellenpróbánál. (E)"
+          "Ha a fegyvered Fegyvertörésre alkalmas extrával rendelkezik: Fegyvertörés Manőverre +2 MP bónusz Ellenpróbánál. (E) A fortély önmagában nem ad bónuszt, csak aktiválja a fegyver extráját."
         ],
         "követelmény": [
           "Harcmodor - 9.szint",
@@ -4873,16 +4873,7 @@
             "típus": "fortély"
           }
         ],
-        "módosítók": [
-          {
-            "cél": "manőver:fegyvertörés",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": ""
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       }
     ],
@@ -4963,7 +4954,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Lefegyverzés Manőverre +2 MP bónusz Ellenpróbánál. (E)"
+          "Ha a fegyvered Lefegyverzésre alkalmas extrával rendelkezik: Lefegyverzés Manőverre +2 MP bónusz Ellenpróbánál. (E) A fortély önmagában nem ad bónuszt, csak aktiválja a fegyver extráját."
         ],
         "követelmény": [
           "Kardvívás VAGY Lándzsavívás VAGY Ostorharc - 9.szint",
@@ -4985,16 +4976,7 @@
             "típus": "fortély"
           }
         ],
-        "módosítók": [
-          {
-            "cél": "manőver:lefegyverzés",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": ""
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       }
     ],
@@ -5133,20 +5115,12 @@
       {
         "fok": 1,
         "hatás": [
-          "Áttörés Manőverre +2 MP bónusz Ellenpróbánál. (E)",
+          "Ha a fegyvered Manőver Áttörés alkalmas extrával rendelkezik: Áttörés Manőverre +2 MP bónusz Ellenpróbánál. (E) A fortély az Áttörésre önmagában nem ad bónuszt, csak aktiválja a fegyver extráját.",
           "Felállás földről Manőverre +2 MP bónusz Ellenpróbánál. (E)"
         ],
         "követelmény": [],
         "követelmények": [],
         "módosítók": [
-          {
-            "cél": "manőver:áttörés",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": ""
-          },
           {
             "cél": "manőver:felállás_földről",
             "érték": 2,
@@ -5232,8 +5206,7 @@
         "fok": 1,
         "hatás": [
           "Leütés hátulról Manőver: +2 MP bónusz Ellenpróbánál.",
-          "Precíz támadás - páncéltalan területre Manőver: +2 MP bónusz Ellenpróbánál.",
-          "Precíz támadás - pontra Manőver: +2 MP bónusz Ellenpróbánál.",
+          "Ha a fegyvered Manőver Precíz támadás pontosabb extrával rendelkezik: Precíz támadás - páncéltalan területre és Precíz támadás - pontra Manőver: +2 MP bónusz Ellenpróbánál. A fortély ezekre önmagában nem ad bónuszt, csak aktiválja a fegyver extráját.",
           "Bénítás, görcs, kábulat okozása és megszüntetése. Szemgolyó kiszedése Puszta kézzel."
         ],
         "követelmény": [
@@ -5261,22 +5234,6 @@
         "módosítók": [
           {
             "cél": "manőver:leütés_hátulról",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": ""
-          },
-          {
-            "cél": "manőver:precíz_támadás_páncéltalan",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": ""
-          },
-          {
-            "cél": "manőver:precíz_támadás_pontra",
             "érték": 2,
             "mód": "flat",
             "forrás": "",

@@ -320,15 +320,18 @@
         "sorok": [
           {
             "érték": 2,
-            "leírás": "Nagyobb / alkalmasabb törésre"
+            "leírás": "Fegyver extra: Fegyvertörésre alkalmas",
+            "feltétel": "fegyver_extra:fegyvertoresre_alkalmas"
           },
           {
             "érték": -2,
-            "leírás": "Kisebb / alkalmatlanabb törésre"
+            "leírás": "Fegyver extra: Fegyvertörésre kevésbé alkalmas",
+            "feltétel": "fegyver_extra:fegyvertoresre_kevesbe_alkalmas"
           },
           {
             "érték": 99,
-            "leírás": "Nem alkalmas fegyvertörésre (KM)"
+            "leírás": "Fegyver extra: Fegyvertörésre alkalmatlan",
+            "feltétel": "fegyver_extra:fegyvertoresre_alkalmatlan"
           }
         ]
       },
@@ -710,8 +713,8 @@
         "sorok": [
           {
             "érték": 2,
-            "leírás": "Fegyver extra: Manőver Lábkirántás könnyebb (kampós véggel)",
-            "feltétel": "fegyver_extra:manover_labkirantas_konnyebb_kampos_veggel"
+            "leírás": "Fegyver extra: Manőver Lábkirántás könnyebb",
+            "feltétel": "fegyver_extra:manover_labkirantas_konnyebb"
           }
         ]
       }
@@ -861,15 +864,18 @@
         "sorok": [
           {
             "érték": 2,
-            "leírás": "Kimondottan alkalmas lefegyverzésre"
+            "leírás": "Fegyver extra: Lefegyverzésre alkalmas",
+            "feltétel": "fegyver_extra:lefegyverzesre_alkalmas"
           },
           {
             "érték": -2,
-            "leírás": "Nem kimondottan alkalmas"
+            "leírás": "Fegyver extra: Lefegyverzésre kevésbé alkalmas",
+            "feltétel": "fegyver_extra:lefegyverzesre_kevesbe_alkalmas"
           },
           {
             "érték": 99,
-            "leírás": "Nem alkalmas lefegyverzésre (KM)"
+            "leírás": "Fegyver extra: Lefegyverzésre alkalmatlan",
+            "feltétel": "fegyver_extra:lefegyverzesre_alkalmatlan"
           }
         ]
       },

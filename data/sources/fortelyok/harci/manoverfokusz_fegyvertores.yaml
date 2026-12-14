@@ -32,11 +32,5 @@ fokok:
     érték: 1
     típus: "fortély"
   hatástext:
-  - text: "Fegyvertörés Manőverre +2 MP bónusz Ellenpróbánál. (E)"
-  módosítók:
-  - cél: "manőver:fegyvertörés"
-    érték: 2
-    mód: "flat"
-    forrás: ""
-    arány: 0
-    feltétel: ""
+  - text: "Ha a fegyvered Fegyvertörésre alkalmas extrával rendelkezik: Fegyvertörés Manőverre +2 MP bónusz Ellenpróbánál. (E) A fortély önmagában nem ad bónuszt, csak aktiválja a fegyver extráját."
+  módosítók: []

@@ -42,6 +42,17 @@ describe('szitFeltételTeljesül', () => {
     expect(szitFeltételTeljesül('fegyver_extra:nincs_ilyen', karakter, session(), makeData())).toBe(false);
   });
 
+  it('fegyver_extra: a fortély-feltételes extra (aktivátor) csak a fortéllyal illik', () => {
+    const X = 'fegyver_extra:manover_attores_alkalmas';
+    const data = { ...makeData(), fegyverExtrák: { manover_attores_alkalmas: { id: 'manover_attores_alkalmas', név: 'Áttörés alkalmas', előjel: 'pozitív', feltétel: [{ típus: 'fortély', név: 'manőverfókuszok_kitörés' }] } } } as unknown as GameData;
+    const s = session({ fegyverfogás: 'fegyver_pajzs' });
+    // a pajzs hordozza az extrát, de a fortély nincs felvéve → nem illik
+    expect(szitFeltételTeljesül(X, { ...karakter, fortélyok: [] } as unknown as Karakter, s, data)).toBe(false);
+    // fortély felvéve → illik
+    const k = { ...karakter, fortélyok: [{ id: 'manőverfókuszok_kitörés', elem: '', fok: 1 }] } as unknown as Karakter;
+    expect(szitFeltételTeljesül(X, k, s, data)).toBe(true);
+  });
+
   it('fegyver_extra: a HASZNÁLT pajzs is hordozhatja (Áttörés), a neve is visszajön', () => {
     const X = 'fegyver_extra:manover_attores_alkalmas';
     // pajzs nincs használatban → nem illik

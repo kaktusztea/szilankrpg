@@ -132,7 +132,7 @@
     "akadály": 2,
     "övön_hordható": false,
     "ár": null,
-    "extrák": ["kopjas_roham"],
+    "extrák": ["kopjas_roham", "lefegyverzesre_alkalmatlan"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -157,7 +157,7 @@
     "akadály": 2,
     "övön_hordható": false,
     "ár": null,
-    "extrák": ["kopjas_roham"],
+    "extrák": ["kopjas_roham", "lefegyverzesre_alkalmatlan"],
     "módok": [
       {
         "aktor": "kivétel",

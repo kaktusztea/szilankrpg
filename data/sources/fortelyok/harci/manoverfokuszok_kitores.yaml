@@ -24,15 +24,9 @@ fokok:
   követelménytext: []
   követelmények: []
   hatástext:
-  - text: "Áttörés Manőverre +2 MP bónusz Ellenpróbánál. (E)"
+  - text: "Ha a fegyvered Manőver Áttörés alkalmas extrával rendelkezik: Áttörés Manőverre +2 MP bónusz Ellenpróbánál. (E) A fortély az Áttörésre önmagában nem ad bónuszt, csak aktiválja a fegyver extráját."
   - text: "Felállás földről Manőverre +2 MP bónusz Ellenpróbánál. (E)"
   módosítók:
-  - cél: "manőver:áttörés"
-    érték: 2
-    mód: "flat"
-    forrás: ""
-    arány: 0
-    feltétel: ""
   - cél: "manőver:felállás_földről"
     érték: 2
     mód: "flat"

@@ -144,9 +144,9 @@ manőverek:
     - kategória: "Saját fegyver alkalmassága"
       mód: "single"
       sorok:
-        - { érték: 2, leírás: "Nagyobb / alkalmasabb törésre" }
-        - { érték: -2, leírás: "Kisebb / alkalmatlanabb törésre" }
-        - { érték: 99, leírás: "Nem alkalmas fegyvertörésre (KM)" }
+        - { extra_ref: "fegyvertoresre_alkalmas" }
+        - { extra_ref: "fegyvertoresre_kevesbe_alkalmas" }
+        - { extra_ref: "fegyvertoresre_alkalmatlan" }
     - kategória: "Fegyver"
       mód_oldal: "passzív"
       mód: "single"
@@ -291,7 +291,7 @@ manőverek:
     - kategória: "Fegyver"
       mód: "single"
       sorok:
-        - { extra_ref: "manover_labkirantas_konnyebb_kampos_veggel" }
+        - { extra_ref: "manover_labkirantas_konnyebb" }
 - név: "Lánccsapda"
   típus: "általános"
   nehézség: 9
@@ -347,9 +347,9 @@ manőverek:
     - kategória: "Saját fegyver alkalmassága"
       mód: "single"
       sorok:
-        - { érték: 2, leírás: "Kimondottan alkalmas lefegyverzésre" }
-        - { érték: -2, leírás: "Nem kimondottan alkalmas" }
-        - { érték: 99, leírás: "Nem alkalmas lefegyverzésre (KM)" }
+        - { extra_ref: "lefegyverzesre_alkalmas" }
+        - { extra_ref: "lefegyverzesre_kevesbe_alkalmas" }
+        - { extra_ref: "lefegyverzesre_alkalmatlan" }
     - kategória: "Ellenfél fegyvere"
       mód: "single"
       sorok:
