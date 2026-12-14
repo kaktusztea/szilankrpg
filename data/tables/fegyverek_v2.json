@@ -253,6 +253,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -301,6 +305,10 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -462,6 +470,10 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -645,6 +657,10 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -705,6 +721,10 @@
       {
         "id": "beakadas_kockazat",
         "név": "Beakad (~50%)"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -740,6 +760,10 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -784,7 +808,12 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -870,7 +899,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 2,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -900,7 +938,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
+      },
+      {
+        "id": "manover_mesterjel_alkalmas",
+        "név": "Manőver Mesterjel alkalmas"
+      }
+    ],
     "módok": [
       {
         "aktor": "pengehegy-kard",
@@ -1036,10 +1083,6 @@
     "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "lefegyverzesre_kevesbe_alkalmas",
         "név": "Lefegyverzésre kevésbé alkalmas"
       },
@@ -1050,6 +1093,14 @@
       {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -1137,7 +1188,12 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -1436,6 +1492,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_mesterjel_alkalmas",
+        "név": "Manőver Mesterjel alkalmas"
       }
     ],
     "módok": [
@@ -1612,12 +1672,16 @@
         "név": "Különleges felkészítés"
       },
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -1710,7 +1774,12 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -1757,10 +1826,6 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
-      },
-      {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
       },
       {
         "id": "beszorithato_enyhen",
@@ -1893,10 +1958,6 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "manover_preciz_tamadas_pontosabb",
-        "név": "Manőver Precíz támadás pontosabb"
-      },
-      {
         "id": "manover_lefegyverezes_ellene_konnyebb",
         "név": "Manőver Lefegyverezés ellene könnyebb"
       },
@@ -1905,12 +1966,16 @@
         "név": "Zúzó fegyver ellen rosszabb"
       },
       {
-        "id": "manover_mesterjel_alkalmas",
-        "név": "Manőver Mesterjel alkalmas"
-      },
-      {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
+      },
+      {
+        "id": "manover_mesterjel_alkalmas",
+        "név": "Manőver Mesterjel alkalmas"
       }
     ],
     "módok": [
@@ -1996,10 +2061,6 @@
     "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "manover_labkirantas_konnyebb",
         "név": "Manőver Lábkirántás könnyebb"
       },
@@ -2010,6 +2071,22 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2083,6 +2160,10 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       }
     ],
     "módok": [
@@ -2126,6 +2207,14 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2169,6 +2258,14 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2212,6 +2309,14 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2245,18 +2350,6 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "pikas_kozrefogasa",
-        "név": "Pikás közrefogása"
-      },
-      {
-        "id": "manover_lovas_megakasztasa",
-        "név": "Manőver Lovas megakasztása"
-      },
-      {
-        "id": "manover_tavoltartas_alkalmas",
-        "név": "Manőver Távoltartás alkalmas"
-      },
-      {
         "id": "lefegyverzesre_alkalmatlan",
         "név": "Lefegyverzésre alkalmatlan"
       },
@@ -2267,6 +2360,18 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
+      },
+      {
+        "id": "pikas_kozrefogasa",
+        "név": "Pikás közrefogása"
       }
     ],
     "módok": [
@@ -2300,18 +2405,6 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "pikas_kozrefogasa",
-        "név": "Pikás közrefogása"
-      },
-      {
-        "id": "manover_lovas_megakasztasa",
-        "név": "Manőver Lovas megakasztása"
-      },
-      {
-        "id": "manover_tavoltartas_alkalmas",
-        "név": "Manőver Távoltartás alkalmas"
-      },
-      {
         "id": "lefegyverzesre_alkalmatlan",
         "név": "Lefegyverzésre alkalmatlan"
       },
@@ -2322,6 +2415,18 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
+      },
+      {
+        "id": "pikas_kozrefogasa",
+        "név": "Pikás közrefogása"
       }
     ],
     "módok": [
@@ -2417,6 +2522,14 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2450,12 +2563,12 @@
     "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2598,16 +2711,20 @@
     "erő_követelmény": 3,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_attores_alkalmas",
+        "név": "Manőver Áttörés alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2640,10 +2757,6 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
-      {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
       {
         "id": "lancos_pajzs_ve_felezes",
         "név": "Láncos: pajzs VÉ felezés"
@@ -2713,12 +2826,7 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      }
-    ],
+    "extrák": [],
     "módok": [
       {
         "aktor": "buzogányfej-szöges",
@@ -2750,12 +2858,12 @@
     "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2789,16 +2897,24 @@
     "erő_követelmény": 3,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
       },
       {
         "id": "beszorithato_enyhen",
         "név": "Beszorítható (enyhén)"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "manover_attores_alkalmas",
+        "név": "Manőver Áttörés alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2884,16 +3000,20 @@
     "erő_követelmény": 3,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "fegyvertoresre_alkalmas",
         "név": "Fegyvertörésre alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_attores_alkalmas",
+        "név": "Manőver Áttörés alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2988,6 +3108,10 @@
       {
         "id": "fegyvertores_immunis",
         "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       }
     ],
     "módok": [
@@ -3043,6 +3167,10 @@
       {
         "id": "fegyvertores_immunis",
         "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       }
     ],
     "módok": [

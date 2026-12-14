@@ -24,6 +24,7 @@ rekord:
   kategória:   {kötelező: false, típus: str,  enum: [közelharci, kardvívó, lándzsavívó, romboló, ostorharc], megjegyzés: "harcmodor; ha JELEN van → a fegyver megjelenik a fegyverlistában (enélkül csak teszt-minta)"}
   megjegyzés:  {kötelező: false, típus: str,  példa: "Z, kétkezes", megjegyzés: "szabad mechanika-jegyzet (a levezethetőt/strukturáltat NEM ide)"}
   extrak:      {kötelező: false, típus: list, elem_forrás: extrak, példa: [kulonleges_felkeszites], megjegyzés: "id-k a extrak.yaml-ból (a Beszorítottat a fegyverhossz-kategória örökíti, NEM ide)"}
+  extrak_kivétel: {kötelező: false, típus: list, elem_forrás: extrak, példa: [manover_preciz_tamadas_pontosabb], megjegyzés: "a paraméterből SZÁRMAZTATOTT (json_export._parameter_extrak) extrák közül ezek NEM járnak a fegyverre (pl. Rapír: nincs Precíz támadás pontosabb)"}
   fegyver:     {kötelező: true,  típus: map,  almezok: fegyver, megjegyzés: "a Fegyver modell WORK paraméterei - lásd a 'fegyver' szekciót lent"}
   teszt:       {kötelező: false, típus: map,  almezok: teszt, megjegyzés: "balansz self-test mezők csoportja (teszt_minta/elvart/elvart_1kez_kétkezes) - lásd a 'teszt' szekciót lent. NEM része az éles fegyvernek."}
 

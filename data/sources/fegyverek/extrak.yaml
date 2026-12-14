@@ -379,6 +379,19 @@ extrak:
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 99, feltétel: "manőver:fegyvertörés"}
 
+  - id: lohatrol_hatekony
+    név: "Lóhátról hatékony"
+    csoport: harci_helyzet
+    állapot: aktív
+    előjel: pozitív
+    leírás: >
+      Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Lovas harc helyzetben TÉ +2
+      (hangolandó, ⭕ a md/068_01_03-ban). Info-szintű: a Támadó dobás popup Extrák gombja jelzi, a TÉ-be nem épül be automatikusan.
+    feltétel:
+      - {típus: harci_helyzet, id: lovas_harc}
+    hatás:
+      - {cél: TÉ, mód: flat, érték: 2}
+
   - id: manover_labkirantas_konnyebb
     név: "Manőver Lábkirántás könnyebb"
     csoport: tulajdonság

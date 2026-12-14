@@ -79,22 +79,56 @@ def fegyver_ar(fv, idea_default):
     return round(ar_alap(fv) * anyag_szorzó * _AR_IDEA.get(idea_default, 1), 1)
 
 
-def _extra_id_lista(fv):
-    """Az extra id-k listája: saját (fegyverek.yaml → extrak) + ÖRÖKÖLT (fegyverhossz-kategória,
-    szálfegyver_nyélanyag, hajlékony, láncos) - ugyanaz a leszármaztatás, mint a fegyverlista.py-ban,
-    csak itt a nyers id-kat adjuk vissza (nem a megjelenítendő nevet)."""
+def _parameter_extrak(fv):
+    """PARAMÉTERBŐL SZÁRMAZTATOTT extrák (md/068_10 "Paraméterből származó extrák"): a fegyver felépítése hozza,
+    nem kell külön kiosztani. Az "elsődleges aktor" = az `aktorok` lista 1. eleme; "egykezes" = a hossz-kategória forgatása."""
+    hossz = fv["hossz"]
+    akt = fv.get("aktorok", [])
+    elso = akt[0] if akt else ""
+    súly = fv.get("súly", "átlagos")
+    egykezes = bal.FEGYVERHOSSZ[hossz]["forgatás"] == "egykezes"
+    nagy_vágóél = elso.startswith("vágóél") and elso.endswith("-nagy")
     ids = []
-    ids += list(fv.get("_saját_extrak", []))
+    if hossz >= 9 or (hossz == 7 and fv.get("szálfegyver_nyélanyag") == "fanyelű"):
+        ids.append("manover_tavoltartas_alkalmas")
+    if hossz >= 9 and any(a.startswith("lándzsahegy") for a in akt):
+        ids.append("manover_lovas_megakasztasa")
+    if hossz == 12:
+        ids.append("pikas_kozrefogasa")
+    if nagy_vágóél:
+        ids.append("manover_csonkolas_alkalmas")
+    if elso.startswith("pengehegy") and "rejtett" not in elso and egykezes:
+        ids.append("manover_preciz_tamadas_pontosabb")
+    if elso == "pengehegy-kard" and egykezes:
+        ids.append("manover_mesterjel_alkalmas")
+    if elso == "vágóél-íves-átlagos" and fv.get("pengés") and egykezes:
+        ids.append("lohatrol_hatekony")
+    if "kampós" in akt:
+        ids.append("manover_labkirantas_konnyebb")
+    if súly == "súlyos":
+        ids.append("manover_attores_alkalmas")
+    if súly in ("nehéz", "súlyos") and (súly == "súlyos" or nagy_vágóél or elso.startswith("vágóél-íves")):
+        ids.append("pajzsrongáló")
+    return ids
+
+
+def extra_id_lista(r):
+    """Egy `fegyverek.yaml` rekord extra id-listája: saját (`extrak`) + ÖRÖKÖLT (fegyverhossz-kategória,
+    szálfegyver_nyélanyag, hajlékony, láncos) + PARAMÉTERBŐL SZÁRMAZTATOTT; az `extrak_kivétel` id-k kimaradnak
+    (pl. Rapír: nincs Precíz támadás pontosabb). Sorrend-tartó, duplikáció nélkül. A md_fegyvertablak_sync is ezt hívja."""
+    fv = r["fegyver"]
+    ids = list(r.get("extrak", []))
     ids += list(bal.FEGYVERHOSSZ[fv["hossz"]].get("extrak", []))
     ids += list(bal.SZALFEGYVER_NYELANYAG[fv.get("szálfegyver_nyélanyag", "sima")].get("extrak", []))
     ids += list(bal.HAJLEKONY[fv.get("hajlékony", 0)].get("extrak", []))
     ids += list(bal.LANCOS[fv.get("láncos", 0)].get("extrak", []))
-    return ids
+    ids += _parameter_extrak(fv)
+    kivétel = set(r.get("extrak_kivétel", []))
+    return [e for e in dict.fromkeys(ids) if e not in kivétel]
 
 
 def _fegyver_json(r):
     fv = dict(r["fegyver"])
-    fv["_saját_extrak"] = r.get("extrak", [])
     f = F(név=r["név"], **r["fegyver"])
 
     módok = []
@@ -117,7 +151,7 @@ def _fegyver_json(r):
     # ha a karakter Ereje nem éri el).
     erő_követelmény = f.modok(ero=0)[0]["erő_követelmény"] if módok else 0
 
-    extra_ids = _extra_id_lista(fv)
+    extra_ids = extra_id_lista(r)
     akadály = fv.get("akadály", 0)
     súly = fv.get("súly", "átlagos")
 

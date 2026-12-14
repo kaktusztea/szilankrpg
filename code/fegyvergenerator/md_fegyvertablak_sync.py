@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import modell as bal  # noqa: E402
+import json_export  # noqa: E402
 
 F = bal.Fegyver
 
@@ -58,11 +59,7 @@ def _megj(r):
 
 def _extrak(r):
     fv = r["fegyver"]
-    ids = list(r.get("extrak", []))
-    ids += list(bal.FEGYVERHOSSZ[fv["hossz"]].get("extrak", []))
-    ids += list(bal.SZALFEGYVER_NYELANYAG[fv.get("szálfegyver_nyélanyag", "sima")].get("extrak", []))
-    ids += list(bal.HAJLEKONY[fv.get("hajlékony", 0)].get("extrak", []))
-    ids += list(bal.LANCOS[fv.get("láncos", 0)].get("extrak", []))
+    ids = json_export.extra_id_lista(r)
     cimkek = [_extra_cimke(mid) for mid in ids]
     felszerelés_pont = bal.FEGYVERHOSSZ[fv["hossz"]].get("felszerelés_pont", 0)
     if felszerelés_pont:
