@@ -8,16 +8,18 @@ Egyes fegyverek egyedi, szituációs hatásokat hordoznak - ezeket **extráknak*
 SUM: 0   (munka-cél)
 ```
 
-Minden extrának előjeles `Súly` értéke van, attól függően, hogy pozitív, vagy negatív hatást hordoz.
+Minden extrának előjeles `Táp` értéke van, attól függően, hogy pozitív, vagy negatív hatást hordoz.
 
 ```
-±1  kis hatás, vagy ritka / választott helyzet
-±2  érdemi hatás
-±3  nagy, a harcot eldöntő hatás
+±2  kis hatás, vagy ritka / választott helyzet
+±4  érdemi hatás
+±6  nagy, a harcot eldöntő hatás
 ```
 
-**SUM** = egy fegyver egyedi extráinak súly-összege. A paraméterből jövő extrák (lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)) nem számítanak bele: azokat a paraméter-sor már kiegyenlíti.
-Cél: `0` (`±1` tűréssel).
+**SUM** = egy fegyver összes extrájának táp-összege (az egyedi és a paraméterből jövő extráké is, lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)).
+A táp azt méri, mennyit ér az extra egy harcban: a haszna és a gyakorisága együtt. A ritka vagy választott helyzet alacsonyabb táp értékű, és a kizáró feltételek (pl. vérttelen / páncélos cél) gyakoriságát is a táp tartalmazza. Az extra szituációs, ezért általában előnyös helyzetben kapott "plusz".
+A kiegyensúlyozás a kiosztás után, a kész fegyveren történik, nem a generátorban.
+Cél: `0` (`±2` tűréssel).
 
 ## ⚜️ Pozitív extrák
 
@@ -27,7 +29,7 @@ A fegyver tulajdonosának előnyös hatások.
 
 ```
 id: belharcos_fegyver
-Súly:     +2
+Táp:     +4
 Állapot: aktív
 Hatás: "Belharci helyzet" harci helyzetben büntetés nélkül forgatható
 ```
@@ -36,7 +38,7 @@ Hatás: "Belharci helyzet" harci helyzetben büntetés nélkül forgatható
 
 ```
 id: fegyvertores_immunis
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +4
 Állapot: passzív
 Hatás: Fegyvertörés manőver nem hat ellene
 ```
@@ -47,7 +49,7 @@ Hajlékony (nem merev) fegyver.
 
 ```
 id: kopjas_roham
-Súly:     +3
+Táp:     +4
 Állapot: aktív
 Feltétel: Lovas roham taktika
 Hatás:    SP:+10 (kopja alap Sebzéséhez)
@@ -59,7 +61,7 @@ Harci- és tornakopja is. A táblák `SP` mezője ezt NEM tartalmazza.
 
 ```
 id: kulonleges_felkeszites
-Súly:     -  (felkészítés, SUM-ba nem számít)
+Táp:     -  (felkészítés, SUM-ba nem számít)
 Állapot: Aktív
 Feltétel: Mesterfegyver fortély 1.fok az adott fegyverre
         + harci iskola (KM dönti el, narratív)
@@ -72,7 +74,7 @@ A feltételek nélkül nem jár a bónusz. Lásd még: [Harci iskola](fortelyok.
 
 ```
 id: lancos_pajzs_ve_felezes
-Súly:     +2  (paraméterből, SUM-ba nem számít)
+Táp:     +4
 Állapot: aktív
 Feltétel: cél pajzsot használ
 Hatás: pajzs adta VÉ feleződik
@@ -84,7 +86,7 @@ A láncos fej megkerüli a pajzsot.
 
 ```
 id: lohatrol_hatekony
-Súly:     +2  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: aktív
 Feltétel: Lovas harc helyzet
 Hatás:    ⭕ TÉ:+2 (hangolandó)
@@ -96,7 +98,7 @@ Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Para
 
 ```
 id: manover_attores_alkalmas
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: Aktív
 Hatás: Áttörés manőver Ellenpróba: +2
 ```
@@ -107,7 +109,7 @@ Könnyebb vele a harcolók vonalán áttörni.
 
 ```
 id: manover_csonkolas_alkalmas
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: Aktív
 Hatás: Csonkolás (kéz) és Csonkolás (láb) manőver Ellenpróba: +2
 ```
@@ -118,7 +120,7 @@ Kimondottan alkalmas csonkolásra.
 
 ```
 id: manover_labkirantas_konnyebb_kampos_veggel
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: Aktív
 Feltétel: 'kampós' aktor + azzal az aktorral támadsz
 Hatás: Lábkirántás manőver Ellenpróba: +2
@@ -130,7 +132,7 @@ A fegyver kampós vége (pl. glaive-szerű penge).
 
 ```
 id: manover_lefegyverzes_ellene_nehezebb
-Súly:     +1
+Táp:     +4
 Állapot: passzív
 Hatás:   passzív fél (akié a fegyver)
          Lefegyverzés manőver Ellenpróba: +2
@@ -142,7 +144,7 @@ Az ilyen fegyvert nehezebben ütik ki a kezedből.
 
 ```
 id: manover_lovas_megakasztasa
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: Aktív
 Hatás: Lovas megakasztása manőver Ellenpróba: +2
 ```
@@ -153,7 +155,7 @@ Kimondottan alkalmas támadó lovasok megakasztására.
 
 ```
 id: manover_mesterjel_alkalmas
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     0
 Állapot: Aktív
 Hatás: Mesterjel manőver Ellenpróba: +2
 ```
@@ -164,7 +166,7 @@ Kimondottan alkalmas Mesterjel bevésésére az ellenfél ruházatába.
 
 ```
 id: manover_preciz_tamadas_pontosabb
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: aktív
 Feltétel: 'pengehegy' aktor + egykezes forgatás
 Hatás:
@@ -178,7 +180,7 @@ Precíziós szúróhegy.
 
 ```
 id: manover_preciz_tamadas_resek_kozott
-Súly:     +2
+Táp:     +4
 Állapot: aktív
 Feltétel: -
 Hatás: 100 % páncélfedésnél is használható
@@ -190,7 +192,7 @@ Kimondottan alkalmas a páncél résein beszúrásra, még ha az ellenfél telje
 
 ```
 id: manover_tavoltartas_alkalmas
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: Aktív
 Hatás: Távoltartás manőver Ellenpróba: +2
 ```
@@ -201,7 +203,7 @@ Kimondottan alkalmas az ellenfél távoltartására.
 
 ```
 id: pajzs_megkerulese
-Súly:     +3  (paraméterből, SUM-ba nem számít)
+Táp:     +6
 Állapot: aktív
 Feltétel: cél pajzsot használ
 Hatás: pajzs adta VÉ NEM számít ellene
@@ -214,7 +216,7 @@ Hajlékony fegyver a pajzs mögé csap.
 
 ```
 id: pajzsbénító_kisebb
-Súly:     +2
+Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:  Kisebb hajítófegyver
@@ -230,7 +232,7 @@ Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt--
 
 ```
 id: pajzsbénító_szálfegyver
-Súly:     +2
+Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:  Szálfegyver
@@ -246,7 +248,7 @@ Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt--
 
 ```
 id: pajzsrongáló
-Súly:     +1  (paraméterből, SUM-ba nem számít)
+Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Támadó dobás k20: 11-20
 Hatás: cél Pajzs-VÉ: -1 (végleg)
@@ -258,7 +260,7 @@ Kimondottan pajzs megrongálására alkalmas fegyver.
 
 ```
 id: pancelszuro_belharcban
-Súly:     +1
+Táp:     +2
 Állapot: aktív
 Feltétel: Belharci helyzet
 Hatás:    földön fekvő ellenfélnél: célpont páncél SFÉ: 0
@@ -270,7 +272,7 @@ Belharcban földön lévő ellenfélnél a rések közt szúr.
 
 ```
 id: panceltalant_jobban_sebez
-Súly:     +2
+Táp:     +4
 Állapot: aktív
 Feltétel: cél vérttelen
 Hatás:    SP:+3
@@ -282,7 +284,7 @@ Vérttelen célon nagyobb sebet ejt. Példa: Meneth, Béltépő.
 
 ```
 id: tavharc_aquir_kezben_azonnali_halal
-Súly:     +3
+Táp:     +6
 Állapot: Aktív
 Feltétel: aquir használja
 Hatás:    találatkor azonnali halál;
@@ -295,7 +297,7 @@ A fegyver teljes ereje csak aquir kézben bontakozik ki. Példa: Aquir nyílpusk
 
 ```
 id: tavharc_ertekek_csak_keszito_kezeben
-Súly:     +1
+Táp:     0
 Állapot: Aktív
 Feltétel: a fegyvert a készítő-birtokos használja
 Hatás: az értékek csak ekkor érvényesek;
@@ -308,7 +310,7 @@ Az egyedi (elf) íj teljes értéke csak a készítőjének jár. Példa: Elf í
 
 ```
 id: tavharc_kozeli_loves_automatikus_bonusz
-Súly:     +2
+Táp:     +4
 Állapot: Aktív
 Feltétel: célpont az 1. Cellában
 Hatás:    automatikus Közeli lövés fortély CÉ:+10
@@ -320,7 +322,7 @@ Közeli célra a fegyver automatikusan megkapja a Közeli lövés fortély bónu
 
 ```
 id: tavharc_ujratoltes_kharei
-Súly:     +2
+Táp:     +4
 Állapot: Aktív
 Hatás: míg a tár ki nem fogy, sebesség-büntetés
        nélkül lő; utána újratöltés 1 kör (KM)
@@ -340,7 +342,7 @@ A fegyver tulajdonosának hátrányos hatások (a fegyver ára, ellensúlya).
 
 ```
 id: beakadas_kockazat
-Súly:     -2
+Táp:     -6
 Állapot: Aktív
 Hatás: sebző találat után ~50% esély, hogy beakad és
        harc közben nem húzható ki (KM dönti el)
@@ -350,7 +352,7 @@ Hatás: sebző találat után ~50% esély, hogy beakad és
 
 ```
 id: beszorithato_enyhen
-Súly:     -1  (paraméterből, SUM-ba nem számít)
+Táp:     -2
 Állapot: passzív
 Feltétel: Beszorítva harci helyzet
 Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ feleződik
@@ -363,7 +365,7 @@ Közepesen hosszú fegyver (hossz `5`): beszorítva csak részben forgatható.
 
 ```
 id: beszorithato_nagyon
-Súly:     -2  (paraméterből, SUM-ba nem számít)
+Táp:     -4
 Állapot: passzív
 Feltétel: Beszorítva harci helyzet
 Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ: 0
@@ -376,7 +378,7 @@ Hosszú fegyver (hossz `7` és felette): beszorítva nem forgatható rendesen. A
 
 ```
 id: manover_fegyvertores_ellene_konnyebb_fanyel
-Súly:     -1  (paraméterből, SUM-ba nem számít)
+Táp:     -4
 Állapot: passzív
 Feltétel: passzív fél; ellenfél fegyvere fém
 Hatás:    passzív fél (akié a fegyver)
@@ -390,7 +392,7 @@ Fegyvered nyele fából készült, az ellenfél az ilyet könnyebben eltöri.
 
 ```
 id: manover_lefegyverezes_ellene_konnyebb
-Súly:     -1
+Táp:     -4
 Állapot: passzív
 Feltétel: egykezes forgatás, passzív fél
 Hatás:    passzív fél (akié a fegyver)
@@ -403,7 +405,7 @@ Az ilyen fegyvert az ellenfél könnyebben kiüti a kezedből.
 
 ```
 id: onsebzes_kockazat
-Súly:     -3
+Táp:     -6
 Állapot: Aktív
 Hatás: támadó k20 egyben esélydobás:
        Küszöb alá dobva magadat sebzed
@@ -418,7 +420,7 @@ Köz- és önveszélyes fegyver. Részletek: [Ostorharc fegyverek](068_06_ostorh
 
 ```
 id: pikas_kozrefogasa
-Súly:     -2  (paraméterből, SUM-ba nem számít)
+Táp:     -4
 Állapot: passzív
 Feltétel: Közrefogás helyzet + választott támadó (KM/játékos)
 Hatás:    TÉ:0, VÉ:0 az egyik (választott) támadó ellen
@@ -430,7 +432,7 @@ Ha pikával harcolsz és közrefognak, a fegyver az egyik támadó ellen `TÉ/V�
 
 ```
 id: pocsek_vedekezo_pancelos_ellen
-Súly:     -2
+Táp:     -6
 Állapot: passzív
 Feltétel: cél páncélos
 Hatás:    VÉ:0
@@ -442,7 +444,7 @@ Páncélos ellenfél ellen a hárítási hátrány kiütközik.
 
 ```
 id: sfe_duplazodik
-Súly:     -3
+Táp:     -6
 Állapot: aktív
 Feltétel: cél páncélos
 Hatás:    célpont páncél SFÉ: duplán számít
@@ -454,7 +456,7 @@ Ez a penge páncél ellen különösen rossz.
 
 ```
 id: tavharc_sfe_duplan
-Súly:     -3
+Táp:     -6
 Állapot: Aktív
 Feltétel: -
 Hatás:    célpont páncél SFÉ: duplán számít
@@ -466,7 +468,7 @@ A lövedék páncél ellen kifejezetten gyenge. Példa: Dobócsillag, Parittya.
 
 ```
 id: tavharc_ujratoltes_shad0ni
-Súly:     -2
+Táp:     -4
 Állapot: Aktív
 Hatás: újratöltés 1 emberrel 3 kör,
        2 emberrel 1 kör (KM)
@@ -478,7 +480,7 @@ Nehéz, lassan tölthető páncéltörő. Példa: Shad0ni páncéltörő.
 
 ```
 id: zuzo_ellen_rosszabb
-Súly:     -2
+Táp:     -2
 Állapot: passzív
 Feltétel: ellenfél fegyverének sebzésjellege Zúzó
 Hatás: elszenvedett VÉ csökkenésed duplázódik
@@ -498,7 +500,7 @@ Előnyt és hátrányt nem egyértelműen hozó hatások.
 
 ```
 id: puszta_kez_belharcban
-Súly:     +0
+Táp:     +0
 Állapot: aktív
 Feltétel: Belharci helyzet
 Hatás:    TÉ:0, VÉ:0, SP:0
@@ -510,7 +512,7 @@ Puszta kéz belharcban: a fegyvertelen büntetés megszűnik. Természetes fegyv
 
 ```
 id: tavharc_fuvocso_kicsi_hatas
-Súly:     +0
+Táp:     +0
 Állapot: Aktív
 Hatás: k20 Sebzésdobás: 20 → 1 ÉP, egyébként 0 ÉP
        (a méreg/altató a lényeg, KM)

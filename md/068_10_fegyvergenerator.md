@@ -502,6 +502,8 @@ Az [Extrák](068_01_03_fegyver_extrak.md) szituációs hatások: egy adott harci
 
 Ha egy extra a fegyver felépítéséből következik, a paraméter automatikusan hozza - nem kell külön kiosztani.
 
+A tápjuk beleszámít a fegyver SUM-jába, de a kiegyensúlyozás nem a generátor dolga: az az extrák kiosztása után, a kész fegyveren történik.
+
 ```
 Paraméter                     Extra
 hossz 5                       Beszorítható (enyhén)
