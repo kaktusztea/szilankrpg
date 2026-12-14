@@ -152,7 +152,7 @@ Speciális aktorok (kevés, egyedi fegyverhez):
 Zúzó
   kampós             SP:-5
                      másodlagos aktornak, extra:
-                     Manőver Lábkirántás könnyebb (kampós véggel)
+                     Manőver Lábkirántás könnyebb
   vasököl            TÉ:-1, VÉ:-2
                      fém ütőfelület
                      (Vasököl, Markolatgomb)
@@ -522,7 +522,6 @@ elsődleges aktor:
   íves átlagos vágóél,        Lóhátról hatékony
     pengés, egykezes
 kampós aktor                  Manőver Lábkirántás könnyebb
-                                (kampós véggel)
 
 súly súlyos                   Manőver Áttörés alkalmas
 súly nehéz vagy súlyos, és    Pajzsrongáló

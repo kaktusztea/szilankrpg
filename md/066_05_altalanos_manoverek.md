@@ -67,7 +67,7 @@ Harcoló felek között, vagy akár veled harcolni vágyó ellenfél mellett els
     - `-1`: Közepes pajzs
     - `-2`: Nagy pajzs
   - Fegyver:
-    - `+2`: [Manőver Áttörés alkalmas](068_01_03_fegyver_extrak.md#manőver-áttörés-alkalmas) fegyver-extra
+    - `+2`: [Manőver Áttörés alkalmas](068_01_03_fegyver_extrak.md#manőver-áttörés-alkalmas) fegyver-extra ÉS [Manőverfókuszok: Kitörés](fortelyok.harci/manoverfokuszok_kitores.md) fortély felvéve
 
 **Hatás**: Áttörtél egy előtted álló, általad választott ellenfeleden, sikeresen félrelökted. A mögötte álló ellenfeleket is eléred már.
 
@@ -130,9 +130,9 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - 🟥 Erős követelmény: karmok/szarvak ellen nem használható (ott **Csonkolás** szükséges).
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
-    - `+2`: Nagyobb / alkalmasabb törésre
-    - `-2`: Kisebb / alkalmatlanabb törésre
-    - `99`: Nem alkalmas fegyvertörésre → a Manőver nem kísérelhető meg (KM)
+    - `+2`: [Fegyvertörésre alkalmas](068_01_03_fegyver_extrak.md#fegyvertörésre-alkalmas) fegyver-extra ÉS [Manőverfókusz: Fegyvertörés](fortelyok.harci/manoverfokusz_fegyvertores.md) fortély felvéve
+    - `-2`: [Fegyvertörésre kevésbé alkalmas](068_01_03_fegyver_extrak.md#fegyvertörésre-kevésbé-alkalmas) fegyver-extra
+    - `99`: [Fegyvertörésre alkalmatlan](068_01_03_fegyver_extrak.md#fegyvertörésre-alkalmatlan) fegyver-extra → a Manőver nem kísérelhető meg
   - Fegyver (a te fegyvered, ha ellened alkalmazzák):
     - `immunis`: [Fegyvertörés-immunis](068_01_03_fegyver_extrak.md#fegyvertörés-immunis) fegyver-extra → a Manőver nem hat a fegyveredre
     - célszám `-2`: [Manőver Fegyvertörés ellene könnyebb (fanyél)](068_01_03_fegyver_extrak.md#manőver-fegyvertörés-ellene-könnyebb-fanyél) fegyver-extra
@@ -258,7 +258,7 @@ Csak kétlábú ellenfelek ellen alkalmazható, több lábbal rendelkező ellenf
 - Súlyos / nehézpáncélos ellenfélnél opcionális Erő ellenpróba (KM dönt). Ez a tényező kevésbé hangsúlyos, mint a sima **Gáncsolásnál**.
 - Helyzetfüggő módosítók:
   - Fegyver:
-    - `+2`: [Manőver Lábkirántás könnyebb (kampós véggel)](068_01_03_fegyver_extrak.md#manőver-lábkirántás-könnyebb-kampós-véggel) fegyver-extra
+    - `+2`: [Manőver Lábkirántás könnyebb](068_01_03_fegyver_extrak.md#manőver-lábkirántás-könnyebb) fegyver-extra
 
 **Hatás**: Sikeresen kihúztad szálfegyvereddel ellenfeled lábát, aki a földre zuhan. Felállnia csak sikeres [Felállás földről](#fel%C3%A1ll%C3%A1s-f%C3%B6ldr%C5%91l) manőver alkalmazásával sikerülhet. A továbbiakban a [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói vonatkoznak rá.
 
@@ -310,9 +310,9 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 - 🟥 Erős követelmény: Kardvívás / Lándzsavívás / Ostorharc harcmodor
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
-    - `+2`: Kimondottan alkalmas lefegyverzésre
-    - `-2`: Nem kimondottan alkalmas
-    - `99`: Nem alkalmas lefegyverzésre → a Manőver nem kísérelhető meg (KM)
+    - `+2`: [Lefegyverzésre alkalmas](068_01_03_fegyver_extrak.md#lefegyverzésre-alkalmas) fegyver-extra ÉS [Manőverfókusz: Lefegyverzés](fortelyok.harci/manoverfokusz_lefegyverzes.md) fortély felvéve
+    - `-2`: [Lefegyverzésre kevésbé alkalmas](068_01_03_fegyver_extrak.md#lefegyverzésre-kevésbé-alkalmas) fegyver-extra
+    - `99`: [Lefegyverzésre alkalmatlan](068_01_03_fegyver_extrak.md#lefegyverzésre-alkalmatlan) fegyver-extra → a Manőver nem kísérelhető meg
   - Ellenfél fegyvere:
     - `+5`: Lánccsapdában foglyul ejtett fegyver ([Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) harci helyzet)
   - Fegyver (a te fegyvered, ha ellened alkalmazzák):
@@ -468,7 +468,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
     - `-4`: `90%`
     - `-99`: `100%` - nincs fedetlen terület
   - Fegyver:
-    - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával
+    - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával ÉS [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély felvéve
     - `0`: Egykezes kardvívó fegyver / Puszta kéz
     - `-2`: Zúzófegyver
   - Taktika:
@@ -504,7 +504,7 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
     - `0`: érme méretű pont
     - `-2`: szem (Szemkiszúrás)
   - Fegyver:
-    - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával
+    - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával ÉS [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély felvéve
     - `0`: Szúró/ostor fegyver
   - Taktika:
     - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása

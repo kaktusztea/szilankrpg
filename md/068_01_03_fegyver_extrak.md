@@ -19,6 +19,7 @@ Minden extrának előjeles `Táp` értéke van, attól függően, hogy pozitív,
 **SUM** = egy fegyver összes extrájának táp-összege (az egyedi és a paraméterből jövő extráké is, lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)).
 A táp azt méri, mennyit ér az extra egy harcban: a haszna és a gyakorisága együtt. A ritka vagy választott helyzet alacsonyabb táp értékű, és a kizáró feltételek (pl. vérttelen / páncélos cél) gyakoriságát is a táp tartalmazza. Az extra szituációs, ezért általában előnyös helyzetben kapott "plusz".
 A kiegyensúlyozás a kiosztás után, a kész fegyveren történik, nem a generátorban.
+Egyes extrák csak a megfelelő fortéllyal élnek (`Feltétel: ... fortély`): a fortély ilyenkor csak "aktivátor", a bónuszt a fegyver extrája adja. A táp ettől függetlenül beleszámít a SUM-ba.
 Cél: `0` (`±2` tűréssel).
 
 ## ⚜️ Pozitív extrák
@@ -44,6 +45,18 @@ Hatás: Fegyvertörés manőver nem hat ellene
 ```
 
 Hajlékony (nem merev) fegyver.
+
+### Fegyvertörésre alkalmas
+
+```
+id: fegyvertoresre_alkalmas
+Táp:     +2
+Állapot: aktív
+Feltétel: Manőverfókusz: Fegyvertörés fortély
+Hatás:    Fegyvertörés manőver Ellenpróba: +2
+```
+
+Nagyobb / alkalmasabb törésre (nehéz, kétkezes bárd, kalapács). A bónusz csak a [Manőverfókusz: Fegyvertörés](fortelyok.harci/manoverfokusz_fegyvertores.md) fortéllyal jár, a fortély önmagában nem ad bónuszt.
 
 ### Kopja lovas rohamban
 
@@ -82,6 +95,18 @@ Hatás: pajzs adta VÉ feleződik
 
 A láncos fej megkerüli a pajzsot.
 
+### Lefegyverzésre alkalmas
+
+```
+id: lefegyverzesre_alkalmas
+Táp:     +2
+Állapot: aktív
+Feltétel: Manőverfókusz: Lefegyverzés fortély
+Hatás:    Lefegyverzés manőver Ellenpróba: +2
+```
+
+Kimondottan alkalmas lefegyverzésre (bekötő markolat, kosár, horog, lánc). A bónusz csak a [Manőverfókusz: Lefegyverzés](fortelyok.harci/manoverfokusz_lefegyverzes.md) fortéllyal jár, a fortély önmagában nem ad bónuszt.
+
 ### Lóhátról hatékony
 
 ```
@@ -100,10 +125,11 @@ Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Para
 id: manover_attores_alkalmas
 Táp:     +2
 Állapot: Aktív
+Feltétel: Manőverfókuszok: Kitörés fortély
 Hatás: Áttörés manőver Ellenpróba: +2
 ```
 
-Könnyebb vele a harcolók vonalán áttörni.
+Könnyebb vele a harcolók vonalán áttörni. A bónusz csak a [Manőverfókuszok: Kitörés](fortelyok.harci/manoverfokuszok_kitores.md) fortéllyal jár, a fortély az Áttörésre önmagában nem ad bónuszt.
 
 ### Manőver Csonkolás alkalmas
 
@@ -116,17 +142,16 @@ Hatás: Csonkolás (kéz) és Csonkolás (láb) manőver Ellenpróba: +2
 
 Kimondottan alkalmas csonkolásra.
 
-### Manőver Lábkirántás könnyebb (kampós véggel)
+### Manőver Lábkirántás könnyebb
 
 ```
-id: manover_labkirantas_konnyebb_kampos_veggel
+id: manover_labkirantas_konnyebb
 Táp:     +2
 Állapot: Aktív
-Feltétel: 'kampós' aktor + azzal az aktorral támadsz
 Hatás: Lábkirántás manőver Ellenpróba: +2
 ```
 
-A fegyver kampós vége (pl. glaive-szerű penge).
+A fegyver alkalmas az ellenfél lábának kirántására (kampó, horog, seprésre alkalmas nyél).
 
 ### Manőver Lefegyverzés ellene nehezebb
 
@@ -169,12 +194,13 @@ id: manover_preciz_tamadas_pontosabb
 Táp:     +2
 Állapot: aktív
 Feltétel: 'pengehegy' aktor + egykezes forgatás
+        + Manőverfókuszok: Szike fortély
 Hatás:
   - "Precíz támadás - páncéltalan területre" manőver Ellenpróba: +2
   - "Precíz támadás - pontra" manőver Ellenpróba: +2
 ```
 
-Precíziós szúróhegy.
+Precíziós szúróhegy. A bónusz csak a [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortéllyal jár, a fortély a Precíz támadásokra önmagában nem ad bónuszt.
 
 ### Manőver Precíz támadás - rések között
 
@@ -373,6 +399,50 @@ Hatás: fegyver-járulék (alap+MF+Idea) TÉ/VÉ: 0
 ```
 
 Hosszú fegyver (hossz `7` és felette): beszorítva nem forgatható rendesen. A karakter saját harcérték-része (tulajdonságok, harcmodor, harci fortélyok) változatlan.
+
+### Fegyvertörésre alkalmatlan
+
+```
+id: fegyvertoresre_alkalmatlan
+Táp:     -2
+Állapot: aktív
+Hatás:   Fegyvertörés manőver nem kísérelhető meg
+```
+
+Nem alkalmas fegyvertörésre.
+
+### Fegyvertörésre kevésbé alkalmas
+
+```
+id: fegyvertoresre_kevesbe_alkalmas
+Táp:     -1
+Állapot: aktív
+Hatás:   Fegyvertörés manőver Ellenpróba: -2
+```
+
+Kisebb / alkalmatlanabb törésre.
+
+### Lefegyverzésre alkalmatlan
+
+```
+id: lefegyverzesre_alkalmatlan
+Táp:     -2
+Állapot: aktív
+Hatás:   Lefegyverzés manőver nem kísérelhető meg
+```
+
+Nem alkalmas lefegyverzésre (pl. nehéz, nem megfogható, a fegyver formája kizárja).
+
+### Lefegyverzésre kevésbé alkalmas
+
+```
+id: lefegyverzesre_kevesbe_alkalmas
+Táp:     -1
+Állapot: aktív
+Hatás:   Lefegyverzés manőver Ellenpróba: -2
+```
+
+Nem kimondottan alkalmas lefegyverzésre.
 
 ### Manőver Fegyvertörés ellene könnyebb (fanyél)
 
