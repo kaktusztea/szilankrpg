@@ -2888,8 +2888,8 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "onsebzes_kockazat_enyhe",
-        "név": "Önsebzés-kockázat: enyhe"
+        "id": "onsebzes_kockazat_kozepes",
+        "név": "Önsebzés-kockázat: közepes"
       },
       {
         "id": "lancos_pajzs_ve_felezes",
@@ -3304,8 +3304,8 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "onsebzes_kockazat",
-        "név": "Önsebzés-kockázat: erős"
+        "id": "onsebzes_kockazat_nagy",
+        "név": "Önsebzés-kockázat: nagy"
       },
       {
         "id": "lefegyverzesre_alkalmas",

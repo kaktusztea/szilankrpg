@@ -74,7 +74,7 @@
 - {név: "Bot, rövid", state: raw, kategória: romboló, megjegyzés: "", extrak: [belharcos_fegyver], fegyver: {hossz: 2, aktorok: [botvég], alapanyag: fa, súly: könnyű, erőbónusz_limit: 0, szálfegyver_nyélanyag: fanyelű}}
 - {név: "Buzogány, egykezes", state: raw, kategória: romboló, megjegyzés: "", extrak: [pajzsrongáló, fegyvertoresre_alkalmas], fegyver: {hossz: 3, aktorok: [buzogányfej-tompa], fejdarab: 1, súly: nehéz, erőbónusz_limit: 4}}
 - {név: "Buzogány, kétkezes", state: raw, kategória: romboló, megjegyzés: "", extrak: [fegyvertoresre_alkalmas], fegyver: {hossz: 7, aktorok: [buzogányfej-tompa], fejdarab: 1, súly: súlyos, akadály: 1}}
-- {név: "Buzogány, láncos", state: raw, kategória: romboló, megjegyzés: "", extrak: [onsebzes_kockazat_enyhe], fegyver: {hossz: 3, aktorok: [buzogányfej-tompa], fejdarab: 1, láncos: 1}}
+- {név: "Buzogány, láncos", state: raw, kategória: romboló, megjegyzés: "", extrak: [onsebzes_kockazat_kozepes], fegyver: {hossz: 3, aktorok: [buzogányfej-tompa], fejdarab: 1, láncos: 1}}
 - {név: "Buzogány, shadleki", state: raw, kategória: romboló, megjegyzés: "", extrak: [pajzsrongáló], fegyver: {hossz: 3, aktorok: [buzogányfej-szöges], fejdarab: 1, súly: nehéz}}
 - {név: "Buzogány, tollas", state: raw, kategória: romboló, megjegyzés: "", extrak: [belharcos_fegyver], fegyver: {hossz: 2, aktorok: [buzogányfej-szöges], fejdarab: 1, erőbónusz_limit: 4}}
 - {név: "Csatabárd, egykezes", state: raw, kategória: romboló, megjegyzés: "", extrak: [fegyvertoresre_alkalmas, beakadas_kockazat_kicsi], fegyver: {hossz: 2, aktorok: [vágóél-íves-átlagos], fejdarab: 1, súly: nehéz, súly_delta_cél: átütés, erőbónusz_limit: 4}}
@@ -85,7 +85,7 @@
 # ── Ostorharc ──
 - {név: "Korbács", state: raw, kategória: ostorharc, megjegyzés: "", extrak: [fegyvertoresre_alkalmatlan, sfe_duplazodik], fegyver: {hossz: 3, aktorok: [botvég], hajlékony: 1, erőbónusz_limit: 2}}
 - {név: "Ostor", state: raw, kategória: ostorharc, megjegyzés: "", extrak: [lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, sfe_duplazodik], fegyver: {hossz: 9, aktorok: [botvég], hajlékony: 1, erőbónusz_limit: 3}}
-- {név: "Ostorkard", state: raw, kategória: ostorharc, megjegyzés: "Urumi néven is ismert.", extrak: [onsebzes_kockazat, lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 9, aktorok: [vágóél-íves-átlagos], fejdarab: 1, hajlékony: 1}}
+- {név: "Ostorkard", state: raw, kategória: ostorharc, megjegyzés: "Urumi néven is ismert.", extrak: [onsebzes_kockazat_nagy, lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 9, aktorok: [vágóél-íves-átlagos], fejdarab: 1, hajlékony: 1}}
 
 # ── - csak teszt-minta (nem mainstream) - ──
 - {név: "Naginata", state: raw, teszt: {teszt_minta: true, elvart: {vágóél-íves-nagy: [14, 14]}}, fegyver: {hossz: 12, aktorok: [vágóél-íves-nagy], fejdarab: 1, pengés: 1, idea_default: 2, szálfegyver_nyélanyag: fanyelű, akadály: 1}}

@@ -27,12 +27,19 @@ web/karakter/refactorlog/    Refaktor naplók (ÉÉÉÉ-HH-NN.md): elvégzett m�
 code/                        Python scriptek (generate.markdown.py + lib/JinjaHandler.py - md fejezet-generálás)
   fegyvergenerator/          Fegyvergenerátor v2 (a json_export + validátorok a webapp build-gate része, a többi tervezői eszköz):
     modell.py                Determinisztikus harcérték-modell (paraméter → TÉ/VÉ/SP/Sebesség/Átütés) + regressziós/balansz önteszt
-    json_export.py           yaml + fegyverek_fixed.json → fegyverek_v2.json (a data/gen/fegyverek_v2.py hívja; ár-modell is itt)
+    json_export.py           yaml + fegyverek_fixed.json → fegyverek_v2.json (a data/gen/fegyverek_v2.py hívja; ár-modell is itt).
+                                       `extra_id_lista(r)`: a fegyver TELJES extra-listája (saját + örökölt + paraméterből
+                                       származtatott - konstansok.yaml `extra_származtatás` - mínusz `extrak_kivétel`); a
+                                       md_fegyvertablak_sync, wiki_fegyverlista és harcszimulator is ezt hívja (egy forrás)
     extrak_validator.py      extrak.yaml séma-validátor (build-gate)
     fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate)
     md_fegyvertablak_sync.py A generátorból az éles md/068_0x fegyvertáblák tag-közi frissítése (CI: update_fegyvertablazat.yml)
     wiki_fegyverlista.py     Mainstream fegyverlista md-tábla a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout)
     ar_selftest.py           Fegyver ár-modell önteszt (json_export.ar_alap / fegyver_ar)
+    parameterek.yaml         Az ESZKÖZ-scriptek paraméterei (balansz referencia, fegyvertábla fejléc/oszlopok, md-szinkron
+                                       fájlok + tag-ek, wiki parancs, v1-v2 alias-tábla + riport útvonal). A játékszabály-jellegű
+                                       script-konstansok NEM ide, hanem a data/sources/fegyverek/konstansok.yaml-ba kerülnek.
+    parameterek.py           A parameterek.yaml betöltője (`from parameterek import P`)
     data_adapter.py          Taktikák/Harci helyzetek/Manőverek/Státuszok generikus hatás-kiértékelője
                                        (data/tables/*.json direkt betöltés - nincs kézzel duplikált adat)
     harcszimulator.py        Kör-alapú harci motor (statblokk, VÉ könyvelés, sebzés - spec §2-§9)
@@ -409,7 +416,7 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `fegyverek/sebzesjelleg_pancel_matrix.yaml` | Sebzésjelleg × páncélosztály SP-delta mátrix | `sebzesjelleg_pancel_matrix.json` |
 | `fegyverek/extrak.yaml` | Fegyver-extrák (pl. `cél_páncél` SP-hatások; kötelező `előjel`: pozitív / negatív / semleges, a tulajdonosra nézve - az md/068_01_03 szekciói) | `fegyver_extrak.json` |
 
-**`fegyverek/` almappa** (`extrak.yaml`, `fegyverek.yaml`, `konstansok.yaml`, `sebzesjelleg_pancel_matrix.yaml` + séma/`fegyverek_fixed.json`) - a Fegyvergenerátor v2 forrásai. A `fegyverek_v2.json` + `sebzesjelleg_pancel_matrix.json` + `fegyver_extrak.json` a `generate_tables.py` build-gate-be van kötve (`data/gen/fegyverek_v2.py`), a webapp runtime ezeket olvassa. A séma-validáció a `fegyverek.schema.yaml` / `extrak.schema.yaml`-hoz mér, a naming-lint hatóköre kiterjed az almappára. (A migrációs napló: `STUDY.fegyvergenerator_v2` a wikiben.)
+**`fegyverek/` almappa** (`extrak.yaml`, `fegyverek.yaml`, `konstansok.yaml`, `sebzesjelleg_pancel_matrix.yaml` + séma/`fegyverek_fixed.json`) - a Fegyvergenerátor v2 forrásai. A `fegyverek/konstansok.yaml` a modell-táblák mellett a generátor-scriptek szabály-konstansait is hordozza (a `modell.py` tölti be): `extra_származtatás` (paraméter → extra szabály-tábla, md/068_10 „Paraméterből származó extrák"), `harcszimulátor` (belharcos extra, referencia fegyver, kategória → harcmodor, taktika-listák), `taktikai_ai` (bekötött manőverek helyzet-hatása/iránya, belharc-küszöb). A `fegyverek.yaml` opcionális `extrak_kivétel` mezője a származtatott extrák közül zár ki (pl. Rapír, Tőr, kígyó: nincs Precíz támadás pontosabb). A `fegyverek_v2.json` + `sebzesjelleg_pancel_matrix.json` + `fegyver_extrak.json` a `generate_tables.py` build-gate-be van kötve (`data/gen/fegyverek_v2.py`), a webapp runtime ezeket olvassa. A séma-validáció a `fegyverek.schema.yaml` / `extrak.schema.yaml`-hoz mér, a naming-lint hatóköre kiterjed az almappára. (A migrációs napló: `STUDY.fegyvergenerator_v2` a wikiben.)
 
 ## Spec dokumentáció (`data/docs/`)
 

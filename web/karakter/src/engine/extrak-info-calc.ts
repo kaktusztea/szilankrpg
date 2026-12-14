@@ -185,7 +185,7 @@ export function extrakInfoTételek(
     // Manőver ablak: CSAK az épp választott manőverre ható extrák (a `hatás.feltétel: "manőver:<id>"`
     // al-feltétel alapján). A többi dobás-ablak (Támadó/Sebzés/Célzó) a teljes listát mutatja.
     if (csakManőver && !manőverReleváns) continue;
-    // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat) → mindig KM-döntés.
+    // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat_nagy) → mindig KM-döntés.
     const csakSzöveges = !!def.hatás?.length && def.hatás.every(h => h.mód === 'szöveges');
     // Oldaliság: ha a Manőver ablak módja NEM egyezik az extra állapotával → inaktív (nem rá/általa hat).
     const státusz: ExtraStátusz = állapotIllik(def, ctx) === false

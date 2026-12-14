@@ -265,19 +265,19 @@ extrak:
     hatás:
       - {cél: "beakadás", mód: szöveges}
 
-  - id: onsebzes_kockazat_enyhe
-    név: "Önsebzés-kockázat: enyhe"
+  - id: onsebzes_kockazat_kozepes
+    név: "Önsebzés-kockázat: közepes"
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
     leírás: >
-      Az Önsebzés-kockázat: erős enyhébb változata (pl. láncos fej): a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól
+      Az Önsebzés-kockázat: nagy enyhébb változata (pl. láncos fej): a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól
       függő küszöb (Mf nélkül 1-4, Mf:1.fok 1, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen).
     hatás:
       - {cél: "önsebzés", mód: szöveges}
 
-  - id: onsebzes_kockazat
-    név: "Önsebzés-kockázat: erős"
+  - id: onsebzes_kockazat_nagy
+    név: "Önsebzés-kockázat: nagy"
     csoport: tulajdonság
     állapot: aktív
     előjel: negatív
