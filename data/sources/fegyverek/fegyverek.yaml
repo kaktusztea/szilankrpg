@@ -74,7 +74,7 @@
 - {név: "Bot, rövid", state: raw, kategória: romboló, megjegyzés: "", extrak: [belharcos_fegyver], fegyver: {hossz: 2, aktorok: [botvég], alapanyag: fa, súly: könnyű, erőbónusz_limit: 0, szálfegyver_nyélanyag: fanyelű}}
 - {név: "Buzogány, egykezes", state: raw, kategória: romboló, megjegyzés: "", extrak: [pajzsrongáló, fegyvertoresre_alkalmas], fegyver: {hossz: 3, aktorok: [buzogányfej-tompa], fejdarab: 1, súly: nehéz, erőbónusz_limit: 4}}
 - {név: "Buzogány, kétkezes", state: raw, kategória: romboló, megjegyzés: "", extrak: [fegyvertoresre_alkalmas], fegyver: {hossz: 7, aktorok: [buzogányfej-tompa], fejdarab: 1, súly: súlyos, akadály: 1}}
-- {név: "Buzogány, láncos", state: raw, kategória: romboló, megjegyzés: "", extrak: [onsebzes_kockazat], fegyver: {hossz: 3, aktorok: [buzogányfej-tompa], fejdarab: 1, láncos: 1}}
+- {név: "Buzogány, láncos", state: raw, kategória: romboló, megjegyzés: "", extrak: [onsebzes_kockazat_enyhe], fegyver: {hossz: 3, aktorok: [buzogányfej-tompa], fejdarab: 1, láncos: 1}}
 - {név: "Buzogány, shadleki", state: raw, kategória: romboló, megjegyzés: "", extrak: [pajzsrongáló], fegyver: {hossz: 3, aktorok: [buzogányfej-szöges], fejdarab: 1, súly: nehéz}}
 - {név: "Buzogány, tollas", state: raw, kategória: romboló, megjegyzés: "", extrak: [belharcos_fegyver], fegyver: {hossz: 2, aktorok: [buzogányfej-szöges], fejdarab: 1, erőbónusz_limit: 4}}
 - {név: "Csatabárd, egykezes", state: raw, kategória: romboló, megjegyzés: "", extrak: [fegyvertoresre_alkalmas, beakadas_kockazat_kicsi], fegyver: {hossz: 2, aktorok: [vágóél-íves-átlagos], fejdarab: 1, súly: nehéz, súly_delta_cél: átütés, erőbónusz_limit: 4}}

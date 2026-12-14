@@ -475,9 +475,23 @@
       }
     ]
   },
+  "onsebzes_kockazat_enyhe": {
+    "id": "onsebzes_kockazat_enyhe",
+    "név": "Önsebzés-kockázat: enyhe",
+    "csoport": "tulajdonság",
+    "állapot": "aktív",
+    "előjel": "negatív",
+    "leírás": "Az Önsebzés-kockázat: erős enyhébb változata (pl. láncos fej): a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól függő küszöb (Mf nélkül 1-4, Mf:1.fok 1, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen).\n",
+    "hatás": [
+      {
+        "cél": "önsebzés",
+        "mód": "szöveges"
+      }
+    ]
+  },
   "onsebzes_kockazat": {
     "id": "onsebzes_kockazat",
-    "név": "Önsebzés-kockázat",
+    "név": "Önsebzés-kockázat: erős",
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "negatív",
