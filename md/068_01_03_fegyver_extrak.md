@@ -119,17 +119,6 @@ Hatás:    ⭕ TÉ:+2 (hangolandó)
 
 Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Paraméterből jön (lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)).
 
-### Manőver Lóhátról lerántás alkalmas
-
-```
-id: manover_lohatrol_lerantas_alkalmas
-Táp:     +2
-Állapot: Aktív
-Hatás: Lóhátról lerántás manőver Ellenpróba: +2
-```
-
-A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására (pl. alabárd).
-
 ### Manőver Áttörés alkalmas
 
 ```
@@ -176,27 +165,16 @@ Hatás:   passzív fél (akié a fegyver)
 
 Az ilyen fegyvert nehezebben ütik ki a kezedből.
 
-### Manőver Rávetődés hátulról alkalmas
+### Manőver Lóhátról lerántás alkalmas
 
 ```
-id: manover_ravetodes_hatulrol_alkalmas
+id: manover_lohatrol_lerantas_alkalmas
 Táp:     +2
 Állapot: Aktív
-Hatás: Rávetődés hátulról - észrevétlenül manőver Ellenpróba: +2
+Hatás: Lóhátról lerántás manőver Ellenpróba: +2
 ```
 
-Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott: a hurok a nyakra feszül).
-
-### Manőver Terelés alkalmas
-
-```
-id: manover_tereles_alkalmas
-Táp:     +2
-Állapot: Aktív
-Hatás: Terelés manőver Ellenpróba: +2
-```
-
-Hosszú, tömör fegyver, amivel az ellenfél irányítható (pl. pika).
+A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására (pl. alabárd).
 
 ### Manőver Lovas megakasztása
 
@@ -247,6 +225,17 @@ Hatás: 100 % páncélfedésnél is használható
 
 Kimondottan alkalmas a páncél résein beszúrásra, még ha az ellenfél teljes fedésben is van.
 
+### Manőver Rávetődés hátulról alkalmas
+
+```
+id: manover_ravetodes_hatulrol_alkalmas
+Táp:     +2
+Állapot: Aktív
+Hatás: Rávetődés hátulról - észrevétlenül manőver Ellenpróba: +2
+```
+
+Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott: a hurok a nyakra feszül).
+
 ### Manőver Távoltartás alkalmas
 
 ```
@@ -258,18 +247,16 @@ Hatás: Távoltartás manőver Ellenpróba: +2
 
 Kimondottan alkalmas az ellenfél távoltartására.
 
-### Pajzs megkerülése
+### Manőver Terelés alkalmas
 
 ```
-id: pajzs_megkerulese
-Táp:     +6
-Állapot: aktív
-Feltétel: cél pajzsot használ
-Hatás: pajzs adta VÉ NEM számít ellene
-       (teljes megkerülés)
+id: manover_tereles_alkalmas
+Táp:     +2
+Állapot: Aktív
+Hatás: Terelés manőver Ellenpróba: +2
 ```
 
-Hajlékony fegyver a pajzs mögé csap.
+Hosszú, tömör fegyver, amivel az ellenfél irányítható (pl. pika).
 
 ### Pajzsbénító - kisebb
 
@@ -302,6 +289,19 @@ Hatás:  Szálfegyver
 Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
 
 Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen), [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
+### Pajzs megkerülése
+
+```
+id: pajzs_megkerulese
+Táp:     +6
+Állapot: aktív
+Feltétel: cél pajzsot használ
+Hatás: pajzs adta VÉ NEM számít ellene
+       (teljes megkerülés)
+```
+
+Hajlékony fegyver a pajzs mögé csap.
 
 ### Pajzsrongáló
 
@@ -397,16 +397,6 @@ Tölténytáras nyílpuska. Példa: Kharei nyílpuska.
 
 A fegyver tulajdonosának hátrányos hatások (a fegyver ára, ellensúlya).
 
-### Beakad (40%)
-
-```
-id: beakadas_kockazat
-Táp:     -4
-Állapot: Aktív
-Hatás: sebző találat után ~40% esély, hogy beakad és
-       harc közben nem húzható ki (KM dönti el)
-```
-
 ### Beakad (20%)
 
 ```
@@ -418,6 +408,16 @@ Hatás: sebző találat után ~20% esély, hogy beakad és
 ```
 
 A "Beakad (40%)" enyhébb változata: bárdoknál, baltáknál, amelyek ritkábban ragadnak be.
+
+### Beakad (40%)
+
+```
+id: beakadas_kockazat
+Táp:     -4
+Állapot: Aktív
+Hatás: sebző találat után ~40% esély, hogy beakad és
+       harc közben nem húzható ki (KM dönti el)
+```
 
 ### Beszorítható (enyhén)
 
