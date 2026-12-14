@@ -21,6 +21,7 @@ import yaml
 
 DATA = pathlib.Path(__file__).resolve().parent.parent.parent / "data" / "sources" / "fegyverek"
 EXTRAK_MD = DATA.parents[2] / "md" / "068_01_03_fegyver_extrak.md"
+MD_NINCS_TAP = object()   # md id, amit nem követ közvetlenül `Táp:` sor
 
 
 def _load(nev):
@@ -40,9 +41,12 @@ def _prefix_ok(ertek, enum, cimke, hibak, prefix_kotelezo):
 
 
 def md_tap():
-    """id → táp az md kódblokkjaiból (`id: x` után közvetlenül `Táp: +4`); '-' → None (nem számít a SUM-ba)."""
+    """id → táp az md kódblokkjaiból (`id: x` után közvetlenül `Táp: +4`); '-' → None (nem számít a SUM-ba).
+    Az md összes `id:`-ja kulcs: ha nem követi közvetlenül `Táp:` sor, az érték a hiányzó jelölő (MD_NINCS_TAP)."""
     md = EXTRAK_MD.read_text(encoding="utf-8")
-    return {m[1]: (None if m[2] == "-" else int(m[2])) for m in re.finditer(r"^id: (\S+)\nTáp:\s+(\S+)", md, re.M)}
+    ki = {m[1]: MD_NINCS_TAP for m in re.finditer(r"^id: (\S+)$", md, re.M)}
+    ki.update({m[1]: (None if m[2] == "-" else int(m[2])) for m in re.finditer(r"^id: (\S+)\nTáp:\s+(\S+)", md, re.M)})
+    return ki
 
 
 def validate():
@@ -92,6 +96,8 @@ def validate():
                 hibak.append(f"{c}.táp: egész szám vagy null kell ({t!r})")
             elif eid not in md_t:
                 hibak.append(f"{c}.táp: az id nincs az md-ben ({EXTRAK_MD.name})")
+            elif md_t[eid] is MD_NINCS_TAP:
+                hibak.append(f"{c}.táp: az md-ben az `id: {eid}` sort nem követi közvetlenül `Táp:` sor ({EXTRAK_MD.name})")
             elif md_t[eid] != t:
                 hibak.append(f"{c}.táp: yaml {t!r} ≠ md {md_t[eid]!r} ({EXTRAK_MD.name})")
 
@@ -130,6 +136,9 @@ def validate():
                     hibak.append(f"{c}.hatás.feltétel: string kell ({h['feltétel']!r})")
                 else:
                     _prefix_ok(h["feltétel"], alfeltetel_prefix, f"{c}.hatás.feltétel", hibak, prefix_kotelezo=True)
+    yaml_ids = {e.get("id") for e in doc["extrak"] if isinstance(e, dict)}
+    for mid in md_t.keys() - yaml_ids:
+        hibak.append(f"[{mid}]: az md-ben szerepel ({EXTRAK_MD.name}), az extrak.yaml-ban nincs")
     return hibak
 
 
