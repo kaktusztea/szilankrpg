@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { szitFeltételTeljesül, szitModKezdőÁllapot, extraHordozóNév } from '../../engine/harc/manover-dobas-calc';
+import { szitFeltételTeljesül, szitModKezdőÁllapot, extraHordozóNév, kézbenLévőExtrák } from '../../engine/harc/manover-dobas-calc';
 import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import type { ModositoTabla } from '../../engine/data-types';
@@ -75,6 +75,51 @@ describe('szitFeltételTeljesül', () => {
     expect(szitFeltételTeljesül(X, k, session({ aktív_fegyver_bal_index: 1 } as never), data)).toBe(false);
     expect(szitFeltételTeljesül(X, k, session({ aktív_fegyver_bal_index: 1, fegyverfogás: 'fegyver_hárító' } as never), data)).toBe(true);
     expect(extraHordozóNév('manover_lefegyverzes_ellene_nehezebb', k, session({ aktív_fegyver_bal_index: 1, kétkezes_harc: true } as never), data)).toBe('Hárító: Tonfa');
+  });
+
+  it('kézbenLévőExtrák: a sebző fegyver + bal kéz (hárító) + pajzs extrái, forrással; egy tárgynál forrás nélkül', () => {
+    const data = { ...makeData(), fegyverek: [...makeData().fegyverek,
+      { név: 'Hárító: Tonfa', kategória: 'közelharci', fegyverhossz: 0, akadály: 0, övön_hordható: true, ár: null,
+        extrák: [{ id: 'manover_lefegyverzes_ellene_nehezebb', név: 'Lefegyverzés ellene nehezebb' }], módok: [] }] } as unknown as GameData;
+    const k = { ...karakter, fegyverek: [{ alap: 'Tőrkard' }, { alap: 'Hárító: Tonfa' }] } as unknown as Karakter;
+    const tőrkard = data.fegyverek[0];
+    // one item in hand: no forrás label
+    expect(kézbenLévőExtrák(tőrkard, k, session(), data)).toEqual([{ id: 'manover_preciz_tamadas_pontosabb' }]);
+    // weapon + parrying weapon: both, with source
+    expect(kézbenLévőExtrák(tőrkard, k, session({ aktív_fegyver_bal_index: 1, fegyverfogás: 'fegyver_hárító' } as never), data)).toEqual([
+      { id: 'manover_preciz_tamadas_pontosabb', forrás: 'Tőrkard' },
+      { id: 'manover_lefegyverzes_ellene_nehezebb', forrás: 'Hárító: Tonfa' },
+    ]);
+    // weapon + shield
+    expect(kézbenLévőExtrák(tőrkard, k, session({ fegyverfogás: 'fegyver_pajzs' }), data)).toEqual([
+      { id: 'manover_preciz_tamadas_pontosabb', forrás: 'Tőrkard' },
+      { id: 'manover_attores_alkalmas', forrás: 'Közepes Pajzs' },
+    ]);
+  });
+
+  it('kézbenLévőExtrák: közös extra mindkét hordozóval; extra nélküli 2. tárgy → nincs forrás; Támadó ablakban a másik kéz SP-extrája kimarad', () => {
+    const mód = { aktor: 'x', jelleg: 'vágó-íves', sebzéstípus: 'elsődleges', TÉ: 0, VÉ: 0, SP: 0, Átütés: 0, Sebesség: 5, Forgatás: 'egykezes', Erőlimit: 99, FP: false };
+    const f = (név: string, ids: string[]) => ({ név, kategória: 'közelharci', fegyverhossz: 1, akadály: 0, övön_hordható: true, ár: null, extrák: ids.map(id => ({ id, név: id })), módok: [mód] });
+    const data = { ...makeData(),
+      fegyverek: [f('Tőr', ['belharcos_fegyver']), f('Hárító: Alkarvédő', ['belharcos_fegyver', 'fegyvertores_immunis']), f('Hárító: Köpeny', []), f('Kard, jatagán', ['panceltalant_jobban_sebez'])],
+      fegyverExtrák: {
+        belharcos_fegyver: { id: 'belharcos_fegyver', név: 'Belharcos', állapot: 'aktív', hatás: [{ cél: 'tiltás:belharc_fegyver', mód: 'letilt' }] },
+        fegyvertores_immunis: { id: 'fegyvertores_immunis', név: 'Immunis', állapot: 'passzív', hatás: [{ cél: 'manőver_ellenpróba', mód: 'flat', érték: 99 }] },
+        panceltalant_jobban_sebez: { id: 'panceltalant_jobban_sebez', név: 'Páncéltalant', állapot: 'aktív', hatás: [{ cél: 'SP', mód: 'flat', érték: 3 }] },
+      } } as unknown as GameData;
+    const k = { ...karakter, fegyverek: [{ alap: 'Tőr' }, { alap: 'Hárító: Alkarvédő' }, { alap: 'Hárító: Köpeny' }, { alap: 'Kard, jatagán' }] } as unknown as Karakter;
+    const tőr = data.fegyverek[0];
+    const bal = (i: number, over: Partial<Session>) => session({ aktív_fegyver_bal_index: i, ...over } as never);
+    // shared extra: both carriers listed
+    expect(kézbenLévőExtrák(tőr, k, bal(1, { fegyverfogás: 'fegyver_hárító' }), data)).toEqual([
+      { id: 'belharcos_fegyver', forrás: 'Tőr, Hárító: Alkarvédő' },
+      { id: 'fegyvertores_immunis', forrás: 'Hárító: Alkarvédő' },
+    ]);
+    // second item has no extras → no forrás
+    expect(kézbenLévőExtrák(tőr, k, bal(2, { fegyverfogás: 'fegyver_hárító' }), data)).toEqual([{ id: 'belharcos_fegyver' }]);
+    // two-weapon fighting: the off-hand SP extra is shown in the Manőver list, not in the Támadó one
+    expect(kézbenLévőExtrák(tőr, k, bal(3, { kétkezes_harc: true }), data).map(e => e.id)).toEqual(['belharcos_fegyver', 'panceltalant_jobban_sebez']);
+    expect(kézbenLévőExtrák(tőr, k, bal(3, { kétkezes_harc: true }), data, true)).toEqual([{ id: 'belharcos_fegyver' }]);
   });
 
   it('fegyver_kategória: az aktív fegyver kategóriája', () => {

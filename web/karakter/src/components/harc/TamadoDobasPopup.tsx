@@ -42,6 +42,8 @@ interface Props extends SessionProps {
   páncélMátrix?: SebzésjellegPáncélMátrix;
   /** Az aktív fegyver extráinak listája (`cél_páncél` SP-hatás kiértékeléséhez). */
   fegyverExtrák?: { id: string }[];
+  /** Az „Extrák" gomb listája: a kézben lévő összes tárgy (bal kéz, pajzs) extrái forrással; hiányában fegyverExtrák. */
+  extrakInfoLista?: { id: string; forrás?: string }[];
   /** Az összes fegyver-extra definíció (id → def), a `cél_páncél` feltétel/hatás feloldásához. */
   extraDefs?: Record<string, FegyverExtraDef>;
   /** Harci kontextus az „Extrák" gomb auto-státuszához (aktív/inaktív/KM). */
@@ -66,7 +68,7 @@ interface Props extends SessionProps {
  *  Phase 1: Előny/Hátrány picker + active effects info + Dobás button
  *  Phase 2: Result display + Sebzés button → opens SebzesPopup
  */
-export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, páncélMátrix, fegyverExtrák, extraDefs, extraKontextus, dobásInfo, véCsökkentésAlap, véCsökkenésTalálatnál, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés, data, karakter, session, setSession, pushUndo, onClose }: Props) {
+export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, páncélMátrix, fegyverExtrák, extrakInfoLista, extraDefs, extraKontextus, dobásInfo, véCsökkentésAlap, véCsökkenésTalálatnál, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés, data, karakter, session, setSession, pushUndo, onClose }: Props) {
   const többMódú = (módok?.length ?? 0) > 1;
   // Egyszerre legfeljebb egy al-popup (a popup korai return-nel vált rájuk).
   const [alPopup, setAlPopup] = useState<'mód' | 'sebzés' | 'véCsökkentés' | 'taktika' | 'helyzet' | null>(null);
@@ -196,7 +198,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
         <div className="dobas-fejlec">
           <div className="ke-dobas-header">Támadó dobás</div>
           {!téResult && aktívExtraKontextus && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={extraDefs} kontextus={aktívExtraKontextus} ikon />
+            <ExtrakInfo fegyverExtrák={extrakInfoLista ?? fegyverExtrák} extraDefs={extraDefs} kontextus={aktívExtraKontextus} ikon />
           )}
         </div>
 

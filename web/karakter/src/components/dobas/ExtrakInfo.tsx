@@ -31,7 +31,7 @@ function hatásSorSzínOsztály(szöveg: string, aktív: boolean): string {
  * Ha van legalább egy AKTÍV extra, a gomb pulzál (figyelemfelhívás). Nincs extra → nem renderel.
  */
 export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver = false, ikon = false }: {
-  fegyverExtrák?: { id: string }[];
+  fegyverExtrák?: { id: string; forrás?: string }[];
   extraDefs?: Record<string, FegyverExtraDef>;
   kontextus: ExtraKontextus;
   /** Manőver ablak: csak az épp választott manőverre ható extrák (a többi dobásnál a teljes lista). */
@@ -70,7 +70,7 @@ export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver 
               {tételek.map(t => (
                 <div key={t.id} className={`extrak-tetel extrak-${t.státusz}`}>
                   <div className="extrak-tetel-fej">
-                    <span className="extrak-tetel-nev">{t.név}</span>
+                    <span className="extrak-tetel-nev">{t.név}{t.forrás && ` (${t.forrás})`}</span>
                     <span className={`extrak-badge extrak-badge-${t.státusz}`}>{STÁTUSZ_LABEL[t.státusz]}</span>
                   </div>
                   {t.hatásSzöveg && <div className={`extrak-tetel-hatas${hatásSorSzínOsztály(t.hatásSzöveg, t.státusz === 'aktív')}`}>{t.hatásSzöveg}</div>}

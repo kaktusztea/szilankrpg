@@ -24,6 +24,8 @@ interface ExtraInfoTétel {
   státusz: ExtraStátusz;
   /** Ember-olvasható hatás-összefoglaló (pl. "SP +3", "VÉ:0", "SFÉ ×2", "manőver: letilt"). */
   hatásSzöveg: string;
+  /** A hordozó tárgy neve, ha több tárgy van kézben (pl. "Hárító: Alkarvédő"). */
+  forrás?: string;
 }
 
 /** A jelen harci kontextus, amiből az auto-kiértékelhető feltételek eldőlnek. */
@@ -169,14 +171,14 @@ function hatásokSzöveg(hatások: ExtraHatás[] | undefined, sentinel?: number)
  * Pure - a megjelenítő komponens csak rendereli az eredményt.
  */
 export function extrakInfoTételek(
-  fegyverExtrák: { id: string }[] | undefined,
+  fegyverExtrák: { id: string; forrás?: string }[] | undefined,
   extraDefs: Record<string, FegyverExtraDef> | undefined,
   ctx: ExtraKontextus,
   csakManőver = false,
 ): ExtraInfoTétel[] {
   if (!fegyverExtrák?.length || !extraDefs) return [];
   const ki: ExtraInfoTétel[] = [];
-  for (const { id } of fegyverExtrák) {
+  for (const { id, forrás } of fegyverExtrák) {
     const def = extraDefs[id];
     if (!def) continue;
     // Az aktív manőverhez kapcsolt extra (hatás-al-feltétel: "manőver:<aktív>") → a manőver-állapot
@@ -197,6 +199,7 @@ export function extrakInfoTételek(
       leírás: (def.leírás ?? '').trim(),
       státusz,
       hatásSzöveg: hatásokSzöveg(def.hatás, ctx.sentinelNemKísérelhető),
+      ...(forrás ? { forrás } : {}),
     });
   }
   return ki;

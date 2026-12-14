@@ -5,7 +5,7 @@
 import { HARCMODOR_ID, képzettségSzint, fortélyFok, képzettségNév, fortélyNév } from '../azonosito';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
-import type { ModositoTabla, ManoverKövetelmény, ManoverGépiHatás } from '../data-types';
+import type { ModositoTabla, ManoverKövetelmény, ManoverGépiHatás, FegyverAlap, FegyverExtraDef } from '../data-types';
 import { harcmodorÖsszeg, buildPajzsFegyverNév } from '../utils';
 import { elsődlegesMód } from './fegyver-calc';
 import { calcSzitModÖsszeg } from '../proba/kepzettseg-proba-calc';
@@ -92,23 +92,52 @@ export function aktívFegyverInfo(karakter: Karakter, session: Session, data: Ga
 }
 
 /**
- * Az extrát hordozó, éppen HASZNÁLT felszerelés neve: az aktív (jobb kéz) fegyver, a bal kéz fegyvere
- * (kétkezes harc / fegyver+hárító fogás, pl. a hárító passzív extrái), VAGY a használt pajzs
- * (pajzs toggle / fegyver+pajzs fogás / pajzs mint fegyver). null, ha egyik sem hordozza.
- * A pajzs a karakter.fegyverek-en KÍVÜL él (karakter.pajzs), ezért külön kell nézni.
+ * Az éppen HASZNÁLT felszerelés: az aktív (jobb kéz) fegyver, a bal kéz fegyvere (kétkezes harc /
+ * fegyver+hárító fogás, pl. a hárító passzív extrái), majd a használt pajzs (pajzs toggle / fegyver+pajzs
+ * fogás / pajzs mint fegyver). A pajzs a karakter.fegyverek-en KÍVÜL él (karakter.pajzs), ezért külön kell nézni.
  */
-export function extraHordozóNév(extraId: string, karakter: Karakter, session: Session, data: GameData): string | null {
+export function kézbenLévőTárgyak(karakter: Karakter, session: Session, data: GameData): FegyverAlap[] {
   const idx = session.aktív_fegyver_index;
   const balIdx = (session.kétkezes_harc || session.fegyverfogás === 'fegyver_hárító') ? session.aktív_fegyver_bal_index : -1;
+  const ki: FegyverAlap[] = [];
   for (const i of [idx, balIdx]) {
     const fp = i >= 0 ? karakter.fegyverek[i] : null;
-    const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : null;
-    if (fdef?.extrák?.some(e => e.id === extraId)) return fdef.név;
+    const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : undefined;
+    if (fdef) ki.push(fdef);
   }
   const pajzsHasznált = session.aktív_pajzs || session.fegyverfogás === 'fegyver_pajzs' || idx === -2;
   const pajzsNév = pajzsHasznált ? buildPajzsFegyverNév(karakter) : null;
-  const pdef = pajzsNév ? lookupFegyver(data.fegyverek, pajzsNév) : null;
-  return pdef?.extrák?.some(e => e.id === extraId) ? pdef.név : null;
+  const pdef = pajzsNév ? lookupFegyver(data.fegyverek, pajzsNév) : undefined;
+  if (pdef) ki.push(pdef);
+  return ki;
+}
+
+/** Az extrát hordozó, éppen használt felszerelés neve (l. kézbenLévőTárgyak); null, ha egyik sem hordozza. */
+export function extraHordozóNév(extraId: string, karakter: Karakter, session: Session, data: GameData): string | null {
+  return kézbenLévőTárgyak(karakter, session, data).find(f => f.extrák?.some(e => e.id === extraId))?.név ?? null;
+}
+
+/** A nem sebző tárgy extrája a Támadó ablakban akkor releváns, ha passzív, vagy manőverre / tiltás-feloldásra (Belharcos) hat. */
+const támadásbanIsReleváns = (def: FegyverExtraDef | undefined): boolean =>
+  def?.állapot === 'passzív' || !!def?.hatás?.some(h => h.cél.startsWith('manőver_') || h.cél.startsWith('tiltás:'));
+
+/**
+ * Az Extrák popup listája: a sebző fegyver, majd a többi kézben lévő tárgy (bal kéz, pajzs) extrái, id szerint
+ * egyedi; ha több tárgy hordozza ugyanazt, mindegyik neve a forrásba kerül. Forrás csak akkor, ha legalább két tárgy
+ * ad extrát. `támadóAblak`: a nem sebző tárgyak sebzésre / támadásra ható aktív extrái kimaradnak (nem erre a támadásra hatnak).
+ */
+export function kézbenLévőExtrák(sebzőDef: FegyverAlap | undefined, karakter: Karakter, session: Session, data: GameData, támadóAblak = false): { id: string; forrás?: string }[] {
+  const tárgyak = [...(sebzőDef ? [sebzőDef] : []), ...kézbenLévőTárgyak(karakter, session, data).filter(t => t.név !== sebzőDef?.név)];
+  const hordozók = new Map<string, string[]>();
+  const adóTárgyak = new Set<string>();
+  for (const t of tárgyak) {
+    for (const { id } of t.extrák ?? []) {
+      if (támadóAblak && t !== sebzőDef && !támadásbanIsReleváns(data.fegyverExtrák?.[id])) continue;
+      hordozók.set(id, [...(hordozók.get(id) ?? []), t.név]);
+      adóTárgyak.add(t.név);
+    }
+  }
+  return [...hordozók].map(([id, nevek]) => (adóTárgyak.size > 1 ? { id, forrás: nevek.join(', ') } : { id }));
 }
 
 /**
