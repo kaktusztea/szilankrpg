@@ -13,7 +13,8 @@ data/
   rules.json                 Reactive engine: 57 deklaratív szabály
   generate_tables.py         YAML→JSON belépési pont (Vite buildStart + prebuild futtatja)
   gen/                       Generátor modulok: common, cache, schema, konstansok, kepzettsegek,
-                             fortelyok, fajok, aktiv_ful, validators, naming_lint (YAML naming build-gate),
+                             fortelyok, fajok, aktiv_ful, fegyverek_v2 (sum_figyelmeztetes: SUM puha gate, csak figyelmeztet),
+                             validators, naming_lint (YAML naming build-gate),
                              hivatkozas (fortély/képzettség id-hivatkozás formátum + feloldó),
                              kiterjesztes_check (képzettség md ↔ kiterjesztesek.json szinkron build-gate),
                              tulajdonsag (tulajdonság_kategóriák → tulajdonság_sorrend + esemény próba-kategóriák, gate)
@@ -31,12 +32,13 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
                                        `extra_id_lista(r)`: a fegyver TELJES extra-listája (saját + örökölt + paraméterből
                                        származtatott - konstansok.yaml `extra_származtatás` - mínusz `extrak_kivétel`); a
                                        md_fegyvertablak_sync, wiki_fegyverlista és harcszimulator is ezt hívja (egy forrás)
-    extrak_validator.py      extrak.yaml séma-validátor (build-gate)
-    fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate)
+    extrak_validator.py      extrak.yaml séma-validátor (build-gate) + `táp` ↔ md 068_01_03 `Táp:` paritás (kétirányú)
+    fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate) + fegyverek_fixed.json extra-id-k léteznek
     md_fegyvertablak_sync.py A generátorból az éles md/068_0x fegyvertáblák tag-közi frissítése (CI: update_fegyvertablazat.yml)
-    wiki_fegyverlista.py     Mainstream fegyverlista md-tábla a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout)
+    wiki_fegyverlista.py     Mainstream fegyverlista md-tábla a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout);
+                                       SUM oszlop (extra-táp összeg) + külön "Fix fegyverek" tábla (fegyverek_fixed.json)
     ar_selftest.py           Fegyver ár-modell önteszt (json_export.ar_alap / fegyver_ar)
-    parameterek.yaml         Az ESZKÖZ-scriptek paraméterei (balansz referencia, fegyvertábla fejléc/oszlopok, md-szinkron
+    parameterek.yaml         Az ESZKÖZ-scriptek paraméterei (SUM puha gate tűrés `sum_gate.tűrés`, balansz referencia, fegyvertábla fejléc/oszlopok, md-szinkron
                                        fájlok + tag-ek, wiki parancs, v1-v2 alias-tábla + riport útvonal). A játékszabály-jellegű
                                        script-konstansok NEM ide, hanem a data/sources/fegyverek/konstansok.yaml-ba kerülnek.
     parameterek.py           A parameterek.yaml betöltője (`from parameterek import P`)
@@ -82,7 +84,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `harc/types.ts` | Harc számoló eredmény-típusok (`FegyverResultMód`, `FegyverResult`, `HarcComputed`) |
 | `harc/harc-fejlec-calc.ts` | A fejléc KÉ/TÉ/VÉ (+ a Támadó popup taktikás `aktívSP`-je) egyetlen számítása (harcFejlécÉrtékek, engine_spec §46) - HarcScreen + NJK switcher gyors-stat; `sebző` (kétkezes + Gyengébb kéz → a bal kéz fegyvere), `fortélyCélérték` (fortély-módosítók egy célra) |
 | `harc/harcertekek-helpers.ts` | Harcértékek segédek (közelharci/távharci név-listák, MF fok, display-nevek) |
-| `harc/manover-dobas-calc.ts` | Manőver dobás pure logika (engine_spec §47; követelmény kiértékelés, fázisok, TÉ-bontás, fázis-feliratok, eredmény-hatás) - a popup számítási magja. `követelményÁllapot`: a 0. lépés egyszeri kiértékelése (soronkénti teljesülés, gépi hiányok, hiány-gombok, kezdő döntés: gépi Erős hiány → `erős`, mind zöld → `mind`). `manőverFázisSikeres`: fázis-siker a manőver szempontjából (`ellenpróba_bünteti` E-ágával). `ellenpróbaBiztosKudarc`: dobás < Nehézség → auto „Nem értem el". `szitFeltételTeljesül`/`szitModKezdőÁllapot`: a helyzetfüggő módosító sorok `feltétel` ("fegyver_extra:<id>"/"taktika:<id>"/…) auto-matchje → az illő sor alapból bekapcsolva (kézi override marad). `szitTáblákMódszerint`: a mód szerinti tábla-szűrés (aktív = aktív-oldali + globális + nem-belharcos manővernél a KM körülmény-tábla; passzív = `mód_oldal: passzív` táblák). `könnyítettFázisok`: Meglepetés (nincs M) / Orvtámadás (csak E) fázisszűkítés - aktív módban a session-helyzetből, passzív módban a popup „Ellenem" kapcsolójából. `szitModÁllapot`: a kiválasztott módosítók aggregált állapota egy helyen (összeg + két sentinel-ág: `99` nem kísérelhető meg / `-99` immunis + az immunis extra leírása). A `manoverek.yaml` `extra_ref` pointer-sorai build-időben feloldódnak az extrák `manőver_ellenpróba` hatásából (érték+leírás+feltétel; `letilt` mód → `-99` sentinel; a tábla `mód_oldal` ↔ extra `manőver_állapot` egyezés build-gate), l. `data/gen/aktiv_ful.py` - EGY igazságforrás (A/1, §42) |
+| `harc/manover-dobas-calc.ts` | Manőver dobás pure logika (engine_spec §47; követelmény kiértékelés, fázisok, TÉ-bontás, fázis-feliratok, eredmény-hatás) - a popup számítási magja. `követelményÁllapot`: a 0. lépés egyszeri kiértékelése (soronkénti teljesülés, gépi hiányok, hiány-gombok, kezdő döntés: gépi Erős hiány → `erős`, mind zöld → `mind`). `manőverFázisSikeres`: fázis-siker a manőver szempontjából (`ellenpróba_bünteti` E-ágával). `ellenpróbaBiztosKudarc`: dobás < Nehézség → auto „Nem értem el". `kézbenLévőTárgyak` (jobb kéz, bal kéz / hárító, használt pajzs) → `extraHordozóNév` (az auto-match hordozója) és `kézbenLévőExtrák` (az Extrák popup listája forrással; Támadó ablakban a nem sebző tárgy sebzésre ható aktív extrái kimaradnak, §42.8). `szitFeltételTeljesül`/`szitModKezdőÁllapot`: a helyzetfüggő módosító sorok `feltétel` ("fegyver_extra:<id>"/"taktika:<id>"/…) auto-matchje → az illő sor alapból bekapcsolva (kézi override marad). `szitTáblákMódszerint`: a mód szerinti tábla-szűrés (aktív = aktív-oldali + globális + nem-belharcos manővernél a KM körülmény-tábla; passzív = `mód_oldal: passzív` táblák). `könnyítettFázisok`: Meglepetés (nincs M) / Orvtámadás (csak E) fázisszűkítés - aktív módban a session-helyzetből, passzív módban a popup „Ellenem" kapcsolójából. `szitModÁllapot`: a kiválasztott módosítók aggregált állapota egy helyen (összeg + két sentinel-ág: `99` nem kísérelhető meg / `-99` immunis + az immunis extra leírása). A `manoverek.yaml` `extra_ref` pointer-sorai build-időben feloldódnak az extrák `manőver_ellenpróba` hatásából (érték+leírás+feltétel; `letilt` mód → `-99` sentinel; a tábla `mód_oldal` ↔ extra `manőver_állapot` egyezés build-gate), l. `data/gen/aktiv_ful.py` - EGY igazságforrás (A/1, §42) |
 | `harc/pancel-calc.ts` | Páncél lookup + fogás VÉ; `calcPancelValues` (a páncél saját SFÉ / MGT / ár értéke, Harcértékek fül) |
 | `harc/shared.ts` | Harc fül közös utils: resolveNagyobbKisebb, computeTÉ / computeVÉ, véVesztésSzorzó, coalesceVéHistory, `páncélStringKontextus` / `páncélSzámInputok` (a páncél rules.json inputjai: harc-computed, fegyver-calc, calcPancelValues) |
 | `harc/taktika-calc.ts` | Taktika módosítók |
@@ -325,7 +327,7 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
   K20Reszek.tsx            k20 dobás-popupok közös részei (KÉ / Támadó / Célzó / Sebzés / Manőver): `K20Eredmény`, `useEHSzint`, `MegjegyzesLista`, `DobasKeplet`, `BontasNyil`, `k20BontásSzöveg`, `kéziDobás`
   ElonyLepteto.tsx         Előny/Hátrány léptető (− érték +) - Támadó / Célzó dobás, Manőver Végrehajtás
   ForrasLista.tsx          E/H források listája a léptető alatt (badge: Előny/Hátrány/Enyhít) + kézi felülírás jelzés (vissza a forrásokra)
-  ExtrakInfo.tsx           "Extrák" gomb (💡, pulzál ha van aktív) + popup: fegyver-extrák listája státusz-jelzéssel (Támadó + Sebzés popupban)
+  ExtrakInfo.tsx           "Extrák" gomb (💡, pulzál ha van aktív) + popup: extrák listája státusz-jelzéssel (Támadó + Manőver popupban a kézben lévő tárgyaké, forrással; Sebzés popupban a sebző fegyveré)
   KeziBonuszBtn.tsx        Kézi „Statikus bónuszok" gomb + popup (Támadó / CÉ / Manőver dobás)
   ManoverDobasPopup.tsx    Manőver dobás popup (követelmény 0. lépés Normál/Erős, fázis lépegetés, Siker/Kudarc, helyzetfüggő módosítók, MP+TÉ popup, passzív „Ellenem" kapszula)
   ManoverDobasReszek.tsx   A manőver popup al-komponensei (dobó-sor, követelmény-lépés, fázis-gombok, végeredmény, módosító / MP / TÉ popupok)

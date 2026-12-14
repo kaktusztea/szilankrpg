@@ -4426,7 +4426,24 @@ státusz(extra):
 manőver-ablakban csak azok az extrák látszanak, amelyeknek van `feltétel: manőver:<az aktív manőver>` hatása
 ```
 
-Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a numerikus alkalmazás:
+A lista forrása a **kézben lévő tárgyak** (`kézbenLévőTárgyak`: a sebző / jobb kéz fegyver, a bal kéz fegyvere
+kétkezes harcban vagy fegyver+hárító fogásnál, és a használt pajzs - ugyanaz, amit a manőver-sorok auto-matchje
+(`extraHordozóNév`) néz):
+
+```
+kézbenLévőExtrák(sebző, támadóAblak):
+  tárgyak = [sebző] + (kézben lévő tárgyak \ sebző)
+  extránként egy tétel (id szerint egyedi); forrás = az összes hordozó tárgy neve
+  forrás csak akkor jelenik meg, ha legalább két tárgy ad extrát
+  támadóAblak: a NEM sebző tárgyról csak a passzív, manőver_* vagy tiltás:* célú extrák
+               (a sebzésre / támadásra ható aktív extrája nem erre a támadásra hat); a Manőver ablak a teljes listát kapja
+```
+
+A Sebzés SP-hatása és a VÉ-csökkentés figyelmeztetése továbbra is csak a sebző fegyver extráiból számol.
+Az extra `táp` mezője (balansz-súly, SUM) csak tervezői adat, a futásidejű kiértékelés nem használja.
+
+Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a lista:
+`engine/harc/manover-dobas-calc.ts → kézbenLévőTárgyak / kézbenLévőExtrák`; a numerikus alkalmazás:
 `engine/extrak-effekt.ts`, `engine/effekt.ts`.
 
 ---
