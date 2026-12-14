@@ -8,12 +8,14 @@ Ellenőriz:
   - katalógus-alapú kereszthivatkozások: aktor/súly/idea/alapanyag/fejdarab/hossz a
     konstansok.yaml-ból, modosito-id-k a extrak.yaml-ból
   - elvart: az aktorok érvényesek és [TÉ, VÉ] két egész
+  - fegyverek_fixed.json: az `extrák` id-k léteznek az extrak.yaml-ban (a fixed fegyver nem örököl, csak ezek hatnak)
 
 A szabályok a sémából és a katalógusokból jönnek - a szkriptben NINCS beégetett adat.
 
 Futtatás:  python3 code/fegyvergenerator/fegyverek_validator.py     (0 = OK, 1 = hiba)
 Bekötve:   a modell.py a tesztek ELŐTT lefuttatja.
 """
+import json
 import pathlib
 import sys
 
@@ -109,6 +111,11 @@ def validate():
                             if not (isinstance(val, list) and len(val) == 2
                                     and all(isinstance(x, int) and not isinstance(x, bool) for x in val)):
                                 hibak.append(f"{cimke}.teszt.{mezo}[{aktor}]: [TÉ, VÉ] két egész kell, kapott {val!r}")
+    with open(DATA / "fegyverek_fixed.json", encoding="utf-8") as fh:
+        for r in json.load(fh):
+            for eid in r.get("extrák", []):
+                if eid not in forras["extrak"]:
+                    hibak.append(f"[{r.get('név', '???')}] (fegyverek_fixed.json): ismeretlen extra {eid!r} (nincs az extrak.yaml-ban)")
     return hibak
 
 

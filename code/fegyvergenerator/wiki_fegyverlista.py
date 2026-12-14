@@ -21,6 +21,7 @@ automatikusan az éles `md/068_0x_*.md` fegyvertáblákra - azok kézzel hangolt
 ─────────────────────────────────────────────────────────────────────────────
 """
 import datetime
+import json
 
 import modell as bal
 import json_export
@@ -97,6 +98,25 @@ def sorok_kategoriankent():
     return out
 
 
+def fix_sorok():
+    """A fegyverek_fixed.json (Garott, hárítók, Kopják, pajzsok) sorai: kézi módok, NINCS öröklés - csak a felsorolt extrák."""
+    with open(bal.DATA_DIR / "fegyverek_fixed.json", encoding="utf-8") as fh:
+        fixed = json.load(fh)
+    rows = []
+    for r in fixed:
+        ids = r.get("extrák", [])
+        for i, m in enumerate(r["módok"]):
+            első = i == 0
+            rows.append([r["név"] if első else "", m["aktor"], m["jelleg"] + (" · FP" if m.get("FP") else ""), m["sebzéstípus"],
+                         str(m["TÉ"]), str(m["VÉ"]), f"{m['SP']:+d}", str(m["Erőlimit"]), str(m["Átütés"]),
+                         "-" if m["Sebesség"] is None else str(m["Sebesség"]), m["Forgatás"],
+                         str(r["fegyverhossz"]), str(bal.FORGATAS_PONT[m["Forgatás"]]),
+                         "; ".join(_extra_cimke(e) for e in ids) if első else "",
+                         f"{sum(_EXTRAK[e].get('táp') or 0 for e in ids):+d}" if első else "",
+                         r.get("megjegyzés", "") if első else ""])
+    return rows
+
+
 def emit_tabla(rows):
     # A numerikus (jobbra igazított) oszlopok NEMÜRES, nem '-' adatcelláit `code` formázza
     # (pl. `3`, `+4`). A fejlécre NEM vonatkozik.
@@ -152,7 +172,8 @@ Forrás/terv: [STUDY.fegyvergenerator_v2](STUDY.fegyvergenerator_v2).
 ## Scope
 
 Tartalmazza: közelharci (tőr-osztály), kardvívó, lándzsavívó, romboló, ostorharc mainstream fegyverek.
-Kihagyva (más alrendszer / egyedi mechanika): hárítófegyverek, Garott, Kopja (lovas), pajzsok, hajító- és lőfegyverek.
+Kihagyva a generált táblákból (más alrendszer / egyedi mechanika): hárítófegyverek, Garott, Kopja (lovas), pajzsok, hajító- és lőfegyverek.
+A hárítók, a Garott, a Kopják és a pajzsok a lap végén, a **Fix fegyverek** táblában szerepelnek (`fegyverek_fixed.json`, kézzel írt értékek).
 
 ---"""
 
@@ -165,3 +186,8 @@ emit_intro()
 for kat, rows in sorok_kategoriankent().items():
     print(f"\n### {kat.capitalize()}\n")
     emit_tabla(rows)
+
+print("\n### Fix fegyverek\n")
+print("Kézzel írt értékek (`data/sources/fegyverek/fegyverek_fixed.json`), nem a generátor modellből. "
+      "Nincs öröklés: csak a felsorolt extrák hatnak, a SUM is csak ezekből számol.\n")
+emit_tabla(fix_sorok())
