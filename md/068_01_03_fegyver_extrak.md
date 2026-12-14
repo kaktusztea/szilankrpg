@@ -8,7 +8,7 @@ Egyes fegyverek egyedi, szituációs hatásokat hordoznak - ezeket **extráknak*
 SUM: 0   (munka-cél)
 ```
 
-Minden extrának súlya van (`Súly`), a tulajdonos szemszögéből előjelezve:
+Minden extrának előjeles `Súly` értéke van, attól függően, hogy pozitív, vagy negatív hatást hordoz.
 
 ```
 ±1  kis hatás, vagy ritka / választott helyzet
