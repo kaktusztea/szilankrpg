@@ -467,6 +467,18 @@ Hatás:   Fegyvertörés manőver Ellenpróba: -2
 
 Kisebb / alkalmatlanabb törésre.
 
+### Hárítás csak rövid fegyver ellen
+
+```
+id: harito_csak_rovid_fegyver_ellen
+Táp:     -4
+Állapot: passzív
+Feltétel: ellenfél fegyvere 3-nál hosszabb fegyverhossz-kategóriájú
+Hatás:    a hárítófegyver VÉ-bónusza nem számít
+```
+
+Hárítófegyver, ami csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít.
+
 ### Lefegyverzésre alkalmatlan
 
 ```

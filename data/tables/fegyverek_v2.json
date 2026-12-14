@@ -3445,7 +3445,7 @@
   {
     "név": "Hárító: Alkarvédő",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -3458,6 +3458,10 @@
       {
         "id": "fegyvertores_immunis",
         "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
       }
     ],
     "módok": [
@@ -3484,7 +3488,7 @@
   {
     "név": "Hárító: Tonfa",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -3497,6 +3501,10 @@
       {
         "id": "manover_lefegyverzes_ellene_nehezebb",
         "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
       }
     ],
     "módok": [
@@ -3523,12 +3531,17 @@
   {
     "név": "Hárító: Köpeny",
     "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
+      }
+    ],
     "módok": [
       {
         "aktor": "kivétel",

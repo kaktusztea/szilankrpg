@@ -624,6 +624,27 @@
       }
     ]
   },
+  "harito_csak_rovid_fegyver_ellen": {
+    "id": "harito_csak_rovid_fegyver_ellen",
+    "név": "Hárítás csak rövid fegyver ellen",
+    "csoport": "tulajdonság",
+    "állapot": "passzív",
+    "előjel": "negatív",
+    "táp": -4,
+    "leírás": "Hárítófegyver, ami csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Hosszabb fegyver ellen a VÉ-bónusza nem számít (KM).\n",
+    "feltétel": [
+      {
+        "típus": "narratív",
+        "név": "Ellenfél fegyvere 3-nál hosszabb"
+      }
+    ],
+    "hatás": [
+      {
+        "cél": "VÉ",
+        "mód": "szöveges"
+      }
+    ]
+  },
   "lefegyverzesre_alkalmas": {
     "id": "lefegyverzesre_alkalmas",
     "név": "Lefegyverzésre alkalmas",
