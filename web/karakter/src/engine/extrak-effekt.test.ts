@@ -91,6 +91,17 @@ describe('aktívHatásokCélra - csak teljesült feltételű hatások', () => {
   });
 });
 
+describe('Lóhátról hatékony (valós adat) - Lovas harc helyzetben SP +2, TÉ nem', () => {
+  it('lovas_harc aktív → SP +2; anélkül semmi; TÉ-re soha', async () => {
+    const d = (await import('../../../../data/tables/fegyver_extrak.json')).default as unknown as Record<string, FegyverExtraDef>;
+    const ex = [{ id: 'lohatrol_hatekony' }];
+    const lovas = ctx({ aktívFeltételek: new Set(['harci_helyzet:lovas_harc']) });
+    expect(aktívHatásokCélra(ex, d, lovas, 'SP')).toEqual([{ cél: 'SP', mód: 'flat', érték: 2 }]);
+    expect(aktívHatásokCélra(ex, d, ctx(), 'SP')).toEqual([]);
+    expect(aktívHatásokCélra(ex, d, lovas, 'TÉ')).toEqual([]);
+  });
+});
+
 describe('hiányzóInfósExtrák - VÉ warning (hiányos korreláció)', () => {
   const extrák = [{ id: 'pocsek_vedekezo' }, { id: 'kopjas_roham' }];
 

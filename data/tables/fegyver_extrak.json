@@ -712,7 +712,7 @@
     "csoport": "harci_helyzet",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "leírás": "Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Lovas harc helyzetben TÉ +2 (hangolandó, ⭕ a md/068_01_03-ban). Info-szintű: a Támadó dobás popup Extrák gombja jelzi, a TÉ-be nem épül be automatikusan.\n",
+    "leírás": "Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere: a magasság és a ló lendülete nagyobb sebet ad. Lovas harc helyzetben SP +2 (a Sebzés popup automatikusan beszámítja).\n",
     "feltétel": [
       {
         "típus": "harci_helyzet",
@@ -721,7 +721,7 @@
     ],
     "hatás": [
       {
-        "cél": "TÉ",
+        "cél": "SP",
         "mód": "flat",
         "érték": 2
       }

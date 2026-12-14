@@ -405,12 +405,12 @@ extrak:
     állapot: aktív
     előjel: pozitív
     leírás: >
-      Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Lovas harc helyzetben TÉ +2
-      (hangolandó, ⭕ a md/068_01_03-ban). Info-szintű: a Támadó dobás popup Extrák gombja jelzi, a TÉ-be nem épül be automatikusan.
+      Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere: a magasság és a ló lendülete
+      nagyobb sebet ad. Lovas harc helyzetben SP +2 (a Sebzés popup automatikusan beszámítja).
     feltétel:
       - {típus: harci_helyzet, id: lovas_harc}
     hatás:
-      - {cél: TÉ, mód: flat, érték: 2}
+      - {cél: SP, mód: flat, érték: 2}
 
   - id: manover_lohatrol_lerantas_alkalmas
     név: "Manőver Lóhátról lerántás alkalmas"

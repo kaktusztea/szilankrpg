@@ -114,10 +114,10 @@ id: lohatrol_hatekony
 Táp:     +2
 Állapot: aktív
 Feltétel: Lovas harc helyzet
-Hatás:    ⭕ TÉ:+2 (hangolandó)
+Hatás:    SP:+2
 ```
 
-Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere. Paraméterből jön (lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)).
+Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere: a magasság és a ló lendülete nagyobb sebet ad. Paraméterből jön (lásd [Fegyvergenerátor](068_10_fegyvergenerator.md)).
 
 ### Manőver Áttörés alkalmas
 
