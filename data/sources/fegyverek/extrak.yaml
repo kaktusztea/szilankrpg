@@ -99,7 +99,7 @@ extrak:
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
-    táp: +4
+    táp: +2
     leírás: "Belharci helyzetben büntetés nélkül forgatható (a nem belharcos fegyver TÉ/VÉ-je belharcban 0)."
     feltétel:
       - {típus: harci_helyzet, id: belharci_helyzet}

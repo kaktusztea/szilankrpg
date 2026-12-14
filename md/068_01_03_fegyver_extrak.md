@@ -30,7 +30,7 @@ A fegyver tulajdonosának előnyös hatások.
 
 ```
 id: belharcos_fegyver
-Táp:     +4
+Táp:     +2
 Állapot: aktív
 Hatás: "Belharci helyzet" harci helyzetben büntetés nélkül forgatható
 ```
