@@ -90,7 +90,7 @@ def _feltetel_teljesul(fv, c):
         "első_aktor": lambda v: set(v) <= elso,
         "első_aktor_nem": lambda v: not (set(v) & elso),
         "van_aktor": lambda v: any(set(v) <= set(a) for a in akt),
-        "egykezes": lambda v: (bal.FEGYVERHOSSZ[fv["hossz"]]["forgatás"] == "egykezes") == v,
+        "egykezes": lambda v: (bal.forgatas(fv) == "egykezes") == v,
         "pengés": lambda v: bool(fv.get("pengés")) == v,
         "súly": lambda v: fv.get("súly", "átlagos") in v,
     }

@@ -63,7 +63,7 @@ felszerelés:
     átlagos: 0
     nehéz: 1
     súlyos: 2
-  # fegyver forgatás-kategória -> pont (a fegyverhossz-tábla forgatás mezője alapján)
+  # fegyver forgatás-kategória -> pont (a fegyver tényleges forgatása: a fegyverhossz-tábla forgatás mezője, vagy a fegyverek.yaml `forgatás` felülírása)
   forgatás_pont:
     egykezes: 0
     másfélkezes: 1

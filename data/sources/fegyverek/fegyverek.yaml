@@ -84,8 +84,8 @@
 
 # ── Ostorharc ──
 - {név: "Korbács", state: raw, kategória: ostorharc, megjegyzés: "", extrak: [fegyvertoresre_alkalmatlan, sfe_duplazodik], fegyver: {hossz: 3, aktorok: [botvég], hajlékony: 1, erőbónusz_limit: 2}}
-- {név: "Ostor", state: raw, kategória: ostorharc, megjegyzés: "", extrak: [lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, sfe_duplazodik], fegyver: {hossz: 9, aktorok: [botvég], hajlékony: 1, erőbónusz_limit: 3}}
-- {név: "Ostorkard", state: raw, kategória: ostorharc, megjegyzés: "Urumi néven is ismert.", extrak: [onsebzes_kockazat_nagy, lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 9, aktorok: [vágóél-íves-átlagos], fejdarab: 1, hajlékony: 1}}
+- {név: "Ostor", state: raw, kategória: ostorharc, megjegyzés: "", extrak: [lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, sfe_duplazodik], fegyver: {hossz: 9, forgatás: egykezes, aktorok: [botvég], hajlékony: 1, erőbónusz_limit: 3}}
+- {név: "Ostorkard", state: raw, kategória: ostorharc, megjegyzés: "Urumi néven is ismert.", extrak: [onsebzes_kockazat_nagy, lefegyverzesre_alkalmas, fegyvertoresre_alkalmatlan, panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 9, forgatás: egykezes, aktorok: [vágóél-íves-átlagos], fejdarab: 1, hajlékony: 1}}
 
 # ── - csak teszt-minta (nem mainstream) - ──
 - {név: "Naginata", state: raw, teszt: {teszt_minta: true, elvart: {vágóél-íves-nagy: [14, 14]}}, fegyver: {hossz: 12, aktorok: [vágóél-íves-nagy], fejdarab: 1, pengés: 1, idea_default: 2, szálfegyver_nyélanyag: fanyelű, akadály: 1}}

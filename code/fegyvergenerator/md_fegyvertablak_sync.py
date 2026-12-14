@@ -57,7 +57,7 @@ def _extrak(r):
     fv = r["fegyver"]
     ids = json_export.extra_id_lista(r)
     cimkek = [_extra_cimke(mid) for mid in ids]
-    felszerelés_pont = bal.FEGYVERHOSSZ[fv["hossz"]].get("felszerelés_pont", 0)
+    felszerelés_pont = bal.FORGATAS_PONT[bal.forgatas(fv)]
     if felszerelés_pont:
         cimkek.append(f"Felszerelés: {felszerelés_pont}")
     akadaly = fv.get("akadály", 0)

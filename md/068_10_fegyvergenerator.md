@@ -114,6 +114,12 @@ Felsz.:         Felszerelés pont; a végső érték
 
 A két fegyver hossz-különbsége adja a [Fegyverelőny, Fegyverhátrány, Fegyverazonosság](065_03_04_fegyver_harci_helyzetek.md) viszonyt (`VÉ` csökkentés). A Beszorítható extráról: [Fegyver extrák](068_01_03_fegyver_extrak.md). Felszerelés pont: [Felszerelés](010_03_06_felszereles.md).
 
+**Forgatás felülírása**: ha egy fegyvert a hossza ellenére másképp forgatnak, a forgatás külön megadható. Ilyenkor a Felszerelés pont is a megadott forgatásból jön, a `TÉ`, `VÉ`, `SP` és Sebesség viszont a hosszé marad.
+
+```
+Ostor, Ostorkard   hossz 9, egykezes   Felsz. 0
+```
+
 ### ⚜️ Aktorok
 
 ```

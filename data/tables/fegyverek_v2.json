@@ -3287,7 +3287,7 @@
         "SP": 5,
         "Átütés": 0,
         "Sebesség": 9,
-        "Forgatás": "kétkezes",
+        "Forgatás": "egykezes",
         "Erőlimit": 3,
         "FP": false
       }
@@ -3354,7 +3354,7 @@
         "SP": 7,
         "Átütés": 0,
         "Sebesség": 11,
-        "Forgatás": "kétkezes",
+        "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": false
       }
