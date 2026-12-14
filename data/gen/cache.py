@@ -4,6 +4,8 @@ import hashlib, os, unicodedata
 
 from .common import DATA_DIR, SOURCES_DIR, SCHEMAS_DIR, TABLES_DIR, GEN_DIR
 
+FEGYVERGENERATOR_DIR = os.path.join(os.path.dirname(DATA_DIR), 'code', 'fegyvergenerator')
+
 HASH_FILE = os.path.join(TABLES_DIR, '.sources_hash')
 MARKER_FILE = os.path.join(TABLES_DIR, '.generated_marker')
 
@@ -14,14 +16,18 @@ def _rel(path):
 
 
 def _generator_files():
-    """A generátor összes forrásfájlja - ha bármelyik változik, újra kell generálni."""
+    """A generátor összes forrásfájlja - ha bármelyik változik, újra kell generálni.
+    A fegyvergenerátor (code/fegyvergenerator: modell, json_export, validátorok, parameterek.yaml) is ide tartozik:
+    a fegyverek_v2.json belőle készül."""
     files = [os.path.join(DATA_DIR, 'generate_tables.py')]
     files += [os.path.join(GEN_DIR, f) for f in sorted(os.listdir(GEN_DIR)) if f.endswith('.py')]
+    files += [os.path.join(FEGYVERGENERATOR_DIR, f) for f in sorted(os.listdir(FEGYVERGENERATOR_DIR))
+              if f.endswith('.py') or f == 'parameterek.yaml']
     return files
 
 
 def compute_sources_hash():
-    """Az összes YAML source + séma (a build-gate-ek ezekhez mérnek) + a teljes generátor kód kombinált hashe."""
+    """Az összes YAML / JSON source (pl. fegyverek_fixed.json) + séma (a build-gate-ek ezekhez mérnek) + a teljes generátor kód kombinált hashe."""
     h = hashlib.md5()
     for path in _generator_files():
         with open(path, 'rb') as f:
@@ -33,7 +39,7 @@ def compute_sources_hash():
         for root, dirs, files in os.walk(base):
             dirs.sort()
             for f in sorted(files):
-                if f.endswith('.yaml') or f.endswith('.yml'):
+                if f.endswith(('.yaml', '.yml', '.json')):
                     yaml_files.append(os.path.join(root, f))
     for path in sorted(yaml_files, key=_rel):
         with open(path, 'rb') as f:

@@ -2,6 +2,10 @@
 # A játékszabály-jellegű konstansok (extra-származtatás, harcszimulátor, taktikai AI) a
 # data/sources/fegyverek/konstansok.yaml-ban élnek - ide csak az eszköz-beállítások kerülnek.
 
+# data/gen/fegyverek_v2.py (sum_figyelmeztetes): SUM-balansz puha gate (a build csak figyelmeztet, nem áll meg)
+sum_gate:
+  tűrés: 2   # |SUM| > tűrés → figyelmeztetés (a fegyver extráinak összesített tápja, extrak.yaml → táp)
+
 # balansz_elemzes.py
 balansz_elemzés:
   referencia: "Kard, hosszú"                              # a mátrix fix ellenfele
