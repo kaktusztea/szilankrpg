@@ -818,7 +818,7 @@
     "állapot": "aktív",
     "előjel": "pozitív",
     "táp": 2,
-    "leírás": "A fegyver alkalmas az ellenfél lábának kirántására (kampó, horog, seprésre alkalmas nyél): a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad. Jelenleg nincs fegyver, ami használja.\n",
+    "leírás": "A fegyver alkalmas az ellenfél lábának kirántására (kampó, horog, seprésre alkalmas nyél): a Lábkirántás manőver Ellenpróba dobásához +2 Helyzetfüggő módosítót ad.\n",
     "hatás": [
       {
         "cél": "manőver_ellenpróba",
