@@ -1,5 +1,91 @@
 [
   {
+    "név": "Béltépő",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 1,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "pocsek_vedekezo_pancelos_ellen",
+        "név": "Pocsék védekező (páncélos ellen)"
+      },
+      {
+        "id": "beakadas_kockazat",
+        "név": "Beakad (40%)"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vágóél-íves-rövid",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Bot, rövid",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 2,
+    "akadály": 0,
+    "súly": "könnyű",
+    "övön_hordható": true,
+    "ár": 0.1,
+    "ár_alap": 0.5,
+    "alapanyag": "fa",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
+        "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "botvég",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 4,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      }
+    ]
+  },
+  {
     "név": "Dzsambia",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -47,58 +133,6 @@
         "TÉ": 2,
         "VÉ": 2,
         "SP": 2,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 2,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Kés",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "könnyű",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "fegyvertoresre_kevesbe_alkalmas",
-        "név": "Fegyvertörésre kevésbé alkalmas"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vágóél-íves-rövid",
-        "jelleg": "vágó-íves",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 1,
-        "VÉ": 1,
-        "SP": 1,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 2,
-        "FP": false
-      },
-      {
-        "aktor": "pengehegy-apró",
-        "jelleg": "szúró",
-        "sebzéstípus": "másodlagos",
-        "TÉ": 1,
-        "VÉ": 1,
-        "SP": 1,
         "Átütés": 0,
         "Sebesség": 5,
         "Forgatás": "egykezes",
@@ -159,6 +193,58 @@
     ]
   },
   {
+    "név": "Kés",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "könnyű",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vágóél-íves-rövid",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 1,
+        "VÉ": 1,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      },
+      {
+        "aktor": "pengehegy-apró",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 1,
+        "VÉ": 1,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      }
+    ]
+  },
+  {
     "név": "Kő",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -189,53 +275,6 @@
         "Sebesség": 5,
         "Forgatás": "egykezes",
         "Erőlimit": 99,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Béltépő",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 1,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "panceltalant_jobban_sebez",
-        "név": "Páncéltalant jobban sebez"
-      },
-      {
-        "id": "pocsek_vedekezo_pancelos_ellen",
-        "név": "Pocsék védekező (páncélos ellen)"
-      },
-      {
-        "id": "beakadas_kockazat",
-        "név": "Beakad (40%)"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vágóél-íves-rövid",
-        "jelleg": "vágó-íves",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
         "FP": false
       }
     ]
@@ -292,6 +331,89 @@
         "Sebesség": 6,
         "Forgatás": "egykezes",
         "Erőlimit": 2,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Markolatgomb",
+    "kategória": "közelharci",
+    "megjegyzés": "A kard markolatgombjával ütés. Ugyanazok az értékei, mint a Vasökölnek.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.0,
+    "ár_alap": 0.0,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vasököl",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": -1,
+        "VÉ": -2,
+        "SP": 0,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 5,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Méregfog",
+    "kategória": "közelharci",
+    "megjegyzés": "Sebzéskor a tárolt mérget befecskendezi. Ár: 5x szorzó (méreg-tartó mechanizmus).",
+    "fegyverhossz": 1,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vágóél-egyenes-rövid",
+        "jelleg": "vágó-egyenes",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 2,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "pengehegy-tőr",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -388,76 +510,6 @@
         "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": true
-      }
-    ]
-  },
-  {
-    "név": "Vasököl / páncélkesztyű",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.0,
-    "ár_alap": 0.0,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vasököl",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": -1,
-        "VÉ": -2,
-        "SP": 0,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 5,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Markolatgomb",
-    "kategória": "közelharci",
-    "megjegyzés": "A kard markolatgombjával ütés. Ugyanazok az értékei, mint a Vasökölnek.",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.0,
-    "ár_alap": 0.0,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vasököl",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": -1,
-        "VÉ": -2,
-        "SP": 0,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 5,
-        "FP": false
       }
     ]
   },
@@ -570,93 +622,6 @@
     ]
   },
   {
-    "név": "Méregfog",
-    "kategória": "közelharci",
-    "megjegyzés": "Sebzéskor a tárolt mérget befecskendezi. Ár: 5x szorzó (méreg-tartó mechanizmus).",
-    "fegyverhossz": 1,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vágóél-egyenes-rövid",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 3,
-        "VÉ": 3,
-        "SP": 2,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 99,
-        "FP": false
-      },
-      {
-        "aktor": "pengehegy-tőr",
-        "jelleg": "szúró",
-        "sebzéstípus": "másodlagos",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 99,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Tőr, ököl",
-    "kategória": "közelharci",
-    "megjegyzés": "Tenyérbe rejtett ököltőr.",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.0,
-    "ár_alap": 0.0,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "pancelszuro_belharcban",
-        "név": "Páncélszúró belharcban"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "pengehegy-rejtett",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 0,
-        "VÉ": -3,
-        "SP": 0,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 2,
-        "FP": false
-      }
-    ]
-  },
-  {
     "név": "Tőr, kígyó",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -700,6 +665,45 @@
         "Sebesség": 6,
         "Forgatás": "egykezes",
         "Erőlimit": 1,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Tőr, ököl",
+    "kategória": "közelharci",
+    "megjegyzés": "Tenyérbe rejtett ököltőr.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.0,
+    "ár_alap": 0.0,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "pancelszuro_belharcban",
+        "név": "Páncélszúró belharcban"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "pengehegy-rejtett",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": -3,
+        "SP": 0,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
         "FP": false
       }
     ]
@@ -803,6 +807,41 @@
         "Sebesség": 6,
         "Forgatás": "egykezes",
         "Erőlimit": 2,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Vasököl / páncélkesztyű",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.0,
+    "ár_alap": 0.0,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vasököl",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": -1,
+        "VÉ": -2,
+        "SP": 0,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 5,
         "FP": false
       }
     ]
@@ -2733,45 +2772,6 @@
         "SP": 3,
         "Átütés": 0,
         "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 2,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Bot, rövid",
-    "kategória": "romboló",
-    "megjegyzés": "",
-    "fegyverhossz": 2,
-    "akadály": 0,
-    "súly": "könnyű",
-    "övön_hordható": true,
-    "ár": 0.1,
-    "ár_alap": 0.5,
-    "alapanyag": "fa",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
-        "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "botvég",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 1,
-        "Átütés": 0,
-        "Sebesség": 4,
         "Forgatás": "egykezes",
         "Erőlimit": 2,
         "FP": false
