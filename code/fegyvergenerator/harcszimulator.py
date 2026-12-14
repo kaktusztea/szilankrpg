@@ -114,12 +114,11 @@ def sebesules_te_levonas(kat, ft_enyhites):
 # Fegyverviszony (md/065_03_04, engine_spec §44): Fegyverelőny / Fegyverhátrány ennyi fegyverhossz-kategória különbségtől.
 FEGYVERVISZONY_KUSZOB = _load_table("konstansok.json")["harc_feloldás"]["fegyverviszony_küszöb"]
 # Belharcos fegyver: a Belharci helyzet `belharc_fegyver` tiltását a fegyver `belharcos_fegyver` extrája oldja fel.
-BELHARCOS_EXTRA = "belharcos_fegyver"
+# (a konstansok a data/sources/fegyverek/konstansok.yaml → harcszimulátor szakaszban élnek)
+_K = FB.HARCSZIMULATOR_K
+BELHARCOS_EXTRA = _K["belharcos_extra"]
 
-KATEGORIA_TO_HARCMODOR = {
-    "közelharci": "Közelharc", "kardvívó": "Kardvívás", "romboló": "Rombolás",
-    "lándzsavívó": "Lándzsavívás", "ostorharc": "Ostorharc",
-}
+KATEGORIA_TO_HARCMODOR = _K["kategória_harcmodor"]
 # ⚠ §3.8 referencia-tábla - jelenleg NEM automatizált levezetés. A `Profil.harcmodor_szint`
 # mezőt a hívónak KÉZZEL kell a fegyver kategóriájának megfelelő harcmodor szintjére állítania
 # (a Harcos NEM ellenőrzi az összhangot). Ha a szkript több, eltérő kategóriájú fegyvert kap
@@ -260,12 +259,12 @@ def netEH(*ertekek):
 
 # Taktikák, amiknek van "első csere után lejár, VÉ csökk ×2" szabálya (§13.5) - ez a
 # szabálykönyvben SZÖVEGES/megjegyzés-szintű infó (nem strukturált mező a taktikak.yaml-ban),
-# ezért itt egy explicit lista jelzi, melyik taktika-id-kra vonatkozik.
-CSAK_ELSO_CSERE_TAKTIKAK = {"roham", "öngyilkos_roham"}
-SEBZ_TE_BUNTETES_KIKAPCSOL_TAKTIKAK = {"öngyilkos_roham"}
-NEM_TAMAD_TAKTIKAK = {"teljes_védekezés", "fárasztás"}
-SP_NULLA_TAKTIKAK = {"érintő"}
-MIN_TAMADAS_TAKTIKAK = {"1_támadás": 2}
+# ezért a konstansok.yaml → harcszimulátor.taktika listái jelzik, melyik taktika-id-kra vonatkozik.
+CSAK_ELSO_CSERE_TAKTIKAK = set(_K["taktika"]["csak_első_csere"])
+SEBZ_TE_BUNTETES_KIKAPCSOL_TAKTIKAK = set(_K["taktika"]["sebz_TÉ_büntetés_kikapcsol"])
+NEM_TAMAD_TAKTIKAK = set(_K["taktika"]["nem_támad"])
+SP_NULLA_TAKTIKAK = set(_K["taktika"]["SP_nulla"])
+MIN_TAMADAS_TAKTIKAK = dict(_K["taktika"]["min_támadás"])
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -663,7 +662,7 @@ def selftest():
 # FORGATÓKÖNYVEK - a fegyverek egymáshoz mérése
 # ─────────────────────────────────────────────────────────────────────────────
 
-REFERENCIA_FEGYVER = "Kard, hosszú"   # a mátrix-összevetés fix ellenfele (mint a tempó-teszt)
+REFERENCIA_FEGYVER = _K["referencia_fegyver"]   # a mátrix-összevetés fix ellenfele (mint a tempó-teszt)
 
 
 def scenario_1v1_mind_a_referencia_ellen(pancel_oszaly="lanc", n=800, seed=100):

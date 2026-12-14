@@ -20,33 +20,17 @@ import json
 import pathlib
 import re
 
+from parameterek import P
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OLD_PATH = ROOT / "archive" / "data_fegyverek_v1" / "fegyverek.json"
 NEW_PATH = ROOT / "data" / "tables" / "fegyverek_v2.json"
 
-NEM_FEGYVER_PREFIX = ("Hárító:", "Kis Pajzs", "Közepes Pajzs", "Nagy Pajzs")
+_P = P["v1_v2_összehasonlítás"]
+NEM_FEGYVER_PREFIX = tuple(_P["nem_fegyver_előtag"])
 
-# Kézi alias: régi rekordnév → új fegyver név. Csak ott kell, ahol a puszta string NEM egyezik.
-ALIAS_REGI_UJ = {
-    "Predoci egyeneskard": "Kard, predoci egyeneskard",
-    "Kard, Pugoss": "Pugoss",
-    "Alabárd S+V": "Alabárd",
-    "Alabárd Z": "Alabárd",   # a régiben 2 sor (S+V és Z mód), az újban 1 (a módok[] fedi le mindkettőt)
-    "Kard, másfélkezes (1K)": "Kard, másfélkezes",
-    "Kard, másfélkezes (2K)": "Kard, másfélkezes",
-    "Kard, mesterkard (1K)": "Kard, mesterkard",
-    "Kard, mesterkard (2K)": "Kard, mesterkard",
-    "Kard, Slan 1K": "Kard, Slan",
-    "Kard, Slan 2K": "Kard, Slan",
-    "Mara-sequor 1K": "Mara-sequor",
-    "Mara-sequor 2K": "Mara-sequor",
-    "Tőr, hárító": None,   # nincs új megfelelője (hárítófegyver-specifikus régi sor)
-    "Garott": None,        # nincs az új katalógusban
-    "Kard, fejvadász": None,
-    "Kard, Lagoss": None,
-    "Kopja, harci": None,
-    "Kopja, torna": None,
-}
+# Kézi alias: régi rekordnév → új fegyver név (None = nincs új megfelelője). Forrás: parameterek.yaml.
+ALIAS_REGI_UJ = dict(_P["alias_régi_új"])
 
 
 def _safe_int(v, default=0):
@@ -221,6 +205,6 @@ if __name__ == "__main__":
     for k, d in kat.items():
         print(f"  {k:<14s} TÉ átlag {mean(d['te']):+.1f}  VÉ átlag {mean(d['ve']):+.1f}  SP átlag {mean(d['sp']):+.1f}  (n={len(d['te'])})")
 
-    md_path = pathlib.Path("/mnt/c/repo/szilank.wiki/STUDY.fegyvergenerator_osszahasonlitas.md")
+    md_path = pathlib.Path(_P["riport_md"])
     md_path.write_text(md_riport(sorok, nincs_uj_par, uj_csak_ujban), encoding="utf-8")
     print(f"\nMarkdown riport kiírva: {md_path}")

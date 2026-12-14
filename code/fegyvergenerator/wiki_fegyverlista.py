@@ -23,6 +23,7 @@ automatikusan az éles `md/068_0x_*.md` fegyvertáblákra - azok kézzel hangolt
 import datetime
 
 import modell as bal
+from parameterek import P
 
 F = bal.Fegyver
 FEGYVERHOSSZ = bal.FEGYVERHOSSZ
@@ -71,8 +72,8 @@ W = [(r["kategória"], r["név"], F(név=r["név"], **r["fegyver"]), _megj(r), _
      for r in bal._load("fegyverek.yaml") if "kategória" in r]
 
 
-FEJLEC = ["Fegyver", "Aktorok", "Sebzésjelleg", "Sebzéstípus", "TÉ", "VÉ", "SP", "Erőlimit", "Átütés", "Sebesség", "Forgatás", "Hossz", "Felsz.pont", "Extrák", "Megj."]
-JOBBRA_OSZLOPNEVEK = {"TÉ", "VÉ", "SP", "Erőlimit", "Átütés", "Sebesség", "Hossz", "Felsz.pont"}  # numerikus oszlopok (jobbra igazítva)
+FEJLEC = list(P["fegyvertábla"]["fejléc"])
+JOBBRA_OSZLOPNEVEK = set(P["fegyvertábla"]["jobbra_oszlopok"])  # numerikus oszlopok (jobbra igazítva)
 JOBBRA = {FEJLEC.index(nev) for nev in JOBBRA_OSZLOPNEVEK}  # index-halmaz - NÉVBŐL, nem kézzel számolva
 
 
@@ -108,7 +109,7 @@ def emit_tabla(rows):
         print("| " + " | ".join(cell(r[c], c) for c in range(len(FEJLEC))) + " |")
 
 
-GEN_CMD = "python3 code/fegyvergenerator/wiki_fegyverlista.py > STUDY.fegyvergenerator_v2_fegyverlista.md"
+GEN_CMD = P["wiki_fegyverlista"]["gen_cmd"]
 
 INTRO = """> ⚠️ **AUTOMATIKUSAN GENERÁLT OLDAL - kézzel NE szerkeszd.**
 >

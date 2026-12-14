@@ -60,6 +60,9 @@ HAJLEKONY = _K["hajlékony"]
 SEBZESTIPUS_HATRANY = _K["sebzéstípus_hátrány"]   # sebzésmód rang → Sebzésdobás E/H szint (cél=sebzésdobás, mód=hátrány)
 K20_ATLAG    = _K["k20_atlag"]
 EP_PER_KAT   = _K["ep_per_kat"]
+EXTRA_SZARMAZTATAS = _K["extra_származtatás"]    # paraméterből származtatott extrák szabály-táblája (json_export.py)
+HARCSZIMULATOR_K   = _K["harcszimulátor"]        # harcszimulator.py konstansai
+TAKTIKAI_AI_K      = _K["taktikai_ai"]           # taktikai_ai.py konstansai
 
 # sebzésjelleg × páncélosztály mátrix (flat SP delta) - a szituációs balansz motorja
 _MATRIX_YAML = _load("sebzesjelleg_pancel_matrix.yaml")

@@ -26,25 +26,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import modell as bal  # noqa: E402
 import json_export  # noqa: E402
+from parameterek import P  # noqa: E402
 
 F = bal.Fegyver
 
 MD_DIR = Path(__file__).resolve().parents[2] / "md"
 FIXED_PATH = Path(__file__).resolve().parents[2] / "data" / "sources" / "fegyverek" / "fegyverek_fixed.json"
-TAG_START = "<!-- tag: md_table_fegyver_start -->"
-TAG_END = "<!-- tag: md_table_fegyver_end -->"
+_SZ = P["md_szinkron"]
+TAG_START = _SZ["tag_start"]
+TAG_END = _SZ["tag_end"]
 
 # kategória → cél md fájl (a `068_0x_*.md` fegyvertáblázat-fejezetek)
-KATEGORIA_MD = {
-    "közelharci": MD_DIR / "068_02_kozelharci_fegyverek.md",
-    "kardvívó": MD_DIR / "068_03_kardvivo_fegyverek.md",
-    "lándzsavívó": MD_DIR / "068_04_landzsavivo_fegyverek.md",
-    "romboló": MD_DIR / "068_05_rombolo_fegyverek.md",
-    "ostorharc": MD_DIR / "068_06_ostorharc_fegyverek.md",
-}
+KATEGORIA_MD = {k: MD_DIR / f for k, f in _SZ["kategória_md"].items()}
 
-FEJLEC = ["Fegyver", "Aktorok", "Sebzésjelleg", "Sebzéstípus", "TÉ", "VÉ", "SP", "Erőlimit", "Átütés", "Sebesség", "Forgatás", "Hossz", "Felsz.pont", "Extrák", "Megj."]
-JOBBRA_OSZLOPNEVEK = {"TÉ", "VÉ", "SP", "Erőlimit", "Átütés", "Sebesség", "Hossz", "Felsz.pont"}
+FEJLEC = list(P["fegyvertábla"]["fejléc"])
+JOBBRA_OSZLOPNEVEK = set(P["fegyvertábla"]["jobbra_oszlopok"])
 
 _EXTRAK = {m["id"]: m for m in bal._load("extrak.yaml")["extrak"]}
 
@@ -150,11 +146,12 @@ def pajzs_sorok():
     return rows
 
 
-PAJZS_MD = MD_DIR / "068_09_pajzs_fegyverek.md"
-PAJZS_TAG_START = "<!-- tag: md_table_pajzs_start -->"
-PAJZS_TAG_END = "<!-- tag: md_table_pajzs_end -->"
-PAJZS_FEJLEC = ["Pajzs", "TÉ", "VÉ", "Sebesség", "SP", "Erőbónusz limit", "Speciális"]
-PAJZS_JOBBRA = {"TÉ", "VÉ", "Sebesség", "SP", "Erőbónusz limit"}
+_PZ = _SZ["pajzs"]
+PAJZS_MD = MD_DIR / _PZ["md"]
+PAJZS_TAG_START = _PZ["tag_start"]
+PAJZS_TAG_END = _PZ["tag_end"]
+PAJZS_FEJLEC = list(_PZ["fejléc"])
+PAJZS_JOBBRA = set(_PZ["jobbra_oszlopok"])
 
 
 def sync_tag_block(md_path, tag_start, tag_end, rows, fejlec, jobbra_oszlopnevek, label):

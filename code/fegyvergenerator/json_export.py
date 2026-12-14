@@ -79,37 +79,28 @@ def fegyver_ar(fv, idea_default):
     return round(ar_alap(fv) * anyag_szorzó * _AR_IDEA.get(idea_default, 1), 1)
 
 
+def _feltetel_teljesul(fv, c):
+    """Egy származtatási feltétel-elem (konstansok.yaml → extra_származtatás, ÉS-kapcsolat) a fegyver paramétereire."""
+    akt = [a.split("-") for a in fv.get("aktorok", [])]
+    elso = set(akt[0]) if akt else set()
+    kulcsok = {
+        "hossz_min": lambda v: fv["hossz"] >= v,
+        "hossz": lambda v: fv["hossz"] == v,
+        "nyél": lambda v: fv.get("szálfegyver_nyélanyag") == v,
+        "első_aktor": lambda v: set(v) <= elso,
+        "első_aktor_nem": lambda v: not (set(v) & elso),
+        "van_aktor": lambda v: any(set(v) <= set(a) for a in akt),
+        "egykezes": lambda v: (bal.FEGYVERHOSSZ[fv["hossz"]]["forgatás"] == "egykezes") == v,
+        "pengés": lambda v: bool(fv.get("pengés")) == v,
+        "súly": lambda v: fv.get("súly", "átlagos") in v,
+    }
+    return all(kulcsok[k](v) for k, v in c.items())   # ismeretlen kulcs → KeyError (elgépelés ne maradjon csendben)
+
+
 def _parameter_extrak(fv):
     """PARAMÉTERBŐL SZÁRMAZTATOTT extrák (md/068_10 "Paraméterből származó extrák"): a fegyver felépítése hozza,
-    nem kell külön kiosztani. Az "elsődleges aktor" = az `aktorok` lista 1. eleme; "egykezes" = a hossz-kategória forgatása."""
-    hossz = fv["hossz"]
-    akt = fv.get("aktorok", [])
-    elso = akt[0] if akt else ""
-    súly = fv.get("súly", "átlagos")
-    egykezes = bal.FEGYVERHOSSZ[hossz]["forgatás"] == "egykezes"
-    nagy_vágóél = elso.startswith("vágóél") and elso.endswith("-nagy")
-    ids = []
-    if hossz >= 9 or (hossz == 7 and fv.get("szálfegyver_nyélanyag") == "fanyelű"):
-        ids.append("manover_tavoltartas_alkalmas")
-    if hossz >= 9 and any(a.startswith("lándzsahegy") for a in akt):
-        ids.append("manover_lovas_megakasztasa")
-    if hossz == 12:
-        ids.append("pikas_kozrefogasa")
-    if nagy_vágóél:
-        ids.append("manover_csonkolas_alkalmas")
-    if elso.startswith("pengehegy") and "rejtett" not in elso and egykezes:
-        ids.append("manover_preciz_tamadas_pontosabb")
-    if elso == "pengehegy-kard" and egykezes:
-        ids.append("manover_mesterjel_alkalmas")
-    if elso == "vágóél-íves-átlagos" and fv.get("pengés") and egykezes:
-        ids.append("lohatrol_hatekony")
-    if "kampós" in akt:
-        ids.append("manover_labkirantas_konnyebb")
-    if súly == "súlyos":
-        ids.append("manover_attores_alkalmas")
-    if súly in ("nehéz", "súlyos") and (súly == "súlyos" or nagy_vágóél or elso.startswith("vágóél-íves")):
-        ids.append("pajzsrongáló")
-    return ids
+    nem kell külön kiosztani. A szabály-tábla: konstansok.yaml → `extra_származtatás`."""
+    return [r["extra"] for r in bal.EXTRA_SZARMAZTATAS if any(_feltetel_teljesul(fv, c) for c in r["vagy"])]
 
 
 def extra_id_lista(r):

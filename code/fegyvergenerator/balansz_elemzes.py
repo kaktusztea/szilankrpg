@@ -34,12 +34,13 @@ from statistics import mean
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import harcszimulator as S
 import taktikai_ai as AI
+from parameterek import P
 
 OUT_DIR = pathlib.Path(__file__).resolve().parent / "output"
 OUT_DIR.mkdir(exist_ok=True)
 
-REFERENCIA = "Kard, hosszú"
-PANCEL_OSZTALYOK = ["csupasz", "puha", "bor", "lanc", "merev"]
+REFERENCIA = P["balansz_elemzés"]["referencia"]
+PANCEL_OSZTALYOK = list(P["balansz_elemzés"]["páncélosztályok"])
 
 
 def _profil_referencia(nev, **pm):
