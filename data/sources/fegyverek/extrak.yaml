@@ -238,7 +238,7 @@ extrak:
     állapot: aktív
     előjel: pozitív
     leírás: >
-      Hajított szálfegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
+      Hajított szálfegyver (dárda, pilum): a pajzsba fúródva a nyele lehúzza a pajzsot, és használhatatlanná teszi. Ha a cél pajzsot használ és a
       Célzó dobás a pajzsot találja: Pajzs-VÉ -5 és Blokkolt - erősen harci helyzet, a kihúzásig (az Akció elvész).
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}

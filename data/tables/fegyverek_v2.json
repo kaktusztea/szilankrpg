@@ -37,7 +37,7 @@
         "Átütés": 0,
         "Sebesség": 5,
         "Forgatás": "egykezes",
-        "Erőlimit": 0,
+        "Erőlimit": 2,
         "FP": false
       },
       {
@@ -50,7 +50,7 @@
         "Átütés": 0,
         "Sebesség": 5,
         "Forgatás": "egykezes",
-        "Erőlimit": 0,
+        "Erőlimit": 2,
         "FP": false
       }
     ]
@@ -1102,7 +1102,7 @@
     "kategória": "kardvívó",
     "megjegyzés": "",
     "fegyverhossz": 7,
-    "akadály": 2,
+    "akadály": 1,
     "súly": "nehéz",
     "övön_hordható": false,
     "ár": 2,
@@ -1246,7 +1246,7 @@
         "Átütés": 0,
         "Sebesség": 8,
         "Forgatás": "egykezes",
-        "Erőlimit": 1,
+        "Erőlimit": 3,
         "FP": false
       },
       {
@@ -1259,7 +1259,7 @@
         "Átütés": 1,
         "Sebesség": 7,
         "Forgatás": "egykezes",
-        "Erőlimit": 1,
+        "Erőlimit": 3,
         "FP": false
       }
     ]
@@ -1574,12 +1574,12 @@
         "FP": false
       },
       {
-        "aktor": "vágóél-egyenes-átlagos",
+        "aktor": "vágóél-egyenes-rövid",
         "jelleg": "vágó-egyenes",
         "sebzéstípus": "másodlagos",
-        "TÉ": 6,
-        "VÉ": 6,
-        "SP": 5,
+        "TÉ": 5,
+        "VÉ": 5,
+        "SP": 4,
         "Átütés": 0,
         "Sebesség": 7,
         "Forgatás": "egykezes",
@@ -1868,7 +1868,7 @@
         "Átütés": 0,
         "Sebesség": 8,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 3,
         "FP": false
       },
       {
@@ -1881,7 +1881,7 @@
         "Átütés": 1,
         "Sebesség": 7,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 3,
         "FP": false
       }
     ]
@@ -2563,7 +2563,7 @@
     "név": "Szigony, egykezes",
     "kategória": "lándzsavívó",
     "megjegyzés": "",
-    "fegyverhossz": 5,
+    "fegyverhossz": 3,
     "akadály": 0,
     "súly": "átlagos",
     "övön_hordható": false,
@@ -2578,8 +2578,8 @@
         "név": "Páncéltalant jobban sebez"
       },
       {
-        "id": "beszorithato_enyhen",
-        "név": "Beszorítható (enyhén)"
+        "id": "beakadas_kockazat",
+        "név": "Beakad (40%)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
@@ -2591,26 +2591,13 @@
         "aktor": "lándzsahegy-tőrhossz",
         "jelleg": "szúró",
         "sebzéstípus": "elsődleges",
-        "TÉ": 5,
-        "VÉ": 5,
-        "SP": 8,
-        "Átütés": 0,
-        "Sebesség": 7,
-        "Forgatás": "másfélkezes",
-        "Erőlimit": 3,
-        "FP": false
-      },
-      {
-        "aktor": "lándzsahegy-tőrhossz",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
         "TÉ": 3,
         "VÉ": 3,
-        "SP": 8,
+        "SP": 7,
         "Átütés": 0,
         "Sebesség": 7,
-        "Forgatás": "másfélkezes · 1 kézzel",
-        "Erőlimit": 2,
+        "Forgatás": "egykezes",
+        "Erőlimit": 3,
         "FP": false
       }
     ]
@@ -2636,6 +2623,10 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "beakadas_kockazat",
+        "név": "Beakad (40%)"
       },
       {
         "id": "beszorithato_nagyon",
@@ -2782,7 +2773,7 @@
         "Átütés": 0,
         "Sebesség": 4,
         "Forgatás": "egykezes",
-        "Erőlimit": 0,
+        "Erőlimit": 2,
         "FP": false
       }
     ]
@@ -2821,7 +2812,7 @@
         "Átütés": 0,
         "Sebesség": 8,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -2879,13 +2870,13 @@
     "megjegyzés": "",
     "fegyverhossz": 3,
     "akadály": 0,
-    "súly": "átlagos",
+    "súly": "nehéz",
     "övön_hordható": false,
     "ár": 1,
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
+    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "onsebzes_kockazat_kozepes",
@@ -2903,9 +2894,9 @@
         "sebzéstípus": "elsődleges",
         "TÉ": 3,
         "VÉ": 1,
-        "SP": 6,
+        "SP": 7,
         "Átütés": 0,
-        "Sebesség": 8,
+        "Sebesség": 9,
         "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": false
@@ -2977,7 +2968,7 @@
         "Átütés": 2,
         "Sebesség": 6,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -3029,12 +3020,12 @@
     "név": "Csatabárd, kétkezes",
     "kategória": "romboló",
     "megjegyzés": "",
-    "fegyverhossz": 5,
-    "akadály": 2,
+    "fegyverhossz": 7,
+    "akadály": 1,
     "súly": "súlyos",
     "övön_hordható": false,
-    "ár": 1,
-    "ár_alap": 1,
+    "ár": 2,
+    "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 3,
@@ -3048,8 +3039,8 @@
         "név": "Beakad (20%)"
       },
       {
-        "id": "beszorithato_enyhen",
-        "név": "Beszorítható (enyhén)"
+        "id": "beszorithato_nagyon",
+        "név": "Beszorítható (nagyon)"
       },
       {
         "id": "manover_csonkolas_alkalmas",
@@ -3069,26 +3060,13 @@
         "aktor": "vágóél-íves-nagy",
         "jelleg": "vágó-íves",
         "sebzéstípus": "elsődleges",
-        "TÉ": 5,
-        "VÉ": 5,
-        "SP": 7,
+        "TÉ": 7,
+        "VÉ": 7,
+        "SP": 8,
         "Átütés": 2,
-        "Sebesség": 10,
-        "Forgatás": "másfélkezes",
+        "Sebesség": 11,
+        "Forgatás": "kétkezes",
         "Erőlimit": 99,
-        "FP": false
-      },
-      {
-        "aktor": "vágóél-íves-nagy",
-        "jelleg": "vágó-íves",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 3,
-        "VÉ": 3,
-        "SP": 7,
-        "Átütés": 0,
-        "Sebesség": 10,
-        "Forgatás": "másfélkezes · 1 kézzel",
-        "Erőlimit": 2,
         "FP": false
       }
     ]
@@ -3098,14 +3076,14 @@
     "kategória": "romboló",
     "megjegyzés": "",
     "fegyverhossz": 3,
-    "akadály": 1,
-    "súly": "átlagos",
+    "akadály": 0,
+    "súly": "nehéz",
     "övön_hordható": false,
     "ár": 1,
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
+    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "beakadas_kockazat",
@@ -3125,7 +3103,20 @@
         "VÉ": 3,
         "SP": 5,
         "Átütés": 4,
-        "Sebesség": 7,
+        "Sebesség": 8,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "buzogányfej-tompa",
+        "jelleg": "zúzó",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 3,
+        "VÉ": 1,
+        "SP": 6,
+        "Átütés": 0,
+        "Sebesség": 8,
         "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": false
@@ -3137,7 +3128,7 @@
     "kategória": "romboló",
     "megjegyzés": "",
     "fegyverhossz": 7,
-    "akadály": 2,
+    "akadály": 1,
     "súly": "súlyos",
     "övön_hordható": false,
     "ár": 2,
@@ -3176,6 +3167,19 @@
         "VÉ": 5,
         "SP": 9,
         "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes",
+        "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-keskeny",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 7,
+        "VÉ": 7,
+        "SP": 7,
+        "Átütés": 4,
         "Sebesség": 10,
         "Forgatás": "kétkezes",
         "Erőlimit": 99,

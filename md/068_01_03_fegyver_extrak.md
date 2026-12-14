@@ -272,7 +272,7 @@ Hatás:  Kisebb hajítófegyver
 
 Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
 
-Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen), [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
 
 ### Pajzsbénító - szálfegyver
 
@@ -286,9 +286,9 @@ Hatás:  Szálfegyver
              Harci helyzet: Blokkolt - erősen
 ```
 
-Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
+Hajított szálfegyver (dárda, pilum): a pajzsba fúródva a nyele lehúzza a pajzsot, és használhatatlanná teszi.
 
-Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen), [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
 
 ### Pajzs megkerülése
 
