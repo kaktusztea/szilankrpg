@@ -19,7 +19,8 @@ A backlog a wikiben él (2026-12-06 óta), itt csak a mutatók vannak:
 
 - [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: Tőr, páncélszúró; Manőverek és Státuszok (állapottal).
 - [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER) - ráér: Harc alakzatban (§28), Méreggenerátor (§39), Harcszimulátor fejlesztése (Harci láz, csatamágia), Ellenfél statblokk nézet, Fegyverek `raw` → `final` és custom fegyver.
-- [feature.teszt](https://github.com/kaktusztea/szilankrpg/wiki/feature.teszt) - tesztek, hangolások: Hangolás: Fegyver értékek (SUM-balansz, távfegyver-extrák).
+- [feature.teszt](https://github.com/kaktusztea/szilankrpg/wiki/feature.teszt) - tesztek, hangolások.
+- [STUDY.fegyver.extrak.balanszolas](https://github.com/kaktusztea/szilankrpg/wiki/STUDY.fegyver.extrak.balanszolas) - fegyver-extrák SUM-balansza (táp-rubrika, kiosztási ötletek, távfegyver-extrák).
 
 Új nyitott tételt a wiki megfelelő fájljába írj, ne ide.
 
