@@ -26,15 +26,15 @@ A fortély nélkül történelmi témában nem dobhatsz próbát [Lexikum](../ke
 
 🌟 **Hatás**:
 
-- Már dobhatsz [Lexikum](../kepzettsegek.szekunder/lexikum.md) és [Hadászat](../kepzettsegek.primer/altalanos/hadaszat.md) próbát történelmi témában.
+- Már dobhatsz [Lexikum](../kepzettsegek.szekunder/lexikum.md) és [Hadászat](../kepzettsegek.primer/altalanos/hadaszat.md) próbát történelmi témában (ugye Erős kiterjesztés)
 - Ősi kultúrák nélkül a világtörténelem ismerete
 
 ### 2. fok
 
 🌟 **Hatás**:
 
-- A [Lexikum](../kepzettsegek.szekunder/lexikum.md) és [Hadászat](../kepzettsegek.primer/altalanos/hadaszat.md) próbát `+2` bónusszal dobhatod történelmi témában.
-- Magában foglalja az ősi kultúrák ismeretét is, de **csak a történelmüket** és legendáikat!
+- A [Lexikum](../kepzettsegek.szekunder/lexikum.md) és [Hadászat](../kepzettsegek.primer/altalanos/hadaszat.md) próbákra jár a Kiterjesztés-szabályban leírt 2. fokos bónusz.
+- Már magában foglalja az ősi kultúrák ismeretét is - de **csak a történelmüket** és legendáikat!
 - FONTOS: Ha az ősi kultúrák egyéb aspektusaira is kíváncsi vagy, akkor a Történelemismeret mellett az [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortélyra IS szükséged van a **Lexikum** képzettség kiterjesztésénél (`E`).
 
 ---
