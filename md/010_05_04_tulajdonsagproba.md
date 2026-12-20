@@ -50,7 +50,7 @@ Ezek a Tulajdonságpróba dobás módosítói, amelyek adott szituációkban jel
 
 Példa: ["Beszéd szájról olvasása" szituációban](szituaciok/beszed_szajrol_olvasasa.md) ha nagyobb távolságról próbálkozol, a dobásra `-1` módosítót kapsz.
 
-Nem adunk konkrét leírást az egyes Tulajdonságok módosítóira - a KM az adott szituációban érzésre adjon dobásmódosítót. Fontos tehát, hogy NEM a Nehézség, hanem a dobott érték változik.
+A fenti csak egy egyedi példa volt - nem adunk általános módosító-listákat az egyes Tulajdonságokra. A KM az adott szituációban érzésre adjon dobásmódosítót. Fontos itt is, hogy NEM a Nehézség, hanem a dobott értéket változtatjuk.
 
 <br />
 
