@@ -11,11 +11,11 @@ A generátor determinisztikus: a fegyver néhány paraméteréből (hossz, sebz�
 <br />
 
 ---
-## Fegyver tulajdonságok végső összeállítása 2 fázisban
+## Fegyver tulajdonságok végső összeállítása 3 fázisban
 
 - `1.` Fegyvergenerátor automatika: az ebben a fejezetben leírt mechanika generálja a harcértékeket és az alapvető tulajdonságokat, kategória besorolásokat.
-- `2`. Paraméterekből automatikusan származtatott [fegyver-extrák](068_01_03_fegyver_extrak.md) rákerülnek a fegyverre
-- `3.` Paraméterekből **nem** következő, jellemzően a XVI. századi fegyvertörténelemhez legközelebb álló egyedi  [fegyver-extrák](068_01_03_fegyver_extrak.md) **manuális** kiosztása a fejlesztők által - a fegyverek közti balansz megőrzésével.
+- `2.` Paraméterekből automatikusan származtatott [fegyver-extrák](068_01_03_fegyver_extrak.md) rákerülnek a fegyverre.
+- `3.` Paraméterekből **nem** következő, jellemzően a XVI. századi fegyvertörténelemhez legközelebb álló egyedi [fegyver-extrák](068_01_03_fegyver_extrak.md) **manuális** kiosztása a fejlesztők által - a fegyverek közti balansz megőrzésével.
 
 <br />
 
