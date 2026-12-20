@@ -29,30 +29,14 @@ fokok:
   követelménytext: []
   követelmények: ""
   hatástext: 
-  - text: "Már dobhatsz Lexikum próbát történelmi témában."
+  - text: "Már dobhatsz Lexikum és Hadászat próbát történelmi témában."
   - text: "Ősi kultúrák nélkül a világtörténelem ismerete."
   módosítók: ""
 - fok: 2
   követelménytext: []
   követelmények: ""
   hatástext: 
-  - text: "A Lexikum próbát +2 bónusszal dobhatod történelmi témában."
+  - text: "Lexikum és Hadászat próbákra jár a Kiterjesztés-szabályban leírt 2. fokos bónusz."
   - text: "Magában foglalja az ősi kultúrák ismeretét is (csak történelmüket és\
       \ legendáikat)."
-  módosítók: 
-  - cél: "képzettségpróba"
-    érték: 2
-    mód: "flat"
-    forrás: ""
-    arány: 0
-    feltétel: ""
-    megjegyzés: "Lexikum próba történelmi témában"
-    alcél: "képzettség:lexikum"
-  - cél: "képzettségpróba"
-    érték: 2
-    mód: "flat"
-    forrás: ""
-    arány: 0
-    feltétel: ""
-    megjegyzés: "Hadászat próba történelmi témában"
-    alcél: "képzettség:hadászat"
+  módosítók: ""

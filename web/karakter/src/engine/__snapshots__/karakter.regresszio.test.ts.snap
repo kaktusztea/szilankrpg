@@ -1379,18 +1379,6 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
   },
   "próbaBónusz": {
     "képzettség": {
-      "Hadászat": [
-        {
-          "leírás": "Történelemismeret (2): Hadászat próba történelmi témában",
-          "érték": 2,
-        },
-      ],
-      "Lexikum": [
-        {
-          "leírás": "Történelemismeret (2): Lexikum próba történelmi témában",
-          "érték": 2,
-        },
-      ],
       "Észlelés": [
         {
           "leírás": "Éber alvó (1): Észlelés próba alvás közben",

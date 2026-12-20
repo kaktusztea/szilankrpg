@@ -1573,7 +1573,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Már dobhatsz Lexikum próbát történelmi témában.",
+          "Már dobhatsz Lexikum és Hadászat próbát történelmi témában.",
           "Ősi kultúrák nélkül a világtörténelem ismerete."
         ],
         "követelmény": [],
@@ -1584,33 +1584,12 @@
       {
         "fok": 2,
         "hatás": [
-          "A Lexikum próbát +2 bónusszal dobhatod történelmi témában.",
+          "Lexikum és Hadászat próbákra jár a Kiterjesztés-szabályban leírt 2. fokos bónusz.",
           "Magában foglalja az ősi kultúrák ismeretét is (csak történelmüket és legendáikat)."
         ],
         "követelmény": [],
         "követelmények": [],
-        "módosítók": [
-          {
-            "cél": "képzettségpróba",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": "",
-            "megjegyzés": "Lexikum próba történelmi témában",
-            "alcél": "képzettség:lexikum"
-          },
-          {
-            "cél": "képzettségpróba",
-            "érték": 2,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": "",
-            "megjegyzés": "Hadászat próba történelmi témában",
-            "alcél": "képzettség:hadászat"
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       }
     ],
