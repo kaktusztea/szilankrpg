@@ -11,6 +11,7 @@ A generátor determinisztikus: a fegyver néhány paraméteréből (hossz, sebz�
 <br />
 
 ---
+
 ## Fegyver tulajdonságok végső összeállítása 3 fázisban
 
 - `1.` Fegyvergenerátor automatika: az ebben a fejezetben leírt mechanika generálja a harcértékeket és az alapvető tulajdonságokat, kategória besorolásokat.
