@@ -6,7 +6,7 @@ import { execSync } from 'child_process';
 import type { Plugin } from 'vite';
 import { BASE_PATH, REPO_BLOB_BASE, REPO_RAW_BASE } from './site.config';
 
-/** Check if generated tables are newer than all inputs (YAML sources + generator code) */
+/** Check if generated tables are newer than all inputs (YAML / JSON sources + generator code, incl. code/fegyvergenerator) */
 function tablesAreFresh(dataDir: string): boolean {
   const marker = path.join(dataDir, 'tables', '.generated_marker');
   if (!existsSync(marker)) return false;
@@ -19,19 +19,23 @@ function tablesAreFresh(dataDir: string): boolean {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) newest = Math.max(newest, newestYaml(full));
-      else if (entry.name.endsWith('.yaml') || entry.name.endsWith('.yml'))
+      else if (entry.name.endsWith('.yaml') || entry.name.endsWith('.yml') || entry.name.endsWith('.json'))
         newest = Math.max(newest, statSync(full).mtimeMs);
     }
     return newest;
   }
 
-  // A generátor kód (generate_tables.py + gen/*.py) változása is elavulttá teszi a táblákat
+  // A generátor kód (generate_tables.py + gen/*.py + code/fegyvergenerator/*.py + parameterek.yaml) változása is elavulttá teszi a táblákat
   function newestGeneratorCode(): number {
     let newest = statSync(path.join(dataDir, 'generate_tables.py')).mtimeMs;
-    const genDir = path.join(dataDir, 'gen');
-    if (existsSync(genDir)) {
-      for (const entry of readdirSync(genDir)) {
-        if (entry.endsWith('.py')) newest = Math.max(newest, statSync(path.join(genDir, entry)).mtimeMs);
+    const dirs: [string, (n: string) => boolean][] = [
+      [path.join(dataDir, 'gen'), n => n.endsWith('.py')],
+      [path.join(dataDir, '..', 'code', 'fegyvergenerator'), n => n.endsWith('.py') || n === 'parameterek.yaml'],
+    ];
+    for (const [dir, illik] of dirs) {
+      if (!existsSync(dir)) continue;
+      for (const entry of readdirSync(dir)) {
+        if (illik(entry)) newest = Math.max(newest, statSync(path.join(dir, entry)).mtimeMs);
       }
     }
     return newest;

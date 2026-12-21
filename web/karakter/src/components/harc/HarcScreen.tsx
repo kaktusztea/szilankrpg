@@ -30,7 +30,7 @@ import { collectDobásInfo, collectManőverEllenpróbaHatások, harcképtelenFor
 import { ManoverDobasPopup } from '../dobas/ManoverDobasPopup';
 import { ManoverPicker } from './ManoverPicker';
 import { LekerulGomb } from '../dobas/LekerulGomb';
-import { helyzetKövetelményHiány } from '../../engine/harc/manover-dobas-calc';
+import { helyzetKövetelményHiány, kézbenLévőExtrák } from '../../engine/harc/manover-dobas-calc';
 import './HarcScreen.css';
 import type { FegyverResult } from '../../engine/harc/types';
 import { lookupFegyver } from '../../engine/lookup';
@@ -145,6 +145,10 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
   // A kézben lévő (a sebzést adó) fegyver definíciója (Támadó / Manőver popup: extrák + dobás-hatások); Gyengébb kéz → bal kéz.
   const aktívFegyverDef = sebző ? lookupFegyver(data.fegyverek, sebző.fegyver_név) : undefined;
   const dobásInfo = () => collectDobásInfo(session, karakter, data, aktívFegyverDef, hc.feltételTeljesül);
+  // Extrák gomb: a sebző fegyver mellett a bal kéz (hárító) és a használt pajzs extrái is, forrással.
+  // A Támadó ablakban a másik tárgy sebzésre ható aktív extrái kimaradnak; a Manőver ablak a teljes listát kapja.
+  const extrakTámadó = kézbenLévőExtrák(aktívFegyverDef, karakter, session, data, true);
+  const extrakManőver = kézbenLévőExtrák(aktívFegyverDef, karakter, session, data);
 
   return (
     <div className="screen harc-screen">
@@ -267,6 +271,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           fegyverNév={sebző?.fegyver_név}
           páncélMátrix={data.sebzésjellegPáncélMátrix}
           fegyverExtrák={aktívFegyverDef?.extrák}
+          extrakInfoLista={extrakTámadó}
           extraDefs={data.fegyverExtrák}
           extraKontextus={hc.extraKontextus}
           dobásInfo={dobásInfo()}
@@ -368,7 +373,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           aktívVÉ={aktívVÉ}
           téHatások={dobásInfo().téHatások}
           ellenpróbaHatások={collectManőverEllenpróbaHatások(session, karakter, data, hc.feltételTeljesül)}
-          fegyverExtrák={aktívFegyverDef?.extrák}
+          fegyverExtrák={extrakManőver}
           extraDefs={data.fegyverExtrák}
           extraKontextus={hc.extraKontextus}
           onTéDobás={(té, veCsökkentés) => setSession(prev => ({ ...prev, té_dobások: pushTéDobás(prev.té_dobások ?? [], { té, veCsökkentés }) }))}

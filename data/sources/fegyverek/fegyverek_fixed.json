@@ -7,7 +7,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver"],
+    "extrák": ["belharcos_fegyver", "sfe_duplazodik", "manover_ravetodes_hatulrol_alkalmas"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -32,7 +32,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": ["manover_lefegyverzes_ellene_nehezebb", "fegyvertores_immunis"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -52,12 +52,12 @@
   {
     "név": "Hárító: Alkarvédő",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver"],
+    "extrák": ["belharcos_fegyver", "fegyvertores_immunis", "harito_csak_rovid_fegyver_ellen"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -77,12 +77,12 @@
   {
     "név": "Hárító: Tonfa",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver"],
+    "extrák": ["belharcos_fegyver", "manover_lefegyverzes_ellene_nehezebb", "harito_csak_rovid_fegyver_ellen"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -102,12 +102,12 @@
   {
     "név": "Hárító: Köpeny",
     "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": ["harito_csak_rovid_fegyver_ellen"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -132,7 +132,7 @@
     "akadály": 2,
     "övön_hordható": false,
     "ár": null,
-    "extrák": ["kopjas_roham"],
+    "extrák": ["kopjas_roham", "lefegyverzesre_alkalmatlan"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -157,7 +157,7 @@
     "akadály": 2,
     "övön_hordható": false,
     "ár": null,
-    "extrák": ["kopjas_roham"],
+    "extrák": ["kopjas_roham", "lefegyverzesre_alkalmatlan"],
     "módok": [
       {
         "aktor": "kivétel",

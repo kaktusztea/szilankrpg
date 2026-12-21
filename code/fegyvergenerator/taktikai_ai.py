@@ -29,6 +29,7 @@ from statistics import mean
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import harcszimulator as S
+import modell as FB
 
 DATA_TABLES = pathlib.Path(__file__).resolve().parent.parent.parent / "data" / "tables"
 
@@ -58,44 +59,14 @@ _MANOVEREK_RAW = {m["id"]: m for m in _load_table("manoverek.json")}
 #
 # Minden bekötött manőverhez: (nehézség forrás: manoverek.json, KÖVETELMÉNY: a Harcos/
 # FegyverMod modelljéből leképezhető feltétel, HATÁS: melyik helyzet-id-t állítja be).
-MANOVER_NEHEZSEG = {mid: _MANOVEREK_RAW[mid]["nehézség"] for mid in (
-    "belharcba_kerülés", "belharcból_kibontakozás", "mögékerülés",
-    "földrevitel", "gáncsolás", "átdobás", "pajzzsal_felöklelés",
-    "lábkirántás_szálfegyverrel", "felállás_földről",
-    "rávetődés_hátulról_észrevétlenül", "rávetődés_hátulról_egyszerűen",
-)}
-
-# Melyik manőver milyen `Harcos.helyzet` értéket állít be sikeres Ellenpróba esetén.
-MANOVER_HELYZET_HATAS = {
-    "belharcba_kerülés": "belharci_helyzet",
-    "belharcból_kibontakozás": None,          # kilép a belharciból
-    "mögékerülés": "hátulról",
-    "rávetődés_hátulról_észrevétlenül": "belharci_helyzet",  # + folyamatos hátulról bónusz (l. adapter docstring)
-    "rávetődés_hátulról_egyszerűen": "belharci_helyzet",
-    "földrevitel": "földön_fekve",
-    "gáncsolás": "földön_fekve",
-    "átdobás": "földön_fekve",
-    "pajzzsal_felöklelés": "földön_fekve",
-    "lábkirántás_szálfegyverrel": "földön_fekve",
-    "felállás_földről": None,                 # kilép a földön fekve helyzetből
-}
-
-# Melyik manőver KIRE hat (a célra: "cél"), és melyikre a végrehajtóra ("én") - a
-# földre-vitel jellegű manővereknél a CÉL kerül a helyzetbe, a kibontakozás/felállás
-# jellegűeknél a VÉGREHAJTÓ oldódik fel belőle.
-MANOVER_HATAS_IRANYA = {
-    "belharcba_kerülés": "mindkettő",   # a belharc közös, fizikai szituáció
-    "belharcból_kibontakozás": "én",
-    "mögékerülés": "én",
-    "rávetődés_hátulról_észrevétlenül": "mindkettő",
-    "rávetődés_hátulról_egyszerűen": "mindkettő",
-    "földrevitel": "cél",
-    "gáncsolás": "cél",
-    "átdobás": "cél",
-    "pajzzsal_felöklelés": "cél",
-    "lábkirántás_szálfegyverrel": "cél",
-    "felállás_földről": "én",
-}
+# A bekötött manőverek táblája: data/sources/fegyverek/konstansok.yaml → taktikai_ai.manőverek
+# (helyzet = a sikeres Ellenpróba után beállított `Harcos.helyzet`, null = kilép belőle; irány = kire hat:
+# a földre-vitel jellegű manővereknél a CÉL kerül a helyzetbe, a kibontakozás/felállás jellegűeknél a VÉGREHAJTÓ
+# oldódik fel belőle, a belharc közös, fizikai szituáció: "mindkettő").
+_KONST = FB.TAKTIKAI_AI_K
+MANOVER_NEHEZSEG = {mid: _MANOVEREK_RAW[mid]["nehézség"] for mid in _KONST["manőverek"]}
+MANOVER_HELYZET_HATAS = {mid: m["helyzet"] for mid, m in _KONST["manőverek"].items()}
+MANOVER_HATAS_IRANYA = {mid: m["irány"] for mid, m in _KONST["manőverek"].items()}
 
 # Manőver → KÖVETELMÉNY leképezés a jelenlegi Harcos/FegyverMod modellből (a manoverek.json
 # `követelmények[]` szöveges/narratív sorai helyett - ahol a feltétel a modellből ELDÖNTHETŐ).
@@ -163,7 +134,7 @@ def probal_manover(mid, harcos, ellenfel, mp_fok, helyzetfuggo_mod=0, mp_ellenfe
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Taktikai AI heurisztika (nem szabály): a régi 1,5 pengehossz-különbség megfelelője fegyverhossz-kategóriában (2026-12-03).
-BELHARC_KEZDEMENYEZES_KULONBSEG = 3
+BELHARC_KEZDEMENYEZES_KULONBSEG = _KONST["belharc_kezdeményezés_különbség"]
 
 
 def belharcos_fegyver(mod: "S.FegyverMod"):

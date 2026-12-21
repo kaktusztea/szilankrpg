@@ -24,6 +24,8 @@ interface ExtraInfoTétel {
   státusz: ExtraStátusz;
   /** Ember-olvasható hatás-összefoglaló (pl. "SP +3", "VÉ:0", "SFÉ ×2", "manőver: letilt"). */
   hatásSzöveg: string;
+  /** A hordozó tárgy neve, ha több tárgy van kézben (pl. "Hárító: Alkarvédő"). */
+  forrás?: string;
 }
 
 /** A jelen harci kontextus, amiből az auto-kiértékelhető feltételek eldőlnek. */
@@ -46,6 +48,8 @@ export interface ExtraKontextus {
   aktívManőver?: string;
   /** A Manőver ablak módja (aktív = én hajtom végre, passzív = ellenem irányul) - a `manőver_állapot` feltételhez. */
   manőverÁllapot?: 'aktív' | 'passzív';
+  /** `konstansok.manőver.sentinel_nem_kísérelhető`: ilyen értékű manőver-hatás nem bónusz, hanem „nem kísérelhető meg" jelző. */
+  sentinelNemKísérelhető?: number;
 }
 
 /**
@@ -121,7 +125,7 @@ function manőverreIllik(def: FegyverExtraDef, aktívManőver: string | undefine
 const ALCÉL_ELŐTAG: Record<string, string> = { 'felszerelés:fegyver': 'Fegyver-', 'felszerelés:pajzs': 'Pajzs-', 'felszerelés:páncél': 'Páncél-' };
 
 /** Egyetlen hatás olvasható összefoglalója (numerikus alkalmazás nélkül). */
-function hatásSzöveg(h: ExtraHatás): string {
+function hatásSzöveg(h: ExtraHatás, sentinel?: number): string {
   // Al-feltétel az ellenfél helyzetére (KM-döntés): a felirat megnevezi, mikor él a hatás.
   const ellenfél = h.feltétel?.startsWith('ellenfél_harci_helyzet:')
     ? ` (ha az ellenfél: ${h.feltétel.split(':')[1].replace(/_/g, ' ')})` : '';
@@ -129,7 +133,8 @@ function hatásSzöveg(h: ExtraHatás): string {
   // (pl. "Precíz támadás: manőver_ellenpróba +2") - különben csak a leírásból derülne ki.
   const manőver = h.feltétel?.startsWith('manőver:')
     ? `${olvashatóId(h.feltétel.split(':')[1])}: ` : '';
-  return manőver + hatásAlapSzöveg(h) + ellenfél;
+  const alap = h.mód === 'flat' && sentinel != null && h.érték === sentinel ? 'nem kísérelhető meg' : hatásAlapSzöveg(h);
+  return manőver + alap + ellenfél;
 }
 
 /** id-token → olvasható felirat: aláhúzás→szóköz, első betű nagy (pl. "precíz_támadás" → "Precíz támadás"). */
@@ -156,9 +161,9 @@ function hatásAlapSzöveg(h: ExtraHatás): string {
 }
 
 /** Egy extra hatásainak összevont szövege. */
-function hatásokSzöveg(hatások: ExtraHatás[] | undefined): string {
+function hatásokSzöveg(hatások: ExtraHatás[] | undefined, sentinel?: number): string {
   if (!hatások?.length) return '';
-  return hatások.map(hatásSzöveg).join(', ');
+  return hatások.map(h => hatásSzöveg(h, sentinel)).join(', ');
 }
 
 /**
@@ -166,14 +171,14 @@ function hatásokSzöveg(hatások: ExtraHatás[] | undefined): string {
  * Pure - a megjelenítő komponens csak rendereli az eredményt.
  */
 export function extrakInfoTételek(
-  fegyverExtrák: { id: string }[] | undefined,
+  fegyverExtrák: { id: string; forrás?: string }[] | undefined,
   extraDefs: Record<string, FegyverExtraDef> | undefined,
   ctx: ExtraKontextus,
   csakManőver = false,
 ): ExtraInfoTétel[] {
   if (!fegyverExtrák?.length || !extraDefs) return [];
   const ki: ExtraInfoTétel[] = [];
-  for (const { id } of fegyverExtrák) {
+  for (const { id, forrás } of fegyverExtrák) {
     const def = extraDefs[id];
     if (!def) continue;
     // Az aktív manőverhez kapcsolt extra (hatás-al-feltétel: "manőver:<aktív>") → a manőver-állapot
@@ -182,7 +187,7 @@ export function extrakInfoTételek(
     // Manőver ablak: CSAK az épp választott manőverre ható extrák (a `hatás.feltétel: "manőver:<id>"`
     // al-feltétel alapján). A többi dobás-ablak (Támadó/Sebzés/Célzó) a teljes listát mutatja.
     if (csakManőver && !manőverReleváns) continue;
-    // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat) → mindig KM-döntés.
+    // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat_nagy) → mindig KM-döntés.
     const csakSzöveges = !!def.hatás?.length && def.hatás.every(h => h.mód === 'szöveges');
     // Oldaliság: ha a Manőver ablak módja NEM egyezik az extra állapotával → inaktív (nem rá/általa hat).
     const státusz: ExtraStátusz = állapotIllik(def, ctx) === false
@@ -193,7 +198,8 @@ export function extrakInfoTételek(
       név: def.név,
       leírás: (def.leírás ?? '').trim(),
       státusz,
-      hatásSzöveg: hatásokSzöveg(def.hatás),
+      hatásSzöveg: hatásokSzöveg(def.hatás, ctx.sentinelNemKísérelhető),
+      ...(forrás ? { forrás } : {}),
     });
   }
   return ki;

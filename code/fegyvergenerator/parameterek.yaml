@@ -1,0 +1,63 @@
+# A fegyvergenerátor ESZKÖZ-scriptjeinek paraméterei (code/fegyvergenerator/*.py; betöltő: parameterek.py).
+# A játékszabály-jellegű konstansok (extra-származtatás, harcszimulátor, taktikai AI) a
+# data/sources/fegyverek/konstansok.yaml-ban élnek - ide csak az eszköz-beállítások kerülnek.
+
+# data/gen/fegyverek_v2.py (sum_figyelmeztetes): SUM-balansz puha gate (a build csak figyelmeztet, nem áll meg)
+sum_gate:
+  tűrés: 2   # |SUM| > tűrés → figyelmeztetés (a fegyver extráinak összesített tápja, extrak.yaml → táp)
+
+# balansz_elemzes.py
+balansz_elemzés:
+  referencia: "Kard, hosszú"                              # a mátrix fix ellenfele
+  páncélosztályok: [csupasz, puha, bor, lanc, merev]
+
+# md_fegyvertablak_sync.py + wiki_fegyverlista.py: a fegyvertábla oszlopai
+fegyvertábla:
+  fejléc: [Fegyver, Aktorok, Sebzésjelleg, Sebzéstípus, TÉ, VÉ, SP, Erőlimit, Átütés, Sebesség, Forgatás, Hossz, Felsz.pont, Extrák, Megj.]
+  jobbra_oszlopok: [TÉ, VÉ, SP, Erőlimit, Átütés, Sebesség, Hossz, Felsz.pont]   # numerikus oszlopok (jobbra igazítva)
+
+# md_fegyvertablak_sync.py: cél md fájlok (md/ alatt) és a tag-jelölők
+md_szinkron:
+  tag_start: "<!-- tag: md_table_fegyver_start -->"
+  tag_end: "<!-- tag: md_table_fegyver_end -->"
+  kategória_md:
+    közelharci: 068_02_kozelharci_fegyverek.md
+    kardvívó: 068_03_kardvivo_fegyverek.md
+    lándzsavívó: 068_04_landzsavivo_fegyverek.md
+    romboló: 068_05_rombolo_fegyverek.md
+    ostorharc: 068_06_ostorharc_fegyverek.md
+  pajzs:
+    md: 068_09_pajzs_fegyverek.md
+    tag_start: "<!-- tag: md_table_pajzs_start -->"
+    tag_end: "<!-- tag: md_table_pajzs_end -->"
+    fejléc: [Pajzs, TÉ, VÉ, Sebesség, SP, Erőbónusz limit, Speciális]
+    jobbra_oszlopok: [TÉ, VÉ, Sebesség, SP, Erőbónusz limit]
+
+# wiki_fegyverlista.py
+wiki_fegyverlista:
+  gen_cmd: "python3 code/fegyvergenerator/wiki_fegyverlista.py > STUDY.fegyvergenerator_v2_fegyverlista.md"
+
+# v1_v2_osszehasonlitas.py
+v1_v2_összehasonlítás:
+  riport_md: /repo/github/szilank.wiki/STUDY.fegyvergenerator_osszahasonlitas.md   # a wiki repo (szilank.wiki) fejlesztői portálja, NEM az éles md/
+  nem_fegyver_előtag: ["Hárító:", "Kis Pajzs", "Közepes Pajzs", "Nagy Pajzs"]
+  # Kézi alias: régi rekordnév → új fegyver név (null = nincs új megfelelője). Csak ott kell, ahol a puszta string NEM egyezik.
+  alias_régi_új:
+    "Predoci egyeneskard": "Kard, predoci egyeneskard"
+    "Kard, Pugoss": "Pugoss"
+    "Alabárd S+V": "Alabárd"
+    "Alabárd Z": "Alabárd"                 # a régiben 2 sor (S+V és Z mód), az újban 1 (a módok[] fedi le mindkettőt)
+    "Kard, másfélkezes (1K)": "Kard, másfélkezes"
+    "Kard, másfélkezes (2K)": "Kard, másfélkezes"
+    "Kard, mesterkard (1K)": "Kard, mesterkard"
+    "Kard, mesterkard (2K)": "Kard, mesterkard"
+    "Kard, Slan 1K": "Kard, Slan"
+    "Kard, Slan 2K": "Kard, Slan"
+    "Mara-sequor 1K": "Mara-sequor"
+    "Mara-sequor 2K": "Mara-sequor"
+    "Tőr, hárító": null                    # nincs új megfelelője (hárítófegyver-specifikus régi sor)
+    "Garott": null                         # nincs az új katalógusban
+    "Kard, fejvadász": null
+    "Kard, Lagoss": null
+    "Kopja, harci": null
+    "Kopja, torna": null

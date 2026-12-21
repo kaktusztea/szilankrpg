@@ -84,6 +84,20 @@ def generate_fegyverek_v2():
     write_json('fegyverek_v2.json', fgj.build())
 
 
+def sum_figyelmeztetes():
+    """SUM-balansz puha gate: a GENERÁLT táblákból (fegyverek_v2.json + fegyver_extrak.json `táp`) figyelmeztet a
+    |SUM| > tűrés fegyverekre (stderr), a build nem áll meg. A cache-skip ágon is fut (generate_tables.main).
+    Tűrés: code/fegyvergenerator/parameterek.yaml → sum_gate.tűrés."""
+    tűrés = load_yaml(os.path.join(_FEGYVERGENERATOR_DIR, 'parameterek.yaml'))['sum_gate']['tűrés']
+    with open(os.path.join(DATA_DIR, 'tables', 'fegyver_extrak.json'), encoding='utf-8') as fh:
+        táp = {k: v.get('táp') or 0 for k, v in json.load(fh).items()}
+    with open(os.path.join(DATA_DIR, 'tables', 'fegyverek_v2.json'), encoding='utf-8') as fh:
+        sumok = [(w['név'], sum(táp[e['id']] for e in w['extrák'])) for w in json.load(fh)]
+    kívül = sorted(((n, s) for n, s in sumok if abs(s) > tűrés), key=lambda x: -abs(x[1]))
+    if kívül:
+        print(f"⚠️  SUM-balansz: {len(kívül)} fegyver |SUM| > {tűrés}: " + ", ".join(f"{n} ({s:+d})" for n, s in kívül), file=sys.stderr)
+
+
 def generate_tavfegyverek_v2():
     """tavfegyverek_fixed.json (tipizált, kézi v2 forrás) → tavfegyverek_v2.json.
 

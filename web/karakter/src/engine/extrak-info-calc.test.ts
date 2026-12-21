@@ -15,7 +15,7 @@ const defs: Record<string, FegyverExtraDef> = {
     hatás: [{ cél: 'SFÉ', mód: 'szorzó', érték: 2 }],
   },
   beakadas_kockazat: {
-    id: 'beakadas_kockazat', név: 'Beakad (~50%)', leírás: 'KM dönti el.',
+    id: 'beakadas_kockazat', név: 'Beakad (40%)', leírás: 'KM dönti el.',
     hatás: [{ cél: 'beakadás', mód: 'szöveges' }],
   },
   pontos: {
@@ -139,6 +139,12 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
     ] } } as unknown as Record<string, FegyverExtraDef>;
     expect(extrakInfoTételek([{ id: 'p' }], d, ctx())[0].hatásSzöveg)
       .toBe('Feloldva: belharc fegyver, Páncél-SFÉ:0 (ha az ellenfél: földön fekve)');
+  });
+
+  it('a „nem kísérelhető meg" sentinel nem bónuszként jelenik meg', () => {
+    const d = { a: { id: 'a', név: 'A', leírás: '', hatás: [{ cél: 'manőver_ellenpróba', mód: 'flat', érték: 99, feltétel: 'manőver:lefegyverzés' }] } } as unknown as Record<string, FegyverExtraDef>;
+    expect(extrakInfoTételek([{ id: 'a' }], d, ctx({ sentinelNemKísérelhető: 99 }))[0].hatásSzöveg).toBe('Lefegyverzés: nem kísérelhető meg');
+    expect(extrakInfoTételek([{ id: 'a' }], d, ctx())[0].hatásSzöveg).toBe('Lefegyverzés: manőver_ellenpróba +99');
   });
 
   it('nincs extra / nincs def → üres', () => {

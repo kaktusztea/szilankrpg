@@ -60,6 +60,18 @@ HAJLEKONY = _K["hajlékony"]
 SEBZESTIPUS_HATRANY = _K["sebzéstípus_hátrány"]   # sebzésmód rang → Sebzésdobás E/H szint (cél=sebzésdobás, mód=hátrány)
 K20_ATLAG    = _K["k20_atlag"]
 EP_PER_KAT   = _K["ep_per_kat"]
+EXTRA_SZARMAZTATAS = _K["extra_származtatás"]    # paraméterből származtatott extrák szabály-táblája (json_export.py)
+HARCSZIMULATOR_K   = _K["harcszimulátor"]        # harcszimulator.py konstansai
+TAKTIKAI_AI_K      = _K["taktikai_ai"]           # taktikai_ai.py konstansai
+
+# forgatás → Felszerelés-pont hossz-ága (a fegyverhossz-tábla egyértelmű leképezése; felülírt forgatáshoz)
+FORGATAS_PONT = {v["forgatás"]: v["felszerelés_pont"] for v in FEGYVERHOSSZ.values()}
+
+
+def forgatas(fv):
+    """A fegyver tényleges forgatása: a `forgatás` felülírás, ennek hiányában a hossz-tábla értéke."""
+    return fv.get("forgatás") or FEGYVERHOSSZ[fv["hossz"]]["forgatás"]
+
 
 # sebzésjelleg × páncélosztály mátrix (flat SP delta) - a szituációs balansz motorja
 _MATRIX_YAML = _load("sebzesjelleg_pancel_matrix.yaml")
@@ -103,6 +115,7 @@ class Fegyver:
     súly_delta_cél: str = "sp"        # "sp" vagy "átütés" - mire fordítjuk a nehéz/súlyos deltát (konstansok.yaml súly_delta_cél)
     szálfegyver_nyélanyag: str = "sima"   # sima/fanyelű/vasaltszárú/tömörszárú - súly/SP hatás
     erőbónusz_limit: int = 99        # SP-re alkalmazható Erőbónusz plafonja (md/064_02_06); 99 = nincs plafon; passthrough (Erő=0 bázist nem érinti)
+    forgatás: str = ""                # felülírás (séma: forgatás); "" = a hossz-táblából
     akadály: int = 0                  # 0/1/2 - utazásnál mennyire akadályoz; NINCS harcérték-hatás, csak leíró/logisztikai
 
     def modok(self, ero=2):
@@ -131,7 +144,7 @@ class Fegyver:
         # Fogás-variánsok: ha a forgatásnak van "1 kézzel" MINDIG EMITTÁLT extra variánsa
         # (jelenleg csak a másfélkezesnek - konstansok.yaml → egykezes_forgatás), a fegyver
         # két sort ad ki. A kétkezes 1-kézzel eset SZITUÁCIÓ (mindig_emittált: false), nem itt jön.
-        forg = h["forgatás"]
+        forg = forgatas({"hossz": self.hossz, "forgatás": self.forgatás})
         grips = [(forg, None)]
         egykezes_levonas = EGYKEZES_FORGATAS.get(forg)
         if egykezes_levonas and egykezes_levonas.get("mindig_emittált"):
@@ -191,7 +204,7 @@ class Fegyver:
                     aktor=aktor_nev, tipus=a["sebzésjelleg"], forgatás=forg_cimke,
                     TE=te, VE=ve, SP=sp, AT=at, SEB=seb, erőbónusz_limit=ero_limit,
                     sebzestipus=sebzestipus, sebzes_hatrany=sebzes_hatrany,
-                    puha=a.get("puha", False), felszerelés_pont=h.get("felszerelés_pont", 0),
+                    puha=a.get("puha", False), felszerelés_pont=FORGATAS_PONT[forg],
                     erő_követelmény=s.get("erő_követelmény", 0),
                 ))
         return eredmeny

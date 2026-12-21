@@ -11,6 +11,15 @@ A generátor determinisztikus: a fegyver néhány paraméteréből (hossz, sebz�
 <br />
 
 ---
+## Fegyver tulajdonságok végső összeállítása 3 fázisban
+
+- `1.` Fegyvergenerátor automatika: az ebben a fejezetben leírt mechanika generálja a harcértékeket és az alapvető tulajdonságokat, kategória besorolásokat.
+- `2.` Paraméterekből automatikusan származtatott [fegyver-extrák](068_01_03_fegyver_extrak.md) rákerülnek a fegyverre.
+- `3.` Paraméterekből **nem** következő, jellemzően a XVI. századi fegyvertörténelemhez legközelebb álló egyedi [fegyver-extrák](068_01_03_fegyver_extrak.md) **manuális** kiosztása a fejlesztők által - a fegyverek közti balansz megőrzésével.
+
+<br />
+
+---
 
 ## Adat és kód
 
@@ -114,6 +123,12 @@ Felsz.:         Felszerelés pont; a végső érték
 
 A két fegyver hossz-különbsége adja a [Fegyverelőny, Fegyverhátrány, Fegyverazonosság](065_03_04_fegyver_harci_helyzetek.md) viszonyt (`VÉ` csökkentés). A Beszorítható extráról: [Fegyver extrák](068_01_03_fegyver_extrak.md). Felszerelés pont: [Felszerelés](010_03_06_felszereles.md).
 
+**Forgatás felülírása**: ha egy fegyvert a hossza ellenére másképp forgatnak, a forgatás külön megadható. Ilyenkor a Felszerelés pont is a megadott forgatásból jön, a `TÉ`, `VÉ`, `SP` és Sebesség viszont a hosszé marad.
+
+```
+Ostor, Ostorkard   hossz 9, egykezes   Felsz. 0
+```
+
 ### ⚜️ Aktorok
 
 ```
@@ -152,7 +167,7 @@ Speciális aktorok (kevés, egyedi fegyverhez):
 Zúzó
   kampós             SP:-5
                      másodlagos aktornak, extra:
-                     Manőver Lábkirántás könnyebb (kampós véggel)
+                     Manőver Lábkirántás könnyebb
   vasököl            TÉ:-1, VÉ:-2
                      fém ütőfelület
                      (Vasököl, Markolatgomb)
@@ -496,7 +511,52 @@ Az Idea `+3` és a feketeacél kiemelkedő `SP`-t ad, és az íves él lassúsá
 
 ## Extrák és ellenőrzés
 
-Ami nem fejezhető ki számokkal (beakadás, különleges felkészítés, páncéltalan célon nagyobb sebzés, stb), az [Extraként](068_01_03_fegyver_extrak.md) kerül a fegyverre. A hossz, a láncos/hajlékony fej és a fanyél a saját extráját automatikusan hozza.
+Az [Extrák](068_01_03_fegyver_extrak.md) szituációs hatások: egy adott harci helyzetben adnak előnyt vagy hátrányt, nem általánosságban.
+
+### ⚜️ Paraméterből származó extrák
+
+Ha egy extra a fegyver felépítéséből következik, a paraméter automatikusan hozza - nem kell külön kiosztani.
+
+A táblázat egyirányú: ha a paraméter teljesül, az extra jár. Fordítva nem: az extra a paraméterektől függetlenül, egyedileg is kiosztható más fegyverre.
+
+A tápjuk beleszámít a fegyver SUM-jába, de a kiegyensúlyozás nem a generátor dolga: az az extrák kiosztása után, a kész fegyveren történik.
+
+```
+Paraméter                     Extra
+hossz 5                       Beszorítható (enyhén)
+hossz 7+                      Beszorítható (nagyon)
+hossz 9+, vagy hossz 7        Manőver Távoltartás alkalmas
+  fanyelű nyéllel
+hossz 9+ és                   Manőver Lovas megakasztása
+  lándzsahegy aktor
+hossz 12                      Pikás közrefogása
+
+elsődleges aktor:
+  nagy vágóél                 Manőver Csonkolás alkalmas
+  pengehegy (nem rejtett),    Manőver Precíz támadás
+    egykezes                    pontosabb
+  pengehegy-kard, egykezes    Manőver Mesterjel alkalmas
+  íves átlagos vágóél,        Lóhátról hatékony
+    pengés, egykezes
+kampós aktor                  Manőver Lábkirántás könnyebb
+
+súly súlyos                   Manőver Áttörés alkalmas
+súly nehéz vagy súlyos, és    Pajzsrongáló
+  elsődleges íves vagy nagy
+  vágóél (súlyosnál bármi)
+
+láncos                        Láncos: pajzs VÉ felezés
+hajlékony                     Pajzs megkerülése
+                              Fegyvertörés-immunis
+fanyelű nyél                  Manőver Fegyvertörés ellene
+                                könnyebb (fanyél)
+```
+
+### ⚜️ Egyedi extrák
+
+Ami nem vezethető le a paraméterekből (beakadás, különleges felkészítés, páncéltalan célon nagyobb sebzés, belharcos fegyver, stb), az fegyverenként, egyedileg kerül a fegyverre.
+
+### ⚜️ Ellenőrzés
 
 Kész fegyvernél vesd össze az értékeit egy hasonló táblázatbeli fegyverrel
 
@@ -509,6 +569,7 @@ Kész fegyvernél vesd össze az értékeit egy hasonló táblázatbeli fegyverr
 ### Ökölszabályok
 
 - Ha mindenben jobb egy meglévőnél, akkor hiányzik a fonákja.
+- Minden fegyvernek legyen olyan harci helyzet, ahol jó választás, és olyan, ahol rossz.
 - Ha a többlet csak Ideából vagy legendás anyagból jön, az OK - ilyenkor az Ár és a ritkaság adja a fonákot.
 
 <br />

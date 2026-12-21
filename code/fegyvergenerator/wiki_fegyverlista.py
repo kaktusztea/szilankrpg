@@ -21,8 +21,11 @@ automatikusan az éles `md/068_0x_*.md` fegyvertáblákra - azok kézzel hangolt
 ─────────────────────────────────────────────────────────────────────────────
 """
 import datetime
+import json
 
 import modell as bal
+import json_export
+from parameterek import P
 
 F = bal.Fegyver
 FEGYVERHOSSZ = bal.FEGYVERHOSSZ
@@ -44,19 +47,15 @@ def _megj(r):
 def _extrak(r):
     """Extrák cella: az extrák NEVE, ';' jellel elválasztva.
 
-    Saját (fegyverek.yaml) + ÖRÖKÖLT: fegyverhossz-kategória (Beszorítható, övön hordható),
+    Saját (fegyverek.yaml) + PARAMÉTERBŐL SZÁRMAZTATOTT (json_export.extra_id_lista) + ÖRÖKÖLT: fegyverhossz-kategória (Beszorítható, övön hordható),
     szálfegyver-nyélanyag (pl. fanyelű → Fegyvertörés könnyebb), hajlékony (pajzs-megkerülés, fegyvertörés-immun),
     láncos (pajzs VÉ felezés). Plusz az akadály mező szöveges jelölése (NEM extrak.yaml-id, nincs harcérték-hatása)
     és a fegyverhossz-ból levezetett Felszerelés pont (l. Felsz.pont oszlop is - itt csak akkor jelenik meg, ha nem 0).
     """
     fv = r["fegyver"]
-    ids = list(r.get("extrak", []))
-    ids += list(bal.FEGYVERHOSSZ[fv["hossz"]].get("extrak", []))
-    ids += list(bal.SZALFEGYVER_NYELANYAG[fv.get("szálfegyver_nyélanyag", "sima")].get("extrak", []))
-    ids += list(bal.HAJLEKONY[fv.get("hajlékony", 0)].get("extrak", []))
-    ids += list(bal.LANCOS[fv.get("láncos", 0)].get("extrak", []))
+    ids = json_export.extra_id_lista(r)   # saját + örökölt + paraméterből származtatott, az extrak_kivétel nélkül
     cimkek = [_extra_cimke(mid) for mid in ids]
-    felszerelés_pont = bal.FEGYVERHOSSZ[fv["hossz"]].get("felszerelés_pont", 0)
+    felszerelés_pont = bal.FORGATAS_PONT[bal.forgatas(fv)]
     if felszerelés_pont:
         cimkek.append(f"Felszerelés: {felszerelés_pont}")
     akadaly = fv.get("akadály", 0)
@@ -67,28 +66,55 @@ def _extrak(r):
     return "; ".join(cimkek)
 
 
-W = [(r["kategória"], r["név"], F(név=r["név"], **r["fegyver"]), _megj(r), _extrak(r))
+def _sum(r):
+    """SUM cella: a fegyver összes extrájának (saját + örökölt + paraméterből) tápja; a null táp (felkészítés) nem számít."""
+    return sum(_EXTRAK[mid].get("táp") or 0 for mid in json_export.extra_id_lista(r))
+
+
+W = [(r["kategória"], r["név"], F(név=r["név"], **r["fegyver"]), _megj(r), _extrak(r), _sum(r))
      for r in bal._load("fegyverek.yaml") if "kategória" in r]
 
 
-FEJLEC = ["Fegyver", "Aktorok", "Sebzésjelleg", "Sebzéstípus", "TÉ", "VÉ", "SP", "Erőlimit", "Átütés", "Sebesség", "Forgatás", "Hossz", "Felsz.pont", "Extrák", "Megj."]
-JOBBRA_OSZLOPNEVEK = {"TÉ", "VÉ", "SP", "Erőlimit", "Átütés", "Sebesség", "Hossz", "Felsz.pont"}  # numerikus oszlopok (jobbra igazítva)
+# A SUM oszlop csak ebben a fejlesztői listában van (az éles md-táblákban nincs): az Extrák után.
+FEJLEC = list(P["fegyvertábla"]["fejléc"])
+FEJLEC.insert(FEJLEC.index("Extrák") + 1, "SUM")
+JOBBRA_OSZLOPNEVEK = set(P["fegyvertábla"]["jobbra_oszlopok"]) | {"SUM"}  # numerikus oszlopok (jobbra igazítva)
 JOBBRA = {FEJLEC.index(nev) for nev in JOBBRA_OSZLOPNEVEK}  # index-halmaz - NÉVBŐL, nem kézzel számolva
 
 
 def sorok_kategoriankent():
     out = {}
-    for kat, nev, f, megj, extrak in W:
+    for kat, nev, f, megj, extrak, sum_ in W:
         rows = out.setdefault(kat, [])
         for i, m in enumerate(f.modok(ero=0)):
             n = nev if i == 0 else ""
             mm = megj if i == 0 else ""
             ex = extrak if i == 0 else ""
+            sm = f"{sum_:+d}" if i == 0 else ""
             rows.append([n, m["aktor"], (m["tipus"] + " · FP" if m.get("puha") else m["tipus"]), m["sebzestipus"],
                          str(m["TE"]), str(m["VE"]),
                          f"{m['SP']:+d}", str(m["erőbónusz_limit"]), str(m["AT"]), str(m["SEB"]), m["forgatás"],
-                         str(f.hossz), str(m.get("felszerelés_pont", 0)), ex, mm])
+                         str(f.hossz), str(m.get("felszerelés_pont", 0)), ex, sm, mm])
     return out
+
+
+def fix_sorok():
+    """A fegyverek_fixed.json (Garott, hárítók, Kopják, pajzsok) sorai: kézi módok, NINCS öröklés - csak a felsorolt extrák."""
+    with open(bal.DATA_DIR / "fegyverek_fixed.json", encoding="utf-8") as fh:
+        fixed = json.load(fh)
+    rows = []
+    for r in fixed:
+        ids = r.get("extrák", [])
+        for i, m in enumerate(r["módok"]):
+            első = i == 0
+            rows.append([r["név"] if első else "", m["aktor"], m["jelleg"] + (" · FP" if m.get("FP") else ""), m["sebzéstípus"],
+                         str(m["TÉ"]), str(m["VÉ"]), f"{m['SP']:+d}", str(m["Erőlimit"]), str(m["Átütés"]),
+                         "-" if m["Sebesség"] is None else str(m["Sebesség"]), m["Forgatás"],
+                         str(r["fegyverhossz"]), str(bal.FORGATAS_PONT[m["Forgatás"]]),
+                         "; ".join(_extra_cimke(e) for e in ids) if első else "",
+                         f"{sum(_EXTRAK[e].get('táp') or 0 for e in ids):+d}" if első else "",
+                         r.get("megjegyzés", "") if első else ""])
+    return rows
 
 
 def emit_tabla(rows):
@@ -108,7 +134,7 @@ def emit_tabla(rows):
         print("| " + " | ".join(cell(r[c], c) for c in range(len(FEJLEC))) + " |")
 
 
-GEN_CMD = "python3 code/fegyvergenerator/wiki_fegyverlista.py > STUDY.fegyvergenerator_v2_fegyverlista.md"
+GEN_CMD = P["wiki_fegyverlista"]["gen_cmd"]
 
 INTRO = """> ⚠️ **AUTOMATIKUSAN GENERÁLT OLDAL - kézzel NE szerkeszd.**
 >
@@ -140,12 +166,14 @@ Forrás/terv: [STUDY.fegyvergenerator_v2](STUDY.fegyvergenerator_v2).
 - **Felsz.pont** = Felszerelés pont ([md/010_03_06](https://github.com/kaktusztea/szilankrpg/blob/master/md/010_03_06_felszereles.md)): itt a fegyver forgatás-kategóriájából levezetett HOSSZ-ág (`0` egykezes, `1` másfélkezes, `2` kétkezes). A hatályos szabály VAGY-VAGY: a fegyver végső Felszerelés-pontja `MAX(hossz_pont, súly_pont)` (súly: nehéz→1, súlyos→2). A **Felszerelés keret** (`2 + Erő`) túllépése Hátrányt ad a Fizikai Tulajdonság-/Képzettségpróbákra (NEM harckeret/TÉ - az a modell kivezetve).
 - **Erőlimit** = Erőbónusz limit: a sebzésbe (SP) fordítható Erő felső plafonja; `99` = nincs plafon (egyedi per-fegyver érték, `064_02_06`).
 - **Extrák** (külön oszlop, `extrak.yaml`): a bázisra jövő, feltételhez kötött hatások NEVE, `;` jellel elválasztva (saját + a fegyverhossz-kategória örökölt). A tábla a **felkészítetlen** bázist mutatja; ezek szituációsan jönnek rá.
+- **SUM** = a fegyver extráinak összesített tápja (`extrak.yaml` → `táp`, minden extra: saját + örökölt + paraméterből). Balansz-mutató, a cél 0 közeli; a Különleges felkészítés nem számít bele. Csak ebben a listában szerepel, az éles táblákban nem.
 - **Megj.**: szabad szöveges mechanika-jegyzet (a strukturált hatások az Extrák oszlopban vannak).
 
 ## Scope
 
 Tartalmazza: közelharci (tőr-osztály), kardvívó, lándzsavívó, romboló, ostorharc mainstream fegyverek.
-Kihagyva (más alrendszer / egyedi mechanika): hárítófegyverek, Garott, Kopja (lovas), pajzsok, hajító- és lőfegyverek.
+Kihagyva a generált táblákból (más alrendszer / egyedi mechanika): hárítófegyverek, Garott, Kopja (lovas), pajzsok, hajító- és lőfegyverek.
+A hárítók, a Garott, a Kopják és a pajzsok a lap végén, a **Fix fegyverek** táblában szerepelnek (`fegyverek_fixed.json`, kézzel írt értékek).
 
 ---"""
 
@@ -158,3 +186,8 @@ emit_intro()
 for kat, rows in sorok_kategoriankent().items():
     print(f"\n### {kat.capitalize()}\n")
     emit_tabla(rows)
+
+print("\n### Fix fegyverek\n")
+print("Kézzel írt értékek (`data/sources/fegyverek/fegyverek_fixed.json`), nem a generátor modellből. "
+      "Nincs öröklés: csak a felsorolt extrák hatnak, a SUM is csak ezekből számol.\n")
+emit_tabla(fix_sorok())

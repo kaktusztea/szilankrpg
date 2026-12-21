@@ -1260,7 +1260,7 @@ Harci helyzetek: NEM kalkuláltak (komplex hatások) - Hatás pool-ban az `infó
 Manőverek: NEM adnak statikus harcérték módosítókat a Harc fülre - informatív (nehézség, fázisok, hatás megjelenítés).
 UI: Manőver szekció `aktiv-label` fejléccel (mint Taktikák/Helyzetek).
 A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat használ:
-  - `helyzetfüggő_módosítók` → az Ellenpróba **dobásához** (`dobásÉrték = Manőver Alap + MP + belharc + szitModÖsszeg`), a Célszám fix (`nehézség`). A táblák `mód_oldal` mezője (default `aktív`) dönti el, melyik dobó-oldalhoz tartoznak: **aktív** módban az aktív-oldali táblák + a GLOBÁLIS módosítók (`konstansok.manőver.globális_módosítók`: Újrapróbálkozás) + nem-belharcos manővernél a KM körülmény-módosító (`manőver.nem_belharcos_módosítók`; belharcosnál a manőverenkénti "Belharc körülmények (KM)" tábla váltja ki - md/066_04), **passzív** módban a `mód_oldal: passzív` táblák (pl. fegyver-extrák, amelyek a fegyver birtokosát - a passzív félt - érintik: Lefegyverezés ellene könnyebb/nehezebb, Fegyvertörés-immunis). Passzív módban a módosító-gomb is látszik, és az összeg az ellenfél **célszámához** adódik (`célszám = Manőver Alap + nehézség + MP + belharc + szitModÖsszeg`; pozitív = a passzív félnek kedvez, mint a költött MP). A fegyver-extra sorok (`feltétel: fegyver_extra:<id>`) auto-bekapcsolnak, ha az extrát az aktív fegyver VAGY a használt pajzs (pajzs toggle / fegyver+pajzs fogás / pajzs mint fegyver) hordozza; a sor felirata ilyenkor a hordozó nevét is mutatja (`extraHordozóNév`). A manőverenkénti fegyver-extra tábla kategória-neve egységesen `Fegyver`. A képzettségpróba `calcSzitModÖsszeg`-ét használja üres enyhítés-listával. Szín-konvenció EGYSÉGES a képzettségpróbával: pozitív (könnyebb, nagyobb dobás) = zöld, negatív (nehezebb) = piros. (Korábban célszám-oldali volt fordított színnel; 2026-10 átállás a dobó-oldalra, l. refactorlog/2026-10-10.md + md/066_04.) Két KÜLÖNLEGES sentinel (nem dobásmódosító, nem adódik az összeghez):
+  - `helyzetfüggő_módosítók` → az Ellenpróba **dobásához** (`dobásÉrték = Manőver Alap + MP + belharc + szitModÖsszeg`), a Célszám fix (`nehézség`). A táblák `mód_oldal` mezője (default `aktív`) dönti el, melyik dobó-oldalhoz tartoznak: **aktív** módban az aktív-oldali táblák + a GLOBÁLIS módosítók (`konstansok.manőver.globális_módosítók`: Újrapróbálkozás) + nem-belharcos manővernél a KM körülmény-módosító (`manőver.nem_belharcos_módosítók`; belharcosnál a manőverenkénti "Belharc körülmények (KM)" tábla váltja ki - md/066_04), **passzív** módban a `mód_oldal: passzív` táblák (pl. fegyver-extrák, amelyek a fegyver birtokosát - a passzív félt - érintik: Lefegyverezés ellene könnyebb/nehezebb, Fegyvertörés-immunis). Passzív módban a módosító-gomb is látszik, és az összeg az ellenfél **célszámához** adódik (`célszám = Manőver Alap + nehézség + MP + belharc + szitModÖsszeg`; pozitív = a passzív félnek kedvez, mint a költött MP). A fegyver-extra sorok (`feltétel: fegyver_extra:<id>`) auto-bekapcsolnak, ha az extrát az aktív fegyver VAGY a használt pajzs (pajzs toggle / fegyver+pajzs fogás / pajzs mint fegyver) hordozza; a sor felirata ilyenkor a hordozó nevét is mutatja (`extraHordozóNév`). Ha az extrának `fortély` típusú `feltétel`-e van (a fortély „aktivátor”: pl. Manőverfókusz: Lefegyverzés → `lefegyverzesre_alkalmas`, Kitörés → `manover_attores_alkalmas`, Szike → `manover_preciz_tamadas_pontosabb`), a sor csak akkor kapcsol be, ha a karakter a fortélyt felvette is (`extraFortélyokTeljesülnek`; a Mesterfegyver fegyverenkénti, azt nem vizsgálja). A `Saját fegyver alkalmassága` táblák (Lefegyverzés, Fegyvertörés) három `extra_ref` sora: `…alkalmas` (+2, fortély-feltétellel) / `…kevesbe_alkalmas` (-2) / `…alkalmatlan` (99 sentinel). A manőverenkénti fegyver-extra tábla kategória-neve egységesen `Fegyver`. A képzettségpróba `calcSzitModÖsszeg`-ét használja üres enyhítés-listával. Szín-konvenció EGYSÉGES a képzettségpróbával: pozitív (könnyebb, nagyobb dobás) = zöld, negatív (nehezebb) = piros. (Korábban célszám-oldali volt fordított színnel; 2026-10 átállás a dobó-oldalra, l. refactorlog/2026-10-10.md + md/066_04.) Két KÜLÖNLEGES sentinel (nem dobásmódosító, nem adódik az összeghez):
     - `99` (`konstansok.yaml` → `manőver.sentinel_nem_kísérelhető`): „letilt" jelző - a Manőver az adott körülmények közt nem kísérelhető meg (aktív E fázis: a dobás-sor + a siker-gomb eltűnik).
     - `-99` (`manőver.sentinel_immunis`): passzív-oldali „immunis" jelző - a fegyver a manőverre immunis (Fegyvertörés-immunis) → a passzív félnek automatikus SIKER (passzív E fázis: a dobás-sor + a manőver-siker gomb eltűnik). Mindkettőt a `szitModSentinelLehetetlen` pure fn detektálja (a sentinel-érték paraméter). A passzív extra_ref sorokat a generátor (`aktiv_ful.py`) oldja fel az `extrak.yaml`-ból; a tábla `mód_oldal`-jának egyeznie kell az extra `állapot`-ával (különben build hiba), `letilt` módú hatásnál az érték a `-99` sentinel.
     - Sor-feltételek (`feltétel`, `szitFeltételTeljesül` / `szitModKezdőÁllapot`): teljesülésekor a sor automatikusan bekapcsol (kézzel felülírható; sim: a `szituációs` mező). Előtagok: `fegyver_extra:<id>`, `taktika:` / `harci_helyzet:` / `fegyverfogás:<id>`, `fegyver_kategória:<kat>`, `fegyver_sebzésjelleg:<jelleg>` (az aktív fegyver elsődleges módja), `képzettség_szint:<képzKulcs>:<min>-<max>` (zárt sáv, pl. Felállás földről: Akrobatika / 3), `cél_páncél_lefedettség:<min>-<max>` (a célpont páncél lefedettsége %; csak a sim adja át (`célLefedettség`), a webapp nem ismeri az ellenfelet → kézi; pl. Precíz támadás: 50% ... 90% sorok, 100% = `99` nem kísérelhető meg). Ismeretlen előtag → nem kapcsol be. Build-gate: a `képzettség_szint` létező képzettségre, a `cél_páncél_lefedettség` 0..100 közti, min ≤ max sávra.
@@ -3412,7 +3412,7 @@ Három meglévő manőver bővítés + 1 placeholder kiegészítés a `manoverek
   típus: "lovas"
   nehézség: 4
   fázisok: "M,E"
-  hatás: "GYALOGOS végzi lovas ellen. Szúró szálfegyver + Fegyverelőny szükséges. Sebző dobás a lovasra."
+  hatás: "GYALOGOS végzi lovas ellen. Szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges. Sebző dobás a lovasra."
   id: "lovas_megakasztása"
 
 - név: "Lóhátról lerántás"
@@ -4426,7 +4426,24 @@ státusz(extra):
 manőver-ablakban csak azok az extrák látszanak, amelyeknek van `feltétel: manőver:<az aktív manőver>` hatása
 ```
 
-Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a numerikus alkalmazás:
+A lista forrása a **kézben lévő tárgyak** (`kézbenLévőTárgyak`: a sebző / jobb kéz fegyver, a bal kéz fegyvere
+kétkezes harcban vagy fegyver+hárító fogásnál, és a használt pajzs - ugyanaz, amit a manőver-sorok auto-matchje
+(`extraHordozóNév`) néz):
+
+```
+kézbenLévőExtrák(sebző, támadóAblak):
+  tárgyak = [sebző] + (kézben lévő tárgyak \ sebző)
+  extránként egy tétel (id szerint egyedi); forrás = az összes hordozó tárgy neve
+  forrás csak akkor jelenik meg, ha legalább két tárgy ad extrát
+  támadóAblak: a NEM sebző tárgyról csak a passzív, manőver_* vagy tiltás:* célú extrák
+               (a sebzésre / támadásra ható aktív extrája nem erre a támadásra hat); a Manőver ablak a teljes listát kapja
+```
+
+A Sebzés SP-hatása és a VÉ-csökkentés figyelmeztetése továbbra is csak a sebző fegyver extráiból számol.
+Az extra `táp` mezője (balansz-súly, SUM) csak tervezői adat, a futásidejű kiértékelés nem használja.
+
+Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a lista:
+`engine/harc/manover-dobas-calc.ts → kézbenLévőTárgyak / kézbenLévőExtrák`; a numerikus alkalmazás:
 `engine/extrak-effekt.ts`, `engine/effekt.ts`.
 
 ---

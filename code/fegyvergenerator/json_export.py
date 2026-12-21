@@ -79,22 +79,47 @@ def fegyver_ar(fv, idea_default):
     return round(ar_alap(fv) * anyag_szorzó * _AR_IDEA.get(idea_default, 1), 1)
 
 
-def _extra_id_lista(fv):
-    """Az extra id-k listája: saját (fegyverek.yaml → extrak) + ÖRÖKÖLT (fegyverhossz-kategória,
-    szálfegyver_nyélanyag, hajlékony, láncos) - ugyanaz a leszármaztatás, mint a fegyverlista.py-ban,
-    csak itt a nyers id-kat adjuk vissza (nem a megjelenítendő nevet)."""
-    ids = []
-    ids += list(fv.get("_saját_extrak", []))
+def _feltetel_teljesul(fv, c):
+    """Egy származtatási feltétel-elem (konstansok.yaml → extra_származtatás, ÉS-kapcsolat) a fegyver paramétereire."""
+    akt = [a.split("-") for a in fv.get("aktorok", [])]
+    elso = set(akt[0]) if akt else set()
+    kulcsok = {
+        "hossz_min": lambda v: fv["hossz"] >= v,
+        "hossz": lambda v: fv["hossz"] == v,
+        "nyél": lambda v: fv.get("szálfegyver_nyélanyag") == v,
+        "első_aktor": lambda v: set(v) <= elso,
+        "első_aktor_nem": lambda v: not (set(v) & elso),
+        "van_aktor": lambda v: any(set(v) <= set(a) for a in akt),
+        "egykezes": lambda v: (bal.forgatas(fv) == "egykezes") == v,
+        "pengés": lambda v: bool(fv.get("pengés")) == v,
+        "súly": lambda v: fv.get("súly", "átlagos") in v,
+    }
+    return all(kulcsok[k](v) for k, v in c.items())   # ismeretlen kulcs → KeyError (elgépelés ne maradjon csendben)
+
+
+def _parameter_extrak(fv):
+    """PARAMÉTERBŐL SZÁRMAZTATOTT extrák (md/068_10 "Paraméterből származó extrák"): a fegyver felépítése hozza,
+    nem kell külön kiosztani. A szabály-tábla: konstansok.yaml → `extra_származtatás`."""
+    return [r["extra"] for r in bal.EXTRA_SZARMAZTATAS if any(_feltetel_teljesul(fv, c) for c in r["vagy"])]
+
+
+def extra_id_lista(r):
+    """Egy `fegyverek.yaml` rekord extra id-listája: saját (`extrak`) + ÖRÖKÖLT (fegyverhossz-kategória,
+    szálfegyver_nyélanyag, hajlékony, láncos) + PARAMÉTERBŐL SZÁRMAZTATOTT; az `extrak_kivétel` id-k kimaradnak
+    (pl. Rapír: nincs Precíz támadás pontosabb). Sorrend-tartó, duplikáció nélkül. A md_fegyvertablak_sync is ezt hívja."""
+    fv = r["fegyver"]
+    ids = list(r.get("extrak", []))
     ids += list(bal.FEGYVERHOSSZ[fv["hossz"]].get("extrak", []))
     ids += list(bal.SZALFEGYVER_NYELANYAG[fv.get("szálfegyver_nyélanyag", "sima")].get("extrak", []))
     ids += list(bal.HAJLEKONY[fv.get("hajlékony", 0)].get("extrak", []))
     ids += list(bal.LANCOS[fv.get("láncos", 0)].get("extrak", []))
-    return ids
+    ids += _parameter_extrak(fv)
+    kivétel = set(r.get("extrak_kivétel", []))
+    return [e for e in dict.fromkeys(ids) if e not in kivétel]
 
 
 def _fegyver_json(r):
     fv = dict(r["fegyver"])
-    fv["_saját_extrak"] = r.get("extrak", [])
     f = F(név=r["név"], **r["fegyver"])
 
     módok = []
@@ -117,7 +142,7 @@ def _fegyver_json(r):
     # ha a karakter Ereje nem éri el).
     erő_követelmény = f.modok(ero=0)[0]["erő_követelmény"] if módok else 0
 
-    extra_ids = _extra_id_lista(fv)
+    extra_ids = extra_id_lista(r)
     akadály = fv.get("akadály", 0)
     súly = fv.get("súly", "átlagos")
 

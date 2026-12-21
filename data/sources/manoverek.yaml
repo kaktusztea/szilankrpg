@@ -144,9 +144,9 @@ manőverek:
     - kategória: "Saját fegyver alkalmassága"
       mód: "single"
       sorok:
-        - { érték: 2, leírás: "Nagyobb / alkalmasabb törésre" }
-        - { érték: -2, leírás: "Kisebb / alkalmatlanabb törésre" }
-        - { érték: 99, leírás: "Nem alkalmas fegyvertörésre (KM)" }
+        - { extra_ref: "fegyvertoresre_alkalmas" }
+        - { extra_ref: "fegyvertoresre_kevesbe_alkalmas" }
+        - { extra_ref: "fegyvertoresre_alkalmatlan" }
     - kategória: "Fegyver"
       mód_oldal: "passzív"
       mód: "single"
@@ -291,7 +291,7 @@ manőverek:
     - kategória: "Fegyver"
       mód: "single"
       sorok:
-        - { extra_ref: "manover_labkirantas_konnyebb_kampos_veggel" }
+        - { extra_ref: "manover_labkirantas_konnyebb" }
 - név: "Lánccsapda"
   típus: "általános"
   nehézség: 9
@@ -347,9 +347,9 @@ manőverek:
     - kategória: "Saját fegyver alkalmassága"
       mód: "single"
       sorok:
-        - { érték: 2, leírás: "Kimondottan alkalmas lefegyverzésre" }
-        - { érték: -2, leírás: "Nem kimondottan alkalmas" }
-        - { érték: 99, leírás: "Nem alkalmas lefegyverzésre (KM)" }
+        - { extra_ref: "lefegyverzesre_alkalmas" }
+        - { extra_ref: "lefegyverzesre_kevesbe_alkalmas" }
+        - { extra_ref: "lefegyverzesre_alkalmatlan" }
     - kategória: "Ellenfél fegyvere"
       mód: "single"
       sorok:
@@ -404,7 +404,7 @@ manőverek:
     - { típus: "seb", kire: "cél", érték: 1, seb_típus: "V" }
   követelmények:
     - { erősség: "normál", típus: "fortély", név: "mesterfegyver", érték: 2 }
-    - { erősség: "erős", típus: "egyéb", leírás: "Legfeljebb 2 fegyverhossz-kategória hosszú hegyes szúrófegyver" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Legfeljebb 3 fegyverhossz-kategória hosszú hegyes szúrófegyver" }
   helyzetfüggő_módosítók:
     - kategória: "Jel bonyolultsága"
       mód: "single"
@@ -537,7 +537,7 @@ manőverek:
   gépi_hatás:
     - { típus: "sebzés", kire: "cél", sfé: false, érték: 5 }
   követelmények:
-    - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás 6.szint" }
+    - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás VAGY Lándzsavívás 6.szint" }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély" }
     - { erősség: "erős", típus: "egyéb", leírás: "Célpont páncél lefedettség 100% alatti (kivéve Precíz támadás - rések között extrás fegyver)" }
     - erősség: "erős"
@@ -584,6 +584,11 @@ manőverek:
     - { típus: "helyzet_be", kire: "alkalmazó", érték: "Hátulról támadás" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["orvtámadás"] }
+  helyzetfüggő_módosítók:
+    - kategória: "Fegyver"
+      mód: "single"
+      sorok:
+        - { extra_ref: "manover_ravetodes_hatulrol_alkalmas" }
 - név: "Rávetődés hátulról - egyszerűen"
   típus: "általános"
   nehézség: 6
@@ -657,6 +662,10 @@ manőverek:
         - { érték: -1, leírás: "Kissé nagyobb (KM)" }
         - { érték: -2, leírás: "Nagyobb (KM)" }
         - { érték: -4, leírás: "Jelentősen nagyobb (KM)" }
+    - kategória: "Fegyver"
+      mód: "single"
+      sorok:
+        - { extra_ref: "manover_tereles_alkalmas" }
 - név: "Véreztetés (1)"
   típus: "általános"
   nehézség: 10
@@ -1048,6 +1057,11 @@ manőverek:
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["lovas_harc", "léglovas_harc"], nincs: true, leírás: "Gyalogos ellenfél végzi (nem a lovas)" }
     - { erősség: "erős", típus: "egyéb", leírás: "Közvetlen harcérintkezés" }
+  helyzetfüggő_módosítók:
+    - kategória: "Fegyver"
+      mód: "single"
+      sorok:
+        - { extra_ref: "manover_lohatrol_lerantas_alkalmas" }
 - név: "Lovas áttörés"
   típus: "lovas"
   nehézség: 4
@@ -1071,11 +1085,11 @@ manőverek:
   hatás:
     aktív:
       - "Feltétel: GYALOGOS végzi lovas ellen."
-      - "Feltétel: szúró szálfegyver + Fegyverelőny szükséges."
+      - "Feltétel: szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges."
       - "Sebző dobás a lovasra, aki elveszíti támadását."
     passzív:
       - "Feltétel: gyalogos ellenfeled végzi ellened (lovas vagy)."
-      - "Feltétel: szúró szálfegyver + Fegyverelőny szükséges (nála)."
+      - "Feltétel: szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges (nála)."
       - "Sebző dobást kapsz, és elveszíted a támadásodat."
   id: "lovas_megakasztása"
   fázis_cselekvő:
@@ -1087,7 +1101,7 @@ manőverek:
       M: "A védekező gyalogos ellenfeled Megakasztást ad le rád (rohamozó lovas), mielőtt lecsapnál. Találat esetén eltalált."
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["lovas_harc", "léglovas_harc"], nincs: true, leírás: "Védekező gyalogos végzi (nem a lovas)" }
-    - { erősség: "erős", típus: "egyéb", leírás: "Szúró szálfegyver használata" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Szúró szálfegyver VAGY romboló fegyver használata" }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyverelőny"], leírás: "Fegyverelőny a lovashoz képest" }
   helyzetfüggő_módosítók:
     - kategória: "Fegyver"

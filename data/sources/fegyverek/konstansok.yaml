@@ -152,3 +152,83 @@ sebzéstípus_hátrány:
 # balansz-teszt konstansok
 k20_atlag: 10.5     # k20 átlagdobás
 ep_per_kat: 9.0     # ~ÉP/4 tipikus kalandozónál (sebesülés-kategória)
+
+# ── Paraméterből SZÁRMAZTATOTT extrák (md/068_10 "Paraméterből származó extrák"; olvassa: json_export.py) ──
+# Egy extra jár, ha a `vagy` lista BÁRMELY eleme teljesül; egy elem feltételei ÉS-kapcsolatúak. Egyirányú szabály:
+# az extra a paraméterektől függetlenül egyedileg is kioszható (fegyverek.yaml `extrak`), kivétel: `extrak_kivétel`.
+# Feltétel-kulcsok:
+#   hossz_min / hossz  : fegyverhossz-kategória (legalább / pontosan)
+#   nyél               : szálfegyver_nyélanyag
+#   első_aktor         : az ELSŐDLEGES aktor (az `aktorok` 1. eleme) nevének tokenjei (kötőjellel bontva) MIND szerepelnek
+#   első_aktor_nem     : az elsődleges aktor tokenjei között EGY sem szerepel
+#   van_aktor          : BÁRMELY aktor tokenjei között MIND szerepelnek
+#   egykezes / pengés  : bool (a hossz-kategória forgatása egykezes / a fegyvernek van éle)
+#   súly               : a súly paraméter a listának egyike
+extra_származtatás:
+  - extra: manover_tavoltartas_alkalmas
+    vagy:
+      - {hossz_min: 9}
+      - {hossz: 7, nyél: fanyelű}
+  - extra: manover_lovas_megakasztasa
+    vagy:
+      - {hossz_min: 9, van_aktor: [lándzsahegy]}
+  - extra: pikas_kozrefogasa
+    vagy:
+      - {hossz: 12}
+  - extra: manover_csonkolas_alkalmas
+    vagy:
+      - {első_aktor: [vágóél, nagy]}
+  - extra: manover_preciz_tamadas_pontosabb
+    vagy:
+      - {első_aktor: [pengehegy], első_aktor_nem: [rejtett], egykezes: true}
+  - extra: manover_mesterjel_alkalmas
+    vagy:
+      - {első_aktor: [pengehegy, kard], egykezes: true}
+  - extra: lohatrol_hatekony
+    vagy:
+      - {első_aktor: [vágóél, íves, átlagos], pengés: true, egykezes: true}
+  - extra: manover_labkirantas_konnyebb
+    vagy:
+      - {van_aktor: [kampós]}
+  - extra: manover_attores_alkalmas
+    vagy:
+      - {súly: [súlyos]}
+  - extra: pajzsrongáló
+    vagy:
+      - {súly: [súlyos]}
+      - {súly: [nehéz, súlyos], első_aktor: [vágóél, nagy]}
+      - {súly: [nehéz, súlyos], első_aktor: [vágóél, íves]}
+
+# ── Harcszimulátor (code/fegyvergenerator/harcszimulator.py) konstansai ──
+harcszimulátor:
+  # Belharcos fegyver: a Belharci helyzet `belharc_fegyver` tiltását a fegyver ezen extrája oldja fel.
+  belharcos_extra: belharcos_fegyver
+  # a mátrix-összevetés fix ellenfele
+  referencia_fegyver: "Kard, hosszú"
+  kategória_harcmodor: {közelharci: Közelharc, kardvívó: Kardvívás, romboló: Rombolás, lándzsavívó: Lándzsavívás, ostorharc: Ostorharc}
+  # Taktika-szabályok, amik a szabálykönyvben SZÖVEGES infók (nem strukturált taktikak.yaml mezők), ezért itt id-lista (§13.5).
+  taktika:
+    csak_első_csere: [roham, öngyilkos_roham]          # első csere után lejár, VÉ csökk ×2
+    sebz_TÉ_büntetés_kikapcsol: [öngyilkos_roham]
+    nem_támad: [teljes_védekezés, fárasztás]
+    SP_nulla: [érintő]
+    min_támadás: {1_támadás: 2}
+
+# ── Taktikai AI (code/fegyvergenerator/taktikai_ai.py) konstansai ──
+taktikai_ai:
+  # Heurisztika (nem szabály): ennyi fegyverhossz-kategóriával hosszabb fegyver ellen éri meg belharcba kerülni (2026-12-03).
+  belharc_kezdeményezés_különbség: 3
+  # Bekötött manőverek (a nehézség a manoverek.json-ból jön): `helyzet` = a sikeres Ellenpróba után beállított Harcos.helyzet
+  # (null = kilép a helyzetből), `irány` = kire hat: cél / én / mindkettő. Kihagyott manőverek: l. a taktikai_ai.py modul-fejét.
+  manőverek:
+    belharcba_kerülés:                {helyzet: belharci_helyzet, irány: mindkettő}
+    belharcból_kibontakozás:          {helyzet: null, irány: én}
+    mögékerülés:                      {helyzet: hátulról, irány: én}
+    földrevitel:                      {helyzet: földön_fekve, irány: cél}
+    gáncsolás:                        {helyzet: földön_fekve, irány: cél}
+    átdobás:                          {helyzet: földön_fekve, irány: cél}
+    pajzzsal_felöklelés:              {helyzet: földön_fekve, irány: cél}
+    lábkirántás_szálfegyverrel:       {helyzet: földön_fekve, irány: cél}
+    felállás_földről:                 {helyzet: null, irány: én}
+    rávetődés_hátulról_észrevétlenül: {helyzet: belharci_helyzet, irány: mindkettő}   # + folyamatos hátulról bónusz (l. adapter docstring)
+    rávetődés_hátulról_egyszerűen:    {helyzet: belharci_helyzet, irány: mindkettő}

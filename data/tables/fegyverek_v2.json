@@ -1,5 +1,91 @@
 [
   {
+    "név": "Béltépő",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 1,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "pocsek_vedekezo_pancelos_ellen",
+        "név": "Pocsék védekező (páncélos ellen)"
+      },
+      {
+        "id": "beakadas_kockazat",
+        "név": "Beakad (40%)"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vágóél-íves-rövid",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Bot, rövid",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 2,
+    "akadály": 0,
+    "súly": "könnyű",
+    "övön_hordható": true,
+    "ár": 0.1,
+    "ár_alap": 0.5,
+    "alapanyag": "fa",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
+        "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "botvég",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 4,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      }
+    ]
+  },
+  {
     "név": "Dzsambia",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -16,54 +102,14 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vágóél-íves-rövid",
-        "jelleg": "vágó-íves",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 2,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
       },
       {
-        "aktor": "pengehegy-apró",
-        "jelleg": "szúró",
-        "sebzéstípus": "másodlagos",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 2,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Kés",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "könnyű",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
       {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
       }
     ],
     "módok": [
@@ -71,9 +117,9 @@
         "aktor": "vágóél-íves-rövid",
         "jelleg": "vágó-íves",
         "sebzéstípus": "elsődleges",
-        "TÉ": 1,
-        "VÉ": 1,
-        "SP": 1,
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 2,
         "Átütés": 0,
         "Sebesség": 5,
         "Forgatás": "egykezes",
@@ -84,9 +130,9 @@
         "aktor": "pengehegy-apró",
         "jelleg": "szúró",
         "sebzéstípus": "másodlagos",
-        "TÉ": 1,
-        "VÉ": 1,
-        "SP": 1,
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 2,
         "Átütés": 0,
         "Sebesség": 5,
         "Forgatás": "egykezes",
@@ -120,6 +166,14 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
       }
     ],
     "módok": [
@@ -134,6 +188,58 @@
         "Sebesség": 5,
         "Forgatás": "egykezes",
         "Erőlimit": 1,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Kés",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "könnyű",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vágóél-íves-rövid",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 1,
+        "VÉ": 1,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      },
+      {
+        "aktor": "pengehegy-apró",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 1,
+        "VÉ": 1,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
         "FP": false
       }
     ]
@@ -174,53 +280,6 @@
     ]
   },
   {
-    "név": "Béltépő",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 1,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "panceltalant_jobban_sebez",
-        "név": "Páncéltalant jobban sebez"
-      },
-      {
-        "id": "pocsek_vedekezo_pancelos_ellen",
-        "név": "Pocsék védekező (páncélos ellen)"
-      },
-      {
-        "id": "beakadas_kockazat",
-        "név": "Beakad (~50%)"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vágóél-íves-rövid",
-        "jelleg": "vágó-íves",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ]
-  },
-  {
     "név": "Levéltőr",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -237,6 +296,14 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -264,128 +331,6 @@
         "Sebesség": 6,
         "Forgatás": "egykezes",
         "Erőlimit": 2,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Pugoss",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 2,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "kulonleges_felkeszites",
-        "név": "Különleges felkészítés"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "pengehegy-tőr",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 3,
-        "VÉ": 3,
-        "SP": 4,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 3,
-        "FP": false
-      },
-      {
-        "aktor": "vágóél-egyenes-rövid",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "másodlagos",
-        "TÉ": 4,
-        "VÉ": 4,
-        "SP": 3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 3,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Puszta kéz",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.0,
-    "ár_alap": 0.0,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "puszta_kez_belharcban",
-        "név": "Puszta kéz belharcban"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "ököl",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": -3,
-        "VÉ": -3,
-        "SP": -5,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 99,
-        "FP": true
-      }
-    ]
-  },
-  {
-    "név": "Vasököl / páncélkesztyű",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.0,
-    "ár_alap": 0.0,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vasököl",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": -1,
-        "VÉ": -2,
-        "SP": 0,
-        "Átütés": 0,
-        "Sebesség": 5,
-        "Forgatás": "egykezes",
-        "Erőlimit": 5,
         "FP": false
       }
     ]
@@ -421,102 +366,6 @@
         "Sebesség": 5,
         "Forgatás": "egykezes",
         "Erőlimit": 5,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Ramiera",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 2,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "kulonleges_felkeszites",
-        "név": "Különleges felkészítés"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "pengehegy-tőr",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 3,
-        "VÉ": 3,
-        "SP": 4,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 3,
-        "FP": false
-      },
-      {
-        "aktor": "vágóél-egyenes-rövid",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "másodlagos",
-        "TÉ": 4,
-        "VÉ": 4,
-        "SP": 3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 3,
-        "FP": false
-      }
-    ]
-  },
-  {
-    "név": "Tőr",
-    "kategória": "közelharci",
-    "megjegyzés": "",
-    "fegyverhossz": 1,
-    "akadály": 0,
-    "súly": "átlagos",
-    "övön_hordható": true,
-    "ár": 0.5,
-    "ár_alap": 0.5,
-    "alapanyag": "acél",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "vágóél-egyenes-rövid",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 3,
-        "VÉ": 3,
-        "SP": 2,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 99,
-        "FP": false
-      },
-      {
-        "aktor": "pengehegy-tőr",
-        "jelleg": "szúró",
-        "sebzéstípus": "másodlagos",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -570,9 +419,61 @@
     ]
   },
   {
-    "név": "Tőr, ököl",
+    "név": "Pugoss",
     "kategória": "közelharci",
-    "megjegyzés": "Tenyérbe rejtett ököltőr.",
+    "megjegyzés": "",
+    "fegyverhossz": 2,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "kulonleges_felkeszites",
+        "név": "Különleges felkészítés"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "pengehegy-tőr",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 4,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 3,
+        "FP": false
+      },
+      {
+        "aktor": "vágóél-egyenes-rövid",
+        "jelleg": "vágó-egyenes",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 4,
+        "VÉ": 4,
+        "SP": 3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 3,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Puszta kéz",
+    "kategória": "közelharci",
+    "megjegyzés": "",
     "fegyverhossz": 0,
     "akadály": 0,
     "súly": "átlagos",
@@ -586,20 +487,136 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "puszta_kez_belharcban",
+        "név": "Puszta kéz belharcban"
+      },
+      {
+        "id": "fegyvertoresre_alkalmatlan",
+        "név": "Fegyvertörésre alkalmatlan"
       }
     ],
     "módok": [
       {
-        "aktor": "pengehegy-rejtett",
-        "jelleg": "szúró",
+        "aktor": "ököl",
+        "jelleg": "zúzó",
         "sebzéstípus": "elsődleges",
-        "TÉ": 0,
+        "TÉ": -3,
         "VÉ": -3,
-        "SP": 0,
+        "SP": -5,
         "Átütés": 0,
         "Sebesség": 5,
         "Forgatás": "egykezes",
-        "Erőlimit": 2,
+        "Erőlimit": 99,
+        "FP": true
+      }
+    ]
+  },
+  {
+    "név": "Ramiera",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 2,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "kulonleges_felkeszites",
+        "név": "Különleges felkészítés"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "pengehegy-tőr",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 4,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 3,
+        "FP": false
+      },
+      {
+        "aktor": "vágóél-egyenes-rövid",
+        "jelleg": "vágó-egyenes",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 4,
+        "VÉ": 4,
+        "SP": 3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 3,
+        "FP": false
+      }
+    ]
+  },
+  {
+    "név": "Tőr",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 1,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.5,
+    "ár_alap": 0.5,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "pancelszuro_belharcban",
+        "név": "Páncélszúró belharcban"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vágóél-egyenes-rövid",
+        "jelleg": "vágó-egyenes",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 2,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "pengehegy-tőr",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -653,6 +670,45 @@
     ]
   },
   {
+    "név": "Tőr, ököl",
+    "kategória": "közelharci",
+    "megjegyzés": "Tenyérbe rejtett ököltőr.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.0,
+    "ár_alap": 0.0,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "pancelszuro_belharcban",
+        "név": "Páncélszúró belharcban"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "pengehegy-rejtett",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": -3,
+        "SP": 0,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      }
+    ]
+  },
+  {
     "név": "Tőr, páncélszúró",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -680,7 +736,11 @@
       },
       {
         "id": "beakadas_kockazat",
-        "név": "Beakad (~50%)"
+        "név": "Beakad (40%)"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -716,6 +776,10 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -748,6 +812,41 @@
     ]
   },
   {
+    "név": "Vasököl / páncélkesztyű",
+    "kategória": "közelharci",
+    "megjegyzés": "",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "súly": "átlagos",
+    "övön_hordható": true,
+    "ár": 0.0,
+    "ár_alap": 0.0,
+    "alapanyag": "acél",
+    "idea_default": 0,
+    "erő_követelmény": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "vasököl",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": -1,
+        "VÉ": -2,
+        "SP": 0,
+        "Átütés": 0,
+        "Sebesség": 5,
+        "Forgatás": "egykezes",
+        "Erőlimit": 5,
+        "FP": false
+      }
+    ]
+  },
+  {
     "név": "Kard, dzsenn szablya",
     "kategória": "kardvívó",
     "megjegyzés": "",
@@ -760,7 +859,20 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -846,7 +958,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 2,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -876,7 +997,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
+      },
+      {
+        "id": "manover_mesterjel_alkalmas",
+        "név": "Manőver Mesterjel alkalmas"
+      }
+    ],
     "módok": [
       {
         "aktor": "pengehegy-kard",
@@ -919,7 +1049,12 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-egyenes-átlagos",
@@ -962,7 +1097,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-rövid",
@@ -997,7 +1141,7 @@
     "kategória": "kardvívó",
     "megjegyzés": "",
     "fegyverhossz": 7,
-    "akadály": 2,
+    "akadály": 1,
     "súly": "nehéz",
     "övön_hordható": false,
     "ár": 2,
@@ -1007,12 +1151,28 @@
     "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -1100,7 +1260,20 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -1112,7 +1285,7 @@
         "Átütés": 0,
         "Sebesség": 8,
         "Forgatás": "egykezes",
-        "Erőlimit": 1,
+        "Erőlimit": 3,
         "FP": false
       },
       {
@@ -1125,7 +1298,7 @@
         "Átütés": 1,
         "Sebesség": 7,
         "Forgatás": "egykezes",
-        "Erőlimit": 1,
+        "Erőlimit": 3,
         "FP": false
       }
     ]
@@ -1143,7 +1316,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 2,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-egyenes-átlagos",
@@ -1187,6 +1369,10 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      },
       {
         "id": "beszorithato_enyhen",
         "név": "Beszorítható (enyhén)"
@@ -1262,6 +1448,14 @@
     "erő_követelmény": 2,
     "extrák": [
       {
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      },
+      {
         "id": "beszorithato_enyhen",
         "név": "Beszorítható (enyhén)"
       }
@@ -1334,7 +1528,12 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-egyenes-átlagos",
@@ -1377,7 +1576,28 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "zuzo_ellen_rosszabb",
+        "név": "Zúzó fegyver ellen rosszabb"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_mesterjel_alkalmas",
+        "név": "Manőver Mesterjel alkalmas"
+      }
+    ],
     "módok": [
       {
         "aktor": "pengehegy-kard",
@@ -1393,12 +1613,12 @@
         "FP": false
       },
       {
-        "aktor": "vágóél-egyenes-átlagos",
+        "aktor": "vágóél-egyenes-rövid",
         "jelleg": "vágó-egyenes",
         "sebzéstípus": "másodlagos",
-        "TÉ": 6,
-        "VÉ": 6,
-        "SP": 5,
+        "TÉ": 5,
+        "VÉ": 5,
+        "SP": 4,
         "Átütés": 0,
         "Sebesség": 7,
         "Forgatás": "egykezes",
@@ -1420,7 +1640,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-egyenes-rövid",
@@ -1547,12 +1776,16 @@
         "név": "Különleges felkészítés"
       },
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
-      },
-      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -1601,6 +1834,10 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
+      },
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
       }
     ],
     "módok": [
@@ -1645,7 +1882,20 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
+        "id": "lohatrol_hatekony",
+        "név": "Lóhátról hatékony"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-átlagos",
@@ -1657,7 +1907,7 @@
         "Átütés": 0,
         "Sebesség": 8,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 3,
         "FP": false
       },
       {
@@ -1670,7 +1920,7 @@
         "Átütés": 1,
         "Sebesség": 7,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 3,
         "FP": false
       }
     ]
@@ -1692,10 +1942,6 @@
       {
         "id": "kulonleges_felkeszites",
         "név": "Különleges felkészítés"
-      },
-      {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
       },
       {
         "id": "beszorithato_enyhen",
@@ -1783,7 +2029,16 @@
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 0,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      }
+    ],
     "módok": [
       {
         "aktor": "vágóél-íves-rövid",
@@ -1828,16 +2083,24 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "manover_preciz_tamadas_pontosabb",
-        "név": "Manőver Precíz támadás pontosabb"
-      },
-      {
         "id": "manover_lefegyverezes_ellene_konnyebb",
         "név": "Manőver Lefegyverezés ellene könnyebb"
       },
       {
         "id": "zuzo_ellen_rosszabb",
         "név": "Zúzó fegyver ellen rosszabb"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      },
+      {
+        "id": "manover_preciz_tamadas_pontosabb",
+        "név": "Manőver Precíz támadás pontosabb"
       },
       {
         "id": "manover_mesterjel_alkalmas",
@@ -1888,6 +2151,10 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
       }
@@ -1923,8 +2190,12 @@
     "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "manover_labkirantas_konnyebb",
+        "név": "Manőver Lábkirántás könnyebb"
+      },
+      {
+        "id": "manover_lohatrol_lerantas_alkalmas",
+        "név": "Manőver Lóhátról lerántás alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
@@ -1933,6 +2204,22 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -1992,12 +2279,28 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_labkirantas_konnyebb",
+        "név": "Manőver Lábkirántás könnyebb"
+      },
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       }
     ],
     "módok": [
@@ -2031,12 +2334,24 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2070,12 +2385,28 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_preciz_tamadas_resek_kozott",
+        "név": "Manőver Precíz támadás - rések között"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2109,12 +2440,28 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2148,16 +2495,12 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "pikas_kozrefogasa",
-        "név": "Pikás közrefogása"
+        "id": "lefegyverzesre_alkalmatlan",
+        "név": "Lefegyverzésre alkalmatlan"
       },
       {
-        "id": "manover_lovas_megakasztasa",
-        "név": "Manőver Lovas megakasztása"
-      },
-      {
-        "id": "manover_tavoltartas_alkalmas",
-        "név": "Manőver Távoltartás alkalmas"
+        "id": "manover_tereles_alkalmas",
+        "név": "Manőver Terelés alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
@@ -2166,6 +2509,18 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
+      },
+      {
+        "id": "pikas_kozrefogasa",
+        "név": "Pikás közrefogása"
       }
     ],
     "módok": [
@@ -2199,16 +2554,12 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "pikas_kozrefogasa",
-        "név": "Pikás közrefogása"
+        "id": "lefegyverzesre_alkalmatlan",
+        "név": "Lefegyverzésre alkalmatlan"
       },
       {
-        "id": "manover_lovas_megakasztasa",
-        "név": "Manőver Lovas megakasztása"
-      },
-      {
-        "id": "manover_tavoltartas_alkalmas",
-        "név": "Manőver Távoltartás alkalmas"
+        "id": "manover_tereles_alkalmas",
+        "név": "Manőver Terelés alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
@@ -2217,6 +2568,18 @@
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
+      },
+      {
+        "id": "pikas_kozrefogasa",
+        "név": "Pikás közrefogása"
       }
     ],
     "módok": [
@@ -2239,7 +2602,7 @@
     "név": "Szigony, egykezes",
     "kategória": "lándzsavívó",
     "megjegyzés": "",
-    "fegyverhossz": 5,
+    "fegyverhossz": 3,
     "akadály": 0,
     "súly": "átlagos",
     "övön_hordható": false,
@@ -2250,8 +2613,12 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "beszorithato_enyhen",
-        "név": "Beszorítható (enyhén)"
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "beakadas_kockazat",
+        "név": "Beakad (40%)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
@@ -2263,26 +2630,13 @@
         "aktor": "lándzsahegy-tőrhossz",
         "jelleg": "szúró",
         "sebzéstípus": "elsődleges",
-        "TÉ": 5,
-        "VÉ": 5,
-        "SP": 8,
-        "Átütés": 0,
-        "Sebesség": 7,
-        "Forgatás": "másfélkezes",
-        "Erőlimit": 3,
-        "FP": false
-      },
-      {
-        "aktor": "lándzsahegy-tőrhossz",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
         "TÉ": 3,
         "VÉ": 3,
-        "SP": 8,
+        "SP": 7,
         "Átütés": 0,
         "Sebesség": 7,
-        "Forgatás": "másfélkezes · 1 kézzel",
-        "Erőlimit": 2,
+        "Forgatás": "egykezes",
+        "Erőlimit": 3,
         "FP": false
       }
     ]
@@ -2302,12 +2656,32 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_kevesbe_alkalmas",
+        "név": "Lefegyverzésre kevésbé alkalmas"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "beakadas_kockazat",
+        "név": "Beakad (40%)"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
         "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       }
     ],
     "módok": [
@@ -2340,6 +2714,14 @@
     "idea_default": 0,
     "erő_követelmény": 2,
     "extrák": [
+      {
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
+      },
       {
         "id": "pajzsrongáló",
         "név": "Pajzsrongáló"
@@ -2397,41 +2779,6 @@
     ]
   },
   {
-    "név": "Bot, rövid",
-    "kategória": "romboló",
-    "megjegyzés": "",
-    "fegyverhossz": 2,
-    "akadály": 0,
-    "súly": "könnyű",
-    "övön_hordható": true,
-    "ár": 0.1,
-    "ár_alap": 0.5,
-    "alapanyag": "fa",
-    "idea_default": 0,
-    "erő_követelmény": 0,
-    "extrák": [
-      {
-        "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
-        "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "botvég",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 2,
-        "VÉ": 2,
-        "SP": 1,
-        "Átütés": 0,
-        "Sebesség": 4,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ]
-  },
-  {
     "név": "Buzogány, egykezes",
     "kategória": "romboló",
     "megjegyzés": "",
@@ -2448,6 +2795,10 @@
       {
         "id": "pajzsrongáló",
         "név": "Pajzsrongáló"
+      },
+      {
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
       }
     ],
     "módok": [
@@ -2461,7 +2812,7 @@
         "Átütés": 0,
         "Sebesség": 8,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -2481,12 +2832,20 @@
     "erő_követelmény": 3,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
       },
       {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_attores_alkalmas",
+        "név": "Manőver Áttörés alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2511,17 +2870,17 @@
     "megjegyzés": "",
     "fegyverhossz": 3,
     "akadály": 0,
-    "súly": "átlagos",
+    "súly": "nehéz",
     "övön_hordható": false,
     "ár": 1,
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
+    "erő_követelmény": 2,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "onsebzes_kockazat_kozepes",
+        "név": "Önsebzés-kockázat: közepes"
       },
       {
         "id": "lancos_pajzs_ve_felezes",
@@ -2535,9 +2894,9 @@
         "sebzéstípus": "elsődleges",
         "TÉ": 3,
         "VÉ": 1,
-        "SP": 6,
+        "SP": 7,
         "Átütés": 0,
-        "Sebesség": 8,
+        "Sebesség": 9,
         "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": false
@@ -2594,8 +2953,8 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
       }
     ],
     "módok": [
@@ -2609,7 +2968,7 @@
         "Átütés": 2,
         "Sebesség": 6,
         "Forgatás": "egykezes",
-        "Erőlimit": 4,
+        "Erőlimit": 99,
         "FP": false
       }
     ]
@@ -2628,6 +2987,14 @@
     "idea_default": 0,
     "erő_követelmény": 2,
     "extrák": [
+      {
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
+      },
       {
         "id": "pajzsrongáló",
         "név": "Pajzsrongáló"
@@ -2653,23 +3020,39 @@
     "név": "Csatabárd, kétkezes",
     "kategória": "romboló",
     "megjegyzés": "",
-    "fegyverhossz": 5,
-    "akadály": 2,
+    "fegyverhossz": 7,
+    "akadály": 1,
     "súly": "súlyos",
     "övön_hordható": false,
-    "ár": 1,
-    "ár_alap": 1,
+    "ár": 2,
+    "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
     "erő_követelmény": 3,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
       },
       {
-        "id": "beszorithato_enyhen",
-        "név": "Beszorítható (enyhén)"
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
+      },
+      {
+        "id": "beszorithato_nagyon",
+        "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_csonkolas_alkalmas",
+        "név": "Manőver Csonkolás alkalmas"
+      },
+      {
+        "id": "manover_attores_alkalmas",
+        "név": "Manőver Áttörés alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2677,26 +3060,13 @@
         "aktor": "vágóél-íves-nagy",
         "jelleg": "vágó-íves",
         "sebzéstípus": "elsődleges",
-        "TÉ": 5,
-        "VÉ": 5,
-        "SP": 7,
+        "TÉ": 7,
+        "VÉ": 7,
+        "SP": 8,
         "Átütés": 2,
-        "Sebesség": 10,
-        "Forgatás": "másfélkezes",
+        "Sebesség": 11,
+        "Forgatás": "kétkezes",
         "Erőlimit": 99,
-        "FP": false
-      },
-      {
-        "aktor": "vágóél-íves-nagy",
-        "jelleg": "vágó-íves",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 3,
-        "VÉ": 3,
-        "SP": 7,
-        "Átütés": 0,
-        "Sebesség": 10,
-        "Forgatás": "másfélkezes · 1 kézzel",
-        "Erőlimit": 2,
         "FP": false
       }
     ]
@@ -2706,18 +3076,18 @@
     "kategória": "romboló",
     "megjegyzés": "",
     "fegyverhossz": 3,
-    "akadály": 1,
-    "súly": "átlagos",
+    "akadály": 0,
+    "súly": "nehéz",
     "övön_hordható": false,
     "ár": 1,
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
+    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "beakadas_kockazat",
-        "név": "Beakad (~50%)"
+        "név": "Beakad (40%)"
       },
       {
         "id": "pajzsrongáló",
@@ -2733,7 +3103,20 @@
         "VÉ": 3,
         "SP": 5,
         "Átütés": 4,
-        "Sebesség": 7,
+        "Sebesség": 8,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "buzogányfej-tompa",
+        "jelleg": "zúzó",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 3,
+        "VÉ": 1,
+        "SP": 6,
+        "Átütés": 0,
+        "Sebesség": 8,
         "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": false
@@ -2745,7 +3128,7 @@
     "kategória": "romboló",
     "megjegyzés": "",
     "fegyverhossz": 7,
-    "akadály": 2,
+    "akadály": 1,
     "súly": "súlyos",
     "övön_hordható": false,
     "ár": 2,
@@ -2755,12 +3138,24 @@
     "erő_követelmény": 3,
     "extrák": [
       {
-        "id": "pajzsrongáló",
-        "név": "Pajzsrongáló"
+        "id": "fegyvertoresre_alkalmas",
+        "név": "Fegyvertörésre alkalmas"
+      },
+      {
+        "id": "manover_lovas_megakasztasa",
+        "név": "Manőver Lovas megakasztása"
       },
       {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
+      },
+      {
+        "id": "manover_attores_alkalmas",
+        "név": "Manőver Áttörés alkalmas"
+      },
+      {
+        "id": "pajzsrongáló",
+        "név": "Pajzsrongáló"
       }
     ],
     "módok": [
@@ -2772,6 +3167,19 @@
         "VÉ": 5,
         "SP": 9,
         "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes",
+        "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-keskeny",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 7,
+        "VÉ": 7,
+        "SP": 7,
+        "Átütés": 4,
         "Sebesség": 10,
         "Forgatás": "kétkezes",
         "Erőlimit": 99,
@@ -2793,6 +3201,14 @@
     "idea_default": 0,
     "erő_követelmény": 0,
     "extrák": [
+      {
+        "id": "fegyvertoresre_alkalmatlan",
+        "név": "Fegyvertörésre alkalmatlan"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
       {
         "id": "pajzs_megkerulese",
         "név": "Pajzs megkerülése"
@@ -2833,6 +3249,18 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      },
+      {
+        "id": "fegyvertoresre_alkalmatlan",
+        "név": "Fegyvertörésre alkalmatlan"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
@@ -2843,6 +3271,10 @@
       {
         "id": "fegyvertores_immunis",
         "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       }
     ],
     "módok": [
@@ -2855,7 +3287,7 @@
         "SP": 5,
         "Átütés": 0,
         "Sebesség": 9,
-        "Forgatás": "kétkezes",
+        "Forgatás": "egykezes",
         "Erőlimit": 3,
         "FP": false
       }
@@ -2876,8 +3308,24 @@
     "erő_követelmény": 0,
     "extrák": [
       {
-        "id": "onsebzes_kockazat",
-        "név": "Önsebzés-kockázat"
+        "id": "onsebzes_kockazat_nagy",
+        "név": "Önsebzés-kockázat: nagy"
+      },
+      {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      },
+      {
+        "id": "fegyvertoresre_alkalmatlan",
+        "név": "Fegyvertörésre alkalmatlan"
+      },
+      {
+        "id": "panceltalant_jobban_sebez",
+        "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
       },
       {
         "id": "beszorithato_nagyon",
@@ -2890,6 +3338,10 @@
       {
         "id": "fegyvertores_immunis",
         "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "manover_tavoltartas_alkalmas",
+        "név": "Manőver Távoltartás alkalmas"
       }
     ],
     "módok": [
@@ -2902,7 +3354,7 @@
         "SP": 7,
         "Átütés": 0,
         "Sebesség": 11,
-        "Forgatás": "kétkezes",
+        "Forgatás": "egykezes",
         "Erőlimit": 99,
         "FP": false
       }
@@ -2920,6 +3372,14 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "sfe_duplazodik",
+        "név": "SFÉ dupla ellene"
+      },
+      {
+        "id": "manover_ravetodes_hatulrol_alkalmas",
+        "név": "Manőver Rávetődés hátulról alkalmas"
       }
     ],
     "módok": [
@@ -2951,7 +3411,16 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
+      }
+    ],
     "módok": [
       {
         "aktor": "kivétel",
@@ -2976,7 +3445,7 @@
   {
     "név": "Hárító: Alkarvédő",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -2985,6 +3454,14 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
       }
     ],
     "módok": [
@@ -3011,7 +3488,7 @@
   {
     "név": "Hárító: Tonfa",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -3020,6 +3497,14 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
       }
     ],
     "módok": [
@@ -3046,12 +3531,17 @@
   {
     "név": "Hárító: Köpeny",
     "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": [],
+    "extrák": [
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
+      }
+    ],
     "módok": [
       {
         "aktor": "kivétel",
@@ -3085,6 +3575,10 @@
       {
         "id": "kopjas_roham",
         "név": "Kopja lovas rohamban"
+      },
+      {
+        "id": "lefegyverzesre_alkalmatlan",
+        "név": "Lefegyverzésre alkalmatlan"
       }
     ],
     "módok": [
@@ -3120,6 +3614,10 @@
       {
         "id": "kopjas_roham",
         "név": "Kopja lovas rohamban"
+      },
+      {
+        "id": "lefegyverzesre_alkalmatlan",
+        "név": "Lefegyverzésre alkalmatlan"
       }
     ],
     "módok": [

@@ -39,14 +39,14 @@ Megpróbálsz áttörni az ellenfél sorain, lendületed és hátasod erejét ki
 
 Megveted lábad és szálfegyvered végét a földbe támasztod. A fegyver hegye a feléd [rohamozó lovas](067_03_lovas_harci_taktikak.md#lovas-roham--l%C3%A9glovas-roham) felé mutat.
 
-❗Nem a lovas, hanem a **védekező gyalogos**, szálfegyverrel végezheti!\
+❗Nem a lovas, hanem a **védekező gyalogos**, szálfegyverrel vagy romboló fegyverrel végezheti!\
 ❗Az alább leírtak a levegőből indított **Léglovas roham** akasztására is érvényesek.
 
 - Nehézség: `4`
 - Fázisok: `(M)egakasztás, (E)llenpróba`
 - 🟥 Erős követelmény:
   - A **védekező gyalogos** végezheti (nem a lovas)
-  - Szúró szálfegyver használata
+  - Szúró szálfegyver VAGY [romboló fegyver](068_05_rombolo_fegyverek.md) használata
   - [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) a lovashoz képest
 - Helyzetfüggő módosítók:
   - Fegyver:
@@ -68,6 +68,9 @@ Megpróbálod lerántani lovas ellenfeled a nyergéből.
 - 🟥 Erős követelmény:
   - **Gyalogos ellenfél** végezheti (nem a lovas)
   - Csak közvetlen harcérintkezés alatt végezhető
+- Helyzetfüggő módosítók:
+  - Fegyver:
+    - `+2`: [Manőver Lóhátról lerántás alkalmas](068_01_03_fegyver_extrak.md#manőver-lóhátról-lerántás-alkalmas) fegyver-extra
 - Hatás: Sikeres próbálkozás esetén a lovas a földre kerül.
 
 Megjegyzés: A `(M)egakasztás` lépés csak akkor történik a lovas részéről, ha a látóterében vagy.

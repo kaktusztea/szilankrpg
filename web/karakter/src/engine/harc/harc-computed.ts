@@ -133,6 +133,7 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
       aktorNév: aktívFegyverDef?.módok?.[0]?.aktor,
       forgatás: aktívFegyverDef?.módok?.[0]?.Forgatás,
       aktívManőver: session.aktív_manőver || undefined,
+      sentinelNemKísérelhető: data.konstansok.manőver?.sentinel_nem_kísérelhető,
     },
   };
 }

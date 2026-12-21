@@ -492,8 +492,15 @@ describe('sim Precíz támadás sebzése (md/066_05)', () => {
     // Other tables (e.g. global modifiers) add their own part: compare with the 50% row chosen by hand.
     const akt = (sz?: object) => (start(1, 'precíz_támadás_páncéltalan', sz).bejegyzés.eredmény as { szitMod: { aktív: number } }).szitMod.aktív;
     expect(akt() - akt({ aktív: { 'Célpont páncél lefedettsége': 0 } })).toBe(-2); // 50 + sisak 10 + végtag 1×10 = 70%
-    expect(start(4, 'precíz_támadás_pontra').világ.harc?.manőver?.szitMod.lehetetlen).toBe(true);
+    // Kard, lovag carries "Rések között" (half-swording): even 100% coverage can be attempted (the 0 row matches first).
+    expect(start(4, 'precíz_támadás_pontra').világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);
     expect(start(3, 'precíz_támadás_pontra').világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);
+    // Without the extra (the Tőr, weapon index 1) 100% coverage is impossible.
+    const tőrrel = (vt: number) => { const w = fedés(vt); return { ...w, harcosok: w.harcosok.map(h => (h.id === 'a'
+      ? { ...h, karakter: { ...h.karakter, session: { ...h.karakter.session, aktív_fegyver_index: 1 } } } : h)) }; };
+    const tőrStart = (vt: number) => végrehajt(tőrrel(vt), { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás_pontra', követelmény: 'mind' } as never, 0, data);
+    expect(tőrStart(4).világ.harc?.manőver?.szitMod.lehetetlen).toBe(true);
+    expect(tőrStart(3).világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);
   });
   it('páncéltalan: SFÉ nélkül, ÉP bónusz nélkül; az sfé már nem lépés-mező', () => {
     const r = végrehajt(indít(világ(['Orvtámadás']), 'precíz_támadás_páncéltalan'), { lépés: 'manőver_fázis', dobások: [10, 14] }, 1, data);

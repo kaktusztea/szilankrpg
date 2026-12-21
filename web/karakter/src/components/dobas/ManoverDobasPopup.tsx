@@ -42,8 +42,8 @@ interface Props {
   téHatások?: DobásHatás[];
   /** Own Manőver Ellenpróba E/H sources (every active source with `cél: manőver_ellenpróba`) - added to the Normál requirement-miss Hátrány, clamp [-2,+2]. */
   ellenpróbaHatások?: DobásHatás[];
-  /** Az aktív fegyver extrái + definíciói + kontextus a VÉ-csökkentés warninghoz. */
-  fegyverExtrák?: { id: string }[];
+  /** Az „Extrák" gomb listája: a kézben lévő tárgyak (sebző fegyver, bal kéz, pajzs) extrái, forrással + definíciók + kontextus. */
+  fegyverExtrák?: { id: string; forrás?: string }[];
   extraDefs?: Record<string, FegyverExtraDef>;
   extraKontextus?: ExtraKontextus;
   /** A sikertelen manőver (V dobás, ha volt) + a fix VÉ-csökkentésének a TÉ-chip history-ba vezetése
