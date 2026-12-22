@@ -110,6 +110,10 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "manover_lefegyverezes_ellene_konnyebb",
+        "név": "Manőver Lefegyverezés ellene könnyebb"
       }
     ],
     "módok": [
@@ -213,6 +217,10 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_lefegyverezes_ellene_konnyebb",
+        "név": "Manőver Lefegyverezés ellene könnyebb"
       }
     ],
     "módok": [
@@ -729,10 +737,6 @@
       {
         "id": "beakadas_kockazat",
         "név": "Beakad (40%)"
-      },
-      {
-        "id": "manover_preciz_tamadas_pontosabb",
-        "név": "Manőver Precíz támadás pontosabb"
       }
     ],
     "módok": [
@@ -951,6 +955,10 @@
     "idea_default": 0,
     "erő_követelmény": 2,
     "extrák": [
+      {
+        "id": "manover_lefegyverezes_ellene_konnyebb",
+        "név": "Manőver Lefegyverezés ellene könnyebb"
+      },
       {
         "id": "lohatrol_hatekony",
         "név": "Lóhátról hatékony"
@@ -1320,10 +1328,6 @@
       {
         "id": "lefegyverzesre_alkalmas",
         "név": "Lefegyverzésre alkalmas"
-      },
-      {
-        "id": "manover_preciz_tamadas_resek_kozott",
-        "név": "Manőver Precíz támadás - rések között"
       }
     ],
     "módok": [
@@ -1992,6 +1996,10 @@
     "erő_követelmény": 0,
     "extrák": [
       {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
       },
@@ -2216,10 +2224,6 @@
       {
         "id": "manover_lovas_megakasztasa",
         "név": "Manőver Lovas megakasztása"
-      },
-      {
-        "id": "manover_csonkolas_alkalmas",
-        "név": "Manőver Csonkolás alkalmas"
       },
       {
         "id": "pajzsrongáló",
@@ -2799,10 +2803,6 @@
       {
         "id": "pajzsrongáló",
         "név": "Pajzsrongáló"
-      },
-      {
-        "id": "fegyvertoresre_alkalmas",
-        "név": "Fegyvertörésre alkalmas"
       }
     ],
     "módok": [

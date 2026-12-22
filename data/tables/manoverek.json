@@ -143,18 +143,14 @@
       {
         "erősség": "normál",
         "típus": "képzettség",
-        "név": "harcmodor/kardvívás",
+        "név": "harcmodor",
         "érték": 6
       },
       {
         "erősség": "erős",
         "típus": "fegyver_sebzéstípus",
-        "érték": "V"
-      },
-      {
-        "erősség": "erős",
-        "típus": "fegyver_kategória",
-        "érték": "kardvívó"
+        "érték": "V",
+        "bármely_mód": true
       },
       {
         "erősség": "erős",
@@ -210,18 +206,14 @@
       {
         "erősség": "normál",
         "típus": "képzettség",
-        "név": "harcmodor/kardvívás",
+        "név": "harcmodor",
         "érték": 6
       },
       {
         "erősség": "erős",
         "típus": "fegyver_sebzéstípus",
-        "érték": "V"
-      },
-      {
-        "erősség": "erős",
-        "típus": "fegyver_kategória",
-        "érték": "kardvívó"
+        "érték": "V",
+        "bármely_mód": true
       },
       {
         "erősség": "erős",

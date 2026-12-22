@@ -151,6 +151,7 @@ describe('követelményCimke', () => {
   it('fegyver_sebzéstípus → "<Név>fegyver"', () => {
     expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'V' }, NEVEK)).toBe('Vágófegyver');
     expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'Z' }, NEVEK)).toBe('Zúzófegyver');
+    expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'V', bármely_mód: true }, NEVEK)).toBe('Vágó aktor');
   });
   it('képzettség / fortély → displayed name (not the id) + szint / fok', () => {
     expect(követelményCimke({ erősség: 'normál', típus: 'képzettség', név: 'harcmodor/kardvívás', érték: 6 }, NEVEK)).toBe('Kardvívás 6.szint');

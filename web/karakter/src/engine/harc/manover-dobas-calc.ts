@@ -574,7 +574,7 @@ export function követelményCimke(köv: ManoverKövetelmény, data: Pick<GameDa
     case 'fegyver_kategória': return `${köv.érték} harcmodor`;
     case 'fegyver_sebzéstípus': {
       const nevek: Record<string, string> = { V: 'Vágó', S: 'Szúró', Z: 'Zúzó' };
-      return `${nevek[String(köv.érték).toUpperCase()] ?? köv.érték}fegyver`;
+      return `${nevek[String(köv.érték).toUpperCase()] ?? köv.érték}${köv.bármely_mód ? ' aktor' : 'fegyver'}`;
     }
     default: { // képzettség / fortély
       const név = köv.típus === 'fortély' ? fortélyNév(köv.név ?? '', data) : képzettségNév(köv.név ?? '', data);
