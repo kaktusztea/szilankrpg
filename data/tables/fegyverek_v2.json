@@ -586,10 +586,6 @@
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
         "név": "Fegyvertörésre kevésbé alkalmas"
-      },
-      {
-        "id": "pancelszuro_belharcban",
-        "név": "Páncélszúró belharcban"
       }
     ],
     "módok": [
@@ -686,10 +682,6 @@
       {
         "id": "belharcos_fegyver",
         "név": "Belharcos fegyver"
-      },
-      {
-        "id": "pancelszuro_belharcban",
-        "név": "Páncélszúró belharcban"
       }
     ],
     "módok": [
@@ -1105,6 +1097,14 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
+      },
+      {
+        "id": "manover_lefegyverezes_ellene_konnyebb",
+        "név": "Manőver Lefegyverezés ellene könnyebb"
       }
     ],
     "módok": [
@@ -2037,6 +2037,10 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
+      },
+      {
+        "id": "fegyvertoresre_kevesbe_alkalmas",
+        "név": "Fegyvertörésre kevésbé alkalmas"
       }
     ],
     "módok": [

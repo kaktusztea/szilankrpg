@@ -11,6 +11,7 @@ SUM: 0   (munka-cél)
 Minden extrának előjeles `Táp` értéke van, attól függően, hogy pozitív, vagy negatív hatást hordoz.
 
 ```
+±1  minimális hatás
 ±2  kis hatás, vagy ritka / választott helyzet
 ±4  érdemi hatás
 ±6  nagy, a harcot eldöntő hatás
@@ -39,7 +40,7 @@ Hatás: "Belharci helyzet" harci helyzetben büntetés nélkül forgatható
 
 ```
 id: fegyvertores_immunis
-Táp:     +4
+Táp:     +1
 Állapot: passzív
 Hatás: Fegyvertörés manőver nem hat ellene
 ```
@@ -111,7 +112,7 @@ Kimondottan alkalmas lefegyverzésre (bekötő markolat, kosár, horog, lánc). 
 
 ```
 id: lohatrol_hatekony
-Táp:     +2
+Táp:     +1
 Állapot: aktív
 Feltétel: Lovas harc helyzet
 Hatás:    SP:+2
@@ -123,7 +124,7 @@ Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere: a ma
 
 ```
 id: manover_attores_alkalmas
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Feltétel: Manőverfókuszok: Kitörés fortély
 Hatás: Áttörés manőver Ellenpróba: +2
@@ -135,7 +136,7 @@ Könnyebb vele a harcolók vonalán áttörni. A bónusz csak a [Manőverfókusz
 
 ```
 id: manover_csonkolas_alkalmas
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Hatás: Csonkolás (kéz) és Csonkolás (láb) manőver Ellenpróba: +2
 ```
@@ -157,7 +158,7 @@ A fegyver alkalmas az ellenfél lábának kirántására (kampó, horog, seprés
 
 ```
 id: manover_lefegyverzes_ellene_nehezebb
-Táp:     +4
+Táp:     +1
 Állapot: passzív
 Hatás:   passzív fél (akié a fegyver)
          Lefegyverzés manőver Ellenpróba: +2
@@ -169,7 +170,7 @@ Az ilyen fegyvert nehezebben ütik ki a kezedből.
 
 ```
 id: manover_lohatrol_lerantas_alkalmas
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Hatás: Lóhátról lerántás manőver Ellenpróba: +2
 ```
@@ -180,7 +181,7 @@ A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására (pl. al
 
 ```
 id: manover_lovas_megakasztasa
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Hatás: Lovas megakasztása manőver Ellenpróba: +2
 ```
@@ -217,7 +218,7 @@ Precíziós szúróhegy. A bónusz csak a [Manőverfókuszok: Szike](fortelyok.h
 
 ```
 id: manover_preciz_tamadas_resek_kozott
-Táp:     +4
+Táp:     +2
 Állapot: aktív
 Feltétel: -
 Hatás: 100 % páncélfedésnél is használható
@@ -229,7 +230,7 @@ Kimondottan alkalmas a páncél résein beszúrásra, még ha az ellenfél telje
 
 ```
 id: manover_ravetodes_hatulrol_alkalmas
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Hatás: Rávetődés hátulról - észrevétlenül manőver Ellenpróba: +2
 ```
@@ -240,7 +241,7 @@ Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott: a h
 
 ```
 id: manover_tavoltartas_alkalmas
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Hatás: Távoltartás manőver Ellenpróba: +2
 ```
@@ -251,7 +252,7 @@ Kimondottan alkalmas az ellenfél távoltartására.
 
 ```
 id: manover_tereles_alkalmas
-Táp:     +2
+Táp:     +1
 Állapot: Aktív
 Hatás: Terelés manőver Ellenpróba: +2
 ```
@@ -331,7 +332,7 @@ Belharcban földön lévő ellenfélnél a rések közt szúr.
 
 ```
 id: panceltalant_jobban_sebez
-Táp:     +4
+Táp:     +2
 Állapot: aktív
 Feltétel: cél vérttelen
 Hatás:    SP:+3
@@ -449,7 +450,7 @@ Hosszú fegyver (hossz `7` és felette): beszorítva nem forgatható rendesen. A
 
 ```
 id: fegyvertoresre_alkalmatlan
-Táp:     -2
+Táp:     -1
 Állapot: aktív
 Hatás:   Fegyvertörés manőver nem kísérelhető meg
 ```
@@ -483,7 +484,7 @@ Hárítófegyver, ami csak legfeljebb 3 fegyverhossz-kategóriájú fegyver elle
 
 ```
 id: lefegyverzesre_alkalmatlan
-Táp:     -2
+Táp:     -1
 Állapot: aktív
 Hatás:   Lefegyverzés manőver nem kísérelhető meg
 ```
@@ -505,7 +506,7 @@ Nem kimondottan alkalmas lefegyverzésre.
 
 ```
 id: manover_fegyvertores_ellene_konnyebb_fanyel
-Táp:     -4
+Táp:     -1
 Állapot: passzív
 Feltétel: passzív fél; ellenfél fegyvere fém
 Hatás:    passzív fél (akié a fegyver)
@@ -519,7 +520,7 @@ Fegyvered nyele fából készült, az ellenfél az ilyet könnyebben eltöri.
 
 ```
 id: manover_lefegyverezes_ellene_konnyebb
-Táp:     -4
+Táp:     -1
 Állapot: passzív
 Feltétel: egykezes forgatás, passzív fél
 Hatás:    passzív fél (akié a fegyver)
@@ -574,7 +575,7 @@ Ha pikával harcolsz és közrefognak, a fegyver az egyik támadó ellen `TÉ/V�
 
 ```
 id: pocsek_vedekezo_pancelos_ellen
-Táp:     -6
+Táp:     -4
 Állapot: passzív
 Feltétel: cél páncélos
 Hatás:    VÉ:0

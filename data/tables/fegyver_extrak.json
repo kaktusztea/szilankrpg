@@ -98,7 +98,7 @@
     "csoport": "harci_helyzet",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 4,
+    "táp": 2,
     "leírás": "Vérttelen célon nagyobb sebet ejt. Példa: Meneth, Béltépő",
     "feltétel": [
       {
@@ -120,7 +120,7 @@
     "csoport": "harci_helyzet",
     "állapot": "passzív",
     "előjel": "negatív",
-    "táp": -6,
+    "táp": -4,
     "leírás": "Páncélos ellenfél ellen a hárítási hátrány kiütközik - VÉ:0. Páncéltalan ellen a kontakt-fenyegetés miatt a bázis VÉ marad.",
     "feltétel": [
       {
@@ -324,7 +324,7 @@
     "csoport": "harci_helyzet",
     "állapot": "passzív",
     "előjel": "pozitív",
-    "táp": 4,
+    "táp": 1,
     "leírás": "Hajlékony (nem merev) fegyver, a Fegyvertörés manőver nem fog rajta.",
     "hatás": [
       {
@@ -340,7 +340,7 @@
     "csoport": "tulajdonság",
     "állapot": "passzív",
     "előjel": "negatív",
-    "táp": -4,
+    "táp": -1,
     "leírás": "Fanyelű fegyver: Fegyvertörés manővernél a passzív fél (akié a fegyver) dobása -2 (az ő fegyverét könnyebb eltörni).",
     "feltétel": [
       {
@@ -568,7 +568,7 @@
     "csoport": "tulajdonság",
     "állapot": "passzív",
     "előjel": "negatív",
-    "táp": -4,
+    "táp": -1,
     "leírás": "Az ilyen fegyvert az ellenfél könnyebben kiüti kezedből. Lefegyverzés manővernél a passzív fél (akié a fegyver) dobása -2.\n",
     "feltétel": [
       {
@@ -591,7 +591,7 @@
     "csoport": "tulajdonság",
     "állapot": "passzív",
     "előjel": "pozitív",
-    "táp": 4,
+    "táp": 1,
     "leírás": "A fegyvert az ellenfél nehezebben üti ki a kezedből. Lefegyverzés manővernél a passzív fél (akié a fegyver) dobása +2 (nehezebb lefegyverezni).\n",
     "hatás": [
       {
@@ -691,7 +691,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "negatív",
-    "táp": -2,
+    "táp": -1,
     "leírás": "Nem alkalmas lefegyverzésre: a Lefegyverzés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető).",
     "hatás": [
       {
@@ -748,7 +748,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "negatív",
-    "táp": -2,
+    "táp": -1,
     "leírás": "Nem alkalmas fegyvertörésre: a Fegyvertörés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető).",
     "hatás": [
       {
@@ -765,7 +765,7 @@
     "csoport": "harci_helyzet",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Lendületből, lefelé vágó íves penge - a lovas kardforgatás fegyvere: a magasság és a ló lendülete nagyobb sebet ad. Lovas harc helyzetben SP +2 (a Sebzés popup automatikusan beszámítja).\n",
     "feltétel": [
       {
@@ -787,7 +787,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására: a Lóhátról lerántás manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -804,7 +804,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott): a Rávetődés hátulról - észrevétlenül manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -821,7 +821,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Hosszú, tömör fegyver, amivel az ellenfél irányítható (pl. pika): a Terelés manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -855,7 +855,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Könnyebb vele a harcolók vonalán áttörni: az Áttörés manőver Ellenpróbájára +2. Csak a Manőverfókuszok: Kitörés fortéllyal jár (a fortély aktiválja az extrát).",
     "feltétel": [
       {
@@ -878,7 +878,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Kimondottan alkalmas csonkolásra: a Csonkolás (kéz/láb) manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -901,7 +901,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Kimondottan alkalmas támadó lovasok megakasztására: a Lovas megakasztása manőver Ellenpróbájára +2.",
     "hatás": [
       {
@@ -935,7 +935,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 4,
+    "táp": 2,
     "leírás": "Kimondottan alkalmas a páncél résein beszúrásra: a Precíz támadás - pontra manőver 100% páncélfedésnél is használható.",
     "hatás": [
       {
@@ -951,7 +951,7 @@
     "csoport": "tulajdonság",
     "állapot": "aktív",
     "előjel": "pozitív",
-    "táp": 2,
+    "táp": 1,
     "leírás": "Kimondottan alkalmas az ellenfél távoltartására: a Távoltartás manőver Ellenpróbájára +2.",
     "hatás": [
       {
