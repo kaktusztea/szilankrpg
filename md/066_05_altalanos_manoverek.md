@@ -86,10 +86,9 @@ Lecsapod vagy megnyomorítod ellenfeled kezét, vagy lábát.
   - `10`: láb csonkolása
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás** során **❗ nem kapod meg a +5 TÉ módosítót ❗**, sima támadást dobsz! Ha a Végrehajtás sikeres, dobhatod az **Ellenpróbát**.
-- 🟨 Normál követelmény: [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟨 Normál követelmény: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
 - 🟥 Erős követelmény:
-  - Vágófegyver használata
-  - [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) harcmodor
+  - Vágó aktor használata
   - Kéz csonkolása: min (áldozat `max ÉP / 3`) ↑ sebzés szükséges
   - Láb csonkolása: min (áldozat `max ÉP / 2`) ↑ sebzés szükséges
 - alapból csak elfszabásúak ellen használható, ha anatómiájuk nem titok, VAGY nem ismeretlen az alkalmazó számára (van rá [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) fortélya).
