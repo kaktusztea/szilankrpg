@@ -11,11 +11,6 @@ balansz_elemzés:
   referencia: "Kard, hosszú"                              # a mátrix fix ellenfele
   páncélosztályok: [csupasz, puha, bor, lanc, merev]
 
-# md_fegyvertablak_sync.py + wiki_fegyverlista.py: a fegyvertábla oszlopai
-fegyvertábla:
-  fejléc: [Fegyver, Aktorok, Sebzésjelleg, Sebzéstípus, TÉ, VÉ, SP, Erőlimit, Átütés, Sebesség, Forgatás, Hossz, Felsz.pont, Extrák, Megj.]
-  jobbra_oszlopok: [TÉ, VÉ, SP, Erőlimit, Átütés, Sebesség, Hossz, Felsz.pont]   # numerikus oszlopok (jobbra igazítva)
-
 # md_fegyvertablak_sync.py: cél md fájlok (md/ alatt) és a tag-jelölők
 md_szinkron:
   tag_start: "<!-- tag: md_table_fegyver_start -->"
@@ -30,8 +25,6 @@ md_szinkron:
     md: 068_09_pajzs_fegyverek.md
     tag_start: "<!-- tag: md_table_pajzs_start -->"
     tag_end: "<!-- tag: md_table_pajzs_end -->"
-    fejléc: [Pajzs, TÉ, VÉ, Sebesség, SP, Erőbónusz limit, Speciális]
-    jobbra_oszlopok: [TÉ, VÉ, Sebesség, SP, Erőbónusz limit]
 
 # wiki_fegyverlista.py
 wiki_fegyverlista:

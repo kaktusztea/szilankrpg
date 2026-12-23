@@ -47,6 +47,14 @@ describe('felszerelésTerhelés / sorok', () => {
     expect(felszerelésTerhelés(k, data)).toBe(1);
   });
 
+  it('egyedi felszerelés_pont: Garott (kétkezes, de 0) → 0', () => {
+    const k: Karakter = {
+      ...base,
+      fegyverek: [{ alap: 'Garott', név: '', anyag: 'acél', idea: 0, felszerelésben: true }],
+    };
+    expect(felszerelésTerhelés(k, data)).toBe(0);
+  });
+
   it('felszerelésben=false fegyver NEM számít', () => {
     const k: Karakter = {
       ...base,

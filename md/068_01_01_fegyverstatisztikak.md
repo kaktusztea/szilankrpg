@@ -1,6 +1,6 @@
 # Fegyverstatisztikák
 
-Kiszámolt, végleges fegyver harcértékek és tulajdonságok a fegyver alapértelmezett Idea fokozatán (`default_idea`). Ezek az értékek jelennek meg a fegyvertáblázatokban, soronként egy sebzésmódra (Aktorra) bontva.
+Kiszámolt, végleges fegyver harcértékek és tulajdonságok a fegyver alapértelmezett Idea fokozatán (`default_idea`). Ezek az értékek jelennek meg a fegyver-fejezetekben, több Aktor esetén Aktoronként bontva.
 
 Néhány kivételtől eltekintve a fegyverek értékei a Szilánk [Fegyvergenerátorral](068_10_fegyvergenerator.md) készültek.
 
@@ -124,7 +124,7 @@ A fegyver Sebzése (`k20 + X`).
 ## ⚜️ Erőbónusz limit
 
 A sebzésbe (`SP`) extrán fordítható **Erő** Tulajdonság felső plafonja.\
-Egyes fegyvereknél hiába magas az Erő értéke, egy bizonyos értéknél több **Erőbónuszt** nem kaphat velük a karakter. Ezek az egyedi limitek is szerepelnek a fegyvertáblázatokban, valamint a [Szilánk webapp](https://kaktusztea.github.io/szilankrpg/) is kalkulál vele a Sebzés `SP` értékének meghatározásánál.
+Egyes fegyvereknél hiába magas az Erő értéke, egy bizonyos értéknél több **Erőbónuszt** nem kaphat velük a karakter. Ezek az egyedi limitek is szerepelnek a fegyverek statisztikáiban, valamint a [Szilánk webapp](https://kaktusztea.github.io/szilankrpg/) is kalkulál vele a Sebzés `SP` értékének meghatározásánál.
 
 ```
 "Nincs limit" jelölése:

@@ -4,21 +4,238 @@ A lenti fegyverstatisztikák automatikusan generáltak a Szilánk saját [Fegyve
 
 <!-- tag: md_table_fegyver_start -->
 
-| Fegyver             | Aktorok                   | Sebzésjelleg | Sebzéstípus |  TÉ |   VÉ |   SP | Erőlimit | Átütés | Sebesség | Forgatás | Hossz | Felsz.pont | Extrák                                                                                                                                                       | Megj. |
-| ------------------- | ------------------------- | ------------ | ----------- | --: | ---: | ---: | -------: | -----: | -------: | -------- | ----: | ---------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
-| Balta               | vágóél-íves-rövid         | vágó-íves    | elsődleges  | `2` |  `2` | `+4` |     `99` |    `0` |      `7` | egykezes |   `2` |        `0` | Fegyvertörésre alkalmas; Beakad (20%); Pajzsrongáló; Övön hordható                                                                                           |       |
-| Bot, furkós         | botvég                    | zúzó         | elsődleges  | `3` |  `3` | `+3` |      `2` |    `0` |      `6` | egykezes |   `3` |        `0` | Manőver Fegyvertörés ellene könnyebb (fanyél)                                                                                                                |       |
-| Buzogány, egykezes  | buzogányfej-tompa         | zúzó         | elsődleges  | `3` |  `1` | `+6` |     `99` |    `0` |      `8` | egykezes |   `3` |        `0` | Pajzsrongáló                                                                                                                                                 |       |
-| Buzogány, kétkezes  | buzogányfej-tompa         | zúzó         | elsődleges  | `7` |  `5` | `+9` |     `99` |    `0` |     `10` | kétkezes |   `7` |        `2` | Fegyvertörésre alkalmas; Beszorítható (nagyon); Manőver Áttörés alkalmas; Pajzsrongáló; Felszerelés: 2; Akadály: 1                                           |       |
-| Buzogány, láncos    | buzogányfej-tompa         | zúzó         | elsődleges  | `3` |  `1` | `+7` |     `99` |    `0` |      `9` | egykezes |   `3` |        `0` | Önsebzés-kockázat: közepes; Láncos: pajzs VÉ felezés                                                                                                         |       |
-| Buzogány, shadleki  | buzogányfej-szöges        | zúzó         | elsődleges  | `3` |  `0` | `+5` |     `99` |    `2` |      `8` | egykezes |   `3` |        `0` | Pajzsrongáló                                                                                                                                                 |       |
-| Buzogány, tollas    | buzogányfej-szöges        | zúzó         | elsődleges  | `2` | `-1` | `+3` |     `99` |    `2` |      `6` | egykezes |   `2` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                             |       |
-| Csatabárd, egykezes | vágóél-íves-átlagos       | vágó-íves    | elsődleges  | `2` |  `2` | `+4` |      `4` |    `1` |      `8` | egykezes |   `2` |        `0` | Fegyvertörésre alkalmas; Beakad (20%); Pajzsrongáló; Övön hordható                                                                                           |       |
-| Csatabárd, kétkezes | vágóél-íves-nagy          | vágó-íves    | elsődleges  | `7` |  `7` | `+8` |     `99` |    `2` |     `11` | kétkezes |   `7` |        `2` | Fegyvertörésre alkalmas; Beakad (20%); Beszorítható (nagyon); Manőver Csonkolás alkalmas; Manőver Áttörés alkalmas; Pajzsrongáló; Felszerelés: 2; Akadály: 1 |       |
-| Csatacsákány        | lándzsahegy-rövid-keskeny | szúró        | elsődleges  | `3` |  `3` | `+5` |     `99` |    `4` |      `8` | egykezes |   `3` |        `0` | Beakad (40%); Pajzsrongáló                                                                                                                                   |       |
-|                     | buzogányfej-tompa         | zúzó         | másodlagos  | `3` |  `1` | `+6` |     `99` |    `0` |      `8` | egykezes |   `3` |        `0` |                                                                                                                                                              |       |
-| Harci kalapács      | buzogányfej-tompa         | zúzó         | elsődleges  | `7` |  `5` | `+9` |     `99` |    `0` |     `10` | kétkezes |   `7` |        `2` | Fegyvertörésre alkalmas; Manőver Lovas megakasztása; Beszorítható (nagyon); Manőver Áttörés alkalmas; Pajzsrongáló; Felszerelés: 2; Akadály: 1               |       |
-|                     | lándzsahegy-rövid-keskeny | szúró        | másodlagos  | `7` |  `7` | `+7` |     `99` |    `4` |     `10` | kétkezes |   `7` |        `2` |                                                                                                                                                              |       |
+```
+Balta
+  TÉ: 2;  VÉ: 2;  SP: +4
+  Sebesség: 7
+  Hossz: 2
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    vágóél-íves-rövid
+  Sebzésjelleg: vágó-íves
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 1
+  Extrák:
+    Fegyvertörésre alkalmas
+    Beakad (20%)
+    Pajzsrongáló
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Bot, furkós
+  TÉ: 3;  VÉ: 3;  SP: +3
+  Sebesség: 6
+  Hossz: 3
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    botvég
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+  Megjegyzés: -
+```
+
+```
+Buzogány, egykezes
+  TÉ: 3;  VÉ: 1;  SP: +6
+  Sebesség: 8
+  Hossz: 3
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    buzogányfej-tompa
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 1
+  Extrák:
+    Pajzsrongáló
+  Megjegyzés: -
+```
+
+```
+Buzogány, kétkezes
+  TÉ: 7;  VÉ: 5;  SP: +9
+  Sebesség: 10
+  Hossz: 7
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    buzogányfej-tompa
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Fegyvertörésre alkalmas
+    Beszorítható (nagyon)
+    Manőver Áttörés alkalmas
+    Pajzsrongáló
+  Megjegyzés: -
+```
+
+```
+Buzogány, láncos
+  TÉ: 3;  VÉ: 1;  SP: +7
+  Sebesség: 9
+  Hossz: 3
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    buzogányfej-tompa
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 1
+  Extrák:
+    Önsebzés-kockázat: közepes
+    Láncos: pajzs VÉ felezés
+  Megjegyzés: -
+```
+
+```
+Buzogány, shadleki
+  TÉ: 3;  VÉ: 0;  SP: +5
+  Sebesség: 8
+  Hossz: 3
+  Átütés: 2
+  Erőlimit: 99
+  Aktorok:
+    buzogányfej-szöges
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 1
+  Extrák:
+    Pajzsrongáló
+  Megjegyzés: -
+```
+
+```
+Buzogány, tollas
+  TÉ: 2;  VÉ: -1;  SP: +3
+  Sebesség: 6
+  Hossz: 2
+  Átütés: 2
+  Erőlimit: 99
+  Aktorok:
+    buzogányfej-szöges
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Csatabárd, egykezes
+  TÉ: 2;  VÉ: 2;  SP: +4
+  Sebesség: 8
+  Hossz: 2
+  Átütés: 1
+  Erőlimit: 4
+  Aktorok:
+    vágóél-íves-átlagos
+  Sebzésjelleg: vágó-íves
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 1
+  Extrák:
+    Fegyvertörésre alkalmas
+    Beakad (20%)
+    Pajzsrongáló
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Csatabárd, kétkezes
+  TÉ: 7;  VÉ: 7;  SP: +8
+  Sebesség: 11
+  Hossz: 7
+  Átütés: 2
+  Erőlimit: 99
+  Aktorok:
+    vágóél-íves-nagy
+  Sebzésjelleg: vágó-íves
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Fegyvertörésre alkalmas
+    Beakad (20%)
+    Beszorítható (nagyon)
+    Manőver Csonkolás alkalmas
+    Manőver Áttörés alkalmas
+    Pajzsrongáló
+  Megjegyzés: -
+```
+
+```
+Csatacsákány
+  Hossz: 3
+  Forgatás: egykezes
+  Aktorok:
+    lándzsahegy-rövid-keskeny
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 3;  VÉ: 3;  SP: +5
+      Sebesség: 8
+      Átütés: 4
+      Erőlimit: 99
+    buzogányfej-tompa
+      Sebzésjelleg: zúzó
+      Sebzéstípus: másodlagos
+      TÉ: 3;  VÉ: 1;  SP: +6
+      Sebesség: 8
+      Átütés: 0
+      Erőlimit: 99
+  Felszerelés pont: 1
+  Extrák:
+    Beakad (40%)
+    Pajzsrongáló
+  Megjegyzés: -
+```
+
+```
+Harci kalapács
+  Hossz: 7
+  Forgatás: kétkezes
+  Aktorok:
+    buzogányfej-tompa
+      Sebzésjelleg: zúzó
+      Sebzéstípus: elsődleges
+      TÉ: 7;  VÉ: 5;  SP: +9
+      Sebesség: 10
+      Átütés: 0
+      Erőlimit: 99
+    lándzsahegy-rövid-keskeny
+      Sebzésjelleg: szúró
+      Sebzéstípus: másodlagos
+      TÉ: 7;  VÉ: 7;  SP: +7
+      Sebesség: 10
+      Átütés: 4
+      Erőlimit: 99
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Fegyvertörésre alkalmas
+    Manőver Lovas megakasztása
+    Beszorítható (nagyon)
+    Manőver Áttörés alkalmas
+    Pajzsrongáló
+  Megjegyzés: -
+```
 
 <!-- tag: md_table_fegyver_end -->
 

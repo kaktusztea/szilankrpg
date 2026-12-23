@@ -44,7 +44,8 @@
         "Erőlimit": 0,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Bot, rövid",
@@ -83,7 +84,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Dzsambia",
@@ -143,7 +145,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Karambit",
@@ -194,7 +197,8 @@
         "Erőlimit": 1,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kés",
@@ -250,7 +254,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kő",
@@ -285,7 +290,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Levéltőr",
@@ -341,7 +347,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Markolatgomb",
@@ -376,7 +383,8 @@
         "Erőlimit": 5,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Méregfog",
@@ -424,7 +432,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Pugoss",
@@ -476,7 +485,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Puszta kéz",
@@ -519,7 +529,8 @@
         "Erőlimit": 99,
         "FP": true
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Ramiera",
@@ -571,7 +582,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Tőr",
@@ -623,7 +635,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Tőr, kígyó",
@@ -671,7 +684,8 @@
         "Erőlimit": 1,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Tőr, ököl",
@@ -706,7 +720,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Tőr, páncélszúró",
@@ -753,7 +768,8 @@
         "Erőlimit": 5,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Tőr, Slan",
@@ -805,7 +821,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Vasököl / páncélkesztyű",
@@ -840,7 +857,8 @@
         "Erőlimit": 5,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, dzsenn szablya",
@@ -896,7 +914,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, emrelin",
@@ -939,7 +958,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, handzsár",
@@ -982,7 +1002,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Kard, hiequar",
@@ -1034,7 +1055,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, hosszú",
@@ -1082,7 +1104,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, jatagán",
@@ -1142,7 +1165,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, kétkezes",
@@ -1210,7 +1234,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Kard, khossas",
@@ -1253,7 +1278,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, kígyó",
@@ -1309,7 +1335,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, lovag",
@@ -1357,7 +1384,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Kard, másfélkezes",
@@ -1435,7 +1463,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Kard, mesterkard",
@@ -1517,7 +1546,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Kard, predoci egyeneskard",
@@ -1565,7 +1595,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, rapír",
@@ -1629,7 +1660,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, rövid",
@@ -1681,7 +1713,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, Slan",
@@ -1759,7 +1792,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Kard, Slan csatakard",
@@ -1819,7 +1853,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Kard, Slan rövid",
@@ -1871,7 +1906,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Kard, szablya",
@@ -1927,7 +1963,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Mara-sequor",
@@ -1979,7 +2016,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Meneth",
@@ -2022,7 +2060,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Sequor",
@@ -2078,7 +2117,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Tőrkard",
@@ -2146,7 +2186,8 @@
         "Erőlimit": 1,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Vívóbot",
@@ -2185,7 +2226,8 @@
         "Erőlimit": 1,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Alabárd",
@@ -2270,7 +2312,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Bot, hosszú",
@@ -2325,7 +2368,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Lándzsa, átlagos",
@@ -2376,7 +2420,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Lándzsa, keskeny hegyű",
@@ -2431,7 +2476,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Lándzsa, széles hegyű",
@@ -2486,7 +2532,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Pika, keskeny hegyű",
@@ -2545,7 +2592,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Pika, széles hegyű",
@@ -2604,7 +2652,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Szigony, egykezes",
@@ -2647,7 +2696,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Szigony, kétkezes",
@@ -2706,7 +2756,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Balta",
@@ -2749,7 +2800,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Bot, furkós",
@@ -2784,7 +2836,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Buzogány, egykezes",
@@ -2819,7 +2872,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Buzogány, kétkezes",
@@ -2866,7 +2920,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Buzogány, láncos",
@@ -2905,7 +2960,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Buzogány, shadleki",
@@ -2940,7 +2996,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Buzogány, tollas",
@@ -2975,7 +3032,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Csatabárd, egykezes",
@@ -3018,7 +3076,8 @@
         "Erőlimit": 4,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Csatabárd, kétkezes",
@@ -3073,7 +3132,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Csatacsákány",
@@ -3125,7 +3185,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 1
   },
   {
     "név": "Harci kalapács",
@@ -3189,7 +3250,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 2
   },
   {
     "név": "Korbács",
@@ -3236,7 +3298,8 @@
         "Erőlimit": 2,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Ostor",
@@ -3295,7 +3358,8 @@
         "Erőlimit": 3,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Ostorkard",
@@ -3362,7 +3426,8 @@
         "Erőlimit": 99,
         "FP": false
       }
-    ]
+    ],
+    "felszerelés_pont": 0
   },
   {
     "név": "Garott",
@@ -3371,6 +3436,7 @@
     "fegyverhossz": -1,
     "akadály": 0,
     "övön_hordható": true,
+    "felszerelés_pont": 0,
     "ár": null,
     "extrák": [
       {
@@ -3444,7 +3510,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Hárító: Alkarvédő",
@@ -3487,7 +3554,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Hárító: Tonfa",
@@ -3530,7 +3598,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Hárító: Köpeny",
@@ -3565,7 +3634,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Kopja, harci",
@@ -3604,7 +3674,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 2
   },
   {
     "név": "Kopja, torna",
@@ -3643,7 +3714,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 2
   },
   {
     "név": "Kis Pajzs",
@@ -3678,7 +3750,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Közepes Pajzs",
@@ -3717,7 +3790,8 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 1
   },
   {
     "név": "Nagy Pajzs",
@@ -3756,6 +3830,7 @@
     "erő_követelmény": 0,
     "súly": "átlagos",
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 2
   }
 ]

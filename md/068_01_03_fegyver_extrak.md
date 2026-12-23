@@ -1,6 +1,6 @@
 ## Fegyver Extrák
 
-Egyes fegyverek egyedi, szituációs hatásokat hordoznak - ezeket **extráknak** nevezzük. A fegyvertáblák "Extrák" oszlopa hivatkozik rájuk névvel - a hatás mindig szituációs (nem a alapértékeket módosít), és csak akkor lép életbe, ha a feltétele teljesül. Az extrákat a fegyver tulajdonosára vonatkozó hatásuk szerint három csoportba soroltuk: **pozitív**, **negatív** és **semleges**.
+Egyes fegyverek egyedi, szituációs hatásokat hordoznak - ezeket **extráknak** nevezzük. A fegyverek statisztikáiban az "Extrák" lista hivatkozik rájuk névvel - a hatás mindig szituációs (nem a alapértékeket módosít), és csak akkor lép életbe, ha a feltétele teljesül. Az extrákat a fegyver tulajdonosára vonatkozó hatásuk szerint három csoportba soroltuk: **pozitív**, **negatív** és **semleges**.
 
 ### ❗ Megkötés
 
@@ -69,7 +69,7 @@ Feltétel: Lovas roham taktika
 Hatás:    SP:+10 (kopja alap Sebzéséhez)
 ```
 
-Harci- és tornakopja is. A táblák `SP` mezője ezt NEM tartalmazza.
+Harci- és tornakopja is. A fegyver `SP` mezője ezt NEM tartalmazza.
 
 ### Különleges felkészítés
 

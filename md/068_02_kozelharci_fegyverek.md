@@ -4,38 +4,508 @@ A lenti fegyverstatisztikák automatikusan generáltak a Szilánk saját [Fegyve
 
 <!-- tag: md_table_fegyver_start -->
 
-| Fegyver                 | Aktorok              | Sebzésjelleg | Sebzéstípus |   TÉ |   VÉ |    SP | Erőlimit | Átütés | Sebesség | Forgatás | Hossz | Felsz.pont | Extrák                                                                                                                                               | Megj.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ----------------------- | -------------------- | ------------ | ----------- | ---: | ---: | ----: | -------: | -----: | -------: | -------- | ----: | ---------: | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Béltépő                 | vágóél-íves-rövid    | vágó-íves    | elsődleges  |  `2` |  `2` |  `+3` |      `0` |    `0` |      `6` | egykezes |   `1` |        `0` | Belharcos fegyver; Páncéltalant jobban sebez; Pocsék védekező (páncélos ellen); Beakad (40%); Övön hordható                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Bot, rövid              | botvég               | zúzó         | elsődleges  |  `2` |  `2` |  `+1` |      `2` |    `0` |      `4` | egykezes |   `2` |        `0` | Belharcos fegyver; Manőver Fegyvertörés ellene könnyebb (fanyél); Övön hordható                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Dzsambia                | vágóél-íves-rövid    | vágó-íves    | elsődleges  |  `2` |  `2` |  `+2` |      `2` |    `0` |      `5` | egykezes |   `1` |        `0` | Belharcos fegyver; Fegyvertörésre kevésbé alkalmas; Páncéltalant jobban sebez; Manőver Lefegyverezés ellene könnyebb; Övön hordható                  |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | pengehegy-apró       | szúró        | másodlagos  |  `2` |  `2` |  `+2` |      `2` |    `0` |      `5` | egykezes |   `1` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Karambit                | vágóél-íves-rövid    | vágó-íves    | elsődleges  |  `1` |  `1` |  `+1` |      `1` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Manőver Lefegyverzés ellene nehezebb; Páncéltalant jobban sebez; Fegyvertörésre kevésbé alkalmas; SFÉ dupla ellene; Övön hordható | Gyűrűs markolatú, görbe tépőpenge. Vágásra jó, szúrásra nem.                                                                                                                                                                                                                                                                                                                                                                                 |
-| Kés                     | vágóél-íves-rövid    | vágó-íves    | elsődleges  |  `1` |  `1` |  `+1` |      `2` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Fegyvertörésre kevésbé alkalmas; Manőver Lefegyverezés ellene könnyebb; Övön hordható                                             |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | pengehegy-apró       | szúró        | másodlagos  |  `1` |  `1` |  `+1` |      `2` |    `0` |      `5` | egykezes |   `0` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Kő                      | buzogányfej-tompa    | zúzó         | elsődleges  |  `0` | `-2` |  `-2` |     `99` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Levéltőr                | pengehegy-apró       | szúró        | elsődleges  |  `2` |  `2` |  `+2` |      `2` |    `0` |      `6` | egykezes |   `1` |        `0` | Belharcos fegyver; Fegyvertörésre kevésbé alkalmas; Manőver Precíz támadás pontosabb; Övön hordható                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | vágóél-egyenes-rövid | vágó-egyenes | másodlagos  |  `3` |  `3` |  `+2` |      `2` |    `0` |      `6` | egykezes |   `1` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Markolatgomb            | vasököl              | zúzó         | elsődleges  | `-1` | `-2` |  `+0` |      `5` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                     | A kard markolatgombjával ütés. Ugyanazok az értékei, mint a Vasökölnek.                                                                                                                                                                                                                                                                                                                                                                      |
-| Méregfog                | vágóél-egyenes-rövid | vágó-egyenes | elsődleges  |  `3` |  `3` |  `+2` |     `99` |    `0` |      `6` | egykezes |   `1` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                     | Sebzéskor a tárolt mérget befecskendezi. Ár: 5x szorzó (méreg-tartó mechanizmus).                                                                                                                                                                                                                                                                                                                                                            |
-|                         | pengehegy-tőr        | szúró        | másodlagos  |  `2` |  `2` |  `+3` |     `99` |    `0` |      `6` | egykezes |   `1` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Pugoss                  | pengehegy-tőr        | szúró        | elsődleges  |  `3` |  `3` |  `+4` |      `3` |    `0` |      `6` | egykezes |   `2` |        `0` | Különleges felkészítés; Manőver Precíz támadás pontosabb; Övön hordható                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | vágóél-egyenes-rövid | vágó-egyenes | másodlagos  |  `4` |  `4` |  `+3` |      `3` |    `0` |      `6` | egykezes |   `2` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Puszta kéz              | ököl                 | zúzó · FP    | elsődleges  | `-3` | `-3` |  `-5` |     `99` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Puszta kéz belharcban; Fegyvertörésre alkalmatlan; Övön hordható                                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Ramiera                 | pengehegy-tőr        | szúró        | elsődleges  |  `3` |  `3` |  `+4` |      `3` |    `0` |      `6` | egykezes |   `2` |        `0` | Különleges felkészítés; Manőver Precíz támadás pontosabb; Övön hordható                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | vágóél-egyenes-rövid | vágó-egyenes | másodlagos  |  `4` |  `4` |  `+3` |      `3` |    `0` |      `6` | egykezes |   `2` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Tőr                     | vágóél-egyenes-rövid | vágó-egyenes | elsődleges  |  `3` |  `3` |  `+2` |     `99` |    `0` |      `6` | egykezes |   `1` |        `0` | Belharcos fegyver; Fegyvertörésre kevésbé alkalmas; Övön hordható                                                                                    |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | pengehegy-tőr        | szúró        | másodlagos  |  `2` |  `2` |  `+3` |     `99` |    `0` |      `6` | egykezes |   `1` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Tőr, kígyó              | pengehegy-apró       | szúró        | elsődleges  |  `2` |  `2` |  `+2` |      `1` |    `0` |      `6` | egykezes |   `1` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | vágóél-egyenes-rövid | vágó-egyenes | másodlagos  |  `3` |  `3` |  `+2` |      `1` |    `0` |      `6` | egykezes |   `1` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Tőr, ököl               | pengehegy-rejtett    | szúró        | elsődleges  |  `0` | `-3` |  `+0` |      `2` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                     | Tenyérbe rejtett ököltőr.                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Tőr, páncélszúró        | pengehegy-tőr        | szúró        | elsődleges  |  `3` |  `3` |  `+4` |      `5` |    `0` |      `6` | egykezes |   `2` |        `0` | Belharcos fegyver; Páncélszúró belharcban; Manőver Precíz támadás - rések között; Beakad (40%); Övön hordható                                        |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Tőr, Slan               | pengehegy-tőr        | szúró        | elsődleges  |  `4` |  `4` |  `+6` |      `2` |    `0` |      `6` | egykezes |   `2` |        `0` | Különleges felkészítés; Manőver Precíz támadás pontosabb; Övön hordható                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                         | vágóél-egyenes-rövid | vágó-egyenes | másodlagos  |  `5` |  `5` |  `+5` |      `2` |    `0` |      `6` | egykezes |   `2` |        `0` |                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Vasököl / páncélkesztyű | vasököl              | zúzó         | elsődleges  | `-1` | `-2` |  `+0` |      `5` |    `0` |      `5` | egykezes |   `0` |        `0` | Belharcos fegyver; Övön hordható                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Garott                  | kivétel              | vágó-íves    | elsődleges  |  `0` |  `0` |  `+8` |      `5` |    `0` |        - | kétkezes |  `-1` |        `0` | Belharcos fegyver; SFÉ dupla ellene; Manőver Rávetődés hátulról alkalmas                                                                             | Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára feszül. Áldozat Leforgatás/Irányítás manőverrel terelhető. Szabadulás: Belharcból kibontakozás manőver, Nehézség:9 (magasabb, mint az alap). A Garott használója is kiszolgáltatott: Helyhez kötve módosítókat szenved el. |
-| Hárító: Alkarvédő       | kivétel              | zúzó         | elsődleges  |  `0` |  `2` | `-10` |      `0` |    `0` |     `99` | egykezes |   `0` |        `0` | Belharcos fegyver; Fegyvertörés-immunis; Hárítás csak rövid fegyver ellen                                                                            | Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.                                                                                                                                                                                                                                                         |
-| Hárító: Tonfa           | kivétel              | zúzó         | elsődleges  |  `0` |  `2` |  `-3` |      `0` |    `0` |      `6` | egykezes |   `0` |        `0` | Belharcos fegyver; Manőver Lefegyverzés ellene nehezebb; Hárítás csak rövid fegyver ellen                                                            | Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.                                                                                                                                                                                                                                                          |
+```
+Béltépő
+  TÉ: 2;  VÉ: 2;  SP: +3
+  Sebesség: 6
+  Hossz: 1
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok:
+    vágóél-íves-rövid
+  Sebzésjelleg: vágó-íves
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Páncéltalant jobban sebez
+    Pocsék védekező (páncélos ellen)
+    Beakad (40%)
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Bot, rövid
+  TÉ: 2;  VÉ: 2;  SP: +1
+  Sebesség: 4
+  Hossz: 2
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    botvég
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Dzsambia
+  Hossz: 1
+  Forgatás: egykezes
+  Aktorok:
+    vágóél-íves-rövid
+      Sebzésjelleg: vágó-íves
+      Sebzéstípus: elsődleges
+      TÉ: 2;  VÉ: 2;  SP: +2
+      Sebesség: 5
+      Átütés: 0
+      Erőlimit: 2
+    pengehegy-apró
+      Sebzésjelleg: szúró
+      Sebzéstípus: másodlagos
+      TÉ: 2;  VÉ: 2;  SP: +2
+      Sebesség: 5
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörésre kevésbé alkalmas
+    Páncéltalant jobban sebez
+    Manőver Lefegyverezés ellene könnyebb
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Karambit
+  TÉ: 1;  VÉ: 1;  SP: +1
+  Sebesség: 5
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 1
+  Aktorok:
+    vágóél-íves-rövid
+  Sebzésjelleg: vágó-íves
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Lefegyverzés ellene nehezebb
+    Páncéltalant jobban sebez
+    Fegyvertörésre kevésbé alkalmas
+    SFÉ dupla ellene
+    Övön hordható
+  Megjegyzés: Gyűrűs markolatú, görbe tépőpenge. Vágásra jó, szúrásra nem.
+```
+
+```
+Kés
+  Hossz: 0
+  Forgatás: egykezes
+  Aktorok:
+    vágóél-íves-rövid
+      Sebzésjelleg: vágó-íves
+      Sebzéstípus: elsődleges
+      TÉ: 1;  VÉ: 1;  SP: +1
+      Sebesség: 5
+      Átütés: 0
+      Erőlimit: 2
+    pengehegy-apró
+      Sebzésjelleg: szúró
+      Sebzéstípus: másodlagos
+      TÉ: 1;  VÉ: 1;  SP: +1
+      Sebesség: 5
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörésre kevésbé alkalmas
+    Manőver Lefegyverezés ellene könnyebb
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Kő
+  TÉ: 0;  VÉ: -2;  SP: -2
+  Sebesség: 5
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    buzogányfej-tompa
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Levéltőr
+  Hossz: 1
+  Forgatás: egykezes
+  Aktorok:
+    pengehegy-apró
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 2;  VÉ: 2;  SP: +2
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 2
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: másodlagos
+      TÉ: 3;  VÉ: 3;  SP: +2
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörésre kevésbé alkalmas
+    Manőver Precíz támadás pontosabb
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Markolatgomb
+  TÉ: -1;  VÉ: -2;  SP: +0
+  Sebesség: 5
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 5
+  Aktorok:
+    vasököl
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: A kard markolatgombjával ütés. Ugyanazok az értékei, mint a
+    Vasökölnek.
+```
+
+```
+Méregfog
+  Hossz: 1
+  Forgatás: egykezes
+  Aktorok:
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: elsődleges
+      TÉ: 3;  VÉ: 3;  SP: +2
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 99
+    pengehegy-tőr
+      Sebzésjelleg: szúró
+      Sebzéstípus: másodlagos
+      TÉ: 2;  VÉ: 2;  SP: +3
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 99
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: Sebzéskor a tárolt mérget befecskendezi. Ár: 5x szorzó
+    (méreg-tartó mechanizmus).
+```
+
+```
+Pugoss
+  Hossz: 2
+  Forgatás: egykezes
+  Aktorok:
+    pengehegy-tőr
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 3;  VÉ: 3;  SP: +4
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 3
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: másodlagos
+      TÉ: 4;  VÉ: 4;  SP: +3
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 3
+  Felszerelés pont: 0
+  Extrák:
+    Különleges felkészítés
+    Manőver Precíz támadás pontosabb
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Puszta kéz
+  TÉ: -3;  VÉ: -3;  SP: -5
+  Sebesség: 5
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    ököl
+  Sebzésjelleg: zúzó · FP
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Puszta kéz belharcban
+    Fegyvertörésre alkalmatlan
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Ramiera
+  Hossz: 2
+  Forgatás: egykezes
+  Aktorok:
+    pengehegy-tőr
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 3;  VÉ: 3;  SP: +4
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 3
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: másodlagos
+      TÉ: 4;  VÉ: 4;  SP: +3
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 3
+  Felszerelés pont: 0
+  Extrák:
+    Különleges felkészítés
+    Manőver Precíz támadás pontosabb
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Tőr
+  Hossz: 1
+  Forgatás: egykezes
+  Aktorok:
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: elsődleges
+      TÉ: 3;  VÉ: 3;  SP: +2
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 99
+    pengehegy-tőr
+      Sebzésjelleg: szúró
+      Sebzéstípus: másodlagos
+      TÉ: 2;  VÉ: 2;  SP: +3
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 99
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörésre kevésbé alkalmas
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Tőr, kígyó
+  Hossz: 1
+  Forgatás: egykezes
+  Aktorok:
+    pengehegy-apró
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 2;  VÉ: 2;  SP: +2
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 1
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: másodlagos
+      TÉ: 3;  VÉ: 3;  SP: +2
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 1
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Tőr, ököl
+  TÉ: 0;  VÉ: -3;  SP: +0
+  Sebesség: 5
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    pengehegy-rejtett
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: Tenyérbe rejtett ököltőr.
+```
+
+```
+Tőr, páncélszúró
+  TÉ: 3;  VÉ: 3;  SP: +4
+  Sebesség: 6
+  Hossz: 2
+  Átütés: 0
+  Erőlimit: 5
+  Aktorok:
+    pengehegy-tőr
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Páncélszúró belharcban
+    Manőver Precíz támadás - rések között
+    Beakad (40%)
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Tőr, Slan
+  Hossz: 2
+  Forgatás: egykezes
+  Aktorok:
+    pengehegy-tőr
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 4;  VÉ: 4;  SP: +6
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 2
+    vágóél-egyenes-rövid
+      Sebzésjelleg: vágó-egyenes
+      Sebzéstípus: másodlagos
+      TÉ: 5;  VÉ: 5;  SP: +5
+      Sebesség: 6
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 0
+  Extrák:
+    Különleges felkészítés
+    Manőver Precíz támadás pontosabb
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Vasököl / páncélkesztyű
+  TÉ: -1;  VÉ: -2;  SP: +0
+  Sebesség: 5
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 5
+  Aktorok:
+    vasököl
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Megjegyzés: -
+```
+
+```
+Garott
+  TÉ: 0;  VÉ: 0;  SP: +8
+  Sebesség: -
+  Hossz: -1
+  Átütés: 0
+  Erőlimit: 5
+  Aktorok:
+    kivétel
+  Sebzésjelleg: vágó-íves
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    SFÉ dupla ellene
+    Manőver Rávetődés hátulról alkalmas
+    Övön hordható
+  Megjegyzés: Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP
+    mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet
+    követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára
+    feszül. Áldozat Leforgatás/Irányítás manőverrel terelhető. Szabadulás:
+    Belharcból kibontakozás manőver, Nehézség:9 (magasabb, mint az alap). A
+    Garott használója is kiszolgáltatott: Helyhez kötve módosítókat szenved el.
+```
+
+```
+Hárító: Alkarvédő
+  TÉ: 0;  VÉ: 2;  SP: -10
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok:
+    kivétel
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörés-immunis
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
+    használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre
+    vonatkozik, ha támadásra próbálják használni.
+```
+
+```
+Hárító: Tonfa
+  TÉ: 0;  VÉ: 2;  SP: -3
+  Sebesség: 6
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok:
+    kivétel
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Lefegyverzés ellene nehezebb
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
+    használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre
+    vonatkozik, ha támadásra próbálják használni.
+```
 
 <!-- tag: md_table_fegyver_end -->
 

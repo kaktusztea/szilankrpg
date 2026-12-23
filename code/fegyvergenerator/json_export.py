@@ -36,6 +36,7 @@ _AR_OSZTALY = _FO_K["fegyver_ár_szorzó_osztály"]
 _AR_HOSSZ = _FO_K["fegyver_ár_szorzó_hossz"]
 _AR_ALAPANYAG = _FO_K["alapanyag_ár_szorzó"]
 _AR_IDEA = {r["idea"]: r["ár_szorzó"] for r in _FO_K["ár_szorzó_idea"]}
+_FELSZERELES = _FO_K["felszerelés"]
 
 
 def _ar_osztaly(fv):
@@ -152,7 +153,7 @@ def _fegyver_json(r):
         "megjegyzés": r.get("megjegyzés", ""),
         "fegyverhossz": fv["hossz"],
         "akadály": akadály,
-        "súly": súly,  # könnyű/átlagos/nehéz/súlyos - a Felszerelés-pont forrása (md/010_03_06, VAGY-VAGY a fegyverhosszal)
+        "súly": súly,  # könnyű/átlagos/nehéz/súlyos
         "övön_hordható": bool(bal.FEGYVERHOSSZ[fv["hossz"]].get("övön_hordható", False)),
         "ár": fegyver_ar(fv, f.idea_default),  # teljes gyári ár-szorzó (ár_alap × gyári anyag × gyári idea), md/068_01_05
         "ár_alap": ar_alap(fv),  # a fix felépítés alapára (osztály × fejdarab × hossz); a webapp chip ebből × hangolt anyag × idea
@@ -164,10 +165,17 @@ def _fegyver_json(r):
     }
 
 
+def felszereles_pont(w):
+    """MAX(forgatás pont, súly pont), md/010_03_06. The only place of the rule: md, wiki and webapp read the result."""
+    if w["kategória"] == "pajzs":
+        return _FELSZERELES["pajzs_pont"][w["név"].split()[0].lower()]
+    return max(_FELSZERELES["forgatás_pont"][w["módok"][0]["Forgatás"]], _FELSZERELES["súly_pont"][w["súly"]])
+
+
 def build():
     """A `fegyverek.yaml` (WORK-paraméterek, a generátor modellen át) + `fegyverek_fixed.json`
-    (Garott, hárítófegyverek, Kopják - már végleges módok[] JSON, nem megy át a modellen,
-    l. `md_fegyvertablak_sync.py` azonos logikája) mainstream fegyvereinek egyesített listája."""
+    (Garott, hárítófegyverek, Kopják - már végleges módok[] JSON, nem megy át a modellen)
+    mainstream fegyvereinek egyesített listája. A `md_fegyvertablak_sync.py` is ebből ír."""
     generalt = [_fegyver_json(r) for r in bal._load("fegyverek.yaml") if "kategória" in r]
     with open(bal.DATA_DIR / "fegyverek_fixed.json", encoding="utf-8") as fh:
         fixed = json.load(fh)
@@ -185,7 +193,10 @@ def build():
         # Forrás: sima id-lista (mint a fegyverek.yaml / tavfegyverek); a kimenet a generált fegyverekkel
         # egyező {id, név} forma (a webapp ezt olvassa).
         r["extrák"] = [{"id": eid, "név": _EXTRAK.get(eid, {}).get("név", eid)} for eid in r.get("extrák", [])]
-    return generalt + fixed
+    fegyverek = generalt + fixed
+    for w in fegyverek:
+        w.setdefault("felszerelés_pont", felszereles_pont(w))   # own value in fegyverek_fixed.json wins (Garott)
+    return fegyverek
 
 
 def run():

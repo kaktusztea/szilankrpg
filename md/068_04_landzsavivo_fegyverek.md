@@ -8,21 +8,271 @@ Nagyobb szálfegyvereknél (is) jelentkezhet a [Fegyver felszerelést érintő](
 
 <!-- tag: md_table_fegyver_start -->
 
-| Fegyver                | Aktorok                   | Sebzésjelleg | Sebzéstípus |   TÉ |   VÉ |    SP | Erőlimit | Átütés | Sebesség | Forgatás | Hossz | Felsz.pont | Extrák                                                                                                                                                                                                                                     | Megj.                                                                                                                                                                                                                                                                                                  |
-| ---------------------- | ------------------------- | ------------ | ----------- | ---: | ---: | ----: | -------: | -----: | -------: | -------- | ----: | ---------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Alabárd                | vágóél-íves-nagy          | vágó-íves    | elsődleges  |  `8` | `10` | `+10` |     `99` |    `0` |     `12` | kétkezes |   `9` |        `2` | Manőver Lábkirántás könnyebb; Manőver Lóhátról lerántás alkalmas; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Pajzsrongáló; Felszerelés: 2; Akadály: 2 |                                                                                                                                                                                                                                                                                                        |
-|                        | lándzsahegy-rövid-átlagos | szúró        | másodlagos  |  `8` | `10` |  `+9` |     `99` |    `2` |     `11` | kétkezes |   `9` |        `2` |                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                        |
-|                        | buzogányfej-tompa         | zúzó         | másodlagos  |  `8` |  `8` |  `+9` |     `99` |    `0` |     `11` | kétkezes |   `9` |        `2` |                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                        |
-| Bot, hosszú            | botvég                    | zúzó         | elsődleges  |  `7` |  `7` |  `+5` |      `2` |    `0` |      `7` | kétkezes |   `7` |        `2` | Lefegyverzésre kevésbé alkalmas; Manőver Lábkirántás könnyebb; Manőver Lefegyverzés ellene nehezebb; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Felszerelés: 2; Akadály: 1        |                                                                                                                                                                                                                                                                                                        |
-| Lándzsa, átlagos       | lándzsahegy-rövid-átlagos | szúró        | elsődleges  | `10` | `10` |  `+9` |     `99` |    `2` |      `9` | kétkezes |   `9` |        `2` | Lefegyverzésre kevésbé alkalmas; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Felszerelés: 2; Akadály: 1                                                |                                                                                                                                                                                                                                                                                                        |
-| Lándzsa, keskeny hegyű | lándzsahegy-rövid-keskeny | szúró        | elsődleges  | `10` | `10` |  `+8` |     `99` |    `4` |      `9` | kétkezes |   `9` |        `2` | Lefegyverzésre kevésbé alkalmas; Manőver Precíz támadás - rések között; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Felszerelés: 2; Akadály: 1         |                                                                                                                                                                                                                                                                                                        |
-| Lándzsa, széles hegyű  | lándzsahegy-rövid-széles  | szúró        | elsődleges  | `10` | `10` | `+10` |     `99` |    `0` |      `9` | kétkezes |   `9` |        `2` | Lefegyverzésre kevésbé alkalmas; Páncéltalant jobban sebez; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Felszerelés: 2; Akadály: 1                     |                                                                                                                                                                                                                                                                                                        |
-| Pika, keskeny hegyű    | lándzsahegy-rövid-keskeny | szúró        | elsődleges  | `13` | `13` |  `+8` |      `3` |    `4` |     `10` | kétkezes |  `12` |        `2` | Lefegyverzésre alkalmatlan; Manőver Terelés alkalmas; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Pikás közrefogása; Felszerelés: 2; Akadály: 2        |                                                                                                                                                                                                                                                                                                        |
-| Pika, széles hegyű     | lándzsahegy-rövid-széles  | szúró        | elsődleges  | `13` | `13` | `+10` |      `3` |    `0` |     `10` | kétkezes |  `12` |        `2` | Lefegyverzésre alkalmatlan; Manőver Terelés alkalmas; Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Pikás közrefogása; Felszerelés: 2; Akadály: 2        |                                                                                                                                                                                                                                                                                                        |
-| Szigony, egykezes      | lándzsahegy-tőrhossz      | szúró        | elsődleges  |  `3` |  `3` |  `+7` |      `3` |    `0` |      `7` | egykezes |   `3` |        `0` | Páncéltalant jobban sebez; Beakad (40%); Manőver Fegyvertörés ellene könnyebb (fanyél)                                                                                                                                                     |                                                                                                                                                                                                                                                                                                        |
-| Szigony, kétkezes      | lándzsahegy-rövid-átlagos | szúró        | elsődleges  |  `9` |  `9` |  `+8` |     `99` |    `2` |      `9` | kétkezes |   `9` |        `2` | Lefegyverzésre kevésbé alkalmas; Páncéltalant jobban sebez; Beakad (40%); Beszorítható (nagyon); Manőver Fegyvertörés ellene könnyebb (fanyél); Manőver Távoltartás alkalmas; Manőver Lovas megakasztása; Felszerelés: 2; Akadály: 1       |                                                                                                                                                                                                                                                                                                        |
-| Kopja, harci           | kivétel                   | szúró        | elsődleges  | `13` | `13` | `+10` |      `0` |    `5` |     `99` | kétkezes |   `4` |        `0` | Kopja lovas rohamban; Lefegyverzésre alkalmatlan                                                                                                                                                                                           | Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza). |
-| Kopja, torna           | kivétel                   | szúró        | elsődleges  | `13` | `13` |  `-3` |      `0` |    `0` |     `99` | kétkezes |   `4` |        `0` | Kopja lovas rohamban; Lefegyverzésre alkalmatlan                                                                                                                                                                                           | Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).                                 |
+```
+Alabárd
+  Hossz: 9
+  Forgatás: kétkezes
+  Aktorok:
+    vágóél-íves-nagy
+      Sebzésjelleg: vágó-íves
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 10;  SP: +10
+      Sebesség: 12
+      Átütés: 0
+      Erőlimit: 99
+    lándzsahegy-rövid-átlagos
+      Sebzésjelleg: szúró
+      Sebzéstípus: másodlagos
+      TÉ: 8;  VÉ: 10;  SP: +9
+      Sebesség: 11
+      Átütés: 2
+      Erőlimit: 99
+    buzogányfej-tompa
+      Sebzésjelleg: zúzó
+      Sebzéstípus: másodlagos
+      TÉ: 8;  VÉ: 8;  SP: +9
+      Sebesség: 11
+      Átütés: 0
+      Erőlimit: 99
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Manőver Lábkirántás könnyebb
+    Manőver Lóhátról lerántás alkalmas
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+    Pajzsrongáló
+  Megjegyzés: -
+```
+
+```
+Bot, hosszú
+  TÉ: 7;  VÉ: 7;  SP: +5
+  Sebesség: 7
+  Hossz: 7
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    botvég
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Lefegyverzésre kevésbé alkalmas
+    Manőver Lábkirántás könnyebb
+    Manőver Lefegyverzés ellene nehezebb
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+  Megjegyzés: -
+```
+
+```
+Lándzsa, átlagos
+  TÉ: 10;  VÉ: 10;  SP: +9
+  Sebesség: 9
+  Hossz: 9
+  Átütés: 2
+  Erőlimit: 99
+  Aktorok:
+    lándzsahegy-rövid-átlagos
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Lefegyverzésre kevésbé alkalmas
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+  Megjegyzés: -
+```
+
+```
+Lándzsa, keskeny hegyű
+  TÉ: 10;  VÉ: 10;  SP: +8
+  Sebesség: 9
+  Hossz: 9
+  Átütés: 4
+  Erőlimit: 99
+  Aktorok:
+    lándzsahegy-rövid-keskeny
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Lefegyverzésre kevésbé alkalmas
+    Manőver Precíz támadás - rések között
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+  Megjegyzés: -
+```
+
+```
+Lándzsa, széles hegyű
+  TÉ: 10;  VÉ: 10;  SP: +10
+  Sebesség: 9
+  Hossz: 9
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok:
+    lándzsahegy-rövid-széles
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Lefegyverzésre kevésbé alkalmas
+    Páncéltalant jobban sebez
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+  Megjegyzés: -
+```
+
+```
+Pika, keskeny hegyű
+  TÉ: 13;  VÉ: 13;  SP: +8
+  Sebesség: 10
+  Hossz: 12
+  Átütés: 4
+  Erőlimit: 3
+  Aktorok:
+    lándzsahegy-rövid-keskeny
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Lefegyverzésre alkalmatlan
+    Manőver Terelés alkalmas
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+    Pikás közrefogása
+  Megjegyzés: -
+```
+
+```
+Pika, széles hegyű
+  TÉ: 13;  VÉ: 13;  SP: +10
+  Sebesség: 10
+  Hossz: 12
+  Átütés: 0
+  Erőlimit: 3
+  Aktorok:
+    lándzsahegy-rövid-széles
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Lefegyverzésre alkalmatlan
+    Manőver Terelés alkalmas
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+    Pikás közrefogása
+  Megjegyzés: -
+```
+
+```
+Szigony, egykezes
+  TÉ: 3;  VÉ: 3;  SP: +7
+  Sebesség: 7
+  Hossz: 3
+  Átütés: 0
+  Erőlimit: 3
+  Aktorok:
+    lándzsahegy-tőrhossz
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Páncéltalant jobban sebez
+    Beakad (40%)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+  Megjegyzés: -
+```
+
+```
+Szigony, kétkezes
+  TÉ: 9;  VÉ: 9;  SP: +8
+  Sebesség: 9
+  Hossz: 9
+  Átütés: 2
+  Erőlimit: 99
+  Aktorok:
+    lándzsahegy-rövid-átlagos
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 1
+  Extrák:
+    Lefegyverzésre kevésbé alkalmas
+    Páncéltalant jobban sebez
+    Beakad (40%)
+    Beszorítható (nagyon)
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Manőver Távoltartás alkalmas
+    Manőver Lovas megakasztása
+  Megjegyzés: -
+```
+
+```
+Kopja, harci
+  TÉ: 13;  VÉ: 13;  SP: +10
+  Sebesség: 99
+  Hossz: 4
+  Átütés: 5
+  Erőlimit: 0
+  Aktorok:
+    kivétel
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Kopja lovas rohamban
+    Lefegyverzésre alkalmatlan
+  Megjegyzés: Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A
+    fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0)
+    - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham
+    taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM
+    tartalmazza).
+```
+
+```
+Kopja, torna
+  TÉ: 13;  VÉ: 13;  SP: -3
+  Sebesség: 99
+  Hossz: 4
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok:
+    kivétel
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Kopja lovas rohamban
+    Lefegyverzésre alkalmatlan
+  Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
+    személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
+    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
+    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
+```
 
 <!-- tag: md_table_fegyver_end -->
 

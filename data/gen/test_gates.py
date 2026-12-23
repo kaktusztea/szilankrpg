@@ -8,6 +8,7 @@ import contextlib
 import copy
 import io
 import os
+import sys
 import tempfile
 import unittest
 
@@ -452,6 +453,43 @@ class SzituacioGate(unittest.TestCase):
     def test_mapping_a_kapcsolodikbol(self):
         m = szituacio_mapping()
         self.assertIn({'név': 'Esés magasból', 'fájl': 'szituaciok/eses_magasbol.md'}, m['képzettség:akrobatika'])
+
+
+class MdFegyverBlokk(unittest.TestCase):
+    """md_fegyvertablak_sync.blokk: one / more aktor layout, Felszerelés pont rule."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(os.path.dirname(SOURCES_DIR), '..', 'code', 'fegyvergenerator'))
+        import json_export
+        import md_fegyvertablak_sync
+        cls.sync, cls.export = md_fegyvertablak_sync, json_export
+
+    @staticmethod
+    def _fegyver(*forgatások, **mezők):
+        mód = {'aktor': 'él', 'jelleg': 'vágó-íves', 'sebzéstípus': 'elsődleges', 'TÉ': 4, 'VÉ': 3, 'SP': 6,
+               'Átütés': 0, 'Sebesség': 8, 'Erőlimit': 99, 'FP': False}
+        return {'név': 'X', 'kategória': 'kardvívó', 'megjegyzés': '', 'fegyverhossz': 3, 'akadály': 0, 'súly': 'átlagos',
+                'övön_hordható': False, 'felszerelés_pont': 0, 'extrák': [], 'módok': [{**mód, 'Forgatás': f} for f in forgatások], **mezők}
+
+    def test_egy_aktor_lapos(self):
+        sorok = self.sync.blokk(self._fegyver('egykezes')).split('\n')
+        self.assertEqual(sorok[:3], ['X', '  TÉ: 4;  VÉ: 3;  SP: +6', '  Sebesség: 8'])
+        self.assertEqual(sorok[-3:], ['  Felszerelés pont: 0', '  Extrák: -', '  Megjegyzés: -'])
+        self.assertIn('\n  Táp SUM: +2\n  Megjegyzés: -', self.sync.blokk(self._fegyver('egykezes'), 2))
+
+    def test_tobb_aktor_beagyazott_es_egykezes_fogas(self):
+        b = self.sync.blokk(self._fegyver('másfélkezes', 'másfélkezes · 1 kézzel'))
+        self.assertIn('\n    él\n      Sebzésjelleg: vágó-íves', b)
+        self.assertIn('\n    él (1 kézzel)\n', b)
+
+    def test_felszereles_pont_es_akadaly(self):
+        pont = lambda *f, **m: self.export.felszereles_pont(self._fegyver(*f, **m))
+        self.assertEqual([pont('egykezes', súly='nehéz'), pont('másfélkezes', súly='súlyos'), pont('kétkezes')], [1, 2, 2])
+        self.assertEqual(pont('egykezes', kategória='pajzs', név='Nagy Pajzs'), 2)
+        kész = {w['név']: w['felszerelés_pont'] for w in self.export.build()}
+        self.assertEqual([kész['Garott'], kész['Balta']], [0, 1])   # Garott: own value in fegyverek_fixed.json
+        self.assertIn('  Felszerelés pont: 2;  Akadály: 1\n', self.sync.blokk(self._fegyver('kétkezes', akadály=1, felszerelés_pont=2)))
 
 
 if __name__ == '__main__':

@@ -6,6 +6,7 @@
     "fegyverhossz": -1,
     "akadály": 0,
     "övön_hordható": true,
+    "felszerelés_pont": 0,
     "ár": null,
     "extrák": ["belharcos_fegyver", "sfe_duplazodik", "manover_ravetodes_hatulrol_alkalmas"],
     "módok": [

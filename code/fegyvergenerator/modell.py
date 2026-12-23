@@ -64,8 +64,6 @@ EXTRA_SZARMAZTATAS = _K["extra_származtatás"]    # paraméterből származtato
 HARCSZIMULATOR_K   = _K["harcszimulátor"]        # harcszimulator.py konstansai
 TAKTIKAI_AI_K      = _K["taktikai_ai"]           # taktikai_ai.py konstansai
 
-# forgatás → Felszerelés-pont hossz-ága (a fegyverhossz-tábla egyértelmű leképezése; felülírt forgatáshoz)
-FORGATAS_PONT = {v["forgatás"]: v["felszerelés_pont"] for v in FEGYVERHOSSZ.values()}
 
 
 def forgatas(fv):
@@ -204,7 +202,7 @@ class Fegyver:
                     aktor=aktor_nev, tipus=a["sebzésjelleg"], forgatás=forg_cimke,
                     TE=te, VE=ve, SP=sp, AT=at, SEB=seb, erőbónusz_limit=ero_limit,
                     sebzestipus=sebzestipus, sebzes_hatrany=sebzes_hatrany,
-                    puha=a.get("puha", False), felszerelés_pont=FORGATAS_PONT[forg],
+                    puha=a.get("puha", False),
                     erő_követelmény=s.get("erő_követelmény", 0),
                 ))
         return eredmeny

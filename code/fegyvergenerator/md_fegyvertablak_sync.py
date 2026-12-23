@@ -1,199 +1,96 @@
 #!/usr/bin/env python3
-"""Fegyvergenerátor → éles md fegyvertáblázat-fejezetek szinkronizálása (mind az 5 kategória).
+"""Fegyvergenerátor → éles md fegyver-fejezetek szinkronizálása (5 fegyverkategória + pajzsok).
 
-A `data/sources/fegyverek/fegyverek.yaml` kategóriánkénti rekordjait a fegyvergenerátor
-(`code/fegyvergenerator/modell.py`) modelljével harcértékekre számolja, PLUSZ a
-`data/sources/fegyverek/fegyverek_fixed.json` azonos kategóriájú rekordjait (Garott,
-hárítófegyverek, Kopják - már végleges módok[] JSON, nem WORK-paraméter, nem megy át a
-generátor modellen), és a kimenő markdown táblát beírja az éles `md/068_0N_*.md` fájlba,
-a `<!-- tag: md_table_fegyver_start -->` / `_end -->` tag-pár közé - a fájl többi része
-(leíró szöveg, lábjegyzet-szekciók, footer-linkek) érintetlen marad.
+Fegyverenként egy code block a tag-pár (`<!-- tag: md_table_fegyver_start -->` / `_end -->`) közé;
+a fájl többi része érintetlen marad. Forrás: `json_export.build()` (fegyverek.yaml a generátor
+modelljén át + a kézzel írt `fegyverek_fixed.json`), Erő=0 bázisértékek.
 
-A generátor **saját formátumát** használja (nincs backward compatibility a régi flat
-séma oszlopaival) - a régi `Pengehossz`/`MK`/`KF`/`Íves` oszlopok helyett a `módok[]`
-struktúra (Aktorok, Sebzésjelleg, Sebzéstípus) jelenik meg, egy fegyver több sorban, módonként.
+Egy aktoros fegyver: lapos lista. Több aktoros fegyver: a harcértékek az aktor alatt
+(a másfélkezes fegyver egykezes fogása külön aktor-sor: "(1 kézzel)").
 
 Futtatás:  python3 code/fegyvergenerator/md_fegyvertablak_sync.py [kategória ...]
-  Argumentum nélkül mind az 5 kategóriát frissíti. Egy vagy több kategória-név megadható
-  (pl. `python3 code/fegyvergenerator/md_fegyvertablak_sync.py kardvívó`), ha csak azokat kell frissíteni.
-Csak akkor ír egy fájlba, ha a táblázat tartalma valóban változott (git diff-barát,
-"no-op ha nincs változás" elv, l. AGENTS.md).
+  Argumentum nélkül mindent frissít; kategória-névvel (pl. `kardvívó`, `pajzs`) csak azt.
+Csak akkor ír egy fájlba, ha a tartalma valóban változott (l. AGENTS.md).
 """
-import json
 import sys
+import textwrap
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import modell as bal  # noqa: E402
 import json_export  # noqa: E402
 from parameterek import P  # noqa: E402
 
-F = bal.Fegyver
-
 MD_DIR = Path(__file__).resolve().parents[2] / "md"
-FIXED_PATH = Path(__file__).resolve().parents[2] / "data" / "sources" / "fegyverek" / "fegyverek_fixed.json"
+MEGJEGYZES_SZELESSEG = 80
+
 _SZ = P["md_szinkron"]
-TAG_START = _SZ["tag_start"]
-TAG_END = _SZ["tag_end"]
-
-# kategória → cél md fájl (a `068_0x_*.md` fegyvertáblázat-fejezetek)
-KATEGORIA_MD = {k: MD_DIR / f for k, f in _SZ["kategória_md"].items()}
-
-FEJLEC = list(P["fegyvertábla"]["fejléc"])
-JOBBRA_OSZLOPNEVEK = set(P["fegyvertábla"]["jobbra_oszlopok"])
-
-_EXTRAK = {m["id"]: m for m in bal._load("extrak.yaml")["extrak"]}
+# kategória → (md file, start tag, end tag)
+CELOK = {k: (MD_DIR / f, _SZ["tag_start"], _SZ["tag_end"]) for k, f in _SZ["kategória_md"].items()}
+CELOK["pajzs"] = (MD_DIR / _SZ["pajzs"]["md"], _SZ["pajzs"]["tag_start"], _SZ["pajzs"]["tag_end"])
 
 
-def _extra_cimke(mid):
-    return _EXTRAK.get(mid, {}).get("név", mid)
+def _harcertek(m):
+    return f"TÉ: {m['TÉ']};  VÉ: {m['VÉ']};  SP: {m['SP']:+d}"
 
 
-def _megj(r):
-    return r.get("megjegyzés", "")
+def _sebesseg(m):
+    return f"Sebesség: {'-' if m['Sebesség'] is None else m['Sebesség']}"
 
 
-def _extrak(r):
-    fv = r["fegyver"]
-    ids = json_export.extra_id_lista(r)
-    cimkek = [_extra_cimke(mid) for mid in ids]
-    felszerelés_pont = bal.FORGATAS_PONT[bal.forgatas(fv)]
-    if felszerelés_pont:
-        cimkek.append(f"Felszerelés: {felszerelés_pont}")
-    akadaly = fv.get("akadály", 0)
-    if akadaly:
-        cimkek.append(f"Akadály: {akadaly}")
-    if bal.FEGYVERHOSSZ[fv["hossz"]].get("övön_hordható"):
-        cimkek.append("Övön hordható")
-    return "; ".join(cimkek)
+def _sebzes(m):
+    return [f"Sebzésjelleg: {m['jelleg']}{' · FP' if m['FP'] else ''}", f"Sebzéstípus: {m['sebzéstípus']}"]
 
 
-def _fixed_sorok(kategoria):
-    """`fegyverek_fixed.json` (Garott, hárítófegyverek, Kopják) - már végleges módok[] JSON,
-    nem a fegyverek.yaml WORK-formátum, ezért nem megy át a F(...).modok(ero=0) hívásán."""
-    rows = []
-    data = json.loads(FIXED_PATH.read_text(encoding="utf-8"))
-    for r in data:
-        if r.get("kategória") != kategoria:
-            continue
-        megj = r.get("megjegyzés", "")
-        # Az `extrák` id-lista (mint a fegyverek.yaml-ban) - a megjelenített név az extrak.yaml-ból.
-        extrak_cimkek = [_extra_cimke(e) for e in r.get("extrák", [])]
-        for i, m in enumerate(r.get("módok", [])):
-            n = r["név"] if i == 0 else ""
-            mm = megj if i == 0 else ""
-            rows.append([n, m["aktor"], (m["jelleg"] + " · FP" if m.get("FP") else m["jelleg"]), m["sebzéstípus"],
-                         str(m["TÉ"]), str(m["VÉ"]), f"{m['SP']:+d}", str(m["Erőlimit"]), str(m["Átütés"]),
-                         str(m["Sebesség"]) if m["Sebesség"] is not None else "-", m["Forgatás"],
-                         str(r["fegyverhossz"]), str(0), "; ".join(extrak_cimkek), mm])
-    return rows
+def blokk(w, sum_=None):
+    """One weapon as code block text (without the fences). `sum_`: extra "Táp SUM" line (wiki_fegyverlista.py only)."""
+    modok, elso = w["módok"], w["módok"][0]
+    if len(modok) == 1:
+        sorok = [_harcertek(elso), _sebesseg(elso), f"Hossz: {w['fegyverhossz']}", f"Átütés: {elso['Átütés']}",
+                 f"Erőlimit: {elso['Erőlimit']}", "Aktorok:", f"  {elso['aktor']}", *_sebzes(elso),
+                 f"Forgatás: {elso['Forgatás']}"]
+    else:
+        sorok = [f"Hossz: {w['fegyverhossz']}", f"Forgatás: {elso['Forgatás']}", "Aktorok:"]
+        for m in modok:
+            egykez = " (1 kézzel)" if m["Forgatás"] != elso["Forgatás"] else ""
+            sorok += [f"  {m['aktor']}{egykez}"]
+            sorok += [f"    {s}" for s in (*_sebzes(m), _harcertek(m), _sebesseg(m),
+                                           f"Átütés: {m['Átütés']}", f"Erőlimit: {m['Erőlimit']}")]
+    akadaly = f";  Akadály: {w['akadály']}" if w["akadály"] else ""
+    sorok.append(f"Felszerelés pont: {w['felszerelés_pont']}{akadaly}")
+    extrak = [e["név"] for e in w["extrák"]] + (["Övön hordható"] if w["övön_hordható"] else [])
+    sorok += ["Extrák:", *(f"  {e}" for e in extrak)] if extrak else ["Extrák: -"]
+    if sum_ is not None:
+        sorok.append(f"Táp SUM: {sum_:+d}")
+    sorok += textwrap.wrap(f"Megjegyzés: {w['megjegyzés'] or '-'}", MEGJEGYZES_SZELESSEG - 2,
+                           subsequent_indent="  ", break_long_words=False, break_on_hyphens=False)
+    return "\n".join([w["név"], *(f"  {s}" for s in sorok)])
 
 
-def sorok(kategoria):
-    rows = []
-    for r in bal._load("fegyverek.yaml"):
-        if r.get("kategória") != kategoria:
-            continue
-        f = F(név=r["név"], **r["fegyver"])
-        megj, extrak = _megj(r), _extrak(r)
-        for i, m in enumerate(f.modok(ero=0)):
-            n = r["név"] if i == 0 else ""
-            mm = megj if i == 0 else ""
-            ex = extrak if i == 0 else ""
-            rows.append([n, m["aktor"], (m["tipus"] + " · FP" if m.get("puha") else m["tipus"]), m["sebzestipus"],
-                         str(m["TE"]), str(m["VE"]),
-                         f"{m['SP']:+d}", str(m["erőbónusz_limit"]), str(m["AT"]), str(m["SEB"]), m["forgatás"],
-                         str(f.hossz), str(m.get("felszerelés_pont", 0)), ex, mm])
-    rows += _fixed_sorok(kategoria)
-    return rows
-
-
-def _wrap_numerikus(rows, fejlec, jobbra):
-    """A numerikus (jobbra igazított) oszlopok NEMÜRES, nem '-' adatcelláit `code` formázza
-    (pl. `3`, `+4`). Üres cella és '-' placeholder érintetlen. A fejlécre NEM vonatkozik."""
-    return [[(f"`{val}`" if c in jobbra and val not in ("", "-") else val)
-             for c, val in enumerate(r)] for r in rows]
-
-
-def render_tabla(rows, fejlec, jobbra_oszlopnevek):
-    jobbra = {fejlec.index(nev) for nev in jobbra_oszlopnevek}
-    rows = _wrap_numerikus(rows, fejlec, jobbra)
-    w = [len(h) for h in fejlec]
-    for r in rows:
-        for c, val in enumerate(r):
-            w[c] = max(w[c], len(val))
-    cell = lambda val, c: (val.rjust(w[c]) if c in jobbra else val.ljust(w[c]))
-    sep = lambda c: (("-" * (w[c] - 1) + ":") if c in jobbra else "-" * w[c])
-    lines = ["| " + " | ".join(cell(fejlec[c], c) for c in range(len(fejlec))) + " |",
-             "| " + " | ".join(sep(c) for c in range(len(fejlec))) + " |"]
-    for r in rows:
-        lines.append("| " + " | ".join(cell(r[c], c) for c in range(len(fejlec))) + " |")
-    return "\n".join(lines)
-
-
-def pajzs_sorok():
-    """A `fegyverek_fixed.json` `pajzs` kategóriájú rekordjai - egyszerűbb tábla, mint a
-    fegyvereké (egy pajzsnak nincs több módja, nincs Aktorok/Sebzésjelleg/Sebzéstípus/Hossz/Felsz.pont/Extrák)."""
-    rows = []
-    data = json.loads(FIXED_PATH.read_text(encoding="utf-8"))
-    for r in data:
-        if r.get("kategória") != "pajzs":
-            continue
-        m = r["módok"][0]
-        speciális = r.get("megjegyzés", "") or "-"
-        rows.append([r["név"], str(m["TÉ"]), str(m["VÉ"]), str(m["Sebesség"]), f"{m['SP']:+d}",
-                     str(m["Erőlimit"]), speciális])
-    return rows
-
-
-_PZ = _SZ["pajzs"]
-PAJZS_MD = MD_DIR / _PZ["md"]
-PAJZS_TAG_START = _PZ["tag_start"]
-PAJZS_TAG_END = _PZ["tag_end"]
-PAJZS_FEJLEC = list(_PZ["fejléc"])
-PAJZS_JOBBRA = set(_PZ["jobbra_oszlopok"])
-
-
-def sync_tag_block(md_path, tag_start, tag_end, rows, fejlec, jobbra_oszlopnevek, label):
+def sync(kategoria, fegyverek):
+    md_path, tag_start, tag_end = CELOK[kategoria]
     text = md_path.read_text(encoding="utf-8")
-    start = text.find(tag_start)
-    end = text.find(tag_end)
+    start, end = text.find(tag_start), text.find(tag_end)
     if start == -1 or end == -1 or end < start:
         print(f"ERROR: tag pár nem található: {md_path}", file=sys.stderr)
         return 2
-
-    table = render_tabla(rows, fejlec, jobbra_oszlopnevek)
-    new_text = text[:start + len(tag_start)] + "\n\n" + table + "\n\n" + text[end:]
-
+    blokkok = [f"```\n{blokk(w)}\n```" for w in fegyverek if w["kategória"] == kategoria]
+    new_text = text[:start + len(tag_start)] + "\n\n" + "\n\n".join(blokkok) + "\n\n" + text[end:]
     if new_text == text:
-        print(f"{label}: nincs változás - {md_path.name} érintetlen.")
+        print(f"{kategoria}: nincs változás - {md_path.name} érintetlen.")
         return 0
-
     md_path.write_text(new_text, encoding="utf-8")
-    print(f"{label}: frissítve - {md_path.name} ({len(rows)} sor)")
+    print(f"{kategoria}: frissítve - {md_path.name} ({len(blokkok)} fegyver)")
     return 0
 
 
-def sync_kategoria(kategoria):
-    return sync_tag_block(KATEGORIA_MD[kategoria], TAG_START, TAG_END, sorok(kategoria), FEJLEC, JOBBRA_OSZLOPNEVEK, kategoria)
-
-
-def sync_pajzs():
-    return sync_tag_block(PAJZS_MD, PAJZS_TAG_START, PAJZS_TAG_END, pajzs_sorok(), PAJZS_FEJLEC, PAJZS_JOBBRA, "pajzs")
-
-
 def main():
-    kategoriak = sys.argv[1:] or list(KATEGORIA_MD) + ["pajzs"]
-    rc = 0
-    for k in kategoriak:
-        if k == "pajzs":
-            rc = max(rc, sync_pajzs())
-        elif k not in KATEGORIA_MD:
-            print(f"ERROR: ismeretlen kategória: {k} (választható: {', '.join(list(KATEGORIA_MD) + ['pajzs'])})", file=sys.stderr)
-            rc = 2
-        else:
-            rc = max(rc, sync_kategoria(k))
-    return rc
+    kategoriak = sys.argv[1:] or list(CELOK)
+    ismeretlen = [k for k in kategoriak if k not in CELOK]
+    if ismeretlen:
+        print(f"ERROR: ismeretlen kategória: {', '.join(ismeretlen)} (választható: {', '.join(CELOK)})", file=sys.stderr)
+        return 2
+    fegyverek = json_export.build()
+    return max(sync(k, fegyverek) for k in kategoriak)
 
 
 if __name__ == "__main__":

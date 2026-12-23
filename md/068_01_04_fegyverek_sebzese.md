@@ -9,7 +9,7 @@
 → Zúzó
 ```
 
-Egyes fegyverek többféle sebzésjelleggel is rendelkeznek - például a **Hosszú kard szúr is, vág is**. A [fegyvertáblázatokban](068_00_fegyverek.md#k%C3%B6zelharci-fegyverek) soronként egy jelleg szerepel - Aktoronként.
+Egyes fegyverek többféle sebzésjelleggel is rendelkeznek - például a **Hosszú kard szúr is, vág is**. A [fegyverek statisztikáiban](068_00_fegyverek.md#k%C3%B6zelharci-fegyverek) a sebzésjelleg Aktoronként szerepel.
 
 ## ⚜️ Sebzésjelleg szerinti sebzésmódosító
 

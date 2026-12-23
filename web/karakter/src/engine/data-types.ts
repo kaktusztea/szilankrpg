@@ -333,8 +333,6 @@ export interface KonstansokRaw {
     keret_bázis: number;
     páncél_lefedettség_min: number;
     méret_pont: Record<string, number>;
-    súly_pont: Record<string, number>;
-    forgatás_pont: Record<string, number>;
     pajzs_pont: Record<string, number>;
     páncél_pont: { hajlékony: number; merev: number };
     hátrány_sáv: Record<string, number>;
@@ -517,8 +515,9 @@ export interface FegyverAlap {
   megjegyzés: string;
   fegyverhossz: number;
   akadály: number;
-  súly: string;                 // könnyű/átlagos/nehéz/súlyos - Felszerelés-pont (súly-ág)
+  súly: string;                 // könnyű/átlagos/nehéz/súlyos
   övön_hordható: boolean;
+  felszerelés_pont: number;     // kész érték (json_export.felszereles_pont, md/010_03_06)
   ár: number | null;
   ár_alap: number | null;       // a fix felépítés alapára (osztály × fejdarab × hossz); a chip ebből × anyag × idea
   alapanyag: string;            // gyári anyag (fém-rész); felvételi anyag-default + fém-e levezetés (fa/kő → nem hangolható)

@@ -28,17 +28,17 @@ web/karakter/refactorlog/    Refaktor naplók (ÉÉÉÉ-HH-NN.md): elvégzett m�
 code/                        Python scriptek (generate.markdown.py + lib/JinjaHandler.py - md fejezet-generálás)
   fegyvergenerator/          Fegyvergenerátor v2 (a json_export + validátorok a webapp build-gate része, a többi tervezői eszköz):
     modell.py                Determinisztikus harcérték-modell (paraméter → TÉ/VÉ/SP/Sebesség/Átütés) + regressziós/balansz önteszt
-    json_export.py           yaml + fegyverek_fixed.json → fegyverek_v2.json (a data/gen/fegyverek_v2.py hívja; ár-modell is itt).
+    json_export.py           yaml + fegyverek_fixed.json → fegyverek_v2.json (a data/gen/fegyverek_v2.py hívja; ár-modell és a Felszerelés pont szabálya is itt).
                                        `extra_id_lista(r)`: a fegyver TELJES extra-listája (saját + örökölt + paraméterből
                                        származtatott - konstansok.yaml `extra_származtatás` - mínusz `extrak_kivétel`); a
                                        md_fegyvertablak_sync, wiki_fegyverlista és harcszimulator is ezt hívja (egy forrás)
     extrak_validator.py      extrak.yaml séma-validátor (build-gate) + `táp` ↔ md 068_01_03 `Táp:` paritás (kétirányú)
     fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate) + fegyverek_fixed.json extra-id-k léteznek
-    md_fegyvertablak_sync.py A generátorból az éles md/068_0x fegyvertáblák tag-közi frissítése (CI: update_fegyvertablazat.yml)
-    wiki_fegyverlista.py     Mainstream fegyverlista md-tábla a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout);
-                                       SUM oszlop (extra-táp összeg) + külön "Fix fegyverek" tábla (fegyverek_fixed.json)
+    md_fegyvertablak_sync.py Az éles md/068_0x fegyver-fejezetek (+ 068_09 pajzsok) tag-közi frissítése, fegyverenként egy code block (CI: update_fegyvertablazat.yml)
+    wiki_fegyverlista.py     Mainstream fegyverlista (az éles code blockjai + Táp SUM sor) a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout);
+                                       Táp SUM = extra-táp összeg; külön "Fix fegyverek" szakasz (fegyverek_fixed.json)
     ar_selftest.py           Fegyver ár-modell önteszt (json_export.ar_alap / fegyver_ar)
-    parameterek.yaml         Az ESZKÖZ-scriptek paraméterei (SUM puha gate tűrés `sum_gate.tűrés`, balansz referencia, fegyvertábla fejléc/oszlopok, md-szinkron
+    parameterek.yaml         Az ESZKÖZ-scriptek paraméterei (SUM puha gate tűrés `sum_gate.tűrés`, balansz referencia, md-szinkron
                                        fájlok + tag-ek, wiki parancs, v1-v2 alias-tábla + riport útvonal). A játékszabály-jellegű
                                        script-konstansok NEM ide, hanem a data/sources/fegyverek/konstansok.yaml-ba kerülnek.
     parameterek.py           A parameterek.yaml betöltője (`from parameterek import P`)

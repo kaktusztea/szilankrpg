@@ -698,7 +698,7 @@ note:
   `felszerelésSorok`, `felszerelésHátrány`, `fizikaiTulajdonság`), konstans:
   `konstansok.yaml` → `felszerelés` (méret/súly/forgatás/pajzs/páncél pont-táblák,
   `páncél_lefedettség_min`, `hátrány_sáv`); a Fizikai Tulajdonságok: `konstansok.yaml` → `tulajdonság_kategóriák.fizikai`. A fegyver pontja
-  VAGY-VAGY: `max(hossz_pont, súly_pont)`. A hatás a próba-EH ágba megy (§33.1), NEM a
+  VAGY-VAGY: `max(hossz_pont, súly_pont)`; a generátor számolja (`json_export.felszereles_pont`), a webapp a kész `fegyverek_v2.json` `felszerelés_pont`-ot olvassa (egyedi érték: Garott 0). A hatás a próba-EH ágba megy (§33.1), NEM a
   harckeretbe - a régi `felszerelés_mgt` → harckeret reactive út KIVEZETVE.
   Fegyverenkénti „számít-e": `FegyverPeldany.felszerelésben` flag (Harcértékek fül chip);
   pajzs/páncél: `felszerelés.kizárt_auto`. UI: Felszerelés accordion (Verziók/Napló
@@ -2883,7 +2883,7 @@ Háttér: a `Páncél akadályoztatása` / `Fegyver/Pajzs akadályoztatása` st�
 Számítás (md/010_03_06_felszereles.md):
   keret     = 2 + Erő                                         [felszerelésMax]
   terhelés  = Σ (a "számító" források pontja)                 [felszerelésTerhelés]
-    fegyver: max(hossz_pont, súly_pont), ha felszerelésben=true
+    fegyver: felszerelés_pont (kész érték a fegyverek_v2.json-ból), ha felszerelésben=true
     pajzs:   méret→pont, ha nincs kizárt_auto-ban
     páncél:  struktúra (hajlékony:1/merev:2), ha aktív és lefedettség ≥ páncél_lefedettség_min, nincs kizárva
     kézi:    tárgy méret→pont

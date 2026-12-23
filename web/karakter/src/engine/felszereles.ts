@@ -47,17 +47,6 @@ export function felszerelésMax(karakter: Karakter, data: GameData): number {
   return data.konstansok.felszerelés.keret_bázis + (karakter.tulajdonságok.erő ?? 0);
 }
 
-/** Egy fegyver Felszerelés-pontja: MAX(hossz_pont, súly_pont) - VAGY-VAGY (md/010_03_06). */
-function fegyverPont(fegyverAlap: string, data: GameData): number {
-  const f = lookupFegyver(data.fegyverek, fegyverAlap);
-  if (!f) return 0;
-  const fp = data.konstansok.felszerelés;
-  const forgatás = f.módok[0]?.Forgatás ?? 'egykezes';
-  const hosszPont = fp.forgatás_pont[forgatás] ?? 0;
-  const súlyPont = fp.súly_pont[f.súly] ?? 0;
-  return Math.max(hosszPont, súlyPont);
-}
-
 /**
  * A Felszerelés táblázat sorai (auto: fegyverek + pajzs + páncél; kézi tárgyak).
  * A `számít` flag dönti el, bekerül-e a terhelésbe.
@@ -77,7 +66,7 @@ export function felszerelésSorok(karakter: Karakter, data: GameData): Felszerel
     const külső = külsőSet.has(kulcs);
     sorok.push({
       név: f.név || def?.név || f.alap,
-      pont: fegyverPont(f.alap, data),
+      pont: def?.felszerelés_pont ?? 0,
       típus: 'fegyver',
       autoId: kulcs,
       kulcs,

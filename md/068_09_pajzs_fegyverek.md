@@ -20,11 +20,63 @@ Felszerelés keretben
 
 <!-- tag: md_table_pajzs_start -->
 
-| Pajzs         |  TÉ |   VÉ | Sebesség |   SP | Erőbónusz limit | Speciális                                                                                                                                          |
-| ------------- | --: | ---: | -------: | ---: | --------------: | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kis Pajzs     | `1` |  `3` |      `6` | `+0` |             `0` | -                                                                                                                                                  |
-| Közepes Pajzs | `1` | `10` |      `7` | `+0` |             `2` | Erő követelmény: +1.                                                                                                                               |
-| Nagy Pajzs    | `1` | `16` |      `9` | `+0` |             `4` | Erő követelmény: +2. Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad. |
+```
+Kis Pajzs
+  TÉ: 1;  VÉ: 3;  SP: +0
+  Sebesség: 6
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok:
+    kivétel
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+  Megjegyzés: -
+```
+
+```
+Közepes Pajzs
+  TÉ: 1;  VÉ: 10;  SP: +0
+  Sebesség: 7
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    kivétel
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 1
+  Extrák:
+    Belharcos fegyver
+    Manőver Áttörés alkalmas
+  Megjegyzés: Erő követelmény: +1.
+```
+
+```
+Nagy Pajzs
+  TÉ: 1;  VÉ: 16;  SP: +0
+  Sebesség: 9
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 4
+  Aktorok:
+    kivétel
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 2
+  Extrák:
+    Belharcos fegyver
+    Manőver Áttörés alkalmas
+  Megjegyzés: Erő követelmény: +2. Legfeljebb 2 fegyverhossz-kategóriájú fegyver
+    lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést
+    ad.
+```
 
 <!-- tag: md_table_pajzs_end -->
 
