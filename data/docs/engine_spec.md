@@ -426,6 +426,7 @@ Szabálykönyvi sebzés-mechanikák (md/064_02_07_sebzes.md):
   (c) Fegyver Erő-követelmény (md/064_02_06): ha a karakter Ereje < fegyver súly-kategóriájának
       erő_követelménye, Hátrány-N a Támadó (TÉ) dobásra. N = konstansok.yaml → fegyver_erő_követelmény_hátrány (= -1).
       Súlykategória → erő_követelmény: könnyű/átlagos → nincs; nehéz → Erő 2; súlyos → Erő 3.
+      Pajzs (md/064_02_10, fegyverek_fixed.json): Közepes → Erő 1; Nagy → Erő 2 - ha a pajzs az aktív fegyver.
       Impl: combat-roll-info.ts → collectDobásInfo (aktívFegyver.erő_követelmény ellenőrzés).
 ```
 

@@ -50,7 +50,7 @@ LANCOS       = {int(k): v for k, v in _K["láncos"].items()}
 IDEA         = {int(k): v for k, v in _K["idea"].items()}
 AKTOR        = _K["aktor"]
 SULY         = _K["súly"]
-SULY_BY_ID   = {v["id"]: v for v in SULY.values()}   # súlykategória-index → kategória (súly-delta tolás)
+SULY_BY_ID   = {v["id"]: {**v, "név": k} for k, v in SULY.items()}   # súlykategória-index → kategória (súly-delta tolás)
 _SULY_MIN, _SULY_MAX = min(SULY_BY_ID), max(SULY_BY_ID)
 ALAPANYAG    = _K["alapanyag"]
 SEBZESJELLEG_ALAPERTEK = _K["sebzésjelleg_alapérték"]
@@ -203,7 +203,7 @@ class Fegyver:
                     TE=te, VE=ve, SP=sp, AT=at, SEB=seb, erőbónusz_limit=ero_limit,
                     sebzestipus=sebzestipus, sebzes_hatrany=sebzes_hatrany,
                     puha=a.get("puha", False),
-                    erő_követelmény=s.get("erő_követelmény", 0),
+                    súly=s["név"], erő_követelmény=s.get("erő_követelmény", 0),
                 ))
         return eredmeny
 

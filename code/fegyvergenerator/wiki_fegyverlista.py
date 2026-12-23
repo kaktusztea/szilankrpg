@@ -40,6 +40,7 @@ Forrás/terv: [STUDY.fegyvergenerator_v2](STUDY.fegyvergenerator_v2).
 - **Hossz** = Fegyverhossz kategória. **Sebesség** = magasabb = lassabb.
 - **Felszerelés pont** = `MAX(forgatás pont, súly pont)`, l. [md/010_03_06](https://github.com/kaktusztea/szilankrpg/blob/master/md/010_03_06_felszereles.md).
 - **Erőlimit** = Erőbónusz limit: a sebzésbe (SP) fordítható Erő felső plafonja; `99` = nincs plafon (`064_02_06`).
+- **Súly** = a tényleges súlykategória (Idea, anyag és nyél eltolása után); ebből jön a **Min Erő** (`064_02_06`: ha nincs meg, `Hátrány-1` a Támadó dobásra).
 - **Extrák** (`extrak.yaml`): a bázisra jövő, feltételhez kötött hatások neve. A lista a **felkészítetlen** bázist mutatja; ezek szituációsan jönnek rá.
 
 A hajító- és lőfegyverek nincsenek benne.

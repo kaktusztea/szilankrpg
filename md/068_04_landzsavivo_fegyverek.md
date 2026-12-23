@@ -43,6 +43,7 @@ Alabárd
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
     Pajzsrongáló
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -66,6 +67,7 @@ Bot, hosszú
     Beszorítható (nagyon)
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -88,6 +90,7 @@ Lándzsa, átlagos
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -111,6 +114,7 @@ Lándzsa, keskeny hegyű
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -134,6 +138,7 @@ Lándzsa, széles hegyű
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -158,6 +163,7 @@ Pika, keskeny hegyű
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
     Pikás közrefogása
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -182,6 +188,7 @@ Pika, széles hegyű
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
     Pikás közrefogása
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -202,6 +209,7 @@ Szigony, egykezes
     Páncéltalant jobban sebez
     Beakad (40%)
     Manőver Fegyvertörés ellene könnyebb (fanyél)
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -226,6 +234,7 @@ Szigony, kétkezes
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -236,8 +245,7 @@ Kopja, harci
   Hossz: 4
   Átütés: 5
   Erőlimit: 0
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: szúró
   Sebzéstípus: elsődleges
   Forgatás: kétkezes
@@ -245,6 +253,7 @@ Kopja, harci
   Extrák:
     Kopja lovas rohamban
     Lefegyverzésre alkalmatlan
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A
     fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0)
     - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham
@@ -259,8 +268,7 @@ Kopja, torna
   Hossz: 4
   Átütés: 0
   Erőlimit: 0
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: szúró
   Sebzéstípus: elsődleges
   Forgatás: kétkezes
@@ -268,6 +276,7 @@ Kopja, torna
   Extrák:
     Kopja lovas rohamban
     Lefegyverzésre alkalmatlan
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
     személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
     beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez

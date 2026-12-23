@@ -469,19 +469,32 @@ class MdFegyverBlokk(unittest.TestCase):
     def _fegyver(*forgatások, **mezők):
         mód = {'aktor': 'él', 'jelleg': 'vágó-íves', 'sebzéstípus': 'elsődleges', 'TÉ': 4, 'VÉ': 3, 'SP': 6,
                'Átütés': 0, 'Sebesség': 8, 'Erőlimit': 99, 'FP': False}
-        return {'név': 'X', 'kategória': 'kardvívó', 'megjegyzés': '', 'fegyverhossz': 3, 'akadály': 0, 'súly': 'átlagos',
+        return {'név': 'X', 'kategória': 'kardvívó', 'megjegyzés': '', 'fegyverhossz': 3, 'akadály': 0, 'súly': 'átlagos', 'erő_követelmény': 0,
                 'övön_hordható': False, 'felszerelés_pont': 0, 'extrák': [], 'módok': [{**mód, 'Forgatás': f} for f in forgatások], **mezők}
 
     def test_egy_aktor_lapos(self):
         sorok = self.sync.blokk(self._fegyver('egykezes')).split('\n')
         self.assertEqual(sorok[:3], ['X', '  TÉ: 4;  VÉ: 3;  SP: +6', '  Sebesség: 8'])
-        self.assertEqual(sorok[-3:], ['  Felszerelés pont: 0', '  Extrák: -', '  Megjegyzés: -'])
-        self.assertIn('\n  Táp SUM: +2\n  Megjegyzés: -', self.sync.blokk(self._fegyver('egykezes'), 2))
+        self.assertEqual(sorok[-3:], ['  Extrák: -', '  Súly: átlagos;  Min Erő: -', '  Megjegyzés: -'])
+        self.assertIn('\n  Táp SUM: +2\n  Súly: ', self.sync.blokk(self._fegyver('egykezes'), 2))
+        kivétel = self._fegyver('egykezes')
+        kivétel['módok'][0]['aktor'] = 'kivétel'
+        self.assertIn('\n  Aktorok: -\n  Sebzésjelleg:', self.sync.blokk(kivétel))
 
     def test_tobb_aktor_beagyazott_es_egykezes_fogas(self):
         b = self.sync.blokk(self._fegyver('másfélkezes', 'másfélkezes · 1 kézzel'))
         self.assertIn('\n    él\n      Sebzésjelleg: vágó-íves', b)
         self.assertIn('\n    él (1 kézzel)\n', b)
+
+    def test_suly_es_ero_kovetelmeny(self):
+        b = self.sync.blokk(self._fegyver('egykezes', súly='nehéz', erő_követelmény=2))
+        self.assertIn('\n  Súly: nehéz;  Min Erő: 2\n  Megjegyzés: ', b)
+        # handwritten: Nagy Pajzs from its weight, Közepes Pajzs from its own value
+        fix = {w['név']: (w['súly'], w['erő_követelmény']) for w in self.export.build() if w['kategória'] == 'pajzs'}
+        self.assertEqual(fix, {'Kis Pajzs': ('könnyű', 0), 'Közepes Pajzs': ('átlagos', 1), 'Nagy Pajzs': ('nehéz', 2)})
+        # effective category: Idea 4 makes the base "nehéz" one step lighter
+        slan = next(w for w in self.export.build() if w['név'] == 'Kard, Slan csatakard')
+        self.assertEqual((slan['súly'], slan['erő_követelmény']), ('átlagos', 0))
 
     def test_felszereles_pont_es_akadaly(self):
         pont = lambda *f, **m: self.export.felszereles_pont(self._fegyver(*f, **m))

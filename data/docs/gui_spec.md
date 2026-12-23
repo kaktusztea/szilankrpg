@@ -1063,7 +1063,7 @@ Egyetlen görgethető nézetben, felülről lefelé. A szekciók összecsukható
   - AUTO sorok: a felvett fegyverek + pajzs + páncél (read-only név). A méret-chip picker 2 opciós: `nincs` ↔ a tárgy FIX értéke. „nincs" → fegyvernél `FegyverPeldany.felszerelésben=false`, pajzs/páncélnál `felszerelés.kizárt_auto`. A nem-számító sor halvány (`.felsz-row-off`).
   - Kézi sorok: szabad `név` input + méret-chip picker 4 opciós (`nincs`=törlés, `kicsi/közepes/nagy`). Tárolás: `felszerelés.tárgyak[]`.
   - Mindig 1 üres sor alul; a `név`-be írva új tárgy jön létre (default közepes) → új üres sor nyílik.
-- Pont: kicsi:0, közepes:1, nagy:2; fegyver `max(hossz_pont, súly_pont)` (VAGY-VAGY); páncél csak ≥ `páncél_lefedettség_min` lefedettségnél. Konstans: `konstansok.yaml` `felszerelés`.
+- Pont: kicsi:0, közepes:1, nagy:2; fegyver: a `fegyverek_v2.json` kész `felszerelés_pont`-ja (a generátor számolja: `max(hossz_pont, súly_pont)`); páncél csak ≥ `páncél_lefedettség_min` lefedettségnél. Konstans: `konstansok.yaml` `felszerelés`.
 - Picker: `OverlayPortal` (createPortal, Escape zár, backdrop zár), kiválasztás = bezárás.
 
 ### 0b. Akadály (accordion, alapból csukva) - a Felszerelés alatt

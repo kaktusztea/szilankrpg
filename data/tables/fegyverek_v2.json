@@ -1801,7 +1801,7 @@
     "megjegyzés": "",
     "fegyverhossz": 7,
     "akadály": 1,
-    "súly": "nehéz",
+    "súly": "átlagos",
     "övön_hordható": false,
     "ár": 20,
     "ár_alap": 2,
@@ -3431,6 +3431,7 @@
   },
   {
     "név": "Garott",
+    "súly": "könnyű",
     "kategória": "közelharci",
     "megjegyzés": "Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára feszül. Áldozat Leforgatás/Irányítás manőverrel terelhető. Szabadulás: Belharcból kibontakozás manőver, Nehézség:9 (magasabb, mint az alap). A Garott használója is kiszolgáltatott: Helyhez kötve módosítókat szenved el.",
     "fegyverhossz": -1,
@@ -3469,12 +3470,12 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél"
   },
   {
     "név": "Hárító: Csatakesztyű",
+    "súly": "átlagos",
     "kategória": "kardvívó",
     "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár, további bónusz nem.",
     "fegyverhossz": 0,
@@ -3508,13 +3509,13 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
   },
   {
     "név": "Hárító: Alkarvédő",
+    "súly": "átlagos",
     "kategória": "közelharci",
     "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
@@ -3552,13 +3553,13 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
   },
   {
     "név": "Hárító: Tonfa",
+    "súly": "könnyű",
     "kategória": "közelharci",
     "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
@@ -3596,13 +3597,13 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
   },
   {
     "név": "Hárító: Köpeny",
+    "súly": "könnyű",
     "kategória": "kardvívó",
     "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
     "fegyverhossz": 0,
@@ -3632,13 +3633,13 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
   },
   {
     "név": "Kopja, harci",
+    "súly": "átlagos",
     "kategória": "lándzsavívó",
     "megjegyzés": "Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
     "fegyverhossz": 4,
@@ -3672,13 +3673,13 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 2
   },
   {
     "név": "Kopja, torna",
+    "súly": "átlagos",
     "kategória": "lándzsavívó",
     "megjegyzés": "Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
     "fegyverhossz": 4,
@@ -3712,13 +3713,13 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 2
   },
   {
     "név": "Kis Pajzs",
+    "súly": "könnyű",
     "kategória": "pajzs",
     "megjegyzés": "",
     "fegyverhossz": 0,
@@ -3748,15 +3749,16 @@
     ],
     "idea_default": 0,
     "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
   },
   {
     "név": "Közepes Pajzs",
+    "súly": "átlagos",
     "kategória": "pajzs",
-    "megjegyzés": "Erő követelmény: +1.",
+    "megjegyzés": "",
+    "erő_követelmény": 1,
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": false,
@@ -3787,16 +3789,15 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
-    "súly": "átlagos",
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 1
   },
   {
     "név": "Nagy Pajzs",
+    "súly": "nehéz",
     "kategória": "pajzs",
-    "megjegyzés": "Erő követelmény: +2. Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.",
+    "megjegyzés": "Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.",
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": false,
@@ -3827,8 +3828,7 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
-    "súly": "átlagos",
+    "erő_követelmény": 2,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 2

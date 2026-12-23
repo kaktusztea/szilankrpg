@@ -45,8 +45,10 @@ def blokk(w, sum_=None):
     """One weapon as code block text (without the fences). `sum_`: extra "Táp SUM" line (wiki_fegyverlista.py only)."""
     modok, elso = w["módok"], w["módok"][0]
     if len(modok) == 1:
+        # "kivétel": internal marker of the handwritten weapons (fegyverek_fixed.json), means nothing to a player
+        aktorok = ["Aktorok: -"] if elso["aktor"] == "kivétel" else ["Aktorok:", f"  {elso['aktor']}"]
         sorok = [_harcertek(elso), _sebesseg(elso), f"Hossz: {w['fegyverhossz']}", f"Átütés: {elso['Átütés']}",
-                 f"Erőlimit: {elso['Erőlimit']}", "Aktorok:", f"  {elso['aktor']}", *_sebzes(elso),
+                 f"Erőlimit: {elso['Erőlimit']}", *aktorok, *_sebzes(elso),
                  f"Forgatás: {elso['Forgatás']}"]
     else:
         sorok = [f"Hossz: {w['fegyverhossz']}", f"Forgatás: {elso['Forgatás']}", "Aktorok:"]
@@ -61,6 +63,7 @@ def blokk(w, sum_=None):
     sorok += ["Extrák:", *(f"  {e}" for e in extrak)] if extrak else ["Extrák: -"]
     if sum_ is not None:
         sorok.append(f"Táp SUM: {sum_:+d}")
+    sorok.append(f"Súly: {w['súly']};  Min Erő: {w['erő_követelmény'] or '-'}")
     sorok += textwrap.wrap(f"Megjegyzés: {w['megjegyzés'] or '-'}", MEGJEGYZES_SZELESSEG - 2,
                            subsequent_indent="  ", break_long_words=False, break_on_hyphens=False)
     return "\n".join([w["név"], *(f"  {s}" for s in sorok)])

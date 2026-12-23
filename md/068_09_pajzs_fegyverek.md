@@ -27,14 +27,14 @@ Kis Pajzs
   Hossz: 0
   Átütés: 0
   Erőlimit: 0
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
   Felszerelés pont: 0
   Extrák:
     Belharcos fegyver
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -45,8 +45,7 @@ Közepes Pajzs
   Hossz: 0
   Átütés: 0
   Erőlimit: 2
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
@@ -54,7 +53,8 @@ Közepes Pajzs
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
-  Megjegyzés: Erő követelmény: +1.
+  Súly: átlagos;  Min Erő: 1
+  Megjegyzés: -
 ```
 
 ```
@@ -64,8 +64,7 @@ Nagy Pajzs
   Hossz: 0
   Átütés: 0
   Erőlimit: 4
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
@@ -73,9 +72,9 @@ Nagy Pajzs
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
-  Megjegyzés: Erő követelmény: +2. Legfeljebb 2 fegyverhossz-kategóriájú fegyver
-    lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést
-    ad.
+  Súly: nehéz;  Min Erő: 2
+  Megjegyzés: Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik
+    kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.
 ```
 
 <!-- tag: md_table_pajzs_end -->

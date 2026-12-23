@@ -138,14 +138,13 @@ def _fegyver_json(r):
             "Erőlimit": m["erőbónusz_limit"],
             "FP": bool(m.get("puha", False)),
         })
-    # erő_követelmény fegyver-szintű (nem mód-szintű): a súly-kategória tulajdonsága, minden
+    # súly (tényleges kategória: Idea / anyag / nyél eltolás után) és erő_követelmény fegyver-szintű: minden
     # mód ugyanazt kapja (md/064_02_06 "Fegyverek Erő követelménye" - Hátrány-1 Támadó dobásra,
     # ha a karakter Ereje nem éri el).
-    erő_követelmény = f.modok(ero=0)[0]["erő_követelmény"] if módok else 0
+    súly, erő_követelmény = ((m := f.modok(ero=0)[0])["súly"], m["erő_követelmény"]) if módok else ("átlagos", 0)
 
     extra_ids = extra_id_lista(r)
     akadály = fv.get("akadály", 0)
-    súly = fv.get("súly", "átlagos")
 
     return {
         "név": r["név"],
@@ -180,11 +179,10 @@ def build():
     with open(bal.DATA_DIR / "fegyverek_fixed.json", encoding="utf-8") as fh:
         fixed = json.load(fh)
     # A fixed fegyverek (Garott, hárítók, Kopják) gyári Ideája 0 - egységes v2 séma (idea_default mindenütt).
-    # Nincs súly paraméterük (aktor:"kivétel") → erő_követelmény mindig 0.
+    # A súly itt leíró (a kézzel írt SP / Sebesség már tartalmazza); az erő_követelmény ebből jön, hacsak a rekord nem adja meg (Közepes Pajzs).
     for r in fixed:
         r.setdefault("idea_default", 0)
-        r.setdefault("erő_követelmény", 0)
-        r.setdefault("súly", "átlagos")
+        r.setdefault("erő_követelmény", bal.SULY[r["súly"]]["erő_követelmény"])
         # A fixed fegyverekre (Garott, hárítók, Kopják, Pajzsok) nincs fa/fém ár-modell (nem mennek
         # át a generátoron) - ár null, a webapp chip ilyenkor nem jelenít árat.
         r.setdefault("ár", None)

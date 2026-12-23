@@ -14,6 +14,12 @@ VÉ:+16 - Nagy pajzs
          Erő: min +2
 ```
 
+```
+Kizárólag pajzzsal támadáskor:
+  Erő minimum nem teljesül:
+    Hátrány-1 Támadó dobásra
+```
+
 🔆 A pajzs `TÉ` értéke csak akkor használatos, ha kizárólagosan pajzzsal akarunk harcolni, és nem használunk más fegyvert.
 
 <br />

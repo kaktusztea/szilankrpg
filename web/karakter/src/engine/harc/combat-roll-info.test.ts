@@ -80,6 +80,15 @@ describe('collectDobásInfo - Erő-követelmény (md/064_02_06)', () => {
     expect(info.téHatások.find(x => x.forrás.includes('Erő hiány'))).toBeUndefined();
   });
 
+  it('pajzs mint fegyver (valódi adat): Kis nincs, Közepes Erő 1, Nagy Erő 2', () => {
+    const { fegyverek } = loadGameDataSync();
+    const hiány = (név: string, k: Karakter) => collectDobásInfo(sessionNincsTaktika, k, makeData(), fegyverek.find(f => f.név === név))
+      .téHatások.filter(x => x.forrás.includes('Erő hiány')).map(x => x.érték);
+    const erőNélkül = { fortélyok: [], tulajdonságok: { erő: 0 } } as unknown as Karakter;
+    expect(['Kis Pajzs', 'Közepes Pajzs', 'Nagy Pajzs'].map(n => hiány(n, erőNélkül))).toEqual([[], [-1], [-1]]);
+    expect(['Közepes Pajzs', 'Nagy Pajzs'].map(n => hiány(n, karakterGyenge))).toEqual([[], [-1]]);
+  });
+
   it('nincs büntetés, ha nincs átadva aktív fegyver', () => {
     const info = collectDobásInfo(sessionNincsTaktika, karakterGyenge, makeData());
     expect(info.téHatások.find(x => x.forrás.includes('Erő hiány'))).toBeUndefined();

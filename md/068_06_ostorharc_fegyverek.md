@@ -22,6 +22,7 @@ Korbács
     SFÉ dupla ellene
     Pajzs megkerülése
     Fegyvertörés-immunis
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -46,6 +47,7 @@ Ostor
     Pajzs megkerülése
     Fegyvertörés-immunis
     Manőver Távoltartás alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -72,6 +74,7 @@ Ostorkard
     Pajzs megkerülése
     Fegyvertörés-immunis
     Manőver Távoltartás alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Urumi néven is ismert.
 ```
 

@@ -28,6 +28,7 @@ Kard, dzsenn szablya
     Páncéltalant jobban sebez
     SFÉ dupla ellene
     Lóhátról hatékony
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -52,6 +53,7 @@ Kard, emrelin
       Erőlimit: 99
   Felszerelés pont: 0
   Extrák: -
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -72,6 +74,7 @@ Kard, handzsár
     Manőver Lefegyverezés ellene könnyebb
     Lóhátról hatékony
     Pajzsrongáló
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -98,6 +101,7 @@ Kard, hiequar
   Extrák:
     Manőver Precíz támadás pontosabb
     Manőver Mesterjel alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: elf
 ```
 
@@ -123,6 +127,7 @@ Kard, hosszú
   Felszerelés pont: 0
   Extrák:
     Lefegyverzésre alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -152,6 +157,7 @@ Kard, jatagán
     Fegyvertörésre kevésbé alkalmas
     Manőver Lefegyverezés ellene könnyebb
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -182,6 +188,7 @@ Kard, kétkezes
     Beszorítható (nagyon)
     Manőver Csonkolás alkalmas
     Pajzsrongáló
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -206,6 +213,7 @@ Kard, khossas
       Erőlimit: 3
   Felszerelés pont: 0
   Extrák: -
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: elf
 ```
 
@@ -233,6 +241,7 @@ Kard, kígyó
     Páncéltalant jobban sebez
     SFÉ dupla ellene
     Lóhátról hatékony
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -258,6 +267,7 @@ Kard, lovag
   Felszerelés pont: 1
   Extrák:
     Lefegyverzésre alkalmas
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -298,6 +308,7 @@ Kard, másfélkezes
   Extrák:
     Manőver Precíz támadás - rések között
     Beszorítható (enyhén)
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -339,6 +350,7 @@ Kard, mesterkard
     Lefegyverzésre kevésbé alkalmas
     Manőver Precíz támadás - rések között
     Beszorítható (enyhén)
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -364,6 +376,7 @@ Kard, predoci egyeneskard
   Felszerelés pont: 0
   Extrák:
     Lefegyverzésre alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -393,6 +406,7 @@ Kard, rapír
     Zúzó fegyver ellen rosszabb
     Manőver Távoltartás alkalmas
     Manőver Mesterjel alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -420,6 +434,7 @@ Kard, rövid
     Fegyvertörésre kevésbé alkalmas
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -460,6 +475,7 @@ Kard, Slan
   Extrák:
     Különleges felkészítés
     Beszorítható (enyhén)
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -488,6 +504,7 @@ Kard, Slan csatakard
     Beszorítható (nagyon)
     Manőver Csonkolás alkalmas
     Pajzsrongáló
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -515,6 +532,7 @@ Kard, Slan rövid
     Különleges felkészítés
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -542,6 +560,7 @@ Kard, szablya
     Páncéltalant jobban sebez
     SFÉ dupla ellene
     Lóhátról hatékony
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -568,6 +587,7 @@ Mara-sequor
   Extrák:
     Különleges felkészítés
     Beszorítható (enyhén)
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -589,6 +609,7 @@ Meneth
     Páncéltalant jobban sebez
     SFÉ dupla ellene
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -617,6 +638,7 @@ Sequor
     Páncéltalant jobban sebez
     Fegyvertörésre kevésbé alkalmas
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -647,6 +669,7 @@ Tőrkard
     Manőver Precíz támadás - rések között
     Manőver Precíz támadás pontosabb
     Manőver Mesterjel alkalmas
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -666,6 +689,7 @@ Vívóbot
   Extrák:
     Fegyvertörésre kevésbé alkalmas
     Manőver Fegyvertörés ellene könnyebb (fanyél)
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -676,8 +700,7 @@ Hárító: Csatakesztyű
   Hossz: 0
   Átütés: 0
   Erőlimit: 99
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
@@ -686,6 +709,7 @@ Hárító: Csatakesztyű
     Manőver Lefegyverzés ellene nehezebb
     Fegyvertörés-immunis
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
     használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív
     VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi
@@ -699,8 +723,7 @@ Hárító: Köpeny
   Hossz: 0
   Átütés: 0
   Erőlimit: 0
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
@@ -708,6 +731,7 @@ Hárító: Köpeny
   Extrák:
     Hárítás csak rövid fegyver ellen
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
     használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre
     vonatkozik, ha támadásra próbálják használni.

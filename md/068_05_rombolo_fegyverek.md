@@ -22,6 +22,7 @@ Balta
     Beakad (20%)
     Pajzsrongáló
     Övön hordható
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -40,6 +41,7 @@ Bot, furkós
   Felszerelés pont: 0
   Extrák:
     Manőver Fegyvertörés ellene könnyebb (fanyél)
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -58,6 +60,7 @@ Buzogány, egykezes
   Felszerelés pont: 1
   Extrák:
     Pajzsrongáló
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -79,6 +82,7 @@ Buzogány, kétkezes
     Beszorítható (nagyon)
     Manőver Áttörés alkalmas
     Pajzsrongáló
+  Súly: súlyos;  Min Erő: 3
   Megjegyzés: -
 ```
 
@@ -98,6 +102,7 @@ Buzogány, láncos
   Extrák:
     Önsebzés-kockázat: közepes
     Láncos: pajzs VÉ felezés
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -116,6 +121,7 @@ Buzogány, shadleki
   Felszerelés pont: 1
   Extrák:
     Pajzsrongáló
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -135,6 +141,7 @@ Buzogány, tollas
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -156,6 +163,7 @@ Csatabárd, egykezes
     Beakad (20%)
     Pajzsrongáló
     Övön hordható
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -179,6 +187,7 @@ Csatabárd, kétkezes
     Manőver Csonkolás alkalmas
     Manőver Áttörés alkalmas
     Pajzsrongáló
+  Súly: súlyos;  Min Erő: 3
   Megjegyzés: -
 ```
 
@@ -205,6 +214,7 @@ Csatacsákány
   Extrák:
     Beakad (40%)
     Pajzsrongáló
+  Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```
 
@@ -234,6 +244,7 @@ Harci kalapács
     Beszorítható (nagyon)
     Manőver Áttörés alkalmas
     Pajzsrongáló
+  Súly: súlyos;  Min Erő: 3
   Megjegyzés: -
 ```
 

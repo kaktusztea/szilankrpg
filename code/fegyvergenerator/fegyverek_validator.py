@@ -8,7 +8,7 @@ Ellenőriz:
   - katalógus-alapú kereszthivatkozások: aktor/súly/idea/alapanyag/fejdarab/hossz a
     konstansok.yaml-ból, modosito-id-k a extrak.yaml-ból
   - elvart: az aktorok érvényesek és [TÉ, VÉ] két egész
-  - fegyverek_fixed.json: az `extrák` id-k léteznek az extrak.yaml-ban (a fixed fegyver nem örököl, csak ezek hatnak)
+  - fegyverek_fixed.json: a `súly` ismert kategória, az `extrák` id-k léteznek az extrak.yaml-ban (a fixed fegyver nem örököl, csak ezek hatnak)
 
 A szabályok a sémából és a katalógusokból jönnek - a szkriptben NINCS beégetett adat.
 
@@ -113,6 +113,8 @@ def validate():
                                 hibak.append(f"{cimke}.teszt.{mezo}[{aktor}]: [TÉ, VÉ] két egész kell, kapott {val!r}")
     with open(DATA / "fegyverek_fixed.json", encoding="utf-8") as fh:
         for r in json.load(fh):
+            if r.get("súly") not in forras["súly"]:
+                hibak.append(f"[{r.get('név', '???')}] (fegyverek_fixed.json): hiányzó vagy ismeretlen súly {r.get('súly')!r}")
             for eid in r.get("extrák", []):
                 if eid not in forras["extrak"]:
                     hibak.append(f"[{r.get('név', '???')}] (fegyverek_fixed.json): ismeretlen extra {eid!r} (nincs az extrak.yaml-ban)")

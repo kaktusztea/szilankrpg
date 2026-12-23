@@ -1,6 +1,6 @@
 # Fegyvergenerátor
 
-Fontos: ez a fejezet **nem szükséges a játékhoz** - a fegyverek harcértékei már készen vannak a [fegyvertáblázatokban](068_00_fegyverek.md).\
+Fontos: ez a fejezet **nem szükséges a játékhoz** - a fegyverek harcértékei már készen vannak a [fegyver-fejezetekben](068_00_fegyverek.md).\
 Az alábbiakra használható:
 
 - **Megérteni**, hogyan lettek a fegyverek értékei legenerálva.
@@ -61,8 +61,8 @@ Ami valamiben erősít, máshol gyengít: a nehéz fegyver nagyobbat üt, de las
 7. Erőbónusz-limit    kell-e plafon (kisebb fegyverek)
 8. Számolás           képletekkel, aktoronként
                       egy fegyvermód
-9. Ellenőrzés         hasonló táblázatbeli
-                      fegyverrel (lásd a végén)
+9. Ellenőrzés         hasonló kész fegyverrel
+                      (lásd a végén)
 ```
 
 ---
@@ -379,7 +379,7 @@ egyébként    → a fejdarab-szám  (az alabárd 2 feje duplán számít)
 
 A **teljes gyári ár** = ár_alap × alapanyag × Idea - de az alapanyag és az Idea a felvett
 példányon hangolódik, ezért a játékos-oldali szorzók a [Fegyverek ára](068_01_05_fegyverek_ara.md)
-fejezetben szerepelnek. A generátor az `ár_alap`-ot adja a fegyvertáblába; a példány ára ebből
+fejezetben szerepelnek. A generátor az `ár_alap`-ot adja a fegyver adatai közé; a példány ára ebből
 × a hangolt anyag × Idea.
 
 <br />
@@ -408,7 +408,7 @@ A zúzó a páncélos ellenfél válasza, a vágó-íves a páncéltalané, a sz
 
 ## Kidolgozott példák
 
-A `GAME` értékek Erőbónusz nélküli bázisértékek, ahogy a fegyvertáblázatokban.
+A `GAME` értékek Erőbónusz nélküli bázisértékek, ahogy a fegyver-fejezetekben.
 
 ### ⚡ Hosszú kard (a számolás lépésenként)
 
@@ -559,7 +559,7 @@ Ami nem vezethető le a paraméterekből (beakadás, különleges felkészítés
 
 ### ⚜️ Ellenőrzés
 
-Kész fegyvernél vesd össze az értékeit egy hasonló táblázatbeli fegyverrel
+Kész fegyvernél vesd össze az értékeit egy hasonló, már meglévő fegyverrel
 
 - [Közelharci](068_02_kozelharci_fegyverek.md)
 - [Kardvívó](068_03_kardvivo_fegyverek.md)

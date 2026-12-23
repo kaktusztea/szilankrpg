@@ -23,6 +23,7 @@ Béltépő
     Pocsék védekező (páncélos ellen)
     Beakad (40%)
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -43,6 +44,7 @@ Bot, rövid
     Belharcos fegyver
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -72,6 +74,7 @@ Dzsambia
     Páncéltalant jobban sebez
     Manőver Lefegyverezés ellene könnyebb
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -95,6 +98,7 @@ Karambit
     Fegyvertörésre kevésbé alkalmas
     SFÉ dupla ellene
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: Gyűrűs markolatú, görbe tépőpenge. Vágásra jó, szúrásra nem.
 ```
 
@@ -123,6 +127,7 @@ Kés
     Fegyvertörésre kevésbé alkalmas
     Manőver Lefegyverezés ellene könnyebb
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -142,6 +147,7 @@ Kő
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -170,6 +176,7 @@ Levéltőr
     Fegyvertörésre kevésbé alkalmas
     Manőver Precíz támadás pontosabb
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -189,6 +196,7 @@ Markolatgomb
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: A kard markolatgombjával ütés. Ugyanazok az értékei, mint a
     Vasökölnek.
 ```
@@ -216,6 +224,7 @@ Méregfog
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Sebzéskor a tárolt mérget befecskendezi. Ár: 5x szorzó
     (méreg-tartó mechanizmus).
 ```
@@ -244,6 +253,7 @@ Pugoss
     Különleges felkészítés
     Manőver Precíz támadás pontosabb
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -265,6 +275,7 @@ Puszta kéz
     Puszta kéz belharcban
     Fegyvertörésre alkalmatlan
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -292,6 +303,7 @@ Ramiera
     Különleges felkészítés
     Manőver Precíz támadás pontosabb
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -319,6 +331,7 @@ Tőr
     Belharcos fegyver
     Fegyvertörésre kevésbé alkalmas
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -345,6 +358,7 @@ Tőr, kígyó
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -364,6 +378,7 @@ Tőr, ököl
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Tenyérbe rejtett ököltőr.
 ```
 
@@ -386,6 +401,7 @@ Tőr, páncélszúró
     Manőver Precíz támadás - rések között
     Beakad (40%)
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -413,6 +429,7 @@ Tőr, Slan
     Különleges felkészítés
     Manőver Precíz támadás pontosabb
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -432,6 +449,7 @@ Vasököl / páncélkesztyű
   Extrák:
     Belharcos fegyver
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
 
@@ -442,8 +460,7 @@ Garott
   Hossz: -1
   Átütés: 0
   Erőlimit: 5
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: vágó-íves
   Sebzéstípus: elsődleges
   Forgatás: kétkezes
@@ -453,6 +470,7 @@ Garott
     SFÉ dupla ellene
     Manőver Rávetődés hátulról alkalmas
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP
     mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet
     követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára
@@ -468,8 +486,7 @@ Hárító: Alkarvédő
   Hossz: 0
   Átütés: 0
   Erőlimit: 0
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
@@ -479,6 +496,7 @@ Hárító: Alkarvédő
     Fegyvertörés-immunis
     Hárítás csak rövid fegyver ellen
     Övön hordható
+  Súly: átlagos;  Min Erő: -
   Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
     használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre
     vonatkozik, ha támadásra próbálják használni.
@@ -491,8 +509,7 @@ Hárító: Tonfa
   Hossz: 0
   Átütés: 0
   Erőlimit: 0
-  Aktorok:
-    kivétel
+  Aktorok: -
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
@@ -502,6 +519,7 @@ Hárító: Tonfa
     Manőver Lefegyverzés ellene nehezebb
     Hárítás csak rövid fegyver ellen
     Övön hordható
+  Súly: könnyű;  Min Erő: -
   Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
     használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre
     vonatkozik, ha támadásra próbálják használni.
