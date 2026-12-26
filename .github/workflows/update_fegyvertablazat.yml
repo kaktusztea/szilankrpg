@@ -6,6 +6,7 @@ on:
     paths:
       - 'data/sources/fegyverek/**.yaml'
       - 'data/sources/fegyverek/fegyverek_fixed.json'
+      - 'data/sources/fegyverek/tavfegyverek_fixed.json'
       - 'code/fegyvergenerator/md_fegyvertablak_sync.py'
       - 'code/fegyvergenerator/json_export.py'
       - 'data/gen/common.py'
@@ -28,6 +29,7 @@ on:
     paths:
       - 'data/sources/fegyverek/**.yaml'
       - 'data/sources/fegyverek/fegyverek_fixed.json'
+      - 'data/sources/fegyverek/tavfegyverek_fixed.json'
       - 'code/fegyvergenerator/md_fegyvertablak_sync.py'
       - 'code/fegyvergenerator/json_export.py'
       - 'data/gen/common.py'

@@ -481,6 +481,23 @@ class MdFegyverBlokk(unittest.TestCase):
         kivétel['módok'][0]['aktor'] = 'kivétel'
         self.assertIn('\n  Aktorok: -\n  Sebzésjelleg:', self.sync.blokk(kivétel))
 
+    def test_tavfegyver(self):
+        w = {'név': 'X', 'kategória': 'hajító', 'CÉ': 3, 'Osztó': 2, 'SP': 3, 'Sebesség': 9, 'Átütés': 0, 'erőbónusz_limit': 1, 'sebzésjelleg': 'Z',
+             'forgatás': 'egykezes', 'hatótáv_bázis': 5, 'hatótáv_erő_szorzó': 3, 'extrák': ['tavharc_hurok'], 'megjegyzés': ''}
+        self.assertEqual(self.sync.tav_blokk(w), '''X
+  CÉ: 3;  Osztó: 2;  SP: +3
+  Sebesség: 9
+  Hatótáv: 5m + (Erő x 3)
+  Átütés: 0
+  Erőlimit: 1
+  Sebzésjelleg: zúzó
+  Forgatás: egykezes
+  Extrák:
+    Távharc Hurok
+  Megjegyzés: -''')
+        self.assertIn('SP: -\n  Sebesség: -\n', self.sync.tav_blokk({**w, 'SP': -99, 'Sebesség': -1}))
+        self.assertIn('SP: spec\n  Sebesség: spec\n  Hatótáv: spec\n', self.sync.tav_blokk({**w, 'kategória': 'mágikus'}))
+
     def test_tobb_aktor_beagyazott_es_egykezes_fogas(self):
         b = self.sync.blokk(self._fegyver('másfélkezes', 'másfélkezes · 1 kézzel'))
         self.assertIn('\n    él\n      Sebzésjelleg: vágó-íves', b)

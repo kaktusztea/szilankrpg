@@ -6,9 +6,9 @@ A távolsági fegyverek több kategóriába sorolhatóak attól függően, hogy 
 
 A lenti általános értékek irányadóak - a konkrét fegyverek jellemzői az alábbi linkeken találhatóak:
 
-### → [Hajítófegyverek táblázata](068_07_hajitofegyverek.md)
+### → [Hajítófegyverek](068_07_hajitofegyverek.md)
 
-### → [Lőfegyverek táblázata](068_08_lofegyverek.md)
+### → [Lőfegyverek](068_08_lofegyverek.md)
 
 ---
 
@@ -117,7 +117,7 @@ Harckeret =
 
 ✅ [Harckeret](063_04_tamadasok_szama_fegyverrel.md#harckeret) rendszert használjuk
 
-🏹 Távolsági fegyverek **Sebesség** értékeit lásd itt: [Hajítófegyverek táblázata](068_07_hajitofegyverek.md), [Lőfegyverek táblázata](068_08_lofegyverek.md)
+🏹 Távolsági fegyverek **Sebesség** értékeit lásd itt: [Hajítófegyverek](068_07_hajitofegyverek.md), [Lőfegyverek](068_08_lofegyverek.md)
 
 ❌ [Nyílpuskáknak](075_nyilpuskak_ujratoltese.md) nincs **Sebesség** értéke. Ezt mérsékelheti a [Nyílpuska újratöltés fejlesztése](fortelyok.tavharc/nyilpuska_ujratoltes_fejlesztese.md) harci fortély
 

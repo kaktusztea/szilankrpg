@@ -25,6 +25,13 @@ md_szinkron:
     md: 068_09_pajzs_fegyverek.md
     tag_start: "<!-- tag: md_table_pajzs_start -->"
     tag_end: "<!-- tag: md_table_pajzs_end -->"
+  # Távfegyverek (tavfegyverek_fixed.json): szakasz = harcmodor; tag: "<!-- tag: md_table_tavfegyver_<tag>_start -->" / _end
+  távfegyver:
+    Hajítás: {md: 068_07_hajitofegyverek.md, tag: hajitas}
+    Íjászat: {md: 068_08_lofegyverek.md, tag: ijaszat}
+    Lövészet: {md: 068_08_lofegyverek.md, tag: loveszet}
+    Mágikus célzás: {md: 068_08_lofegyverek.md, tag: magikus}
+    kihagy: ["🔆 Nem dobásra készített tárgy"]   # saját, kézzel írt szakasza van (068_07)
 
 # wiki_fegyverlista.py
 wiki_fegyverlista:

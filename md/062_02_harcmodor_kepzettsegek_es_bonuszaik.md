@@ -40,7 +40,7 @@ A `Szilánk` rendszere az alábbi (Primer) harci képzettségeket ismeri, az al�
 - **Ostorharc**: hajlékony, ostorjellegű fegyverek
 - **Hajítás**: dobófegyverek a tőrtől a dárdáig
 - **Íjászat**: íjak
-- **Lövészet**: számszeríjak
+- **Lövészet**: számszeríjak, fúvócsövek
 - **Ostromlövészet**: nagy hajító/lövő ostromgépek
 - **Mágikus lövészet**: mentális ismeret mágiatudóknak mágikus lövedékek, célzott hatások alkalmazására
 

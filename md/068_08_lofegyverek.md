@@ -1,6 +1,8 @@
 ## Lőfegyverek harcértékei
 
-A Lőfegyverek sebzése általánosságban **Szúró** jellegű. Ahol ez másként van, ott az adott fegyver leírásánál a "**Speciális/Megjegyzés**" oszlopban ezt külön feltüntetjük.
+A Lőfegyverek sebzése általánosságban **Szúró** jellegű. A kivételeket a fegyver "Sebzésjelleg" sora mutatja.
+
+A lenti fegyverstatisztikák automatikusan generáltak. Az Extrák leírása: [Fegyver Extrák](068_01_03_fegyver_extrak.md).
 
 Íjaknál az **Erőbónusz** mindig hozzáadódik az **SP** értékhez, az **Erőbónusz limit**ig.
 
@@ -8,19 +10,75 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 
 ### Íjász lőfegyverek
 
-<!-- tag: md_table_tavfegyver_start -->
+<!-- tag: md_table_tavfegyver_ijaszat_start -->
 
-| Fegyver                 | CÉ  | Osztó |   SP   | Sebesség | Sebzés módja | Forgatás módja | Erőbónusz limit | Átütés | Hatótáv | Kategória | Speciális / Megjegyzés                                                     |
-| ----------------------- | :-: | :---: | :----: | :------: | :----------: | :------------: | :-------------: | :----: | ------: | --------- | -------------------------------------------------------------------------- |
-| Rövid íj                | `3` |  `4`  |  `+1`  |   `6`    |     `S`      |    kétkezes    |       `2`       |  `0`   |   `60m` | lőfegyver |                                                                            |
-| Hosszú íj               | `4` |  `4`  |  `+3`  |   `8`    |     `S`      |    kétkezes    |       `3`       |  `0`   |  `120m` | lőfegyver |                                                                            |
-| Visszacsapó íj          | `3` |  `4`  |  `+4`  |   `8`    |     `S`      |    kétkezes    |       `4`       |  `3`   |  `160m` | lőfegyver |                                                                            |
-| Elf íj                  | `5` |  `5`  |  `+4`  |   `7`    |     `S`      |    kétkezes    |       `0`       |  `0`   |  `120m` | lőfegyver | Csak a készítője (és egyben birtokosa) kezében érvényesek ezek az értékek. |
-| Elf íj - nem elf kézben | `4` |  `4`  |  `+3`  |   `8`    |     `S`      |    kétkezes    |       `0`       |  `0`   |  `120m` | lőfegyver |                                                                            |
-| Fúvócső, kicsi          | `2` |  `3`  | spec\* |   `9`    |     `S`      |    egykezes    |       `0`       |  `0`   |   `16m` | lőfegyver | `k20` dobásnál: `20`-as dobás: `1 ÉP`, különben `0 ÉP`                     |
-| Fúvócső, vadász         | `3` |  `4`  | `-10`  |   `10`   |     `S`      |    kétkezes    |       `0`       |  `0`   |   `30m` | lőfegyver |                                                                            |
+```
+Elf íj
+  CÉ: 5;  Osztó: 5;  SP: +4
+  Sebesség: 7
+  Hatótáv: 120m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Értékek csak készítő kezében
+  Megjegyzés: -
+```
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Elf íj - nem elf kézben
+  CÉ: 4;  Osztó: 4;  SP: +3
+  Sebesség: 8
+  Hatótáv: 120m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Hosszú íj
+  CÉ: 4;  Osztó: 4;  SP: +3
+  Sebesség: 8
+  Hatótáv: 120m
+  Átütés: 0
+  Erőlimit: 3
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Rövid íj
+  CÉ: 3;  Osztó: 4;  SP: +1
+  Sebesség: 6
+  Hatótáv: 60m
+  Átütés: 0
+  Erőlimit: 2
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Visszacsapó íj
+  CÉ: 3;  Osztó: 4;  SP: +4
+  Sebesség: 8
+  Hatótáv: 160m
+  Átütés: 3
+  Erőlimit: 4
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+<!-- tag: md_table_tavfegyver_ijaszat_end -->
 
 ---
 
@@ -32,18 +90,117 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 
 🔆 A Kézi nyílpuska kivételével mindegyik nyílpuska kétkezes fegyver.
 
-<!-- tag: md_table_tavfegyver_start -->
+<!-- tag: md_table_tavfegyver_loveszet_start -->
 
-| Fegyver            | CÉ  | Osztó |      SP      | Sebesség | Sebzés módja | Forgatás módja | Erőbónusz | Átütés | Hatótáv | Speciális / Megjegyzés                                       |
-| ------------------ | :-: | :---: | :----------: | :------: | :----------: | -------------- | :-------: | :----: | :-----: | ------------------------------------------------------------ |
-| Kézi nyílpuska     | `3` |  `4`  |     `+0`     |   `-1`   |     `S`      | egykezes       |    `0`    |  `0`   |  `20m`  | A kézi nyílpuska kevésbé pontos fegyver kis mérete miatt.    |
-| Nyílpuska          | `5` |  `5`  |     `+6`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `8`   |  `50m`  |                                                              |
-| Nehéz nyílpuska    | `5` |  `5`  |    `+14`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `15`  |  `80m`  |                                                              |
-| Shad0ni páncéltörő | `0` |  `6`  |    `+20`     |   `-1`   |     `Z`      | kétkezes       |    `0`    |  `20`  | `120m`  | Újratöltés: 1 emberrel: `3` kör, 2 emberrel: `1` kör         |
-| Kharei nyílpuska   | `4` |  `4`  |     `+3`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `0`   |  `50m`  | `5` lövéses tár: körönként `1` lövés. Újratöltés: `1` kör    |
-| Aquir nyílpuska    | `6` |  `5`  | `halál / +6` |   `-1`   |     `S`      | egykezes       |    `0`    |  `20`  |  `50m`  | Halálos hatása és Átütés értéke csak aquir kézben érvényesül |
+```
+Aquir nyílpuska
+  CÉ: 6;  Osztó: 5;  SP: +6
+  Sebesség: -
+  Hatótáv: 50m
+  Átütés: 20
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Távharc Aquir kézben azonnali halál
+  Megjegyzés: -
+```
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Fúvócső, kicsi
+  CÉ: 2;  Osztó: 3;  SP: -
+  Sebesség: 9
+  Hatótáv: 16m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Távharc Fúvócső (kicsi) hatás
+  Megjegyzés: -
+```
+
+```
+Fúvócső, vadász
+  CÉ: 3;  Osztó: 4;  SP: -10
+  Sebesség: 10
+  Hatótáv: 30m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Kézi nyílpuska
+  CÉ: 3;  Osztó: 4;  SP: +0
+  Sebesség: -
+  Hatótáv: 20m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák: -
+  Megjegyzés: A kézi nyílpuska kevésbé pontos fegyver kis mérete miatt.
+```
+
+```
+Kharei nyílpuska
+  CÉ: 4;  Osztó: 4;  SP: +3
+  Sebesség: -
+  Hatótáv: 50m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Újratöltés (Kharei)
+  Megjegyzés: -
+```
+
+```
+Nehéz nyílpuska
+  CÉ: 5;  Osztó: 5;  SP: +14
+  Sebesség: -
+  Hatótáv: 80m
+  Átütés: 15
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Nyílpuska
+  CÉ: 5;  Osztó: 5;  SP: +6
+  Sebesség: -
+  Hatótáv: 50m
+  Átütés: 8
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Shad0ni páncéltörő
+  CÉ: 0;  Osztó: 6;  SP: +20
+  Sebesség: -
+  Hatótáv: 120m
+  Átütés: 20
+  Erőlimit: 0
+  Sebzésjelleg: zúzó
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Újratöltés (Shad0ni)
+  Megjegyzés: -
+```
+
+<!-- tag: md_table_tavfegyver_loveszet_end -->
 
 ---
 
@@ -51,16 +208,61 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 
 🔆 Az Erőbónusz **nem** adódik hozzá a lövedékek **SP** értékéhez.
 
-<!-- tag: md_table_tavfegyver_start-->
+<!-- tag: md_table_tavfegyver_magikus_start -->
 
-| Fegyver      | CÉ  | Osztó |   SP   | Sebesség | Sebzés módja | Forgatás módja | Erőbónusz | Átütés | Hatótáv | Speciális / Megjegyzés |
-| ------------ | :-: | :---: | :----: | :------: | :----------: | -------------- | :-------: | :----: | :-----: | ---------------------- |
-| Mágiatáv I   | `1` |  `1`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
-| Mágiatáv II  | `2` |  `2`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
-| Mágiatáv III | `3` |  `3`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
-| Mágiatáv IV  | `4` |  `4`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
+```
+Mágiatáv I
+  CÉ: 1;  Osztó: 1;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Mágiatáv II
+  CÉ: 2;  Osztó: 2;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
+
+```
+Mágiatáv III
+  CÉ: 3;  Osztó: 3;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
+
+```
+Mágiatáv IV
+  CÉ: 4;  Osztó: 4;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
+
+<!-- tag: md_table_tavfegyver_magikus_end -->
 
 ---
 

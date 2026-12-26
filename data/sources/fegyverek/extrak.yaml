@@ -576,13 +576,13 @@ extrak:
     hatás:
       - {cél: SFÉ, mód: szorzó, érték: 2}
 
-  - id: tavharc_kozeli_loves_automatikus_bonusz
-    név: "Távharc Közeli lövés automatikus bónusz"
+  - id: tavharc_kozeli_celra_pontos
+    név: "Távharc Közeli célra pontos"
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
-    táp: +4
-    leírás: "Ha a célpont az 1. Cellában van, automatikusan jár a Közeli lövés fortély CÉ:+10 bónusza."
+    táp: +2
+    leírás: "CÉ +3, ha a célpont az 1. Cellában van (Hajítótőr: legfeljebb 3 m)."
     hatás:
       - {cél: CÉ, mód: szöveges}
 

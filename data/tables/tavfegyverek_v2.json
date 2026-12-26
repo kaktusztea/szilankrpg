@@ -17,7 +17,7 @@
     "extrák": [
       "tavharc_aquir_kezben_azonnali_halal"
     ],
-    "megjegyzés": "Halálos hatása és Átütés értéke csak aquir kézben érvényesül"
+    "megjegyzés": ""
   },
   {
     "név": "Bola",
@@ -37,7 +37,7 @@
     "extrák": [
       "tavharc_labra_tekeredik"
     ],
-    "megjegyzés": "Találatkor a célpont Földön fekve helyzetbe kerül"
+    "megjegyzés": ""
   },
   {
     "név": "Dárda",
@@ -57,7 +57,7 @@
     "extrák": [
       "pajzsbénító_szálfegyver"
     ],
-    "megjegyzés": "Követelmény: Erő +0. Pajzsba dobva megakad és bénítja a pajzsot (Pajzsrongáló/Pajzsbénító extra)"
+    "megjegyzés": "Követelmény: Erő +0."
   },
   {
     "név": "Dobócsillag",
@@ -77,7 +77,7 @@
     "extrák": [
       "tavharc_sfe_duplan"
     ],
-    "megjegyzés": "SFÉ duplán számít ellene"
+    "megjegyzés": ""
   },
   {
     "név": "Dobóháló",
@@ -98,7 +98,7 @@
       "pajzsbénító_kisebb",
       "tavharc_behalozas"
     ],
-    "megjegyzés": "Találatkor a célpont Blokkolt - erősen helyzetbe kerül. Pajzsra dobva megakad és bénítja azt (Pajzsbénító extra)"
+    "megjegyzés": ""
   },
   {
     "név": "Elf íj",
@@ -118,7 +118,7 @@
     "extrák": [
       "tavharc_ertekek_csak_keszito_kezeben"
     ],
-    "megjegyzés": "Csak a készítője (és egyben birtokosa) kezében érvényesek ezek az értékek."
+    "megjegyzés": ""
   },
   {
     "név": "Elf íj - nem elf kézben",
@@ -156,7 +156,7 @@
     "extrák": [
       "tavharc_fuvocso_kicsi_hatas"
     ],
-    "megjegyzés": "k20 dobásnál: 20-as dobás: 1 ÉP, különben 0 ÉP"
+    "megjegyzés": ""
   },
   {
     "név": "Fúvócső, vadász",
@@ -194,7 +194,7 @@
     "extrák": [
       "pajzsbénító_kisebb"
     ],
-    "megjegyzés": "Pajzsba dobva megakad és bénítja a pajzsot (Pajzsbénító extra)"
+    "megjegyzés": ""
   },
   {
     "név": "Hajítótőr",
@@ -212,9 +212,9 @@
     "hatótáv_erő_szorzó": 0,
     "idea_default": 0,
     "extrák": [
-      "tavharc_kozeli_loves_automatikus_bonusz"
+      "tavharc_kozeli_celra_pontos"
     ],
-    "megjegyzés": "Automatikusan jár rá a Közeli lövés fortélynál leírt CÉ:+10 bónusz ha a célpont az 1. Cellában van."
+    "megjegyzés": ""
   },
   {
     "név": "Hosszú íj",
@@ -271,7 +271,7 @@
     "extrák": [
       "tavharc_ujratoltes_kharei"
     ],
-    "megjegyzés": "5 lövéses tár: körönként 1 lövés. Újratöltés: 1 kör"
+    "megjegyzés": ""
   },
   {
     "név": "Kő",
@@ -309,7 +309,7 @@
     "extrák": [
       "tavharc_hurok"
     ],
-    "megjegyzés": "Találatkor a célpont Blokkolt - közepesen helyzetbe kerül. Sebesülés az esés következtében lehet."
+    "megjegyzés": "Sebesülés az esés következtében lehet."
   },
   {
     "név": "Nehéz nyílpuska",
@@ -365,7 +365,7 @@
     "extrák": [
       "tavharc_sfe_duplan"
     ],
-    "megjegyzés": "SFÉ duplán számít ellene"
+    "megjegyzés": ""
   },
   {
     "név": "Ramiera",
@@ -421,7 +421,7 @@
     "extrák": [
       "tavharc_ujratoltes_shad0ni"
     ],
-    "megjegyzés": "Újratöltés: 1 emberrel: 3 kör, 2 emberrel: 1 kör"
+    "megjegyzés": ""
   },
   {
     "név": "Tőr",

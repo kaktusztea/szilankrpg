@@ -387,17 +387,19 @@ A célpontra szorul, és akadályozza a mozgásban. Példa: Lasszó.
 
 Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
 
-### Távharc Közeli lövés automatikus bónusz
+### Távharc Közeli célra pontos
 
 ```
-id: tavharc_kozeli_loves_automatikus_bonusz
-Táp:     +4
-Állapot: Aktív
+id: tavharc_kozeli_celra_pontos
+Táp:     +2
+Állapot: aktív
 Feltétel: célpont az 1. Cellában
-Hatás:    automatikus Közeli lövés fortély CÉ:+10
+Hatás:    CÉ:+3
 ```
 
-Közeli célra a fegyver automatikusan megkapja a Közeli lövés fortély bónuszát. Példa: Hajítótőr.
+Közeli célpontra különösen pontos. Példa: Hajítótőr (legfeljebb `3` méterre).
+
+Kapcsolódik: [Cella](072_01_tavharc_ve_oszto_cella.md#cella)
 
 ### Távharc Lábra tekeredik
 
