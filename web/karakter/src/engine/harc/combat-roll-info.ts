@@ -11,6 +11,7 @@ import {
   gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, gyűjtStátuszEffektek, gyűjtFortélyEffektek, kockaSzint, tiltásokFegyverre, type Effekt,
 } from '../effekt';
 import { lookupTávfegyver, taktikaDef, helyzetDef } from '../lookup';
+import { használatHiány } from './manover-dobas-calc';
 import type { FegyverAlap } from '../data-types';
 
 type DobásCél = 'ké_dobás' | 'té_dobás' | 'sebzésdobás' | 'cé_dobás' | 'manőver_ellenpróba';
@@ -129,9 +130,8 @@ function collectSessionHatások(
  *
  * `aktívFegyver` opcionális (a kézben lévő fegyver): a fegyverfüggő fortély SP-bónusz (Pajzshasználat) a bontásban
  * (a mód-függő Erőbónusz / Mesterfegyver: `fegyverSpBónuszok`). `feltételTeljesül` opcionális: a harc-kontextus teljes
- * kiértékelője (`calcHarcComputed().feltételTeljesül`) a strukturált fortély-/taktika-feltételekhez. Ha a karakter Ereje nem éri el a fegyver
- * `erő_követelmény`-ét (md/064_02_06 "Fegyverek Erő követelménye"), Hátrány kerül
- * a Támadó (TÉ) dobásra (mértéke: konstansok.yaml → fegyver_erő_követelmény_hátrány).
+ * kiértékelője (`calcHarcComputed().feltételTeljesül`) a strukturált fortély-/taktika-feltételekhez. A fegyver hiányzó használati
+ * követelményének Hátránya a Támadó (TÉ) dobásra kerül (Min Erő, md/064_02_06 "Fegyverek Erő követelménye").
  */
 export function collectDobásInfo(
   session: Session, karakter: Karakter, data: GameData, aktívFegyver?: FegyverAlap,
@@ -144,11 +144,10 @@ export function collectDobásInfo(
   const téMegjegyzések = taktikaMegjegyzések.filter(m => /támadódobás/i.test(m.szöveg));
   const sebzésMegjegyzések = taktikaMegjegyzések.filter(m => !/támadódobás/i.test(m.szöveg) && /sebz/i.test(m.szöveg));
 
-  if (aktívFegyver && karakter.tulajdonságok.erő < aktívFegyver.erő_követelmény) {
-    téHatások.push({
-      forrás: `${aktívFegyver.név}\n(Erő hiány)`, cél: 'té_dobás', operátor: 'hátrány',
-      érték: data.konstansok.fegyver_erő_követelmény_hátrány,
-    });
+  for (const { leírás, hiány } of aktívFegyver ? használatHiány(aktívFegyver, karakter, data, session) : []) {
+    for (const h of hiány === 'tiltás' ? [] : hiány) {
+      if (h.cél === 'té_dobás') téHatások.push({ forrás: `${aktívFegyver!.név}\n(hiányzik: ${leírás})`, cél: h.cél, operátor: 'hátrány', érték: h.érték ?? 0 });
+    }
   }
 
   const sebzésTiltók = collectSessionHatások(session, karakter, data, new Set(['sebzésdobás']), aktívFegyver, feltételTeljesül).letiltók;

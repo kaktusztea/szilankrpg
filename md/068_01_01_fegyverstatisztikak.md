@@ -185,6 +185,8 @@ Csak annál a fegyvernél szerepel, amelyiknek használati követelménye van (p
 
 Kivétel a pajzs: a [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély nélkül is használható, csak rosszabbul (`TÉ` levonás, fele `VÉ`), a fortélynál leírt fokozatok szerint.
 
+Ugyanilyen követelmény a **Min Erő** is, csak külön mezőben: hiánya `Hátrány-1` a Támadó dobásra, lásd [Fegyverek Erő követelménye](064_02_06_erobonusz_erolimit.md#fegyverek-erő-követelménye).
+
 ---
 
 🔗 [Fegyver Idea](068_01_02_fegyver_idea.md) →

@@ -32,17 +32,18 @@ rekord:
 # ── A `használat_követelmény:` lista elemei (a fegyverek_fixed.json rekordjaira is) ──
 # Same shape and evaluator as the manőver `követelmények` (schemas/manover.yaml); `hiány` = the consequence when not met.
 használat_követelmény:
-  típus:  {kötelező: true,  típus: str, enum: [harci_helyzet, fortély, képzettség, egyéb], megjegyzés: "egyéb = csak a KM tudja eldönteni"}
+  típus:  {kötelező: true,  típus: str, enum: [harci_helyzet, fortély, képzettség, egyéb], megjegyzés: "egyéb = csak a KM tudja eldönteni. A tulajdonság (Min Erő) típust a json_export írja a súlyból / a fixed rekord erő_követelmény mezőjéből, ide nem kell"}
   név:    {kötelező: false, típus: str, megjegyzés: "fortély / képzettség: id (kötelező)"}
   érték:  {kötelező: false, megjegyzés: "harci_helyzet: helyzet-id lista (bármelyik elég); fortély: fok; képzettség: szint"}
   leírás: {kötelező: true,  típus: str, megjegyzés: "az adatlap Használat sora és a webapp fegyver infó popupja"}
   hiány:  {kötelező: true,  megjegyzés: "\"tiltás\" = a fegyverrel nem lehet támadni; VAGY hatás-lista (használat_hiány_hatás) = gyengébb használat. A hiányzó sorok hatása összeadódik, így több sor = több fokozat"}
 
-# Elements of a `hiány` list (engine: alkalmazEffektek, engine_spec 42.3). Only shields read it (pancel-calc.ts pajzsVédelem).
+# Elements of a `hiány` list (engine: alkalmazEffektek, engine_spec 42.3). 
+# TÉ / VÉ: only shields read it (pancel-calc.ts pajzsVédelem). té_dobás: any weapon (combat-roll-info.ts collectDobásInfo).
 használat_hiány_hatás:
-  cél:   {kötelező: true, típus: str, enum: [TÉ, VÉ]}
-  mód:   {kötelező: true, típus: str, enum: [flat, szorzó]}
-  érték: {kötelező: true, megjegyzés: "flat: egész; szorzó: 0-1 közti szám"}
+  cél:   {kötelező: true, típus: str, enum: [TÉ, VÉ, té_dobás]}
+  mód:   {kötelező: true, típus: str, enum: [flat, szorzó, hátrány]}
+  érték: {kötelező: true, megjegyzés: "flat: egész; szorzó: 0-1 közti szám; hátrány (csak té_dobás): -1 / -2"}
 
 # ── A `teszt:` blokk almezői (balansz self-test - NEM az éles fegyver része) ──
 teszt:

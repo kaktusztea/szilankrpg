@@ -75,6 +75,9 @@ súly:
   nehéz:   {id: 3, SP: 1,  sebesség: 1,  erő_követelmény: 2}
   súlyos:  {id: 4, SP: 2,  sebesség: 2,  erő_követelmény: 3}
 
+# erő_követelmény hiánya (md/064_02_06): a json_export ebből ír `használat_követelmény` sort a fegyverre (fegyverek.schema.yaml).
+erő_hiány_hatás: [{cél: té_dobás, mód: hátrány, érték: -1}]
+
 # súly_delta_cél: melyik harcérték-mezőbe menjen a nehéz/súlyos súly-delta (fegyver bemenő paraméter, enum: fegyverek.schema.yaml).
 # Metaadat-tábla - a kód a fegyver saját súly_delta_cél mezőjét hasonlítja ehhez a két kanonikus kulcshoz
 # (a tényleges delta-érték a fenti súly táblából jön).

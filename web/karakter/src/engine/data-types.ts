@@ -180,12 +180,12 @@ export interface HarciHelyzetEntry {
   };
 }
 
-/** Weapon usage requirement: a manőver requirement plus its consequence when not met: `tiltás` = no attack with it, effect list = weaker use (shields). */
+/** Weapon usage requirement: a manőver requirement plus its consequence when not met: `tiltás` = no attack with it, effect list = weaker use (shield TÉ / VÉ, Min Erő: Hátrány). */
 export interface HasználatKövetelmény extends Omit<ManoverKövetelmény, 'erősség'> { leírás: string; hiány: 'tiltás' | ExtraHatás[] }
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
-  típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'vagy' | 'egyéb';
-  név?: string;               // gépi (képzettség/fortély)
+  típus: 'képzettség' | 'fortély' | 'tulajdonság' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'vagy' | 'egyéb';
+  név?: string;               // gépi (képzettség / fortély; tulajdonság: csak fegyver-használatnál, Min Erő)
   /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik) */
   érték?: number | string | string[];
   /** harci_helyzet: kinek a helyzete (alkalmazó / célpont); `nincs`: egyik sem lehet aktív. */
@@ -386,7 +386,6 @@ export interface KonstansokRaw {
     bunyó: { fegyverek: string[]; fp_ép_arány: number };
     alap_méret_kategória: number;
   };
-  fegyver_erő_követelmény_hátrány: number;
   skálázható_taktika_max_fok: { szint: number; max_fok: number }[];
   max_manőver_per_kör: number;
   nyílpuska_alap_támadás: string;
@@ -523,7 +522,6 @@ export interface FegyverAlap {
   ár_alap: number | null;       // a fix felépítés alapára (osztály × fejdarab × hossz); a chip ebből × anyag × idea
   alapanyag: string;            // gyári anyag (fém-rész); felvételi anyag-default + fém-e levezetés (fa/kő → nem hangolható)
   idea_default: number;
-  erő_követelmény: number;
   extrák: FegyverExtra[];
   /** Mi kell a fegyver használatához (mind); l. md/068_01_01 Használat. */
   használat_követelmény?: HasználatKövetelmény[];

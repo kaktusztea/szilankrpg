@@ -98,14 +98,20 @@ def _hasznalat(cimke, rekord, schema, forras, hibak):
         if not isinstance(k, dict):
             continue
         hiany = k.get("hiány")
-        if isinstance(hiany, list) and hiany and rekord.get("kategória") == "pajzs":
+        if isinstance(hiany, list) and hiany:
             for h in hiany:
                 _blokk(f"{c}.hiány", h, schema["használat_hiány_hatás"], forras, hibak)
-                if isinstance(h, dict) and not (_TIPUS["int"](h.get("érték")) if h.get("mód") == "flat"
-                                                else isinstance(h.get("érték"), (int, float)) and 0 <= h["érték"] <= 1):
+                if not isinstance(h, dict):
+                    continue
+                mod, e = h.get("mód"), h.get("érték")
+                if (mod == "hátrány") != (h.get("cél") == "té_dobás"):
+                    hibak.append(f"{c}.hiány: a hátrány és a té_dobás csak együtt használható: {h!r}")
+                elif mod != "hátrány" and rekord.get("kategória") != "pajzs":
+                    hibak.append(f"{c}.hiány: TÉ / VÉ levonás csak pajzsnál van bekötve: {h!r}")
+                if not (e in (-1, -2) if mod == "hátrány" else _TIPUS["int"](e) if mod == "flat" else isinstance(e, (int, float)) and 0 <= e <= 1):
                     hibak.append(f"{c}.hiány: rossz érték {h!r}")
         elif hiany != "tiltás":
-            hibak.append(f"{c}.hiány: \"tiltás\" vagy (csak pajzsnál) nem üres hatás-lista kell, kapott {hiany!r}")
+            hibak.append(f"{c}.hiány: \"tiltás\" vagy nem üres hatás-lista kell, kapott {hiany!r}")
         ertek = k.get("érték")
         if k.get("típus") == "harci_helyzet":
             if not isinstance(ertek, list) or not ertek:

@@ -3,6 +3,7 @@ import { harcmodorNév as hmMegjelenítés, képzettségSzint } from '../../engi
 import type { GameData } from '../../engine/data-loader';
 import type { FegyverResult, FegyverResultMód } from '../../engine/harc/types';
 import { lookupFegyver } from '../../engine/lookup';
+import { használatHiány } from '../../engine/harc/manover-dobas-calc';
 import type { FegyverAlap } from '../../engine/data-types';
 
 /** Egy mód (aktor) megjelenítendő fegyver-harcértékei (csak fegyver, taktika/páncél nélkül). */
@@ -27,7 +28,7 @@ interface FegyverInfoAdat {
   harcmodorSzint: number;
   /** Extrák (a fegyver v2 definícióból) név + a katalógus leírásával. */
   extrák: { név: string; leírás: string }[];
-  /** Használati követelmények; `hiányzik`: a jelenlegi harci helyzetben biztosan nem teljesül. */
+  /** Használati követelmények (Min Erő is); `hiányzik`: most biztosan nem teljesül, akár tilt, akár csak ront. */
   használat: { leírás: string; hiányzik: boolean }[];
   /** A felvett példány anyaga (null ha nincs példány - pl. puszta kéz / pajzs). */
   anyag: string | null;
@@ -67,6 +68,8 @@ export function buildFegyverInfó(
     (a.sebzéstípus === 'elsődleges' ? 0 : 1) - (b.sebzéstípus === 'elsődleges' ? 0 : 1),
   ).map(toInfoMód);
 
+  const hiány = new Set(fDef ? használatHiány(fDef, karakter, data, karakter.session).map(h => h.leírás) : []);
+
   return {
     név: result.fegyver_név,
     becenév: result.becenév,
@@ -77,7 +80,7 @@ export function buildFegyverInfó(
       leírás: data.fegyverExtrák?.[e.id]?.leírás ?? '',
     })),
     használat: [...new Set((fDef?.használat_követelmény ?? []).map(h => h.leírás))].map(leírás => ({
-      leírás, hiányzik: !!result.használatHiány?.includes(leírás),
+      leírás, hiányzik: hiány.has(leírás),
     })),
     anyag: peldány?.anyag ?? null,
     idea: peldány?.idea ?? null,

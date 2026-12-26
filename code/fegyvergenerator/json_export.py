@@ -195,6 +195,9 @@ def build():
     fegyverek = generalt + fixed
     for w in fegyverek:
         w.setdefault("felszerelés_pont", felszereles_pont(w))   # own value in fegyverek_fixed.json wins (Garott)
+        if ero := w.pop("erő_követelmény"):   # md/064_02_06: one more usage requirement
+            w["használat_követelmény"] = [*w.get("használat_követelmény", []), {
+                "típus": "tulajdonság", "név": "erő", "érték": ero, "leírás": f"Erő {ero}", "hiány": bal._K["erő_hiány_hatás"]}]
     return fegyverek
 
 

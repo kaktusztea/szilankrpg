@@ -469,7 +469,7 @@ class MdFegyverBlokk(unittest.TestCase):
     def _fegyver(*forgatások, **mezők):
         mód = {'aktor': 'él', 'jelleg': 'vágó-íves', 'sebzéstípus': 'elsődleges', 'TÉ': 4, 'VÉ': 3, 'SP': 6,
                'Átütés': 0, 'Sebesség': 8, 'Erőlimit': 99, 'FP': False}
-        return {'név': 'X', 'kategória': 'kardvívó', 'megjegyzés': '', 'fegyverhossz': 3, 'akadály': 0, 'súly': 'átlagos', 'erő_követelmény': 0,
+        return {'név': 'X', 'kategória': 'kardvívó', 'megjegyzés': '', 'fegyverhossz': 3, 'akadály': 0, 'súly': 'átlagos',
                 'övön_hordható': False, 'felszerelés_pont': 0, 'extrák': [], 'módok': [{**mód, 'Forgatás': f} for f in forgatások], **mezők}
 
     def test_egy_aktor_lapos(self):
@@ -487,14 +487,17 @@ class MdFegyverBlokk(unittest.TestCase):
         self.assertIn('\n    él (1 kézzel)\n', b)
 
     def test_suly_es_ero_kovetelmeny(self):
-        b = self.sync.blokk(self._fegyver('egykezes', súly='nehéz', erő_követelmény=2))
+        kész = self.export.build()
+        erő = lambda w: next((k['érték'] for k in w.get('használat_követelmény', []) if k['típus'] == 'tulajdonság'), 0)
+        b = self.sync.blokk(next(w for w in kész if w['név'] == 'Balta'))
+        self.assertNotIn('Használat', b)   # Erő has its own field
         self.assertIn('\n  Súly: nehéz;  Min Erő: 2\n  Megjegyzés: ', b)
         # handwritten: Nagy Pajzs from its weight, Közepes Pajzs from its own value
-        fix = {w['név']: (w['súly'], w['erő_követelmény']) for w in self.export.build() if w['kategória'] == 'pajzs'}
+        fix = {w['név']: (w['súly'], erő(w)) for w in kész if w['kategória'] == 'pajzs'}
         self.assertEqual(fix, {'Kis Pajzs': ('könnyű', 0), 'Közepes Pajzs': ('átlagos', 1), 'Nagy Pajzs': ('nehéz', 2)})
         # effective category: Idea 4 makes the base "nehéz" one step lighter
-        slan = next(w for w in self.export.build() if w['név'] == 'Kard, Slan csatakard')
-        self.assertEqual((slan['súly'], slan['erő_követelmény']), ('átlagos', 0))
+        slan = next(w for w in kész if w['név'] == 'Kard, Slan csatakard')
+        self.assertEqual((slan['súly'], erő(slan)), ('átlagos', 0))
 
     def test_hasznalat_kovetelmeny(self):
         self.assertNotIn('Használat', self.sync.blokk(self._fegyver('egykezes')))
@@ -510,7 +513,9 @@ class MdFegyverBlokk(unittest.TestCase):
         self.assertEqual(hibak(típus='fortély', név='mesterfegyver', érték=1), 0)
         self.assertEqual([hibak(típus='harci_helyzet', érték=['nincs_ilyen']), hibak(típus='harci_helyzet'), hibak(típus='fortély', név='mesterfegyver'),
                           hibak(típus='ismeretlen'), hibak(típus='egyéb', hiány='más')], [1] * 5)
-        # grades: effect list, only shields read it
+        # grades: effect list; TÉ / VÉ only for shields, Hátrány for any weapon
+        hátrány, rossz_pár = [{'cél': 'té_dobás', 'mód': 'hátrány', 'érték': -1}], [{'cél': 'VÉ', 'mód': 'hátrány', 'érték': -1}]
+        self.assertEqual([hibak(típus='egyéb', hiány=hátrány, kategória='romboló'), hibak(típus='egyéb', hiány=rossz_pár)], [0, 1])
         fele, rossz = [{'cél': 'VÉ', 'mód': 'szorzó', 'érték': 0.5}], [{'cél': 'VÉ', 'mód': 'szorzó', 'érték': 5}]
         self.assertEqual([hibak(típus='egyéb', hiány=fele), hibak(típus='egyéb', hiány=rossz), hibak(típus='egyéb', hiány=[]),
                           hibak(típus='egyéb', hiány=fele, kategória='romboló')], [0, 1, 1, 1])

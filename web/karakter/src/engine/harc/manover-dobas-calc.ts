@@ -361,6 +361,7 @@ export function követelményTeljesül(
     const szint = képzettségSzint(karakter.képzettségek, köv.név ?? '');
     return szint >= küszöb;
   }
+  if (köv.típus === 'tulajdonság') return karakter.tulajdonságok[köv.név as keyof Karakter['tulajdonságok']] >= küszöb;
   // fortély: a felvett (max) fok
   const fok = fortélyFok(karakter.fortélyok, köv.név ?? '');
   return fok >= küszöb;

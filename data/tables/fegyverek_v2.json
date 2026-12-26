@@ -11,7 +11,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -59,7 +58,6 @@
     "ár_alap": 0.5,
     "alapanyag": "fa",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -99,7 +97,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -160,7 +157,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -212,7 +208,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -269,7 +264,6 @@
     "ár_alap": 0.5,
     "alapanyag": "kő",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -305,7 +299,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -362,7 +355,6 @@
     "ár_alap": 0.0,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -398,7 +390,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -447,7 +438,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -500,7 +490,6 @@
     "ár_alap": 0.0,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -544,7 +533,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -597,7 +585,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -650,7 +637,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -699,7 +685,6 @@
     "ár_alap": 0.0,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -735,7 +720,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -783,7 +767,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 2,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -836,7 +819,6 @@
     "ár_alap": 0.0,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -872,7 +854,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "panceltalant_jobban_sebez",
@@ -925,7 +906,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [],
     "módok": [
       {
@@ -969,7 +949,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "manover_lefegyverezes_ellene_konnyebb",
@@ -999,7 +978,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Kard, hiequar",
@@ -1013,7 +1007,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "manover_preciz_tamadas_pontosabb",
@@ -1066,7 +1059,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmas",
@@ -1115,7 +1107,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -1176,7 +1167,6 @@
     "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -1231,7 +1221,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 2,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Kard, khossas",
@@ -1245,7 +1250,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [],
     "módok": [
       {
@@ -1289,7 +1293,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "panceltalant_jobban_sebez",
@@ -1342,7 +1345,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmas",
@@ -1377,7 +1379,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Kard, másfélkezes",
@@ -1391,7 +1408,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "manover_preciz_tamadas_resek_kozott",
@@ -1470,7 +1486,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -1539,7 +1554,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Kard, predoci egyeneskard",
@@ -1553,7 +1583,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmas",
@@ -1602,7 +1631,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmas",
@@ -1667,7 +1695,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
@@ -1720,7 +1747,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 3,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -1799,7 +1825,6 @@
     "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 4,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -1860,7 +1885,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 2,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -1913,7 +1937,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "panceltalant_jobban_sebez",
@@ -1966,7 +1989,6 @@
     "ár_alap": 1,
     "alapanyag": "feketeacél",
     "idea_default": 3,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "kulonleges_felkeszites",
@@ -2019,7 +2041,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -2063,7 +2084,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -2120,7 +2140,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "manover_lefegyverezes_ellene_konnyebb",
@@ -2189,7 +2208,6 @@
     "ár_alap": 1,
     "alapanyag": "fa",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "fegyvertoresre_kevesbe_alkalmas",
@@ -2229,7 +2247,6 @@
     "ár_alap": 0.8,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "manover_labkirantas_konnyebb",
@@ -2301,7 +2318,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 2,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Bot, hosszú",
@@ -2315,7 +2347,6 @@
     "ár_alap": 2,
     "alapanyag": "fa",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -2371,7 +2402,6 @@
     "ár_alap": 0.4,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -2423,7 +2453,6 @@
     "ár_alap": 0.4,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -2479,7 +2508,6 @@
     "ár_alap": 0.4,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -2535,7 +2563,6 @@
     "ár_alap": 0.4,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmatlan",
@@ -2595,7 +2622,6 @@
     "ár_alap": 0.4,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmatlan",
@@ -2655,7 +2681,6 @@
     "ár_alap": 0.2,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "panceltalant_jobban_sebez",
@@ -2699,7 +2724,6 @@
     "ár_alap": 0.4,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_kevesbe_alkalmas",
@@ -2759,7 +2783,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "fegyvertoresre_alkalmas",
@@ -2789,7 +2812,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Bot, furkós",
@@ -2803,7 +2841,6 @@
     "ár_alap": 1,
     "alapanyag": "fa",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
@@ -2839,7 +2876,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "pajzsrongáló",
@@ -2861,7 +2897,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Buzogány, kétkezes",
@@ -2875,7 +2926,6 @@
     "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 3,
     "extrák": [
       {
         "id": "fegyvertoresre_alkalmas",
@@ -2909,7 +2959,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 2,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 3,
+        "leírás": "Erő 3",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Buzogány, láncos",
@@ -2923,7 +2988,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "onsebzes_kockazat_kozepes",
@@ -2949,7 +3013,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Buzogány, shadleki",
@@ -2963,7 +3042,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "pajzsrongáló",
@@ -2985,7 +3063,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Buzogány, tollas",
@@ -2999,7 +3092,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "belharcos_fegyver",
@@ -3035,7 +3127,6 @@
     "ár_alap": 0.5,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "fegyvertoresre_alkalmas",
@@ -3065,7 +3156,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Csatabárd, kétkezes",
@@ -3079,7 +3185,6 @@
     "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 3,
     "extrák": [
       {
         "id": "fegyvertoresre_alkalmas",
@@ -3121,7 +3226,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 2,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 3,
+        "leírás": "Erő 3",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Csatacsákány",
@@ -3135,7 +3255,6 @@
     "ár_alap": 1,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 2,
     "extrák": [
       {
         "id": "beakadas_kockazat",
@@ -3174,7 +3293,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 1
+    "felszerelés_pont": 1,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Harci kalapács",
@@ -3188,7 +3322,6 @@
     "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 3,
     "extrák": [
       {
         "id": "fegyvertoresre_alkalmas",
@@ -3239,7 +3372,22 @@
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 2,
+    "használat_követelmény": [
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 3,
+        "leírás": "Erő 3",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
+      }
+    ]
   },
   {
     "név": "Korbács",
@@ -3253,7 +3401,6 @@
     "ár_alap": 0,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "fegyvertoresre_alkalmatlan",
@@ -3301,7 +3448,6 @@
     "ár_alap": 0,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "lefegyverzesre_alkalmas",
@@ -3361,7 +3507,6 @@
     "ár_alap": 2,
     "alapanyag": "acél",
     "idea_default": 0,
-    "erő_követelmény": 0,
     "extrák": [
       {
         "id": "onsebzes_kockazat_nagy",
@@ -3465,7 +3610,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél"
   },
@@ -3504,7 +3648,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
@@ -3548,7 +3691,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
@@ -3592,7 +3734,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
@@ -3628,7 +3769,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
@@ -3679,7 +3819,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 2
@@ -3730,7 +3869,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 2
@@ -3786,7 +3924,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 0,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 0
@@ -3827,9 +3964,21 @@
             "érték": -3
           }
         ]
+      },
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 1,
+        "leírás": "Erő 1",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
       }
     ],
-    "erő_követelmény": 1,
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": false,
@@ -3913,6 +4062,19 @@
             "érték": -3
           }
         ]
+      },
+      {
+        "típus": "tulajdonság",
+        "név": "erő",
+        "érték": 2,
+        "leírás": "Erő 2",
+        "hiány": [
+          {
+            "cél": "té_dobás",
+            "mód": "hátrány",
+            "érték": -1
+          }
+        ]
       }
     ],
     "fegyverhossz": 0,
@@ -3945,7 +4107,6 @@
       }
     ],
     "idea_default": 0,
-    "erő_követelmény": 2,
     "ár_alap": null,
     "alapanyag": "acél",
     "felszerelés_pont": 2

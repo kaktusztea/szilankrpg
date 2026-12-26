@@ -40,7 +40,7 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
   } as Partial<Session> as Session;
   const belharc = { ...session, aktív_helyzetek: ['Belharci helyzet'] };
   const kar = (méret: string, fok: number, vé_levonás = 0) => ({
-    fortélyok: fok ? [{ id: 'pajzshasználat', fok, elem: '' }] : [], képzettségek: [], fegyverek: [], pajzs: { méret, vé_levonás },
+    fortélyok: fok ? [{ id: 'pajzshasználat', fok, elem: '' }] : [], képzettségek: [], fegyverek: [], tulajdonságok: { erő: 0 }, pajzs: { méret, vé_levonás },
   }) as unknown as Karakter;
   const véTé = (k: Karakter, s = session) => {
     const { pajzsVÉ, fogásResult } = calcFogas(k, s, data, {});

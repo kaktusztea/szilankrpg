@@ -52,9 +52,13 @@ describe('buildFegyverInfó', () => {
   });
 
   it('használati követelmény: a hiányzó sor jelölve', () => {
-    const fegyverek = [{ ...data.fegyverek[0], használat_követelmény: [{ leírás: 'Orvtámadás' }, { leírás: 'KM dönt' }] }];
-    const info = buildFegyverInfó({ ...result, használatHiány: ['Orvtámadás'] }, karakter, { ...data, fegyverek } as unknown as GameData);
-    expect(info.használat).toEqual([{ leírás: 'Orvtámadás', hiányzik: true }, { leírás: 'KM dönt', hiányzik: false }]);
+    const fegyverek = [{ ...data.fegyverek[0], használat_követelmény: [
+      { típus: 'tulajdonság', név: 'erő', érték: 2, leírás: 'Erő 2', hiány: [] }, { típus: 'egyéb', leírás: 'KM dönt', hiány: 'tiltás' },
+    ] }];
+    const használat = (erő: number) => buildFegyverInfó(
+      result, { ...karakter, tulajdonságok: { erő } } as unknown as Karakter, { ...data, fegyverek } as unknown as GameData).használat;
+    expect(használat(1)).toEqual([{ leírás: 'Erő 2', hiányzik: true }, { leírás: 'KM dönt', hiányzik: false }]);
+    expect(használat(2)[0].hiányzik).toBe(false);
     expect(buildFegyverInfó(result, karakter, data).használat).toEqual([]);
   });
 
