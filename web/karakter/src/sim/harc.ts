@@ -4,7 +4,7 @@ import type { Karakter, Session } from '../engine/types';
 import { SP_NINCS } from '../engine/data-types';
 import { clampEHSzint, type Kocka } from '../engine/dice';
 import { kéDobás, sebzésDobás, támadóDobás } from '../engine/harc/dobasok';
-import { helyzetDef, lookupFegyver, taktikaDef } from '../engine/lookup';
+import { helyzetDef, taktikaDef } from '../engine/lookup';
 import { fegyverhátrányosExtra, gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
 import { harcFejlécÉrtékek, fortélyCélérték } from './harc-cache';
@@ -12,8 +12,8 @@ import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netEl�
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
 import { pajzsBénítás } from '../engine/harc/pancel-calc';
-import { aktuálisSFÉ, beszorítvaFegyverviszony, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
-import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
+import { beszorítvaFegyverviszony, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
+import { karakterPáncélosztály, páncélSpDelta, találatSFÉ, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
 import { EGYFEGYVERES, fegyverviszonyBeállít, lekerülőkLe } from '../engine/taktika/helyzet-helpers';
@@ -393,7 +393,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   // Támadó dobás (TamadoDobasPopup); a sebzést adó fegyver kétkezesben a Gyengébb kéz helyzettől függ (th.sebző).
   const mód = támadóMód(th.sebző.módok, l.mód ?? 0, th.aktívTÉ, th.aktívSP ?? 0, th.sebző.Átütés);
   if ((l.mód ?? 0) > 0 && !mód.mód) throw new SimHiba(`mód: 0..${(th.sebző.módok?.length ?? 1) - 1}`);
-  const fegyverDef = lookupFegyver(data.fegyverek, th.sebző.fegyver_név);
+  const fegyverDef = th.sebzőDef;
   const info = collectDobásInfo(tk.session, tk, data, fegyverDef, th.hc.feltételTeljesül);
   const téHatások = [...info.téHatások, ...védőTéHatások(ck, tk.session, data)];
   const eh = l.eh ?? netElőnySzint(téHatások);
@@ -461,7 +461,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
       { ...th.hc.extraKontextus, aktorNév: mód.mód?.aktor ?? th.hc.extraKontextus.aktorNév });
     const sebDobás = sebzésDobás(sebEh, kocka);
     const sp = sebDobás.eredmény + mód.sp + pd.delta + túl + (l.sebzésKézi ?? 0);
-    const sfé = l.sfé === false ? 0 : aktuálisSFÉ(ch.hc.sfé_fizikai, mód.átütés ?? 0);
+    const sfé = l.sfé === false ? 0 : találatSFÉ(ch.hc.sfé_fizikai, mód.átütés ?? 0, fegyverDef?.extrák, data.fegyverExtrák, pd.kontextus ?? th.hc.extraKontextus);
     végsőSP = Math.max(0, sp - sfé) + (l.épBónusz ?? 0);
     sebzés = { sebzésEh: sebEh, sebzésDobás: sebDobás, alapSP: mód.sp, túldobásSP: túl, páncélosztály: páncél, páncélDelta: pd.delta, sp, sfé, átütés: mód.átütés ?? 0, ...(l.épBónusz ? { épBónusz: l.épBónusz } : {}), végsőSP };
   }

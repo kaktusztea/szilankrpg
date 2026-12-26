@@ -3,6 +3,7 @@ import type { FegyverExtraDef, Páncélosztály, SebzésjellegPáncélMátrix } 
 import type { ExtraKontextus } from '../extrak-info-calc';
 import type { FegyverResultMód } from './types';
 import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
+import { aktuálisSFÉ } from './talalat';
 import { célPáncélKategória, sebzésElőnyK20ból, sebzésPáncélDelta } from './combat-roll-info';
 
 /**
@@ -47,6 +48,13 @@ export function páncélSpDelta(
   const mátrixDelta = páncél && páncélMátrix ? sebzésPáncélDelta(páncélMátrix, jelleg, páncél) : 0;
   const extraDelta = alkalmazEffektek(0, kontextus ? aktívHatásokCélra(fegyverExtrák, extraDefs, kontextus, 'SP') : []);
   return { kontextus, mátrixDelta, extraDelta, delta: mátrixDelta + extraDelta };
+}
+
+/** A cél SFÉ-je egy találatra: előbb a fegyver-extrák (pl. „SFÉ dupla ellene"), aztán az Átütés. Páncélfüggő extrához a `páncélSpDelta` kontextusa kell. */
+export function találatSFÉ(
+  sfé: number, átütés: number, fegyverExtrák: { id: string }[] | undefined, extraDefs: Record<string, FegyverExtraDef> | undefined, kontextus: ExtraKontextus,
+): number {
+  return aktuálisSFÉ(alkalmazEffektek(sfé, aktívHatásokCélra(fegyverExtrák, extraDefs, kontextus, 'SFÉ')), átütés);
 }
 
 /** Egy karakter páncélosztálya a mátrixhoz: a viselt páncél struktúrájából, páncél nélkül `csupasz`. */

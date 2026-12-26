@@ -33,7 +33,6 @@ import { LekerulGomb } from '../dobas/LekerulGomb';
 import { helyzetKövetelményHiány, kézbenLévőExtrák } from '../../engine/harc/manover-dobas-calc';
 import './HarcScreen.css';
 import type { FegyverResult } from '../../engine/harc/types';
-import { lookupFegyver } from '../../engine/lookup';
 
 type TámInfo = { név: string; sebesség: number; harckeret: number; hk_harcmodor: number; hk_gyorsaság: number; hk_mgt: number; hk_fortély: number };
 type ManőverDef = HarcBaseProps['data']['manoverek'][number];
@@ -58,7 +57,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
   const [sebCount, setSebCount] = useState(0);
 
   // Fejléc-harcértékek: közös számítás (az NJK switcher is ezt mutatja) - harc-fejlec-calc.ts
-  const { hc, téLevonás, aktívTÉ, aktívVÉ, aktívSP, sebző } = harcFejlécÉrtékek(data, karakter, session, sebCount);
+  const { hc, téLevonás, aktívTÉ, aktívVÉ, aktívSP, sebző, sebzőDef: aktívFegyverDef } = harcFejlécÉrtékek(data, karakter, session, sebCount);
   const { hint, showHint } = useHint();
 
   const { véFlash, changeVé, véSzorzóInfo, setVéSzorzóInfo } = useVéCsökkenés(session, setSession, pushUndo, hc.véVeszSzorzó, hc.maxVéCsökk);
@@ -143,7 +142,6 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
 
   const hasFt = karakter.képzettségek.some(kp => kp.id === FÁJDALOMTŰRÉS_ID);
   // A kézben lévő (a sebzést adó) fegyver definíciója (Támadó / Manőver popup: extrák + dobás-hatások); Gyengébb kéz → bal kéz.
-  const aktívFegyverDef = sebző ? lookupFegyver(data.fegyverek, sebző.fegyver_név) : undefined;
   const dobásInfo = () => collectDobásInfo(session, karakter, data, aktívFegyverDef, hc.feltételTeljesül);
   // Extrák gomb: a sebző fegyver mellett a bal kéz (hárító) és a használt pajzs extrái is, forrással.
   // A Támadó ablakban a másik tárgy sebzésre ható aktív extrái kimaradnak; a Manőver ablak a teljes listát kapja.

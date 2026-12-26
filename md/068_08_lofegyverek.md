@@ -88,7 +88,7 @@ Visszacsapó íj
 
 🔆 Az Erőbónusz **nem** adódik hozzá a Lövész lőfegyverek **SP** értékéhez.
 
-🔆 A Kézi nyílpuska kivételével mindegyik nyílpuska kétkezes fegyver.
+🔆 A Kézi és az Aquir nyílpuska kivételével mindegyik nyílpuska kétkezes fegyver.
 
 <!-- tag: md_table_tavfegyver_loveszet_start -->
 

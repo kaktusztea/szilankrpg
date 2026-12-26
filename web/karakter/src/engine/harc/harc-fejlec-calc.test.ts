@@ -22,3 +22,18 @@ describe('harcFejlécÉrtékek: aktívSP', () => {
     expect(r.aktív).toBe(sp([]).aktív + 5);
   });
 });
+
+/** Kétkezes harc: a két fegyver összevont neve ("Kard + Tőr") nem fegyver - az extrák a ténylegesen sebző kéz fegyveréből jönnek. */
+describe('harcFejlécÉrtékek: sebzőDef', () => {
+  const data = loadGameDataSync();
+  const k = data.testKarakter;
+  const név = (helyzetek: string[]) => {
+    const r = harcFejlécÉrtékek(data, k, { ...k.session, fegyverfogás: 'kétkezes', aktív_taktikák: [], aktív_helyzetek: helyzetek, aktív_státuszok: [] });
+    expect(r.hc.kétkezesResult).not.toBeNull();
+    return r.sebzőDef?.név;
+  };
+  it('alapból az ügyesebb kéz, Gyengébb kéz helyzetben a bal', () => {
+    expect(név([])).toBe('Kard, lovag');
+    expect(név(['Gyengébb kéz'])).toBe('Tőr');
+  });
+});

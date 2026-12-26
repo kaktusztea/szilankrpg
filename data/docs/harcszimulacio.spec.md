@@ -732,8 +732,8 @@ Sebzéstípus választás (több módú fegyvernél, l. §3.11 módok[]):
 A jelleg_bónusz a kanonikus `data/tables/sebzesjelleg_pancel_matrix.json` (source:
 `sebzesjelleg_pancel_matrix.yaml`) sebzésjelleg × páncélosztály SP-delta táblát tükrözi.
 Ezen felül a `cél_páncél` SP-hatású extrák adnak delta-t (pl. `panceltalant_jobban_sebez`
-+3 SP vérttelen célon, `data/tables/fegyver_extrak.json`). A `cél_páncél` VÉ/SFÉ-hatású ága
-(Meneth `sfe_duplazodik`, Béltépő `pocsek_vedekezo_pancelos_ellen`) még nincs bekötve - l. §13.
++3 SP vérttelen célon, `data/tables/fegyver_extrak.json`). Az SFÉ-hatású ág
+(`sfe_duplazodik`) a szimulátorban él; a VÉ-hatású ág (Béltépő `pocsek_vedekezo_pancelos_ellen`) még nincs bekötve - l. §13.10.
 
 ### 6.6 Sebzés alkalmazása - rubrika könyvelés
 
@@ -1238,7 +1238,7 @@ A méretkülönbség módosító a 317. sor szerint továbbra is hozzáadódik/l
 **Szimulációs kezelés**: `fegyverviszony` felülírása `fegyverazonosság`-ra a Teljes
 Védekezőt támadó minden ellenfélre; méretkülönbség és Fárasztás bónusz továbbra is hat.
 
-### 13.10 `cél_páncél` extrák: SP-ág lezárva, VÉ/SFÉ-ág nyitott
+### 13.10 `cél_páncél` extrák: SP- és SFÉ-ág lezárva, VÉ-ág nyitott
 
 A `cél_páncél` fegyver-extrák a dobás pillanatában ismert ellenfél-páncélosztálytól függenek.
 
@@ -1246,9 +1246,11 @@ A `cél_páncél` fegyver-extrák a dobás pillanatában ismert ellenfél-pánc�
 (pl. `panceltalant_jobban_sebez` +3 SP vérttelen célon) a Sebzés dobásba van bekötve, a
 kötelező "Ellenfél páncél" választón keresztül (§6.5.1).
 
-**Nyitott (VÉ/SFÉ-ág)**: a `sfe_duplazodik` (Meneth) és `pocsek_vedekezo_pancelos_ellen`
-(Béltépő) VÉ/SFÉ-hatású extrák NINCSENEK bekötve. Koncepcionális kérdés: a statikus
-fegyver-VÉ/SFÉ nem függhet dobásonként változó ellenfél-páncéltól. Feloldás: külön
+**Lezárva (SFÉ-ág, sim)**: a `sfe_duplazodik` (Meneth, Karambit, Korbács, Ostor) a találatkor hat, előbb a
+szorzó, aztán az Átütés (`találatSFÉ`). A webapp nem ismeri a cél SFÉ-jét, ott az "Extrák" lista jelzi.
+
+**Nyitott (VÉ-ág)**: a `pocsek_vedekezo_pancelos_ellen` (Béltépő) VÉ-hatású extra NINCS bekötve.
+Koncepcionális kérdés: a statikus fegyver-VÉ nem függhet dobásonként változó ellenfél-páncéltól. Feloldás: külön
 "feltételezett ellenfél páncél" harc-szintű state, vagy `cél_páncélosztály` context a
 feltétel-dispatchbe. Döntést igényel (DEVSTATE TODO, STUDY 3g).
 

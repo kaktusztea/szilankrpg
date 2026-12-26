@@ -1,3 +1,4 @@
+import { calcHarcComputed } from '../engine/harc/harc-computed';
 import { describe, it, expect } from 'vitest';
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
@@ -243,6 +244,17 @@ describe('sim lövés', () => {
     const sfé = lő('Hajítótőr', 3).sfé;
     expect(sfé).toBeGreaterThan(0);
     expect(lő('Dobócsillag', 2).sfé).toBe(2 * sfé);
+  });
+});
+
+describe('sim SFÉ dupla ellene', () => {
+  it.each(['egyfegyveres', 'kétkezes'] as const)('közelharc, %s: Meneth ellen a páncélos cél SFÉ-je duplán számít', fegyverfogás => {
+    const k = { ...data.testKarakter, fegyverek: data.testKarakter.fegyverek.map((f, i) => i ? f : { ...f, alap: 'Meneth' }), session: { ...data.testKarakter.session, aktív_fegyver: data.testKarakter.fegyverek[0].id, fegyverfogás, ...(fegyverfogás === 'egyfegyveres' && { aktív_fegyver_bal: '' }) } };
+    const v = kezdőVilág({ seed: 2, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+    const sfé = calcHarcComputed(data, data.testKarakter, data.testKarakter.session).sfé_fizikai;
+    const e = végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b', eh: 0, kézi: 50 } as Lépés, 0, data, [20, 20]).bejegyzés.eredmény as { sfé: number; átütés: number };
+    expect(sfé).toBeGreaterThan(0);
+    expect(e.sfé).toBe(2 * sfé - e.átütés);
   });
 });
 

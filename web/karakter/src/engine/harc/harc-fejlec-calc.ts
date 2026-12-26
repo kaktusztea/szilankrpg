@@ -5,7 +5,7 @@ import { calcHarcComputed } from './harc-computed';
 import { calcFtEnyhites } from './pancel-calc';
 import { buildRubrikák } from './ep-logic';
 import { computeTÉ, computeVÉ } from './shared';
-import { resolveAktívFegyverContext } from './aktiv-fegyver-ctx';
+import { aktívJobbFegyverNév, resolveAktívFegyverContext } from './aktiv-fegyver-ctx';
 import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, értékCélra } from '../effekt';
 import { lookupFegyver } from '../lookup';
 
@@ -31,9 +31,11 @@ export function harcFejlécÉrtékek(data: GameData, karakter: Karakter, session
   const gyengébbKéz = !!hc.kétkezesResult && gyűjtHelyzetEffektek(session, data).some(e => e.mód === 'letilt' && e.cél === 'ügyesebb_kéz_sebzés');
   const balNév = gyengébbKéz ? lookupFegyver(data.fegyverek, balFegyver(karakter, session)?.alap ?? '')?.név : undefined;
   const sebző = (balNév && hc.fegyverResults.find(r => r.fegyver_név === balNév)) || ctx?.result;
+  // The kétkezes result carries a joined name ("Kard + Tőr"), which is no weapon: its damage comes from the dominant hand's.
+  const sebzőDef = sebző && lookupFegyver(data.fegyverek, sebző === hc.kétkezesResult ? aktívJobbFegyverNév(karakter, session, data) : sebző.fegyver_név);
   // result.SP excludes tactic SP (the weapon table adds it separately); the roll needs it included.
   const aktívSP = sebző ? sebző.SP + hc.taktikaMods['SP'] : null;
-  return { hc, ké: hc.ké, téLevonás, ctx, aktívTÉ, aktívVÉ, aktívSP, sebző };
+  return { hc, ké: hc.ké, téLevonás, ctx, aktívTÉ, aktívVÉ, aktívSP, sebző, sebzőDef };
 }
 
 /** A karakter fortély-módosítóinak összege egy célra (pl. `seb_fp_csere`, `vé_regeneráció`), az aktuális harci kontextusban. */

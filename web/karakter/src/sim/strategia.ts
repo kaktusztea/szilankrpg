@@ -1,6 +1,5 @@
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
-import { lookupFegyver } from '../engine/lookup';
 import { fortélyCélérték, harcFejlécÉrtékek } from './harc-cache';
 import { karakterPáncélosztály } from '../engine/harc/tamadas-allapot';
 import { képzettségSzint } from '../engine/azonosito';
@@ -74,12 +73,12 @@ export function célválasztás(v: Világ, id: string, data: GameData): string |
 }
 
 function fegyverKategória(k: Karakter, data: GameData): string | undefined {
-  return lookupFegyver(data.fegyverek, harcFejlécÉrtékek(data, k).ctx?.result.fegyver_név ?? '')?.kategória;
+  return harcFejlécÉrtékek(data, k).sebzőDef?.kategória;
 }
 
 /** Python `belharcos_fegyver`: Közelharc-category weapon with the `belharcos_fegyver` extra. */
 function belharcosFegyver(k: Karakter, data: GameData): boolean {
-  const f = lookupFegyver(data.fegyverek, harcFejlécÉrtékek(data, k).ctx?.result.fegyver_név ?? '');
+  const f = harcFejlécÉrtékek(data, k).sebzőDef;
   return !!f && f.kategória === 'közelharci' && !!f.extrák?.some(e => e.id === 'belharcos_fegyver');
 }
 

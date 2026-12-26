@@ -7,8 +7,7 @@ import { céDobás as céKocka, lövéskitérésDobás, sebzésDobás } from '..
 import { harcFejlécÉrtékek } from './harc-cache';
 import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK20ból, távjellegMátrixKulcs } from '../engine/harc/combat-roll-info';
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
-import { aktívHatásokCélra, alkalmazEffektek } from '../engine/extrak-effekt';
-import { karakterPáncélosztály, páncélSpDelta } from '../engine/harc/tamadas-allapot';
+import { karakterPáncélosztály, páncélSpDelta, találatSFÉ } from '../engine/harc/tamadas-allapot';
 import { calcAkrobatikaÉrték } from '../engine/tavharc/loveskiteres-calc';
 import { calcCÉBontás, calcExtraCÉ, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távharcSession, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
 import { SimHiba } from './kocka';
@@ -184,8 +183,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     const pd = jelleg ? páncélSpDelta(data.sebzésjellegPáncélMátrix, jelleg, páncél, extrák, data.fegyverExtrák, extraKontextus) : { delta: 0 };
     const sebDobás = sebzésDobás(sebEh, kocka);
     const spÖssz = sebDobás.eredmény + sp.sp + pd.delta + (l.sebzésKézi ?? 0);
-    const páncélSFÉ = alkalmazEffektek(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, aktívHatásokCélra(extrák, data.fegyverExtrák, extraKontextus, 'SFÉ'));
-    const sfé = aktuálisSFÉ(páncélSFÉ, def.Átütés ?? 0);
+    const sfé = találatSFÉ(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, def.Átütés ?? 0, extrák, data.fegyverExtrák, extraKontextus);
     const végsőSP = Math.max(0, spÖssz - sfé);
     const seb = sebAlkalmaz(vil, l.cél, végsőSP, sebTípus(jelleg), data, kocka, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó: false });
     return {

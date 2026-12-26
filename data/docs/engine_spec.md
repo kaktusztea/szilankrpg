@@ -4753,6 +4753,7 @@ maxVéCsökk = MAX(0, result.VÉ + veBónusz + taktikaMods.VÉ + helyzetMods.VÉ
 
 sebző fegyver = kétkezesben a bal kéz fegyvere, ha a `letilt ügyesebb_kéz_sebzés` helyzet aktív (Gyengébb kéz, md/065_05);
                 egyébként a result fegyvere
+sebzőDef = a sebző fegyver adata (extrák, kategória); kétkezes result: az ügyesebb kéz fegyvere (az összevont "A + B" név nem fegyver)
 aktívSP = sebző.SP + taktikaMods.SP          // a fegyvertábla SP-je a taktika SP-t nem tartalmazza
 KÉ      = a reactive KÉ + fortély / taktika / helyzet / státusz módosítók (§4)
 ```
