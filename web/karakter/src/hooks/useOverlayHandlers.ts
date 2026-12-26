@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import type { Karakter, UndoEntry } from '../engine/types';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from '../engine/types';
 import type { GameData } from '../engine/data-loader';
 import { validateKarakterData } from '../engine/validate';
-import { generateUid, generateIdLeíró } from '../engine/file-ops';
+import { generateUid } from '../engine/file-ops';
 import { encodeKarakterUrl, decodeKarakterFromHash, extractHashFromText } from '../engine/url-share';
 import { isSlotFull, readSlots, upsertSlotEntry } from './slot-utils';
 import { njkLimitBlocked } from './njk-slots';
@@ -44,7 +43,7 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
 
   const handleNewChar = () => {
     const uid = generateUid();
-    activateKarakter({ ...data.emptyKarakter, uid, id_leíró: generateIdLeíró('', data.emptyKarakter.tsz) });
+    activateKarakter({ ...data.emptyKarakter, uid });
     set('showNewConfirm', false);
   };
 
@@ -56,13 +55,7 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
   const loadTestKarakter = () => {
     const refErr = validateKarakterData(data.testKarakter, data);
     if (refErr) { set('showTestConfirm', false); set('loadError', `Teszt karakter hiba: ${refErr}`); return; }
-    activateKarakter({
-      ...data.testKarakter,
-      uid: data.testKarakter.uid || generateUid(),
-      id_leíró: data.testKarakter.id_leíró || generateIdLeíró(data.testKarakter.név, data.testKarakter.tsz),
-      előtörténet: { ...DEFAULT_ELOTORTENET, ...data.testKarakter.előtörténet },
-      session: { ...DEFAULT_SESSION, ...data.testKarakter.session },
-    });
+    activateKarakter(data.testKarakter);
     set('showTestConfirm', false);
   };
 
@@ -97,7 +90,6 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
     const k = {
       ...result.karakter,
       uid: generateUid(),
-      id_leíró: generateIdLeíró(result.karakter.név, result.karakter.tsz),
       mentés_dátum: '',
     };
 

@@ -46,7 +46,7 @@ describe('njkHarcértékStat', () => {
   it('üres (fegyvertelen) karakternél is ad értéket - puszta kéz az aktív, nem dob', () => {
     const üres: Karakter = {
       ...data.emptyKarakter,
-      session: { ...data.emptyKarakter.session, aktív_fegyver_index: -1 },
+      session: { ...data.emptyKarakter.session, aktív_fegyver: 'puszta_kéz' },
     };
     const stat = njkHarcértékStat(üres, data);
     expect(stat.KÉ).toBeTypeOf('number');

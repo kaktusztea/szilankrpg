@@ -78,7 +78,7 @@ export function HarcHeader({
         {téDobások.length > 0 && (() => {
           // Cells are placed explicitly so the column separators (spanning every row) don't disturb auto-placement.
           const vanSP = téDobások.some(d => d.sp != null);
-          const vanVÉ = téDobások.some(d => d.veCsökkentés != null);
+          const vanVÉ = téDobások.some(d => d.vé_csökkentés != null);
           const spSor = 2;
           const véSor = vanSP ? 3 : 2;
           const sorok = 1 + (vanSP ? 1 : 0) + (vanVÉ ? 1 : 0);
@@ -93,7 +93,7 @@ export function HarcHeader({
               </>}
               {vanVÉ && <>
                 <span className="te-history-fej te-history-ve" style={hely(1, véSor)}>VÉ</span>
-                {téDobások.map((d, i) => <span key={`ve${i}`} style={hely(i + 2, véSor)} className={`te-history-ve te-history-oszlop-${téKor(i)}`}>{d.veCsökkentés != null ? `−${d.veCsökkentés}` : '-'}</span>)}
+                {téDobások.map((d, i) => <span key={`ve${i}`} style={hely(i + 2, véSor)} className={`te-history-ve te-history-oszlop-${téKor(i)}`}>{d.vé_csökkentés != null ? `−${d.vé_csökkentés}` : '-'}</span>)}
               </>}
               {/* Vertical separators between roll columns (outside the fading column classes: constant color) */}
               {téDobások.slice(1).map((_, i) => (

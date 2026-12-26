@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { Karakter } from '../../engine/types';
 import { harcértékVáltozásCímke } from './undo-cimke';
 
-const f = (név: string, alap = 'Kard, lovag') => ({ alap, név, anyag: 'acél', idea: 0, felszerelésben: true });
+const f = (név: string, alap = 'Kard, lovag') => ({ alap, név, anyag: 'acél', idea: 0 });
 const alap = { fegyverek: [f('Hajnalpenge'), f('', 'Tőr')], páncél: {}, pajzs: {}, fortélyok: [], session: {} } as unknown as Karakter;
 
 describe('harcértékVáltozásCímke', () => {

@@ -1,6 +1,5 @@
 import { MAX_KARAKTER_DB } from '../ui-constants';
 import type { Karakter, StoredKarakter, UndoEntry } from '../engine/types';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from '../engine/types';
 import { isValidKarakter, sémaVerzióHiba } from '../engine/validate';
 import { removeKmJelölés } from './km-jelolesek';
 import { sanitizeUndo } from './useUndo';
@@ -10,7 +9,6 @@ const SLOTS_KEY = 'szilank_slots';
 /** Egy mentett karakter slot metaadata a `szilank_slots` listában. */
 export interface SlotEntry {
   uid: string;
-  id_leíró: string;
   név: string;
   becenév?: string;
   tsz: number;
@@ -41,12 +39,11 @@ export function upsertSlotEntry(k: Karakter): void {
   const slots = readSlots();
   const entry: SlotEntry = {
     uid: k.uid,
-    id_leíró: k.id_leíró,
     név: k.név,
     becenév: k.becenév,
     tsz: k.tsz,
     mentés_dátum: new Date().toISOString(),
-    jk: k.jk ?? true,
+    jk: k.jk,
   };
   const idx = slots.findIndex(s => s.uid === k.uid);
   if (idx >= 0) slots[idx] = entry; else slots.unshift(entry);
@@ -76,7 +73,7 @@ export function removeSlotData(uid: string): void {
 }
 
 /**
- * Betölt egy tárolt slotot localStorage-ből: parse + séma validáció + default merge.
+ * Betölt egy tárolt slotot localStorage-ből: parse + séma validáció.
  * null, ha nincs meg, sérült, vagy nem valid karakter; `{ error }`, ha elavult sémaverziójú (konverzió nincs).
  * Tiszta olvasó (NINCS mellékhatás - a NjkSwitcher renderelés közben is hívja). Az elavult példány
  * eltávolítása a hívó felelőssége az `error` ág kezelésekor (`removeSlotData`).
@@ -90,13 +87,7 @@ export function loadSlotKarakter(uid: string): { karakter: Karakter; undo: UndoE
     if (vHiba) return { error: vHiba };
     if (!isValidKarakter(parsed)) return null;
     return {
-      karakter: {
-        ...parsed,
-        jk: parsed.jk ?? true,
-        előtörténet: { ...DEFAULT_ELOTORTENET, ...parsed.előtörténet },
-        session: { ...DEFAULT_SESSION, ...parsed.session },
-        checkpoints: parsed.checkpoints || [],
-      },
+      karakter: parsed,
       undo: sanitizeUndo((parsed as StoredKarakter)._undo),
     };
   } catch {

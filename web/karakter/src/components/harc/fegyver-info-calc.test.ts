@@ -28,7 +28,7 @@ const data = {
 
 const karakter = {
   képzettségek: [{ id: 'harcmodor', elem: 'kardvívás', szint: 6 }],
-  fegyverek: [{ alap: 'Hosszúkard', név: 'Sajátom', anyag: 'acél', idea: 4, felszerelésben: true }],
+  fegyverek: [{ alap: 'Hosszúkard', név: 'Sajátom', anyag: 'acél', idea: 4 }],
 } as unknown as Karakter;
 
 describe('buildFegyverInfó', () => {

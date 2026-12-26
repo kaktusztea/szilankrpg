@@ -11,27 +11,27 @@ const FEGYVEREK = [
 const data = { fegyverek: FEGYVEREK } as unknown as GameData;
 
 function char(...alapok: string[]): Karakter {
-  return { fegyverek: alapok.map(alap => ({ alap })) } as unknown as Karakter;
+  return { fegyverek: alapok.map((alap, i) => ({ id: `f${i}`, alap })) } as unknown as Karakter;
 }
 
 describe('kétkezesLehetséges', () => {
   it('egyetlen nem-hárító fegyverrel is lehetséges (2 db azonos fegyver, pl. tőr)', () => {
-    expect(kétkezesLehetséges(data, char('Tőr'), 0)).toBe(true);
+    expect(kétkezesLehetséges(data, char('Tőr'), 'f0')).toBe(true);
   });
 
   it('kétkezes fegyver (pásztorbot) jobb kézben → nem lehetséges', () => {
-    expect(kétkezesLehetséges(data, char('Pásztorbot'), 0)).toBe(false);
+    expect(kétkezesLehetséges(data, char('Pásztorbot'), 'f0')).toBe(false);
   });
 
   it('puszta kéz jobb kézben → nem lehetséges', () => {
-    expect(kétkezesLehetséges(data, char('Puszta kéz'), 0)).toBe(false);
+    expect(kétkezesLehetséges(data, char('Puszta kéz'), 'f0')).toBe(false);
   });
 
   it('csak hárítófegyver → nincs nem-hárító fegyver → nem lehetséges', () => {
-    expect(kétkezesLehetséges(data, char('Hárító: Kardtörő'), 0)).toBe(false);
+    expect(kétkezesLehetséges(data, char('Hárító: Kardtörő'), 'f0')).toBe(false);
   });
 
-  it('érvénytelen jobb index → nem lehetséges', () => {
-    expect(kétkezesLehetséges(data, char('Tőr'), -1)).toBe(false);
+  it('nincs fegyver a jobb kézben → nem lehetséges', () => {
+    expect(kétkezesLehetséges(data, char('Tőr'), 'puszta_kéz')).toBe(false);
   });
 });

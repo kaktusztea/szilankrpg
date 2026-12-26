@@ -2,6 +2,7 @@
 // Kiemelve a ManoverDobasPopup.tsx-ből (2026-09-11 refaktor): a komponens csak a
 // dobás-folyamat state-jét és JSX-ét tartja, minden számítás/feltétel ide kerül.
 // Ezekre a fn-ekre írt tesztek: Manover{Kovetelmeny,TeBontas,FazisFelirat,EredmenyHatas}.test.ts
+import { balFegyver, jobbFegyver, PAJZS_ID } from '../fegyver-id';
 import { HARCMODOR_ID, képzettségSzint, fortélyFok, képzettségNév, fortélyNév } from '../azonosito';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
@@ -75,13 +76,12 @@ export interface AktívFegyverInfo {
 
 /**
  * Az aktív jobb kéz fegyverének kategóriája + sebzésmódja + használt harcmodor-szintje a session alapján.
- * null, ha nincs kiválasztott fegyver (puszta kéz / index<0) → a fegyver-követelmények manuálisak.
+ * null, ha nincs kiválasztott fegyver (puszta kéz / pajzs) → a fegyver-követelmények manuálisak.
  * ponytail: a jobb kéz fegyvere a mérvadó (kétkezes/pajzs finomságát nem bontjuk - a kézifegyveres
  * manőver-követelményekhez ez elég; upgrade: aktív-fegyver-ctx bevonása, ha később kell.)
  */
 export function aktívFegyverInfo(karakter: Karakter, session: Session, data: GameData): AktívFegyverInfo | null {
-  const idx = session.aktív_fegyver_index;
-  const fp = idx >= 0 ? karakter.fegyverek[idx] : null;
+  const fp = jobbFegyver(karakter, session);
   if (!fp) return null;
   const def = lookupFegyver(data.fegyverek, fp.alap);
   if (!def) return null;
@@ -98,15 +98,13 @@ export function aktívFegyverInfo(karakter: Karakter, session: Session, data: Ga
  * fogás / pajzs mint fegyver). A pajzs a karakter.fegyverek-en KÍVÜL él (karakter.pajzs), ezért külön kell nézni.
  */
 export function kézbenLévőTárgyak(karakter: Karakter, session: Session, data: GameData): FegyverAlap[] {
-  const idx = session.aktív_fegyver_index;
-  const balIdx = (session.kétkezes_harc || session.fegyverfogás === 'fegyver_hárító') ? session.aktív_fegyver_bal_index : -1;
+  const bal = (session.fegyverfogás === 'kétkezes' || session.fegyverfogás === 'fegyver_hárító') ? balFegyver(karakter, session) : undefined;
   const ki: FegyverAlap[] = [];
-  for (const i of [idx, balIdx]) {
-    const fp = i >= 0 ? karakter.fegyverek[i] : null;
+  for (const fp of [jobbFegyver(karakter, session), bal]) {
     const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : undefined;
     if (fdef) ki.push(fdef);
   }
-  const pajzsHasznált = session.fegyverfogás === 'fegyver_pajzs' || idx === -2;
+  const pajzsHasznált = session.fegyverfogás === 'fegyver_pajzs' || session.aktív_fegyver === PAJZS_ID;
   const pajzsNév = pajzsHasznált ? buildPajzsFegyverNév(karakter) : null;
   const pdef = pajzsNév ? lookupFegyver(data.fegyverek, pajzsNév) : undefined;
   if (pdef) ki.push(pdef);
@@ -177,8 +175,7 @@ export function szitFeltételTeljesül(
   }
   if (prefix === 'fegyver_extra') return extraHordozóNév(érték, karakter, session, data) !== null && extraFortélyokTeljesülnek(érték, karakter, data);
   if (prefix === 'fegyver_kategória') {
-    const idx = session.aktív_fegyver_index;
-    const fp = idx >= 0 ? karakter.fegyverek[idx] : null;
+    const fp = jobbFegyver(karakter, session);
     const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : null;
     return fdef?.kategória === érték;
   }

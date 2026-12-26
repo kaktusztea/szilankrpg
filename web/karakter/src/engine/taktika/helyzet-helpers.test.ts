@@ -18,24 +18,23 @@ describe('helyzetFelvéve (helyzet switched on from the picker)', () => {
     expect(helyzetFelvéve(s({ aktív_taktikák: taktikák }), 'Belharci helyzet', data).aktív_taktikák).toBe(taktikák);
   });
   it('a forbidden fegyverfogás falls back to egyfegyveres (Lovas harc: no kétkezes)', () => {
-    const ki = helyzetFelvéve(s({ fegyverfogás: 'kétkezes', kétkezes_harc: true, aktív_pajzs: true, aktív_fegyver_bal_index: 1 }), 'Lovas harc', data);
-    expect(ki).toMatchObject({ fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 });
-    expect(helyzetFelvéve(s({ fegyverfogás: 'egyfegyveres', aktív_pajzs: true }), 'Lovas harc', data).aktív_pajzs).toBe(true);
+    const ki = helyzetFelvéve(s({ fegyverfogás: 'kétkezes', aktív_fegyver_bal: 'tőr_1' }), 'Lovas harc', data);
+    expect(ki).toMatchObject({ fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '' });
   });
 });
 
 describe('státuszFogásSzinkron (Kéz (1): csak egyfegyveres fogás)', () => {
   const data = loadGameDataSync();
   const s = (patch: Partial<Session>): Session => ({ ...data.testKarakter.session, ...patch });
-  const kétkezes = { fegyverfogás: 'kétkezes', kétkezes_harc: true, aktív_pajzs: false, aktív_fegyver_bal_index: 1 } as const;
+  const kétkezes = { fegyverfogás: 'kétkezes', aktív_fegyver_bal: 'tőr_1' } as const;
   it('Kéz (1) → egyfegyveres, bal kéz / pajzs ürül', () => {
     expect(státuszFogásSzinkron(s({ ...kétkezes, aktív_státuszok: ['kéz (1)'] }), data))
-      .toMatchObject({ fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 });
+      .toMatchObject({ fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '' });
   });
   it('tiltó státusz nélkül / már egyfegyveresen: ugyanaz a session', () => {
     const a = s({ ...kétkezes, aktív_státuszok: ['láb (1)'] });
     expect(státuszFogásSzinkron(a, data)).toBe(a);
-    const b = s({ fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1, aktív_státuszok: ['kéz (1)'] });
+    const b = s({ fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '', aktív_státuszok: ['kéz (1)'] });
     expect(státuszFogásSzinkron(b, data)).toBe(b);
   });
 });

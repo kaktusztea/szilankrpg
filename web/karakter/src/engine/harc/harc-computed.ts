@@ -1,3 +1,4 @@
+import { jobbFegyver, PAJZS_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import { aktívStátuszIdk } from '../statusz';
 import type { Karakter, Session } from '../types';
@@ -50,9 +51,9 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
   const stringCtx = páncélStringKontextus(k.páncél);
 
   // Aktív fegyverhossz
-  const aktívFegyverFp = session.aktív_fegyver_index >= 0 ? k.fegyverek[session.aktív_fegyver_index] : null;
+  const aktívFegyverFp = jobbFegyver(k, session);
   const pajzsFegyverNév = buildPajzsFegyverNév(k);
-  const aktívFegyverDef = session.aktív_fegyver_index === -2
+  const aktívFegyverDef = session.aktív_fegyver === PAJZS_ID
     ? lookupFegyver(data.fegyverek, pajzsFegyverNév ?? '')
     : aktívFegyverFp ? lookupFegyver(data.fegyverek, aktívFegyverFp.alap) : null;
 

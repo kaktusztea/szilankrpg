@@ -1,9 +1,9 @@
 import type { Karakter, Checkpoint } from './types';
-import { DEFAULT_SESSION } from './types';
+import { alapSession } from './fegyver-id';
 import { MAX_CHECKPOINTS } from '../ui-constants';
 
 /** Fields excluded from snapshot - these are runtime/meta, not character state. */
-const EXCLUDED_KEYS: (keyof Karakter)[] = ['uid', 'id_leíró', 'session', 'checkpoints', 'mentés_dátum', 'schema_version'];
+const EXCLUDED_KEYS: (keyof Karakter)[] = ['uid', 'session', 'checkpoints', 'mentés_dátum', 'schema_version'];
 
 /** Generate 8-char random id. */
 function nanoid8(): string {
@@ -44,9 +44,8 @@ export function restoreFromCheckpoint(karakter: Karakter, checkpointId: string, 
     ...karakter,
     ...cp.snapshot,
     uid: karakter.uid,
-    id_leíró: karakter.id_leíró,
     schema_version: karakter.schema_version,
-    session: { ...DEFAULT_SESSION },
+    session: alapSession(cp.snapshot.fegyverek ?? karakter.fegyverek),
     checkpoints: newCheckpoints,
     mentés_dátum: karakter.mentés_dátum,
   };

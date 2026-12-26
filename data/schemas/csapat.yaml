@@ -18,8 +18,8 @@ tagok:                        # legalább 1 tag
     szerep: ""                # opcionális, szabad szöveg: "kapitány", "íjász", "közlegény" (riport / agent nézet; a sim nem értelmezi)
     njk: ""                   # opcionális: "" (JK) | átlag | erős | kalandozó | őrszem (md/066_02 "NJK Manőver Pontok":
                               # az átlag NJK-nak 0 MP; a többinek a karakter saját MP-je). A karakter `jk` mezője ettől független.
-    karakter: {}              # teljes karakter JSON (data/schemas/karakter.yaml, schema_version 3), vagy útvonal egy
+    karakter: {}              # teljes karakter JSON (data/schemas/karakter.yaml, schema_version 4), vagy útvonal egy
                               # karakter JSON-ra a csapatfájlhoz képest. A betöltés a webapp validálóját futtatja
                               # (kötelező mezők, létező fegyver / képzettség / fortély / faj); a `session` hiányzó mezői
-                              # alapértéket kapnak. Harcra kész állapot: `session.aktív_fegyver_index`, `fegyverfogás`,
-                              # `aktív_pajzs`, `aktív_páncél` a kívánt fegyverzetre állítva.
+                              # alapértéket kapnak. Harcra kész állapot: `session.aktív_fegyver` (fegyver-id), `fegyverfogás`,
+                              # `aktív_páncél` a kívánt fegyverzetre állítva.

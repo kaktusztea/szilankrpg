@@ -16,9 +16,9 @@ import { KpBar } from './components/KpBar';
 import { TabContent, ALL_TABS } from './components/TabContent';
 import { ScreenErrorBoundary } from './components/ScreenErrorBoundary';
 import { AppOverlays } from './components/AppOverlays';
-import { downloadFile, shareFile, generateUid, generateIdLeíró } from './engine/file-ops';
+import { downloadFile, shareFile, generateUid } from './engine/file-ops';
 import { restoreTruncate, restoreAppend } from './engine/checkpoint-utils';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from './engine/types';
+import { alapSession } from './engine/fegyver-id';
 import type { Karakter } from './engine/types';
 import { validateKarakterData } from './engine/validate';
 import { felszerelésVagyAkadályJelző } from './engine/felszereles';
@@ -87,13 +87,7 @@ function App() {
     if (!data) return;
     const refErr = validateKarakterData(data.testKarakter, data);
     if (refErr) return;
-    setKarakter({
-      ...data.testKarakter,
-      uid: data.testKarakter.uid,
-      id_leíró: data.testKarakter.id_leíró,
-      előtörténet: { ...DEFAULT_ELOTORTENET, ...data.testKarakter.előtörténet },
-      session: { ...DEFAULT_SESSION, ...data.testKarakter.session },
-    });
+    setKarakter(data.testKarakter);
     setUndoStack([]);
     setIsDirty(true);
     setOverlay('toast', { msg: 'Teszt karakter alapállapotba állítva', type: 'success' });
@@ -121,7 +115,6 @@ function App() {
       ...karakter,
       ...cp.snapshot,
       uid: karakter.uid,
-      id_leíró: karakter.id_leíró,
       schema_version: karakter.schema_version,
       checkpoints: karakter.checkpoints,
       session: karakter.session,
@@ -169,10 +162,9 @@ function App() {
       ...base,
       ...cp.snapshot,
       uid: newUid,
-      session: { ...DEFAULT_SESSION },
+      session: alapSession(cp.snapshot.fegyverek ?? base.fegyverek),
       checkpoints: [],
     } as Karakter;
-    restored.id_leíró = generateIdLeíró(restored.név, restored.tsz);
     restored.becenév = restored.becenév ? `${restored.becenév} (dup)` : '';
     setKarakter(restored);
     setUndoStack([]);

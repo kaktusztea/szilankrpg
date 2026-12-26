@@ -46,7 +46,7 @@ export function useTaktikaInvalidation(
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only on the inputs that can invalidate a tactic; full karakter dep would re-run on every edit
   }, [
     karakter?.fortélyok, data, setKarakter,
-    session?.aktív_fegyver_index, session?.aktív_fegyver_bal_index, session?.aktív_távfegyver_index,
+    session?.aktív_fegyver, session?.aktív_fegyver_bal, session?.aktív_távfegyver,
     session?.fegyverfogás, session?.aktív_helyzetek,
     // kötelező taktikák (státusz) + a `MAX` fok forrásai (fegyver, harcmodor-szint)
     session?.aktív_státuszok, karakter?.fegyverek, karakter?.képzettségek,

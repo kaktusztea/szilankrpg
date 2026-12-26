@@ -102,11 +102,11 @@
       "mező": "fegyverek",
       "érték": [
         {
+          "id": "meneth_1",
           "alap": "Pika, keskeny hegyű",
           "név": "",
           "anyag": "abbitacél",
-          "idea": 0,
-          "felszerelésben": true
+          "idea": 0
         }
       ]
     },
@@ -118,20 +118,20 @@
         "mező": "fegyverek",
         "előtte": [
           {
+            "id": "meneth_1",
             "alap": "Meneth",
             "név": "Árnyékfog",
             "anyag": "abbitacél",
-            "idea": 0,
-            "felszerelésben": true
+            "idea": 0
           }
         ],
         "utána": [
           {
+            "id": "meneth_1",
             "alap": "Pika, keskeny hegyű",
             "név": "",
             "anyag": "abbitacél",
-            "idea": 0,
-            "felszerelésben": true
+            "idea": 0
           }
         ]
       }
@@ -409,26 +409,6 @@
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 13,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
       "mező": "session.fegyverfogás",
       "érték": "fegyver_pajzs"
     },
@@ -444,27 +424,7 @@
     ]
   },
   {
-    "n": 14,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": false,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 15,
+    "n": 13,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -532,7 +492,7 @@
     ]
   },
   {
-    "n": 16,
+    "n": 14,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -556,7 +516,7 @@
     ]
   },
   {
-    "n": 17,
+    "n": 15,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -632,7 +592,7 @@
     ]
   },
   {
-    "n": 18,
+    "n": 16,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -654,7 +614,7 @@
     ]
   },
   {
-    "n": 19,
+    "n": 17,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -684,7 +644,7 @@
     ]
   },
   {
-    "n": 20,
+    "n": 18,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -753,7 +713,7 @@
     ]
   },
   {
-    "n": 21,
+    "n": 19,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -778,27 +738,7 @@
     ]
   },
   {
-    "n": 22,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 23,
+    "n": 20,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -818,27 +758,7 @@
     ]
   },
   {
-    "n": 24,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 25,
+    "n": 21,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -862,7 +782,7 @@
     ]
   },
   {
-    "n": 26,
+    "n": 22,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -1174,7 +1094,7 @@
     ]
   },
   {
-    "n": 27,
+    "n": 23,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -1327,7 +1247,7 @@
     ]
   },
   {
-    "n": 28,
+    "n": 24,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -1349,7 +1269,7 @@
     ]
   },
   {
-    "n": 29,
+    "n": 25,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -1369,7 +1289,7 @@
     ]
   },
   {
-    "n": 30,
+    "n": 26,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -1438,27 +1358,7 @@
     ]
   },
   {
-    "n": 31,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 32,
+    "n": 27,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -1478,27 +1378,27 @@
     ]
   },
   {
-    "n": 33,
+    "n": 28,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": -1
+      "mező": "session.aktív_fegyver",
+      "érték": "puszta_kéz"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": -1
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "puszta_kéz"
       }
     ]
   },
   {
-    "n": 34,
+    "n": 29,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -1520,7 +1420,7 @@
       },
       {
         "kocka": 20,
-        "érték": 7
+        "érték": 6
       }
     ],
     "eredmény": {
@@ -1561,7 +1461,7 @@
         "rolls": [
           20,
           12,
-          7
+          6
         ],
         "eredmény": 20
       },
@@ -1701,7 +1601,7 @@
     ]
   },
   {
-    "n": 35,
+    "n": 30,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -1814,7 +1714,7 @@
     ]
   },
   {
-    "n": 36,
+    "n": 31,
     "kör": 0,
     "lépés": {
       "lépés": "seb",
@@ -1851,7 +1751,7 @@
     ]
   },
   {
-    "n": 37,
+    "n": 32,
     "kör": 0,
     "lépés": {
       "lépés": "seb",
@@ -2041,27 +1941,27 @@
     ]
   },
   {
-    "n": 38,
+    "n": 33,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": -1,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "puszta_kéz",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 39,
+    "n": 34,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -2091,7 +1991,7 @@
     ]
   },
   {
-    "n": 40,
+    "n": 35,
     "kör": 0,
     "lépés": {
       "lépés": "kör_eleje"
@@ -2112,7 +2012,7 @@
     ]
   },
   {
-    "n": 41,
+    "n": 36,
     "kör": 0,
     "lépés": {
       "lépés": "kezdeményezés"
@@ -2185,7 +2085,7 @@
     "változás": []
   },
   {
-    "n": 42,
+    "n": 37,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -2263,7 +2163,7 @@
     ]
   },
   {
-    "n": 43,
+    "n": 38,
     "kör": 0,
     "lépés": {
       "lépés": "támadás",
@@ -2346,7 +2246,7 @@
     ]
   },
   {
-    "n": 44,
+    "n": 39,
     "kör": 0,
     "lépés": {
       "lépés": "kör_vége"

@@ -9,6 +9,7 @@
  * `effekt.regresszio.test.ts` (a régi kézi implementációval rögzített snapshot).
  * A fájl végén: a tiltás-keret (§42.4) és a fegyver_override soronkénti kiértékelése (2. szelet).
  */
+import { balFegyver, jobbFegyver, PAJZS_ID } from './fegyver-id';
 import { képzKulcs } from './azonosito';
 import type { Karakter, Session } from './types';
 import type { GameData, ExtraHatás } from './data-loader';
@@ -278,15 +279,15 @@ export function arányÖsszeg(effektek: Effekt[], cél: string, arányForrás: s
 
 interface AktívTiltás { id: string; leírás: string; helyzet: string }
 
-/** A kézben lévő fegyverek: jobb kéz (vagy pajzs, index -2) + bal kéz kétkezes / hárító fogásnál. Üres = puszta kéz. */
+/** A kézben lévő fegyverek: jobb kéz (vagy pajzs) + bal kéz kétkezes / hárító fogásnál. Üres = puszta kéz. */
 function aktívFegyverDefek(k: Karakter, session: Session, data: GameData): FegyverAlap[] {
   const ki: FegyverAlap[] = [];
-  const jobb = session.aktív_fegyver_index === -2
+  const jobb = session.aktív_fegyver === PAJZS_ID
     ? lookupFegyver(data.fegyverek, buildPajzsFegyverNév(k) ?? '')
-    : session.aktív_fegyver_index >= 0 ? lookupFegyver(data.fegyverek, k.fegyverek[session.aktív_fegyver_index]?.alap ?? '') : undefined;
+    : lookupFegyver(data.fegyverek, jobbFegyver(k, session)?.alap ?? '');
   if (jobb) ki.push(jobb);
-  if ((session.kétkezes_harc || session.fegyverfogás === 'fegyver_hárító') && session.aktív_fegyver_bal_index >= 0) {
-    const bal = lookupFegyver(data.fegyverek, k.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '');
+  if (session.fegyverfogás === 'kétkezes' || session.fegyverfogás === 'fegyver_hárító') {
+    const bal = lookupFegyver(data.fegyverek, balFegyver(k, session)?.alap ?? '');
     if (bal) ki.push(bal);
   }
   return ki;

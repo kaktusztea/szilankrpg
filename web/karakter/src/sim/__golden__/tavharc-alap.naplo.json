@@ -1089,6 +1089,7 @@
       "mező": "távfegyverek",
       "érték": [
         {
+          "id": "rövid_íj_1",
           "alap": "Hajítótőr",
           "idea": 0
         }
@@ -1102,12 +1103,14 @@
         "mező": "távfegyverek",
         "előtte": [
           {
+            "id": "rövid_íj_1",
             "alap": "Rövid íj",
             "idea": 0
           }
         ],
         "utána": [
           {
+            "id": "rövid_íj_1",
             "alap": "Hajítótőr",
             "idea": 0
           }

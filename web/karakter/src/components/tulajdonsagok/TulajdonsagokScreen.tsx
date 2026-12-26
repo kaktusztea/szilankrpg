@@ -37,14 +37,14 @@ export function TulajdonsagokScreen({
     [data.fortelySummaries],
   );
   const negáltKulcsok = useMemo(
-    () => new Set(karakter.kiterjesztés_negálva ?? []),
+    () => new Set(karakter.kiterjesztés_negálva),
     [karakter.kiterjesztés_negálva],
   );
   const toggleNegál = useCallback((képzettségKulcs: string, fortélyId: string) => {
     const kulcs = negálásKulcs(képzettségKulcs, fortélyId);
     setKarakter(prev => {
       if (!prev) return prev;
-      const lista = prev.kiterjesztés_negálva ?? [];
+      const lista = prev.kiterjesztés_negálva;
       const van = lista.includes(kulcs);
       return { ...prev, kiterjesztés_negálva: van ? lista.filter(x => x !== kulcs) : [...lista, kulcs] };
     });

@@ -41,9 +41,8 @@ export function TavharcPopups({ karakter, data, session, setKarakter, popup, clo
       const removed = prev.távfegyverek[idx];
       const távfegyverek = prev.távfegyverek.filter((_, i) => i !== idx);
       const fortélyok = prev.fortélyok.filter(f => !(f.id === 'mesterfegyver' && f.elem === removed.alap));
-      const session = { ...prev.session };
-      if (session.aktív_távfegyver_index >= távfegyverek.length) session.aktív_távfegyver_index = Math.max(0, távfegyverek.length - 1);
-      if (távfegyverek.length === 0) session.aktív_távfegyver_index = -1;
+      // Only deleting the active one changes the selection.
+      const session = prev.session.aktív_távfegyver === removed.id ? { ...prev.session, aktív_távfegyver: távfegyverek[0]?.id ?? '' } : prev.session;
       return { ...prev, távfegyverek, fortélyok, session };
     });
   }

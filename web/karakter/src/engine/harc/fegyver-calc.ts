@@ -1,3 +1,4 @@
+import { balFegyver, jobbFegyver } from '../fegyver-id';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
 import { evaluate, buildContext, filterFegyverRules, type Rule } from '../reactive';
@@ -207,9 +208,9 @@ export function calcKetkezes(
   páncélMGT?: number,
   merevvértBüntetés?: number,
 ): (FegyverResult & { sumFegyverhossz: number }) | null {
-  if (!session.kétkezes_harc || session.aktív_fegyver_bal_index < 0) return null;
-  const jobbFp = k.fegyverek[session.aktív_fegyver_index];
-  const balFp = k.fegyverek[session.aktív_fegyver_bal_index];
+  if (session.fegyverfogás !== 'kétkezes') return null;
+  const jobbFp = jobbFegyver(k, session);
+  const balFp = balFegyver(k, session);
   if (!jobbFp || !balFp) return null;
   const result = calcKétkezesHarc({
     jobbFp, balFp, fegyverek: data.fegyverek, karakter: k,

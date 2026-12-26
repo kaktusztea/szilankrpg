@@ -1,3 +1,4 @@
+import { balFegyver, jobbFegyver } from '../fegyver-id';
 import type { Kepzettseg } from '../types';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
@@ -93,14 +94,14 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
 } {
   const { konstansok } = data;
 
-  const hasPajzs = session.fegyverfogás === 'fegyver_pajzs';   // not aktív_pajzs: older saves may have it stuck on
+  const hasPajzs = session.fegyverfogás === 'fegyver_pajzs';
   const { VÉ: pajzsVÉ, TÉ: pajzsTÉBüntetés } = hasPajzs ? pajzsVédelem(k, session, data) : { VÉ: 0, TÉ: 0 };
 
   let hárítóVÉ = 0;
   let hárítóNév = '';
   const hasHárítóFortély = k.fortélyok.some(f => f.id === 'hárítófegyver_használat');
-  if (session.fegyverfogás === 'fegyver_hárító' && session.aktív_fegyver_bal_index >= 0 && hasHárítóFortély) {
-    const hFp = k.fegyverek[session.aktív_fegyver_bal_index];
+  if (session.fegyverfogás === 'fegyver_hárító' && hasHárítóFortély) {
+    const hFp = balFegyver(k, session);
     if (hFp) {
       const hDef = lookupFegyver(data.fegyverek, hFp.alap);
       if (isHárító(hDef)) {
@@ -117,10 +118,10 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
 
   let fogásResult: { név: string; VÉ_bónusz: number; TÉ_büntetés: number } | null = null;
   if (session.fegyverfogás === 'fegyver_pajzs' && pajzsVÉ > 0) {
-    const jobbFp = k.fegyverek[session.aktív_fegyver_index];
+    const jobbFp = jobbFegyver(k, session);
     fogásResult = { név: (jobbFp?.név || jobbFp?.alap || 'Fegyver') + ' + Pajzs', VÉ_bónusz: pajzsVÉ, TÉ_büntetés: pajzsTÉBüntetés };
   } else if (session.fegyverfogás === 'fegyver_hárító' && hárítóVÉ > 0) {
-    const jobbFp = k.fegyverek[session.aktív_fegyver_index];
+    const jobbFp = jobbFegyver(k, session);
     fogásResult = { név: (jobbFp?.név || jobbFp?.alap || 'Fegyver') + ' + ' + hárítóNév, VÉ_bónusz: hárítóVÉ, TÉ_büntetés: 0 };
   }
 

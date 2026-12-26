@@ -1,14 +1,13 @@
 import type { Karakter } from '../engine/types';
 
 /**
- * Minimális, séma-érvényes (v2) karakter teszt fixture.
+ * Minimális, séma-érvényes karakter teszt fixture.
  * Függvény, hogy minden hívó friss objektumot kapjon (nincs megosztott mutáció).
  */
 export function validKarakter(overrides: Partial<Karakter> = {}): Karakter {
   return {
-    schema_version: 3,
+    schema_version: 4,
     uid: 'test',
-    id_leíró: 'test',
     név: 'Teszt',
     becenév: '',
     jk: true,
@@ -30,30 +29,30 @@ export function validKarakter(overrides: Partial<Karakter> = {}): Karakter {
     távfegyverek: [],
     páncél: {},
     pajzs: {},
-    felszerelés: {},
-    előtörténet: {},
+    felszerelés: { tárgyak: [] },
+    előtörténet: { származás_helye: '', szociális_érzék: '', külső: '', előtörténet: '' },
     jegyzetek: '',
     napló: [],
     checkpoints: [],
+    kiterjesztés_negálva: [],
     session: {
       szilánk: 1,
       vé_csökkenés: 0,
       vé_history: [],
       manőver_pont_használt: 0,
       sebzések: [],
-      aktív_fegyver_index: 0,
-      aktív_fegyver_bal_index: -1,
-      kétkezes_harc: false,
-      aktív_pajzs: false,
+      aktív_fegyver: 'puszta_kéz',
+      aktív_fegyver_bal: '',
       aktív_páncél: true,
       aktív_taktikák: [],
       aktív_helyzetek: [],
       aktív_manőver: '',
       aktív_státuszok: [],
+      auto_státuszok: {},
       narratív_módosítók: [],
       harci_akrobatika: false,
       fegyverfogás: 'egyfegyveres',
-      aktív_távfegyver_index: -1,
+      aktív_távfegyver: '',
       ké_dobások: [],
       té_dobások: [],
     },

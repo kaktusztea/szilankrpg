@@ -1,3 +1,4 @@
+import { jobbFegyver, PAJZS_ID } from '../../engine/fegyver-id';
 import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { computeTÉ, computeVÉ } from '../../engine/harc/shared';
@@ -51,8 +52,8 @@ export function HarcFegyverTable({
   const hasOverlayRow = !!(kétkezesResult || fogásResult);
 
   function getAktívFegyverNév(): string {
-    if (session.aktív_fegyver_index === -2) return pajzsFegyverNév ?? '';
-    const jobbFp = karakter.fegyverek[session.aktív_fegyver_index];
+    if (session.aktív_fegyver === PAJZS_ID) return pajzsFegyverNév ?? '';
+    const jobbFp = jobbFegyver(karakter, session);
     return jobbFp ? (lookupFegyver(data.fegyverek, jobbFp.alap)?.név ?? '') : 'Puszta kéz';
   }
 

@@ -54,8 +54,8 @@ Generált JSON-t nem kézzel javítunk: a yaml-ban / md-ben cserélünk, majd re
 ```
 Karakter (tartós, mentett): tsz, tulajdonságok, HM_TÉ / HM_VÉ, CM, képzettségek, fortélyok, hátterek, fegyverek,
                             távfegyverek, páncél, pajzs, felszerelés, (lény_regeneráció)          - §1-§20, §31
-Session (harci pillanatkép, a karakter része): aktív fegyver-indexek (jobb / bal / táv), fegyverfogás, kétkezes_harc,
-                            aktív_pajzs / aktív_páncél, aktív_taktikák (fokkal), aktív_helyzetek, aktív_státuszok
+Session (harci pillanatkép, a karakter része): aktív fegyver-id-k (jobb / bal / táv), fegyverfogás,
+                            aktív_páncél, aktív_taktikák (fokkal), aktív_helyzetek, aktív_státuszok
                             (+ auto_státuszok), aktív_manőver, sebzések (rubrikák), vé_csökkenés, manőver_pont_használt,
                             pajzs_bénítás                                                          - §22.6, §44-§47
 Világ (csak sim): harcosok (karakter-másolat + oldal + halott / stabilizált), kör, kezdeményezési sor, folyó manőver,
@@ -454,7 +454,7 @@ formula (egyfegyveres):
 fortelyMods['harckeret'] összegzése (§16):
   Harckeret növelés fortély: +1/+2/+3 (mindig aktív)
   Kétkezes harc fortély: +2/+3/+4 (feltétel: fegyverfogás:kétkezes → egyfegyveresnél NEM számít)
-  Kétkezesség fortély: +1 (feltétel: session.kétkezes_harc == true → egyfegyveresnél NEM számít)
+  Kétkezesség fortély: +1 (feltétel: fegyverfogás:kétkezes → egyfegyveresnél NEM számít)
 
 formula (kétkezes harc):
   harckeret = harcmodor_szint + gyorsaság + fortelyMods['harckeret'] + kh_alap - fegyverlevonás
@@ -600,8 +600,7 @@ formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogas és a Harcértékek
   TÉ_büntetés_pajzs = Σ hiány.TÉ
 
 output: VÉ_pajzs (fogásResult lila sorban), TÉ_büntetés_pajzs (fogásResult lila sorban)
-note: A számítás csak a fegyverfogást nézi; a session.aktív_pajzs mezőt a fogásválasztó írja, de önmagában nem hat.
-      Pajzs csak fegyver_pajzs fegyverfogásban használható (nem kétkezes, nem hárító).
+note: Pajzs csak fegyver_pajzs fegyverfogásban használható (nem kétkezes, nem hárító).
       Eredmény (rongálás / bénítás nélkül):
         kis:     fok0 {VÉ 1, TÉ -3}  fok1 {3, 0}   fok2 {3, 0}   fok3 {VÉ 5, TÉ 0}
         közepes: fok0 {VÉ 5, TÉ -6}  fok1 {10, -3} fok2 {10, 0}  fok3 {VÉ 12, TÉ 0}
@@ -698,8 +697,8 @@ note:
   `páncél_lefedettség_min`, `hátrány_sáv`); a Fizikai Tulajdonságok: `konstansok.yaml` → `tulajdonság_kategóriák.fizikai`. A fegyver pontja
   VAGY-VAGY: `max(hossz_pont, súly_pont)`; a generátor számolja (`json_export.felszereles_pont`), a webapp a kész `fegyverek_v2.json` `felszerelés_pont`-ot olvassa (egyedi érték: Garott 0). A hatás a próba-EH ágba megy (§33.1), NEM a
   harckeretbe - a régi `felszerelés_mgt` → harckeret reactive út KIVEZETVE.
-  Fegyverenkénti „számít-e": `FegyverPeldany.felszerelésben` flag (Harcértékek fül chip);
-  pajzs/páncél: `felszerelés.kizárt_auto`. UI: Felszerelés accordion (Verziók/Napló
+  Hol van: a fegyver / pajzs / páncél / kézi tárgy opcionális `hely` mezője (`nincs` / `külső`, hiányzik = nálad);
+  a páncél viselve / nincs állapota a `session.aktív_páncél`. Csak a nálad lévő számít. Írója: `helyBeállítva`. UI: Felszerelés accordion (Verziók/Napló
   overlay). A hosszútávú viselet akadályát külön az Akadály fejezet írja le
   (md/010_03_07_akadaly.md).
 
@@ -1033,8 +1032,8 @@ impl: engine/tavharc/tavharc-calc.ts → calcTávSP (fegyverkártya, kalkulátor
 
 ```
 Karakter séma:
-  karakter.távfegyverek: { alap: string; idea: number }[]   // távfegyver példányok (lookup kulcs → tavfegyverek_v2.json)
-  session.aktív_távfegyver_index: number      // kiválasztott távfegyver indexe (-1 = nincs)
+  karakter.távfegyverek: { id: string; alap: string; idea: number }[]   // távfegyver példányok (lookup kulcs → tavfegyverek_v2.json)
+  session.aktív_távfegyver: string            // távfegyverek[].id | alkalmatlan:<név> | alkalmi_tárgy ('' = nincs)
 
 CÉ formula:
   CÉ = konstansok.harcérték_alap.CÉ + Önuralom + CM + harcmodor_CÉ_bónusz + fegyver.CÉ + MF.CÉ + idea_delta + fortélyCÉ
@@ -1049,7 +1048,7 @@ CÉ formula:
 
 Virtuális fegyverek (nem a távfegyverek[] tömben; `getAlkalmatlanInfo`, index: a saját távfegyverek után):
   - Alkalmatlan fegyver: az "Alkalmatlan fegyver hajítása" fortély elemei (spec_típus: "fegyver"), majd fortély nélkül is
-    a karakter minden közelharci fegyvere (felszerelésben) és a pajzsa; kimarad a saját hajítóprofilú (a távfegyverek közt
+    a karakter minden közelharci fegyvere (kivéve „nincs nálad”) és a pajzsa; kimarad a saját hajítóprofilú (a távfegyverek közt
     is szereplő: Tőr, Kő, Ramiera) és a nem sebző. "🔆 Nem dobásra" def, SP = a fegyver elsődleges módjának SP-je - 5 (md/074)
   - "Alkalmi tárgy": mindig, "🔆 Nem dobásra" def; Osztó 1, az "Alkalmatlan tárgyak hajítása" 2. foka: 2
   - Büntetés: `távharcSession` a CÉ- és a sebzésdobás gyűjtéséhez (Távharc fül, sim `lövés`) hozzáadja a megfelelő
@@ -1918,7 +1917,7 @@ feltétel:
   - { forrás: "páncél_lefedettség", operátor: ">=", érték: 70 }
 ```
 Lista elemek ÉS kapcsolatban. Forrás lookup sorrend:
-1. `session` mezők (kétkezes_harc, aktív_pajzs, stb.)
+1. `session` mezők (aktív_páncél, harci_akrobatika, stb.)
 2. `computed` (reactive engine eredmények: páncél_merev, páncél_lefedettség, stb.)
 3. `ctx` (buildContext input értékek)
 
@@ -1927,7 +1926,7 @@ Boolean↔number normalizálás: `true` = 1, `false` = 0 (reactive engine number
 
 Érintett fortélyok (fortelyok.json, strukturált feltételű módosítók):
 - Merevvértviselet fok 3 (VÉ): `páncél_merev == true` ÉS `páncél_lefedettség >= 70`
-- Kétkezesség fok 1 (harckeret): `kétkezes_harc == true`
+- Kétkezesség fok 1 (harckeret): `fegyverfogás:kétkezes == true`
 - Belharcos fok 1-2 (KÉ/TÉ/VÉ): `harci_helyzet:belharci_helyzet == true` ÉS `tiltás:belharc_harcmodor == false`
   ÉS `tiltás:belharc_fegyver == false`. A TÉ/VÉ/SP/harckeret fortély-módosítók SORONKÉNT értékelődnek ki
   (`calcHarcComputed` → `calcFegyverResults(…, fortélyModsSorra)`): a `fegyver_kategória:` és `tiltás:` kulcsok a sor
@@ -1956,7 +1955,7 @@ computed, ctx, stringCtx)`, hívója a `engine/harc/harc-computed.ts`:
 // getFeltételÉrték: érték lookup sorrend
 function getFeltételÉrték(forrás: string): number | boolean | string | undefined {
   1. aktívFeltételek Set (taktikák, helyzetek, fegyverfogás, fegyver_kategória kulcsok)
-  2. session mezők (kétkezes_harc, aktív_pajzs, stb.)
+  2. session mezők (aktív_páncél, harci_akrobatika, stb.)
   3. computed (reactive engine eredmények: páncél_merev, páncél_lefedettség, stb.)
   4. ctx (buildContext input értékek)
   5. stringCtx (páncél_alap, páncél_kidolgozottság, aktív_fegyver_harcmodor)
@@ -2049,7 +2048,7 @@ Forrás: md/065_05_ketkezes_harc.md, fortelyok.harci/ketkezes_harc.md, fortelyok
 
 ### 26.1 Alapfogalmak
 
-Kétkezes harc = mindkét kézben fegyver (session.kétkezes_harc = true).
+Kétkezes harc = mindkét kézben fegyver (session.fegyverfogás = kétkezes).
 A "nagyobb fegyver" az, amelyiknek nagyobb a fegyverhossza. Egyenlő fegyverhossz esetén bármelyik.
 
 ### 26.2 Használt harcmodor
@@ -2065,7 +2064,7 @@ A **nagyobb fegyver** harcmodora számít (képzettség szint lookup).
 | 2. fok | Mindkét fegyver TÉ/VÉ összeadódik | mf: "nagyobb" | +3 (yaml feltételes) |
 | 3. fok | Mindkét fegyver TÉ/VÉ összeadódik | mf: "mindkettő" | +4 (yaml feltételes) |
 
-+ Kétkezesség fortély: +1 harckeret (feltételes, session.kétkezes_harc == true)
++ Kétkezesség fortély: +1 harckeret (feltételes, fegyverfogás:kétkezes)
 
 ### 26.4 Fegyverhossz korlát
 
@@ -2096,7 +2095,7 @@ input: Kétkezes harc fok, Kétkezesség fortély, fegyverek fegyverhossza (egé
 formula:
   // Harckeret bónusz forrása:
   //   0. fok (nincs fortély): konstansok.kétkezes_harc_bónuszok[0].harckeret (= +1)
-  //   1-3. fok: fortély yaml módosítók (feltételes, kétkezes_harc==true) → fortelyMods['harckeret']
+  //   1-3. fok: fortély yaml módosítók (feltételes, fegyverfogás:kétkezes) → fortelyMods['harckeret']
   //   Kétkezesség: +1 (fortély yaml, feltételes)
 
   if fok == 0:
@@ -2118,7 +2117,7 @@ note: A fegyverhossz a fegyverek_v2.json-ból jön (egész, fegyverhossz-kategó
 
 ### 26.6 Sebzés
 
-Mindig az ügyesebb kézben levő fegyver sebez (= jobb kéz fegyver, session.aktív_fegyver_index).
+Mindig az ügyesebb kézben levő fegyver sebez (= jobb kéz fegyver, session.aktív_fegyver).
 Kivétel: ha szándékosan a rosszabbik kézben lévővel támad (Hátrány-1 TÉ dobás Kétkezesség nélkül).
 
 ```
@@ -2135,10 +2134,9 @@ note: Az SP KIZÁRÓLAG a jobb (ügyesebb) kéz fegyveréből jön - a bal kéz 
 
 ### 26.7 Session és UI
 
-- `session.kétkezes_harc: boolean` - a Fegyverfogás picker állítja be ("Kétkezes harc" opció)
 - `session.fegyverfogás: "kétkezes"` - a Fegyverfogás explicit mező (§27)
-- `session.aktív_fegyver_index` - ügyesebb kéz fegyver
-- `session.aktív_fegyver_bal_index` - gyengébb kéz fegyver (csak kétkezes fogásnál)
+- `session.aktív_fegyver` - ügyesebb kéz fegyver
+- `session.aktív_fegyver_bal` - gyengébb kéz fegyver (csak kétkezes fogásnál)
 
 ### 26.8 Példány-Idea delta (Modell 2)
 
@@ -2160,7 +2158,7 @@ note: Idea-delta szimmetria a 26.3 TÉ/VÉ-logikával:
         fok esetén (1-3. fok). 0. fok (alapeset): csak a nagyobb fegyver Idea-TÉ/VÉ-je.
       - SP Idea-delta: KIZÁRÓLAG a jobb kéz fegyveréből (összhangban a 26.6 sebzés-logikával).
       Fontos: a "nagyobb/kisebb" fegyvermegkülönböztetés fegyverhossz szerinti, a "jobb/bal" pedig
-      kéz (aktív_fegyver_index / aktív_fegyver_bal_index) szerinti - a kettő nem feltétlenül esik egybe,
+      kéz (aktív_fegyver / aktív_fegyver_bal) szerinti - a kettő nem feltétlenül esik egybe,
       ezért a jobbIdea külön számítódik a nagyobbIdea/kisebbIdea mellett.
 ```
 - Aktív fül: Fegyverfogás picker (§27), "Kétkezes harc" disabled ha nincs nem-hárító fegyver (a hossz-limit csak figyelmeztet, §26.4)
@@ -2176,19 +2174,16 @@ A harckeret bónuszok forrásai kétkezes fogásnál:
 | Kétkezes harc 1.fok | harckeret: +2 | `fegyverfogás:kétkezes` | yaml string prefix feltétel |
 | Kétkezes harc 2.fok | harckeret: +3 | `fegyverfogás:kétkezes` | |
 | Kétkezes harc 3.fok | harckeret: +4 | `fegyverfogás:kétkezes` | |
-| Kétkezesség 1.fok | harckeret: +1 | `[{forrás: "kétkezes_harc", op: "==", érték: true}]` | kalkulált feltétel |
+| Kétkezesség 1.fok | harckeret: +1 | `[{forrás: "fegyverfogás:kétkezes", op: "==", érték: true}]` | strukturált feltétel |
 | Harckeret növelés | harckeret: +1/+2/+3 | (nincs) | mindig aktív |
 | Alapeset (0.fok, nincs fortély) | harckeret: +1 | - | konstansok.kétkezes_harc_bónuszok[0].harckeret |
 
-A `fegyverfogás:kétkezes` és `session.kétkezes_harc == true` mindketten azt jelzik, hogy kétkezes fogás aktív.
-- `fegyverfogás:kétkezes`: string prefix feltétel → `session.fegyverfogás === 'kétkezes'`
-- `kétkezes_harc == true`: kalkulált feltétel → `session.kétkezes_harc === true`
-- A két feltétel ekvivalens (mindkettő csak kétkezes fogásnál igaz).
+`fegyverfogás:kétkezes`: a `session.fegyverfogás === 'kétkezes'` (string vagy strukturált feltételként is).
 
 ### 26.10 Kalkuláció összefoglalás
 
 ```
-if session.kétkezes_harc:
+if session.fegyverfogás == kétkezes:
   nagyobb_fegyver = fegyver[jobb] if fegyver[jobb].fegyverhossz >= fegyver[bal].fegyverhossz else fegyver[bal]
   kisebb_fegyver = a másik
 
@@ -2239,11 +2234,10 @@ Session mező:
   session.fegyverfogás: "egyfegyveres" | "fegyver_pajzs" | "fegyver_hárító" | "kétkezes"
 
 A fegyverfogás EXPLICIT session mező - a felhasználó a Fegyverfogás picker-rel választja.
-A választás beállítja a kapcsolódó session mezőket is:
-  "egyfegyveres"   → kétkezes_harc: false, aktív_pajzs: false, bal kéz: -1
-  "fegyver_pajzs"  → kétkezes_harc: false, aktív_pajzs: true, bal kéz: -1
-  "fegyver_hárító" → kétkezes_harc: false, aktív_pajzs: false, bal kéz: hárítófegyver index
-  "kétkezes"       → kétkezes_harc: true, aktív_pajzs: false, bal kéz: fegyver index
+A pajzs és a 2. fegyver használatát is ez dönti el (nincs külön kapcsolójuk); a választás a bal kezet állítja:
+  "egyfegyveres", "fegyver_pajzs" → bal kéz: üres
+  "fegyver_hárító"                → bal kéz: hárítófegyver id
+  "kétkezes"                      → bal kéz: fegyver id
 
 Picker elérhetőség:
   - Puszta kéz jobb kézben → picker disabled, fix "egyfegyveres"
@@ -2552,16 +2546,14 @@ Az aktuális karakter állapot és undo stack automatikusan localStorage-ba ment
 
 | Key | Tartalom |
 |-----|----------|
-| `szilank_slots` | Slot lista: `{ uid, id_leíró, név, becenév?, tsz, mentés_dátum, jk? }[]` (max 16, ebből max 10 NJK) |
+| `szilank_slots` | Slot lista: `{ uid, név, becenév?, tsz, mentés_dátum, jk? }[]` (max 16, ebből max 10 NJK) |
 | `szilank_char_{uid}` | Karakter JSON + `_undo` mező (undo stack integrálva) |
 | `szilank_active` | Aktív karakter uid-ja |
-
-Migráció (backwards compat): ha `szilank_karakter` (régi single key) létezik → automatikus import az első slot-ba, a régi `szilank_karakter` / `szilank_undo` kulcsok törlődnek (`useGameDataLoader.ts`).
 
 ### 30.2 Mentés
 
 - Minden `karakter` vagy `undoStack` változáskor: `szilank_char_{uid}` felülíródik (`useEffect`)
-- `szilank_slots` frissül (uid, id_leíró, név, tsz, mentés_dátum)
+- `szilank_slots` frissül (uid, név, tsz, mentés_dátum)
 - `_undo` a karakter JSON-ba integrálva (nem külön key)
 - Nincs debounce - minden módosítás azonnal ment
 - Guard: `if (!karakter || testMode || !isDirty) return`
@@ -2573,7 +2565,13 @@ Migráció (backwards compat): ha `szilank_karakter` (régi single key) létezik
 - Ha nincs aktív: `emptyKarakter` + uid generálás
 - `_undo` mező → undo stack inicializálás
 
-**Karakter sémaverzió** (2026-10-17): `engine/validate.ts` → `KARAKTER_SÉMA_VERZIÓ` (jelenleg 3). Eltérő (szám)
+**Fegyver-példány id** (2026-12-26, `engine/fegyver-id.ts`): a `fegyverek` / `távfegyverek` elemei egyedi `id`-t kapnak
+(`újFegyverId`: `<alap>_<n>`, pl. `tőr_2`), a session ezzel hivatkozik a kézben lévő fegyverre, így más fegyver törlése nem
+változtatja meg. Törölt vagy „nincs nála" fegyver: `kézSzinkron` (`taktika/helyzet-helpers.ts`) - ügyesebb kéz → Puszta kéz,
+gyengébb kéz → üres, a fogás egyfegyveres. Az aktív távfegyver törlésekor a lista első eleme lesz aktív. Az első felvett
+közelharci fegyver a puszta kézbe kerül. Hiányzó / ismétlődő id: betöltési hiba (`validateKarakterData`).
+
+**Karakter sémaverzió** (2026-10-17): `engine/validate.ts` → `KARAKTER_SÉMA_VERZIÓ` (jelenleg 4). Eltérő (szám)
 verziójú karakter NEM tölthető be, konverzió nincs (később lehet - a `sémaVerzióHiba` hívóinál kell bekötni).
 Egy üzenet minden betöltési úton (aktív slot induláskor, karakterlista, NJK switcher, fájl / backup import,
 URL-link, vágólap / QR), a „Betöltési hiba" overlay-ben:
@@ -2635,26 +2633,24 @@ A karakter JSON `schema_version` mezője határozza meg a struktúra verzióját
 
 ## §31 Multi-karakter mentés
 
-### 31.1 Karakter ID-k
+### 31.1 Karakter ID
 
-Minden karakter két azonosítót kap:
+Minden karakter egy azonosítót kap:
 
 | Mező | Formátum | Cél |
 |------|----------|-----|
 | `uid` | `crypto.randomUUID()` (pl. `"a1b2c3d4-..."`) | Egyedi azonosító, localStorage kulcs, soha nem változik |
-| `id_leíró` | `"{név-slug}-{tsz}tsz"` (pl. `"von-agabor-8tsz"`) | Ember által olvasható, karakter lista megjelenítéshez |
 
 - `uid`: "Új karakter" indításkor generálódik, soha nem módosul
-- `id_leíró`: automatikusan frissül név/TSz változáskor (slug: kisbetű, szóköz→kötőjel, ékezet marad)
 - A `test_karakter2.json`-ban fix uid (UUID formátum)
-- Betöltéskor: ha hiányzik a `uid`, generálódik (backwards compatibility)
-- Schema: `karakter.uid: string`, `karakter.id_leíró: string` (kötelező, top-level mezők)
+- Betöltéskor: ha üres a `uid` (kézzel írt fájl), generálódik
+- Schema: `karakter.uid: string` (kötelező, top-level mező)
 
 ### 31.2 localStorage struktúra
 
 | Key | Tartalom |
 |-----|----------|
-| `szilank_slots` | JSON tömb: `SlotEntry` (`hooks/slot-utils.ts`: uid, id_leíró, név, becenév?, tsz, mentés_dátum, jk?) - max 16 entry (max 10 NJK), rendezve utolsó módosítás szerint |
+| `szilank_slots` | JSON tömb: `SlotEntry` (`hooks/slot-utils.ts`: uid, név, becenév?, tsz, mentés_dátum, jk?) - max 16 entry (max 10 NJK), rendezve utolsó módosítás szerint |
 | `szilank_char_{uid}` | Teljes karakter JSON (az adott slot-hoz), benne az undo stack |
 | `szilank_active` | Az aktív karakter `uid`-ja (amelyik épp szerkesztés alatt van) |
 
@@ -2683,18 +2679,16 @@ Az undo stack a karakter JSON részévé válik:
 
 - Minden karakter módosításkor: `szilank_char_{uid}` felülíródik
 - `szilank_slots` frissül: `mentés_dátum` = now, sorrend újrarendezés
-- Az `id_leíró` automatikusan frissül név/TSz változáskor
 - Nincs manuális "Mentés" gomb - minden módosítás azonnali
 
 ### 31.4 Új karakter
 
 1. `crypto.randomUUID()` → `uid` generálás
-2. `id_leíró` generálás (üres névből: `"új-karakter-3tsz"`)
-3. `emptyKarakter` + uid + id_leíró → localStorage slot foglalás
-4. Ha 16 slot (vagy 10 NJK) betelt: figyelmeztetés ("Töröld egy régit, vagy mentsd fájlba")
-5. Aktív karakter váltás az új slot-ra
-6. Undo stack reset
-7. `isDirty = false` → nem mentődik amíg a user nem módosít
+2. `emptyKarakter` + uid → localStorage slot foglalás
+3. Ha 16 slot (vagy 10 NJK) betelt: figyelmeztetés ("Töröld egy régit, vagy mentsd fájlba")
+4. Aktív karakter váltás az új slot-ra
+5. Undo stack reset
+6. `isDirty = false` → nem mentődik amíg a user nem módosít
 
 ### 31.4b Duplikálás
 
@@ -2702,9 +2696,8 @@ Beállítások menü → "📋 Duplikál":
 1. Aktuális karakter deep clone (teszt karakter is duplikálható)
 2. Új `uid` generálás
 3. Név suffix: `"von Agabor"` → `"von Agabor:2"` (ha már `:2` → `:3`)
-4. `id_leíró` újragenerálás az új névből
-5. Undo stack reset, testMode kikapcsol, isDirty=true
-6. Karakterek ablak megnyílik (100ms késleltetéssel, hogy az autosave lefusson)
+4. Undo stack reset, testMode kikapcsol, isDirty=true
+5. Karakterek ablak megnyílik (100ms késleltetéssel, hogy az autosave lefusson)
 
 ### 31.5 Karakter lista UI ("Karakterek" menüpont)
 
@@ -2751,7 +2744,7 @@ Beállítások menü → "📋 Duplikál":
 └─────────────────────────────┘
 ```
 
-**Aktuális karakter**: egyedi karakter JSON (uid, id_leíró, _undo benne)
+**Aktuális karakter**: egyedi karakter JSON (uid, _undo benne)
 **Összes karakter (backup)**: unified backup JSON - az összes localStorage slot egy fájlban:
 
 ```json
@@ -2816,10 +2809,8 @@ Automatikus felismerés a JSON tartalma alapján:
 
 - `crypto.randomUUID()`: modern böngészők (HTTPS/localhost) támogatják
 - Fallback uid generálás: `Date.now().toString(36) + Math.random().toString(36).slice(2)`
-- `id_leíró` generálás: `"{név-slug}-{tsz}tsz"` (slug: kisbetű, szóköz→kötőjel)
 - localStorage limit: ~5MB böngészőnként. Egy karakter ~12KB, de a checkpointok (max 20, mindegyik közel teljes karakter-snapshot ~10KB) miatt worst case ~210KB/karakter → 16 karakter worst case ~3.4MB. Tipikus használatnál (kevés checkpoint) ~200-500KB.
 - Kvóta betelése: az autosave `setItem` hibáját elkapja, és számlálót növel (`useAutoSave` visszatérési érték) → App piros toast ("megtelt a böngésző tárhelye"). NEM néma adatvesztés.
-- Migrálás: ha `szilank_karakter` (régi single key) létezik → automatikus import az első slot-ba, uid generálás
 - `navigator.share()`: csak HTTPS + mobil böngésző; desktop-on fallback = csak "Helyi mentés"
 
 ---
@@ -2834,7 +2825,7 @@ Snapshot-alapú verziókövetés a karakteren belül. UI: Szilánk picker → Na
 - Rendezés: legújabb elöl; max `MAX_CHECKPOINTS` darab (`ui-constants.ts`)
 
 ### Snapshot
-- `createSnapshot(karakter)`: a karakter mezők mély másolata (`structuredClone`), KIVÉVE a runtime/meta mezőket: `uid`, `id_leíró`, `session`, `checkpoints`, `mentés_dátum`, `schema_version`
+- `createSnapshot(karakter)`: a karakter mezők mély másolata (`structuredClone`), KIVÉVE a runtime/meta mezőket: `uid`, `session`, `checkpoints`, `mentés_dátum`, `schema_version`
 - Tehát a snapshot a teljes karakterállapot (tulajdonságok, képzettségek, fortélyok, felszerelés, jegyzetek, napló, előtörténet stb.), de nem tartalmaz beágyazott checkpointokat és runtime harc state-et
 
 ### Létrehozás
@@ -2844,7 +2835,7 @@ Snapshot-alapú verziókövetés a karakteren belül. UI: Szilánk picker → Na
 ### Visszaállítás (két mód)
 - `restoreTruncate(karakter, id)`: a kiválasztott checkpointra áll vissza, ÉS töröl minden nála újabb checkpointot (a lista a kiválasztottól lefelé marad)
 - `restoreAppend(karakter, id)`: a kiválasztott snapshotot új, legfrissebb bejegyzésként duplikálja (`← {név}` névvel), a többi checkpoint megmarad
-- Mindkettő: a snapshot visszaíródik a karakterre, `session` DEFAULT_SESSION-re reset, `uid`/`id_leíró`/`schema_version`/`mentés_dátum` megőrizve
+- Mindkettő: a snapshot visszaíródik a karakterre, `session` DEFAULT_SESSION-re reset, `uid`/`schema_version`/`mentés_dátum` megőrizve
 - Megtekintés (view): a checkpoint állapot csak olvasásra betöltve - a mód toggle disabled (`viewingCheckpoint`)
 
 ### Törlés
@@ -2898,9 +2889,9 @@ Háttér: a `Páncél akadályoztatása` / `Fegyver/Pajzs akadályoztatása` st�
 Számítás (md/010_03_06_felszereles.md):
   keret     = 2 + Erő                                         [felszerelésMax]
   terhelés  = Σ (a "számító" források pontja)                 [felszerelésTerhelés]
-    fegyver: felszerelés_pont (kész érték a fegyverek_v2.json-ból), ha felszerelésben=true
-    pajzs:   méret→pont, ha nincs kizárt_auto-ban
-    páncél:  struktúra (hajlékony:1/merev:2), ha aktív és lefedettség ≥ páncél_lefedettség_min, nincs kizárva
+    fegyver: felszerelés_pont (kész érték a fegyverek_v2.json-ból), ha nálad van (nincs `hely`)
+    pajzs:   méret→pont, ha nálad van
+    páncél:  struktúra (hajlékony:1/merev:2), ha aktív és lefedettség ≥ páncél_lefedettség_min, nem külső
     kézi:    tárgy méret→pont
   túllépés  = terhelés - keret                                [felszerelésHátrány]
     ≤0 → nincs; 1 → Hátrány-1; 2 → Hátrány-2; >2 → auto kudarc + nem harcol
@@ -2914,10 +2905,9 @@ Integráció:
   - KM-mérlegeléses: a jelzés figyelmeztet (warning + alap-EH), nem blokkol harci akciót.
 
 Adatmodell:
-  - FegyverPeldany.felszerelésben (bool) - Harcértékek fül „Felszerelésben" chip (5b),
-    a Harc fül fegyverválasztóiban kiszürkül ha false; aktív fegyver → Puszta kéz fallback
+  - fegyverek[].hely / pajzs.hely / páncél.hely / felszerelés.tárgyak[].hely (l. §15). Fegyvernél a „nincs” a
+    Harcértékek fül „Felszerelésben" chipje (5b) is: a Harc fül fegyverválasztóiban kiszürkül; aktív fegyver → Puszta kéz fallback
     (useFegyverInvalidation).
-  - felszerelés.tárgyak[] (kézi), felszerelés.kizárt_auto ("pajzs"/"páncél").
   - UI: FelszerelesSection accordion (Verziók/Napló/Jegyzetek overlay legfelső eleme).
 
 A hosszútávú viselet Akadály-fejezete (md/010_03_07) külön, KM-mérlegeléses, nem próba-EH.
@@ -3712,7 +3702,6 @@ Az URL exportból kihagyandó mezők (nem szükségesek a karakter reprodukálá
 ```
 Kihagyott (nem kerül bele az URL payload-ba):
   - uid                   (generált, betöltéskor új keletkezik)
-  - id_leíró              (származtatott)
   - mentés_dátum          (irreleváns megosztásnál)
   - jegyzetek             (szabad szöveg, lehet nagy)
   - napló[]               (kaland bejegyzések, lehet nagy)
@@ -3822,13 +3811,14 @@ String (idea 0) vagy [alap, idea] pár:
 ### 40.7 Felszerelés tömörítése
 
 ```
-Ha üres (nincs kézi tárgy, kizárás, felszerelésben=false fegyver): kihagyható.
-Különben "fl": { t?: [[név, méret], ...], kiz?: ["pajzs"|"páncél", ...], fkiz?: [fegyver index, ...] }
-  t    = felszerelés.tárgyak (méret: kicsi/közepes/nagy)
-  kiz  = felszerelés.kizárt_auto
-  fkiz = azon fegyverek indexei, ahol felszerelésben === false (default true, nem kerül át)
+Ha üres (nincs kézi tárgy, minden nálad van, úton: igen): kihagyható.
+Különben "fl": { t?: [[név, méret, hely?], ...], fh?: [[fegyver index, hely], ...], ph?: hely, ut?: 0 }
+  t    = felszerelés.tárgyak (méret: kicsi/közepes/nagy; hely: nincs/külső)
+  fh   = a nem nálad lévő fegyverek (a link sorrendje szerinti index; az id nem utazik)
+  ph   = pajzs.hely (a páncélé a "pa" objektumban)
+  ut   = 0, ha felszerelés.úton === false
 
-Példa: {"fl": {"t": [["Hátizsák", "közepes"]], "fkiz": [2]}}
+Példa: {"fl": {"t": [["Hátizsák", "közepes"]], "fh": [[2, "nincs"]]}}
 ```
 
 ### 40.8 Páncél tömörítése
@@ -3862,7 +3852,7 @@ Példa (teljes láncing):
 ```
 input:  karakter objektum (teljes, app state-ből)
 
-1. Kihagyás:  uid, id_leíró, mentés_dátum, jegyzetek, napló, session, checkpoints, _undo törlése
+1. Kihagyás:  uid, mentés_dátum, jegyzetek, napló, session, checkpoints, _undo törlése
 2. Kompaktálás: kulcsok rövidítése, tömbösítés, default-ok elhagyása (40.2–40.8 szerint)
 3. Szerializálás: JSON.stringify(compact, null, 0)   // minified, separators: (',',':')
 4. Tömörítés: pako.deflate(jsonString, {level: 9})   // Uint8Array
@@ -3892,12 +3882,11 @@ input:  URL hash fragment (a '#' utáni rész)
    - "tf" → távfegyverek[{alap, idea}]  (string = idea 0, [alap, idea] egyébként)
    - "pa" → páncél (default-ok visszaállítása)
    - "pj" → pajzs{méret}
-   - "fl" → felszerelés{tárgyak[] (t), kizárt_auto (kiz)} + fegyverek[i].felszerelésben=false (fkiz indexek)
+   - "fl" → felszerelés{tárgyak[] (t), úton (ut)} + fegyverek[i].hely (fh) + pajzs.hely (ph)
    - "sh" → előtörténet.származás_helye
    - Hiányzó opcionális kulcsok → schema default-ok
 5. Kiegészítés runtime mezőkkel:
    - uid: új UUID generálás
-   - id_leíró: név + tsz-ből generálás
    - mentés_dátum: aktuális időpont
    - jegyzetek: ""
    - napló: [], checkpoints: []
@@ -4739,7 +4728,7 @@ téLevonás = téLevonások[aktKat] == 0 ? 0 : MIN(0, téLevonások[aktKat] + ft
 melyik fegyver-eredmény (result) adja a fejlécet, és milyen extrákkal:
   kétkezes harc aktív          → result = kétkezes eredmény (§26),   veBónusz = pajzsVÉ,         téExtra = 0
   fegyverfogás aktív (§27)     → result = jobb kéz fegyvere,          veBónusz = fogás.VÉ_bónusz, téExtra = fogás.TÉ_büntetés
-  aktív_fegyver_index == -2    → result = pajzs mint fegyver (§13.1), veBónusz = pajzsVÉ,         téExtra = 0
+  aktív_fegyver == 'pajzs'     → result = pajzs mint fegyver (§13.1), veBónusz = pajzsVÉ,         téExtra = 0
   egyébként                    → result = jobb kéz fegyvere (nincs: Puszta kéz), veBónusz = pajzsVÉ, téExtra = 0
 ```
 

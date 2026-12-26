@@ -1,3 +1,4 @@
+import { újFegyverId } from '../../engine/fegyver-id';
 import type { TavharcProps } from './types';
 import { getAlkalmatlanInfo, calcÚjratöltésEnyhítés } from '../../engine/tavharc/tavharc-calc';
 import { TavharcFegyverCard } from './TavharcFegyverCard';
@@ -20,7 +21,6 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
   const k = karakter;
   const gyorsaság = k.tulajdonságok.gyorsaság ?? 0;
   const újratöltésEnyhítés = calcÚjratöltésEnyhítés(session, k);
-  const tfIdx = session.aktív_távfegyver_index;
 
   const alkalmatlan = getAlkalmatlanInfo(k, data);
   const felvett = new Set(k.távfegyverek.map(tf => tf.alap.toLowerCase()));
@@ -38,7 +38,7 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
   function pickerSource(): PickerSource {
     const csoportok = new Map<string, PickerItem[]>();
     for (const f of felvehető) {
-      const próba = { ...k, távfegyverek: [...k.távfegyverek, { alap: f.név, idea: f.idea_default ?? 0 }] };
+      const próba = { ...k, távfegyverek: [...k.távfegyverek, { id: '', alap: f.név, idea: f.idea_default ?? 0 }] };
       const st = távfegyverStatok(próba, data, session, próba.távfegyverek.length - 1, gyorsaság, újratöltésEnyhítés);
       const arr = csoportok.get(f.harcmodor) ?? [];
       arr.push({
@@ -55,16 +55,16 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
     const ideaDefault = lookupTávfegyver(data.tavfegyverek, alap)?.idea_default ?? 0;
     setKarakter(prev => {
       if (!prev) return prev;
+      const új = { id: újFegyverId(alap, prev.távfegyverek), alap, idea: ideaDefault };
       // Mágiatáv: mindig csak 1 a 4-ből - ha már van mágikus, cseréljük (nem új példány).
       if (isMágikusDef(alap)) {
         const existingIdx = prev.távfegyverek.findIndex(tf => isMágikusDef(tf.alap));
         if (existingIdx >= 0) {
-          const távfegyverek = prev.távfegyverek.map((tf, i) => i === existingIdx ? { alap, idea: ideaDefault } : tf);
-          return { ...prev, távfegyverek, session: { ...prev.session, aktív_távfegyver_index: existingIdx } };
+          const távfegyverek = prev.távfegyverek.map((tf, i) => i === existingIdx ? új : tf);
+          return { ...prev, távfegyverek, session: { ...prev.session, aktív_távfegyver: új.id } };
         }
       }
-      const távfegyverek = [...prev.távfegyverek, { alap, idea: ideaDefault }];
-      return { ...prev, távfegyverek, session: { ...prev.session, aktív_távfegyver_index: távfegyverek.length - 1 } };
+      return { ...prev, távfegyverek: [...prev.távfegyverek, új], session: { ...prev.session, aktív_távfegyver: új.id } };
     });
   }
 
@@ -78,17 +78,17 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
           </span>
         )}
       </h3>
-      {k.távfegyverek.map((_, i) => (
+      {k.távfegyverek.map((tf, i) => (
         <TavharcFegyverCard
-          key={i}
+          key={tf.id}
           index={i}
-          isActive={i === tfIdx}
+          isActive={tf.id === session.aktív_távfegyver}
           karakter={k}
           session={session}
           data={data}
           gyorsaság={gyorsaság}
           újratöltésEnyhítés={újratöltésEnyhítés}
-          onSelect={() => setSession(s => ({ ...s, aktív_távfegyver_index: i }))}
+          onSelect={() => setSession(s => ({ ...s, aktív_távfegyver: tf.id }))}
           onMfTarget={() => onMfTarget(i)}
           onDeleteTarget={() => onDeleteTarget(i)}
           onIdeaPopup={() => onIdeaPopup(i)}

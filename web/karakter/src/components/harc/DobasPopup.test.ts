@@ -29,7 +29,7 @@ describe('pushTéDobás', () => {
     expect(pushTéDobás(prev, { té: 70 })).toEqual([{ té: 70 }, { té: 65, sp: 9 }, { té: 58 }]);
   });
 
-  it('carries the veCsökkentés value when VÉ csökkentés lezárja a láncot (sebzés helyett)', () => {
-    expect(pushTéDobás([], { té: 47, veCsökkentés: 2 })).toEqual([{ té: 47, veCsökkentés: 2 }]);
+  it('carries the vé_csökkentés value when VÉ csökkentés lezárja a láncot (sebzés helyett)', () => {
+    expect(pushTéDobás([], { té: 47, vé_csökkentés: 2 })).toEqual([{ té: 47, vé_csökkentés: 2 }]);
   });
 });

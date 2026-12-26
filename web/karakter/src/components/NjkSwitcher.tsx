@@ -185,7 +185,7 @@ export function mergeAktív(slots: SlotEntry[], aktív: Karakter): SlotEntry[] {
   }
   // Ritka: a slot még nem létezik (autosave nem futott) - az aktív karakterből építjük.
   return [...slots, {
-    uid: aktív.uid, id_leíró: aktív.id_leíró, név: aktív.név, becenév: aktív.becenév,
+    uid: aktív.uid, név: aktív.név, becenév: aktív.becenév,
     tsz: aktív.tsz, mentés_dátum: aktív.mentés_dátum, jk: aktív.jk,
   }];
 }

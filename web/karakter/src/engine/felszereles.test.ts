@@ -1,11 +1,11 @@
 /**
  * Felszerelés pure logika önteszt (engine/felszereles.ts).
- * Fedi: sávhatárok, auto-kudarc, VAGY-VAGY fegyverpont (Balta), felszerelésben/kizárt_auto
+ * Fedi: sávhatárok, auto-kudarc, VAGY-VAGY fegyverpont (Balta), hely
  * kihagyás, páncél-fedés küszöb.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import {
-  felszerelésMax, felszerelésTerhelés, felszerelésHátrány, felszerelésSorok, fizikaiTulajdonság, külsőJelző, páncélPajzsNincs,
+  felszerelésMax, felszerelésTerhelés, felszerelésHátrány, felszerelésSorok, fizikaiTulajdonság, helyBeállítva,
 } from '../engine/felszereles';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { validKarakter } from '../__tests__/karakter-fixture';
@@ -42,7 +42,7 @@ describe('felszerelésTerhelés / sorok', () => {
   it('VAGY-VAGY fegyverpont: Balta (egykezes=0 VAGY nehéz=1) → 1', () => {
     const k: Karakter = {
       ...base,
-      fegyverek: [{ alap: 'Balta', név: '', anyag: 'acél', idea: 0, felszerelésben: true }],
+      fegyverek: [{ alap: 'Balta', név: '', anyag: 'acél', idea: 0 }],
     };
     expect(felszerelésTerhelés(k, data)).toBe(1);
   });
@@ -50,15 +50,15 @@ describe('felszerelésTerhelés / sorok', () => {
   it('egyedi felszerelés_pont: Garott (kétkezes, de 0) → 0', () => {
     const k: Karakter = {
       ...base,
-      fegyverek: [{ alap: 'Garott', név: '', anyag: 'acél', idea: 0, felszerelésben: true }],
+      fegyverek: [{ alap: 'Garott', név: '', anyag: 'acél', idea: 0 }],
     };
     expect(felszerelésTerhelés(k, data)).toBe(0);
   });
 
-  it('felszerelésben=false fegyver NEM számít', () => {
+  it('"nincs nálad" fegyver NEM számít', () => {
     const k: Karakter = {
       ...base,
-      fegyverek: [{ alap: 'Balta', név: '', anyag: 'acél', idea: 0, felszerelésben: false }],
+      fegyverek: [{ alap: 'Balta', név: '', anyag: 'acél', idea: 0, hely: 'nincs' }],
     };
     expect(felszerelésTerhelés(k, data)).toBe(0);
     // de a sorban megjelenik (read-only), csak nem számít
@@ -69,16 +69,15 @@ describe('felszerelésTerhelés / sorok', () => {
   it('kézi tárgy mérete pontozódik (nagy=2), kicsi=0', () => {
     const k: Karakter = {
       ...base,
-      felszerelés: { tárgyak: [{ név: 'Láda', méret: 'nagy' }, { név: 'Kötél', méret: 'kicsi' }], kizárt_auto: [], külső: [] },
+      felszerelés: { tárgyak: [{ név: 'Láda', méret: 'nagy' }, { név: 'Kötél', méret: 'kicsi' }] },
     };
     expect(felszerelésTerhelés(k, data)).toBe(2);
   });
 
-  it('pajzs kizárva (kizárt_auto) → nem számít', () => {
+  it('"nincs nálad" pajzs nem számít', () => {
     const k: Karakter = {
       ...base,
-      pajzs: { méret: 'nagy' },
-      felszerelés: { tárgyak: [], kizárt_auto: ['pajzs'], külső: [] },
+      pajzs: { méret: 'nagy', hely: 'nincs' },
     };
     expect(felszerelésTerhelés(k, data)).toBe(0);
   });
@@ -86,7 +85,7 @@ describe('felszerelésTerhelés / sorok', () => {
   it('"külső" kézi tárgy NEM számít a terhelésbe, de a sor külső=true', () => {
     const k: Karakter = {
       ...base,
-      felszerelés: { tárgyak: [{ név: 'Láda', méret: 'nagy', hely: 'külső' }], kizárt_auto: [], külső: [] },
+      felszerelés: { tárgyak: [{ név: 'Láda', méret: 'nagy', hely: 'külső' }] },
     };
     expect(felszerelésTerhelés(k, data)).toBe(0);
     const sor = felszerelésSorok(k, data).find(s => s.típus === 'kézi');
@@ -96,29 +95,21 @@ describe('felszerelésTerhelés / sorok', () => {
   it('"nincs nálad" kézi tárgy NEM számít (hely: nincs), a sor külső=false', () => {
     const k: Karakter = {
       ...base,
-      felszerelés: { tárgyak: [{ név: 'Láda', méret: 'nagy', hely: 'nincs' }], kizárt_auto: [], külső: [] },
+      felszerelés: { tárgyak: [{ név: 'Láda', méret: 'nagy', hely: 'nincs' }] },
     };
     expect(felszerelésTerhelés(k, data)).toBe(0);
     const sor = felszerelésSorok(k, data).find(s => s.típus === 'kézi');
     expect(sor).toMatchObject({ külső: false, számít: false });
   });
 
-  it('"külső" fegyver NEM számít (kulcs: fegyver:<idx>)', () => {
+  it('"külső" fegyver NEM számít', () => {
     const k: Karakter = {
       ...base,
-      fegyverek: [{ alap: 'Balta', név: '', anyag: 'acél', idea: 0, felszerelésben: true }],
-      felszerelés: { tárgyak: [], kizárt_auto: [], külső: ['fegyver:0'] },
+      fegyverek: [{ alap: 'Balta', név: '', anyag: 'acél', idea: 0, hely: 'külső' }],
     };
     expect(felszerelésTerhelés(k, data)).toBe(0);
     const sor = felszerelésSorok(k, data).find(s => s.típus === 'fegyver');
     expect(sor).toMatchObject({ külső: true, számít: false });
-  });
-
-  it('hiányzó felszerelés mező (régi/sérült karakter) nem dob, 0 terhelés', () => {
-    // trust boundary: a karakter localStorage-ból/URL-ből jöhet felszerelés nélkül
-    const k = { ...base, felszerelés: undefined } as unknown as Karakter;
-    expect(() => felszerelésTerhelés(k, data)).not.toThrow();
-    expect(felszerelésTerhelés(k, data)).toBe(0);
   });
 });
 
@@ -133,25 +124,22 @@ describe('fizikaiTulajdonság', () => {
   });
 });
 
-describe('külsőJelző / páncélPajzsNincs (Felszerelés + Akadály közös frissítők)', () => {
-  const alap = () => validKarakter({ felszerelés: { tárgyak: [], kizárt_auto: [], külső: ['páncél', 'fegyver:0'] } });
-  it('külső jelző be / ki, duplikátum nélkül, a többi mező marad', () => {
-    expect(külsőJelző(alap(), 'pajzs', true).felszerelés.külső).toEqual(['páncél', 'fegyver:0', 'pajzs']);
-    expect(külsőJelző(alap(), 'páncél', true).felszerelés.külső).toEqual(['páncél', 'fegyver:0']);
-    expect(külsőJelző(alap(), 'páncél', false).felszerelés.külső).toEqual(['fegyver:0']);
+describe('helyBeállítva (Felszerelés + Akadály közös frissítő)', () => {
+  const alap = () => validKarakter({ fegyverek: ['a', 'b'].map(id => ({ id, alap: 'Tőr', név: '', anyag: 'acél', idea: 0 })) });
+  it('fegyver: id szerint, egy másik fegyver törlése után is a sajátján marad', () => {
+    const k = helyBeállítva(alap(), 'b', 'külső');
+    expect(k.fegyverek.map(f => f.hely)).toEqual([undefined, 'külső']);
+    expect(k.fegyverek.filter(f => f.id !== 'a').map(f => f.hely)).toEqual(['külső']);
+    expect(helyBeállítva(k, 'b').fegyverek[1].hely).toBeUndefined();
   });
-  it('páncél nincs: aktív_páncél false + külső törölve; nálad: true', () => {
-    const k = páncélPajzsNincs(alap(), 'páncél', true);
-    expect([k.session.aktív_páncél, k.felszerelés.külső]).toEqual([false, ['fegyver:0']]);
-    expect(páncélPajzsNincs(k, 'páncél', false).session.aktív_páncél).toBe(true);
+  it('pajzs', () => {
+    expect(helyBeállítva(alap(), 'pajzs', 'nincs').pajzs.hely).toBe('nincs');
   });
-  it('pajzs nincs: kizárt_auto-ba kerül (egyszer), nálad: kikerül', () => {
-    const k = páncélPajzsNincs(páncélPajzsNincs(alap(), 'pajzs', true), 'pajzs', true);
-    expect(k.felszerelés.kizárt_auto).toEqual(['pajzs']);
-    expect(páncélPajzsNincs(k, 'pajzs', false).felszerelés.kizárt_auto).toEqual([]);
-  });
-  it('régi mentés (felszerelés nélkül) nem dob', () => {
-    const k = { ...alap(), felszerelés: undefined } as unknown as Karakter;
-    expect(külsőJelző(k, 'pajzs', true).felszerelés).toEqual({ tárgyak: [], kizárt_auto: [], külső: ['pajzs'], úton: undefined });
+  it('páncél: a nincs / viselve a session.aktív_páncél, csak a külső a hely', () => {
+    const állapot = (k: Karakter) => [k.páncél.hely, k.session.aktív_páncél];
+    const külső = helyBeállítva(alap(), 'páncél', 'külső');
+    expect(állapot(külső)).toEqual(['külső', true]);
+    expect(állapot(helyBeállítva(külső, 'páncél', 'nincs'))).toEqual([undefined, false]);
+    expect(állapot(helyBeállítva(helyBeállítva(külső, 'páncél', 'nincs'), 'páncél'))).toEqual([undefined, true]);
   });
 });

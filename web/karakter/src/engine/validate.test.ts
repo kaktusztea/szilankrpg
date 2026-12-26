@@ -31,6 +31,10 @@ describe('validateKarakter', () => {
     expect(r.valid).toBe(false);
     if (!r.valid) expect(r.missing).toContain('session.té_dobások');
   });
+  it('rejects missing nested fields and a non-object session', () => {
+    const r = validateKarakter({ ...valid, felszerelés: {}, session: null });
+    expect(r).toEqual({ valid: false, missing: ['session', 'felszerelés.tárgyak'] });
+  });
 });
 
 describe('sémaVerzióHiba', () => {

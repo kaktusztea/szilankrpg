@@ -28,7 +28,7 @@ export function useKarakterState() {
   }, [initialKarakter]); // eslint-disable-line react-hooks/exhaustive-deps -- init only when the loader delivers; must not re-run on later edits
 
   // Autosave
-  const saveErrors = useAutoSave(karakter, undoStack, isDirty, testMode, setKarakter, viewingMode);
+  const saveErrors = useAutoSave(karakter, undoStack, isDirty, testMode, viewingMode);
 
   // Document title
   useEffect(() => {

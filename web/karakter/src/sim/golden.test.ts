@@ -226,7 +226,7 @@ describe('sim lövés', () => {
     expect(r.bejegyzés.változás).toEqual([]);
   });
   it('alkalmatlan fegyver hajítása fortély nélkül: a helyzet Hátránya magától hat, a session nem változik (md/074)', () => {
-    const k = { ...data.testKarakter, fortélyok: [], session: { ...data.testKarakter.session, aktív_távfegyver_index: data.testKarakter.távfegyverek.length } };
+    const k = { ...data.testKarakter, fortélyok: [], session: { ...data.testKarakter.session, aktív_távfegyver: 'alkalmatlan:Kard, lovag' } };
     const v = kezdőVilág({ seed: 2, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
     const r = végrehajt(v, alap as unknown as Lépés, 0, data, [1]);
     const e = r.bejegyzés.eredmény as { fegyver: string; céHatások: string[] };
@@ -236,13 +236,13 @@ describe('sim lövés', () => {
 });
 
 describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
-  const pajzsos = { ...data.testKarakter, pajzs: { méret: 'közepes' }, session: { ...data.testKarakter.session, aktív_pajzs: true, fegyverfogás: 'fegyver_pajzs' as const } };
+  const pajzsos = { ...data.testKarakter, pajzs: { méret: 'közepes' }, session: { ...data.testKarakter.session, fegyverfogás: 'fegyver_pajzs' as const } };
   const világ = kezdőVilág({ seed: 3, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: pajzsos }] }, data);
   const fut = (v: Világ, ls: unknown[]) => futtat(v, ls as Lépés[], data).világ;
   const pajzs = (v: Világ) => harcos(v, 'b').karakter;
   it('rongáló fegyver: Támadó k20 11-20 → tartós Pajzs-VÉ -1, 1-10 → nincs', () => {
     const v = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'fegyverek', érték: [{ ...data.testKarakter.fegyverek[0], alap: 'Balta' }] },
-      { lépés: 'beállít', ki: 'a', mező: 'session.aktív_fegyver_index', érték: 0 }]);
+      { lépés: 'beállít', ki: 'a', mező: 'session.aktív_fegyver', érték: 'kard_lovag_1' }]);
     const r11 = végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b', eh: 0 } as Lépés, 0, data, [11, 1]);
     expect(pajzs(r11.világ).pajzs.vé_levonás).toBe(1);
     expect((r11.bejegyzés.eredmény as { pajzsRongálás?: number }).pajzsRongálás).toBe(-1);
@@ -250,8 +250,8 @@ describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
     expect(pajzs(r10.világ).pajzs.vé_levonás).toBeUndefined();
   });
   it('pajzsba lövés: seb helyett Pajzs-VÉ levonás + Blokkolt; kihúzás: leveszi, a kör hátralévő támadásai elvesznek', () => {
-    const v = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ alap: 'Dárda', idea: 0 }] },
-      { lépés: 'beállít', ki: 'a', mező: 'session.aktív_távfegyver_index', érték: 0 }]);
+    const v = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ id: 'rövid_íj_1', alap: 'Dárda', idea: 0 }] },
+      { lépés: 'beállít', ki: 'a', mező: 'session.aktív_távfegyver', érték: 'rövid_íj_1' }]);
     expect(() => végrehajt(v, { lépés: 'lövés', ki: 'b', cél: 'a', távolság: 5, pajzsba: true } as Lépés, 0, data)).toThrow(/pajzsba/);
     const r = végrehajt(v, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 1, eh: 0, pajzsba: true } as Lépés, 0, data, [20]);
     expect((r.bejegyzés.eredmény as { kimenet: string }).kimenet).toBe('pajzsba');
@@ -283,7 +283,7 @@ describe('sim távharc kör: lövések száma (md/078), nyílpuska újratöltés
     expect(() => fut(közel, [lő])).toThrow(/távharc/);
   });
   it('nyílpuska: lövés után a következő kör újratöltés (0 támadás)', () => {
-    const nyp = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ alap: 'Nyílpuska', idea: 0 }] }]);
+    const nyp = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ id: 'rövid_íj_1', alap: 'Nyílpuska', idea: 0 }] }]);
     expect(távTámadások(nyp.harcosok[0].karakter, data)).toEqual({ szám: 1, újratöltés: true });
     const k1 = fut(nyp, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }, lő, { lépés: 'kör_vége' },
       { lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }]);
@@ -300,7 +300,7 @@ describe('sim páros hajítás (md/073), területlövés (md/077)', () => {
   const fut = (v: typeof világ, l: unknown, kényszer?: number[]) => végrehajt(v, l as Lépés, 0, data, kényszer);
   it('páros: csak hajítófegyverrel; két Célzó dobás, mindkettő Hátrány-1', () => {
     expect(() => fut(világ, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 5, páros: true })).toThrow(/hajítófegyver/);
-    const v = futtat(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ alap: 'Hajítótőr', idea: 0 }] }] as Lépés[], data).világ;
+    const v = futtat(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ id: 'rövid_íj_1', alap: 'Hajítótőr', idea: 0 }] }] as Lépés[], data).világ;
     const e = fut(v, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 5, páros: true }).bejegyzés.eredmény as { lövések: { céEh: number }[] };
     expect(e.lövések.length).toBe(2);
     const alapEh = clampEHSzint(netElőnySzint(collectCéDobásInfo(v.harcosok[0].karakter.session, v.harcosok[0].karakter, data).céHatások) - 1);
@@ -328,7 +328,7 @@ describe('sim auto (F4c): taktikai_ai (a Python taktikai_ai.py portja) + külső
   const harcosK = (fegyver: string) => {
     const k = structuredClone(data.testKarakter);
     k.fegyverek = [{ ...k.fegyverek[0], alap: fegyver, név: '' }];
-    k.session = { ...k.session, sebzések: [], aktív_helyzetek: [], aktív_taktikák: [], vé_csökkenés: 0, fegyverfogás: 'egyfegyveres', aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1 };
+    k.session = { ...k.session, sebzések: [], aktív_helyzetek: [], aktív_taktikák: [], vé_csökkenés: 0, fegyverfogás: 'egyfegyveres', aktív_fegyver: 'kard_lovag_1', aktív_fegyver_bal: '' };
     return k;
   };
   const világ = (seed: number) => kezdőVilág({ seed, kör: 0, környezet: {}, harcosok: [
@@ -403,7 +403,7 @@ describe('sim Orvtámadás (md/065_03_01)', () => {
   const O = 'Orvtámadás';
   const világ = (taktikák: { név: string }[] = []) => {
     const k = structuredClone(data.testKarakter);
-    k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: [], aktív_taktikák: taktikák, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'fegyver_pajzs', aktív_pajzs: true };
+    k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: [], aktív_taktikák: taktikák, aktív_fegyver: 'kard_lovag_1', aktív_fegyver_bal: '', fegyverfogás: 'fegyver_pajzs' };
     return kezdőVilág({ seed: 5, kör: 0, környezet: {}, harcosok: [
       { id: 'a', oldal: 0, karakter: { ...k, session: { ...k.session, aktív_helyzetek: [O, 'Magasabbról'] } } }, { id: 'b', oldal: 1, karakter: k }] }, data);
   };
@@ -418,12 +418,12 @@ describe('sim Orvtámadás (md/065_03_01)', () => {
     const orv = e1.bejegyzés.eredmény as unknown as E;
     // Same result as taking the victim's weapon and shield away by hand.
     const kézi = structuredClone(harcos(v, 'b').karakter);
-    kézi.session = { ...kézi.session, aktív_fegyver_index: -1, fegyverfogás: 'egyfegyveres', aktív_pajzs: false };
+    kézi.session = { ...kézi.session, aktív_fegyver: 'puszta_kéz', fegyverfogás: 'egyfegyveres' };
     expect(orv.védőVÉ).toBe(harcFejlécÉrtékek(data, kézi).aktívVÉ);
     expect(orv.védőVÉ).toBeLessThan(normál.védőVÉ);
     expect([orv.fegyveresVÉ, orv.fegyverviszony, normál.fegyveresVÉ]).toEqual([normál.védőVÉ, normál.fegyverviszony, undefined]);
     expect(helyzetek(e1.világ)).toEqual(['Magasabbról']);
-    expect(harcos(e1.világ, 'b').karakter.session.aktív_fegyver_index).toBe(0);
+    expect(harcos(e1.világ, 'b').karakter.session.aktív_fegyver).toBe('kard_lovag_1');
   });
   it('manőver: a végéig él, utána (sikertelenül, megszakítva is) lekerül', () => {
     const indul = végrehajt(világ(), { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás_páncéltalan', követelmény: 'mind' }, 0, data).világ;
@@ -449,7 +449,7 @@ describe('sim Precíz támadás sebzése (md/066_05)', () => {
   const világ = (helyzetek: string[]) => {
     const k = structuredClone(data.testKarakter);
     // One Kard, lovag (modes: 0 = vágó, 1 = szúró).
-    k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: [], aktív_taktikák: [], fegyverfogás: 'egyfegyveres', kétkezes_harc: false };
+    k.session = { ...k.session, sebzések: [], vé_csökkenés: 0, aktív_helyzetek: [], aktív_taktikák: [], fegyverfogás: 'egyfegyveres' };
     return kezdőVilág({ seed: 5, kör: 0, környezet: {}, harcosok: [
       { id: 'a', oldal: 0, karakter: { ...k, session: { ...k.session, aktív_helyzetek: helyzetek } } }, { id: 'b', oldal: 1, karakter: k }] }, data);
   };
@@ -498,9 +498,9 @@ describe('sim Precíz támadás sebzése (md/066_05)', () => {
     { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás_pontra', követelmény: 'mind' } as never, 0, data); };
     expect(félkardStart(4).világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);
     expect(félkardStart(3).világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);
-    // Without the extra (the Tőr, weapon index 1) 100% coverage is impossible.
+    // Without the extra (the Tőr) 100% coverage is impossible.
     const tőrrel = (vt: number) => { const w = fedés(vt); return { ...w, harcosok: w.harcosok.map(h => (h.id === 'a'
-      ? { ...h, karakter: { ...h.karakter, session: { ...h.karakter.session, aktív_fegyver_index: 1 } } } : h)) }; };
+      ? { ...h, karakter: { ...h.karakter, session: { ...h.karakter.session, aktív_fegyver: 'tőr_1' } } } : h)) }; };
     const tőrStart = (vt: number) => végrehajt(tőrrel(vt), { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'precíz_támadás_pontra', követelmény: 'mind' } as never, 0, data);
     expect(tőrStart(4).világ.harc?.manőver?.szitMod.lehetetlen).toBe(true);
     expect(tőrStart(3).világ.harc?.manőver?.szitMod.lehetetlen).toBe(false);

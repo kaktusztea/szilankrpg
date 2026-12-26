@@ -1,3 +1,4 @@
+import { fegyverFelvéve } from '../../engine/fegyver-id';
 import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
 import type { Karakter, FegyverPeldany } from '../../engine/types';
@@ -42,14 +43,14 @@ export function FegyverekSection({ data, karakter: k, setKarakter, gameMode, onI
       // fegyvereknél hangolható; a fa/kő nem-fém anyag fix.
       const defaultAnyag = fd?.alapanyag ?? (konstansok.fegyver_anyagok as string[])[0] ?? '';
       const ideaDefault = fd?.idea_default ?? 0;
-      return { ...prev, fegyverek: [...prev.fegyverek, { alap, név: '', anyag: defaultAnyag, idea: ideaDefault, felszerelésben: true }] };
+      return fegyverFelvéve(prev, { alap, név: '', anyag: defaultAnyag, idea: ideaDefault });
     });
   }
 
   function toggleFelszerelésben(idx: number) {
     setKarakter(prev => prev ? {
       ...prev,
-      fegyverek: prev.fegyverek.map((f, i) => i === idx ? { ...f, felszerelésben: f.felszerelésben === false } : f),
+      fegyverek: prev.fegyverek.map((f, i) => i === idx ? { ...f, hely: f.hely === 'nincs' ? undefined : 'nincs' } : f),
     } : prev);
   }
 
@@ -133,7 +134,7 @@ function FegyverCard({ index, fegyver, data, karakter, konstansok, onIdeaTarget,
   const [szerkNyitva, setSzerkNyitva] = useState(false);
   const mfMax = Math.max(0, ...(konstansok.mesterfegyver_bónuszok ?? []).map(b => b.fok));
   const típusNév = fegyver.alap.replace(/ \(1K\)$| 1K$/, '');
-  const felszerelésben = fegyver.felszerelésben !== false;
+  const felszerelésben = fegyver.hely !== 'nincs';
   // Subtitle: weapon type (only if a nickname is the title) · material · Idea
   const alcím = [fegyver.név ? típusNév : null, fém ? fegyver.anyag : null, `Idea ${fegyver.idea}`].filter(Boolean).join(' · ');
 

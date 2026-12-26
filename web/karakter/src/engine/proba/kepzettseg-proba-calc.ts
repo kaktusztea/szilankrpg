@@ -17,8 +17,8 @@ export function buildFortélyFokok(fortélyok: Fortely[]): Record<string, number
 }
 
 /** Kiterjesztés-negálás kulcs egy (képzettség, kiterjesztő fortély) párra. */
-export function negálásKulcs(képzettségNév: string, fortélyNév: string): string {
-  return `${képzettségNév}|${fortélyNév}`;
+export function negálásKulcs(képzettségKulcs: string, fortélyId: string): string {
+  return `${képzettségKulcs}|${fortélyId}`;
 }
 
 /**

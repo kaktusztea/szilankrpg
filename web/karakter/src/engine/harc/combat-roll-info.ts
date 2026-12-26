@@ -3,6 +3,7 @@
  * Unified module for both közelharc and távharc dobás popups - on top of the shared effekt collector (§42).
  */
 
+import { aktívTávfegyver } from '../fegyver-id';
 import type { Session, Karakter } from '../types';
 import type { GameData } from '../data-loader';
 import { buildAktívFeltételek } from '../feltetelek';
@@ -227,7 +228,7 @@ export function helyzetDobásMegjegyzések(
 export function collectCéDobásInfo(session: Session, karakter: Karakter, data: GameData): CéDobásInfo {
   const { hatások, taktikaMegjegyzések } = collectSessionHatások(session, karakter, data, new Set(['cé_dobás']));
   // Az aktív távfegyver harcmodora (kisbetűsítve) - a szűrő_harcmodoros taktikák megjegyzés-szűréséhez.
-  const tfPeldany = karakter.távfegyverek[session.aktív_távfegyver_index];
+  const tfPeldany = aktívTávfegyver(karakter, session);
   const tfDef = tfPeldany ? lookupTávfegyver(data.tavfegyverek, tfPeldany.alap) : undefined;
   const aktívHarcmodor = (tfDef?.harcmodor ?? '').toLowerCase();
   const céMegjegyzések = taktikaMegjegyzések.filter(m => {

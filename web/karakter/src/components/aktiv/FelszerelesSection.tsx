@@ -1,9 +1,9 @@
 import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
-import type { Karakter, FelszerelésTárgy } from '../../engine/types';
+import type { Hely, Karakter, FelszerelésTárgy } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { OverlayPortal } from '../common/OverlayPortal';
-import { felszerelésMax, felszerelésTerhelés, felszerelésSorok, felszerelésHátrány, type FelszerelésSor, külsőJelző, páncélPajzsNincs } from '../../engine/felszereles';
+import { felszerelésMax, felszerelésTerhelés, felszerelésSorok, felszerelésHátrány, type FelszerelésSor, helyBeállítva } from '../../engine/felszereles';
 
 interface Props {
   karakter: Karakter;
@@ -26,9 +26,7 @@ type PickerTarget =
  * Fejléc: Max/Aktuális. Táblázat: fegyver/pajzs/páncél AUTO (read-only név), kézi tárgyak
  * (szabad név + méret), mindig 1 üres sor alul. Minden sor háromállapotú:
  * nálad (pont számít) / "nincs nálad" / "külső tárolóban" - utóbbi kettő 0 pont + kiszürkítve.
- * Az AUTO "nálad↔nincs" a Harc fülhöz kötött (felszerelésben / kizárt_auto / aktív_páncél);
- * a "külső" egy párhuzamos megjelenítési jelző (felszerelés.külső halmaz, kulcs-alapú).
- * A kézi tárgy háromállapota a tárgy `hely` mezőjében (nincs/külső/∅=nálad).
+ * Az állapot a fegyver / pajzs / páncél / tárgy saját `hely` mezője (AUTO sornál `helyBeállítva`).
  */
 export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
   const [open, setOpen] = useState(false);
@@ -42,19 +40,11 @@ export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
 
   const autoSorok = sorok.filter(s => s.típus !== 'kézi');
 
-  // Kézi tárgyak + mindig egy üres sor a végén. (A felszerelés localStorage-ból jöhet hiányosan.)
-  const kézi = karakter.felszerelés?.tárgyak ?? [];
+  // Kézi tárgyak + mindig egy üres sor a végén.
+  const kézi = karakter.felszerelés.tárgyak;
 
   function setKézi(tárgyak: FelszerelésTárgy[]) {
-    setKarakter(prev => prev ? {
-      ...prev,
-      felszerelés: {
-        tárgyak,
-        kizárt_auto: prev.felszerelés?.kizárt_auto ?? [],
-        külső: prev.felszerelés?.külső ?? [],
-        úton: prev.felszerelés?.úton,
-      },
-    } : prev);
+    setKarakter(prev => prev ? { ...prev, felszerelés: { ...prev.felszerelés, tárgyak } } : prev);
   }
 
   function setKéziNév(idx: number, név: string) {
@@ -69,15 +59,11 @@ export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
   }
 
   function setKéziMéret(idx: number, méret: Méret) {
-    const next = kézi.slice();
-    // Méret választása visszahelyezi a tárgyat „nálad" állapotba (a hely jelzőt töröljük).
-    const { hely: _elhagyott, ...többi } = next[idx];
-    void _elhagyott;
-    next[idx] = { ...többi, méret };
-    setKézi(next);
+    // Méret választása visszahelyezi a tárgyat „nálad" állapotba.
+    setKézi(kézi.map((t, i) => (i === idx ? { ...t, méret, hely: undefined } : t)));
   }
 
-  function setKéziHely(idx: number, hely: 'nincs' | 'külső') {
+  function setKéziHely(idx: number, hely: Hely) {
     const next = kézi.slice();
     next[idx] = { ...next[idx], hely };
     setKézi(next);
@@ -87,28 +73,7 @@ export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
     setKézi(kézi.filter((_, i) => i !== idx));
   }
 
-  /** AUTO-sor „külső" jelző be/ki a felszerelés.külső halmazban (kulcs-alapú). */
-  const setAutoKülső = (kulcs: string, be: boolean) => setKarakter(prev => (prev ? külsőJelző(prev, kulcs, be) : prev));
-
-  /** AUTO-sor „nálad ↔ nincs nálad" váltás: fegyver → felszerelésben, pajzs / páncél → `páncélPajzsNincs`.
-   * A „külső" jelzőt is töröljük (a nincs/nálad kölcsönösen kizárja a külső-t). */
-  function setAutoNincs(sor: FelszerelésSor, nincs: boolean) {
-    setKarakter(prev => {
-      if (!prev) return prev;
-      if (sor.típus === 'páncél' || sor.típus === 'pajzs') return páncélPajzsNincs(prev, sor.típus, nincs);
-      const k = külsőJelző(prev, sor.kulcs, false);
-      const idx = parseInt(sor.autoId!.split(':')[1], 10);
-      return { ...k, fegyverek: k.fegyverek.map((f, i) => (i === idx ? { ...f, felszerelésben: !nincs } : f)) };
-    });
-  }
-
-  /** AUTO-sor „külső tárolóban"-ra állítása: bekapcsolja a külső jelzőt ÉS visszaállítja „nálad"-ra
-   * (különben a nincs-flag maradna, és a sor Harc-oldalon nem elérhető lenne - a külső is nem-elérhető,
-   * de a jelzőt egyértelműen a külső adja). */
-  function setAutoKülsőTároló(sor: FelszerelésSor) {
-    setAutoNincs(sor, false);
-    setAutoKülső(sor.kulcs, true);
-  }
+  const setAutoHely = (sor: FelszerelésSor, hely?: Hely) => setKarakter(prev => (prev ? helyBeállítva(prev, sor.kulcs, hely) : prev));
 
   /** A sor méret-chip felirata (háromállapot). */
   function chipLabel(sor: FelszerelésSor): string {
@@ -147,10 +112,10 @@ export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
         </thead>
         <tbody>
           {/* AUTO sorok (fegyver/pajzs/páncél) - read-only név, háromállapotú chip */}
-          {autoSorok.map((sor, i) => {
+          {autoSorok.map(sor => {
             const fixMéret: Méret = sor.pont >= 2 ? 'nagy' : sor.pont === 1 ? 'közepes' : 'kicsi';
             return (
-              <tr key={`auto-${sor.autoId ?? i}`} className={sor.számít ? '' : 'felsz-row-off'}>
+              <tr key={`auto-${sor.kulcs}`} className={sor.számít ? '' : 'felsz-row-off'}>
                 <td>{sor.név}</td>
                 <td>
                   <button
@@ -162,7 +127,7 @@ export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
                 </td>
                 <td>
                   {sor.számít && (
-                    <button className="felsz-torol" title="Nincs a karakternél" onClick={() => setAutoNincs(sor, true)}><Ikon név="bezár" /></button>
+                    <button className="felsz-torol" title="Nincs a karakternél" onClick={() => setAutoHely(sor, 'nincs')}><Ikon név="bezár" /></button>
                   )}
                 </td>
               </tr>
@@ -209,11 +174,11 @@ export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
           <div className="kep-prompt-box felsz-picker">
             {picker.fajta === 'auto' ? (
               <>
-                <button className="felsz-picker-opt" onClick={() => { setAutoNincs(picker.sor, false); setPicker(null); }}>
+                <button className="felsz-picker-opt" onClick={() => { setAutoHely(picker.sor); setPicker(null); }}>
                   {MÉRET_LABEL[picker.fixMéret]} ({picker.sor.pont})
                 </button>
-                <button className="felsz-picker-opt" onClick={() => { setAutoNincs(picker.sor, true); setPicker(null); }}>{NINCS_LABEL}</button>
-                <button className="felsz-picker-opt" onClick={() => { setAutoKülsőTároló(picker.sor); setPicker(null); }}>{KÜLSŐ_LABEL}</button>
+                <button className="felsz-picker-opt" onClick={() => { setAutoHely(picker.sor, 'nincs'); setPicker(null); }}>{NINCS_LABEL}</button>
+                <button className="felsz-picker-opt" onClick={() => { setAutoHely(picker.sor, 'külső'); setPicker(null); }}>{KÜLSŐ_LABEL}</button>
               </>
             ) : (
               <>

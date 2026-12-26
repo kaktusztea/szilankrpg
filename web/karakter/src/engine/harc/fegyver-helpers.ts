@@ -1,3 +1,4 @@
+import { balFegyver, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import type { FegyverAlap } from '../data-types';
 import type { Karakter, Session } from '../types';
@@ -19,8 +20,8 @@ export function isHárító(fDef: { név: string } | undefined): boolean {
 }
 
 /** Kétkezes fegyver, puszta kéz vagy pajzs a jobb kézben: csak Egyfegyveres fogás lehet (md/064_02_10: kétkezes fegyver mellé nem jár pajzs). */
-export function csakEgyfegyveres(data: GameData, karakter: Karakter, jobbIdx: number): boolean {
-  const alap = karakter.fegyverek[jobbIdx]?.alap;
+export function csakEgyfegyveres(data: GameData, karakter: Karakter, jobbId: string): boolean {
+  const alap = karakter.fegyverek.find(f => f.id === jobbId)?.alap;
   return !alap || isPusztaKéz(alap) || !!lookupFegyver(data.fegyverek, alap)?.módok.some(m => m.Forgatás === 'kétkezes');
 }
 
@@ -35,7 +36,7 @@ export function fogásSzerint(fDef: FegyverAlap, karakter: Karakter, session: Se
   if (státuszCsakEgyfegyveres(session, data)) return egykézzelForgatva(fDef);
   const fogás = session.fegyverfogás ?? 'egyfegyveres';
   const foglalt = fogás === 'fegyver_pajzs' ? !!karakter.pajzs?.méret
-    : fogás !== 'egyfegyveres' && !!karakter.fegyverek[session.aktív_fegyver_bal_index];
+    : fogás !== 'egyfegyveres' && !!balFegyver(karakter, session);
   return foglalt ? egykézzelForgatva(fDef) : fDef;
 }
 
@@ -44,8 +45,8 @@ export function fogásSzerint(fDef: FegyverAlap, karakter: Karakter, session: Se
  * Egyazon fegyver mindkét kézben is megengedett (pl. 2 db tőr, §26), ezért
  * elég 1 nem-hárító fegyver - a jobb kéz fegyvere önmagával párosítható.
  */
-export function kétkezesLehetséges(data: GameData, karakter: Karakter, jobbIdx: number): boolean {
-  const jobbFp = jobbIdx >= 0 ? karakter.fegyverek[jobbIdx] : null;
+export function kétkezesLehetséges(data: GameData, karakter: Karakter, jobbId: string): boolean {
+  const jobbFp = karakter.fegyverek.find(f => f.id === jobbId);
   if (!jobbFp || isPusztaKéz(jobbFp.alap)) return false;
   const jobbDef = lookupFegyver(data.fegyverek, jobbFp.alap);
   if (jobbDef?.módok.some(m => m.Forgatás === 'kétkezes')) return false;
@@ -54,17 +55,20 @@ export function kétkezesLehetséges(data: GameData, karakter: Karakter, jobbIdx
     !isHárító(lookupFegyver(data.fegyverek, fp.alap)));
 }
 
+/** An option of the weapon selects: `id` = the session value (instance id / puszta_kéz / pajzs). */
+export interface FegyverOpció { név: string; id: string; disabled?: boolean }
+
 /** Fegyver opciók listázása */
-export function buildFegyverOpciók(karakter: Karakter, data: GameData) {
+export function buildFegyverOpciók(karakter: Karakter, data: GameData): FegyverOpció[] {
   const pajzsNév = buildPajzsFegyverNév(karakter);
   return [
-    { név: 'Puszta kéz', idx: -1 },
-    ...karakter.fegyverek.map((f, i) => {
+    { név: 'Puszta kéz', id: PUSZTA_KÉZ_ID },
+    ...karakter.fegyverek.map(f => {
       const fd = lookupFegyver(data.fegyverek, f.alap);
       // Megjelenített név: példány-becenév (f.név) > fegyver-def név > alap (lookup marad fd.név / f.alap).
-      // felszerelésben=false → nincs a karakternél → harcban nem választható (kiszürkül)
-      return { név: f.név || fd?.név || f.alap, idx: i, disabled: f.felszerelésben === false };
+      // hely: 'nincs' → nincs a karakternél → harcban nem választható (kiszürkül)
+      return { név: f.név || fd?.név || f.alap, id: f.id, disabled: f.hely === 'nincs' };
     }),
-    ...(pajzsNév ? [{ név: pajzsNév, idx: -2 }] : []),
+    ...(pajzsNév ? [{ név: pajzsNév, id: PAJZS_ID }] : []),
   ];
 }

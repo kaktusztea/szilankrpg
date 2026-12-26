@@ -381,17 +381,17 @@
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "kard_lovag_1"
       }
     ]
   },
@@ -420,63 +420,23 @@
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 13,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": false,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 14,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
       "ki": "b",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "b",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 15,
+    "n": 13,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -496,47 +456,7 @@
     ]
   },
   {
-    "n": 16,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.kétkezes_harc",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 17,
-    "kör": 0,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.aktív_pajzs",
-        "előtte": false,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 18,
+    "n": 14,
     "kör": 0,
     "lépés": {
       "lépés": "szituáció",
@@ -601,7 +521,7 @@
     "változás": []
   },
   {
-    "n": 19,
+    "n": 15,
     "kör": 0,
     "lépés": {
       "lépés": "beállít",
@@ -625,7 +545,7 @@
     ]
   },
   {
-    "n": 20,
+    "n": 16,
     "kör": 0,
     "lépés": {
       "lépés": "kezdeményezés",
@@ -636,15 +556,15 @@
     "dobások": [
       {
         "kocka": 20,
-        "érték": 4
+        "érték": 16
       },
       {
         "kocka": 20,
-        "érték": 3
+        "érték": 7
       },
       {
         "kocka": 20,
-        "érték": 2
+        "érték": 11
       }
     ],
     "eredmény": {
@@ -656,12 +576,12 @@
           "eh": -1,
           "dobás": {
             "rolls": [
-              4,
-              3
+              16,
+              7
             ],
-            "eredmény": 3
+            "eredmény": 7
           },
-          "ké": 22
+          "ké": 26
         },
         {
           "id": "b",
@@ -670,30 +590,30 @@
           "eh": 0,
           "dobás": {
             "rolls": [
-              2
+              11
             ],
-            "eredmény": 2
+            "eredmény": 11
           },
-          "ké": 21
+          "ké": 30
         }
       ],
       "sorrend": [
         {
-          "id": "a",
-          "ké": 22
+          "id": "b",
+          "ké": 30
         },
         {
-          "id": "b",
-          "ké": 21
+          "id": "a",
+          "ké": 26
         }
       ],
       "sor": [
         {
-          "ki": "a",
+          "ki": "b",
           "index": 1
         },
         {
-          "ki": "b",
+          "ki": "a",
           "index": 1
         }
       ]
@@ -701,7 +621,7 @@
     "változás": []
   },
   {
-    "n": 21,
+    "n": 17,
     "kör": 0,
     "lépés": {
       "lépés": "kör_vége"
@@ -710,11 +630,11 @@
     "eredmény": {
       "kimaradtTámadások": [
         {
-          "ki": "a",
+          "ki": "b",
           "index": 1
         },
         {
-          "ki": "b",
+          "ki": "a",
           "index": 1
         }
       ]
@@ -728,7 +648,7 @@
     ]
   },
   {
-    "n": 22,
+    "n": 18,
     "kör": 1,
     "lépés": {
       "lépés": "kör_eleje"
@@ -740,7 +660,7 @@
     "változás": []
   },
   {
-    "n": 23,
+    "n": 19,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -760,7 +680,7 @@
     ]
   },
   {
-    "n": 24,
+    "n": 20,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -780,7 +700,7 @@
     ]
   },
   {
-    "n": 25,
+    "n": 21,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -800,7 +720,7 @@
     ]
   },
   {
-    "n": 26,
+    "n": 22,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -820,7 +740,7 @@
     ]
   },
   {
-    "n": 27,
+    "n": 23,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -842,7 +762,7 @@
     ]
   },
   {
-    "n": 28,
+    "n": 24,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -862,7 +782,7 @@
     ]
   },
   {
-    "n": 29,
+    "n": 25,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -882,7 +802,7 @@
     ]
   },
   {
-    "n": 30,
+    "n": 26,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -902,7 +822,7 @@
     ]
   },
   {
-    "n": 31,
+    "n": 27,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -922,7 +842,7 @@
     ]
   },
   {
-    "n": 32,
+    "n": 28,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -942,167 +862,87 @@
     ]
   },
   {
+    "n": 29,
+    "kör": 1,
+    "lépés": {
+      "lépés": "beállít",
+      "ki": "a",
+      "mező": "session.aktív_fegyver",
+      "érték": "puszta_kéz"
+    },
+    "dobások": [],
+    "eredmény": null,
+    "változás": [
+      {
+        "harcos": "a",
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "puszta_kéz"
+      }
+    ]
+  },
+  {
+    "n": 30,
+    "kör": 1,
+    "lépés": {
+      "lépés": "beállít",
+      "ki": "a",
+      "mező": "session.fegyverfogás",
+      "érték": "egyfegyveres"
+    },
+    "dobások": [],
+    "eredmény": null,
+    "változás": [
+      {
+        "harcos": "a",
+        "mező": "session.fegyverfogás",
+        "előtte": "fegyver_pajzs",
+        "utána": "egyfegyveres"
+      }
+    ]
+  },
+  {
+    "n": 31,
+    "kör": 1,
+    "lépés": {
+      "lépés": "beállít",
+      "ki": "b",
+      "mező": "session.aktív_fegyver",
+      "érték": "puszta_kéz"
+    },
+    "dobások": [],
+    "eredmény": null,
+    "változás": [
+      {
+        "harcos": "b",
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "puszta_kéz"
+      }
+    ]
+  },
+  {
+    "n": 32,
+    "kör": 1,
+    "lépés": {
+      "lépés": "beállít",
+      "ki": "b",
+      "mező": "session.fegyverfogás",
+      "érték": "egyfegyveres"
+    },
+    "dobások": [],
+    "eredmény": null,
+    "változás": [
+      {
+        "harcos": "b",
+        "mező": "session.fegyverfogás",
+        "előtte": "fegyver_pajzs",
+        "utána": "egyfegyveres"
+      }
+    ]
+  },
+  {
     "n": 33,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": -1
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": -1
-      }
-    ]
-  },
-  {
-    "n": 34,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.fegyverfogás",
-      "érték": "egyfegyveres"
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.fegyverfogás",
-        "előtte": "fegyver_pajzs",
-        "utána": "egyfegyveres"
-      }
-    ]
-  },
-  {
-    "n": 35,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 36,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 37,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.aktív_fegyver_index",
-      "érték": -1
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": -1
-      }
-    ]
-  },
-  {
-    "n": 38,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.fegyverfogás",
-      "érték": "egyfegyveres"
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.fegyverfogás",
-        "előtte": "fegyver_pajzs",
-        "utána": "egyfegyveres"
-      }
-    ]
-  },
-  {
-    "n": 39,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 40,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.aktív_pajzs",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 41,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1126,7 +966,7 @@
     ]
   },
   {
-    "n": 42,
+    "n": 34,
     "kör": 1,
     "lépés": {
       "lépés": "támadás",
@@ -1148,7 +988,7 @@
       },
       {
         "kocka": 20,
-        "érték": 4
+        "érték": 7
       }
     ],
     "eredmény": {
@@ -1191,7 +1031,7 @@
       "sebzésDobás": {
         "rolls": [
           10,
-          4
+          7
         ],
         "eredmény": 10
       },
@@ -1269,7 +1109,7 @@
     ]
   },
   {
-    "n": 43,
+    "n": 35,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1289,7 +1129,7 @@
     ]
   },
   {
-    "n": 44,
+    "n": 36,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1309,7 +1149,7 @@
     ]
   },
   {
-    "n": 45,
+    "n": 37,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1329,7 +1169,7 @@
     ]
   },
   {
-    "n": 46,
+    "n": 38,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1349,7 +1189,7 @@
     ]
   },
   {
-    "n": 47,
+    "n": 39,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1369,7 +1209,7 @@
     ]
   },
   {
-    "n": 48,
+    "n": 40,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1422,7 +1262,7 @@
     ]
   },
   {
-    "n": 49,
+    "n": 41,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1442,7 +1282,7 @@
     ]
   },
   {
-    "n": 50,
+    "n": 42,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1462,7 +1302,7 @@
     ]
   },
   {
-    "n": 51,
+    "n": 43,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1482,7 +1322,7 @@
     ]
   },
   {
-    "n": 52,
+    "n": 44,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1502,27 +1342,27 @@
     ]
   },
   {
-    "n": 53,
+    "n": 45,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": -1,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "puszta_kéz",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 54,
+    "n": 46,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1542,67 +1382,27 @@
     ]
   },
   {
-    "n": 55,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 56,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": false,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 57,
+    "n": 47,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
       "ki": "b",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "b",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": -1,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "puszta_kéz",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 58,
+    "n": 48,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -1622,67 +1422,27 @@
     ]
   },
   {
-    "n": 59,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 60,
-    "kör": 1,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.aktív_pajzs",
-        "előtte": false,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 61,
+    "n": 49,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 1
+      "mező": "session.aktív_fegyver",
+      "érték": "tőr_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": 1
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "tőr_1"
       }
     ]
   },
   {
-    "n": 62,
+    "n": 50,
     "kör": 1,
     "lépés": {
       "lépés": "manőver",
@@ -1723,7 +1483,7 @@
     "változás": []
   },
   {
-    "n": 63,
+    "n": 51,
     "kör": 1,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -1783,7 +1543,7 @@
     "változás": []
   },
   {
-    "n": 64,
+    "n": 52,
     "kör": 1,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -1851,7 +1611,7 @@
     ]
   },
   {
-    "n": 65,
+    "n": 53,
     "kör": 1,
     "lépés": {
       "lépés": "kör_vége"
@@ -1867,7 +1627,7 @@
     ]
   },
   {
-    "n": 66,
+    "n": 54,
     "kör": 2,
     "lépés": {
       "lépés": "kör_eleje"
@@ -1879,7 +1639,7 @@
     "változás": []
   },
   {
-    "n": 67,
+    "n": 55,
     "kör": 2,
     "lépés": {
       "lépés": "manőver",
@@ -1919,7 +1679,7 @@
     "változás": []
   },
   {
-    "n": 68,
+    "n": 56,
     "kör": 2,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -1979,7 +1739,7 @@
     "változás": []
   },
   {
-    "n": 69,
+    "n": 57,
     "kör": 2,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -2055,7 +1815,7 @@
     ]
   },
   {
-    "n": 70,
+    "n": 58,
     "kör": 2,
     "lépés": {
       "lépés": "kör_vége"
@@ -2071,7 +1831,7 @@
     ]
   },
   {
-    "n": 71,
+    "n": 59,
     "kör": 3,
     "lépés": {
       "lépés": "kör_eleje"
@@ -2083,7 +1843,7 @@
     "változás": []
   },
   {
-    "n": 72,
+    "n": 60,
     "kör": 3,
     "lépés": {
       "lépés": "manőver",
@@ -2123,7 +1883,7 @@
     "változás": []
   },
   {
-    "n": 73,
+    "n": 61,
     "kör": 3,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -2135,11 +1895,11 @@
       },
       {
         "kocka": 20,
-        "érték": 16
+        "érték": 10
       },
       {
         "kocka": 20,
-        "érték": 15
+        "érték": 10
       }
     ],
     "eredmény": {
@@ -2181,8 +1941,8 @@
       "téDobás": {
         "rolls": [
           1,
-          16,
-          15
+          10,
+          10
         ],
         "eredmény": 1
       },
@@ -2195,7 +1955,7 @@
     "változás": []
   },
   {
-    "n": 74,
+    "n": 62,
     "kör": 3,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -2269,7 +2029,7 @@
     ]
   },
   {
-    "n": 75,
+    "n": 63,
     "kör": 3,
     "lépés": {
       "lépés": "kör_vége"
@@ -2285,7 +2045,7 @@
     ]
   },
   {
-    "n": 76,
+    "n": 64,
     "kör": 4,
     "lépés": {
       "lépés": "kör_eleje"
@@ -2297,7 +2057,7 @@
     "változás": []
   },
   {
-    "n": 77,
+    "n": 65,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2317,7 +2077,7 @@
     ]
   },
   {
-    "n": 78,
+    "n": 66,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2337,7 +2097,7 @@
     ]
   },
   {
-    "n": 79,
+    "n": 67,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2357,7 +2117,7 @@
     ]
   },
   {
-    "n": 80,
+    "n": 68,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2377,7 +2137,7 @@
     ]
   },
   {
-    "n": 81,
+    "n": 69,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2399,7 +2159,7 @@
     ]
   },
   {
-    "n": 82,
+    "n": 70,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2419,7 +2179,7 @@
     ]
   },
   {
-    "n": 83,
+    "n": 71,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2439,7 +2199,7 @@
     ]
   },
   {
-    "n": 84,
+    "n": 72,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2459,7 +2219,7 @@
     ]
   },
   {
-    "n": 85,
+    "n": 73,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2479,7 +2239,7 @@
     ]
   },
   {
-    "n": 86,
+    "n": 74,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2501,27 +2261,27 @@
     ]
   },
   {
-    "n": 87,
+    "n": 75,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 1,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "tőr_1",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 88,
+    "n": 76,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2541,67 +2301,27 @@
     ]
   },
   {
-    "n": 89,
-    "kör": 4,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 90,
-    "kör": 4,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 91,
+    "n": 77,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
       "ki": "b",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "b",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 92,
+    "n": 78,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2621,47 +2341,7 @@
     ]
   },
   {
-    "n": 93,
-    "kör": 4,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 94,
-    "kör": 4,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 95,
+    "n": 79,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2681,7 +2361,7 @@
     ]
   },
   {
-    "n": 96,
+    "n": 80,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2711,7 +2391,7 @@
     ]
   },
   {
-    "n": 97,
+    "n": 81,
     "kör": 4,
     "lépés": {
       "lépés": "beállít",
@@ -2735,7 +2415,7 @@
     ]
   },
   {
-    "n": 98,
+    "n": 82,
     "kör": 4,
     "lépés": {
       "lépés": "manőver",
@@ -2778,7 +2458,7 @@
     "változás": []
   },
   {
-    "n": 99,
+    "n": 83,
     "kör": 4,
     "lépés": {
       "lépés": "manőver_fázis",
@@ -2846,7 +2526,7 @@
     "változás": []
   },
   {
-    "n": 100,
+    "n": 84,
     "kör": 4,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -2862,7 +2542,7 @@
       },
       {
         "kocka": 20,
-        "érték": 16
+        "érték": 18
       }
     ],
     "eredmény": {
@@ -2917,7 +2597,7 @@
         "sebzésDobás": {
           "rolls": [
             14,
-            16
+            18
           ],
           "eredmény": 14
         },
@@ -3110,7 +2790,7 @@
     ]
   },
   {
-    "n": 101,
+    "n": 85,
     "kör": 4,
     "lépés": {
       "lépés": "kör_vége"
@@ -3126,7 +2806,7 @@
     ]
   },
   {
-    "n": 102,
+    "n": 86,
     "kör": 5,
     "lépés": {
       "lépés": "kör_eleje"
@@ -3147,7 +2827,7 @@
     ]
   },
   {
-    "n": 103,
+    "n": 87,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3167,7 +2847,7 @@
     ]
   },
   {
-    "n": 104,
+    "n": 88,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3187,7 +2867,7 @@
     ]
   },
   {
-    "n": 105,
+    "n": 89,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3207,7 +2887,7 @@
     ]
   },
   {
-    "n": 106,
+    "n": 90,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3232,7 +2912,7 @@
     ]
   },
   {
-    "n": 107,
+    "n": 91,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3252,7 +2932,7 @@
     ]
   },
   {
-    "n": 108,
+    "n": 92,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3405,7 +3085,7 @@
     ]
   },
   {
-    "n": 109,
+    "n": 93,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3425,7 +3105,7 @@
     ]
   },
   {
-    "n": 110,
+    "n": 94,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3445,7 +3125,7 @@
     ]
   },
   {
-    "n": 111,
+    "n": 95,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3465,7 +3145,7 @@
     ]
   },
   {
-    "n": 112,
+    "n": 96,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3485,7 +3165,7 @@
     ]
   },
   {
-    "n": 113,
+    "n": 97,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3509,7 +3189,7 @@
     ]
   },
   {
-    "n": 114,
+    "n": 98,
     "kör": 5,
     "lépés": {
       "lépés": "támadás",
@@ -3595,7 +3275,7 @@
     ]
   },
   {
-    "n": 115,
+    "n": 99,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3623,7 +3303,7 @@
     ]
   },
   {
-    "n": 116,
+    "n": 100,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3647,7 +3327,7 @@
     ]
   },
   {
-    "n": 117,
+    "n": 101,
     "kör": 5,
     "lépés": {
       "lépés": "támadás",
@@ -3733,7 +3413,7 @@
     ]
   },
   {
-    "n": 118,
+    "n": 102,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3753,7 +3433,7 @@
     ]
   },
   {
-    "n": 119,
+    "n": 103,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3773,7 +3453,7 @@
     ]
   },
   {
-    "n": 120,
+    "n": 104,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3793,7 +3473,7 @@
     ]
   },
   {
-    "n": 121,
+    "n": 105,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3813,7 +3493,7 @@
     ]
   },
   {
-    "n": 122,
+    "n": 106,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3836,7 +3516,7 @@
     ]
   },
   {
-    "n": 123,
+    "n": 107,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3856,7 +3536,7 @@
     ]
   },
   {
-    "n": 124,
+    "n": 108,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3876,7 +3556,7 @@
     ]
   },
   {
-    "n": 125,
+    "n": 109,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3896,7 +3576,7 @@
     ]
   },
   {
-    "n": 126,
+    "n": 110,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3916,7 +3596,7 @@
     ]
   },
   {
-    "n": 127,
+    "n": 111,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3938,7 +3618,7 @@
     ]
   },
   {
-    "n": 128,
+    "n": 112,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -3962,7 +3642,7 @@
     ]
   },
   {
-    "n": 129,
+    "n": 113,
     "kör": 5,
     "lépés": {
       "lépés": "támadás",
@@ -4188,27 +3868,27 @@
     ]
   },
   {
-    "n": 130,
+    "n": 114,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 131,
+    "n": 115,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4228,67 +3908,27 @@
     ]
   },
   {
-    "n": 132,
-    "kör": 5,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 133,
-    "kör": 5,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "a",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "a",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 134,
+    "n": 116,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
       "ki": "b",
-      "mező": "session.aktív_fegyver_index",
-      "érték": 0
+      "mező": "session.aktív_fegyver",
+      "érték": "kard_lovag_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "b",
-        "mező": "session.aktív_fegyver_index",
-        "előtte": 0,
-        "utána": 0
+        "mező": "session.aktív_fegyver",
+        "előtte": "kard_lovag_1",
+        "utána": "kard_lovag_1"
       }
     ]
   },
   {
-    "n": 135,
+    "n": 117,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4308,47 +3948,7 @@
     ]
   },
   {
-    "n": 136,
-    "kör": 5,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.kétkezes_harc",
-      "érték": false
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.kétkezes_harc",
-        "előtte": false,
-        "utána": false
-      }
-    ]
-  },
-  {
-    "n": 137,
-    "kör": 5,
-    "lépés": {
-      "lépés": "beállít",
-      "ki": "b",
-      "mező": "session.aktív_pajzs",
-      "érték": true
-    },
-    "dobások": [],
-    "eredmény": null,
-    "változás": [
-      {
-        "harcos": "b",
-        "mező": "session.aktív_pajzs",
-        "előtte": true,
-        "utána": true
-      }
-    ]
-  },
-  {
-    "n": 138,
+    "n": 118,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4368,7 +3968,7 @@
     ]
   },
   {
-    "n": 139,
+    "n": 119,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4388,7 +3988,7 @@
     ]
   },
   {
-    "n": 140,
+    "n": 120,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4408,7 +4008,7 @@
     ]
   },
   {
-    "n": 141,
+    "n": 121,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4428,7 +4028,7 @@
     ]
   },
   {
-    "n": 142,
+    "n": 122,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4448,7 +4048,7 @@
     ]
   },
   {
-    "n": 143,
+    "n": 123,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4569,7 +4169,7 @@
     ]
   },
   {
-    "n": 144,
+    "n": 124,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4589,7 +4189,7 @@
     ]
   },
   {
-    "n": 145,
+    "n": 125,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4609,7 +4209,7 @@
     ]
   },
   {
-    "n": 146,
+    "n": 126,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4629,7 +4229,7 @@
     ]
   },
   {
-    "n": 147,
+    "n": 127,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4649,7 +4249,7 @@
     ]
   },
   {
-    "n": 148,
+    "n": 128,
     "kör": 5,
     "lépés": {
       "lépés": "lövés",
@@ -4699,7 +4299,7 @@
     "változás": []
   },
   {
-    "n": 149,
+    "n": 129,
     "kör": 5,
     "lépés": {
       "lépés": "lövés",
@@ -4839,7 +4439,7 @@
     ]
   },
   {
-    "n": 150,
+    "n": 130,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4859,7 +4459,7 @@
     ]
   },
   {
-    "n": 151,
+    "n": 131,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4879,7 +4479,7 @@
     ]
   },
   {
-    "n": 152,
+    "n": 132,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4899,7 +4499,7 @@
     ]
   },
   {
-    "n": 153,
+    "n": 133,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4919,7 +4519,7 @@
     ]
   },
   {
-    "n": 154,
+    "n": 134,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -4939,7 +4539,7 @@
     ]
   },
   {
-    "n": 155,
+    "n": 135,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5004,7 +4604,7 @@
     ]
   },
   {
-    "n": 156,
+    "n": 136,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5024,7 +4624,7 @@
     ]
   },
   {
-    "n": 157,
+    "n": 137,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5044,7 +4644,7 @@
     ]
   },
   {
-    "n": 158,
+    "n": 138,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5064,7 +4664,7 @@
     ]
   },
   {
-    "n": 159,
+    "n": 139,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5084,7 +4684,7 @@
     ]
   },
   {
-    "n": 160,
+    "n": 140,
     "kör": 5,
     "lépés": {
       "lépés": "lövés",
@@ -5122,7 +4722,7 @@
     "változás": []
   },
   {
-    "n": 161,
+    "n": 141,
     "kör": 5,
     "lépés": {
       "lépés": "lövés",
@@ -5146,7 +4746,7 @@
       },
       {
         "kocka": 20,
-        "érték": 1
+        "érték": 8
       }
     ],
     "eredmény": {
@@ -5190,7 +4790,7 @@
       "sebzésDobás": {
         "rolls": [
           10,
-          1
+          8
         ],
         "eredmény": 10
       },
@@ -5277,7 +4877,7 @@
     ]
   },
   {
-    "n": 162,
+    "n": 142,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5297,7 +4897,7 @@
     ]
   },
   {
-    "n": 163,
+    "n": 143,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5317,7 +4917,7 @@
     ]
   },
   {
-    "n": 164,
+    "n": 144,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5337,7 +4937,7 @@
     ]
   },
   {
-    "n": 165,
+    "n": 145,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5357,7 +4957,7 @@
     ]
   },
   {
-    "n": 166,
+    "n": 146,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5377,7 +4977,7 @@
     ]
   },
   {
-    "n": 167,
+    "n": 147,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5442,7 +5042,7 @@
     ]
   },
   {
-    "n": 168,
+    "n": 148,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5462,7 +5062,7 @@
     ]
   },
   {
-    "n": 169,
+    "n": 149,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5482,7 +5082,7 @@
     ]
   },
   {
-    "n": 170,
+    "n": 150,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5502,7 +5102,7 @@
     ]
   },
   {
-    "n": 171,
+    "n": 151,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -5522,7 +5122,7 @@
     ]
   },
   {
-    "n": 172,
+    "n": 152,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -6297,27 +5897,27 @@
     ]
   },
   {
-    "n": 173,
+    "n": 153,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_távfegyver_index",
-      "érték": 1
+      "mező": "session.aktív_távfegyver",
+      "érték": "alkalmatlan:Kard, lovag"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_távfegyver_index",
-        "előtte": 0,
-        "utána": 1
+        "mező": "session.aktív_távfegyver",
+        "előtte": "rövid_íj_1",
+        "utána": "alkalmatlan:Kard, lovag"
       }
     ]
   },
   {
-    "n": 174,
+    "n": 154,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -6341,7 +5941,7 @@
     ]
   },
   {
-    "n": 175,
+    "n": 155,
     "kör": 5,
     "lépés": {
       "lépés": "lövés",
@@ -6361,11 +5961,11 @@
       },
       {
         "kocka": 20,
-        "érték": 5
+        "érték": 1
       },
       {
         "kocka": 20,
-        "érték": 6
+        "érték": 3
       }
     ],
     "eredmény": {
@@ -6404,10 +6004,10 @@
       "sebzésEh": -1,
       "sebzésDobás": {
         "rolls": [
-          5,
-          6
+          1,
+          3
         ],
-        "eredmény": 5
+        "eredmény": 1
       },
       "alapSP": 3,
       "spBónuszok": [
@@ -6418,13 +6018,12 @@
       ],
       "páncélosztály": "lanc",
       "páncélDelta": 0,
-      "sp": 8,
+      "sp": 4,
       "sfé": 3,
       "átütés": 0,
-      "végsőSP": 5,
+      "végsőSP": 1,
       "véCsökkenés": 3,
       "s4Próba": null,
-      "elpusztíthatatlanFP": 1,
       "események": []
     },
     "változás": [
@@ -6442,29 +6041,13 @@
           {
             "típus": "V",
             "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "FP",
-            "sorszám": 2
           }
         ]
       }
     ]
   },
   {
-    "n": 176,
+    "n": 156,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7243,7 +6826,7 @@
     ]
   },
   {
-    "n": 177,
+    "n": 157,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7269,27 +6852,27 @@
     ]
   },
   {
-    "n": 178,
+    "n": 158,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_távfegyver_index",
-      "érték": 3
+      "mező": "session.aktív_távfegyver",
+      "érték": "alkalmi_tárgy"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_távfegyver_index",
-        "előtte": 1,
-        "utána": 3
+        "mező": "session.aktív_távfegyver",
+        "előtte": "alkalmatlan:Kard, lovag",
+        "utána": "alkalmi_tárgy"
       }
     ]
   },
   {
-    "n": 179,
+    "n": 159,
     "kör": 5,
     "lépés": {
       "lépés": "lövés",
@@ -7305,7 +6888,7 @@
       },
       {
         "kocka": 20,
-        "érték": 11
+        "érték": 6
       }
     ],
     "eredmény": {
@@ -7343,9 +6926,9 @@
       "sebzésEh": 0,
       "sebzésDobás": {
         "rolls": [
-          11
+          6
         ],
-        "eredmény": 11
+        "eredmény": 6
       },
       "alapSP": -3,
       "spBónuszok": [
@@ -7356,13 +6939,12 @@
       ],
       "páncélosztály": "lanc",
       "páncélDelta": 0,
-      "sp": 8,
+      "sp": 3,
       "sfé": 3,
       "átütés": 0,
-      "végsőSP": 5,
+      "végsőSP": 0,
       "véCsökkenés": 3,
       "s4Próba": null,
-      "elpusztíthatatlanFP": 1,
       "események": []
     },
     "változás": [
@@ -7371,95 +6953,31 @@
         "mező": "session.vé_csökkenés",
         "előtte": 3,
         "utána": 6
-      },
-      {
-        "harcos": "b",
-        "mező": "session.sebzések",
-        "előtte": [
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "FP",
-            "sorszám": 2
-          }
-        ],
-        "utána": [
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "FP",
-            "sorszám": 2
-          }
-        ]
       }
     ]
   },
   {
-    "n": 180,
+    "n": 160,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
       "ki": "a",
-      "mező": "session.aktív_távfegyver_index",
-      "érték": 0
+      "mező": "session.aktív_távfegyver",
+      "érték": "rövid_íj_1"
     },
     "dobások": [],
     "eredmény": null,
     "változás": [
       {
         "harcos": "a",
-        "mező": "session.aktív_távfegyver_index",
-        "előtte": 3,
-        "utána": 0
+        "mező": "session.aktív_távfegyver",
+        "előtte": "alkalmi_tárgy",
+        "utána": "rövid_íj_1"
       }
     ]
   },
   {
-    "n": 181,
+    "n": 161,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7479,7 +6997,7 @@
     ]
   },
   {
-    "n": 182,
+    "n": 162,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7499,7 +7017,7 @@
     ]
   },
   {
-    "n": 183,
+    "n": 163,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7519,7 +7037,7 @@
     ]
   },
   {
-    "n": 184,
+    "n": 164,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7539,7 +7057,7 @@
     ]
   },
   {
-    "n": 185,
+    "n": 165,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7561,7 +7079,7 @@
     ]
   },
   {
-    "n": 186,
+    "n": 166,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7579,38 +7097,6 @@
           {
             "típus": "V",
             "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 1
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "V",
-            "sorszám": 3
-          },
-          {
-            "típus": "FP",
-            "sorszám": 2
           }
         ],
         "utána": []
@@ -7618,7 +7104,7 @@
     ]
   },
   {
-    "n": 187,
+    "n": 167,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7638,7 +7124,7 @@
     ]
   },
   {
-    "n": 188,
+    "n": 168,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7658,7 +7144,7 @@
     ]
   },
   {
-    "n": 189,
+    "n": 169,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7678,7 +7164,7 @@
     ]
   },
   {
-    "n": 190,
+    "n": 170,
     "kör": 5,
     "lépés": {
       "lépés": "beállít",
@@ -7698,7 +7184,7 @@
     ]
   },
   {
-    "n": 191,
+    "n": 171,
     "kör": 5,
     "lépés": {
       "lépés": "kezdeményezés",
@@ -7717,15 +7203,15 @@
     "dobások": [
       {
         "kocka": 20,
+        "érték": 15
+      },
+      {
+        "kocka": 20,
+        "érték": 20
+      },
+      {
+        "kocka": 20,
         "érték": 6
-      },
-      {
-        "kocka": 20,
-        "érték": 13
-      },
-      {
-        "kocka": 20,
-        "érték": 19
       }
     ],
     "eredmény": {
@@ -7737,11 +7223,11 @@
           "eh": 0,
           "dobás": {
             "rolls": [
-              6
+              15
             ],
-            "eredmény": 6
+            "eredmény": 15
           },
-          "ké": 19
+          "ké": 28
         },
         {
           "id": "b",
@@ -7750,33 +7236,33 @@
           "eh": -1,
           "dobás": {
             "rolls": [
-              13,
-              19
+              20,
+              6
             ],
-            "eredmény": 13
+            "eredmény": 6
           },
-          "ké": 32
+          "ké": 25
         }
       ],
       "sorrend": [
         {
-          "id": "b",
-          "ké": 32
+          "id": "a",
+          "ké": 28
         },
         {
-          "id": "a",
-          "ké": 19
+          "id": "b",
+          "ké": 25
         }
       ],
       "sor": [
         {
+          "ki": "a",
+          "index": 1
+        },
+        {
           "ki": "b",
           "index": 1,
           "táv": true
-        },
-        {
-          "ki": "a",
-          "index": 1
         },
         {
           "ki": "b",

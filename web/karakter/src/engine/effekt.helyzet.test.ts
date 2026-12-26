@@ -81,24 +81,24 @@ describe('státusz-effektek (§42 4b-2)', () => {
 describe('fortély-módosítók soronként (§42 4b-3)', () => {
   const data = loadGameDataSync();
   const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter/test_karakter2.json'), 'utf-8'));
-  // fegyverek: 0 = Kard, lovag (hossz 3, Kardvívás), 1 = Tőr (hossz 1, Közelharc); pajzs: közepes
+  // fegyverek: Kard, lovag (hossz 3, Kardvívás), Tőr (hossz 1, Közelharc); pajzs: közepes
   const sorok = (fortély: string, fok: number, session: Partial<Session>) => {
-    const s = { ...k.session, kétkezes_harc: false, aktív_fegyver_bal_index: -1, aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek: [], ...session } as Session;
+    const s = { ...k.session, fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '', aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek: [], ...session } as Session;
     const kar = { ...k, session: s, fortélyok: [...k.fortélyok.filter(f => f.id !== fortély), { id: fortély, fok, elem: '' }] } as Karakter;
     return Object.fromEntries(calcHarcComputed(data, kar, s).fegyverResults.map(r => [r.fegyver_név, r.fortély]));
   };
 
   it('Belharcos 1: a bónusz csak a nem tiltott sorokon - a kézben lévő fegyvertől függetlenül', () => {
-    for (const aktív of [0, 1]) {
-      const r = sorok('belharcos', 1, { aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver_index: aktív });
+    for (const aktív of ['kard_lovag_1', 'tőr_1']) {
+      const r = sorok('belharcos', 1, { aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver: aktív });
       expect([r['Tőr']?.TÉ, r['Tőr']?.VÉ, r['Puszta kéz']?.TÉ]).toEqual([2, 2, 2]);
       expect([r['Kard, lovag']?.TÉ, r['Kard, lovag']?.VÉ]).toEqual([0, 0]);
     }
   });
 
   it('Pajzshasználat 2: a +2 TÉ/VÉ/SP csak a pajzs saját során (a kézben lévő fegyvertől függetlenül)', () => {
-    for (const aktív of [-2, 0]) {
-      const r = sorok('pajzshasználat', 2, { aktív_fegyver_index: aktív });
+    for (const aktív of ['pajzs', 'kard_lovag_1']) {
+      const r = sorok('pajzshasználat', 2, { aktív_fegyver: aktív });
       const pajzs = Object.keys(r).find(n => n.includes('Pajzs'))!;
       expect([r[pajzs]?.TÉ, r[pajzs]?.VÉ, r[pajzs]?.SP]).toEqual([2, 2, 2]);
       expect([r['Kard, lovag']?.TÉ, r['Tőr']?.SP]).toEqual([0, 0]);

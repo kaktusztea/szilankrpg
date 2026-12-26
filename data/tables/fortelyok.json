@@ -4272,7 +4272,7 @@
             "arány": 0,
             "feltétel": [
               {
-                "forrás": "kétkezes_harc",
+                "forrás": "fegyverfogás:kétkezes",
                 "operátor": "==",
                 "érték": true
               }

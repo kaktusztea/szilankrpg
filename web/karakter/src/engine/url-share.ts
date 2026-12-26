@@ -3,10 +3,11 @@
  * Encode: karakter → kompakt JSON → deflate → base64url
  * Decode: base64url → inflate → kompakt JSON → karakter
  */
+import { alapSession, idkKiosztása } from './fegyver-id';
 import { sémaVerzióHiba } from './validate';
 import { deflate, inflate } from 'pako';
-import type { Karakter, Fortely, FegyverPeldany, Tulajdonsagok } from './types';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from './types';
+import type { Hely, Karakter, Fortely, FegyverPeldany, Tulajdonsagok } from './types';
+import { DEFAULT_ELOTORTENET } from './types';
 
 // ============================================================
 // base64url (RFC 4648 §5, no padding)
@@ -59,7 +60,7 @@ interface CompactKarakter {
   tf: (string | [string, number])[];
   pa?: Record<string, string | number | boolean>;
   pj?: string;
-  fl?: { t?: [string, string, string?][]; kiz?: string[]; fkiz?: number[]; kul?: string[]; ut?: 0 };
+  fl?: { t?: [string, string, string?][]; fh?: [number, string][]; ph?: string; ut?: 0 };
   sh?: string;
 }
 
@@ -113,23 +114,23 @@ function compactEncode(k: Karakter): CompactKarakter {
     if (k.páncél.végtagvédettség !== 0) pa.végtagvédettség = k.páncél.végtagvédettség;
     if (k.páncél.méret_illeszkedés !== 'passzol') pa.méret_illeszkedés = k.páncél.méret_illeszkedés;
     if (k.páncél.rongálódás !== 0) pa.rongálódás = k.páncél.rongálódás;
+    if (k.páncél.hely) pa.hely = k.páncél.hely;
     c.pa = pa;
   }
 
   // pajzs
   if (k.pajzs.méret) c.pj = k.pajzs.méret;
 
-  // felszerelés (tárgyak [név, méret, hely?] + pajzs/páncél kizárás + "felszerelésben=false" fegyver-indexek + AUTO külső-jelzők)
+  // felszerelés: tárgyak [név, méret, hely?], fegyverek [index, hely], pajzs hely (a páncélé a `pa`-ban)
   {
-    const fl: { t?: [string, string, string?][]; kiz?: string[]; fkiz?: number[]; kul?: string[]; ut?: 0 } = {};
+    const fl: NonNullable<CompactKarakter['fl']> = {};
     if (k.felszerelés.tárgyak.length) fl.t = k.felszerelés.tárgyak.map(t => t.hely ? [t.név, t.méret, t.hely] : [t.név, t.méret]);
-    if (k.felszerelés.kizárt_auto.length) fl.kiz = k.felszerelés.kizárt_auto;
-    const fkiz = k.fegyverek.map((f, i) => (f.felszerelésben === false ? i : -1)).filter(i => i >= 0);
-    if (fkiz.length) fl.fkiz = fkiz;
-    if (k.felszerelés.külső?.length) fl.kul = k.felszerelés.külső;
+    const fh = k.fegyverek.flatMap((f, i): [number, string][] => (f.hely ? [[i, f.hely]] : []));
+    if (fh.length) fl.fh = fh;
+    if (k.pajzs.hely) fl.ph = k.pajzs.hely;
     // úton defaults to igen: only the explicit "nem" is encoded
     if (k.felszerelés.úton === false) fl.ut = 0;
-    if (fl.t || fl.kiz || fl.fkiz || fl.kul || fl.ut !== undefined) c.fl = fl;
+    if (Object.keys(fl).length) c.fl = fl;
   }
 
   // előtörténet (csak származás_helye)
@@ -138,7 +139,10 @@ function compactEncode(k: Karakter): CompactKarakter {
   return c;
 }
 
-function compactDecode(c: CompactKarakter): Omit<Karakter, 'uid' | 'id_leíró' | 'mentés_dátum' | 'jegyzetek' | 'napló' | 'session' | 'checkpoints'> {
+/** `{ hely }` from the link (untrusted text): only the two known values, otherwise nothing. */
+const helyMező = (h: unknown): { hely?: Hely } => (h === 'nincs' || h === 'külső' ? { hely: h } : {});
+
+function compactDecode(c: CompactKarakter): Omit<Karakter, 'uid' | 'mentés_dátum' | 'jegyzetek' | 'napló' | 'session' | 'checkpoints'> {
   const tulajdonságok = {} as Tulajdonsagok;
   TULAJ_ORDER.forEach((key, i) => { tulajdonságok[key] = c.tu[i] ?? 0; });
 
@@ -155,14 +159,14 @@ function compactDecode(c: CompactKarakter): Omit<Karakter, 'uid' | 'id_leíró' 
     return entry;
   });
 
-  const fegyverKizártSet = new Set(c.fl?.fkiz ?? []);
-  const fegyverek: FegyverPeldany[] = c.fg.map((f, i) => ({
+  const fegyverHely = new Map(c.fl?.fh);
+  const fegyverek: FegyverPeldany[] = idkKiosztása(c.fg.map((f, i) => ({
     alap: f[0] as string,
     név: (f[1] as string) ?? '',
     anyag: (f[2] as string) ?? 'acél',
     idea: (f[3] as number) ?? 0,
-    felszerelésben: !fegyverKizártSet.has(i),
-  }));
+    ...helyMező(fegyverHely.get(i)),
+  })));
 
   const hátterek = {
     faj: (c.ht[0] as string) || '',
@@ -180,6 +184,7 @@ function compactDecode(c: CompactKarakter): Omit<Karakter, 'uid' | 'id_leíró' 
     végtagvédettség: (c.pa?.végtagvédettség as number) || 0,
     méret_illeszkedés: c.pa?.méret_illeszkedés as string || 'passzol',
     rongálódás: (c.pa?.rongálódás as number) || 0,
+    ...helyMező(c.pa?.hely),
   };
 
   return {
@@ -201,20 +206,19 @@ function compactDecode(c: CompactKarakter): Omit<Karakter, 'uid' | 'id_leíró' 
     fortélyok,
     hátterek,
     fegyverek,
-    távfegyverek: c.tf.map(t => Array.isArray(t) ? { alap: t[0], idea: t[1] } : { alap: t, idea: 0 }),
+    távfegyverek: idkKiosztása(c.tf.map(t => Array.isArray(t) ? { alap: t[0], idea: t[1] } : { alap: t, idea: 0 })),
     páncél,
-    pajzs: { méret: c.pj || '' },
+    pajzs: { méret: c.pj || '', ...helyMező(c.fl?.ph) },
     felszerelés: {
       tárgyak: c.fl?.t?.map(([név, méret, hely]) => ({
         név,
         méret: méret as 'kicsi' | 'közepes' | 'nagy',
-        ...(hely === 'nincs' || hely === 'külső' ? { hely } : {}),
+        ...helyMező(hely),
       })) || [],
-      kizárt_auto: (c.fl?.kiz as ('pajzs' | 'páncél')[] | undefined) || [],
-      külső: c.fl?.kul || [],
       úton: c.fl?.ut !== 0,
     },
     előtörténet: { ...DEFAULT_ELOTORTENET, ...(c.sh ? { származás_helye: c.sh } : {}) },
+    kiterjesztés_negálva: [],
   };
 }
 
@@ -256,13 +260,11 @@ export function decodeKarakterFromHash(hash: string): { karakter: Karakter } | {
     const karakter: Karakter = {
       ...partial,
       uid: '',  // caller generates
-      id_leíró: '',
       mentés_dátum: '',
       jegyzetek: '',
-      előtörténet: { ...DEFAULT_ELOTORTENET, ...partial.előtörténet },
       napló: [],
       checkpoints: [],
-      session: { ...DEFAULT_SESSION },
+      session: alapSession(partial.fegyverek),
     };
     return { karakter };
   } catch {

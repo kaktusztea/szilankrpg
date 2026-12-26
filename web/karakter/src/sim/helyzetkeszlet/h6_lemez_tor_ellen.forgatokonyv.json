@@ -32,8 +32,7 @@
         "session.narratív_módosítók": [],
         "session.vé_csökkenés": 0,
         "session.fegyverfogás": "egyfegyveres",
-        "session.kétkezes_harc": false,
-        "session.aktív_fegyver_bal_index": -1,
+        "session.aktív_fegyver_bal": "",
         "fegyverek.0.alap": "Tőr",
         "HM_TÉ": 26,
         "HM_VÉ": 26

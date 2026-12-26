@@ -47,12 +47,24 @@ describe('url-share encode/decode roundtrip', () => {
     expect(d.távfegyverek.map(f => f.alap)).toEqual(karakter.távfegyverek.map(f => f.alap));
   });
 
+  it('two of the same weapon get separate ids; the first one is in hand', () => {
+    const d = roundtrip({ ...karakter, fegyverek: [karakter.fegyverek[1], karakter.fegyverek[0], karakter.fegyverek[1]] });
+    expect(d.fegyverek.map(f => f.id)).toEqual(['tőr_1', 'kard_lovag_1', 'tőr_2']);
+    expect(d.session.aktív_fegyver).toBe('tőr_1');
+  });
+
+  it('preserves where things are (hely); an unknown value is dropped', () => {
+    const [a, b] = karakter.fegyverek;
+    const d = roundtrip({ ...karakter, fegyverek: [a, { ...b, hely: 'külső' }], pajzs: { méret: 'nagy', hely: 'nincs' }, páncél: { ...karakter.páncél, hely: 'külső' } });
+    expect([...d.fegyverek.map(f => f.hely), d.pajzs.hely, d.páncél.hely]).toEqual([undefined, 'külső', 'nincs', 'külső']);
+    expect(roundtrip({ ...karakter, pajzs: { méret: 'nagy', hely: 'x' as never } }).pajzs).toEqual({ méret: 'nagy' });
+  });
+
   it('resets non-shared fields (uid, session) on decode', () => {
     const d = roundtrip(karakter);
     expect(d.uid).toBe('');
-    expect(d.id_leíró).toBe('');
     expect(d.napló).toEqual([]);
-    expect(d.session).toEqual(DEFAULT_SESSION);
+    expect(d.session).toEqual({ ...DEFAULT_SESSION, aktív_fegyver: 'kard_lovag_1' });
   });
 
   it('returns an error object for a corrupt hash', () => {

@@ -27,7 +27,7 @@ describe('buildFegyverRows - Mesterfegyver fok (case-insensitive)', () => {
 
   function karakterWith(fegyverAlap: string, specElem: string): Karakter {
     return {
-      fegyverek: [{ alap: fegyverAlap, név: '', anyag: 'acél', idea: 0, felszerelésben: true }],
+      fegyverek: [{ alap: fegyverAlap, név: '', anyag: 'acél', idea: 0 }],
       fortélyok: [{ id: 'mesterfegyver', fok: 2, elem: specElem }],
     } as unknown as Karakter;
   }
@@ -102,8 +102,8 @@ describe('calcKetkezes - Belharc kezenként (a hosszak NEM adódnak össze)', ()
   const data = loadGameDataSync();
   const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const tév = (a: string, b: string, h: string[]) => {
-    const kar = { ...alap, fegyverek: [a, b].map(alapNév => ({ alap: alapNév, név: '', anyag: 'acél', idea: 0, felszerelésben: true })) } as Karakter;
-    const session = { ...alap.session, kétkezes_harc: true, aktív_fegyver_index: 0, aktív_fegyver_bal_index: 1, aktív_helyzetek: h } as Session;
+    const kar = { ...alap, fegyverek: [a, b].map((alapNév, i) => ({ id: `f${i}`, alap: alapNév, név: '', anyag: 'acél', idea: 0 })) } as Karakter;
+    const session = { ...alap.session, fegyverfogás: 'kétkezes', aktív_fegyver: 'f0', aktív_fegyver_bal: 'f1', aktív_helyzetek: h } as Session;
     const r = calcKetkezes(kar, session, data, { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0, SP_erőbónusz_arány: 0 },
       new Set(h.length ? ['harci_helyzet:belharci_helyzet'] : []));
     expect(r && Number.isFinite(r.TÉ) && Number.isFinite(r.VÉ)).toBe(true);
@@ -134,7 +134,7 @@ describe('calcFegyverResults - alapOverride (Belharc: helyzet + Puszta kéz extr
     return Object.fromEntries(res.map(r => [r.fegyver_név, [r.TÉ, r.VÉ, r.SP]]));
   };
   const kar = (fortélyok: Karakter['fortélyok']) => ({ ...alap, fortélyok,
-    fegyverek: ['Tőr', 'Kard, hosszú'].map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0, felszerelésben: true })) } as Karakter);
+    fegyverek: ['Tőr', 'Kard, hosszú'].map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0 })) } as Karakter);
   const elsőd = (n: string) => lookupFegyver(data.fegyverek, n)!.módok.find(m => m.sebzéstípus === 'elsődleges')!;
 
   it('Puszta kéz: a fegyvertelen büntetés (-3/-3/-5) eltűnik; Tőr változatlan; Kard alapja kiesik', () => {
@@ -161,7 +161,7 @@ describe('calcFegyverResults - Beszorítva fegyver-járulék post-szorzó (md/06
   const mods = { KÉ: 0, TÉ: 0, VÉ: 0, SP: 0, CÉ: 0, harckeret: 0, SFÉ: 0, fegyverhossz: 0, SP_erőbónusz_arány: 0 };
   // Mesterfegyver 2 a hosszú (hossz 7) kétkezes kardra - hogy a járulékban legyen MF-rész is.
   const kar = () => ({ ...alap, fortélyok: [{ id: 'mesterfegyver', fok: 2, elem: 'Kard, kétkezes' }],
-    fegyverek: ['Kard, kétkezes', 'Kard, másfélkezes'].map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0, felszerelésben: true })) } as Karakter);
+    fegyverek: ['Kard, kétkezes', 'Kard, másfélkezes'].map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0 })) } as Karakter);
   const futtat = (beszor: boolean) => {
     const k = kar();
     const rows = buildFegyverRows(k, data, null);
@@ -203,8 +203,8 @@ describe('fegyverhátrányosExtra - Beszorítva + Beszorítható fegyver (md/065
   const data = loadGameDataSync();
   const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const extrák = (fegyver: string, helyzetek: string[]) => {
-    const k = { ...alap, fegyverek: [{ alap: fegyver, név: '', anyag: 'acél', idea: 0, felszerelésben: true }] } as Karakter;
-    const s = { ...alap.session, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'egyfegyveres',
+    const k = { ...alap, fegyverek: [{ id: 'f0', alap: fegyver, név: '', anyag: 'acél', idea: 0 }] } as Karakter;
+    const s = { ...alap.session, aktív_fegyver: 'f0', aktív_fegyver_bal: '', fegyverfogás: 'egyfegyveres',
       aktív_helyzetek: helyzetek } as Session;
     expect(fegyverhátrányosExtra(k, s, data)).toBe(fegyverhátrányosExtrák(k, s, data).length > 0);
     return fegyverhátrányosExtrák(k, s, data).map(e => e.id);
@@ -230,10 +230,10 @@ describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10
   const data = loadGameDataSync();
   const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const fegyverek = ['Kard, másfélkezes', 'Tőr', 'Pika, széles hegyű', 'Lándzsa, átlagos', 'Kopja, harci', 'Puszta kéz']
-    .map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0, felszerelésben: true }));
+    .map((a, i) => ({ id: `f${i}`, alap: a, név: '', anyag: 'acél', idea: 0 }));
   const k = { ...alap, fegyverek, pajzs: { ...alap.pajzs, méret: 'közepes' } } as Karakter;
   const hc = (p: Partial<Session>) => {
-    const session = { ...alap.session, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, ...p } as Session;
+    const session = { ...alap.session, aktív_fegyver: 'f0', aktív_fegyver_bal: '', ...p } as Session;
     return calcHarcComputed(data, { ...k, session }, session);
   };
   const sor = (név: string, p: Partial<Session>) => hc(p).fegyverResults.find(r => r.fegyver_név === név)!;
@@ -243,26 +243,26 @@ describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10
     const két = kard({ fegyverfogás: 'egyfegyveres' });
     expect([két.alap_TÉ, két.alap_VÉ, két.módok.length]).toEqual([8, 8, 4]);
     for (const fegyverfogás of ['fegyver_pajzs', 'fegyver_hárító'] as const) {
-      const egy = kard({ fegyverfogás, aktív_fegyver_bal_index: fegyverfogás === 'fegyver_pajzs' ? -1 : 1 });
+      const egy = kard({ fegyverfogás, aktív_fegyver_bal: fegyverfogás === 'fegyver_pajzs' ? '' : 'f1' });
       expect([egy.alap_TÉ, egy.alap_VÉ, egy.módok.length]).toEqual([6, 6, 2]);
     }
   });
 
-  it('üres másik kéz (törölt pajzs / hárító / 2. fegyver, beragadt fogás): két kézzel; bent maradt aktív_pajzs nem ad VÉ-t', () => {
+  it('üres másik kéz (törölt pajzs / hárító / 2. fegyver, beragadt fogás): két kézzel', () => {
     const TÉ = (p: Partial<Session>, méret = 'közepes') => {
-      const session = { ...alap.session, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, kétkezes_harc: false, ...p } as Session;
+      const session = { ...alap.session, aktív_fegyver: 'f0', aktív_fegyver_bal: '', ...p } as Session;
       const c = calcHarcComputed(data, { ...k, pajzs: { ...k.pajzs, méret }, session } as Karakter, session);
       return [c.fegyverResults.find(r => r.fegyver_név === 'Kard, másfélkezes')!.alap_TÉ, c.pajzsVÉ];
     };
-    expect(TÉ({ fegyverfogás: 'fegyver_pajzs', aktív_pajzs: true }, '')).toEqual([8, 0]);
+    expect(TÉ({ fegyverfogás: 'fegyver_pajzs' }, '')).toEqual([8, 0]);
     expect(TÉ({ fegyverfogás: 'fegyver_hárító' })).toEqual([8, 0]);
     expect(TÉ({ fegyverfogás: 'kétkezes' })).toEqual([8, 0]);
-    expect(TÉ({ fegyverfogás: 'egyfegyveres', aktív_pajzs: true })).toEqual([8, 0]);
+    expect(TÉ({ fegyverfogás: 'egyfegyveres' })).toEqual([8, 0]);
   });
 
   it('Lándzsa pajzs mellett: egy kézzel, Átütés nélkül, az SP marad', () => {
     const érték = (fegyverfogás: Session['fegyverfogás']) => {
-      const r = sor('Lándzsa, átlagos', { aktív_fegyver_index: 3, fegyverfogás });
+      const r = sor('Lándzsa, átlagos', { aktív_fegyver: 'f3', fegyverfogás });
       return [r.alap_TÉ, r.alap_VÉ, r.Átütés];
     };
     expect(érték('egyfegyveres')).toEqual([10, 10, 2]);
@@ -270,7 +270,7 @@ describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10
   });
 
   it('kétkezes harcban is egy kézzel', () => {
-    const r = hc({ fegyverfogás: 'kétkezes', kétkezes_harc: true, aktív_fegyver_bal_index: 1 }).kétkezesResult!;
+    const r = hc({ fegyverfogás: 'kétkezes', aktív_fegyver_bal: 'f1' }).kétkezesResult!;
     expect(r.Forgatás).toBe('másfélkezes · 1 kézzel');
   });
 
@@ -288,7 +288,7 @@ describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10
   });
 
   it('csakEgyfegyveres: kétkezes fegyver, puszta kéz, pajzs; a Lándzsa és a Kopja mellé jár pajzs', () => {
-    expect(fegyverek.map((_, i) => csakEgyfegyveres(data, k, i))).toEqual([false, false, true, false, false, true]);
-    expect([-1, -2].map(i => csakEgyfegyveres(data, k, i))).toEqual([true, true]);
+    expect(fegyverek.map(f => csakEgyfegyveres(data, k, f.id))).toEqual([false, false, true, false, false, true]);
+    expect(['puszta_kéz', 'pajzs'].map(id => csakEgyfegyveres(data, k, id))).toEqual([true, true]);
   });
 });

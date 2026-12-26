@@ -1,3 +1,4 @@
+import { aktívTávfegyver } from '../engine/fegyver-id';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import { SP_NINCS, type TavharcSzorzok } from '../engine/data-types';
@@ -106,10 +107,10 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   const c = harcos(v, l.cél).karakter;
   const alkalmatlan = getAlkalmatlanInfo(k, data);
   const def = getAktívTfDef(k, k.session, data, alkalmatlan);
-  if (!def) throw new SimHiba(`${l.ki}: nincs aktív távfegyver (session.aktív_távfegyver_index)`);
+  if (!def) throw new SimHiba(`${l.ki}: nincs aktív távfegyver (session.aktív_távfegyver)`);
   // Alkalmatlan weapon / Alkalmi tárgy: its hajítás helyzet applies automatically (md/074).
   const ts = távharcSession(k, k.session, data, alkalmatlan);
-  const példány = k.távfegyverek[k.session.aktív_távfegyver_index];
+  const példány = aktívTávfegyver(k, k.session);
   const bontás = calcCÉBontás(k, data, k.session, def, (példány?.idea ?? 0) - (def.idea_default ?? 0), getFortélyCÉ(k, data, k.session, példány?.alap));
   const cella = Math.ceil(l.távolság / bontás.osztó);
   const bénítóExtra = l.pajzsba ? def.extrák?.find(id => pajzsBénítás(data, id)) : undefined;
@@ -207,7 +208,7 @@ const ÜRES = (): HarcÁllapot => ({ sorrend: [], sor: [], bónuszHasznált: {},
 /** The active ranged weapon's attacks per round (as the Távharc fül shows them: TavharcScreen → calcTámadásLabel). */
 export function távTámadások(k: Karakter, data: GameData): { szám: number; újratöltés: boolean } {
   const def = getAktívTfDef(k, k.session, data, getAlkalmatlanInfo(k, data));
-  if (!def) throw new SimHiba('nincs aktív távfegyver (session.aktív_távfegyver_index)');
+  if (!def) throw new SimHiba('nincs aktív távfegyver (session.aktív_távfegyver)');
   const bontás = calcCÉBontás(k, data, k.session, def, 0, 0);
   if (bontás.isMágikus) return { szám: 1, újratöltés: false };
   return távTámadásokSzáma({

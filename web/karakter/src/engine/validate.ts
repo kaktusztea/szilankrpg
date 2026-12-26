@@ -2,12 +2,13 @@ import type { Karakter } from './types';
 import type { GameData } from './data-loader';
 import { EGYEDI_FORTÉLY_ID, TRADÍCIÓ_ID, képzKulcs } from './azonosito';
 import { képzettségDef, lookupFegyver } from './lookup';
+import { fegyverIdHiba } from './fegyver-id';
 
 /**
- * Az aktuális karakter-séma verzió. 3: fortély/képzettség `{id, elem}` (2026-10-17).
+ * Az aktuális karakter-séma verzió. 3: fortély/képzettség `{id, elem}` (2026-10-17); 4: fegyver-példány id, egységes `hely` (2026-12-26).
  * Eltérő verzió NEM tölthető be - konverzió (még) nincs; ha lesz, a `sémaVerzióHiba` hívóinál kell bekötni.
  */
-export const KARAKTER_SÉMA_VERZIÓ = 3;
+export const KARAKTER_SÉMA_VERZIÓ = 4;
 
 /**
  * Hibaüzenet, ha a betöltendő karakter sémaverziója (szám) nem az aktuális; egyébként null.
@@ -21,21 +22,24 @@ export function sémaVerzióHiba(verzió: unknown): string | null {
 
 /** Required top-level fields in a Karakter object. */
 const REQUIRED_TOP_FIELDS = [
-  'schema_version', 'uid', 'id_leíró', 'név', 'becenév', 'jk', 'játékos', 'mentés_dátum',
+  'schema_version', 'uid', 'név', 'becenév', 'jk', 'játékos', 'mentés_dátum',
   'tsz', 'leírás', 'kor', 'anyanyelv', 'vallás', 'tulajdonságok',
   'HM_TÉ', 'HM_VÉ', 'CM', 'képzettségek', 'fortélyok',
   'hátterek', 'fegyverek', 'távfegyverek', 'páncél', 'pajzs', 'felszerelés',
-  'előtörténet', 'jegyzetek', 'napló', 'checkpoints', 'session',
+  'előtörténet', 'jegyzetek', 'napló', 'checkpoints', 'kiterjesztés_negálva', 'session',
 ] as const;
 
-/** Required session fields. */
-const REQUIRED_SESSION_FIELDS = [
-  'szilánk', 'vé_csökkenés', 'vé_history', 'manőver_pont_használt', 'sebzések',
-  'aktív_fegyver_index', 'aktív_fegyver_bal_index', 'kétkezes_harc',
-  'aktív_pajzs', 'aktív_páncél', 'aktív_taktikák', 'aktív_helyzetek',
-  'aktív_manőver', 'aktív_státuszok', 'narratív_módosítók', 'harci_akrobatika',
-  'fegyverfogás', 'aktív_távfegyver_index', 'ké_dobások', 'té_dobások',
-] as const;
+/** Required fields of the nested objects. */
+const REQUIRED_NESTED_FIELDS: Record<string, readonly string[]> = {
+  session: [
+    'szilánk', 'vé_csökkenés', 'vé_history', 'manőver_pont_használt', 'sebzések',
+    'aktív_fegyver', 'aktív_fegyver_bal', 'aktív_páncél', 'aktív_taktikák', 'aktív_helyzetek',
+    'aktív_manőver', 'aktív_státuszok', 'auto_státuszok', 'narratív_módosítók', 'harci_akrobatika',
+    'fegyverfogás', 'aktív_távfegyver', 'ké_dobások', 'té_dobások',
+  ],
+  előtörténet: ['származás_helye', 'szociális_érzék', 'külső', 'előtörténet'],
+  felszerelés: ['tárgyak'],
+};
 
 /** Validate strict schema compliance. Returns missing fields list or null if valid. */
 export function validateKarakter(obj: unknown): { valid: true } | { valid: false; missing: string[] } {
@@ -54,12 +58,11 @@ export function validateKarakter(obj: unknown): { valid: true } | { valid: false
     if (!(field in k)) missing.push(field);
   }
 
-  // Session fields
-  if (k.session && typeof k.session === 'object') {
-    const s = k.session as Record<string, unknown>;
-    for (const field of REQUIRED_SESSION_FIELDS) {
-      if (!(field in s)) missing.push(`session.${field}`);
-    }
+  for (const [mező, almezők] of Object.entries(REQUIRED_NESTED_FIELDS)) {
+    if (!(mező in k)) continue;   // already listed above
+    const o = k[mező];
+    if (!o || typeof o !== 'object') { missing.push(mező); continue; }
+    for (const field of almezők) if (!(field in o)) missing.push(`${mező}.${field}`);
   }
 
   return missing.length === 0 ? { valid: true } : { valid: false, missing };
@@ -125,6 +128,9 @@ export function validateKarakterData(k: Karakter, data: GameData): string | null
       if (!found) errors.push(`Ismeretlen fegyver alaptípus: "${f.alap}"`);
     }
   }
+
+  const idHiba = fegyverIdHiba(k);
+  if (idHiba) errors.push(idHiba);
 
   const reg = k.lény_regeneráció;
   if (reg !== undefined && (typeof reg?.vé_teljes !== 'boolean' || !Number.isInteger(reg?.ép) || reg.ép < 0)) {

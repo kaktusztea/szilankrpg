@@ -114,7 +114,7 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 - Workaround jelölés: `// WORKAROUND: <id> - <leírás>`. Regiszter: `gui_spec.md` → „Workaround regiszter"
 
 ### Karakter adatmodell
-- Schema v2 (`data/schemas/karakter.yaml`)
+- Schema v4 (`data/schemas/karakter.yaml`)
 - `session` szekció = runtime harc state (NEM mentett állapot)
 - Fortélyok: `{ id, elem, fok, kiérdemelt? }`, képzettségek: `{ id, elem, szint }` (séma v3) - `id` = a fortély/képzettség yaml `id`-je, `elem` = többszörös példány
 - **Fortélyra / képzettségre MINDIG `id`-vel hivatkozunk** (data layer és kód): fortély `<id>`, képzettség `<id>` vagy `<id>/<elem>` (`harcmodor/kardvívás`). A név csak megjelenítés: `engine/azonosito.ts` (`fortélyNév`, `képzettségNév`). Formátum + build-gate: `data/gen/hivatkozas.py`, `validate_id_hivatkozasok`

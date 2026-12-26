@@ -60,7 +60,7 @@ interface Props extends SessionProps {
   véCsökkentésSzorzóForrás?: string;
   /** Harci helyzetek vé_csökkentés flat bővítései (pl. Meglepetés +2) - a VÉ-csökkentés popupnak továbbadva. */
   helyzetVéCsökkentés?: { forrás: string; érték: number }[];
-  onClose: (eredmény: { té: number; sp?: number; veCsökkentés?: number } | null) => void;
+  onClose: (eredmény: { té: number; sp?: number; vé_csökkentés?: number } | null) => void;
 }
 
 /**
@@ -132,7 +132,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
         extraKontextus={aktívExtraKontextus}
         véCsökkenésTalálatnál={véCsökkenésTalálatnál}
         // Only a resolved damage step is recorded; closing before the roll abandons the flow (no history entry).
-        onClose={(spEredmény, találat) => onClose(téResult && találat ? { té: téResult.eredmény, sp: spEredmény, veCsökkentés: véCsökkenésTalálatnál } : null)}
+        onClose={(spEredmény, találat) => onClose(téResult && találat ? { té: téResult.eredmény, sp: spEredmény, vé_csökkentés: véCsökkenésTalálatnál } : null)}
         onEscape={() => setAlPopup(null)}
       />
     );
@@ -152,7 +152,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
         extraKontextus={aktívExtraKontextus}
         onClose={(eredmény) => {
           if (eredmény) {
-            onClose(téResult ? { té: téResult.eredmény, veCsökkentés: eredmény.végső } : null);
+            onClose(téResult ? { té: téResult.eredmény, vé_csökkentés: eredmény.végső } : null);
           } else {
             setAlPopup(null);
           }

@@ -7,7 +7,6 @@ import { DEFAULT_SESSION } from './types';
 function makeKarakter(overrides: Partial<Karakter> = {}): Karakter {
   return {
     uid: 'uid-123',
-    id_leíró: 'teszt-3tsz',
     schema_version: 2,
     név: 'Teszt',
     becenév: 'T',
@@ -30,7 +29,7 @@ function makeKarakter(overrides: Partial<Karakter> = {}): Karakter {
     távfegyverek: [],
     páncél: { alap: '', név: '', fémalapanyag: '', idea: 0, kidolgozottság: 'átlagos', sisak: false, végtagvédettség: 0, méret_illeszkedés: 'passzol', rongálódás: 0 },
     pajzs: { méret: '' },
-    felszerelés: { tárgyak: [], kizárt_auto: [] },
+    felszerelés: { tárgyak: [] },
     előtörténet: { származás_helye: '', szociális_érzék: '', külső: '', előtörténet: '' },
     jegyzetek: '',
     napló: [],
@@ -45,11 +44,10 @@ function makeCp(id: string, név: string, snapshot: Partial<Karakter>, dátum = 
 }
 
 describe('createSnapshot', () => {
-  it('excludes uid, id_leíró, session, checkpoints, mentés_dátum, schema_version', () => {
+  it('excludes uid, session, checkpoints, mentés_dátum, schema_version', () => {
     const k = makeKarakter();
     const snap = createSnapshot(k);
     expect(snap).not.toHaveProperty('uid');
-    expect(snap).not.toHaveProperty('id_leíró');
     expect(snap).not.toHaveProperty('session');
     expect(snap).not.toHaveProperty('checkpoints');
     expect(snap).not.toHaveProperty('mentés_dátum');
@@ -121,12 +119,11 @@ describe('restoreFromCheckpoint', () => {
     expect(restored.session).toEqual(DEFAULT_SESSION);
   });
 
-  it('preserves uid, id_leíró, schema_version, mentés_dátum', () => {
+  it('preserves uid, schema_version, mentés_dátum', () => {
     const cp = makeCp('cp1', 'v1', { név: 'X' });
     const k = makeKarakter({ checkpoints: [cp] });
     const restored = restoreFromCheckpoint(k, 'cp1', [cp]);
     expect(restored.uid).toBe('uid-123');
-    expect(restored.id_leíró).toBe('teszt-3tsz');
     expect(restored.schema_version).toBe(2);
     expect(restored.mentés_dátum).toBe('2026-01-01 12:00');
   });

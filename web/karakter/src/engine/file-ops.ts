@@ -1,6 +1,5 @@
 import type { Karakter, StoredKarakter, UndoEntry } from './types';
 import type { GameData } from './data-loader';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from './types';
 import { validateKarakter, validateKarakterData, sémaVerzióHiba } from './validate';
 import { sanitizeUndo } from '../hooks/useUndo';
 import { readSlots } from '../hooks/slot-utils';
@@ -9,11 +8,6 @@ import { MAX_NÉV, MAX_BECENÉV } from '../ui-constants';
 function generateUid(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
   return Date.now().toString(36) + Math.random().toString(36).slice(2);
-}
-
-function generateIdLeíró(név: string, tsz: number): string {
-  const slug = (név || 'új-karakter').toLowerCase().replace(/\s+/g, '-');
-  return `${slug}-${tsz}tsz`;
 }
 
 export function duplicateKarakter(karakter: Karakter): Karakter {
@@ -25,7 +19,7 @@ export function duplicateKarakter(karakter: Karakter): Karakter {
     slots.map(s => s.név),
     slots.map(s => s.becenév || ''),
   );
-  return { ...structuredClone(karakter), uid: newUid, név, becenév, id_leíró: generateIdLeíró(név, karakter.tsz) };
+  return { ...structuredClone(karakter), uid: newUid, név, becenév };
 }
 
 // Duplikált név+becenév pár közös, szinkronban tartott verziószámmal.
@@ -154,7 +148,7 @@ function parseSingleKarakter(obj: unknown, data: GameData): { karakter: Karakter
   const raw = obj as Karakter & { _undo?: unknown };
   const refErr = validateKarakterData(raw, data);
   if (refErr) return { error: `Referencia hiba: ${refErr}` };
-  const karakter = { ...raw, uid: raw.uid || generateUid(), id_leíró: raw.id_leíró || generateIdLeíró(raw.név, raw.tsz), jk: raw.jk ?? true, előtörténet: { ...DEFAULT_ELOTORTENET, ...raw.előtörténet }, session: { ...DEFAULT_SESSION, ...raw.session }, kiterjesztés_negálva: raw.kiterjesztés_negálva ?? [] } as Karakter;
+  const karakter: Karakter = { ...raw, uid: raw.uid || generateUid() };
   return { karakter, undo: sanitizeUndo(raw._undo) };
 }
 
@@ -204,4 +198,4 @@ export function loadKarakterFromFile(data: GameData): Promise<LoadFileResult> {
   });
 }
 
-export { generateUid, generateIdLeíró };
+export { generateUid };

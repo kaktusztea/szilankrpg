@@ -6,10 +6,9 @@
  * ad a Fizikai Tulajdonság-/Képzettségpróbákra (NEM a harckeretre - az a modell kivezetve,
  * l. engine_spec §15/§33.1). A pont-leképezések a `konstansok.felszerelés` data-ból jönnek.
  *
- * ponytail: a fegyver „számít-e" a `FegyverPeldany.felszerelésben` flagből; a pajzs/páncél
- * a `karakter.felszerelés.kizárt_auto`-ból. A pure fn session-független (nyugalmi terhelés).
+ * Hol van egy darab: a saját `hely` mezője (hiányzik = nálad); a páncélnál a viselve / nincs a `session.aktív_páncél`.
  */
-import type { Karakter } from './types';
+import type { Hely, Karakter } from './types';
 import type { GameData } from './data-loader';
 import { lookupFegyver } from './lookup';
 import { evalRule } from './reactive';
@@ -21,15 +20,12 @@ export interface FelszerelésSor {
   pont: number;
   /** Sor típusa: auto (fegyver/pajzs/páncél, read-only név) vagy kézi. */
   típus: 'fegyver' | 'pajzs' | 'páncél' | 'kézi';
-  /** Auto-sor azonosítója (fegyvernél index-alapú kulcs, pajzs/páncél fix). Kézinél undefined. */
-  autoId?: string;
-  /** Számít-e a terhelésbe (fegyver: felszerelésben; pajzs/páncél: nincs kizárva; páncél: fedés is).
-   * A "külső" (lásd lentebb) és a "nincs nálad" egyaránt false-ra állítja. */
+  /** Számít-e a terhelésbe: nálad van (`hely` nincs megadva); páncél: viselve + elég fedés is. */
   számít: boolean;
   /** A sor "külső tárolóban" (lovon/szekéren) jelzővel van-e ellátva. Tisztán megjelenítési
    * (🟤 helyett szöveg); terhelésbe nem számít - a `számít` már false ilyenkor. */
   külső: boolean;
-  /** A sor stabil kulcsa a felszerelés.külső halmazhoz (fegyver:<idx> / pajzs / páncél / kézi név). */
+  /** Fegyver-példány id / 'pajzs' / 'páncél' (l. `helyBeállítva`) / kézi tárgy neve. */
   kulcs: string;
 }
 
@@ -54,38 +50,27 @@ export function felszerelésMax(karakter: Karakter, data: GameData): number {
 export function felszerelésSorok(karakter: Karakter, data: GameData): FelszerelésSor[] {
   const fp = data.konstansok.felszerelés;
   const sorok: FelszerelésSor[] = [];
-  // A karakter localStorage-ból/URL-ből jön (trust boundary): a felszerelés almezők hiányozhatnak.
-  const kizártAuto = karakter.felszerelés?.kizárt_auto ?? [];
-  const kéziTárgyak = karakter.felszerelés?.tárgyak ?? [];
-  const külsőSet = new Set(karakter.felszerelés?.külső ?? []);
 
-  // Fegyverek (auto): a felszerelésben flag dönt
-  karakter.fegyverek.forEach((f, i) => {
+  for (const f of karakter.fegyverek) {
     const def = lookupFegyver(data.fegyverek, f.alap);
-    const kulcs = `fegyver:${i}`;
-    const külső = külsőSet.has(kulcs);
     sorok.push({
       név: f.név || def?.név || f.alap,
       pont: def?.felszerelés_pont ?? 0,
       típus: 'fegyver',
-      autoId: kulcs,
-      kulcs,
-      külső,
-      számít: f.felszerelésben !== false && !külső,
+      kulcs: f.id,
+      külső: f.hely === 'külső',
+      számít: !f.hely,
     });
-  });
+  }
 
-  // Pajzs (auto): a kizárt_auto dönt
   if (karakter.pajzs.méret) {
-    const külső = külsőSet.has('pajzs');
     sorok.push({
       név: `Pajzs (${karakter.pajzs.méret})`,
       pont: fp.pajzs_pont[karakter.pajzs.méret] ?? 0,
       típus: 'pajzs',
-      autoId: 'pajzs',
       kulcs: 'pajzs',
-      külső,
-      számít: !kizártAuto.includes('pajzs') && !külső,
+      külső: karakter.pajzs.hely === 'külső',
+      számít: !karakter.pajzs.hely,
     });
   }
 
@@ -97,29 +82,25 @@ export function felszerelésSorok(karakter: Karakter, data: GameData): Felszerel
     const fedésOk = evalRule(data.rules, 'páncél_lefedettség', {
       páncél_van: karakter.páncél.alap ? 1 : 0, páncél_végtagvédettség: karakter.páncél.végtagvédettség, páncél_sisak: karakter.páncél.sisak ? 1 : 0,
     }, data.konstansok) >= fp.páncél_lefedettség_min;
-    const külső = külsőSet.has('páncél');
+    const külső = karakter.páncél.hely === 'külső';
     sorok.push({
       név: `Páncél (${karakter.páncél.alap})`,
       pont: merev ? fp.páncél_pont.merev : fp.páncél_pont.hajlékony,
       típus: 'páncél',
-      autoId: 'páncél',
       kulcs: 'páncél',
       külső,
       számít: fedésOk && karakter.session?.aktív_páncél === true && !külső,
     });
   }
 
-  // Kézi tárgyak (a háromállapot a tárgy `hely` mezőjéből: nálad / nincs / külső)
-  for (const t of kéziTárgyak) {
-    const külső = t.hely === 'külső';
-    const nálad = t.hely == null;
+  for (const t of karakter.felszerelés.tárgyak) {
     sorok.push({
       név: t.név,
       pont: fp.méret_pont[t.méret] ?? 0,
       típus: 'kézi',
       kulcs: t.név,
-      külső,
-      számít: nálad,
+      külső: t.hely === 'külső',
+      számít: !t.hely,
     });
   }
 
@@ -155,6 +136,9 @@ export function fizikaiTulajdonság(tulajdonság: string, data: Pick<GameData, '
 export interface AkadályForrás {
   /** Megjelenítendő név (a felszerelés-sor neve). */
   név: string;
+  típus: 'páncél' | 'pajzs';
+  /** Külső tárolóban van. */
+  külső: boolean;
   /** Az általa kiváltott Akadály-állapot (1 vagy 2; 0 = nem vált ki). */
   állapot: number;
   /** A forrás "viselve" van-e (csak ekkor számít; a felszerelésSorok.számít alapján). */
@@ -189,19 +173,19 @@ export function akadályÁllapot(karakter: Karakter, data: GameData): AkadályÁ
     const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
     // Akadályt csak FÉM páncél vált ki (bőr/posztó nem).
     const állapot = !struktúra?.fém ? 0 : struktúra.merev ? ak.fém_páncél_merev : ak.fém_páncél_hajlékony;
-    források.push({ név: páncélSor.név, állapot, viselve: páncélSor.számít });
+    források.push({ név: páncélSor.név, típus: 'páncél', külső: páncélSor.külső, állapot, viselve: páncélSor.számít });
   }
 
   const pajzsSor = sorok.find(s => s.típus === 'pajzs');
   if (pajzsSor) {
     const állapot = { nagy: ak.pajzs_nagy, közepes: ak.pajzs_közepes, kis: ak.pajzs_kis }[karakter.pajzs.méret] ?? 0;
-    források.push({ név: pajzsSor.név, állapot, viselve: pajzsSor.számít });
+    források.push({ név: pajzsSor.név, típus: 'pajzs', külső: pajzsSor.külső, állapot, viselve: pajzsSor.számít });
   }
 
   // Az Akadály büntetései CSAK 1 nap viselet/utazás után hatnak (md/010_03_07) - a "úton" kapcsoló
   // aktiválja (alapból BE: hiányzó mező = igen, csak explicit false kapcsolja ki). Kikapcsolva a végső állapot 0 (nincs warning / státusz), de a `források` lista marad,
   // hogy a UI mutassa a potenciális forrásokat.
-  if (karakter.felszerelés?.úton === false) {
+  if (karakter.felszerelés.úton === false) {
     return { állapot: 0, források };
   }
 
@@ -218,32 +202,15 @@ export function felszerelésVagyAkadályJelző(karakter: Karakter, data: GameDat
   return túlterhelt || akadályÁllapot(karakter, data).állapot > 0;
 }
 
-// ─── Karakter-frissítők (Felszerelés + Akadály szekció közös, pure) ──────────────────────────────────────────
-
-/** A karakter felszerelés-objektuma a megadott mezők cseréjével (régi mentésnél a hiányzó mezők üres alapértékkel). */
-function felszerelésPatch(k: Karakter, patch: Partial<Karakter['felszerelés']>): Karakter {
-  return {
-    ...k,
-    felszerelés: {
-      tárgyak: k.felszerelés?.tárgyak ?? [], kizárt_auto: k.felszerelés?.kizárt_auto ?? [],
-      külső: k.felszerelés?.külső ?? [], úton: k.felszerelés?.úton, ...patch,
-    },
-  };
-}
-
-/** „Külső tárolóban" jelző be/ki egy AUTO-sorra (kulcs: fegyver:<idx> / pajzs / páncél). */
-export function külsőJelző(k: Karakter, kulcs: string, be: boolean): Karakter {
-  const j = k.felszerelés?.külső ?? [];
-  return felszerelésPatch(k, { külső: [...new Set(be ? [...j, kulcs] : j.filter(x => x !== kulcs))] });
-}
-
 /**
- * Páncél / pajzs „nálad ↔ nincs" (a külső jelzőt is törli). A páncél egyetlen igazságforrása a `session.aktív_páncél`
- * (Harc fül „Páncél viselve"), a pajzsé a `felszerelés.kizárt_auto` (nincs session-toggle-je).
+ * Egy AUTO sor (`FelszerelésSor.kulcs`: fegyver-id / 'pajzs' / 'páncél') áthelyezése; `hely` nélkül = nálad / viselve.
+ * A páncél viselve ↔ nincs állapota a `session.aktív_páncél` (Harc fül „Páncél viselve"), nincs külön `hely: 'nincs'`.
  */
-export function páncélPajzsNincs(k: Karakter, kulcs: 'páncél' | 'pajzs', nincs: boolean): Karakter {
-  const kk = külsőJelző(k, kulcs, false);
-  if (kulcs === 'páncél') return { ...kk, session: { ...kk.session, aktív_páncél: !nincs } };
-  const j = kk.felszerelés?.kizárt_auto ?? [];
-  return felszerelésPatch(kk, { kizárt_auto: [...new Set(nincs ? [...j, 'pajzs' as const] : j.filter(x => x !== 'pajzs'))] });
+export function helyBeállítva(k: Karakter, kulcs: string, hely?: Hely): Karakter {
+  if (kulcs === 'pajzs') return { ...k, pajzs: { ...k.pajzs, hely } };
+  if (kulcs === 'páncél') {
+    const nincs = hely === 'nincs';
+    return { ...k, páncél: { ...k.páncél, hely: nincs ? undefined : hely }, session: { ...k.session, aktív_páncél: !nincs } };
+  }
+  return { ...k, fegyverek: k.fegyverek.map(f => (f.id === kulcs ? { ...f, hely } : f)) };
 }

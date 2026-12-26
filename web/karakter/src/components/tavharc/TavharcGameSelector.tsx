@@ -11,7 +11,6 @@ import { MAX_FORTÉLY_FOK } from '../../ui-constants';
 
 interface Props {
   összesFegyver: VirtuálisFegyver[];
-  tfIdx: number;
   setSession: SetSession;
   mfFok: number;
   idea: number;
@@ -21,12 +20,12 @@ interface Props {
   session: Session;
 }
 
-export function TavharcGameSelector({ összesFegyver, tfIdx, setSession, mfFok, idea, isMágikus, karakter, data, session }: Props) {
+export function TavharcGameSelector({ összesFegyver, setSession, mfFok, idea, isMágikus, karakter, data, session }: Props) {
   const [showPicker, setShowPicker] = useState(false);
 
   if (összesFegyver.length === 0) return null;
 
-  const aktív = összesFegyver[tfIdx];
+  const aktív = összesFegyver.find(f => f.id === session.aktív_távfegyver);
   const aktívNév = aktív ? `${aktív.locked ? '🔆 ' : ''}${aktív.alap}` : '-';
 
   return (
@@ -49,9 +48,9 @@ export function TavharcGameSelector({ összesFegyver, tfIdx, setSession, mfFok, 
                 : null;
               return (
                 <button
-                  key={i}
-                  className={`th-fegyver-picker-item${i === tfIdx ? ' th-fegyver-picker-active' : ''}`}
-                  onClick={() => { setSession(s => ({ ...s, aktív_távfegyver_index: i })); setShowPicker(false); }}
+                  key={tf.id}
+                  className={`th-fegyver-picker-item${tf === aktív ? ' th-fegyver-picker-active' : ''}`}
+                  onClick={() => { setSession(s => ({ ...s, aktív_távfegyver: tf.id })); setShowPicker(false); }}
                 >
                   <span className="th-fegyver-picker-nev">
                     {tf.locked ? '🔆 ' : ''}{tf.alap}

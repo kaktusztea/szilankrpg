@@ -55,20 +55,20 @@ describe('Hajítás alkalmatlan fegyverrel fortély nélkül (md/074)', () => {
     expect(getAlkalmatlanInfo(k(), data).nevek).toEqual(['Kard, lovag', 'Közepes Pajzs']);
     expect(getAlkalmatlanInfo(k(fortély('Buzogány', 1)), data).nevek).toEqual(['Buzogány', 'Kard, lovag', 'Közepes Pajzs']);
   });
-  // test_karakter2: 1 távfegyver (index 0), alkalmatlan: 1 Kard, 2 Pajzs, Alkalmi tárgy 3.
-  const céSzint = (kar: Karakter, idx: number) => {
-    const session = { ...kar.session, aktív_helyzetek: [], aktív_taktikák: [], aktív_státuszok: [], aktív_távfegyver_index: idx };
+  const KARD = 'alkalmatlan:Kard, lovag';
+  const céSzint = (kar: Karakter, id: string) => {
+    const session = { ...kar.session, aktív_helyzetek: [], aktív_taktikák: [], aktív_státuszok: [], aktív_távfegyver: id };
     return netElőnySzint(collectCéDobásInfo(távharcSession(kar, session, data), kar, data).céHatások);
   };
   it('a helyzet magától hat: fortély nélkül Hátrány-2, 1. fokú fortéllyal -1, 2. fokkal 0; Alkalmi tárgy -1; saját távfegyver 0', () => {
-    expect(céSzint(k(), 1)).toBe(-2);
-    expect(céSzint(k(fortély('Kard, lovag', 1)), 1)).toBe(-1);
-    expect(céSzint(k(fortély('Kard, lovag', 2)), 1)).toBe(0);
-    expect(céSzint(k(), 3)).toBe(-1);
-    expect(céSzint(k(), 0)).toBe(0);
+    expect(céSzint(k(), KARD)).toBe(-2);
+    expect(céSzint(k(fortély('Kard, lovag', 1)), KARD)).toBe(-1);
+    expect(céSzint(k(fortély('Kard, lovag', 2)), KARD)).toBe(0);
+    expect(céSzint(k(), 'alkalmi_tárgy')).toBe(-1);
+    expect(céSzint(k(), 'rövid_íj_1')).toBe(0);
   });
   it('a kézzel bekapcsolt másik hajítás-helyzet kiesik, nincs duplázás', () => {
-    const session = { ...alapK.session, aktív_helyzetek: ['Hajítás nem dobásra készített tárgyakkal'], aktív_távfegyver_index: 1 };
+    const session = { ...alapK.session, aktív_helyzetek: ['Hajítás nem dobásra készített tárgyakkal'], aktív_távfegyver: KARD };
     expect(távharcSession(k(), session, data).aktív_helyzetek).toEqual(['Hajítás alkalmatlan fegyverrel']);
     const már = { ...session, aktív_helyzetek: ['Hajítás alkalmatlan fegyverrel'] };
     expect(távharcSession(k(), már, data)).toBe(már);

@@ -2,10 +2,9 @@ import { useState, useEffect } from 'react';
 import { loadGameData } from '../engine/data-loader';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from '../engine/types';
 import { validateKarakter, isValidKarakter, validateKarakterData, sémaVerzióHiba } from '../engine/validate';
-import { generateUid, generateIdLeíró } from '../engine/file-ops';
-import { writeSlots, removeSlotData } from './slot-utils';
+import { generateUid } from '../engine/file-ops';
+import { removeSlotData } from './slot-utils';
 
 /**
  * Loads GameData, validates emptyKarakter, migrates legacy localStorage,
@@ -34,27 +33,6 @@ export function useGameDataLoader() {
         return;
       }
 
-      // Migráció: régi single-key → multi-slot
-      const saved = localStorage.getItem('szilank_karakter');
-      if (saved && !localStorage.getItem('szilank_slots')) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (isValidKarakter(parsed)) {
-            // `id`: legacy (v1) mező - a régi mentések uid helyett ezt tartalmazták
-            const uid = parsed.uid || (parsed as Karakter & { id?: string }).id || generateUid();
-            const migrated = { ...parsed, uid, id_leíró: parsed.id_leíró || generateIdLeíró(parsed.név, parsed.tsz), jk: parsed.jk ?? true, előtörténet: { ...DEFAULT_ELOTORTENET, ...parsed.előtörténet }, session: { ...DEFAULT_SESSION, ...parsed.session }, checkpoints: parsed.checkpoints || [], kiterjesztés_negálva: parsed.kiterjesztés_negálva ?? [] };
-            localStorage.setItem(`szilank_char_${uid}`, JSON.stringify(migrated));
-            writeSlots([{ uid, id_leíró: migrated.id_leíró, név: migrated.név, becenév: migrated.becenév, tsz: migrated.tsz, mentés_dátum: new Date().toISOString(), jk: migrated.jk }]);
-            localStorage.setItem('szilank_active', uid);
-            localStorage.removeItem('szilank_karakter');
-            localStorage.removeItem('szilank_undo');
-            setInitialKarakter(migrated);
-            setInitialDirty(true);
-            return;
-          }
-        } catch { /* fall through */ }
-      }
-
       // Multi-slot betöltés
       const activeUid = localStorage.getItem('szilank_active');
       if (activeUid) {
@@ -68,12 +46,12 @@ export function useGameDataLoader() {
               // az üzenet overlay-ben, az app üres karakterrel indul.
               removeSlotData(activeUid);
               setInitialWarning(vHiba);
-              setInitialKarakter({ ...d.emptyKarakter, uid: generateUid(), id_leíró: generateIdLeíró('', d.emptyKarakter.tsz) });
+              setInitialKarakter({ ...d.emptyKarakter, uid: generateUid() });
               return;
             }
             const v = validateKarakter(parsed);
             if (v.valid) {
-              setInitialKarakter({ ...parsed, uid: parsed.uid || activeUid, id_leíró: parsed.id_leíró || generateIdLeíró(parsed.név, parsed.tsz), jk: parsed.jk ?? true, előtörténet: { ...DEFAULT_ELOTORTENET, ...parsed.előtörténet }, session: { ...DEFAULT_SESSION, ...parsed.session }, checkpoints: parsed.checkpoints || [] });
+              setInitialKarakter({ ...parsed, uid: parsed.uid || activeUid });
               setInitialDirty(true);
               return;
             } else {
@@ -85,7 +63,7 @@ export function useGameDataLoader() {
       }
 
       // Default: üres karakter
-      setInitialKarakter({ ...d.emptyKarakter, uid: generateUid(), id_leíró: generateIdLeíró("", d.emptyKarakter.tsz) });
+      setInitialKarakter({ ...d.emptyKarakter, uid: generateUid() });
     }).catch(e => setError(`Betöltési hiba: ${String(e)}`));
   }, []);
 

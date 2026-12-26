@@ -1,3 +1,4 @@
+import { fegyverFelvéve } from '../../engine/fegyver-id';
 import { useState } from 'react';
 import type { FortelySummary } from '../../engine/data-loader';
 import type { GameData } from '../../engine/data-loader';
@@ -96,7 +97,7 @@ export function useFortelyActions({ data, setFortélyok, karakter, setKarakter }
     setKarakter(prev => {
       if (!prev) return prev;
       if (prev.fegyverek.some(f => f.alap.toLowerCase() === fegyverNév.toLowerCase())) return prev;
-      return { ...prev, fegyverek: [...prev.fegyverek, { alap: fegyverNév, név: '', anyag: defaultAnyag, idea: 0, felszerelésben: true }] };
+      return fegyverFelvéve(prev, { alap: fegyverNév, név: '', anyag: defaultAnyag, idea: 0 });
     });
   }
 

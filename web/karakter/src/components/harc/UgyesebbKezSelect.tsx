@@ -1,29 +1,26 @@
+import { balFegyver, jobbFegyver } from '../../engine/fegyver-id';
 import type { HarcBaseProps } from './types';
-import { csakEgyfegyveres, getFegyverhossz } from '../../engine/harc/fegyver-helpers';
+import { csakEgyfegyveres, getFegyverhossz, type FegyverOpció } from '../../engine/harc/fegyver-helpers';
 import { EGYFEGYVERES } from '../../engine/taktika/helyzet-helpers';
 import { FegyverSelectField } from './FegyverSelectField';
 
-type Props = HarcBaseProps & { fegyverOpciók: { név: string; idx: number }[] };
+type Props = HarcBaseProps & { fegyverOpciók: FegyverOpció[] };
 
 export function UgyesebbKezSelect({ data, karakter, session, setSession, pushUndo, fegyverOpciók }: Props) {
   return (
     <FegyverSelectField
       label="Ügyesebb kéz"
-      selectedIdx={session.aktív_fegyver_index}
+      selectedId={session.aktív_fegyver}
       options={fegyverOpciók}
-      onChange={idx => {
-        pushUndo(`Fegyver: ${fegyverOpciók.find(f => f.idx === idx)?.név ?? 'Puszta kéz'}`, [{ field: 'session', prev: session }]);
+      onChange={id => {
+        pushUndo(`Fegyver: ${fegyverOpciók.find(f => f.id === id)?.név ?? 'Puszta kéz'}`, [{ field: 'session', prev: session }]);
         setSession(s => {
-          if (csakEgyfegyveres(data, karakter, idx)) return { ...s, ...EGYFEGYVERES, aktív_fegyver_index: idx };
-          let balIdx = s.aktív_fegyver_bal_index;
-          if (balIdx >= 0) {
-            const jobbFh = getFegyverhossz(data, karakter.fegyverek[idx]?.alap ?? '');
-            const balFh = getFegyverhossz(data, karakter.fegyverek[balIdx]?.alap ?? '');
-            if (balFh > jobbFh) {
-              balIdx = -1;
-            }
-          }
-          return { ...s, aktív_fegyver_index: idx, aktív_fegyver_bal_index: balIdx, kétkezes_harc: idx >= 0 && balIdx >= 0 && s.kétkezes_harc };
+          if (csakEgyfegyveres(data, karakter, id)) return { ...s, ...EGYFEGYVERES, aktív_fegyver: id };
+          const új = { ...s, aktív_fegyver: id };
+          const jobb = jobbFegyver(karakter, új), bal = balFegyver(karakter, új);
+          // A longer weapon cannot stay in the weaker hand.
+          const balMarad = !!bal && getFegyverhossz(data, bal.alap) <= getFegyverhossz(data, jobb?.alap ?? '');
+          return { ...új, aktív_fegyver_bal: balMarad ? s.aktív_fegyver_bal : '' };
         });
       }}
     />

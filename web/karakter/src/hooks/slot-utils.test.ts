@@ -5,7 +5,7 @@ import type { Karakter } from '../engine/types';
 import { installLocalStorage } from '../__tests__/localstorage-stub';
 
 const kar = (uid: string, név: string, jk = true) =>
-  ({ uid, id_leíró: `${név}-3sz`, név, becenév: '', tsz: 3, jk }) as Karakter;
+  ({ uid, név, becenév: '', tsz: 3, jk }) as Karakter;
 
 describe('upsertSlotEntry', () => {
   beforeEach(() => installLocalStorage());

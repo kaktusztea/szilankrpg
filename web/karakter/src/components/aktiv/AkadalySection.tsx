@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import type { Karakter } from '../../engine/types';
+import type { Hely, Karakter } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { OverlayPortal } from '../common/OverlayPortal';
 import { Ikon } from '../common/Ikon';
-import { akadályÁllapot, type AkadályForrás, külsőJelző, páncélPajzsNincs } from '../../engine/felszereles';
+import { akadályÁllapot, type AkadályForrás, helyBeállítva } from '../../engine/felszereles';
 
 interface Props {
   karakter: Karakter;
@@ -21,11 +21,6 @@ const VISELVE_LABEL = 'viselve';
 const KÜLSŐ_LABEL = 'külső tárolóban';
 const NINCS_LABEL = 'nincs nálad';
 
-/** Egy akadály-forrás sor melyik tároló-kulccsal írható (páncél / pajzs). */
-function forrásKulcs(forrás: AkadályForrás): 'páncél' | 'pajzs' {
-  return forrás.név.startsWith('Pajzs') ? 'pajzs' : 'páncél';
-}
-
 /**
  * Akadály accordion (✏️ overlay, a Felszerelés accordion alatt).
  *
@@ -34,8 +29,7 @@ function forrásKulcs(forrás: AkadályForrás): 'páncél' | 'pajzs' {
  * A header pöttyökkel jelzi az állapotot (üres/teli), mint a Felszerelés accordion.
  *
  * A páncél/pajzs "viselve / külső tárolóban / nincs nálad" háromállapota UGYANAZT a tárolót
- * írja, mint a Felszerelés accordion AUTO-sorai (session.aktív_páncél + felszerelés.külső /
- * kizárt_auto) - egy igazságforrás, csak egy második belépési pont.
+ * írja, mint a Felszerelés accordion AUTO-sorai (`helyBeállítva`) - egy igazságforrás, csak egy második belépési pont.
  */
 export function AkadalySection({ karakter, setKarakter, data }: Props) {
   const [open, setOpen] = useState(false);
@@ -46,43 +40,21 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
   const MAX = Math.max(...Object.values(data.konstansok.akadály_állapot));
 
   // Default: igen (missing field = on); only an explicit false turns it off.
-  const úton = karakter.felszerelés?.úton !== false;
+  const úton = karakter.felszerelés.úton !== false;
 
   /** "Úton vagy" kapcsoló: az Akadály büntetései csak ekkor hatnak (md/010_03_07). */
   function setÚton(be: boolean) {
-    setKarakter(prev => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        felszerelés: {
-          tárgyak: prev.felszerelés?.tárgyak ?? [],
-          kizárt_auto: prev.felszerelés?.kizárt_auto ?? [],
-          külső: prev.felszerelés?.külső ?? [],
-          úton: be,
-        },
-      };
-    });
+    setKarakter(prev => prev ? { ...prev, felszerelés: { ...prev.felszerelés, úton: be } } : prev);
   }
 
-  const setKülső = (kulcs: string, be: boolean) => setKarakter(prev => (prev ? külsőJelző(prev, kulcs, be) : prev));
-  const setNincs = (kulcs: 'páncél' | 'pajzs', nincs: boolean) => setKarakter(prev => (prev ? páncélPajzsNincs(prev, kulcs, nincs) : prev));
-
-  /** A forrás "viselve" háromállapot-választása. */
-  function válaszd(forrás: AkadályForrás, cél: 'viselve' | 'külső' | 'nincs') {
-    const kulcs = forrásKulcs(forrás);
-    if (cél === 'viselve') { setNincs(kulcs, false); setKülső(kulcs, false); }
-    else if (cél === 'nincs') { setNincs(kulcs, true); }
-    else { setNincs(kulcs, false); setKülső(kulcs, true); }
+  /** A forrás áthelyezése; `hely` nélkül = viselve. */
+  function válaszd(forrás: AkadályForrás, hely?: Hely) {
+    setKarakter(prev => (prev ? helyBeállítva(prev, forrás.típus, hely) : prev));
     setPicker(null);
   }
 
   function chipLabel(forrás: AkadályForrás): string {
-    if (!forrás.viselve) {
-      // A "külső" és a "nincs" megkülönböztetéséhez a tárolót nézzük.
-      const kulcs = forrásKulcs(forrás);
-      const külső = (karakter.felszerelés?.külső ?? []).includes(kulcs);
-      return külső ? KÜLSŐ_LABEL : NINCS_LABEL;
-    }
+    if (!forrás.viselve) return forrás.külső ? KÜLSŐ_LABEL : NINCS_LABEL;
     return VISELVE_LABEL;
   }
 
@@ -136,7 +108,7 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
       {picker && (
         <OverlayPortal dismissible onClose={() => setPicker(null)}>
           <div className="kep-prompt-box felsz-picker">
-            <button className="felsz-picker-opt" onClick={() => válaszd(picker, 'viselve')}>{VISELVE_LABEL}</button>
+            <button className="felsz-picker-opt" onClick={() => válaszd(picker)}>{VISELVE_LABEL}</button>
             <button className="felsz-picker-opt" onClick={() => válaszd(picker, 'külső')}>{KÜLSŐ_LABEL}</button>
             <button className="felsz-picker-opt" onClick={() => válaszd(picker, 'nincs')}>{NINCS_LABEL}</button>
           </div>

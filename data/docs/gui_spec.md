@@ -397,10 +397,10 @@ A Fegyverfogás (Egyfegyveres / Fegyver+pajzs / Fegyver+hárító / Kétkezes ha
 - **Kiváltja**: a "2 kezes harc" és "Pajzs kézben" toggle gombok eltűnnek (beleolvadnak a Fegyverfogás választóba)
 
 **Session hatás:**
-- Egyfegyveres → `kétkezes_harc: false`, `aktív_pajzs: false`, Gyengébb kéz dropdown eltűnik
-- Fegyver + pajzs → `aktív_pajzs: true`, `kétkezes_harc: false`, Gyengébb kéz: disabled "Pajzs"
-- Fegyver + hárító → `aktív_pajzs: false`, `kétkezes_harc: false`, Gyengébb kéz: hárítófegyver választó (auto-select ha 1 db)
-- Kétkezes harc → `kétkezes_harc: true`, `aktív_pajzs: false`, Gyengébb kéz: fegyver választó (nem hosszabb a jobb kéz fegyverénél; a hossz-limit (≤ 3 / össz ≤ 6) túllépése csak figyelmeztető sávot ad, a fegyverek TÉ / VÉ értéke 0, hárítók+pajzs+puszta kéz kiszűrve)
+- Egyfegyveres → Gyengébb kéz dropdown eltűnik
+- Fegyver + pajzs → Gyengébb kéz: disabled "Pajzs"
+- Fegyver + hárító → Gyengébb kéz: hárítófegyver választó (auto-select ha 1 db)
+- Kétkezes harc → Gyengébb kéz: fegyver választó (nem hosszabb a jobb kéz fegyverénél; a hossz-limit (≤ 3 / össz ≤ 6) túllépése csak figyelmeztető sávot ad, a fegyverek TÉ / VÉ értéke 0, hárítók+pajzs+puszta kéz kiszűrve)
 
 **Inkompatibilitás (inaktív + szürke a popup-ban, nem elrejtve):**
 - Puszta kéz jobb kézben → Fegyverfogás választó disabled + szürke, fix "Egyfegyveres"
@@ -929,7 +929,7 @@ HM vásárlás, fegyver és páncél konfiguráció. Szerkesztő módban teljes 
   - MF fok: kerek gombok 0-3. Piros szöveg ha a Mesterfegyver követelménye nem teljesül. Hiba esetén alatta kis betűs piros sor: `⚠ Harcmodor - Kardvívás ≥ X` (a fegyverhez tartozó konkrét harcmodor).
   - Idea: `IdeaSkala` popup (lásd lent az „Idea választó" pontot), előnézet: TÉ / VÉ / SP (változás a gyári Ideához képest) + Ár
   - Anyag: 1 oszlopos popup (acél, bronz, abbitacél, mithrill, lunír)
-  - Felszerelésben: igen/nem toggle (kattintásra negál, `FegyverPeldany.felszerelésben`). „nem" → a fegyver kikerül a Felszerelés keretből (§15) ÉS a Harc fül fegyverválasztóiban kiszürkül („… (nincs nálad)"); ha épp aktív, a Harc fül Puszta kézre esik vissza (`useFegyverInvalidation`). Jelzés: a kártya csomag-ikonja (lásd fent).
+  - Felszerelésben: igen/nem toggle (kattintásra negál, `FegyverPeldany.hely: 'nincs'`). „nem" → a fegyver kikerül a Felszerelés keretből (§15) ÉS a Harc fül fegyverválasztóiban kiszürkül („… (nincs nálad)"); ha épp aktív, a Harc fül Puszta kézre esik vissza (`useFegyverInvalidation`). Jelzés: a kártya csomag-ikonja (lásd fent).
 - \+ Új fegyver dropdown: kategóriánként csoportosítva (MK 2K variáns kiszűrve)
 
 ### Pajzs
@@ -1060,7 +1060,7 @@ Egyetlen görgethető nézetben, felülről lefelé. A szekciók összecsukható
 - `<details>` (`.naplo-cp-section`), komponens: `FelszerelesSection.tsx`. Pure: `engine/felszereles.ts` (§15/§33.1).
 - Summary: `Felszerelés  Max: X / Aktuális: Y` (X = `2 + Erő`, Y = terhelés). Túlterhelt (`Y > X`) esetén `.felsz-tul` (sárga) + figyelmeztető sor (Hátrány-N a Fizikai próbákra; nemHarcol esetén „nem tud harcolni").
 - Táblázat (`.felsz-table`): **Név** | **Méret** oszlopok.
-  - AUTO sorok: a felvett fegyverek + pajzs + páncél (read-only név). A méret-chip picker 2 opciós: `nincs` ↔ a tárgy FIX értéke. „nincs" → fegyvernél `FegyverPeldany.felszerelésben=false`, pajzs/páncélnál `felszerelés.kizárt_auto`. A nem-számító sor halvány (`.felsz-row-off`).
+  - AUTO sorok: a felvett fegyverek + pajzs + páncél (read-only név). A méret-chip picker 3 opciós: a tárgy FIX értéke (nálad) / „nincs nálad" / „külső tárolóban"; a fegyver / pajzs / páncél saját `hely` mezőjét írja (`helyBeállítva`; páncélnál a nálad ↔ nincs a „Páncél viselve"). A nem-számító sor halvány (`.felsz-row-off`).
   - Kézi sorok: szabad `név` input + méret-chip picker 4 opciós (`nincs`=törlés, `kicsi/közepes/nagy`). Tárolás: `felszerelés.tárgyak[]`.
   - Mindig 1 üres sor alul; a `név`-be írva új tárgy jön létre (default közepes) → új üres sor nyílik.
 - Pont: kicsi:0, közepes:1, nagy:2; fegyver: a `fegyverek_v2.json` kész `felszerelés_pont`-ja (a generátor számolja: `max(hossz_pont, súly_pont)`); páncél csak ≥ `páncél_lefedettség_min` lefedettségnél. Konstans: `konstansok.yaml` `felszerelés`.
@@ -1316,9 +1316,9 @@ Minden adat `fetchJson`-nel:
 - **`useTaktikaInvalidation`** hook: Taktika fok invalidáció fortély törléskor
 - **`useVersionHint`** hook: Verzió double-tap hint kezelés
 - **`useHoldRepeat`** hook: Hold-to-repeat gomb viselkedés (gyorsulás)
-- `karakter: Karakter | null` - egyetlen unified state objektum (schema v2)
-- Top-level: `schema_version`, `uid`, `id_leíró`, `név`, `becenév`, `játékos`, `jk`, `mentés_dátum`, `tsz`, `kor`, `anyanyelv`, `vallás`, `leírás`, `előtörténet`, `tulajdonságok`, `HM_TÉ`, `HM_VÉ`, `CM`, `képzettségek`, `fortélyok`, `hátterek`, `fegyverek`, `távfegyverek`, `páncél`, `pajzs`, `felszerelés`, `jegyzetek`, `napló`, `checkpoints`, `session`
-- `session`: `szilánk`, `vé_csökkenés`, `vé_history`, `manőver_pont_használt`, `sebzések`, `aktív_fegyver_index`, `aktív_fegyver_bal_index`, `kétkezes_harc`, `aktív_pajzs`, `aktív_páncél`, `aktív_taktikák`, `aktív_helyzetek`, `aktív_manőver`, `aktív_státuszok`, `narratív_módosítók`, `harci_akrobatika`, `fegyverfogás`, `aktív_távfegyver_index`
+- `karakter: Karakter | null` - egyetlen unified state objektum (schema v4)
+- Top-level: `schema_version`, `uid`, `név`, `becenév`, `játékos`, `jk`, `mentés_dátum`, `tsz`, `kor`, `anyanyelv`, `vallás`, `leírás`, `előtörténet`, `tulajdonságok`, `HM_TÉ`, `HM_VÉ`, `CM`, `képzettségek`, `fortélyok`, `hátterek`, `fegyverek`, `távfegyverek`, `páncél`, `pajzs`, `felszerelés`, `jegyzetek`, `napló`, `checkpoints`, `kiterjesztés_negálva`, `session`
+- `session`: `szilánk`, `vé_csökkenés`, `vé_history`, `manőver_pont_használt`, `sebzések`, `aktív_fegyver`, `aktív_fegyver_bal`, `aktív_páncél`, `aktív_taktikák`, `aktív_helyzetek`, `aktív_manőver`, `aktív_státuszok`, `auto_státuszok`, `narratív_módosítók`, `harci_akrobatika`, `fegyverfogás`, `aktív_távfegyver`, `ké_dobások`, `té_dobások`
 - `mentés_dátum`: mentéskor automatikusan kitöltve (YYYY-MM-DD HH:MM), betöltéskor read-only
 - Inicializálás: `data.emptyKarakter` betöltéskor (validated)
 - Mentés/betöltés: teljes `karakter` objektum JSON-ként (session-nel együtt)

@@ -1,12 +1,11 @@
 import { useCallback } from 'react';
 import type { Karakter, StoredKarakter, UndoEntry } from '../engine/types';
-import { DEFAULT_SESSION, DEFAULT_ELOTORTENET } from '../engine/types';
 import type { GameData } from '../engine/data-loader';
-import { generateUid, generateIdLeíró, duplicateKarakter as dupKarakter, generateSaveFile, loadKarakterFromFile, downloadFile, shareFile } from '../engine/file-ops';
+import { generateUid, duplicateKarakter as dupKarakter, generateSaveFile, loadKarakterFromFile, downloadFile, shareFile } from '../engine/file-ops';
 import { encodeKarakterUrl } from '../engine/url-share';
 import type { OverlayState } from '../components/AppOverlays';
 import { sanitizeUndo } from './useUndo';
-import { isSlotFull, isUidTaken, readSlots, writeSlots, upsertSlotEntry } from './slot-utils';
+import { isSlotFull, isUidTaken, readSlots, writeSlots, upsertSlotEntry, loadSlotKarakter } from './slot-utils';
 import { njkLimitBlocked } from './njk-slots';
 import { removeKmJelölés } from './km-jelolesek';
 
@@ -44,7 +43,6 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
       // "Új példány" (overwriteUid === false): ütköző uid-nál friss uid kell,
       // különben a meglévő karaktert írnánk felül a "másolat" helyett.
       uid: overwriteUid || (k.uid && !isUidTaken(k.uid) ? k.uid : generateUid()),
-      id_leíró: generateIdLeíró(k.név, k.tsz),
     };
     // Felülírásnál a karakter azonnal a helyére kerül; a slot entry mindkét
     // úton azonnal frissül, hogy a Karakterek hub ne az autosave-re várjon.
@@ -108,11 +106,12 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
     const sl = readSlots().filter(x => x.uid !== uid);
     writeSlots(sl);
     if (karakter?.uid === uid) {
-      if (sl.length > 0) {
-        const next = localStorage.getItem(`szilank_char_${sl[0].uid}`);
-        if (next) { const p = JSON.parse(next) as StoredKarakter; setKarakter({ ...p, előtörténet: { ...DEFAULT_ELOTORTENET, ...p.előtörténet }, session: { ...DEFAULT_SESSION, ...p.session } }); setUndoStack(sanitizeUndo(p._undo)); }
+      const next = sl.length > 0 ? loadSlotKarakter(sl[0].uid) : null;
+      if (next && 'karakter' in next) {
+        setKarakter(next.karakter);
+        setUndoStack(next.undo);
       } else if (data) {
-        setKarakter({ ...data.emptyKarakter, uid: generateUid(), id_leíró: generateIdLeíró('', data.emptyKarakter.tsz) });
+        setKarakter({ ...data.emptyKarakter, uid: generateUid() });
         setUndoStack([]);
         setIsDirty(false);
       }

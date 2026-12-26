@@ -17,8 +17,7 @@
         "session.narratív_módosítók": [],
         "session.vé_csökkenés": 0,
         "session.fegyverfogás": "egyfegyveres",
-        "session.kétkezes_harc": false,
-        "session.aktív_fegyver_bal_index": -1,
+        "session.aktív_fegyver_bal": "",
         "tulajdonságok.erő": 5,
         "tulajdonságok.gyorsaság": 1,
         "fegyverek.0.alap": "Buzogány, kétkezes"
@@ -37,8 +36,7 @@
         "session.narratív_módosítók": [],
         "session.vé_csökkenés": 0,
         "session.fegyverfogás": "egyfegyveres",
-        "session.kétkezes_harc": false,
-        "session.aktív_fegyver_bal_index": -1,
+        "session.aktív_fegyver_bal": "",
         "tulajdonságok.erő": 1,
         "tulajdonságok.gyorsaság": 5,
         "fegyverek.0.alap": "Kard, rövid"

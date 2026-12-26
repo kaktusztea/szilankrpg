@@ -1,31 +1,31 @@
+import { jobbFegyver } from '../../engine/fegyver-id';
 import { useEffect } from 'react';
 import type { HarcBaseProps } from './types';
-import type { Karakter } from '../../engine/types';
+import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { buildPajzsFegyverNév } from '../../engine/utils';
-import { getFegyverhossz, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
+import { getFegyverhossz, isHárító, isPusztaKéz, type FegyverOpció } from '../../engine/harc/fegyver-helpers';
+import { EGYFEGYVERES } from '../../engine/taktika/helyzet-helpers';
 import { FegyverSelectField } from './FegyverSelectField';
 import { lookupFegyver } from '../../engine/lookup';
 
 function getKétkezesBalOpciók(
-  fegyverOpciók: { név: string; idx: number }[],
+  fegyverOpciók: FegyverOpció[],
   karakter: Karakter,
   data: GameData,
-  jobbIdx: number,
-): { név: string; idx: number }[] {
-  const jobbFh = jobbIdx >= 0 ? getFegyverhossz(data, karakter.fegyverek[jobbIdx]?.alap ?? '') : 0;
+  session: Session,
+): FegyverOpció[] {
+  const jobb = jobbFegyver(karakter, session);
   return fegyverOpciók.filter(f => {
-    if (f.idx < 0) return false;
-    const alap = karakter.fegyverek[f.idx]?.alap ?? '';
-    if (isPusztaKéz(alap)) return false;
+    const alap = karakter.fegyverek.find(x => x.id === f.id)?.alap;
+    if (!alap || isPusztaKéz(alap)) return false;
     const fDef = lookupFegyver(data.fegyverek, alap);
     if (isHárító(fDef)) return false;
-    if (jobbIdx < 0) return true;
-    return (fDef?.fegyverhossz ?? 0) <= jobbFh;
+    return !jobb || (fDef?.fegyverhossz ?? 0) <= getFegyverhossz(data, jobb.alap);
   });
 }
 
-type Props = Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 'setSession'> & { fegyverOpciók: { név: string; idx: number }[] };
+type Props = Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 'setSession'> & { fegyverOpciók: FegyverOpció[] };
 
 export function GyengebbKezSelect({ data, karakter, session, setSession, fegyverOpciók }: Props) {
   if (session.fegyverfogás === 'fegyver_pajzs') {
@@ -46,56 +46,52 @@ export function GyengebbKezSelect({ data, karakter, session, setSession, fegyver
 }
 
 function HáritóSelect({ data, karakter, session, setSession }: Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 'setSession'>) {
-  const háritók = karakter.fegyverek
-    .map((fp, i) => ({ i, fp }))
-    .filter(({ fp }) => isHárító(lookupFegyver(data.fegyverek, fp.alap)));
+  const háritók = karakter.fegyverek.filter(fp => isHárító(lookupFegyver(data.fegyverek, fp.alap)));
 
-  const validIdx = háritók.find(h => h.i === session.aktív_fegyver_bal_index) ? session.aktív_fegyver_bal_index : (háritók[0]?.i ?? -1);
+  const validId = (háritók.find(h => h.id === session.aktív_fegyver_bal) ?? háritók[0])?.id ?? '';
 
   useEffect(() => {
-    if (validIdx !== session.aktív_fegyver_bal_index) {
-      setSession(s => ({ ...s, aktív_fegyver_bal_index: validIdx }));
+    if (validId !== session.aktív_fegyver_bal) {
+      setSession(s => ({ ...s, aktív_fegyver_bal: validId }));
     }
-  }, [validIdx, session.aktív_fegyver_bal_index, setSession]);
+  }, [validId, session.aktív_fegyver_bal, setSession]);
 
   if (háritók.length > 1) {
     return (
-      <FegyverSelectField label="Gyengébb kéz" selectedIdx={validIdx}
-        options={háritók.map(h => ({ név: h.fp.alap, idx: h.i }))}
-        onChange={idx => setSession(s => ({ ...s, aktív_fegyver_bal_index: idx }))} />
+      <FegyverSelectField label="Gyengébb kéz" selectedId={validId}
+        options={háritók.map(h => ({ név: h.alap, id: h.id }))}
+        onChange={id => setSession(s => ({ ...s, aktív_fegyver_bal: id }))} />
     );
   }
   // Single (or no) parrying weapon: nothing to choose, plain value
   return (
     <div className="aktiv-field-btn">
       <span className="aktiv-field-label">Gyengébb kéz</span>
-      <strong className="aktiv-field-select">{háritók[0]?.fp.alap ?? 'Hárítófegyver'}</strong>
+      <strong className="aktiv-field-select">{háritók[0]?.alap ?? 'Hárítófegyver'}</strong>
     </div>
   );
 }
 
 function KétkezesBalSelect({ data, karakter, session, setSession, fegyverOpciók }: Props) {
-  const filteredBal = getKétkezesBalOpciók(fegyverOpciók, karakter, data, session.aktív_fegyver_index);
+  const filteredBal = getKétkezesBalOpciók(fegyverOpciók, karakter, data, session);
 
-  const validIdx = filteredBal.some(f => f.idx === session.aktív_fegyver_bal_index)
-    ? session.aktív_fegyver_bal_index
-    : (filteredBal[0]?.idx ?? -1);
+  const validId = (filteredBal.find(f => f.id === session.aktív_fegyver_bal) ?? filteredBal[0])?.id ?? '';
 
   useEffect(() => {
-    if (validIdx === session.aktív_fegyver_bal_index) return;
-    setSession(s => validIdx === -1
-      ? { ...s, aktív_fegyver_bal_index: -1, fegyverfogás: 'egyfegyveres', kétkezes_harc: false }
-      : { ...s, aktív_fegyver_bal_index: validIdx });
-  }, [validIdx, session.aktív_fegyver_bal_index, setSession]);
+    if (validId === session.aktív_fegyver_bal) return;
+    setSession(s => validId === ''
+      ? { ...s, ...EGYFEGYVERES }
+      : { ...s, aktív_fegyver_bal: validId });
+  }, [validId, session.aktív_fegyver_bal, setSession]);
 
   if (filteredBal.length === 0) return null;
 
   return (
     <FegyverSelectField
       label="Gyengébb kéz"
-      selectedIdx={validIdx}
+      selectedId={validId}
       options={filteredBal}
-      onChange={idx => setSession(s => ({ ...s, aktív_fegyver_bal_index: idx }))}
+      onChange={id => setSession(s => ({ ...s, aktív_fegyver_bal: id }))}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { PUSZTA_KÉZ_ID } from '../engine/fegyver-id';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter, Session } from '../engine/types';
 import { SP_NINCS } from '../engine/data-types';
@@ -15,7 +16,7 @@ import { aktuálisSFÉ, beszorítvaFegyverviszony, fegyverviszony, lényRegener�
 import { karakterPáncélosztály, páncélSpDelta, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
-import { fegyverviszonyBeállít, lekerülőkLe } from '../engine/taktika/helyzet-helpers';
+import { EGYFEGYVERES, fegyverviszonyBeállít, lekerülőkLe } from '../engine/taktika/helyzet-helpers';
 import type { LekerülőAkció } from '../engine/data-types';
 import { SimHiba } from './kocka';
 import { távTámadások } from './tavharc';
@@ -586,7 +587,7 @@ function helyzetLetilt(s: Session, data: GameData, cél: string): boolean {
 
 /** The harcos' VÉ with bare hands, without shield / second weapon (md/065_03_01 Orvtámadás). */
 function pusztakezesVÉ(k: Karakter, data: GameData): number | null {
-  return harcFejlécÉrtékek(data, k, { ...k.session, aktív_fegyver_index: -1, aktív_fegyver_bal_index: -1, kétkezes_harc: false, fegyverfogás: 'egyfegyveres', aktív_pajzs: false }).aktívVÉ;
+  return harcFejlécÉrtékek(data, k, { ...k.session, aktív_fegyver: PUSZTA_KÉZ_ID, ...EGYFEGYVERES }).aktívVÉ;
 }
 
 /** yaml `lekerül`: the helyzetek / státuszok that go off once this action of `id` is done (Orvtámadás: 1st attack / manőver, md/065_03_01). */

@@ -12,6 +12,8 @@ export interface TavharcProps extends SessionProps {
 }
 
 export interface VirtuálisFegyver {
+  /** `session.aktív_távfegyver` value */
+  id: string;
   alap: string;
   locked: boolean;
 }

@@ -1,7 +1,6 @@
 {
   "uid": "mr218l84owh6yd6bzo",
-  "id_leíró": "pak-teth-11tsz",
-  "schema_version": 3,
+  "schema_version": 4,
   "név": "pak-Teth",
   "becenév": "pakkk",
   "jk": false,
@@ -380,15 +379,16 @@
   },
   "fegyverek": [
     {
+      "id": "meneth_1",
       "alap": "Meneth",
       "név": "Árnyékfog",
       "anyag": "abbitacél",
-      "idea": 0,
-      "felszerelésben": true
+      "idea": 0
     }
   ],
   "távfegyverek": [
     {
+      "id": "mágiatáv_iii_1",
       "alap": "Mágiatáv III"
     }
   ],
@@ -407,13 +407,12 @@
     "méret": ""
   },
   "felszerelés": {
-    "tárgyak": [],
-    "kizárt_auto": [],
-    "külső": []
+    "tárgyak": []
   },
   "jegyzetek": "",
   "napló": [],
   "checkpoints": [],
+  "kiterjesztés_negálva": [],
   "session": {
     "szilánk": 1,
     "vé_csökkenés": 0,
@@ -469,10 +468,8 @@
         "sorszám": 2
       }
     ],
-    "aktív_fegyver_index": 0,
-    "aktív_fegyver_bal_index": -1,
-    "kétkezes_harc": false,
-    "aktív_pajzs": false,
+    "aktív_fegyver": "meneth_1",
+    "aktív_fegyver_bal": "",
     "aktív_páncél": true,
     "aktív_taktikák": [
       {
@@ -496,7 +493,7 @@
     ],
     "harci_akrobatika": false,
     "fegyverfogás": "egyfegyveres",
-    "aktív_távfegyver_index": 0,
+    "aktív_távfegyver": "mágiatáv_iii_1",
     "ké_dobások": [],
     "té_dobások": []
   },

@@ -31,7 +31,6 @@ export function restoreBackup(selected: BackupItem[]): BackupItem | null {
 
     const entry: SlotEntry = {
       uid: k.uid,
-      id_leíró: k.id_leíró,
       név: k.név,
       becenév: (k as { becenév?: string }).becenév || '',
       tsz: k.tsz,

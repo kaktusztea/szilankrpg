@@ -96,7 +96,7 @@ export function autoStátuszLépés(
 
 /** A session-re alkalmazva (`auto_státuszok` nyilvántartással); változás nélkül ugyanazt a session-t adja. */
 export function autoStátuszSession(prev: Session, id: string, célFok: number): Session {
-  const rekordok = prev.auto_státuszok ?? {};   // older saves have no such field
+  const rekordok = prev.auto_státuszok;
   const { aktív, rekord } = autoStátuszLépés(prev.aktív_státuszok, id, célFok, rekordok[id]);
   const rekordVáltozott = (rekord?.fok ?? -1) !== (rekordok[id]?.fok ?? -1) || (rekord?.alatta ?? -1) !== (rekordok[id]?.alatta ?? -1);
   if (aktív === prev.aktív_státuszok && !rekordVáltozott) return prev;

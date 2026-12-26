@@ -5,8 +5,8 @@ import type { UndoPatch } from '../engine/types';
 // A páncél toggle (session.aktív_páncél) undo-viselkedésének ellenőrzése:
 // oda-vissza váltás NE töltse az undo stacket (coalesce + noop-drop).
 
-const sessionOn = { aktív_páncél: true, aktív_pajzs: false } as const;
-const sessionOff = { aktív_páncél: false, aktív_pajzs: false } as const;
+const sessionOn = { aktív_páncél: true } as const;
+const sessionOff = { aktív_páncél: false } as const;
 
 const pancelPatch = (prev: unknown): UndoPatch[] =>
   [{ field: 'session', prev, ckey: 'aktív_páncél' }];

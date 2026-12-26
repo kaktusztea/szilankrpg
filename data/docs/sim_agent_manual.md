@@ -107,10 +107,10 @@ parancsnok”):
 
 1. Tervezd meg a tagokat: szint, szerep, fegyver, páncél, NJK-fajta (a legénység jellemzően `átlag`, a vezető `erős` /
    `kalandozó`).
-2. Minden tag karaktere a `data/karakter/empty_karakter.json` mezőkészletével készül (minden mező kötelező, `schema_version: 3`,
+2. Minden tag karaktere a `data/karakter/empty_karakter.json` mezőkészletével készül (minden mező kötelező, `schema_version: 4`,
    egyedi `uid`). Töltsd ki: `tsz`, `hátterek.faj`, `tulajdonságok`, `HM_TÉ` / `HM_VÉ` / `CM`, `képzettségek`, `fortélyok`,
-   `fegyverek` / `távfegyverek` / `páncél` / `pajzs`, és a `session` harcra kész része (`aktív_fegyver_index`,
-   `fegyverfogás`, `aktív_pajzs`, `aktív_páncél`). Az előtörténet, napló, jegyzetek maradhatnak üresek.
+   `fegyverek` / `távfegyverek` (mindegyiknek egyedi `id`, pl. `tőr_1`) / `páncél` / `pajzs`, és a `session` harcra kész része (`aktív_fegyver`,
+   `fegyverfogás`, `aktív_páncél`). Az előtörténet, napló, jegyzetek maradhatnak üresek.
 3. `node dist-sim/sim.mjs ellenoriz <csapat.json>`: tagonként a keretek (`KP`, `primer`, `tulajdonságPont`: elköltött / keret),
    a `hibák` és a fő harcértékek (ÉP, KÉ, TÉ, VÉ, SP, MP). Exit 1, ha van keret-túllépés. Javíts, amíg tiszta (vagy - ha a
    túllépés szándékos, pl. különleges NJK - hagyd, de írd a `leírás`-ba).
@@ -192,9 +192,11 @@ seed dobja). Az összes mező: `sim_spec.md`.
 | `beállít` | `{"lépés":"beállít","ki":"a","mező":"session.aktív_taktikák","érték":[{"név":"Támadó","fok":3}]}` |
 
 Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `session.aktív_taktikák` (`[{név, fok?}]`),
-`session.aktív_helyzetek` (helyzetnevek), `session.aktív_státuszok` (pl. `"vérző (1)"`), `session.aktív_fegyver_index`,
-`session.aktív_távfegyver_index`, `session.fegyverfogás` (`egyfegyveres` / `fegyver_pajzs` / `fegyver_hárító` / `kétkezes`),
-`fegyverek`, `távfegyverek`, `tulajdonságok.<név>`.
+`session.aktív_helyzetek` (helyzetnevek), `session.aktív_státuszok` (pl. `"vérző (1)"`), `session.aktív_fegyver`
+(`fegyverek[].id` / `puszta_kéz` / `pajzs`), `session.aktív_fegyver_bal` (`fegyverek[].id` / `""`), `session.aktív_távfegyver`
+(`távfegyverek[].id` / `alkalmatlan:<fegyver név>` / `alkalmi_tárgy`), `session.fegyverfogás` (`egyfegyveres` / `fegyver_pajzs` / `fegyver_hárító` / `kétkezes`),
+`fegyverek`, `távfegyverek`, `tulajdonságok.<név>`. Nem létező fegyver-id hiba; új `fegyverek` listában maradjon benne a kézben
+lévő fegyver id-je (vagy előbb állítsd `puszta_kéz`-re).
 `session.aktív_taktikák`-nál a sim a webapp-választó szabályait tartja: megkötés, kombináció, elérhető fok (Támadó / Védő:
 `3` vagy a Harcmodor szint szerinti MAX), VÉ-eltolás legfeljebb ±12. Tiltott választás = hiba. Szabályon kívüli
 "mi lenne, ha" teszthez a forgatókönyv `módosít` mezőjével tedd fel (azt a sim nem ellenőrzi).
@@ -282,7 +284,7 @@ Csak **létező** mezőt ír felül (pont-elválasztott út). Gyakori mezők: `s
 {"lépés":"területlövés","lövészek":["a","c"],"célpontok":["b","d"],"íj":"Rövid íj","távolság":60,"pajzs":{"b":"közepes"}}
 ```
 
-- A lövész aktív távfegyverével lő (`session.aktív_távfegyver_index`). Kezdeményezésnél a `távharc` listán szereplők a
+- A lövész aktív távfegyverével lő (`session.aktív_távfegyver`). Kezdeményezésnél a `távharc` listán szereplők a
   távfegyver ütemében kapnak sorhelyet, és azokon csak lőhetnek.
 - Hajítás alkalmatlan fegyverrel: a saját távfegyverek utáni indexeken a karakter közelharci fegyverei és pajzsa (a
   fortély elemeivel elöl; a Tőr, Kő, Ramiera saját távfegyver), utánuk az Alkalmi tárgy. Fortély nélkül is választható; a
@@ -394,7 +396,7 @@ A felmérés alapján próbálj:
 - **Harci taktikát az állapothoz választani**: jó ÉP-nél és gyenge védelmű ellenfélnél támadó, rossz ÉP-nél védő taktika;
   a `kör` kérdésnél állítod (`session.aktív_taktikák`).
 - **Megfelelő fegyvert választani**: a sebzésjelleg az ellenfél páncéljához (zúzó lemez ellen, szúró a fedetlen pontra),
-  a hossz a helyhez és az ellenfél fegyveréhez. Váltás: `beállít` `session.aktív_fegyver_index` / `fegyverfogás`.
+  a hossz a helyhez és az ellenfél fegyveréhez. Váltás: `beállít` `session.aktív_fegyver` / `fegyverfogás`.
 - **Csapat szinten heterogén kombókat kialakítani** az aktuális ellenfelek ellen, pl.:
   - az egyik földre viszi a célt, a másik a földön fekvőt támadja;
   - ketten egy célra: Közrefogás (a sim 2+ közelharci támadónál magától alkalmazza);
@@ -545,7 +547,7 @@ a terep megenged, azt mindkét oldal használhatja.
 | Szakadék, fal, tető | szituáció `eses_magasbol`, `maszas_osszetett_pelda`, `ugras_magasba_tavolba` |
 | Út, szekerek, lovasok | szituáció `elugrani_lovaskocsi_elol` |
 | Távolság, mozgó cél, futó lövész | `lövés` `távolság` + `szorzók` (`célpont_mozgás`, `lövész_mozgás`), `kitérés` |
-| Felkészülés a harc előtt (fegyver, fogás, páncél, pajzs) | `beállít` `session.aktív_fegyver_index` / `fegyverfogás` (pajzshoz: `fegyver_pajzs`) / `aktív_páncél`, vagy a forgatókönyv `módosít` mezője |
+| Felkészülés a harc előtt (fegyver, fogás, páncél, pajzs) | `beállít` `session.aktív_fegyver` / `fegyverfogás` (pajzshoz: `fegyver_pajzs`) / `aktív_páncél`, vagy a forgatókönyv `módosít` mezője |
 | Menekülés harcból | manőver `kibontakozás`, utána szituáció `menekules_uldozes_futas` (rövidtáv / üldözés; a távolságot te vezeted) |
 
 A teljes lista: `data/tables/harci_helyzetek.json`, `data/tables/szituaciok.json`, `data/tables/manoverek.json`.

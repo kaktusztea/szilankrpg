@@ -1,7 +1,6 @@
 {
   "uid": "52a5adb5-f900-4668-89f0-102a57c47a36",
-  "id_leíró": "teszt-karakter-10tsz",
-  "schema_version": 3,
+  "schema_version": 4,
   "név": "Teszt karakter",
   "becenév": "Teszt kari",
   "jk": true,
@@ -414,22 +413,23 @@
   },
   "fegyverek": [
     {
+      "id": "kard_lovag_1",
       "alap": "Kard, lovag",
       "név": "Hajnalpenge",
       "anyag": "acél",
-      "idea": 0,
-      "felszerelésben": true
+      "idea": 0
     },
     {
+      "id": "tőr_1",
       "alap": "Tőr",
       "név": "",
       "anyag": "acél",
-      "idea": 0,
-      "felszerelésben": true
+      "idea": 0
     }
   ],
   "távfegyverek": [
     {
+      "id": "rövid_íj_1",
       "alap": "Rövid íj",
       "idea": 0
     }
@@ -449,9 +449,7 @@
     "méret": "közepes"
   },
   "felszerelés": {
-    "tárgyak": [],
-    "kizárt_auto": [],
-    "külső": []
+    "tárgyak": []
   },
   "jegyzetek": "Első jegyzet\nMásodik jegyzet",
   "előtörténet": {
@@ -469,6 +467,7 @@
     }
   ],
   "checkpoints": [],
+  "kiterjesztés_negálva": [],
   "session": {
     "szilánk": 1,
     "vé_csökkenés": 0,
@@ -556,10 +555,8 @@
         "sorszám": 3
       }
     ],
-    "aktív_fegyver_index": 0,
-    "aktív_fegyver_bal_index": 1,
-    "kétkezes_harc": true,
-    "aktív_pajzs": false,
+    "aktív_fegyver": "kard_lovag_1",
+    "aktív_fegyver_bal": "tőr_1",
     "aktív_páncél": true,
     "aktív_taktikák": [
       {
@@ -583,7 +580,7 @@
     ],
     "harci_akrobatika": false,
     "fegyverfogás": "kétkezes",
-    "aktív_távfegyver_index": 0,
+    "aktív_távfegyver": "rövid_íj_1",
     "ké_dobások": [],
     "té_dobások": []
   },

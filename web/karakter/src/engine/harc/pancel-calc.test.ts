@@ -35,8 +35,8 @@ describe('calcFtEnyhites', () => {
 describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), valós adat', () => {
   const data = loadGameDataSync();
   const session = {
-    aktív_pajzs: true, fegyverfogás: 'fegyver_pajzs', aktív_fegyver_index: 0,
-    aktív_fegyver_bal_index: -1, aktív_helyzetek: [] as string[],
+    fegyverfogás: 'fegyver_pajzs', aktív_fegyver: 'puszta_kéz',
+    aktív_fegyver_bal: '', aktív_helyzetek: [] as string[],
   } as Partial<Session> as Session;
   const belharc = { ...session, aktív_helyzetek: ['Belharci helyzet'] };
   const kar = (méret: string, fok: number, vé_levonás = 0) => ({
@@ -60,7 +60,7 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
 
   it('nincs pajzs vagy nem használja: 0', () => {
     expect(véTé(kar('', 3))).toEqual([0, undefined]);
-    expect(véTé(kar('nagy', 3), { ...session, aktív_pajzs: false, fegyverfogás: 'egyfegyveres' })).toEqual([0, undefined]);
+    expect(véTé(kar('nagy', 3), { ...session, fegyverfogás: 'egyfegyveres' })).toEqual([0, undefined]);
   });
 
   it('a rongálás és a beakadt fegyver levonódik, 0 alá nem megy', () => {

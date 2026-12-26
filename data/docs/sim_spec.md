@@ -54,7 +54,7 @@ node dist-sim/sim-mcp.mjs [--data <dir>]                              # MCP szer
 }
 ```
 
-- `karakter`: beágyazott karakter JSON (séma v3) vagy útvonal a forgatókönyv fájlhoz képest. Betöltéskor a webapp
+- `karakter`: beágyazott karakter JSON (séma v4) vagy útvonal a forgatókönyv fájlhoz képest. Betöltéskor a webapp
   validálója ellenőrzi (`validateKarakter` + `validateKarakterData`). A harcos „work példánya” maga a karakter:
   a `session` a futásidejű állapot (státuszok, taktikák, VÉ csökkenés, sebek...).
 - **Automatikus státuszok** (mint az appban a `useAkadalyStatusz` / `useSérültStátusz` hook): Akadály → Fizikai, ÉP → Sérült.
@@ -187,7 +187,7 @@ Fázisonként külön lépés: a manőver állapota a világban él (`harc.manő
 
 ### Távharc (F4b, md/07x)
 
-Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövész aktív távfegyvere (`session.aktív_távfegyver_index`).
+Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövész aktív távfegyvere (`session.aktív_távfegyver`).
 
 | Lépés | Mezők | Hatás |
 |---|---|---|

@@ -42,7 +42,7 @@ describe('autoStátuszLépés', () => {
 });
 
 describe('autoStátuszSession', () => {
-  const s = (aktív_státuszok: string[], auto_státuszok?: Session['auto_státuszok']) => ({ aktív_státuszok, auto_státuszok }) as Session;
+  const s = (aktív_státuszok: string[], auto_státuszok: Session['auto_státuszok'] = {}) => ({ aktív_státuszok, auto_státuszok }) as Session;
 
   it('nincs változás → ugyanaz a session (nincs felesleges render)', () => {
     const prev = s(['fizikai (1)'], { fizikai: { fok: 1, alatta: 0 } });

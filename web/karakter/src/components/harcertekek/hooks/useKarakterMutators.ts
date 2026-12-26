@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import type { GameData } from '../../../engine/data-loader';
 import type { Karakter, FegyverPeldany, PajzsPeldany, PancelPeldany } from '../../../engine/types';
 import { lookupFegyver } from '../../../engine/lookup';
+import { kézSzinkron } from '../../../engine/taktika/helyzet-helpers';
 import { pajzsBénítás } from '../../../engine/harc/pancel-calc';
 
 type SetKarakter = React.Dispatch<React.SetStateAction<Karakter | null>>;
@@ -22,11 +23,8 @@ export function useKarakterMutators(data: GameData, setKarakter: SetKarakter) {
       const fDef = lookupFegyver(data.fegyverek, removed.alap);
       const displayName = fDef?.név || removed.alap;
       const fortélyok = prev.fortélyok.filter(f => !(f.id === 'mesterfegyver' && (f.elem === displayName || f.elem === removed.alap)));
-      const session = { ...prev.session };
-      if (session.aktív_fegyver_index >= fegyverek.length) { session.aktív_fegyver_index = 0; session.kétkezes_harc = false; }
-      if (session.aktív_fegyver_bal_index >= fegyverek.length) { session.aktív_fegyver_bal_index = -1; session.kétkezes_harc = false; }
-      if (session.aktív_fegyver_index === session.aktív_fegyver_bal_index) { session.aktív_fegyver_bal_index = -1; session.kétkezes_harc = false; }
-      return { ...prev, fegyverek, fortélyok, session };
+      const next = { ...prev, fegyverek, fortélyok };
+      return { ...next, session: kézSzinkron(next) };
     });
   }, [data, setKarakter]);
 

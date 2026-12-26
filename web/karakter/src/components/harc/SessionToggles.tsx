@@ -1,3 +1,4 @@
+import { balFegyver, jobbFegyver } from '../../engine/fegyver-id';
 import { useEffect } from 'react';
 import { képzettségSzint } from '../../engine/azonosito';
 import type { HarcBaseProps } from './types';
@@ -43,8 +44,8 @@ export function SessionToggles({ data, karakter, session, setSession, páncélMG
   const mgtHiba = !!(session.aktív_páncél && mgtKöv && páncélMGT > Number(mgtKöv.érték));
 
   // Max össz fegyverméret (jobb + bal kéz fegyverhosszának összege).
-  const jobbFh = session.aktív_fegyver_index >= 0 ? getFegyverhossz(data, karakter.fegyverek[session.aktív_fegyver_index]?.alap ?? '') : 0;
-  const balFh = session.aktív_fegyver_bal_index >= 0 ? getFegyverhossz(data, karakter.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '') : 0;
+  const jobbFh = getFegyverhossz(data, jobbFegyver(karakter, session)?.alap ?? '');
+  const balFh = getFegyverhossz(data, balFegyver(karakter, session)?.alap ?? '');
   const összFh = jobbFh + balFh;
   const fhKöv = kov('max_össz_fegyverméret');
   const fhHiba = !!(fhKöv && összFh > Number(fhKöv.érték));

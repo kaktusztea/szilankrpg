@@ -1,3 +1,4 @@
+import { fegyverHivatkozásHiba, fegyverIdHiba } from '../engine/fegyver-id';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter, Tulajdonsagok } from '../engine/types';
 import { taktikaDef } from '../engine/lookup';
@@ -349,6 +350,12 @@ function beállít(világ: Világ, l: BeállítLépés, data: GameData): { vilá
   const karakter = structuredClone(harcos(világ, l.ki).karakter);
   let előtte: unknown;
   try { előtte = mezőÍr(karakter, l.mező, l.érték); } catch (e) { throw new SimHiba(`beállít: ${(e as Error).message}`); }
+  // Weapon ids: a new list needs ids and must keep the weapon in hand; a hand can only refer to an existing weapon.
+  const [gyökér, almező] = l.mező.split('.');
+  const fegyverHiba = gyökér === 'fegyverek' ? fegyverIdHiba(karakter) ?? fegyverHivatkozásHiba(karakter, 'aktív_fegyver')
+    : gyökér === 'távfegyverek' ? fegyverIdHiba(karakter) ?? fegyverHivatkozásHiba(karakter, 'aktív_távfegyver')
+    : almező === 'aktív_fegyver' || almező === 'aktív_fegyver_bal' || almező === 'aktív_távfegyver' ? fegyverHivatkozásHiba(karakter, almező) : null;
+  if (fegyverHiba) throw new SimHiba(`beállít: ${fegyverHiba}`);
   if (l.mező === 'session.aktív_taktikák' && !l.kombóSzabad) {
     const én = harcos(világ, l.ki);
     const ellenfélSzám = világ.harcosok.filter(h => h.oldal !== én.oldal && !harcképtelen(h, data)).length;

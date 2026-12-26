@@ -1,3 +1,4 @@
+import { balFegyver, jobbFegyver, PAJZS_ID } from '../../engine/fegyver-id';
 import type { Karakter, Session } from '../../engine/types';
 import { harcmodorNév as hmMegjelenítés, képzettségSzint, fortélyFok } from '../../engine/azonosito';
 import type { GameData } from '../../engine/data-loader';
@@ -61,11 +62,11 @@ function calcKétkezesMf(
 
   if (mfMode === 'nincs') return { ...MF_ZERO, nagyobb: MF_ZERO, kisebb: MF_ZERO };
 
-  const jobbFp = k.fegyverek[session.aktív_fegyver_index];
-  const balFp = k.fegyverek[session.aktív_fegyver_bal_index];
+  const jobbFp = jobbFegyver(k, session);
+  const balFp = balFegyver(k, session);
   const jobbDef = jobbFp ? lookupFegyver(data.fegyverek, jobbFp.alap) : null;
   const balDef = balFp ? lookupFegyver(data.fegyverek, balFp.alap) : null;
-  if (!jobbDef || !balDef) return { ...MF_ZERO, nagyobb: MF_ZERO, kisebb: MF_ZERO };
+  if (!jobbFp || !balFp || !jobbDef || !balDef) return { ...MF_ZERO, nagyobb: MF_ZERO, kisebb: MF_ZERO };
 
   const { nagyobb: nagyobbDef, kisebb: kisebbDef, nagyobbFp, kisebbFp } = resolveNagyobbKisebb(jobbDef, balDef, jobbFp, balFp);
 
@@ -100,9 +101,9 @@ export function calcReszletekData(
   if (kétkezesResult) {
     aktívResult = kétkezesResult;
   } else {
-    const jobbFp = k.fegyverek[session.aktív_fegyver_index];
+    const jobbFp = jobbFegyver(k, session);
     const pajzsFegyverNév = buildPajzsFegyverNév(k);
-    const jobbNév = session.aktív_fegyver_index === -2
+    const jobbNév = session.aktív_fegyver === PAJZS_ID
       ? (pajzsFegyverNév ?? '')
       : jobbFp ? (lookupFegyver(data.fegyverek, jobbFp.alap)?.név ?? '') : 'Puszta kéz';
     aktívResult = fegyverResults.find(r => r.fegyver_név === jobbNév) ?? fegyverResults[0] ?? null;
@@ -113,7 +114,7 @@ export function calcReszletekData(
 
   // Fegyver def lookup - kétkezesnél a jobb kéz (ügyesebb) fegyverét használjuk
   const fDefLookupNév = kétkezesResult
-    ? (k.fegyverek[session.aktív_fegyver_index]?.alap ?? r.fegyver_név)
+    ? (jobbFegyver(k, session)?.alap ?? r.fegyver_név)
     : r.fegyver_név;
   const fDef = lookupFegyver(data.fegyverek, fDefLookupNév);
 
@@ -133,11 +134,11 @@ export function calcReszletekData(
   // Kétkezes bontás adatok
   let kétkezesBontás: KétkezesBontás | null = null;
   if (kétkezesResult) {
-    const jobbFp2 = k.fegyverek[session.aktív_fegyver_index];
-    const balFp2 = k.fegyverek[session.aktív_fegyver_bal_index];
+    const jobbFp2 = jobbFegyver(k, session);
+    const balFp2 = balFegyver(k, session);
     const jobbDef2 = jobbFp2 ? lookupFegyver(data.fegyverek, jobbFp2.alap) : null;
     const balDef2 = balFp2 ? lookupFegyver(data.fegyverek, balFp2.alap) : null;
-    if (jobbDef2 && balDef2) {
+    if (jobbFp2 && balFp2 && jobbDef2 && balDef2) {
       const { nagyobb: nDef, kisebb: kDef } = resolveNagyobbKisebb(jobbDef2, balDef2, jobbFp2, balFp2);
       const nMód = elsődlegesMód(fogásSzerint(nDef, k, session, data));
       const kMód = elsődlegesMód(fogásSzerint(kDef, k, session, data));

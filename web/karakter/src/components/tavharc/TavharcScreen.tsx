@@ -1,3 +1,4 @@
+import { aktívTávfegyver, ALKALMI_TÁRGY_ID, alkalmatlanId } from '../../engine/fegyver-id';
 import { Ikon } from '../common/Ikon';
 import { aktívStátuszIdk } from '../../engine/statusz';
 import { useState, useCallback, useEffect, useMemo } from 'react';
@@ -29,8 +30,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
   // --- Fegyver info ---
   const alkalmatlan = getAlkalmatlanInfo(k, data);
   const tfDef = getAktívTfDef(k, session, data, alkalmatlan);
-  const tfIdx = session.aktív_távfegyver_index;
-  const tfPeldany = k.távfegyverek[tfIdx];
+  const tfPeldany = aktívTávfegyver(k, session);
 
   // --- Célzó dobás popup ---
   const [showCéDobás, setShowCéDobás] = useState(false);
@@ -56,7 +56,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
   const fortélyCÉ = getFortélyCÉ(k, data, session, tfPeldany?.alap);
   const bontás = calcCÉBontás(k, data, session, tfDef, ideaDelta, fortélyCÉ);
   // MF-kulcs: mint a calcCÉBontás (az aktív példány alapja; virtuális fegyvernél üres → nincs MF).
-  const távSP = calcTávSP(k, data, tfDef, k.távfegyverek[session.aktív_távfegyver_index]?.alap ?? '');
+  const távSP = calcTávSP(k, data, tfDef, tfPeldany?.alap ?? '');
 
   // --- MF ---
   const mfFok = tfPeldany ? getMfFok(k, tfPeldany.alap) : 0;
@@ -89,9 +89,9 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
 
   // --- Virtuális fegyver lista ---
   const összesFegyver: VirtuálisFegyver[] = [
-    ...k.távfegyverek.map(tf => ({ alap: tf.alap, locked: false })),
-    ...alkalmatlan.nevek.map(név => ({ alap: név, locked: true })),
-    ...(alkalmatlan.alkalmiTárgyNév ? [{ alap: alkalmatlan.alkalmiTárgyNév, locked: true }] : []),
+    ...k.távfegyverek.map(tf => ({ id: tf.id, alap: tf.alap, locked: false })),
+    ...alkalmatlan.nevek.map(név => ({ id: alkalmatlanId(név), alap: név, locked: true })),
+    ...(alkalmatlan.alkalmiTárgyNév ? [{ id: ALKALMI_TÁRGY_ID, alap: alkalmatlan.alkalmiTárgyNév, locked: true }] : []),
   ];
 
   // --- Popup state (grouped) ---
@@ -125,7 +125,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
       )}
 
       {gameMode && (
-        <TavharcGameSelector összesFegyver={összesFegyver} tfIdx={tfIdx} setSession={setSession} mfFok={mfFok} idea={tfPeldany?.idea ?? 0} isMágikus={bontás.isMágikus}
+        <TavharcGameSelector összesFegyver={összesFegyver} setSession={setSession} mfFok={mfFok} idea={tfPeldany?.idea ?? 0} isMágikus={bontás.isMágikus}
           karakter={k} data={data} session={session} />
       )}
 

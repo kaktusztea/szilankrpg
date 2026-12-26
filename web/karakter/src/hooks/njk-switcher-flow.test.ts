@@ -12,7 +12,7 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
  * autosave írás (char + slot entry) → sáv lista → visszatöltés.
  */
 function mentés(uid: string, név: string, becenév: string, jk: boolean) {
-  const k = validKarakter({ uid, id_leíró: `${név}-4sz`, név, becenév, jk });
+  const k = validKarakter({ uid, név, becenév, jk });
   localStorage.setItem(`szilank_char_${uid}`, JSON.stringify({ ...k, _undo: [] }));
   upsertSlotEntry(k);
   return k;

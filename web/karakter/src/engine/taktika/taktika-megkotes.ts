@@ -1,3 +1,4 @@
+import { aktívTávfegyver, jobbFegyver } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { harcFejlécÉrtékek } from '../harc/harc-fejlec-calc';
@@ -48,7 +49,7 @@ export function taktikaTiltásOka(
   const helyzetNév = (id: string) => helyzetDefId(data, id)?.név ?? id;
 
   if (def.szűrő_harcmodorok?.length) {
-    const tfPeldany = karakter.távfegyverek[session.aktív_távfegyver_index];
+    const tfPeldany = aktívTávfegyver(karakter, session);
     const tfDef = tfPeldany ? lookupTávfegyver(data.tavfegyverek, tfPeldany.alap) : undefined;
     if (!tfDef || !def.szűrő_harcmodorok.includes((tfDef.harcmodor ?? '').toLowerCase())) {
       return `${def.szűrő_harcmodorok.join(' / ')} harcmodorú távfegyver kell`;
@@ -69,7 +70,7 @@ export function taktikaTiltásOka(
         if (!van) return `${szükséges.map(helyzetNév).join(' / ')} helyzet szükséges`;
       }
       if (mk.típus === 'harcmodor' && mk.mód === 'tiltott') {
-        const fp = session.aktív_fegyver_index >= 0 ? karakter.fegyverek[session.aktív_fegyver_index] : null;
+        const fp = jobbFegyver(karakter, session);
         if (fp) {
           const fd = lookupFegyver(data.fegyverek, fp.alap);
           if (fd && data.konstansok.fegyver_kategória_harcmodor[fd.kategória] === mk.érték) return `${mk.érték} harcmodorral tiltott`;
@@ -80,8 +81,7 @@ export function taktikaTiltásOka(
         if (támadások < (mk.érték as number)) return `min. ${mk.érték} támadás kell (most ${támadások})`;
       }
       if (mk.típus === 'távfegyver_kategória' && mk.mód === 'szükséges') {
-        const tfIdx = session.aktív_távfegyver_index;
-        const tfPeldany = karakter.távfegyverek[tfIdx];
+        const tfPeldany = aktívTávfegyver(karakter, session);
         const tfDef = tfPeldany ? lookupTávfegyver(data.tavfegyverek, tfPeldany.alap) : undefined;
         const szükséges = Array.isArray(mk.érték) ? mk.érték : [mk.érték as string];
         if (!tfDef || !szükséges.includes(tfDef.kategória ?? '')) return `${szükséges.join(' / ')} kategóriájú távfegyver kell`;

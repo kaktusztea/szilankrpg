@@ -189,7 +189,7 @@ export function képzettségPróbaKontextus(
     tulajdonságok: karakter.tulajdonságok,
     kiterjesztesek: def ? data.kiterjesztesek[kulcs] || [] : [],
     fortélyFokok: buildFortélyFokok(karakter.fortélyok),
-    negáltKulcsok: new Set(karakter.kiterjesztés_negálva ?? []),
+    negáltKulcsok: new Set(karakter.kiterjesztés_negálva),
     képzettségek: karakter.képzettségek,
     aktívStátuszok: karakter.session.aktív_státuszok,
     statuszDefs: data.statuszok,

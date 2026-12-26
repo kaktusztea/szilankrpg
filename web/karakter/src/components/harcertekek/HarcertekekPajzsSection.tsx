@@ -1,3 +1,4 @@
+import { PAJZS_ID } from '../../engine/fegyver-id';
 import type { Karakter } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { buildPajzsFegyverNév } from '../../engine/utils';
@@ -28,7 +29,7 @@ export function PajzsSection({ data, karakter: k, pajzsFok, onPajzsPopup }: Prop
     // Next to a weapon only the shield's VÉ counts (pajzsVédelem, as on the Harc fül); the `mf` bonuses, TÉ / SP / Sebesség
     // only when it is the sole weapon (Egyfegyveres - Pajzs).
     // Otherwise they move to a small, faded "fegyverként:" line under the VÉ.
-    const fegyverként = k.session.fegyverfogás === 'egyfegyveres' && k.session.aktív_fegyver_index === -2;
+    const fegyverként = k.session.fegyverfogás === 'egyfegyveres' && k.session.aktív_fegyver === PAJZS_ID;
     const sep = <span className="he-stat-sep"> · </span>;
     return (
       <div className="he-stat-sor">

@@ -78,7 +78,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
 
   // Counter of recorded attacks: the Lekerül button (e.g. Orvtámadás) appears after each, flashing anew.
   const [támadásUtán, setTámadásUtán] = useState(0);
-  const handleTamadoClose = useCallback((eredmény: { té: number; sp?: number; veCsökkentés?: number } | null) => {
+  const handleTamadoClose = useCallback((eredmény: { té: number; sp?: number; vé_csökkentés?: number } | null) => {
     setNyitott(null);
     if (eredmény !== null) {
       setTámadásUtán(n => n + 1);
@@ -376,7 +376,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           fegyverExtrák={extrakManőver}
           extraDefs={data.fegyverExtrák}
           extraKontextus={hc.extraKontextus}
-          onTéDobás={(té, veCsökkentés) => setSession(prev => ({ ...prev, té_dobások: pushTéDobás(prev.té_dobások ?? [], { té, veCsökkentés }) }))}
+          onTéDobás={(té, vé_csökkentés) => setSession(prev => ({ ...prev, té_dobások: pushTéDobás(prev.té_dobások ?? [], { té, vé_csökkentés }) }))}
           harcképtelen={harcképtelen.length > 0}
           onClose={bezár}
         />

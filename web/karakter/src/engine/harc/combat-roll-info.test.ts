@@ -199,7 +199,7 @@ describe('collectDobásInfo - Pajzshasználat / Mesterfegyver SP a bontásban', 
 describe('collectDobásInfo - a korábbi rejtett eltérések', () => {
   const alapData = loadGameDataSync();
   const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
-  const üres = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: [], kétkezes_harc: false } as Session;
+  const üres = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: [], fegyverfogás: 'egyfegyveres' } as Session;
   const klón = () => structuredClone(alapData);
   const té = (data: GameData, s: Partial<Session>, k: Karakter = alap, f?: (x: unknown) => boolean) => {
     const session = { ...üres, ...s } as Session;
@@ -211,12 +211,12 @@ describe('collectDobásInfo - a korábbi rejtett eltérések', () => {
     const def = fortélyDef(data, 'kétkezesség')!;
     const fok = def.fokok.find(f => f.fok === 1)!;
     fok.módosítók = [
-      { cél: 'té_dobás', mód: 'előny', érték: 1, feltétel: [{ forrás: 'kétkezes_harc', operátor: '==', érték: true }] },
+      { cél: 'té_dobás', mód: 'előny', érték: 1, feltétel: [{ forrás: 'fegyverfogás:kétkezes', operátor: '==', érték: true }] },
       { cél: 'té_dobás', mód: 'hátrány', érték: -1, feltétel: [{ forrás: 'páncél_merev', operátor: '==', érték: true }] },
     ] as typeof fok.módosítók;
     const k = { ...alap, fortélyok: [{ id: 'kétkezesség', fok: 1, elem: '' }] } as Karakter;
     expect(té(data, {}, k)).toEqual([]);
-    expect(té(data, { kétkezes_harc: true }, k).map(h => h.érték)).toEqual([1]);
+    expect(té(data, { fegyverfogás: 'kétkezes' }, k).map(h => h.érték)).toEqual([1]);
     // computed-forrás (páncél_merev): a hívó harc-kiértékelője dönti el
     const páncélMerev = (f: unknown) => Array.isArray(f) && f.every(p => p.forrás === 'páncél_merev');
     expect(té(data, {}, k, páncélMerev).map(h => h.érték)).toEqual([-1]);

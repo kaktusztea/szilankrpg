@@ -32,9 +32,9 @@ describe('taktika megkötés: szűrő_harcmodorok (Kitartott célzás)', () => {
   const hajító = data.tavfegyverek.find(t => t.harcmodor === 'Hajítás');
 
   const sessionFegyverrel = (tfNév: string) => ({
-    ...k.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_távfegyver_index: 0,
+    ...k.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_távfegyver: 't0',
   });
-  const karakterFegyverrel = (tfNév: string) => ({ ...k, távfegyverek: [{ alap: tfNév, idea: 0 }] });
+  const karakterFegyverrel = (tfNév: string) => ({ ...k, távfegyverek: [{ id: 't0', alap: tfNév, idea: 0 }] });
 
   it('íjászat távfegyverrel engedélyezett', () => {
     expect(íj).toBeTruthy();
@@ -53,7 +53,7 @@ describe('taktika megkötés: szűrő_harcmodorok (Kitartott célzás)', () => {
   // buktathatja - különben betöltéskor kiesne és a CÉ-bónusz elveszne.
   it('már aktív, whitelist-üres taktika önmaga jelenlétében is engedélyezett (invalidáció no-op)', () => {
     const kk = karakterFegyverrel(íj!.név);
-    const session = { ...k.session, aktív_taktikák: [{ név: 'Kitartott célzás' }], aktív_helyzetek: [], aktív_távfegyver_index: 0 };
+    const session = { ...k.session, aktív_taktikák: [{ név: 'Kitartott célzás' }], aktív_helyzetek: [], aktív_távfegyver: 't0' };
     expect(isTaktikaAllowed('Kitartott célzás', session as typeof k.session, kk as typeof k, data)).toBe(true);
   });
 });

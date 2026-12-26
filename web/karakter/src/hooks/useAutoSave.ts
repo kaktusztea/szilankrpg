@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { Karakter, StoredKarakter, UndoEntry } from '../engine/types';
-import { generateIdLeíró } from '../engine/file-ops';
 import { upsertSlotEntry } from './slot-utils';
 
 /**
@@ -14,19 +13,12 @@ export function useAutoSave(
   undoStack: UndoEntry[],
   isDirty: boolean,
   testMode: boolean,
-  setKarakter: React.Dispatch<React.SetStateAction<Karakter | null>>,
   viewingCheckpoint = false,
 ): number {
   const [saveErrors, setSaveErrors] = useState(0);
 
   useEffect(() => {
     if (!karakter || testMode || !isDirty || viewingCheckpoint) return;
-
-    const expectedLeíró = generateIdLeíró(karakter.név, karakter.tsz);
-    if (karakter.id_leíró !== expectedLeíró) {
-      setKarakter(prev => prev ? { ...prev, id_leíró: expectedLeíró } : prev);
-      return;
-    }
 
     const toSave: StoredKarakter = { ...karakter, _undo: undoStack };
     try {
@@ -37,7 +29,7 @@ export function useAutoSave(
       // quota exceeded (vagy blokkolt storage) → jelezzük a hívónak
       setSaveErrors(n => n + 1);
     }
-  }, [karakter, undoStack, isDirty, testMode, viewingCheckpoint, setKarakter]);
+  }, [karakter, undoStack, isDirty, testMode, viewingCheckpoint]);
 
   return saveErrors;
 }

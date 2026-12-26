@@ -2,10 +2,9 @@
 # Szilánk RPG - Karakter séma (mentett példány validációja)
 # A mentett .json fájlnak ehhez kell validálnia.
 # NEM tároljuk a származtatott/számított értékeket (ÉP, KÉ, TÉ, VÉ, SP, KP, SFÉ, MGT, stb.)
-schema_version: 3
+schema_version: 4
 
 uid: ""                       # UUID, egyedi azonosító (generált, nem módosítandó)
-id_leíró: ""                  # slug, auto-frissül név/TSz-ből (pl. "harcos_5sz")
 név: ""                       # max 40 karakter
 becenév: ""                   # max 12 karakter (rövid megjelenítési név)
 jk: true                      # true = játékoskarakter (JK), false = nem játszó karakter (NJK)
@@ -54,14 +53,16 @@ hátterek:
     - ""
 
 fegyverek:
-  - alap: ""                  # Alaptípus neve (lookup kulcs → fegyverek.json)
+  - id: ""                    # Példány-azonosító, egyedi a listában (pl. tőr_1, tőr_2 - engine/fegyver-id.ts); a session erre hivatkozik
+    alap: ""                  # Alaptípus neve (lookup kulcs → fegyverek.json)
     név: ""                   # Opcionális egyedi név (pl. "Vérvörös Penge")
     anyag: "acél"             # acél, bronz, abbitacél, mithrill, lunír
     idea: 0                   # -5..+5
-    felszerelésben: true      # a karakternél van-e (Felszerelés keret: számít); false → kikerül + Harc fülön nem választható
+    hely: "nincs"             # opcionális, l. felszerelés.tárgyak.hely; "nincs" → a Harc fülön nem választható
 
 távfegyverek:
-  - alap: ""                  # Alaptípus neve (lookup kulcs → tavfegyverek_v2.json)
+  - id: ""                    # Példány-azonosító, egyedi a listában (pl. rövid_íj_1)
+    alap: ""                  # Alaptípus neve (lookup kulcs → tavfegyverek_v2.json)
     idea: 0                   # -5..+5 - a példány Ideája; a felvett példány idea_default-ról indul, hangolható
 
 páncél:
@@ -74,18 +75,19 @@ páncél:
   végtagvédettség: 0          # 0-4
   méret_illeszkedés: "passzol"  # passzol, nem passzol, borzalmas
   rongálódás: 0               # SFÉ csökkenés
+  hely: "külső"               # opcionális, csak "külső" lehet; a viselve / nincs nálad állapot a session.aktív_páncél
 
 pajzs:
   méret: ""                   # kis, közepes, nagy, "" (nincs)
+  vé_levonás: 0               # opcionális - Pajzsrongáló extra: tartós Pajzs-VÉ levonás javításig
+  hely: "nincs"               # opcionális, l. felszerelés.tárgyak.hely; "nincs" → Fegyver + pajzs fogás nem választható
 
 felszerelés:
   tárgyak:                     # Kézi felszerelés-tárgyak (a fegyver/pajzs/páncél AUTO sor)
     - név: ""
       méret: "közepes"         # kicsi (0 pont) / közepes (1) / nagy (2)
-      hely: "nincs"            # opcionális: "nincs" (nincs nálad) / "külső" (külső tárolóban); hiányzik → nálad van. A nincs/külső nem számít a terhelésbe
-  kizárt_auto: []              # a Felszerelés táblából "nincs nálad"-ra állított AUTO források: "pajzs" és/vagy "páncél" (a fegyver a saját felszerelésben flagjét használja)
-  külső: []                    # a Felszerelés táblában "külső tárolóban" (lovon/szekéren) jelzővel ellátott AUTO sorok kulcsai (fegyver:<idx> / pajzs / páncél) - megjelenítési jelző, a terhelésbe nem számít (mint a "nincs nálad"). A kézi tárgy a saját "hely" mezőjét használja
-  úton: false                  # Barangolás/utazás: az Akadály büntetései (md/010_03_07) CSAK 1 nap viselet után hatnak - ez a kapcsoló aktiválja. false → nincs Akadály-hatás; true → a viselt fém páncél / közepes-nagy pajzs "Fizikai (N)" státuszt ad
+      hely: "nincs"            # opcionális: "nincs" (nincs nálad) / "külső" (külső tárolóban: lovon, szekéren); hiányzik → nálad van. A nincs/külső nem számít a terhelésbe
+  úton: true                   # opcionális, hiányzik → igen (a simben: nem). Az Akadály büntetései (md/010_03_07) CSAK 1 nap viselet után hatnak - ez a kapcsoló aktiválja. false → nincs Akadály-hatás; true → a viselt fém páncél / közepes-nagy pajzs "Fizikai (N)" státuszt ad
 
 jegyzetek: ""                   # Szabad szöveges jegyzetmező
 
@@ -105,18 +107,18 @@ checkpoints:                    # Kiemelt verziók (snapshot-alapú verzióköve
   - id: ""                      # nanoid (8 char)
     név: ""                     # max 20 karakter
     dátum: ""                   # ISO timestamp
-    snapshot: {}                # Full state snapshot (session, checkpoints, uid, id_leíró nélkül)
+    snapshot: {}                # Full state snapshot (session, checkpoints, uid nélkül)
 
 lény_regeneráció:               # opcionális - élőholt / szörny regeneráció kör elején (md/064_02_09); hiánya = nincs
   vé_teljes: false              # a VÉ minden kör elején teljesen visszaáll (élőholt, szörny 2. kategória)
   ép: 0                         # ennyi ÉP regenerálódik körönként (szörny 3. kategória, pl. vámpír)
 
-kiterjesztés_negálva: []        # opcionális - kiterjesztő fortély manuális teljesül/nem felülbírálás; kulcs: "képzettségNév|fortélyNév"; jelenlét = auto-kiértékelés negálva (csak többszörös fortélyokra)
+kiterjesztés_negálva: []        # kiterjesztő fortély manuális teljesül/nem felülbírálás; kulcs: "<képzettség kulcs>|<fortély id>"; jelenlét = auto-kiértékelés negálva (csak többszörös fortélyokra)
 
 # ============================================================
 # Session (runtime állapot - Game módban változó értékek)
 # Ugyanabban a fájlban, szeparált szekcióban.
-# Mentéskor mindig belekerül, betöltéskor hiánya = default értékek.
+# Mentéskor mindig belekerül, betöltéskor minden (nem opcionális) mezője kötelező.
 # ============================================================
 session:
   szilánk: 1                  # 0-3 (nem származtatott, kiosztott)
@@ -124,10 +126,8 @@ session:
   vé_history: []              # number[] - VÉ csökkenés történet
   manőver_pont_használt: 0
   sebzések: []                # { típus: "S"|"V"|"Z"|"FP", sorszám: number }[] - ÉP rubrikák állapota
-  aktív_fegyver_index: 0      # Kiválasztott fegyver indexe a fegyverek[] tömbben (jobb kéz)
-  aktív_fegyver_bal_index: -1 # Bal kéz fegyver indexe (-1 = nincs)
-  kétkezes_harc: false        # Mindkét kézben fegyver + aktívan kétkezes harc
-  aktív_pajzs: false
+  aktív_fegyver: "puszta_kéz" # Ügyesebb kéz: fegyverek[].id | puszta_kéz | pajzs (pajzs mint fegyver)
+  aktív_fegyver_bal: ""       # Gyengébb kéz: fegyverek[].id ("" = nincs)
   aktív_páncél: true
   aktív_taktikák: []          # { név: string, fok?: number }[] - aktívan alkalmazott taktikák
   aktív_helyzetek: []         # string[] - aktív harci helyzetek nevei
@@ -137,6 +137,7 @@ session:
   narratív_módosítók: []      # { szöveg: string, érték?: number }[] - KM által hozzáadott
   harci_akrobatika: false     # session_toggle fortély runtime állapota
   fegyverfogás: "egyfegyveres"  # enum: egyfegyveres | fegyver_pajzs | fegyver_hárító | kétkezes
-  aktív_távfegyver_index: -1  # Kiválasztott távfegyver indexe a távfegyverek[] tömbben (-1 = nincs)
+  aktív_távfegyver: ""        # távfegyverek[].id | alkalmatlan:<fegyver név> | alkalmi_tárgy ("" = nincs)
   ké_dobások: []              # number[] - KÉ dobás history (max 3, newest first)
-  té_dobások: []              # number[] - TÉ dobás history (max 3, newest first)
+  té_dobások: []              # { té?, sp?, vé_csökkentés? }[] - Támadó dobás history (max 3, newest first)
+  pajzs_bénítás: ""           # opcionális - a pajzsba akadt fegyver extrája (Pajzsbénító), kihúzásig

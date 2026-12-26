@@ -1,3 +1,4 @@
+import { jobbFegyver, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
@@ -35,12 +36,25 @@ export function isHelyzetAvailable(
   return true;
 }
 
-export const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 } as const;
+export const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '' } as const;
+
+/**
+ * Session after the weapon list changed: a weapon that is gone (deleted / checkpoint) or not with the karakter
+ * (`hely: 'nincs'`) leaves the hand - dominant hand → puszta kéz, weaker hand → empty, both Egyfegyveres.
+ */
+export function kézSzinkron(k: Karakter): Session {
+  const s = k.session;
+  const nincsNála = (id: string) => !k.fegyverek.some(f => f.id === id && f.hely !== 'nincs');
+  if (s.aktív_fegyver !== PUSZTA_KÉZ_ID && s.aktív_fegyver !== PAJZS_ID && nincsNála(s.aktív_fegyver)) {
+    return { ...s, ...EGYFEGYVERES, aktív_fegyver: PUSZTA_KÉZ_ID };
+  }
+  return s.aktív_fegyver_bal && nincsNála(s.aktív_fegyver_bal) ? { ...s, ...EGYFEGYVERES } : s;
+}
 
 /** Session after a status change: a status allowing only Egyfegyveres fogás (Kéz (1)) drops kétkezes / pajzs / bal kéz. */
 export function státuszFogásSzinkron(s: Session, data: GameData): Session {
   if (!státuszCsakEgyfegyveres(s, data)) return s;
-  if (s.fegyverfogás === 'egyfegyveres' && !s.kétkezes_harc && !s.aktív_pajzs && s.aktív_fegyver_bal_index === -1) return s;
+  if (s.fegyverfogás === 'egyfegyveres' && !s.aktív_fegyver_bal) return s;
   return { ...s, ...EGYFEGYVERES };
 }
 
@@ -70,8 +84,8 @@ export function getMinFegyverhosszWarning(
     const fokDef = fd.fokok.find(f => f.fok === kf.fok);
     const köv = fokDef?.követelmények?.find(k => k.típus === 'min_fegyverméret' && k.feltétel === helyzetFeltételKulcs);
     if (!köv) continue;
-    const aktívFp = session.aktív_fegyver_index >= 0 ? karakter.fegyverek[session.aktív_fegyver_index] : null;
-    const aktívFd = session.aktív_fegyver_index === -2
+    const aktívFp = jobbFegyver(karakter, session);
+    const aktívFd = session.aktív_fegyver === PAJZS_ID
       ? lookupFegyver(data.fegyverek, buildPajzsFegyverNév(karakter) ?? '')
       : aktívFp ? lookupFegyver(data.fegyverek, aktívFp.alap) : null;
     const ph = aktívFd?.fegyverhossz ?? 0;

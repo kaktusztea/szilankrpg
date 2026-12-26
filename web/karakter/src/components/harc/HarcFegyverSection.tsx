@@ -1,9 +1,10 @@
+import { balFegyver, jobbFegyver } from '../../engine/fegyver-id';
 import { useState } from 'react';
 import type { HarcBaseProps } from './types';
 import { kétkezesHosszMegfelel, kétkezesKövetelményHiány } from '../../engine/ketkezes';
 import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
-import { buildFegyverOpciók, getFegyverhossz, kétkezesLehetséges, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
+import { buildFegyverOpciók, getFegyverhossz, kétkezesLehetséges, isHárító, isPusztaKéz, type FegyverOpció } from '../../engine/harc/fegyver-helpers';
 import { UgyesebbKezSelect } from './UgyesebbKezSelect';
 import { GyengebbKezSelect } from './GyengebbKezSelect';
 import { SessionToggles } from './SessionToggles';
@@ -20,8 +21,7 @@ import { FV_CLS, FV_NÉV, FV_SORREND } from '../picker/HelyzetPickerPopup';
 function hasMásikFegyverfogás(data: GameData, karakter: Karakter, session: Session): boolean {
   const opciók = data.konstansok.fegyverfogás_opciók as { id: string }[];
   const aktív = session.fegyverfogás || 'egyfegyveres';
-  const jobbIdx = session.aktív_fegyver_index;
-  const jobbFp = jobbIdx >= 0 ? karakter.fegyverek[jobbIdx] : null;
+  const jobbFp = jobbFegyver(karakter, session);
   if (!jobbFp || isPusztaKéz(jobbFp.alap)) return false;
 
   const jobbDef = lookupFegyver(data.fegyverek, jobbFp.alap);
@@ -36,7 +36,7 @@ function hasMásikFegyverfogás(data: GameData, karakter: Karakter, session: Ses
         && karakter.fortélyok.some(f => f.id === 'hárítófegyver_használat' && f.fok > 0);
     }
     if (opt.id === 'kétkezes') {
-      return kétkezesLehetséges(data, karakter, jobbIdx);
+      return kétkezesLehetséges(data, karakter, jobbFp.id);
     }
     return true;
   });
@@ -50,13 +50,13 @@ interface Props extends Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 's
 }
 
 /** One-line summary of the weapon setup: "Jobb + Bal" and "Fogás · Páncél: Igen · H. akrobatika: Nem". */
-function összegzés(data: GameData, karakter: Karakter, session: Session, fegyverOpciók: { név: string; idx: number }[]) {
-  const név = (idx: number) => fegyverOpciók.find(f => f.idx === idx)?.név ?? 'Puszta kéz';
+function összegzés(data: GameData, karakter: Karakter, session: Session, fegyverOpciók: FegyverOpció[]) {
+  const név = (id: string) => fegyverOpciók.find(f => f.id === id)?.név ?? 'Puszta kéz';
   const fogás = session.fegyverfogás || 'egyfegyveres';
   const bal = fogás === 'egyfegyveres' ? null
     : fogás === 'fegyver_pajzs' ? (buildPajzsFegyverNév(karakter) ?? 'Pajzs')
-    : session.aktív_fegyver_bal_index >= 0 ? név(session.aktív_fegyver_bal_index) : null;
-  const fegyverek = bal ? `${név(session.aktív_fegyver_index)} + ${bal}` : név(session.aktív_fegyver_index);
+    : session.aktív_fegyver_bal ? név(session.aktív_fegyver_bal) : null;
+  const fegyverek = bal ? `${név(session.aktív_fegyver)} + ${bal}` : név(session.aktív_fegyver);
 
   const opciók = data.konstansok.fegyverfogás_opciók as { id: string; név: string }[];
   // Egyfegyveres is the default: not worth showing in the summary
@@ -82,9 +82,9 @@ export function HarcFegyverSection({ data, karakter, session, setSession, pushUn
 
   // Kétkezes harc fortély harcmodor-követelményei a kézben lévő fegyverpárra (figyelmeztetés, nem tilt).
   const kétkezesHiány = kétkezesKövetelményHiány(karakter, session, data);
-  const fh = (idx: number) => getFegyverhossz(data, karakter.fegyverek[idx]?.alap ?? '');
-  const kétkezesTúlHosszú = session.kétkezes_harc && session.aktív_fegyver_bal_index >= 0
-    && !kétkezesHosszMegfelel(fh(session.aktív_fegyver_index), fh(session.aktív_fegyver_bal_index), data.konstansok);
+  const balFp = balFegyver(karakter, session);
+  const kétkezesTúlHosszú = session.fegyverfogás === 'kétkezes' && !!balFp
+    && !kétkezesHosszMegfelel(getFegyverhossz(data, jobbFegyver(karakter, session)?.alap ?? ''), getFegyverhossz(data, balFp.alap), data.konstansok);
 
   return (
     <div className={`harc-fegyver-section${összecsukva ? ' osszecsukva' : ''}`}>

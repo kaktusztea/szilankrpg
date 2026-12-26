@@ -22,12 +22,12 @@ describe('lookupFegyver', () => {
 describe('evaluateFeltétel', () => {
   const session = {
     fegyverfogás: '1K',
-    aktív_fegyver_index: 0,
+    aktív_fegyver: 'f0',
     aktív_helyzetek: ['Meglepetés'],
     aktív_taktikák: [{ név: 'Támadó' }],
     aktív_páncél: true,
   } as unknown as Session;
-  const karakter = { fegyverek: [{ alap: 'Hosszúkard' }] } as unknown as Karakter;
+  const karakter = { fegyverek: [{ id: 'f0', alap: 'Hosszúkard' }] } as unknown as Karakter;
 
   it('matches fegyverfogás', () => {
     expect(evaluateFeltétel('fegyverfogás:1K', session, karakter)).toBe(true);

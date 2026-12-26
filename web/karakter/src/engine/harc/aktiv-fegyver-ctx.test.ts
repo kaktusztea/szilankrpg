@@ -10,8 +10,8 @@ const data = {
   ],
 } as unknown as GameData;
 
-const karakter = { fegyverek: [{ alap: 'Hosszúkard' }, { alap: 'Tőr' }] } as unknown as Karakter;
-const sess = (idx: number) => ({ aktív_fegyver_index: idx } as unknown as Session);
+const karakter = { fegyverek: [{ id: 'kard_1', alap: 'Hosszúkard' }, { id: 'tőr_1', alap: 'Tőr' }] } as unknown as Karakter;
+const sess = (id: string) => ({ aktív_fegyver: id } as unknown as Session);
 
 const kard = { fegyver_név: 'Hosszúkard', TÉ: 60, VÉ: 70, támadások: 2 };
 const tőr = { fegyver_név: 'Tőr', TÉ: 40, VÉ: 50, támadások: 2 };
@@ -20,36 +20,36 @@ const base = { fegyverResults: [kard, tőr, pajzs], kétkezesResult: null, fogá
 
 describe('aktívJobbFegyverNév', () => {
   it('a kiválasztott fegyver megjelenített neve', () => {
-    expect(aktívJobbFegyverNév(karakter, sess(0), data)).toBe('Hosszúkard');
+    expect(aktívJobbFegyverNév(karakter, sess('kard_1'), data)).toBe('Hosszúkard');
   });
-  it('puszta kéz, ha nincs kiválasztva (negatív index)', () => {
-    expect(aktívJobbFegyverNév(karakter, sess(-1), data)).toBe('Puszta kéz');
+  it('puszta kéz, ha nincs kiválasztva', () => {
+    expect(aktívJobbFegyverNév(karakter, sess('puszta_kéz'), data)).toBe('Puszta kéz');
   });
 });
 
 describe('resolveAktívFegyverContext', () => {
   it('kétkezes harc mindent megelőz', () => {
     const kétkezes = { fegyver_név: 'Kétkezes', TÉ: 80, VÉ: 80, támadások: 3 };
-    const r = resolveAktívFegyverContext({ ...base, kétkezesResult: kétkezes }, karakter, sess(0), data);
+    const r = resolveAktívFegyverContext({ ...base, kétkezesResult: kétkezes }, karakter, sess('kard_1'), data);
     expect(r).toEqual({ result: kétkezes, veBónusz: 5, téExtra: 0 });
   });
 
   it('fegyverfogás: a jobb kéz fegyvere + fogás bónuszok', () => {
     const r = resolveAktívFegyverContext(
-      { ...base, fogásResult: { VÉ_bónusz: 8, TÉ_büntetés: -3 } }, karakter, sess(1), data);
+      { ...base, fogásResult: { VÉ_bónusz: 8, TÉ_büntetés: -3 } }, karakter, sess('tőr_1'), data);
     expect(r).toEqual({ result: tőr, veBónusz: 8, téExtra: -3 });
   });
 
-  it('pajzs mint fegyver (index -2)', () => {
-    const r = resolveAktívFegyverContext(base, karakter, sess(-2), data);
+  it('pajzs mint fegyver', () => {
+    const r = resolveAktívFegyverContext(base, karakter, sess('pajzs'), data);
     expect(r).toEqual({ result: pajzs, veBónusz: 5, téExtra: 0 });
   });
 
   it('alap eset: a jobb kéz fegyvere, pajzs VÉ bónusszal', () => {
-    expect(resolveAktívFegyverContext(base, karakter, sess(0), data)).toEqual({ result: kard, veBónusz: 5, téExtra: 0 });
+    expect(resolveAktívFegyverContext(base, karakter, sess('kard_1'), data)).toEqual({ result: kard, veBónusz: 5, téExtra: 0 });
   });
 
   it('null, ha az aktív fegyverhez nincs kiszámolt eredmény', () => {
-    expect(resolveAktívFegyverContext({ ...base, fegyverResults: [pajzs] }, karakter, sess(0), data)).toBeNull();
+    expect(resolveAktívFegyverContext({ ...base, fegyverResults: [pajzs] }, karakter, sess('kard_1'), data)).toBeNull();
   });
 });

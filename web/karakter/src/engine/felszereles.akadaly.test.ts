@@ -19,7 +19,7 @@ beforeAll(() => {
 
 /** Alap felszerelés „úton: true"-val (az Akadály-hatás csak ekkor él, md/010_03_07). */
 function útonFelsz(extra?: Partial<Karakter['felszerelés']>): Karakter['felszerelés'] {
-  return { tárgyak: [], kizárt_auto: [], külső: [], úton: true, ...extra };
+  return { tárgyak: [], úton: true, ...extra };
 }
 
 describe('akadályÁllapot', () => {
@@ -103,8 +103,8 @@ describe('akadályÁllapot', () => {
   it('a "külső tárolóban" pajzs NEM számít', () => {
     const k: Karakter = {
       ...base,
-      pajzs: { méret: 'nagy' },
-      felszerelés: útonFelsz({ külső: ['pajzs'] }),
+      pajzs: { méret: 'nagy', hely: 'külső' },
+      felszerelés: útonFelsz(),
     };
     expect(akadályÁllapot(k, data).állapot).toBe(0);
   });
@@ -116,7 +116,7 @@ describe('akadályÁllapot - "úton" gate (md/010_03_07: csak 1 nap után hat)',
       ...base,
       páncél: { ...base.páncél, alap: 'lemez' },
       session: { ...base.session, aktív_páncél: true },
-      felszerelés: { tárgyak: [], kizárt_auto: [], külső: [], úton: false },
+      felszerelés: { tárgyak: [], úton: false },
     };
     const r = akadályÁllapot(k, data);
     expect(r.állapot).toBe(0);
@@ -127,7 +127,7 @@ describe('akadályÁllapot - "úton" gate (md/010_03_07: csak 1 nap után hat)',
     const k: Karakter = {
       ...base,
       pajzs: { méret: 'nagy' },
-      felszerelés: { tárgyak: [], kizárt_auto: [], külső: [] },
+      felszerelés: { tárgyak: [] },
     };
     expect(akadályÁllapot(k, data).állapot).toBe(2);
   });
@@ -162,7 +162,6 @@ describe('felszerelésVagyAkadályJelző (✏️ chip piros pötty)', () => {
       ...base,
       felszerelés: {
         tárgyak: [{ név: 'A', méret: 'nagy' }, { név: 'B', méret: 'nagy' }],
-        kizárt_auto: [], külső: [],
       },
     };
     // keret = 2 + Erő(0) = 2; terhelés = 2+2 = 4 > 2

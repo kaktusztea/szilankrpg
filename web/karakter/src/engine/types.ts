@@ -32,15 +32,18 @@ export interface Fortely {
 }
 
 export interface FegyverPeldany {
+  /** Példány-azonosító (engine/fegyver-id.ts, pl. `tőr_1`): a session erre hivatkozik. */
+  id: string;
   alap: string;
   név: string;
   anyag: string;
   idea: number;
-  /** A karakternél van-e (Felszerelés keret: számít). false → kikerül + Harc fülön nem választható. Default true. */
-  felszerelésben: boolean;
+  /** 'nincs' → a Harc fülön nem választható. */
+  hely?: Hely;
 }
 
 export interface TavfegyverPeldany {
+  id: string;
   alap: string;
   idea: number;
 }
@@ -55,20 +58,26 @@ export interface PancelPeldany {
   végtagvédettség: number;
   méret_illeszkedés: string;
   rongálódás: number;
+  /** Csak 'külső' lehet: a viselve / nincs nálad állapot a `session.aktív_páncél`. */
+  hely?: Hely;
 }
 
 export interface PajzsPeldany {
   méret: string;  // 'kis' | 'közepes' | 'nagy' | ''
   /** Pajzsrongáló extra (md/068_01_03): tartós Pajzs-VÉ levonás, csak javíttatás szünteti meg. */
   vé_levonás?: number;
+  /** 'nincs' → Fegyver + pajzs fogás nem választható. */
+  hely?: Hely;
 }
+
+/** Hol van a tárgy / fegyver / pajzs / páncél: hiányzik = nálad; 'nincs' = nincs nálad; 'külső' = külső tárolóban
+ * (lovon / szekéren). Mindkét érték kiveszi a Felszerelés-terhelésből. */
+export type Hely = 'nincs' | 'külső';
 
 export interface FelszerelésTárgy {
   név: string;
   méret: 'kicsi' | 'közepes' | 'nagy';
-  /** Hol van a tárgy: default (hiányzó) = nálad; 'nincs' = nincs nálad; 'külső' = külső tárolóban
-   * (lovon/szekéren). A 'nincs' és 'külső' egyaránt kiveszi a terhelésből (0 pont, kiszürkítve). */
-  hely?: 'nincs' | 'külső';
+  hely?: Hely;
 }
 
 export interface Előtörténet {
@@ -105,10 +114,10 @@ export interface Session {
   vé_history: number[];
   manőver_pont_használt: number;
   sebzések: SebzésRubrika[];
-  aktív_fegyver_index: number;
-  aktív_fegyver_bal_index: number;
-  kétkezes_harc: boolean;
-  aktív_pajzs: boolean;
+  /** Ügyesebb kéz: `fegyverek[].id` / `puszta_kéz` / `pajzs` (engine/fegyver-id.ts). */
+  aktív_fegyver: string;
+  /** Gyengébb kéz: `fegyverek[].id`, '' = nincs. */
+  aktív_fegyver_bal: string;
   aktív_páncél: boolean;
   aktív_taktikák: AktívTaktika[];
   aktív_helyzetek: string[];
@@ -120,7 +129,8 @@ export interface Session {
   narratív_módosítók: NarratívMódosító[];
   harci_akrobatika: boolean;
   fegyverfogás: 'egyfegyveres' | 'fegyver_pajzs' | 'fegyver_hárító' | 'kétkezes';
-  aktív_távfegyver_index: number;
+  /** `távfegyverek[].id` / `alkalmatlan:<fegyver név>` / `alkalmi_tárgy`, '' = nincs. */
+  aktív_távfegyver: string;
   ké_dobások: number[];
   té_dobások: TéDobás[];
   /** Pajzsbénító extra id (md/068_01_03): a pajzsba akadt fegyver extrája, kihúzásig (l. pajzsBénítás). */
@@ -132,7 +142,7 @@ export interface TéDobás {
   /** Hiányzik, ha nem volt támadó dobás (pl. sikertelen manőver V dobás nélkül). */
   té?: number;
   sp?: number;
-  veCsökkentés?: number;
+  vé_csökkentés?: number;
 }
 
 /** Egy automatikus státusz-forrás nyilvántartása (`Session.auto_státuszok`, engine/statusz.ts `autoStátuszLépés`). */
@@ -150,12 +160,11 @@ export interface Checkpoint {
   id: string;               // nanoid 8 char
   név: string;              // max 20 karakter
   dátum: string;            // ISO timestamp
-  snapshot: Partial<Karakter>;  // full state snapshot (session, checkpoints, uid, id_leíró nélkül)
+  snapshot: Partial<Karakter>;  // full state snapshot (session, checkpoints, uid nélkül)
 }
 
 export interface Karakter {
   uid: string;
-  id_leíró: string;
   schema_version: number;
   név: string;
   becenév: string;
@@ -178,7 +187,7 @@ export interface Karakter {
   távfegyverek: TavfegyverPeldany[];
   páncél: PancelPeldany;
   pajzs: PajzsPeldany;
-  felszerelés: { tárgyak: FelszerelésTárgy[]; kizárt_auto: ('pajzs' | 'páncél')[]; külső: string[]; /** Default igen: hiányzó = true, csak explicit false = nem. */ úton?: boolean };
+  felszerelés: { tárgyak: FelszerelésTárgy[]; /** Default igen: hiányzó = true, csak explicit false = nem. */ úton?: boolean };
   előtörténet: Előtörténet;
   jegyzetek: string;
   napló: NaploBejegyzes[];
@@ -186,11 +195,11 @@ export interface Karakter {
   session: Session;
   /**
    * Kiterjesztő fortélyok manuális teljesül/nem-teljesül felülbírálása képzettségenként.
-   * Kulcs: `"${képzettségNév}|${fortélyNév}"`. A kulcs JELENLÉTE = az automatikus
+   * Kulcs: `"${képzettség kulcs}|${fortély id}"` (`negálásKulcs`). A kulcs JELENLÉTE = az automatikus
    * kiértékelés (legalább 1× felvéve?) NEGÁLVA. Csak többszörösen felvehető fortélyokra
-   * (a KM dönti el, a *kapcsolódó* spec_elem van-e felvéve - gépileg nem tudható). Opcionális.
+   * (a KM dönti el, a *kapcsolódó* spec_elem van-e felvéve - gépileg nem tudható).
    */
-  kiterjesztés_negálva?: string[];
+  kiterjesztés_negálva: string[];
   /** Élőholt / szörny regeneráció kör elején (md/064_02_09). Opcionális: hiánya = nincs. */
   lény_regeneráció?: LényRegeneráció;
 }
@@ -205,7 +214,7 @@ export interface LényRegeneráció { vé_teljes: boolean; ép: number }
 export type StoredKarakter = Karakter & { _undo?: unknown };
 
 // ============================================================
-// Default előtörténet (betöltéskor hiányzó előtörténet pótlása)
+// Default előtörténet (megosztó link: csak a származás_helye megy át)
 // ============================================================
 
 export const DEFAULT_ELOTORTENET: Előtörténet = {
@@ -216,7 +225,7 @@ export const DEFAULT_ELOTORTENET: Előtörténet = {
 };
 
 // ============================================================
-// Default session (betöltéskor hiányzó session pótlása)
+// Default session (új / linkből érkező karakter, checkpoint visszaállítás)
 // ============================================================
 
 export const DEFAULT_SESSION: Session = {
@@ -225,10 +234,8 @@ export const DEFAULT_SESSION: Session = {
   vé_history: [],
   manőver_pont_használt: 0,
   sebzések: [],
-  aktív_fegyver_index: 0,
-  aktív_fegyver_bal_index: -1,
-  kétkezes_harc: false,
-  aktív_pajzs: false,
+  aktív_fegyver: 'puszta_kéz',
+  aktív_fegyver_bal: '',
   aktív_páncél: true,
   aktív_taktikák: [],
   aktív_helyzetek: [],
@@ -238,7 +245,7 @@ export const DEFAULT_SESSION: Session = {
   narratív_módosítók: [],
   harci_akrobatika: false,
   fegyverfogás: 'egyfegyveres',
-  aktív_távfegyver_index: -1,
+  aktív_távfegyver: '',
   ké_dobások: [],
   té_dobások: [],
 };

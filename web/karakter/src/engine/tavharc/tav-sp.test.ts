@@ -47,11 +47,11 @@ describe('calcTávSP', () => {
 });
 
 describe('getAktívTfDef - hajítás alkalmatlan fegyverrel / tárggyal (md/074)', () => {
-  const sp = (elem: string, eltolás = 0) => {
+  const sp = (elem: string, aktív = `alkalmatlan:${elem}`) => {
     const x = { ...alap, fortélyok: [
       { id: 'alkalmatlan_fegyver_hajítása', elem, fok: 1 }, { id: 'alkalmatlan_tárgyak_hajítása', elem: '', fok: 1 },
     ] } as Karakter;
-    return getAktívTfDef(x, { ...x.session, aktív_távfegyver_index: x.távfegyverek.length + eltolás }, data, getAlkalmatlanInfo(x, data))?.SP;
+    return getAktívTfDef(x, { ...x.session, aktív_távfegyver: aktív }, data, getAlkalmatlanInfo(x, data))?.SP;
   };
 
   it('a fegyver elsődleges módjának SP-je - 5', () => {
@@ -60,7 +60,7 @@ describe('getAktívTfDef - hajítás alkalmatlan fegyverrel / tárggyal (md/074)
     }
   });
   it('alkalmi tárgy és ismeretlen fegyver: -5', () => {
-    expect(sp('Kard, lovag', 1)).toBe(-5);
+    expect(sp('Kard, lovag', 'alkalmi_tárgy')).toBe(-5);
     expect(sp('Nincs ilyen')).toBe(-5);
   });
 });

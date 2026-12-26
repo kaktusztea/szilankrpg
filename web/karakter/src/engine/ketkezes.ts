@@ -1,3 +1,4 @@
+import { balFegyver, jobbFegyver } from './fegyver-id';
 import type { Karakter, Session } from './types';
 import type { KonstansokRaw, GameData, FegyverAlap } from './data-types';
 import { ideaDelta } from './utils';
@@ -156,8 +157,8 @@ export function kétkezesKövetelményHiány(
   const fok = fortélyFok(k.fortélyok, 'kétkezes_harc');
   const fokDef = fortélyDef(data, 'kétkezes_harc')?.fokok.find(f => f.fok === fok);
   const kövek = (fokDef?.követelmények ?? []).filter(kv => kv.feltétel === 'fegyverfogás:kétkezes' && kv.alcél);
-  const jobb = lookupFegyver(data.fegyverek, k.fegyverek[session.aktív_fegyver_index]?.alap ?? '');
-  const bal = lookupFegyver(data.fegyverek, k.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '');
+  const jobb = lookupFegyver(data.fegyverek, jobbFegyver(k, session)?.alap ?? '');
+  const bal = lookupFegyver(data.fegyverek, balFegyver(k, session)?.alap ?? '');
   if (!kövek.length || !jobb || !bal) return [];
   const [nagyobb, kisebb] = jobb.fegyverhossz >= bal.fegyverhossz ? [jobb, bal] : [bal, jobb];
   const hiány: string[] = [];

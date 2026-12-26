@@ -1,3 +1,4 @@
+import { jobbFegyver, PAJZS_ID } from '../fegyver-id';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
 import { lookupFegyver } from '../lookup';
@@ -21,15 +22,14 @@ interface ComputedRész<R extends FegyverResult> {
 
 /** Az aktív (jobb kéz) fegyver megjelenített neve; puszta kéz, ha nincs kiválasztva. */
 export function aktívJobbFegyverNév(karakter: Karakter, session: Session, data: GameData): string {
-  const idx = session.aktív_fegyver_index;
-  const fp = idx >= 0 ? karakter.fegyverek[idx] : null;
+  const fp = jobbFegyver(karakter, session);
   if (!fp) return 'Puszta kéz';
   return lookupFegyver(data.fegyverek, fp.alap)?.név ?? 'Puszta kéz';
 }
 
 /**
  * Melyik fegyver harcértékei kerülnek a Harc fül fejlécébe, és milyen extrákkal?
- * Prioritás: kétkezes harc → fegyverfogás → pajzs (index -2) → aktív jobb kéz.
+ * Prioritás: kétkezes harc → fegyverfogás → pajzs → aktív jobb kéz.
  * `null`, ha az adott fegyverhez nincs kiszámolt eredmény.
  */
 export function resolveAktívFegyverContext<R extends FegyverResult>(
@@ -50,7 +50,7 @@ export function resolveAktívFegyverContext<R extends FegyverResult>(
     return r ? { result: r, veBónusz: hc.fogásResult.VÉ_bónusz, téExtra: hc.fogásResult.TÉ_büntetés } : null;
   }
 
-  if (session.aktív_fegyver_index === -2) {   // -2 = pajzs mint fegyver
+  if (session.aktív_fegyver === PAJZS_ID) {
     const r = hc.fegyverResults.find(fr => fr.fegyver_név === (hc.pajzsFegyverNév ?? ''));
     return r ? { result: r, veBónusz: hc.pajzsVÉ, téExtra: 0 } : null;
   }

@@ -4,6 +4,6 @@
   {"lépés": "lövés", "ki": "b", "cél": "a", "távolság": 28, "kitérés": "íjak", "dobások": [8]},
   {"lépés": "lövés", "ki": "b", "cél": "a", "távolság": 8, "kitérés": "íjak", "dobások": [2]},
   {"lépés": "területlövés", "lövészek": ["a"], "célpontok": ["b"], "távolság": 60, "pajzs": {"b": "közepes"}, "íj": "Rövid íj", "dobások": [20]},
-  {"lépés": "beállít", "ki": "a", "mező": "távfegyverek", "érték": [{"alap": "Hajítótőr", "idea": 0}]},
+  {"lépés": "beállít", "ki": "a", "mező": "távfegyverek", "érték": [{"id": "rövid_íj_1", "alap": "Hajítótőr", "idea": 0}]},
   {"lépés": "lövés", "ki": "a", "cél": "b", "távolság": 6, "páros": true}
 ]

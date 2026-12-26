@@ -1,3 +1,4 @@
+import { balFegyver } from '../fegyver-id';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
 import { calcHarcComputed } from './harc-computed';
@@ -28,7 +29,7 @@ export function harcFejlécÉrtékek(data: GameData, karakter: Karakter, session
   // md/065_05: in kétkezes harc the dominant hand's weapon deals the damage - unless attacking with the weaker hand
   // (Gyengébb kéz helyzet: `letilt ügyesebb_kéz_sebzés`): then the left hand's weapon (SP, Átütés, módok).
   const gyengébbKéz = !!hc.kétkezesResult && gyűjtHelyzetEffektek(session, data).some(e => e.mód === 'letilt' && e.cél === 'ügyesebb_kéz_sebzés');
-  const balNév = gyengébbKéz ? lookupFegyver(data.fegyverek, karakter.fegyverek[session.aktív_fegyver_bal_index]?.alap ?? '')?.név : undefined;
+  const balNév = gyengébbKéz ? lookupFegyver(data.fegyverek, balFegyver(karakter, session)?.alap ?? '')?.név : undefined;
   const sebző = (balNév && hc.fegyverResults.find(r => r.fegyver_név === balNév)) || ctx?.result;
   // result.SP excludes tactic SP (the weapon table adds it separately); the roll needs it included.
   const aktívSP = sebző ? sebző.SP + hc.taktikaMods['SP'] : null;

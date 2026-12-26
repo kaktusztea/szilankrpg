@@ -7,7 +7,7 @@ import { installLocalStorage } from '../__tests__/localstorage-stub';
 
 function makeItem(uid: string, név = uid): BackupItem {
   return {
-    karakter: { uid, id_leíró: `${név}-1sz`, név, tsz: 1 } as Karakter,
+    karakter: { uid, név, tsz: 1 } as Karakter,
     undo: [{ tag: uid }],
   };
 }

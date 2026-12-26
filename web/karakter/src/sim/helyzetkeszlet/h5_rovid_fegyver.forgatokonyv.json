@@ -17,8 +17,7 @@
         "session.narratív_módosítók": [],
         "session.vé_csökkenés": 0,
         "session.fegyverfogás": "egyfegyveres",
-        "session.kétkezes_harc": false,
-        "session.aktív_fegyver_bal_index": -1,
+        "session.aktív_fegyver_bal": "",
         "fegyverek.0.alap": "Tőr"
       }
     },
@@ -35,8 +34,7 @@
         "session.narratív_módosítók": [],
         "session.vé_csökkenés": 0,
         "session.fegyverfogás": "egyfegyveres",
-        "session.kétkezes_harc": false,
-        "session.aktív_fegyver_bal_index": -1,
+        "session.aktív_fegyver_bal": "",
         "fegyverek.0.alap": "Kard, kétkezes",
         "HM_TÉ": 5,
         "HM_VÉ": 5

@@ -1,3 +1,4 @@
+import { aktívTávfegyver, ALKALMI_TÁRGY_ID, alkalmatlanId } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import { képzettségSzint, fortélyFok } from '../azonosito';
 import type { Karakter, Session } from '../types';
@@ -46,7 +47,7 @@ export function getAlkalmatlanInfo(k: Karakter, data: GameData): AlkalmatlanInfo
   const fortélyNevek = k.fortélyok
     .filter(f => f.id === 'alkalmatlan_fegyver_hajítása' && f.elem)
     .map(f => f.elem);
-  const sajátNevek = [...k.fegyverek.filter(f => f.felszerelésben !== false).map(f => f.alap), buildPajzsFegyverNév(k)]
+  const sajátNevek = [...k.fegyverek.filter(f => f.hely !== 'nincs').map(f => f.alap), buildPajzsFegyverNév(k)]
     .filter((n): n is string => !!n && !lookupTávfegyver(data.tavfegyverek, n))
     .filter(n => { const sp = lookupFegyver(data.fegyverek, n)?.módok[0]?.SP; return sp !== undefined && sp !== SP_NINCS; });
   const nevek = [...new Set([...fortélyNevek, ...sajátNevek])];
@@ -67,10 +68,9 @@ export function getAlkalmatlanInfo(k: Karakter, data: GameData): AlkalmatlanInfo
  * not stored, so the melee rolls do not get it.
  */
 export function távharcSession(k: Karakter, session: Session, data: GameData, alkalmatlan = getAlkalmatlanInfo(k, data)): Session {
-  const idx = session.aktív_távfegyver_index - k.távfegyverek.length;
-  const id = idx < 0 ? null
-    : idx < alkalmatlan.nevek.length ? 'hajítás_alkalmatlan_fegyverrel'
-    : idx === alkalmatlan.nevek.length && alkalmatlan.alkalmiTárgyDef ? 'hajítás_nem_dobásra_készített'
+  const aktív = session.aktív_távfegyver;
+  const id = alkalmatlan.nevek.some(n => alkalmatlanId(n) === aktív) ? 'hajítás_alkalmatlan_fegyverrel'
+    : aktív === ALKALMI_TÁRGY_ID && alkalmatlan.alkalmiTárgyDef ? 'hajítás_nem_dobásra_készített'
     : null;
   const def = id ? helyzetDefId(data, id) : undefined;
   if (!def || session.aktív_helyzetek.includes(def.név)) return session;
@@ -84,19 +84,16 @@ export function távharcSession(k: Karakter, session: Session, data: GameData, a
 export function getAktívTfDef(
   k: Karakter, session: Session, data: GameData, alkalmatlan: AlkalmatlanInfo
 ): TavfegyverAlap | undefined {
-  const idx = session.aktív_távfegyver_index;
-  const peldany = k.távfegyverek[idx];
+  const peldany = aktívTávfegyver(k, session);
   if (peldany) return lookupTávfegyver(data.tavfegyverek, peldany.alap);
 
-  const alkStartIdx = k.távfegyverek.length;
-  const alkEndIdx = alkStartIdx + alkalmatlan.nevek.length;
-  if (idx >= alkStartIdx && idx < alkEndIdx) {
+  const alkalmatlanNév = alkalmatlan.nevek.find(n => alkalmatlanId(n) === session.aktív_távfegyver);
+  if (alkalmatlanNév) {
     // md/074 Hajítás alkalmatlan fegyverrel: the weapon's own SP (primary mode) - 5; the def's SP is that -5.
-    const sp = lookupFegyver(data.fegyverek, alkalmatlan.nevek[idx - alkStartIdx])?.módok[0]?.SP;
+    const sp = lookupFegyver(data.fegyverek, alkalmatlanNév)?.módok[0]?.SP;
     return alkalmatlan.def && { ...alkalmatlan.def, SP: alkalmatlan.def.SP + (sp === undefined || sp === SP_NINCS ? 0 : sp) };
   }
-  if (idx === alkEndIdx && alkalmatlan.alkalmiTárgyDef) return alkalmatlan.alkalmiTárgyDef;
-  return undefined;
+  return session.aktív_távfegyver === ALKALMI_TÁRGY_ID ? alkalmatlan.alkalmiTárgyDef : undefined;
 }
 
 // --- Mesterfegyver: l. mesterfegyver-calc.ts ---
@@ -106,10 +103,10 @@ export function getAktívTfDef(
 export function getFortélyCÉ(k: Karakter, data: GameData, session: Session, fegyverAlap?: string): number {
   const aktívFeltételek = buildAktívFeltételek(session, data);
   let total = 0;
-  // Resolve target weapon def (explicit or from session index)
+  // Resolve target weapon def (explicit or the active one)
   const tfPeldanyR = fegyverAlap
     ? { alap: fegyverAlap }
-    : k.távfegyverek[session.aktív_távfegyver_index];
+    : aktívTávfegyver(k, session);
   const tfDefR = tfPeldanyR
     ? lookupTávfegyver(data.tavfegyverek, tfPeldanyR.alap)
     : undefined;
@@ -178,7 +175,7 @@ export function calcCÉBontás(k: Karakter, data: GameData, session: Session, de
   const harcmodorSzint = képzettségSzint(k.képzettségek, `távolsági_harcmodor/${harcmodorNév.toLowerCase()}`);
   const harcmodorCÉ = data.harcmodorBonusz.find(b => b.szint === harcmodorSzint)?.CÉ ?? -9;
   const fegyverCÉ = def?.CÉ ?? 0;
-  const mfAlap = fegyverAlap ?? k.távfegyverek[session.aktív_távfegyver_index]?.alap ?? '';
+  const mfAlap = fegyverAlap ?? aktívTávfegyver(k, session)?.alap ?? '';
   const mfFok = def ? getMfFok(k, mfAlap) : 0;
   const mfCÉ = konstansok.mesterfegyver_bónuszok.find(b => b.fok === mfFok)?.CÉ ?? 0;
   const inp = getCÉInputs(k, def, idea);

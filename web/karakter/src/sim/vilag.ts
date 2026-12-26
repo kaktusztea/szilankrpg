@@ -1,7 +1,8 @@
+import { alapSession, fegyverHivatkozásHiba } from '../engine/fegyver-id';
 import { readFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import type { GameData } from '../engine/data-loader';
-import { DEFAULT_SESSION, type Karakter } from '../engine/types';
+import type { Karakter } from '../engine/types';
 import { validateKarakter, validateKarakterData } from '../engine/validate';
 import { akadályÁllapot } from '../engine/felszereles';
 import { harcFejlécÉrtékek } from './harc-cache';
@@ -161,9 +162,9 @@ export function kezdőVilág(f: Forgatókönyv, data: GameData): Világ {
     idk.add(h.id);
     if (typeof h.karakter === 'string') throw new SimHiba(`${h.id}: a karakter útvonal nincs feloldva (${h.karakter})`);
     if (h.njk !== undefined && !NJK_FAJTÁK.includes(h.njk)) throw new SimHiba(`${h.id}: njk: ${NJK_FAJTÁK.map(x => `"${x}"`).join(' / ')}`);
-    // The app merges the default session on load (older saves); the template changes come before the checks.
+    // A hand-written karakter may leave out session fields; the template changes come before the checks.
     const k = structuredClone(h.karakter);
-    k.session = { ...DEFAULT_SESSION, ...k.session };
+    k.session = { ...alapSession(k.fegyverek ?? []), ...k.session };
     // Optional karakter field: present (as "none") so a scenario's `módosít` can set it.
     k.lény_regeneráció ??= { vé_teljes: false, ép: 0 };
     // Akadály (md/010_03_07) needs a day of travel: in a scene default to "not travelling" unless the file says úton: true.
@@ -173,7 +174,8 @@ export function kezdőVilág(f: Forgatókönyv, data: GameData): Világ {
     }
     const v = validateKarakter(k);
     if (!v.valid) throw new SimHiba(`${h.id}: érvénytelen karakter: ${v.missing.join(', ')}`);
-    const adatHiba = validateKarakterData(k, data);
+    const adatHiba = validateKarakterData(k, data)
+      ?? fegyverHivatkozásHiba(k, 'aktív_fegyver') ?? fegyverHivatkozásHiba(k, 'aktív_fegyver_bal') ?? fegyverHivatkozásHiba(k, 'aktív_távfegyver');
     if (adatHiba) throw new SimHiba(`${h.id}: ${adatHiba}`);
     if (h.njk === 'átlag') k.session.manőver_pont_használt = calcManőverPont(k, data);
     // ... and applies the automatic státuszok (mount effect).

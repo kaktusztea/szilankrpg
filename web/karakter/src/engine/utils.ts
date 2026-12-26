@@ -1,3 +1,4 @@
+import { jobbFegyver } from './fegyver-id';
 import type { Session, SessionBoolKulcs, Karakter, Kepzettseg } from './types';
 import type { GameData } from './data-loader';
 import { képzKulcs, képzettségNév, képzettségSzint, HARCMODOR_ID } from './azonosito';
@@ -27,7 +28,7 @@ export function evaluateFeltétel(feltétel: string, session: Session, karakter:
     case 'fegyverfogás':
       return session.fegyverfogás === érték;
     case 'fegyver':
-      return (karakter.fegyverek[session.aktív_fegyver_index]?.alap?.toLowerCase() ?? '') === érték.toLowerCase();
+      return (jobbFegyver(karakter, session)?.alap?.toLowerCase() ?? '') === érték.toLowerCase();
     case 'harci_helyzet':
     case 'szituáció':
       return session.aktív_helyzetek.includes(érték);

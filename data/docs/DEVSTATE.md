@@ -36,11 +36,11 @@ Nyitott tételek: wiki [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LAT
 ---
 ## Fontos adatmodell összefoglaló
 
-### Karakter séma (v2)
+### Karakter séma (v4)
 - Egyetlen JSON (`karakter + session`), NEM tartalmaz számított értékeket. Séma: `data/schemas/karakter.yaml`, típus: `engine/types.ts`
 - `session`: runtime harc state (vé_csökkenés, aktív_taktikák, fegyverfogás, stb.)
 - `előtörténet`: biográfiai mezők (`{ származás_helye, szociális_érzék, külső, előtörténet }`) - Előtörténet overlay (Becenév-kapszula tekercs gombja)
-- `felszerelés`: kézi tárgyak (`tárgyak[]`, `méret`) + `kizárt_auto` (pajzs/páncél); a fegyver a saját `felszerelésben` flagjét használja (→ engine_spec §15)
+- `felszerelés`: kézi tárgyak (`tárgyak[]`, `méret`); hogy egy fegyver / pajzs / páncél / tárgy nálad van-e, a saját `hely` mezője mondja meg (→ engine_spec §15)
 - `napló[]`, `jegyzetek`: kaland-bejegyzések, szabad jegyzet (Verziók/Napló/Jegyzetek overlay)
 - `checkpoints[]`: kiemelt karakter verziók (snapshot-alapú, → engine_spec §31b)
 - Multi-slot localStorage: `szilank_char_{uid}`, max 16 slot, ebből max 10 NJK (`ui-constants.ts`: `MAX_KARAKTER_DB`, `MAX_NJK_DB`)

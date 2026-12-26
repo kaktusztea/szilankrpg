@@ -48,7 +48,7 @@ interface Props {
   extraKontextus?: ExtraKontextus;
   /** A sikertelen manőver (V dobás, ha volt) + a fix VÉ-csökkentésének a TÉ-chip history-ba vezetése
    *  (ugyanaz a `té_dobások` tömb, mint a Támadó dobásnál - a megjelenített érték az ellenfélé). */
-  onTéDobás?: (té: number | undefined, veCsökkentés: number) => void;
+  onTéDobás?: (té: number | undefined, vé_csökkentés: number) => void;
   /** Harcképtelen (md/081, `harcképtelenForrások`): passzív módban a Megakasztás / Végrehajtás kimarad, csak az Ellenpróba. */
   harcképtelen?: boolean;
   onClose: () => void;
