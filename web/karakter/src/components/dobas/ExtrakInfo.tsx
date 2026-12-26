@@ -36,7 +36,7 @@ export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver 
   kontextus: ExtraKontextus;
   /** Manőver ablak: csak az épp választott manőverre ható extrák (a többi dobásnál a teljes lista). */
   csakManőver?: boolean;
-  /** Icon variant (Támadó / Célzó header): a lightbulb button with a green dot when any extra is active. */
+  /** Icon variant (Támadó / Célzó header): a pulsing sword button with a green dot when any extra is active. */
   ikon?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -51,7 +51,7 @@ export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver 
       {ikon ? (
         <button type="button" className="extrak-ikon-btn" onClick={() => setOpen(true)}
           title={`Fegyver extrák${aktívDb > 0 ? ` (${aktívDb} aktív)` : ''}`} aria-label="Fegyver extrák">
-          <Ikon név="infó" />{vanAktív && <span className="extrak-ikon-pont" />}
+          <Ikon név="fegyverExtra" />{vanAktív && <span className="extrak-ikon-pont" />}
         </button>
       ) : (
         <button
@@ -59,7 +59,7 @@ export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver 
           onClick={() => setOpen(true)}
           title="Fegyver extrák"
         >
-          <Ikon név="infó" /> Fegyver extrák{aktívDb > 0 ? ` (${aktívDb} aktív)` : ''}
+          <Ikon név="fegyverExtra" /> Fegyver extrák{aktívDb > 0 ? ` (${aktívDb} aktív)` : ''}
         </button>
       )}
       {open && (

@@ -425,9 +425,11 @@
   position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
   display: inline-flex; padding: 6px; background: none; border: none; cursor: pointer;
   color: var(--text-soft); font-size: 20px; line-height: 1;
+  animation: fv-info-glow 2.4s ease-in-out infinite;
 }
+@media (prefers-reduced-motion: reduce) { .extrak-ikon-btn { animation: none; } }
 .extrak-ikon-pont {
-  position: absolute; right: 3px; top: 3px; width: 8px; height: 8px; border-radius: 50%;
+  position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; border-radius: 50%;
   background: var(--success); border: 1px solid var(--surface);
 }
 /* Formula: "25 + k20" (Célzó: "18 + k20 vs 25") */

@@ -54,7 +54,19 @@ function Vallalas({ size, className }: { size: number | string; className: strin
   );
 }
 
-const SAJÁT_IKONOK = { kocka: Kocka, vállalás: Vallalas };
+function FegyverExtra({ size, className }: { size: number | string; className: string }) {
+  // Weapon extras: lucide's Sword outline with a small "+" in the free corner above the blade
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}
+      strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M9.5 17.5 20.414 6.586A2 2 0 0 0 21 5.172V3h-2.172a2 2 0 0 0-1.414.586L6.5 14.5" />
+      <path d="m11 19-6-6M5 21l-2-2M8 16l-4 4" />
+      <path d="M6 3v6M3 6h6" />
+    </svg>
+  );
+}
+
+const SAJÁT_IKONOK = { kocka: Kocka, vállalás: Vallalas, fegyverExtra: FegyverExtra };
 
 export type IkonNév = keyof typeof IKONOK | keyof typeof SAJÁT_IKONOK;
 

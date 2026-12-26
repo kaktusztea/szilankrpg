@@ -328,7 +328,7 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
   K20Reszek.tsx            k20 dobás-popupok közös részei (KÉ / Támadó / Célzó / Sebzés / Manőver): `K20Eredmény`, `useEHSzint`, `MegjegyzesLista`, `DobasKeplet`, `BontasNyil`, `k20BontásSzöveg`, `kéziDobás`
   ElonyLepteto.tsx         Előny/Hátrány léptető (− érték +) - Támadó / Célzó dobás, Manőver Végrehajtás
   ForrasLista.tsx          E/H források listája a léptető alatt (badge: Előny/Hátrány/Enyhít) + kézi felülírás jelzés (vissza a forrásokra)
-  ExtrakInfo.tsx           "Extrák" gomb (💡, pulzál ha van aktív) + popup: extrák listája státusz-jelzéssel (Támadó + Manőver popupban a kézben lévő tárgyaké, forrással; Sebzés popupban a sebző fegyveré)
+  ExtrakInfo.tsx           "Extrák" gomb (kard „+" jellel; fejléc-ikonként mindig, szöveges gombként aktív extránál pulzál) + popup: extrák listája státusz-jelzéssel (Támadó + Manőver popupban a kézben lévő tárgyaké, forrással; Sebzés popupban a sebző fegyveré)
   KeziBonuszBtn.tsx        Kézi „Statikus bónuszok" gomb + popup (Támadó / CÉ / Manőver dobás)
   ManoverDobasPopup.tsx    Manőver dobás popup (követelmény 0. lépés Normál/Erős, fázis lépegetés, Siker/Kudarc, helyzetfüggő módosítók, MP+TÉ popup, passzív „Ellenem" kapszula)
   ManoverDobasReszek.tsx   A manőver popup al-komponensei (dobó-sor, követelmény-lépés, fázis-gombok, végeredmény, módosító / MP / TÉ popupok)
