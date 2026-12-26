@@ -71,6 +71,17 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
     expect(véTé(kar('közepes', 1, 20))).toEqual([0, -3]);  // a TÉ levonás 0 VÉ-nél is marad
   });
 
+  it('hárítófegyver VÉ-je (+ Mesterfegyver) csak a fortéllyal jár', () => {
+    const ve = (...fortélyok: object[]) => calcFogas(
+      { ...kar('', 0), fortélyok, fegyverek: [{ id: 'f0', alap: 'Hárító: Köpeny' }] } as unknown as Karakter,
+      { ...session, fegyverfogás: 'fegyver_hárító', aktív_fegyver_bal: 'f0' }, data, {}).fogásResult?.VÉ_bónusz;
+    const mf = { id: 'mesterfegyver', elem: 'Hárító: Köpeny', fok: 1 }, h = { id: 'hárítófegyver_használat', elem: '', fok: 1 };
+    expect(ve()).toBeUndefined();
+    expect(ve(mf)).toBeUndefined();
+    expect(ve(h)).toBe(3);
+    expect(ve(h, mf)).toBeGreaterThan(3);
+  });
+
   it('pajzsBénítás: levonás és helyzet név az adatból', () => {
     expect(pajzsBénítás(data, 'pajzsbénító_kisebb')).toEqual({ levonás: 3, helyzet: 'Blokkolt - közepesen' });
     expect(pajzsBénítás(data, undefined)).toBeNull();

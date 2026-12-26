@@ -20,16 +20,16 @@ Hárító: Csatakesztyű
     Manőver Lefegyverzés ellene nehezebb
     Fegyvertörés-immunis
     Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
   Súly: átlagos;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív
-    VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi
-    VÉ jár, további bónusz nem.
+  Megjegyzés: Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár.
 ```
 
 ```
 Hárító: Köpeny
-  TÉ: 0;  VÉ: 3;  SP: -20
+  TÉ: 0;  VÉ: 3;  SP: +0
   Sebesség: 99
   Hossz: 0
   Átütés: 0
@@ -42,10 +42,11 @@ Hárító: Köpeny
   Extrák:
     Hárítás csak rövid fegyver ellen
     Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
   Súly: könnyű;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
+  Megjegyzés: -
 ```
 
 ```

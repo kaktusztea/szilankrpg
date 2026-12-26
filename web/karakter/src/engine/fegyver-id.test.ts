@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
-import { fegyverFelvéve, fegyverHivatkozásHiba, fegyverIdHiba, újFegyverId } from './fegyver-id';
+import { alapSession, fegyverFelvéve, fegyverHivatkozásHiba, fegyverIdHiba, újFegyverId } from './fegyver-id';
+import { buildFegyverOpciók } from './harc/fegyver-helpers';
 import { kézSzinkron } from './taktika/helyzet-helpers';
 import type { Karakter, Session } from './types';
 
@@ -23,6 +24,17 @@ describe('fegyver-példány id', () => {
     expect(egy.session.aktív_fegyver).toBe('tőr_1');
     const két = fegyverFelvéve(egy, új('Tőr'));
     expect([két.fegyverek.map(f => f.id), két.session.aktív_fegyver]).toEqual([['tőr_1', 'tőr_2'], 'tőr_1']);
+  });
+  it('hárítófegyver nem kerül az ügyesebb kézbe (első fegyver, új session, régi mentés)', () => {
+    const h = fegyverFelvéve({ ...alap, fegyverek: [], session: { ...alap.session, aktív_fegyver: 'puszta_kéz' } }, új('Hárító: Tonfa'));
+    expect(h.session.aktív_fegyver).toBe('puszta_kéz');
+    const kettő = fegyverFelvéve(h, új('Tőr'));
+    expect(kettő.session.aktív_fegyver).toBe('tőr_1');
+    expect([alapSession(h.fegyverek).aktív_fegyver, alapSession(kettő.fegyverek).aktív_fegyver]).toEqual(['puszta_kéz', 'tőr_1']);
+    expect(kézSzinkron({ ...kettő, session: { ...kettő.session, aktív_fegyver: 'hárító_tonfa_1' } }).aktív_fegyver).toBe('puszta_kéz');
+    const bal = { ...kettő, session: { ...kettő.session, aktív_fegyver_bal: 'hárító_tonfa_1', fegyverfogás: 'fegyver_hárító' as const } };
+    expect(kézSzinkron(bal)).toBe(bal.session);
+    expect(buildFegyverOpciók(kettő, data).map(o => o.disabled)).toEqual([undefined, 'csak a gyengébb kézben', undefined, ...(kettő.pajzs?.méret ? [undefined] : [])]);
   });
   it('hiányzó / ismétlődő id és nem létező hivatkozás: hiba', () => {
     expect(fegyverIdHiba(alap)).toBeNull();

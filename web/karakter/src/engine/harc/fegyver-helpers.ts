@@ -1,4 +1,4 @@
-import { balFegyver, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
+import { balFegyver, isHárítóNév, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import type { FegyverAlap } from '../data-types';
 import type { Karakter, Session } from '../types';
@@ -16,7 +16,7 @@ export function getFegyverhossz(data: GameData, alap: string): number {
 
 /** Hárítófegyver-e (a `Hárító: ` névprefix jelöli, l. `fegyverek_fixed.json`). */
 export function isHárító(fDef: { név: string } | undefined): boolean {
-  return fDef?.név.startsWith('Hárító: ') ?? false;
+  return !!fDef && isHárítóNév(fDef.név);
 }
 
 /** Kétkezes fegyver, puszta kéz vagy pajzs a jobb kézben: csak Egyfegyveres fogás lehet (md/064_02_10: kétkezes fegyver mellé nem jár pajzs). */
@@ -55,8 +55,8 @@ export function kétkezesLehetséges(data: GameData, karakter: Karakter, jobbId:
     !isHárító(lookupFegyver(data.fegyverek, fp.alap)));
 }
 
-/** An option of the weapon selects: `id` = the session value (instance id / puszta_kéz / pajzs). */
-export interface FegyverOpció { név: string; id: string; disabled?: boolean }
+/** An option of the weapon selects: `id` = the session value (instance id / puszta_kéz / pajzs), `disabled` = why it cannot be chosen. */
+export interface FegyverOpció { név: string; id: string; disabled?: string }
 
 /** Fegyver opciók listázása */
 export function buildFegyverOpciók(karakter: Karakter, data: GameData): FegyverOpció[] {
@@ -67,7 +67,9 @@ export function buildFegyverOpciók(karakter: Karakter, data: GameData): Fegyver
       const fd = lookupFegyver(data.fegyverek, f.alap);
       // Megjelenített név: példány-becenév (f.név) > fegyver-def név > alap (lookup marad fd.név / f.alap).
       // hely: 'nincs' → nincs a karakternél → harcban nem választható (kiszürkül)
-      return { név: f.név || fd?.név || f.alap, id: f.id, disabled: f.hely === 'nincs' };
+      // A hárítófegyver csak a gyengébb kézbe való (ott a GyengebbKezSelect kínálja)
+      const disabled = f.hely === 'nincs' ? 'nincs nálad' : isHárítóNév(f.alap) ? 'csak a gyengébb kézben' : undefined;
+      return { név: f.név || fd?.név || f.alap, id: f.id, disabled };
     }),
     ...(pajzsNév ? [{ név: pajzsNév, id: PAJZS_ID }] : []),
   ];

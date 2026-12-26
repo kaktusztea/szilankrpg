@@ -12,6 +12,9 @@ export const PAJZS_ID = 'pajzs';
 export const ALKALMI_TÁRGY_ID = 'alkalmi_tárgy';
 export const alkalmatlanId = (név: string): string => `alkalmatlan:${név}`;
 
+/** Parrying weapon by the `Hárító: ` name prefix (`fegyverek_fixed.json`): never in the dominant hand (md/fortelyok.harci/haritofegyver_hasznalat). */
+export const isHárítóNév = (alap: string): boolean => alap.startsWith('Hárító: ');
+
 /** New instance id: `<alap>_<n>` with the first free number (e.g. `tőr_2`). */
 export function újFegyverId(alap: string, lista: { id: string }[]): string {
   const törzs = alap.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_|_$/g, '');
@@ -35,14 +38,14 @@ export const balFegyver = (k: Fegyveres, s: Session): FegyverPeldany | undefined
 export const aktívTávfegyver = (k: Pick<Karakter, 'távfegyverek'>, s: Session): TavfegyverPeldany | undefined =>
   k.távfegyverek.find(f => f.id === s.aktív_távfegyver);
 
-/** Fresh session with the first weapon in hand. */
+/** Fresh session with the first weapon (not a parrying one) in hand. */
 export const alapSession = (fegyverek: FegyverPeldany[]): Session =>
-  ({ ...DEFAULT_SESSION, aktív_fegyver: fegyverek[0]?.id ?? PUSZTA_KÉZ_ID });
+  ({ ...DEFAULT_SESSION, aktív_fegyver: fegyverek.find(f => !isHárítóNév(f.alap))?.id ?? PUSZTA_KÉZ_ID });
 
-/** Add a weapon; the very first one goes into the bare hand. */
+/** Add a weapon; the very first one (parrying weapons do not count) goes into the bare hand. */
 export function fegyverFelvéve(k: Karakter, új: Omit<FegyverPeldany, 'id'>): Karakter {
   const f = { id: újFegyverId(új.alap, k.fegyverek), ...új };
-  const kézbe = k.fegyverek.length === 0 && k.session.aktív_fegyver === PUSZTA_KÉZ_ID;
+  const kézbe = !isHárítóNév(f.alap) && k.fegyverek.every(x => isHárítóNév(x.alap)) && k.session.aktív_fegyver === PUSZTA_KÉZ_ID;
   return { ...k, fegyverek: [...k.fegyverek, f], session: kézbe ? { ...k.session, aktív_fegyver: f.id } : k.session };
 }
 

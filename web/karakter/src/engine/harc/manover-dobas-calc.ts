@@ -327,7 +327,7 @@ export function követelményTeljesül(
   köv: Omit<ManoverKövetelmény, 'erősség'>, karakter: Karakter, data: GameData,
   session?: Session, aktívFegyver?: AktívFegyverInfo | null, célSession?: Session,
 ): boolean | null {
-  if (köv.típus === 'egyéb') return null;
+  if (köv.típus === 'egyéb' || köv.típus === 'kéz') return null; // kéz: weapon-specific, l. használatHiány
   if (köv.típus === 'vagy') {
     const r = (köv.feltételek ?? []).map(f => követelményTeljesül(f, karakter, data, session, aktívFegyver, célSession));
     return r.includes(true) ? true : r.every(x => x === false) ? false : null;
@@ -372,7 +372,9 @@ export function követelményTeljesül(
 
 /** The usage requirements of a weapon that are surely not met (`egyéb`: only the KM can decide, never listed). */
 export function használatHiány(fDef: FegyverAlap, karakter: Karakter, data: GameData, session: Session): HasználatKövetelmény[] {
-  return (fDef.használat_követelmény ?? []).filter(k => követelményTeljesül(k, karakter, data, session) === false);
+  return (fDef.használat_követelmény ?? []).filter(k => k.típus === 'kéz'
+    ? lookupFegyver(data.fegyverek, jobbFegyver(karakter, session)?.alap ?? '')?.név === fDef.név  // gyengébb kéz only
+    : követelményTeljesül(k, karakter, data, session) === false);
 }
 
 /**

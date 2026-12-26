@@ -90,6 +90,16 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
     expect(hiány('Tőr')).toEqual([]);
   });
 
+  it('használatHiány: hárítófegyver csak a gyengébb kézben, fortéllyal; az új Tonfa szabadon', () => {
+    const hiány = (jobb: string, fok: number, n = 'Hárító: Tonfa') => használatHiány(def(n),
+      { fegyverek: [{ id: 'f0', alap: 'Tőr' }, { id: 'f1', alap: 'Hárító: Tonfa' }], fortélyok: fok ? [{ id: 'hárítófegyver_használat', elem: '', fok }] : [] } as unknown as Karakter,
+      data, { aktív_fegyver: jobb, aktív_helyzetek: [], aktív_státuszok: [] } as unknown as Session).map(h => h.típus);
+    expect(hiány('f0', 1)).toEqual([]);
+    expect(hiány('f0', 0)).toEqual(['fortély']);
+    expect(hiány('f1', 1)).toEqual(['kéz']);
+    expect(hiány('f1', 1, 'Tonfa')).toEqual([]);
+  });
+
   it('fegyverOverrideÉrtékek: Tőr nincs, Kard TÉ/VÉ 0 (helyzet), Puszta kéz TÉ/VÉ/SP 0 (extra)', () => {
     expect(fegyverOverrideÉrtékek(def('Tőr'), belharc, data, af).size).toBe(0);
     expect([...fegyverOverrideÉrtékek(def('Kard, hosszú'), belharc, data, af)]).toEqual([['TÉ', 0], ['VÉ', 0]]);

@@ -1,4 +1,4 @@
-import { jobbFegyver, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
+import { isHárítóNév, jobbFegyver, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
@@ -40,12 +40,13 @@ export const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', aktív_fegyver_bal:
 
 /**
  * Session after the weapon list changed: a weapon that is gone (deleted / checkpoint) or not with the karakter
- * (`hely: 'nincs'`) leaves the hand - dominant hand → puszta kéz, weaker hand → empty, both Egyfegyveres.
+ * (`hely: 'nincs'`) leaves the hand, a parrying weapon leaves the dominant one - dominant hand → puszta kéz, weaker hand → empty, both Egyfegyveres.
  */
 export function kézSzinkron(k: Karakter): Session {
   const s = k.session;
   const nincsNála = (id: string) => !k.fegyverek.some(f => f.id === id && f.hely !== 'nincs');
-  if (s.aktív_fegyver !== PUSZTA_KÉZ_ID && s.aktív_fegyver !== PAJZS_ID && nincsNála(s.aktív_fegyver)) {
+  const jobb = jobbFegyver(k, s);
+  if (s.aktív_fegyver !== PUSZTA_KÉZ_ID && s.aktív_fegyver !== PAJZS_ID && (nincsNála(s.aktív_fegyver) || (jobb && isHárítóNév(jobb.alap)))) {
     return { ...s, ...EGYFEGYVERES, aktív_fegyver: PUSZTA_KÉZ_ID };
   }
   return s.aktív_fegyver_bal && nincsNála(s.aktív_fegyver_bal) ? { ...s, ...EGYFEGYVERES } : s;

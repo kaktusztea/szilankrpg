@@ -255,7 +255,7 @@ Mindkét módban (szerkesztő + game) elérhető és szerkeszthető.
 
 | Elem | Típus | Leírás |
 |------|-------|--------|
-| Fegyver (Ügyesebb kéz) | field-btn dropdown | Karakter fegyver-példányai + "Puszta kéz" + Pajzs (ha van méret, idx:-2, zöld szín). Mindig látható. |
+| Fegyver (Ügyesebb kéz) | field-btn dropdown | Karakter fegyver-példányai + "Puszta kéz" + Pajzs (ha van méret, idx:-2, zöld szín). A hárítófegyver szürke, nem választható ("csak a gyengébb kézben"). Mindig látható. |
 | Fegyver (Gyengébb kéz) | field-btn dropdown | Csak ha Fegyverfogás ≠ Egyfegyveres. Kétkezesnél: fegyverek (nem hosszabb a jobb kéz fegyverénél; a hossz-limit (≤ 3 / össz ≤ 6) túllépése csak figyelmeztető sávot ad, a fegyverek TÉ / VÉ értéke 0, hárítók+pajzs+puszta kéz kiszűrve). Hárítónál: hárítófegyverek. Pajzsnál: disabled "Pajzs". |
 | Session toggle fortélyok | field-btn toggle(k) | Generikus: yaml `session_toggle: true` → gomb. Disabled ha nincs fortély VAGY a fortély AKTUÁLIS fokának követelménye nem teljesül (fok-függő), a hiányzó feltételeket hint-ben kiírja. Pl. "H. akrobatika" (fok-függő: páncél_hajlékonyság 1-2. fok nem_fém / 3. fok nem_merev, max effektív MGT 5 ill. 10, össz fegyverméret ≤ 3, Akrobatika képzettség) |
 | Fegyverfogás | field-btn → overlay picker | Egyfegyveres / Fegyver+pajzs / Fegyver+hárító / Kétkezes harc. Disabled logika: puszta kéz, kétkezes fegyver, nincs pajzs/hárító, + aktív helyzetek `tiltott_fegyverfogások` mezője (§38.4). Helyzet hozzáadáskor tiltott fogás → auto-reset Egyfegyveresre. |

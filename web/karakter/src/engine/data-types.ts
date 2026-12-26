@@ -184,7 +184,7 @@ export interface HarciHelyzetEntry {
 export interface HasználatKövetelmény extends Omit<ManoverKövetelmény, 'erősség'> { leírás: string; hiány: 'tiltás' | ExtraHatás[] }
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
-  típus: 'képzettség' | 'fortély' | 'tulajdonság' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'státusz' | 'vagy' | 'egyéb';
+  típus: 'képzettség' | 'fortély' | 'tulajdonság' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'státusz' | 'kéz' | 'vagy' | 'egyéb';
   név?: string;               // gépi (képzettség / fortély; tulajdonság: csak fegyver-használatnál, Min Erő)
   /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik) */
   érték?: number | string | string[];

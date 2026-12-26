@@ -181,9 +181,11 @@ Speciális, feltételekhez kötött tulajdonságok, hatások. Leírásukat lásd
 
 ## ⚜️ Használat
 
-Csak annál a fegyvernél szerepel, amelyiknek használati követelménye van (pl. Garott, Kopják). Minden sorának teljesülnie kell, különben a fegyverrel **nem lehet támadni**.
+Csak annál a fegyvernél szerepel, amelyiknek használati követelménye van (pl. Garott, Kopják, hárítófegyverek). Minden sorának teljesülnie kell, különben a fegyverrel **nem lehet támadni**.
 
 Kivétel a pajzs: a [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély nélkül is használható, csak rosszabbul (`TÉ` levonás, fele `VÉ`), a fortélynál leírt fokozatok szerint.
+
+A hárítófegyverek [Hárítófegyver használat](fortelyok.harci/haritofegyver_hasznalat.md) fortély nélkül `0` `VÉ`-t adnak, támadni pedig egyáltalán nem lehet velük.
 
 Ugyanilyen követelmény a **Min Erő** is, csak külön mezőben: hiánya `Hátrány-1` a Támadó dobásra, lásd [Fegyverek Erő követelménye](064_02_06_erobonusz_erolimit.md#fegyverek-erő-követelménye).
 

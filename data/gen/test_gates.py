@@ -512,21 +512,25 @@ class MdFegyverBlokk(unittest.TestCase):
         self.assertIn('\n  Használat:\n    Orvtámadás, utána a kialakult Belharci helyzet\n    Két ép kéz\n    A célpont ', self.sync.blokk(garott))
         import fegyverek_validator as v
         sema, forras = v._load('fegyverek.schema.yaml'), v._forras_ertekek()
-        def hibak(kategória='pajzs', **k):
+        def hibak(kategória='pajzs', fegyver='x', **k):
             h = []
-            v._hasznalat('x', {'kategória': kategória, 'használat_követelmény': [{'leírás': 'l', 'hiány': 'tiltás', **k}]}, sema, forras, h)
+            v._hasznalat('x', {'név': fegyver, 'kategória': kategória, 'használat_követelmény': [{'leírás': 'l', 'hiány': 'tiltás', **k}]}, sema, forras, h)
             return len(h)
         self.assertEqual(hibak(típus='harci_helyzet', érték=['orvtámadás']), 0)
         self.assertEqual(hibak(típus='fortély', név='mesterfegyver', érték=1), 0)
+        self.assertEqual([hibak(típus='kéz', érték='gyengébb'), hibak(típus='kéz', érték='jobb')], [0, 1])
         self.assertEqual([hibak(típus='státusz', név='kéz', nincs=True), hibak(típus='státusz', név='nincs_ilyen')], [0, 1])
         self.assertEqual([hibak(típus='harci_helyzet', érték=['nincs_ilyen']), hibak(típus='harci_helyzet'), hibak(típus='fortély', név='mesterfegyver'),
                           hibak(típus='ismeretlen'), hibak(típus='egyéb', hiány='más')], [1] * 5)
-        # grades: effect list; TÉ / VÉ only for shields, Hátrány for any weapon
+        # grades: effect list; TÉ / VÉ only for shields (VÉ for parrying weapons too), Hátrány for any weapon
         hátrány, rossz_pár = [{'cél': 'té_dobás', 'mód': 'hátrány', 'érték': -1}], [{'cél': 'VÉ', 'mód': 'hátrány', 'érték': -1}]
         self.assertEqual([hibak(típus='egyéb', hiány=hátrány, kategória='romboló'), hibak(típus='egyéb', hiány=rossz_pár)], [0, 1])
         fele, rossz = [{'cél': 'VÉ', 'mód': 'szorzó', 'érték': 0.5}], [{'cél': 'VÉ', 'mód': 'szorzó', 'érték': 5}]
         self.assertEqual([hibak(típus='egyéb', hiány=fele), hibak(típus='egyéb', hiány=rossz), hibak(típus='egyéb', hiány=[]),
                           hibak(típus='egyéb', hiány=fele, kategória='romboló')], [0, 1, 1, 1])
+        # parrying weapon: VÉ allowed, TÉ not
+        té = [{'cél': 'TÉ', 'mód': 'flat', 'érték': -1}]
+        self.assertEqual([hibak(típus='egyéb', hiány=h, kategória='kardvívó', fegyver='Hárító: Köpeny') for h in (fele, té)], [0, 1])
         nagy = next(w for w in self.export.build() if w['név'] == 'Nagy Pajzs')
         self.assertIn('\n  Használat:\n    Pajzshasználat fortély\n  Súly:', self.sync.blokk(nagy))   # 3 grades, one line
 

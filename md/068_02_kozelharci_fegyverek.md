@@ -103,7 +103,7 @@ Garott
 
 ```
 Hárító: Alkarvédő
-  TÉ: 0;  VÉ: 2;  SP: -10
+  TÉ: 0;  VÉ: 2;  SP: +0
   Sebesség: 99
   Hossz: 0
   Átütés: 0
@@ -118,15 +118,16 @@ Hárító: Alkarvédő
     Fegyvertörés-immunis
     Hárítás csak rövid fegyver ellen
     Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
   Súly: átlagos;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
+  Megjegyzés: -
 ```
 
 ```
 Hárító: Tonfa
-  TÉ: 0;  VÉ: 2;  SP: -3
+  TÉ: 0;  VÉ: 2;  SP: +0
   Sebesség: 6
   Hossz: 0
   Átütés: 0
@@ -141,10 +142,11 @@ Hárító: Tonfa
     Manőver Lefegyverzés ellene nehezebb
     Hárítás csak rövid fegyver ellen
     Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
   Súly: könnyű;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
+  Megjegyzés: -
 ```
 
 ```
@@ -377,6 +379,28 @@ Ramiera
 ```
 
 ```
+Tonfa
+  TÉ: 2;  VÉ: 2;  SP: +1
+  Sebesség: 4
+  Hossz: 2
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    botvég
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Lefegyverzés ellene nehezebb
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Övön hordható
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: Hárításra a gyengébb kézben: Hárító: Tonfa.
+```
+
+```
 Tőr
   Hossz: 1
   Forgatás: egykezes
@@ -565,6 +589,8 @@ Ha mindkét karon/kézben az alábbi fegyverek vannak, akkor is **csak** a fenti
 
 - Hárító: Alkarvédő
 - Hárító: Tonfa
+
+Támadni a [Tonfa](#közelharci-fegyverek) nevű fegyverrel lehet, azzal viszont a hárítófegyver-szabályok nem élnek.
 
 ---
 

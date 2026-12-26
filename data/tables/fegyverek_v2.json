@@ -207,7 +207,28 @@
     "név": "Hárító: Alkarvédő",
     "súly": "átlagos",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "",
+    "használat_követelmény": [
+      {
+        "típus": "fortély",
+        "név": "hárítófegyver_használat",
+        "érték": 1,
+        "leírás": "Hárítófegyver használat fortély",
+        "hiány": [
+          {
+            "cél": "VÉ",
+            "mód": "szorzó",
+            "érték": 0
+          }
+        ]
+      },
+      {
+        "típus": "kéz",
+        "érték": "gyengébb",
+        "leírás": "Csak a gyengébb kézben, hárításra (támadni nem lehet vele)",
+        "hiány": "tiltás"
+      }
+    ],
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -233,7 +254,7 @@
         "sebzéstípus": "elsődleges",
         "TÉ": 0,
         "VÉ": 2,
-        "SP": -10,
+        "SP": 0,
         "Átütés": 0,
         "Sebesség": 99,
         "Forgatás": "egykezes",
@@ -250,7 +271,28 @@
     "név": "Hárító: Tonfa",
     "súly": "könnyű",
     "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "",
+    "használat_követelmény": [
+      {
+        "típus": "fortély",
+        "név": "hárítófegyver_használat",
+        "érték": 1,
+        "leírás": "Hárítófegyver használat fortély",
+        "hiány": [
+          {
+            "cél": "VÉ",
+            "mód": "szorzó",
+            "érték": 0
+          }
+        ]
+      },
+      {
+        "típus": "kéz",
+        "érték": "gyengébb",
+        "leírás": "Csak a gyengébb kézben, hárításra (támadni nem lehet vele)",
+        "hiány": "tiltás"
+      }
+    ],
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -276,7 +318,7 @@
         "sebzéstípus": "elsődleges",
         "TÉ": 0,
         "VÉ": 2,
-        "SP": -3,
+        "SP": 0,
         "Átütés": 0,
         "Sebesség": 6,
         "Forgatás": "egykezes",
@@ -718,6 +760,49 @@
     "felszerelés_pont": 0
   },
   {
+    "név": "Tonfa",
+    "kategória": "közelharci",
+    "megjegyzés": "Hárításra a gyengébb kézben: Hárító: Tonfa.",
+    "fegyverhossz": 2,
+    "akadály": 0,
+    "súly": "könnyű",
+    "övön_hordható": true,
+    "ár": 0.1,
+    "ár_alap": 0.5,
+    "alapanyag": "fa",
+    "idea_default": 0,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "manover_fegyvertores_ellene_konnyebb_fanyel",
+        "név": "Manőver Fegyvertörés ellene könnyebb (fanyél)"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "botvég",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 2,
+        "VÉ": 2,
+        "SP": 1,
+        "Átütés": 0,
+        "Sebesség": 4,
+        "Forgatás": "egykezes",
+        "Erőlimit": 2,
+        "FP": false
+      }
+    ],
+    "felszerelés_pont": 0
+  },
+  {
     "név": "Tőr",
     "kategória": "közelharci",
     "megjegyzés": "",
@@ -990,7 +1075,28 @@
     "név": "Hárító: Csatakesztyű",
     "súly": "átlagos",
     "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár, további bónusz nem.",
+    "megjegyzés": "Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár.",
+    "használat_követelmény": [
+      {
+        "típus": "fortély",
+        "név": "hárítófegyver_használat",
+        "érték": 1,
+        "leírás": "Hárítófegyver használat fortély",
+        "hiány": [
+          {
+            "cél": "VÉ",
+            "mód": "szorzó",
+            "érték": 0
+          }
+        ]
+      },
+      {
+        "típus": "kéz",
+        "érték": "gyengébb",
+        "leírás": "Csak a gyengébb kézben, hárításra (támadni nem lehet vele)",
+        "hiány": "tiltás"
+      }
+    ],
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -1029,7 +1135,28 @@
     "név": "Hárító: Köpeny",
     "súly": "könnyű",
     "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "megjegyzés": "",
+    "használat_követelmény": [
+      {
+        "típus": "fortély",
+        "név": "hárítófegyver_használat",
+        "érték": 1,
+        "leírás": "Hárítófegyver használat fortély",
+        "hiány": [
+          {
+            "cél": "VÉ",
+            "mód": "szorzó",
+            "érték": 0
+          }
+        ]
+      },
+      {
+        "típus": "kéz",
+        "érték": "gyengébb",
+        "leírás": "Csak a gyengébb kézben, hárításra (támadni nem lehet vele)",
+        "hiány": "tiltás"
+      }
+    ],
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": true,
@@ -1047,7 +1174,7 @@
         "sebzéstípus": "elsődleges",
         "TÉ": 0,
         "VÉ": 3,
-        "SP": -20,
+        "SP": 0,
         "Átütés": 0,
         "Sebesség": 99,
         "Forgatás": "egykezes",

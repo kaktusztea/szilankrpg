@@ -99,8 +99,7 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
 
   let hárítóVÉ = 0;
   let hárítóNév = '';
-  const hasHárítóFortély = k.fortélyok.some(f => f.id === 'hárítófegyver_használat');
-  if (session.fegyverfogás === 'fegyver_hárító' && hasHárítóFortély) {
+  if (session.fegyverfogás === 'fegyver_hárító') {
     const hFp = balFegyver(k, session);
     if (hFp) {
       const hDef = lookupFegyver(data.fegyverek, hFp.alap);
@@ -112,6 +111,8 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
           const hMf = konstansok.mesterfegyver_bónuszok.find(b => b.fok === hMfFok);
           if (hMf) hárítóVÉ += hMf.VÉ;
         }
+        const hatások = használatHiány(hDef!, k, data, session).flatMap(h => (h.hiány === 'tiltás' ? [] : h.hiány));
+        hárítóVÉ = alkalmazEffektek(hárítóVÉ, hatások.filter(h => h.cél === 'VÉ'));
       }
     }
   }

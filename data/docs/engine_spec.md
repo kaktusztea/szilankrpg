@@ -842,7 +842,7 @@ FOR EACH fortély_def in data.fortelySummaries:
 - Hívás helye:
   - `engine/fortely-mods.ts` → `calcFortelyMods` (harc-computed.ts-ből): a 0.fok flat módosítói a harcértékekbe (pl. Lovas/Léglovas harc 0.fok TÉ:-9 VÉ:-9)
   - `components/aktiv/aktiv-calc.ts` - Hatás pool kalkuláció (alapesetek, aktívFeltételek Set-tel)
-- Hárítófegyver: a pancel-calc.ts → calcFogas `hasHárítóFortély` check - ha nincs "Hárítófegyver használat" fortély → hárítóVÉ = 0 (a 0.fok módosítója csak jelzés)
+- Hárítófegyver: a fegyver `használat_követelmény`-e (VÉ ×0, ha nincs "Hárítófegyver használat" fortély), a pancel-calc.ts → calcFogas olvassa (a 0.fok módosítója csak jelzés)
 - Validáció: minden módosítónak kötelező a `mód` (hiányzó → build hiba), és a `konstansok.effekt_módok` eleme kell legyen
 - Validáció: `data/gen/fortelyok.py` - feltétel prefix ellenőrzés `konstansok.yaml → feltétel_prefixek` alapján
 
@@ -1546,15 +1546,15 @@ FOR EACH fegyver (sor / kéz):
 Fegyver-szintű lista (`fegyverek.yaml` / `fegyverek_fixed.json` → `fegyverek_v2.json`; szabály: md/068_01_01 Használat). Egy elem a manőver-követelmény alakja (§47.2) `erősség` nélkül, plusz a hiány következménye; mindnek teljesülnie kell:
 
 ```
-{ típus: harci_helyzet | státusz | fortély | képzettség | tulajdonság | egyéb, név?, érték?, nincs?, leírás,
+{ típus: harci_helyzet | státusz | fortély | képzettség | kéz | tulajdonság | egyéb, név?, érték?, nincs?, leírás,
   hiány: tiltás | [{cél: TÉ|VÉ, mód: flat|szorzó, érték} | {cél: té_dobás, mód: hátrány, érték}] }
 ```
 
-- Kiértékelés: `használatHiány` (`manover-dobas-calc.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez).
+- Kiértékelés: `használatHiány` (`manover-dobas-calc.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez). A `kéz` sort nem a közös kiértékelő, hanem maga a `használatHiány` dönti el: hiányzik, ha a fegyver az ügyesebb kézben van.
 - `calcHarcComputed` a hiányzó sorok leírását a `FegyverResult.használatHiány`-ba írja. Csak figyelmeztet, dobni enged; a szimulátor nem ellenőrzi.
-- `hiány: tiltás`: Garott (Orvtámadás vagy Belharci helyzet; két ép kéz = nincs Kéz státusz; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc). Csak ez jelöli a fegyversort.
+- `hiány: tiltás`: Garott (Orvtámadás vagy Belharci helyzet; két ép kéz = nincs Kéz státusz; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc), hárítófegyverek (`kéz: gyengébb` = az ügyesebb kézben nem használható). Csak ez jelöli a fegyversort.
 - `hiány: [hatás...]` = gyengébb használat, a hiányzó sorok összeadódnak (fokozatok):
-  - `TÉ` / `VÉ`: csak pajzsnál (validátor), a `pajzsVédelem` olvassa (§13);
+  - `TÉ` / `VÉ`: csak pajzsnál (`pajzsVédelem`, §13), a `VÉ` hárítófegyvernél is (`calcFogas`, §27); validátor őrzi;
   - `té_dobás` Hátrány: bármely fegyvernél, a `collectDobásInfo` olvassa (§8 c). Ma ez a Min Erő (`tulajdonság`), amit a json_export állít elő; az adatlapon külön `Min Erő` mező, nem `Használat` sor.
 
 Data layer (`data-types.ts → HarciHelyzetEntry`):
@@ -2085,6 +2085,7 @@ Fegyverválasztás (Ügyesebb kéz / Gyengébb kéz):
 Ügyesebb kéz váltáskor:
   Puszta kéz / nincs fegyver → egyfegyveres fogás, kétkezes harc ki, bal kéz törlése
   különben a bal kéz fegyvere törlődik, ha: bal fegyverhossz > jobb fegyverhossz
+  hárítófegyver nem választható ("csak a gyengébb kézben"), első fegyverként sem kerül kézbe; a régi mentésből a `kézSzinkron` leveszi
   kétkezes harc csak akkor marad bekapcsolva, ha mindkét kézben van fegyver
 ```
 Implementáció: `engine/ketkezes.ts → kétkezesHosszMegfelel` (`calcKétkezesHarc`, a figyelmeztetés: `HarcFegyverSection`).
@@ -2269,7 +2270,7 @@ Fegyver + pajzs:
 
 Fegyver + hárítófegyver (IMPLEMENTÁLVA):
   hárítóVÉ = hárítófegyver elsődleges módjának VÉ-je (fegyverek_v2.json, `Hárító: …` rekordok a
-             fegyverek_fixed.json-ból, aktor: "kivétel"), ha van "Hárítófegyver használat" fortély, else 0
+             fegyverek_fixed.json-ból, aktor: "kivétel"); a hiányzó `használat_követelmény` (fortély) nullázza, az MF-fel együtt
   hárítóMF_VÉ = MF_bónusz VÉ a hárítófegyverre (ha van MF a hárítóra → mesterfegyver_bónuszok lookup)
   Fegyver VÉ += hárítóVÉ + hárítóMF_VÉ
   TÉ büntetés: nincs (a hárítófegyver nem TÉ büntetést ad, mint a pajzs)

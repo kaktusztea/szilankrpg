@@ -24,7 +24,7 @@ export function FegyverSelectField({ label, selectedId, options, onChange }: Pro
       </button>
       {nyitva && (
         <ListaPicker title={label} aktív={selectedId} onClose={() => setNyitva(false)}
-          opciók={options.map(f => ({ érték: f.id, név: f.név, disabled: f.disabled, megjegyzés: f.disabled ? 'nincs nálad' : undefined }))}
+          opciók={options.map(f => ({ érték: f.id, név: f.név, disabled: !!f.disabled, megjegyzés: f.disabled }))}
           onVálaszt={onChange} />
       )}
     </>

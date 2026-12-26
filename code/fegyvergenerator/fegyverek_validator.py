@@ -107,8 +107,8 @@ def _hasznalat(cimke, rekord, schema, forras, hibak):
                 mod, e = h.get("mód"), h.get("érték")
                 if (mod == "hátrány") != (h.get("cél") == "té_dobás"):
                     hibak.append(f"{c}.hiány: a hátrány és a té_dobás csak együtt használható: {h!r}")
-                elif mod != "hátrány" and rekord.get("kategória") != "pajzs":
-                    hibak.append(f"{c}.hiány: TÉ / VÉ levonás csak pajzsnál van bekötve: {h!r}")
+                elif mod != "hátrány" and rekord.get("kategória") != "pajzs" and not (h.get("cél") == "VÉ" and str(rekord.get("név")).startswith("Hárító: ")):
+                    hibak.append(f"{c}.hiány: TÉ / VÉ levonás csak pajzsnál, VÉ hárítófegyvernél van bekötve: {h!r}")
                 if not (e in (-1, -2) if mod == "hátrány" else _TIPUS["int"](e) if mod == "flat" else isinstance(e, (int, float)) and 0 <= e <= 1):
                     hibak.append(f"{c}.hiány: rossz érték {h!r}")
         elif hiany != "tiltás":
@@ -122,6 +122,9 @@ def _hasznalat(cimke, rekord, schema, forras, hibak):
         elif k.get("típus") == "státusz":
             if k.get("név") not in forras["státusz"]:
                 hibak.append(f"{c}.név: ismeretlen státusz {k.get('név')!r}")
+        elif k.get("típus") == "kéz":
+            if ertek != "gyengébb":
+                hibak.append(f"{c}.érték: csak \"gyengébb\" lehet, kapott {ertek!r}")
         elif k.get("típus") in ("fortély", "képzettség") and not (k.get("név") and _TIPUS["int"](ertek)):
             hibak.append(f"{c}: {k['típus']} követelményhez `név` és egész `érték` kell")
 
