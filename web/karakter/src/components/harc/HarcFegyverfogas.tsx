@@ -20,10 +20,9 @@ export function HarcFegyverfogas({ data, karakter, session, onSelect, onClose }:
     if (kétkezesFegyver && id !== 'egyfegyveres') return true;
     if (id !== 'egyfegyveres' && státuszCsakEgyfegyveres(session, data)) return true;
     if (id === 'fegyver_pajzs' && !karakter.pajzs?.méret) return true;
-    // A pajzs "nincs"-re állítva a Felszerelésben → nem használható fegyverfogásként.
-    if (id === 'fegyver_pajzs' && karakter.pajzs?.hely === 'nincs') return true;
+    if (id === 'fegyver_pajzs' && karakter.pajzs?.hely) return true;
     if (id === 'fegyver_hárító') {
-      const hasHáritó = karakter.fegyverek.some(fp => isHárító(lookupFegyver(data.fegyverek, fp.alap)));
+      const hasHáritó = karakter.fegyverek.some(fp => !fp.hely && isHárító(lookupFegyver(data.fegyverek, fp.alap)));
       const hasFortély = karakter.fortélyok.some(f => f.id === 'hárítófegyver_használat' && f.fok > 0);
       if (!hasHáritó || !hasFortély) return true;
     }
@@ -42,6 +41,7 @@ export function HarcFegyverfogas({ data, karakter, session, onSelect, onClose }:
     if (id !== 'kétkezes') patch.aktív_fegyver_bal = '';
     else if (!session.aktív_fegyver_bal) {
       const cand = karakter.fegyverek
+        .filter(fp => !fp.hely)
         .map(fp => ({ id: fp.id, alap: fp.alap, fh: lookupFegyver(data.fegyverek, fp.alap)?.fegyverhossz ?? 99 }))
         .filter(e => e.alap.toLowerCase() !== 'puszta kéz' && !isHárító(lookupFegyver(data.fegyverek, e.alap)))
         .sort((a, b) => a.fh - b.fh);

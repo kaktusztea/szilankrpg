@@ -700,7 +700,7 @@ note:
   VAGY-VAGY: `max(hossz_pont, súly_pont)`; a generátor számolja (`json_export.felszereles_pont`), a webapp a kész `fegyverek_v2.json` `felszerelés_pont`-ot olvassa (egyedi érték: Garott 0). A hatás a próba-EH ágba megy (§33.1), NEM a
   harckeretbe - a régi `felszerelés_mgt` → harckeret reactive út KIVEZETVE.
   Hol van: a fegyver / pajzs / páncél / kézi tárgy opcionális `hely` mezője (`nincs` / `külső`, hiányzik = nálad);
-  a páncél viselve / nincs állapota a `session.aktív_páncél`. Csak a nálad lévő számít. Írója: `helyBeállítva`. UI: Felszerelés accordion (Verziók/Napló
+  a páncél viselve / nincs állapota a `session.aktív_páncél`. Csak a nálad lévő számít a terhelésbe, és csak az használható harcban (külső tárolóban = nincs nálad, a páncél sincs viselve). Írója: `helyBeállítva`. UI: Felszerelés accordion (Verziók/Napló
   overlay). A hosszútávú viselet akadályát külön az Akadály fejezet írja le
   (md/010_03_07_akadaly.md).
 
@@ -1050,7 +1050,7 @@ CÉ formula:
 
 Virtuális fegyverek (nem a távfegyverek[] tömben; `getAlkalmatlanInfo`, index: a saját távfegyverek után):
   - Alkalmatlan fegyver: az "Alkalmatlan fegyver hajítása" fortély elemei (spec_típus: "fegyver"), majd fortély nélkül is
-    a karakter minden közelharci fegyvere (kivéve „nincs nálad”) és a pajzsa; kimarad a saját hajítóprofilú (a távfegyverek közt
+    a karakter minden közelharci fegyvere (kivéve „nincs nálad” / külső tárolóban) és a pajzsa (ugyanígy); kimarad a saját hajítóprofilú (a távfegyverek közt
     is szereplő: Tőr, Kő, Ramiera) és a nem sebző. "🔆 Nem dobásra" def, SP = a fegyver elsődleges módjának SP-je - 5 (md/074)
   - "Alkalmi tárgy": mindig, "🔆 Nem dobásra" def; Osztó 1, az "Alkalmatlan tárgyak hajítása" 2. foka: 2
   - Büntetés: `távharcSession` a CÉ- és a sebzésdobás gyűjtéséhez (Távharc fül, sim `lövés`) hozzáadja a megfelelő
@@ -2570,7 +2570,7 @@ Az aktuális karakter állapot és undo stack automatikusan localStorage-ba ment
 
 **Fegyver-példány id** (2026-12-26, `engine/fegyver-id.ts`): a `fegyverek` / `távfegyverek` elemei egyedi `id`-t kapnak
 (`újFegyverId`: `<alap>_<n>`, pl. `tőr_2`), a session ezzel hivatkozik a kézben lévő fegyverre, így más fegyver törlése nem
-változtatja meg. Törölt vagy „nincs nála" fegyver: `kézSzinkron` (`taktika/helyzet-helpers.ts`) - ügyesebb kéz → Puszta kéz,
+változtatja meg. Törölt, „nincs nála" vagy külső tárolóban lévő fegyver / pajzs: `kézSzinkron` (`taktika/helyzet-helpers.ts`) - ügyesebb kéz → Puszta kéz,
 gyengébb kéz → üres, a fogás egyfegyveres. Az aktív távfegyver törlésekor a lista első eleme lesz aktív. Az első felvett
 közelharci fegyver a puszta kézbe kerül. Hiányzó / ismétlődő id: betöltési hiba (`validateKarakterData`).
 
@@ -2908,7 +2908,7 @@ Integráció:
   - KM-mérlegeléses: a jelzés figyelmeztet (warning + alap-EH), nem blokkol harci akciót.
 
 Adatmodell:
-  - fegyverek[].hely / pajzs.hely / páncél.hely / felszerelés.tárgyak[].hely (l. §15). Fegyvernél a „nincs” a
+  - fegyverek[].hely / pajzs.hely / páncél.hely / felszerelés.tárgyak[].hely (l. §15). Harcban egyik érték sem használható. Fegyvernél a „nincs” a
     Harcértékek fül „Felszerelésben" chipje (5b) is: a Harc fül fegyverválasztóiban kiszürkül; aktív fegyver → Puszta kéz fallback
     (useFegyverInvalidation).
   - UI: FelszerelesSection accordion (Verziók/Napló/Jegyzetek overlay legfelső eleme).

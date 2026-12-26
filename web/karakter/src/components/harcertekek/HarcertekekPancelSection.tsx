@@ -2,6 +2,7 @@ import type { Karakter, PancelPeldany } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import type { HintType } from '../../hooks/useHint';
 import { calcPancelValues } from '../../engine/harc/pancel-calc';
+import { helyBeállítva } from '../../engine/felszereles';
 import { árFormátum } from '../formatters';
 import { useState, useEffect, Fragment } from 'react';
 import { Ikon } from '../common/Ikon';
@@ -39,10 +40,10 @@ export function PancelSection({ data, karakter: k, setKarakter, merevvertFok, on
     setKarakter(prev => prev ? { ...prev, páncél: { ...prev.páncél, ...patch } } : prev);
   }
 
-  // "Páncél viselve": the same session flag as the Harc fül toggle (karakter.session.aktív_páncél), so they stay in sync
+  // "Páncél viselve": the same session flag as the Harc fül toggle (karakter.session.aktív_páncél), so they stay in sync; putting it on also takes it out of an outer container
   const viselve = hasAlap && k.session.aktív_páncél;
   function toggleViselve() {
-    setKarakter(prev => prev ? { ...prev, session: { ...prev.session, aktív_páncél: !prev.session.aktív_páncél } } : prev);
+    setKarakter(prev => prev ? helyBeállítva(prev, 'páncél', viselve ? 'nincs' : undefined) : prev);
   }
 
   function mgtBontás() {

@@ -57,6 +57,18 @@ describe('kézSzinkron (fegyver törlése / nincs nála)', () => {
     expect(kézSzinkron(kar(két, 'kard_lovag_1'))).toMatchObject({ ...üres, aktív_fegyver: 'puszta_kéz' });
     expect(kézSzinkron(kar(két, 'tőr_1'))).toMatchObject({ ...üres, aktív_fegyver: 'kard_lovag_1' });
   });
+  it('külső tárolóban lévő fegyver / pajzs: lekerül, nem választható, új sessionben sem kerül kézbe', () => {
+    const lovon = alap.fegyverek.map(f => ({ ...f, hely: 'külső' as const }));
+    expect(kézSzinkron({ ...kar({ aktív_fegyver: 'tőr_1' }), fegyverek: lovon }).aktív_fegyver).toBe('puszta_kéz');
+    expect(alapSession(lovon).aktív_fegyver).toBe('puszta_kéz');
+    expect(buildFegyverOpciók({ ...alap, fegyverek: lovon }, data)[1].disabled).toBe('külső tárolóban');
+    const pajzsos = (s: Partial<Session>, hely?: 'külső') => ({ ...kar({ aktív_fegyver_bal: '', ...s }), pajzs: { méret: 'kis', hely } });
+    const fogás = { aktív_fegyver: 'tőr_1', fegyverfogás: 'fegyver_pajzs' } as const, csakPajzs = { aktív_fegyver: 'pajzs', fegyverfogás: 'egyfegyveres' } as const;
+    expect(kézSzinkron(pajzsos(fogás))).toMatchObject(fogás);
+    expect(kézSzinkron(pajzsos(fogás, 'külső'))).toMatchObject({ aktív_fegyver: 'tőr_1', fegyverfogás: 'egyfegyveres' });
+    expect(kézSzinkron(pajzsos(csakPajzs, 'külső')).aktív_fegyver).toBe('puszta_kéz');
+    expect(buildFegyverOpciók(pajzsos(fogás, 'külső'), data).at(-1)).toMatchObject({ id: 'pajzs', disabled: 'külső tárolóban' });
+  });
   it('„nincs nálad” ugyanígy lekerül; puszta kéz / pajzs marad', () => {
     const k = kar({ aktív_fegyver: 'tőr_1', aktív_fegyver_bal: '' });
     expect(kézSzinkron({ ...k, fegyverek: k.fegyverek.map(f => ({ ...f, hely: 'nincs' })) }).aktív_fegyver).toBe('puszta_kéz');

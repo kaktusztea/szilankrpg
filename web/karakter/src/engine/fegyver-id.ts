@@ -38,9 +38,9 @@ export const balFegyver = (k: Fegyveres, s: Session): FegyverPeldany | undefined
 export const aktívTávfegyver = (k: Pick<Karakter, 'távfegyverek'>, s: Session): TavfegyverPeldany | undefined =>
   k.távfegyverek.find(f => f.id === s.aktív_távfegyver);
 
-/** Fresh session with the first weapon (not a parrying one) in hand. */
+/** Fresh session with the first weapon at hand (not a parrying one). */
 export const alapSession = (fegyverek: FegyverPeldany[]): Session =>
-  ({ ...DEFAULT_SESSION, aktív_fegyver: fegyverek.find(f => !isHárítóNév(f.alap))?.id ?? PUSZTA_KÉZ_ID });
+  ({ ...DEFAULT_SESSION, aktív_fegyver: fegyverek.find(f => !f.hely && !isHárítóNév(f.alap))?.id ?? PUSZTA_KÉZ_ID });
 
 /** Add a weapon; the very first one (parrying weapons do not count) goes into the bare hand. */
 export function fegyverFelvéve(k: Karakter, új: Omit<FegyverPeldany, 'id'>): Karakter {

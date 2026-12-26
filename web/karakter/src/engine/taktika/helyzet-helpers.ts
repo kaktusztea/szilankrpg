@@ -39,17 +39,20 @@ export function isHelyzetAvailable(
 export const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '' } as const;
 
 /**
- * Session after the weapon list changed: a weapon that is gone (deleted / checkpoint) or not with the karakter
- * (`hely: 'nincs'`) leaves the hand, a parrying weapon leaves the dominant one - dominant hand → puszta kéz, weaker hand → empty, both Egyfegyveres.
+ * Session after the weapon list / shield changed: a weapon that is gone (deleted / checkpoint) or not with the karakter
+ * (`hely`) leaves the hand, a parrying weapon leaves the dominant one - dominant hand → puszta kéz, weaker hand → empty, both Egyfegyveres.
  */
 export function kézSzinkron(k: Karakter): Session {
   const s = k.session;
-  const nincsNála = (id: string) => !k.fegyverek.some(f => f.id === id && f.hely !== 'nincs');
+  const nincsNála = (id: string) => !k.fegyverek.some(f => f.id === id && !f.hely);
+  const nincsPajzs = !k.pajzs?.méret || !!k.pajzs.hely;
   const jobb = jobbFegyver(k, s);
-  if (s.aktív_fegyver !== PUSZTA_KÉZ_ID && s.aktív_fegyver !== PAJZS_ID && (nincsNála(s.aktív_fegyver) || (jobb && isHárítóNév(jobb.alap)))) {
+  const jobbKiesik = s.aktív_fegyver === PAJZS_ID ? nincsPajzs
+    : s.aktív_fegyver !== PUSZTA_KÉZ_ID && (nincsNála(s.aktív_fegyver) || (jobb && isHárítóNév(jobb.alap)));
+  if (jobbKiesik) {
     return { ...s, ...EGYFEGYVERES, aktív_fegyver: PUSZTA_KÉZ_ID };
   }
-  return s.aktív_fegyver_bal && nincsNála(s.aktív_fegyver_bal) ? { ...s, ...EGYFEGYVERES } : s;
+  return (s.fegyverfogás === 'fegyver_pajzs' && nincsPajzs) || (s.aktív_fegyver_bal && nincsNála(s.aktív_fegyver_bal)) ? { ...s, ...EGYFEGYVERES } : s;
 }
 
 /** Session after a status change: a status allowing only Egyfegyveres fogás (Kéz (1)) drops kétkezes / pajzs / bal kéz. */

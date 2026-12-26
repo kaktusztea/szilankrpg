@@ -46,7 +46,7 @@ export function GyengebbKezSelect({ data, karakter, session, setSession, fegyver
 }
 
 function HáritóSelect({ data, karakter, session, setSession }: Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 'setSession'>) {
-  const háritók = karakter.fegyverek.filter(fp => isHárító(lookupFegyver(data.fegyverek, fp.alap)));
+  const háritók = karakter.fegyverek.filter(fp => !fp.hely && isHárító(lookupFegyver(data.fegyverek, fp.alap)));
 
   const validId = (háritók.find(h => h.id === session.aktív_fegyver_bal) ?? háritók[0])?.id ?? '';
 
@@ -75,7 +75,7 @@ function HáritóSelect({ data, karakter, session, setSession }: Pick<HarcBasePr
 function KétkezesBalSelect({ data, karakter, session, setSession, fegyverOpciók }: Props) {
   const filteredBal = getKétkezesBalOpciók(fegyverOpciók, karakter, data, session);
 
-  const validId = (filteredBal.find(f => f.id === session.aktív_fegyver_bal) ?? filteredBal[0])?.id ?? '';
+  const validId = (filteredBal.find(f => f.id === session.aktív_fegyver_bal) ?? filteredBal.find(f => !f.disabled))?.id ?? '';
 
   useEffect(() => {
     if (validId === session.aktív_fegyver_bal) return;

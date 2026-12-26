@@ -38,7 +38,7 @@ export interface FegyverPeldany {
   név: string;
   anyag: string;
   idea: number;
-  /** 'nincs' → a Harc fülön nem választható. */
+  /** Ha nincs nála ('nincs' / 'külső'): a Harc fülön nem választható. */
   hely?: Hely;
 }
 
@@ -66,12 +66,12 @@ export interface PajzsPeldany {
   méret: string;  // 'kis' | 'közepes' | 'nagy' | ''
   /** Pajzsrongáló extra (md/068_01_03): tartós Pajzs-VÉ levonás, csak javíttatás szünteti meg. */
   vé_levonás?: number;
-  /** 'nincs' → Fegyver + pajzs fogás nem választható. */
+  /** Ha nincs nála ('nincs' / 'külső'): harcban nem választható. */
   hely?: Hely;
 }
 
 /** Hol van a tárgy / fegyver / pajzs / páncél: hiányzik = nálad; 'nincs' = nincs nálad; 'külső' = külső tárolóban
- * (lovon / szekéren). Mindkét érték kiveszi a Felszerelés-terhelésből. */
+ * (lovon / szekéren). Mindkét érték kiveszi a Felszerelés-terhelésből ÉS a harcból. */
 export type Hely = 'nincs' | 'külső';
 
 export interface FelszerelésTárgy {

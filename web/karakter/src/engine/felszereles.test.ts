@@ -138,7 +138,7 @@ describe('helyBeállítva (Felszerelés + Akadály közös frissítő)', () => {
   it('páncél: a nincs / viselve a session.aktív_páncél, csak a külső a hely', () => {
     const állapot = (k: Karakter) => [k.páncél.hely, k.session.aktív_páncél];
     const külső = helyBeállítva(alap(), 'páncél', 'külső');
-    expect(állapot(külső)).toEqual(['külső', true]);
+    expect(állapot(külső)).toEqual(['külső', false]);
     expect(állapot(helyBeállítva(külső, 'páncél', 'nincs'))).toEqual([undefined, false]);
     expect(állapot(helyBeállítva(helyBeállítva(külső, 'páncél', 'nincs'), 'páncél'))).toEqual([undefined, true]);
   });

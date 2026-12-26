@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { Karakter, FegyverPeldany } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { ideaDelta } from '../../engine/utils';
+import { helyOk } from '../../engine/harc/fegyver-helpers';
 import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
 import { FegyverChip } from './HarcertekekFegyverChip';
 import { fegyverÁr, isFémFegyver } from './fegyver-ar-calc';
@@ -50,7 +51,7 @@ export function FegyverekSection({ data, karakter: k, setKarakter, gameMode, onI
   function toggleFelszerelésben(idx: number) {
     setKarakter(prev => prev ? {
       ...prev,
-      fegyverek: prev.fegyverek.map((f, i) => i === idx ? { ...f, hely: f.hely === 'nincs' ? undefined : 'nincs' } : f),
+      fegyverek: prev.fegyverek.map((f, i) => i === idx ? { ...f, hely: f.hely ? undefined : 'nincs' } : f),
     } : prev);
   }
 
@@ -134,7 +135,7 @@ function FegyverCard({ index, fegyver, data, karakter, konstansok, onIdeaTarget,
   const [szerkNyitva, setSzerkNyitva] = useState(false);
   const mfMax = Math.max(0, ...(konstansok.mesterfegyver_bónuszok ?? []).map(b => b.fok));
   const típusNév = fegyver.alap.replace(/ \(1K\)$| 1K$/, '');
-  const felszerelésben = fegyver.hely !== 'nincs';
+  const felszerelésben = !fegyver.hely;
   // Subtitle: weapon type (only if a nickname is the title) · material · Idea
   const alcím = [fegyver.név ? típusNév : null, fém ? fegyver.anyag : null, `Idea ${fegyver.idea}`].filter(Boolean).join(' · ');
 
@@ -153,7 +154,7 @@ function FegyverCard({ index, fegyver, data, karakter, konstansok, onIdeaTarget,
         </div>
         <div className="he-fegyver-ikonok">
           <button type="button" className={`he-ikon-btn he-felsz-btn${felszerelésben ? ' on' : ''}`} aria-pressed={felszerelésben}
-            title={felszerelésben ? 'Felszerelésben: igen' : 'Felszerelésben: nem'} aria-label="Felszerelésben"
+            title={felszerelésben ? 'Felszerelésben: igen' : `Felszerelésben: nem (${helyOk(fegyver.hely)})`} aria-label="Felszerelésben"
             onClick={() => onToggleFelszerelésben(index)}><Ikon név="csomag" /></button>
           <button type="button" className="he-ikon-btn" title="Szerkesztés" aria-label="Szerkesztés" onClick={() => setSzerkNyitva(true)}><Ikon név="szerkeszt" /></button>
           <button type="button" className="he-ikon-btn" title="Törlés" aria-label="Törlés" onClick={() => onDeleteTarget(index)}><Ikon név="bezár" /></button>

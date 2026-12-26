@@ -47,7 +47,7 @@ export function getAlkalmatlanInfo(k: Karakter, data: GameData): AlkalmatlanInfo
   const fortélyNevek = k.fortélyok
     .filter(f => f.id === 'alkalmatlan_fegyver_hajítása' && f.elem)
     .map(f => f.elem);
-  const sajátNevek = [...k.fegyverek.filter(f => f.hely !== 'nincs').map(f => f.alap), buildPajzsFegyverNév(k)]
+  const sajátNevek = [...k.fegyverek.filter(f => !f.hely).map(f => f.alap), k.pajzs?.hely ? null : buildPajzsFegyverNév(k)]
     .filter((n): n is string => !!n && !lookupTávfegyver(data.tavfegyverek, n))
     .filter(n => { const sp = lookupFegyver(data.fegyverek, n)?.módok[0]?.SP; return sp !== undefined && sp !== SP_NINCS; });
   const nevek = [...new Set([...fortélyNevek, ...sajátNevek])];

@@ -1,7 +1,7 @@
 import { balFegyver, isHárítóNév, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
 import type { FegyverAlap } from '../data-types';
-import type { Karakter, Session } from '../types';
+import type { Hely, Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { helyzetDef, lookupFegyver } from '../lookup';
 import { státuszCsakEgyfegyveres } from '../effekt';
@@ -52,12 +52,15 @@ export function kétkezesLehetséges(data: GameData, karakter: Karakter, jobbId:
   const jobbDef = lookupFegyver(data.fegyverek, jobbFp.alap);
   if (jobbDef?.módok.some(m => m.Forgatás === 'kétkezes')) return false;
   return karakter.fegyverek.some(fp =>
-    !isPusztaKéz(fp.alap) &&
+    !fp.hely && !isPusztaKéz(fp.alap) &&
     !isHárító(lookupFegyver(data.fegyverek, fp.alap)));
 }
 
 /** An option of the weapon selects: `id` = the session value (instance id / puszta_kéz / pajzs), `disabled` = why it cannot be chosen. */
 export interface FegyverOpció { név: string; id: string; disabled?: string }
+
+/** Why something cannot be used in combat (`hely`); undefined = with the karakter. */
+export const helyOk = (hely?: Hely): string | undefined => (hely === 'külső' ? 'külső tárolóban' : hely ? 'nincs nálad' : undefined);
 
 /** Fegyver opciók listázása */
 export function buildFegyverOpciók(karakter: Karakter, data: GameData): FegyverOpció[] {
@@ -67,11 +70,10 @@ export function buildFegyverOpciók(karakter: Karakter, data: GameData): Fegyver
     ...karakter.fegyverek.map(f => {
       const fd = lookupFegyver(data.fegyverek, f.alap);
       // Megjelenített név: példány-becenév (f.név) > fegyver-def név > alap (lookup marad fd.név / f.alap).
-      // hely: 'nincs' → nincs a karakternél → harcban nem választható (kiszürkül)
       // A hárítófegyver csak a gyengébb kézbe való (ott a GyengebbKezSelect kínálja)
-      const disabled = f.hely === 'nincs' ? 'nincs nálad' : isHárítóNév(f.alap) ? 'csak a gyengébb kézben' : undefined;
+      const disabled = helyOk(f.hely) ?? (isHárítóNév(f.alap) ? 'csak a gyengébb kézben' : undefined);
       return { név: f.név || fd?.név || f.alap, id: f.id, disabled };
     }),
-    ...(pajzsNév ? [{ név: pajzsNév, id: PAJZS_ID }] : []),
+    ...(pajzsNév ? [{ név: pajzsNév, id: PAJZS_ID, disabled: helyOk(karakter.pajzs.hely) }] : []),
   ];
 }

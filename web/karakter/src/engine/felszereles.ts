@@ -204,13 +204,13 @@ export function felszerelésVagyAkadályJelző(karakter: Karakter, data: GameDat
 
 /**
  * Egy AUTO sor (`FelszerelésSor.kulcs`: fegyver-id / 'pajzs' / 'páncél') áthelyezése; `hely` nélkül = nálad / viselve.
- * A páncél viselve ↔ nincs állapota a `session.aktív_páncél` (Harc fül „Páncél viselve"), nincs külön `hely: 'nincs'`.
+ * A páncél viselve ↔ nincs állapota a `session.aktív_páncél` (Harc fül „Páncél viselve"), nincs külön `hely: 'nincs'`;
+ * külső tárolóban sincs viselve.
  */
 export function helyBeállítva(k: Karakter, kulcs: string, hely?: Hely): Karakter {
   if (kulcs === 'pajzs') return { ...k, pajzs: { ...k.pajzs, hely } };
   if (kulcs === 'páncél') {
-    const nincs = hely === 'nincs';
-    return { ...k, páncél: { ...k.páncél, hely: nincs ? undefined : hely }, session: { ...k.session, aktív_páncél: !nincs } };
+    return { ...k, páncél: { ...k.páncél, hely: hely === 'nincs' ? undefined : hely }, session: { ...k.session, aktív_páncél: !hely } };
   }
   return { ...k, fegyverek: k.fegyverek.map(f => (f.id === kulcs ? { ...f, hely } : f)) };
 }
