@@ -5,6 +5,8 @@ import type { Karakter, Session } from '../types';
 import { buildAktívFeltételek } from '../feltetelek';
 import { getMfFok } from './mesterfegyver-calc';
 import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
+import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
+import type { ExtraKontextus } from '../extrak-info-calc';
 import { helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
 import { buildPajzsFegyverNév } from '../utils';
 import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
@@ -150,6 +152,11 @@ export function getFortélyCÉ(k: Karakter, data: GameData, session: Session, fe
 
 export function calcCÉ(p: { céAlap: number; önuralom: number; CM: number; harcmodorCÉ: number; fegyverCÉ: number; mfCÉ: number; idea: number; fortélyCÉ: number }): number {
   return p.céAlap + p.önuralom + p.CM + p.harcmodorCÉ + p.fegyverCÉ + p.mfCÉ + p.idea + p.fortélyCÉ;
+}
+
+/** CÉ from the weapon's extras that hold for this shot (e.g. target in Cella 1). Distance-bound, so not part of calcCÉBontás. */
+export function calcExtraCÉ(def: TavfegyverAlap | undefined, data: GameData, ctx: ExtraKontextus): number {
+  return alkalmazEffektek(0, aktívHatásokCélra(def?.extrák?.map(id => ({ id })), data.fegyverExtrák, ctx, 'CÉ'));
 }
 
 /** Mágikus vs normál CÉ input - kategória alapján adaptálja az értékeket */

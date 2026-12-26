@@ -7,9 +7,10 @@ import { céDobás as céKocka, lövéskitérésDobás, sebzésDobás } from '..
 import { harcFejlécÉrtékek } from './harc-cache';
 import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK20ból, távjellegMátrixKulcs } from '../engine/harc/combat-roll-info';
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
+import { aktívHatásokCélra, alkalmazEffektek } from '../engine/extrak-effekt';
 import { karakterPáncélosztály, páncélSpDelta } from '../engine/harc/tamadas-allapot';
 import { calcAkrobatikaÉrték } from '../engine/tavharc/loveskiteres-calc';
-import { calcCÉBontás, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távharcSession, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
+import { calcCÉBontás, calcExtraCÉ, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távharcSession, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
 import { SimHiba } from './kocka';
 import { harcos, type HarcÁllapot, type Világ } from './vilag';
 import { lookupTávfegyver } from '../engine/lookup';
@@ -113,6 +114,8 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   const példány = aktívTávfegyver(k, k.session);
   const bontás = calcCÉBontás(k, data, k.session, def, (példány?.idea ?? 0) - (def.idea_default ?? 0), getFortélyCÉ(k, data, k.session, példány?.alap));
   const cella = Math.ceil(l.távolság / bontás.osztó);
+  const extraKontextus = { ...harcFejlécÉrtékek(data, k).hc.extraKontextus, cella };
+  const cé = bontás.cé + calcExtraCÉ(def, data, extraKontextus);
   const bénítóExtra = l.pajzsba ? def.extrák?.find(id => pajzsBénítás(data, id)) : undefined;
   if (l.pajzsba && !bénítóExtra) throw new SimHiba(`pajzsba: ${def.név} nem Pajzsbénító (md/068_01_03)`);
   if (l.pajzsba && !pajzsotHasznál(c)) throw new SimHiba(`pajzsba: ${l.cél} nem használ pajzsot`);
@@ -130,7 +133,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     if (!lista.some(e => e.id === id)) throw new SimHiba(`szorzók.${csoport}: id ${lista.map(e => `${e.id} (${e.leírás})`).join(', ')}`);
     állapot[SZORZÓ_MEZŐ[csoport]] = id;
   }
-  const alap = { lövész: l.ki, cél: l.cél, sorTétel: tétel ?? null, kimaradt, fegyver: def.név, távolság: l.távolság, osztó: bontás.osztó, cella, cé: bontás.cé };
+  const alap = { lövész: l.ki, cél: l.cél, sorTétel: tétel ?? null, kimaradt, fegyver: def.név, távolság: l.távolság, osztó: bontás.osztó, cella, cé };
 
   // Lövéskitérés (md/073): before the Célzó dobás.
   let kitérés: Record<string, unknown> | null = null;
@@ -157,7 +160,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   const egyLövés = (vil: Világ) => {
     const eh = l.eh ?? clampEHSzint(netElőnySzint(céInfo.céHatások) + (l.páros ? PÁROS_CÉ_HÁTRÁNY : 0));
     const céDobás = céKocka(eh, kocka);
-    const célzóÉrték = bontás.cé + (l.kézi ?? 0) + céDobás.eredmény;
+    const célzóÉrték = cé + (l.kézi ?? 0) + céDobás.eredmény;
     const dobásRész = { céEh: eh, céHatások: céInfo.céHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`), céDobás, célzóÉrték };
     if (célzóÉrték < vé) return { világ: vil, eredmény: { ...dobásRész, kimenet: 'nem_talált' } as Record<string, unknown> };
     if (bénítóExtra) {
@@ -177,11 +180,12 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
     const dobásInfo = collectDobásInfo(ts, k, data);
     const sebEh = l.sebzésEh ?? clampEHSzint(sebzésElőnyK20ból(céDobás.eredmény) + netElőnySzint(dobásInfo.sebzésHatások));
     const páncél = karakterPáncélosztály(c, c.session, data.sebzésjellegPáncélMátrix);
-    const th = harcFejlécÉrtékek(data, k);
-    const pd = jelleg ? páncélSpDelta(data.sebzésjellegPáncélMátrix, jelleg, páncél, def.extrák?.map(id => ({ id })), data.fegyverExtrák, th.hc.extraKontextus) : { delta: 0 };
+    const extrák = def.extrák?.map(id => ({ id }));
+    const pd = jelleg ? páncélSpDelta(data.sebzésjellegPáncélMátrix, jelleg, páncél, extrák, data.fegyverExtrák, extraKontextus) : { delta: 0 };
     const sebDobás = sebzésDobás(sebEh, kocka);
     const spÖssz = sebDobás.eredmény + sp.sp + pd.delta + (l.sebzésKézi ?? 0);
-    const sfé = aktuálisSFÉ(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, def.Átütés ?? 0);
+    const páncélSFÉ = alkalmazEffektek(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, aktívHatásokCélra(extrák, data.fegyverExtrák, extraKontextus, 'SFÉ'));
+    const sfé = aktuálisSFÉ(páncélSFÉ, def.Átütés ?? 0);
     const végsőSP = Math.max(0, spÖssz - sfé);
     const seb = sebAlkalmaz(vil, l.cél, végsőSP, sebTípus(jelleg), data, kocka, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó: false });
     return {

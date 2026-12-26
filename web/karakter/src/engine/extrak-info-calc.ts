@@ -8,7 +8,7 @@
  *
  * A feltétel-típusok két csoportba esnek:
  *  - KIÉRTÉKELHETŐ a jelen contextből: harci_helyzet, taktika, fortély, státusz, aktor, forgatás,
- *    cél_páncél (ha a hívó megadta a választott páncélosztályt).
+ *    cél_páncél (ha a hívó megadta a választott páncélosztályt), cella (távharc, ha a hívó megadta).
  *  - KM-DÖNTÉSES / narratív: narratív, manőver_állapot, cél_felszereles,
  *    ellenfél_fegyver_sebzésjelleg + minden `szöveges` mód → a KM/játékos dönt, nem auto.
  */
@@ -44,6 +44,8 @@ export interface ExtraKontextus {
   forgatás?: string;
   /** A durva cél-páncél kategória, ha a hívó (Sebzés popup) már választott: "vérttelen"|"páncélos". */
   célPáncélKategória?: 'vérttelen' | 'páncélos';
+  /** Távharc: a célpont Cellája (távolság / Osztó ↑, md/072_01) - a `cella` típusú feltételhez. */
+  cella?: number;
   /** Az aktív manőver id-je (`session.aktív_manőver`) - a hatás `feltétel: "manőver:<id>"` al-feltételéhez. */
   aktívManőver?: string;
   /** A Manőver ablak módja (aktív = én hajtom végre, passzív = ellenem irányul) - a `manőver_állapot` feltételhez. */
@@ -79,6 +81,8 @@ export function extraFeltételTeljesül(f: ExtraFeltétel, ctx: ExtraKontextus):
     case 'cél_páncél':
       if (!ctx.célPáncélKategória) return undefined; // még nincs választva ellenfél-páncél
       return ctx.célPáncélKategória === String(f.érték);
+    case 'cella':
+      return ctx.cella === undefined ? undefined : ctx.cella <= Number(f.érték);
     // Nem auto-eldönthető: narratív, cél_felszereles, ellenfél_fegyver_sebzésjelleg.
     default:
       return undefined;

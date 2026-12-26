@@ -25,6 +25,7 @@ feltetel_tipus_enum:
   - harci_helyzet
   - taktika
   - cél_páncél
+  - cella               # távharc: a célpont legfeljebb az `érték`. Cellában van (md/072_01)
   - cél_felszereles
   - aktor
   - forgatás

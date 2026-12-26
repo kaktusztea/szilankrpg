@@ -1049,6 +1049,9 @@ CÉ formula:
     Lásd §17.2 a részletekért.
     Csak "CÉ" célú módosítók, ahol feltétel ∈ aktívFeltételek (session.aktív_helyzetek → feltétel_kulcs).
 
+  A lövés CÉ-je = CÉ + a fegyver-extrák teljesülő CÉ-hatásai (calcExtraCÉ, §42.8; pl. Hajítótőr: `cella` ≤ 1 → +3).
+    Távolságfüggő, ezért a fegyverlista CÉ-jében nincs benne; a kalkulátor, a Célzó dobás és a sim számolja.
+
 Virtuális fegyverek (nem a távfegyverek[] tömben; `getAlkalmatlanInfo`, index: a saját távfegyverek után):
   - Alkalmatlan fegyver: az "Alkalmatlan fegyver hajítása" fortély elemei (spec_típus: "fegyver"), majd fortély nélkül is
     a karakter minden közelharci fegyvere (kivéve „nincs nálad” / külső tárolóban) és a pajzsa (ugyanígy); kimarad a saját hajítóprofilú (a távfegyverek közt
@@ -4424,6 +4427,7 @@ feltétel(f, kontextus) → true | false | km:
   aktor                      → az aktív fegyvermód aktor-neve tartalmazza az értéket
   forgatás                   → az aktív mód forgatása (egykezes / kétkezes) == érték
   cél_páncél                 → a választott cél-páncél kategória == érték; még nincs választva → km
+  cella                      → távharc: a célpont Cellája ≤ érték; távolság nélkül → km
   minden más (narratív, cél_felszereles, ellenfél_fegyver_sebzésjelleg, ...) → km
 
 státusz(extra):

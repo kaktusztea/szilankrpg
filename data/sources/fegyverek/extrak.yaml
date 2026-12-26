@@ -583,8 +583,10 @@ extrak:
     előjel: pozitív
     táp: +2
     leírás: "CÉ +3, ha a célpont az 1. Cellában van (Hajítótőr: legfeljebb 3 m)."
+    feltétel:
+      - {típus: cella, érték: 1}
     hatás:
-      - {cél: CÉ, mód: szöveges}
+      - {cél: CÉ, mód: flat, érték: 3}
 
   - id: tavharc_labra_tekeredik
     név: "Távharc Lábra tekeredik"

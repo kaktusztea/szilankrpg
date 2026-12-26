@@ -233,6 +233,17 @@ describe('sim lövés', () => {
     expect(e.céHatások.some(h => h.startsWith('Hajítás alkalmatlan fegyverrel'))).toBe(true);
     expect(harcos(r.világ, 'a').karakter.session.aktív_helyzetek).not.toContain('Hajítás alkalmatlan fegyverrel');
   });
+  it('fegyver-extrák: Hajítótőr CÉ +3 csak az 1. Cellában (3 m); Dobócsillag: a páncél SFÉ-je duplán számít', () => {
+    const lő = (alap: string, távolság: number) => {
+      const k = { ...data.testKarakter, távfegyverek: [{ id: 't', alap, idea: 0 }], session: { ...data.testKarakter.session, aktív_távfegyver: 't' } };
+      const v = kezdőVilág({ seed: 2, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: k }, { id: 'b', oldal: 1, karakter: data.testKarakter }] }, data);
+      return végrehajt(v, { lépés: 'lövés', ki: 'a', cél: 'b', távolság, eh: 0, kézi: 20 } as Lépés, 0, data, [20, 20]).bejegyzés.eredmény as { cé: number; sfé: number };
+    };
+    expect(lő('Hajítótőr', 3).cé - lő('Hajítótőr', 4).cé).toBe(3);
+    const sfé = lő('Hajítótőr', 3).sfé;
+    expect(sfé).toBeGreaterThan(0);
+    expect(lő('Dobócsillag', 2).sfé).toBe(2 * sfé);
+  });
 });
 
 describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {

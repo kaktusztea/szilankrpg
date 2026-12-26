@@ -5,7 +5,7 @@ import { useState, useCallback, useEffect, useMemo } from 'react';
 import { harciKepzDisplayName, calcMaxCM } from '../../engine/harc/harcertekek-helpers';
 import { képzKulcs } from '../../engine/azonosito';
 import type { TavharcProps, VirtuálisFegyver, TavharcPopupState } from './types';
-import { getAlkalmatlanInfo, getAktívTfDef, távharcSession, getFortélyCÉ, calcCÉBontás, calcTámadásLabel, calcVÉ, calcÚjratöltésEnyhítés, calcSzorzóÖsszeg, calcTávSP } from '../../engine/tavharc/tavharc-calc';
+import { getAlkalmatlanInfo, getAktívTfDef, távharcSession, getFortélyCÉ, calcCÉBontás, calcExtraCÉ, calcTámadásLabel, calcVÉ, calcÚjratöltésEnyhítés, calcSzorzóÖsszeg, calcTávSP } from '../../engine/tavharc/tavharc-calc';
 import { getMfFok } from '../../engine/tavharc/mesterfegyver-calc';
 import { collectCéDobásInfo, netElőnySzint, collectDobásInfo, távjellegMátrixKulcs, harcképtelenForrások } from '../../engine/harc/combat-roll-info';
 import { TiltvaInfoPopup, harcképtelenSzöveg } from '../dobas/TiltvaInfoPopup';
@@ -71,6 +71,19 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
   const [távolság, setTávolság] = useState(10);
   const cella = Math.ceil(távolság / bontás.osztó);
 
+  // Alkalmatlan weapon / Alkalmi tárgy: its hajítás helyzet applies automatically (not stored in the session).
+  const ts = távharcSession(k, session, data, alkalmatlan);
+  const extraKontextus = {
+    aktívFeltételek: buildAktívFeltételek(ts, data),
+    fortélyFokok: new Map(k.fortélyok.map(f => [f.id, f.fok])),
+    fegyverMfFok: mfFok,
+    cella,
+    aktívStátuszok: aktívStátuszIdk(session.aktív_státuszok),
+    aktívManőver: session.aktív_manőver || undefined,
+  };
+  const extraCÉ = calcExtraCÉ(tfDef, data, extraKontextus);
+  const cé = bontás.cé + extraCÉ;
+
   // --- Szorzók (grouped) ---
   const [szorzóState, setSzorzóState] = useState({
     célMozgásId: szorzok.célpont_mozgás[0]?.id ?? 1,
@@ -131,7 +144,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
 
       {tfDef && gameMode && (
         <TavharcKalkulator
-          cé={bontás.cé} vé={vé} sp={távSP.sp} támadásLabel={támadásLabel} szorzóÖsszeg={szorzóÖsszeg} cella={cella} távolság={távolság}
+          cé={cé} vé={vé} sp={távSP.sp} támadásLabel={támadásLabel} szorzóÖsszeg={szorzóÖsszeg} cella={cella} távolság={távolság}
           szorzok={szorzok} szorzóState={szorzóState} onSzorzóChange={onSzorzóChange}
           onTávolságPopup={() => setPopup(s => ({ ...s, távolságPopup: true }))}
           onCéDobás={() => setShowCéDobás(true)} céFlash={céFlash}
@@ -147,7 +160,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
         <p className="th-no-fegyver">Nincs távfegyver felvéve</p>
       )}
 
-      <TavharcReszletek bontás={bontás} gameMode={gameMode} karakter={karakter} setKarakter={setKarakter} pushUndo={pushUndo} maxCM={calcMaxCM(data, karakter.tsz)} />
+      <TavharcReszletek bontás={bontás} extraCÉ={extraCÉ} gameMode={gameMode} karakter={karakter} setKarakter={setKarakter} pushUndo={pushUndo} maxCM={calcMaxCM(data, karakter.tsz)} />
 
       <TavharcPopups
         karakter={karakter} data={data} session={session} setKarakter={setKarakter}
@@ -180,8 +193,6 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
         // computed- / tulajdonság-forrású strukturált feltétel (pl. páncél_merev) itt mindig hamis; a "prefix:érték"
         // és a session-mezős feltétel működik. Ma egyetlen távharci kocka-hatás sem ilyen. Ha lesz: a collectDobásInfo
         // 5. paramétere már kész (közelharc: hc.feltételTeljesül), a collectCéDobásInfo-nak is kell + kiértékelő-helper.
-        // Alkalmatlan weapon / Alkalmi tárgy: its hajítás helyzet applies automatically (not stored in the session).
-        const ts = távharcSession(k, session, data, alkalmatlan);
         const céInfo = collectCéDobásInfo(ts, k, data);
         const dobásInfo = collectDobásInfo(ts, k, data);
         // SP_NINCS (-99) változatlanul átmegy: a SebzesPopup maga ismeri fel → "nem sebez".
@@ -189,16 +200,9 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
         // Ellenfél-páncél választó (ugyanaz, mint a közelharci Sebzésnél): a sebzésjelleg betűjét
         // (S/V/Z) a mátrix teljes-szavas kulcsára képezzük. `spec` → nincs mátrix-interakció.
         const jelleg = tfDef ? távjellegMátrixKulcs(tfDef.sebzésjelleg) : undefined;
-        const extraKontextus = {
-          aktívFeltételek: buildAktívFeltételek(ts, data),
-          fortélyFokok: new Map(k.fortélyok.map(f => [f.id, f.fok])),
-          fegyverMfFok: mfFok,
-          aktívStátuszok: aktívStátuszIdk(session.aktív_státuszok),
-          aktívManőver: session.aktív_manőver || undefined,
-        };
         return (
           <CélzóDobasPopup
-            cé={bontás.cé}
+            cé={cé}
             vé={vé}
             sp={távSP.sp}
             spBónuszok={távSP.bónuszok}

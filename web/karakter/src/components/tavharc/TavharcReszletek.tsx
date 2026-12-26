@@ -3,6 +3,8 @@ import type { CÉBontás } from '../../engine/tavharc/tavharc-calc';
 
 interface Props {
   bontás: CÉBontás;
+  /** Fegyver-extra CÉ at the chosen distance (calcExtraCÉ). */
+  extraCÉ: number;
   gameMode: boolean;
   karakter: Karakter;
   setKarakter: React.Dispatch<React.SetStateAction<Karakter | null>>;
@@ -11,7 +13,7 @@ interface Props {
   maxCM: number;
 }
 
-export function TavharcReszletek({ bontás, gameMode, karakter, setKarakter, pushUndo, maxCM }: Props) {
+export function TavharcReszletek({ bontás, extraCÉ, gameMode, karakter, setKarakter, pushUndo, maxCM }: Props) {
   const { fegyverCÉ, osztó, mfCÉ, idea, fortélyCÉ, harcmodorCÉ, harcmodorNév, harcmodorSzint, önuralom, cé, céAlap, isMágikus, mágikusTulajdonságCÉ } = bontás;
   const CM = karakter.CM;
 
@@ -25,13 +27,14 @@ export function TavharcReszletek({ bontás, gameMode, karakter, setKarakter, pus
         <div>MF CÉ bónusz: {mfCÉ}</div>
         <div>Idea CÉ bónusz: {idea}</div>
         {fortélyCÉ !== 0 && <div>Helyzet/Fortély CÉ: {fortélyCÉ > 0 ? '+' : ''}{fortélyCÉ}</div>}
+        {extraCÉ !== 0 && <div>Fegyver-extra CÉ: {extraCÉ > 0 ? '+' : ''}{extraCÉ}</div>}
         <div>Harcmodor CÉ bónusz: {harcmodorCÉ} ({harcmodorNév} szint:{harcmodorSzint})</div>
         {isMágikus
           ? <div>TSz + Gyo + Int: {mágikusTulajdonságCÉ}</div>
           : <><div>Tulajdonság (Önuralom): {önuralom}</div><div>CM: {CM}</div></>
         }
         <div>CÉ alap: {céAlap}</div>
-        <div><strong>Összesen: {cé}</strong></div>
+        <div><strong>Összesen: {cé + extraCÉ}</strong></div>
       </details>
       {!gameMode && (
         <div className="th-cm-box">

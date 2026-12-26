@@ -62,6 +62,11 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
     expect(páncélos.find(t => t.id === 'sfe_duplazodik')!.státusz).toBe('aktív');
   });
 
+  it('cella: legfeljebb az érték. Cellában teljesül; távolság nélkül KM', () => {
+    const f = { típus: 'cella', érték: 1 };
+    expect([1, 2, undefined].map(cella => extraFeltételTeljesül(f, ctx({ cella })))).toEqual([true, false, undefined]);
+  });
+
   it('tisztán szöveges hatású extra mindig KM-döntés', () => {
     const t = extrakInfoTételek([{ id: 'beakadas_kockazat' }], defs, ctx())[0];
     expect(t.státusz).toBe('km');
