@@ -879,10 +879,6 @@
         "név": "Páncéltalant jobban sebez"
       },
       {
-        "id": "sfe_duplazodik",
-        "név": "SFÉ dupla ellene"
-      },
-      {
         "id": "lohatrol_hatekony",
         "név": "Lóhátról hatékony"
       }
@@ -1298,10 +1294,6 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
-      },
-      {
-        "id": "sfe_duplazodik",
-        "név": "SFÉ dupla ellene"
       },
       {
         "id": "lohatrol_hatekony",
@@ -1926,10 +1918,6 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
-      },
-      {
-        "id": "sfe_duplazodik",
-        "név": "SFÉ dupla ellene"
       },
       {
         "id": "lohatrol_hatekony",

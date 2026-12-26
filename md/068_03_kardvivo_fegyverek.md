@@ -26,7 +26,6 @@ Kard, dzsenn szablya
   Felszerelés pont: 0
   Extrák:
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Lóhátról hatékony
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -239,7 +238,6 @@ Kard, kígyó
   Felszerelés pont: 0
   Extrák:
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Lóhátról hatékony
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -558,7 +556,6 @@ Kard, szablya
   Felszerelés pont: 0
   Extrák:
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Lóhátról hatékony
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -

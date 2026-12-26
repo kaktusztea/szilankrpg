@@ -33,7 +33,7 @@
 - {név: "Vasököl / páncélkesztyű", state: raw, kategória: közelharci, megjegyzés: "", extrak: [belharcos_fegyver], fegyver: {hossz: 0, aktorok: [vasököl], erőbónusz_limit: 5}}
 
 # ── Kardvívó ──
-- {név: "Kard, dzsenn szablya", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1}}
+- {név: "Kard, dzsenn szablya", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [panceltalant_jobban_sebez], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1}}
 - {név: "Kard, emrelin", state: raw, kategória: kardvívó, megjegyzés: "", fegyver: {hossz: 3, aktorok: [vágóél-egyenes-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1}}
 - {név: "Kard, handzsár", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [manover_lefegyverezes_ellene_konnyebb], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos], fejdarab: 1, pengés: 1, súly: nehéz}}
 - {név: "Kard, hiequar", state: raw, kategória: kardvívó, megjegyzés: "elf", fegyver: {hossz: 3, aktorok: [pengehegy-kard, vágóél-egyenes-átlagos], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
@@ -41,7 +41,7 @@
 - {név: "Kard, jatagán", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [belharcos_fegyver, panceltalant_jobban_sebez, fegyvertoresre_kevesbe_alkalmas, manover_lefegyverezes_ellene_konnyebb], fegyver: {hossz: 2, aktorok: [vágóél-íves-rövid, pengehegy-tőr], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
 - {név: "Kard, kétkezes", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [lefegyverzesre_kevesbe_alkalmas, fegyvertoresre_alkalmas, manover_tavoltartas_alkalmas], teszt: {teszt_minta: true, elvart: {vágóél-egyenes-nagy: [10, 10]}}, fegyver: {hossz: 7, aktorok: [vágóél-egyenes-nagy, pengehegy-kard], fejdarab: 1, pengés: 1, súly: nehéz, akadály: 1}}
 - {név: "Kard, khossas", state: raw, kategória: kardvívó, megjegyzés: "elf", fegyver: {hossz: 3, aktorok: [vágóél-egyenes-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
-- {név: "Kard, kígyó", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
+- {név: "Kard, kígyó", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [panceltalant_jobban_sebez], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
 - {név: "Kard, lovag", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [lefegyverzesre_alkalmas], fegyver: {hossz: 3, aktorok: [vágóél-egyenes-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, súly: nehéz}}
 - {név: "Kard, másfélkezes", state: raw, kategória: kardvívó, megjegyzés: "", teszt: {teszt_minta: true}, extrak: [manover_preciz_tamadas_resek_kozott], fegyver: {hossz: 5, aktorok: [vágóél-egyenes-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1}}
 - {név: "Kard, mesterkard", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [lefegyverzesre_kevesbe_alkalmas, manover_preciz_tamadas_resek_kozott], fegyver: {hossz: 5, aktorok: [vágóél-egyenes-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, súly: nehéz}}
@@ -51,7 +51,7 @@
 - {név: "Kard, Slan", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [kulonleges_felkeszites], fegyver: {hossz: 5, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, idea_default: 3}}
 - {név: "Kard, Slan csatakard", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [kulonleges_felkeszites], fegyver: {hossz: 7, aktorok: [vágóél-íves-nagy, pengehegy-kard], fejdarab: 1, pengés: 1, idea_default: 4, súly: nehéz, akadály: 1}}
 - {név: "Kard, Slan rövid", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [kulonleges_felkeszites, belharcos_fegyver], fegyver: {hossz: 2, aktorok: [vágóél-íves-rövid, pengehegy-tőr], fejdarab: 1, pengés: 1, idea_default: 2, erőbónusz_limit: 3}}
-- {név: "Kard, szablya", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
+- {név: "Kard, szablya", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [panceltalant_jobban_sebez], fegyver: {hossz: 3, aktorok: [vágóél-íves-átlagos, pengehegy-kard], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
 - {név: "Mara-sequor", state: raw, kategória: kardvívó, megjegyzés: "", teszt: {teszt_minta: true}, extrak: [kulonleges_felkeszites], fegyver: {hossz: 5, aktorok: [vágóél-íves-átlagos], fejdarab: 1, pengés: 1, idea_default: 3, alapanyag: feketeacél}}
 - {név: "Meneth", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [belharcos_fegyver, panceltalant_jobban_sebez, sfe_duplazodik], fegyver: {hossz: 2, aktorok: [vágóél-íves-rövid], fejdarab: 1, pengés: 1}}
 - {név: "Sequor", state: raw, kategória: kardvívó, megjegyzés: "", extrak: [belharcos_fegyver, panceltalant_jobban_sebez, fegyvertoresre_kevesbe_alkalmas], fegyver: {hossz: 2, aktorok: [vágóél-íves-rövid, pengehegy-tőr], fejdarab: 1, pengés: 1, erőbónusz_limit: 3}}
