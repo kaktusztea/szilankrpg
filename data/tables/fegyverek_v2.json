@@ -3309,6 +3309,10 @@
     "idea_default": 0,
     "extrák": [
       {
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
+      },
+      {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
       },
@@ -3352,16 +3356,16 @@
     "idea_default": 0,
     "extrák": [
       {
-        "id": "lefegyverzesre_kevesbe_alkalmas",
-        "név": "Lefegyverzésre kevésbé alkalmas"
+        "id": "lefegyverzesre_alkalmas",
+        "név": "Lefegyverzésre alkalmas"
       },
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
       },
       {
-        "id": "beakadas_kockazat",
-        "név": "Beakad (40%)"
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
       },
       {
         "id": "beszorithato_nagyon",

@@ -275,6 +275,7 @@ Szigony, egykezes
   Forgatás: egykezes
   Felszerelés pont: 0
   Extrák:
+    Lefegyverzésre alkalmas
     Páncéltalant jobban sebez
     Beakad (40%)
     Manőver Fegyvertörés ellene könnyebb (fanyél)
@@ -296,9 +297,9 @@ Szigony, kétkezes
   Forgatás: kétkezes
   Felszerelés pont: 2;  Akadály: 1
   Extrák:
-    Lefegyverzésre kevésbé alkalmas
+    Lefegyverzésre alkalmas
     Páncéltalant jobban sebez
-    Beakad (40%)
+    Beakad (20%)
     Beszorítható (nagyon)
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas

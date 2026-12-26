@@ -106,7 +106,7 @@ Feltétel: Manőverfókusz: Lefegyverzés fortély
 Hatás:    Lefegyverzés manőver Ellenpróba: +2
 ```
 
-Kimondottan alkalmas lefegyverzésre (bekötő markolat, kosár, horog, lánc). A bónusz csak a [Manőverfókusz: Lefegyverzés](fortelyok.harci/manoverfokusz_lefegyverzes.md) fortéllyal jár, a fortély önmagában nem ad bónuszt.
+Kimondottan alkalmas lefegyverzésre (bekötő markolat, kosár, horog, lánc, villás hegy). A bónusz csak a [Manőverfókusz: Lefegyverzés](fortelyok.harci/manoverfokusz_lefegyverzes.md) fortéllyal jár, a fortély önmagában nem ad bónuszt.
 
 ### Lóhátról hatékony
 
@@ -397,7 +397,7 @@ Hatás: sebző találat után ~20% esély, hogy beakad és
        harc közben nem húzható ki (KM dönti el)
 ```
 
-A "Beakad (40%)" enyhébb változata: bárdoknál, baltáknál, amelyek ritkábban ragadnak be.
+A "Beakad (40%)" enyhébb változata: bárdoknál, baltáknál, amelyek ritkábban ragadnak be, és a kétkezes Szigonynál, amelyet két kézzel könnyebb kirántani.
 
 ### Beakad (40%)
 
