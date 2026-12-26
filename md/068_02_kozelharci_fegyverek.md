@@ -547,6 +547,7 @@ Szabadulás
 Kapcsolódik: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás), [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet), [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s)
 
 Garott használója:
+
 - [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelheti, forgathatja áldozatát.
 - [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el, mivel kiszolgáltatott külső támadó ellen.
 

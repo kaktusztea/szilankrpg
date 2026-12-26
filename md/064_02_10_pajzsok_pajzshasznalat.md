@@ -39,6 +39,7 @@ Lásd: [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély
 ### Pajzs mellett viselt fegyverek korlátozása
 
 Csak ilyen paraméterű fegyverekkel együtt forgatható pajzs:
+
 - "Forgatás: egykezes"
 - "Forgatás: másfélkezes" - ilyenkor [egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva)
 
