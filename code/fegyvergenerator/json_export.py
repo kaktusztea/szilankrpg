@@ -160,6 +160,7 @@ def _fegyver_json(r):
         "idea_default": f.idea_default,  # a standard példány kezdő-Ideája; a fenti harcértékek EZT MÁR tartalmazzák (Modell 2). A webapp a felvett példány idea-ját erről indítja.
         "erő_követelmény": erő_követelmény,
         "extrák": [{"id": eid, "név": _EXTRAK.get(eid, {}).get("név", eid)} for eid in extra_ids],
+        **({"használat_követelmény": hk} if (hk := r.get("használat_követelmény")) else {}),
         "módok": módok,
     }
 

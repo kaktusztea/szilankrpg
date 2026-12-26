@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { használatHiány } from './manover-dobas-calc';
 import { buildFegyverRows, calcFegyverResults, jelölFegyverTiltások, calcKetkezes } from './fegyver-calc';
 import { buildPancelLookups } from './pancel-calc';
 import { readFileSync } from 'fs';
@@ -72,6 +73,17 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
     expect(r.map(x => x.tiltások)).toEqual([[], ['belharc_fegyver', 'belharc_harcmodor'], []]);
     jelölFegyverTiltások(r, nincs, data, new Set());
     expect(r.map(x => x.tiltások)).toEqual([[], [], []]);
+  });
+
+  it('használatHiány: Garott csak Orvtámadásból / Belharcban, Kopja csak hátasról; a KM-döntésű (egyéb) sor nem jelez', () => {
+    const hiány = (n: string, ...aktív_helyzetek: string[]) =>
+      használatHiány(def(n), {} as Karakter, data, { aktív_helyzetek } as unknown as Session).map(h => h.típus);
+    expect(hiány('Garott')).toEqual(['harci_helyzet']);
+    expect(hiány('Garott', 'Orvtámadás')).toEqual([]);
+    expect(hiány('Garott', 'Belharci helyzet')).toEqual([]);
+    expect(hiány('Kopja, harci', 'Belharci helyzet')).toEqual(['harci_helyzet']);
+    expect(hiány('Kopja, torna', 'Lovas harc')).toEqual([]);
+    expect(hiány('Tőr')).toEqual([]);
   });
 
   it('fegyverOverrideÉrtékek: Tőr nincs, Kard TÉ/VÉ 0 (helyzet), Puszta kéz TÉ/VÉ/SP 0 (extra)', () => {

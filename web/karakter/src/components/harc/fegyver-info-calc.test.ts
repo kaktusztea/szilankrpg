@@ -51,6 +51,13 @@ describe('buildFegyverInfó', () => {
     ]);
   });
 
+  it('használati követelmény: a hiányzó sor jelölve', () => {
+    const fegyverek = [{ ...data.fegyverek[0], használat_követelmény: [{ leírás: 'Orvtámadás' }, { leírás: 'KM dönt' }] }];
+    const info = buildFegyverInfó({ ...result, használatHiány: ['Orvtámadás'] }, karakter, { ...data, fegyverek } as unknown as GameData);
+    expect(info.használat).toEqual([{ leírás: 'Orvtámadás', hiányzik: true }, { leírás: 'KM dönt', hiányzik: false }]);
+    expect(buildFegyverInfó(result, karakter, data).használat).toEqual([]);
+  });
+
   it('extra leírás üres, ha a katalógusban nincs meg az id', () => {
     const data2 = { ...data, fegyverExtrák: {} } as unknown as GameData;
     expect(buildFegyverInfó(result, karakter, data2).extrák).toEqual([

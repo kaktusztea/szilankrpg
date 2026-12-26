@@ -40,6 +40,8 @@ export interface FegyverResult extends FegyverResultMód {
   módok: FegyverResultMód[];
   /** Erre a fegyverre ható aktív tiltás-id-k (pl. "belharc_fegyver") - figyelmeztetéshez (§42.4). */
   tiltások?: string[];
+  /** A fegyver biztosan nem teljesülő használati követelményeinek leírása (pl. Garott: nincs Orvtámadás) - figyelmeztetéshez. */
+  használatHiány?: string[];
   /** A sorra ható fortély-módosítók (soronként kiértékelt feltételekkel, pl. Belharcos, Pajzshasználat) - bontáshoz. */
   fortély?: Record<string, number>;
 }

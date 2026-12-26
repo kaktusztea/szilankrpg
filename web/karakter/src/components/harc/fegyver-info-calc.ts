@@ -27,6 +27,8 @@ interface FegyverInfoAdat {
   harcmodorSzint: number;
   /** Extrák (a fegyver v2 definícióból) név + a katalógus leírásával. */
   extrák: { név: string; leírás: string }[];
+  /** Használati követelmények; `hiányzik`: a jelenlegi harci helyzetben biztosan nem teljesül. */
+  használat: { leírás: string; hiányzik: boolean }[];
   /** A felvett példány anyaga (null ha nincs példány - pl. puszta kéz / pajzs). */
   anyag: string | null;
   /** A felvett példány Ideája (null ha nincs példány). */
@@ -73,6 +75,9 @@ export function buildFegyverInfó(
     extrák: (fDef?.extrák ?? []).map(e => ({
       név: e.név,
       leírás: data.fegyverExtrák?.[e.id]?.leírás ?? '',
+    })),
+    használat: (fDef?.használat_követelmény ?? []).map(h => ({
+      leírás: h.leírás, hiányzik: !!result.használatHiány?.includes(h.leírás),
     })),
     anyag: peldány?.anyag ?? null,
     idea: peldány?.idea ?? null,

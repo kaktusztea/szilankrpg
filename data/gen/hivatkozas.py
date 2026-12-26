@@ -110,7 +110,7 @@ def kovetelmeny_vissza(k):
 def id_hivatkozasi_hibak():
     """Build-gate (2026-10-17, id-átállás F2): a FORRÁS-YAML-ok fortély / képzettség / harcmodor-hivatkozásai
     létező id-re mutatnak (gen/hivatkozas.py formátum). Hatókör: fortély követelmények / kiterjeszti /
-    próba_enyhítések / módosító-prefixek, faj-listák + faj misztérium, manőver-követelmények, extrák
+    próba_enyhítések / módosító-prefixek, faj-listák + faj misztérium, manőver- és fegyver-használat követelmények, extrák
     (feltétel, `fortély:` cél), szituáció-mapping kulcsok, harcmodor-elemek (konstansok fegyver-kategória,
     taktika-megkötés / szűrő, helyzet-tiltás).
     """
@@ -168,6 +168,10 @@ def id_hivatkozasi_hibak():
         for k in lst(e.get('feltétel')): kov(f"extra {e['id']} feltétel", k)
         for h in lst(e.get('hatás')):
             for kk in ('cél', 'alcél', 'feltétel'): prefix(f"extra {e['id']} hatás {kk}", h.get(kk))
+    with open(os.path.join(src, 'fegyverek', 'fegyverek_fixed.json'), encoding='utf-8') as fh:
+        fixed = json.load(fh)
+    for w in load_yaml(os.path.join(src, 'fegyverek', 'fegyverek.yaml')) + fixed:
+        for k in lst(w.get('használat_követelmény')): kov(f"fegyver {w['név']} használat_követelmény", k)
     for sz in load_yaml(os.path.join(src, 'szituaciok.yaml'))['szituációk']:
         for k in sz.get('kapcsolódik') or []:
             pre, _, ref = str(k).partition(':')

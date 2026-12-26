@@ -180,6 +180,8 @@ export interface HarciHelyzetEntry {
   };
 }
 
+/** Weapon usage requirement: a manőver requirement plus its consequence when not met (`tiltás` = no attack with it). */
+export interface HasználatKövetelmény extends Omit<ManoverKövetelmény, 'erősség'> { leírás: string; hiány: 'tiltás' }
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
   típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'vagy' | 'egyéb';
@@ -524,6 +526,8 @@ export interface FegyverAlap {
   idea_default: number;
   erő_követelmény: number;
   extrák: FegyverExtra[];
+  /** Mi kell a fegyver használatához (mind); l. md/068_01_01 Használat. */
+  használat_követelmény?: HasználatKövetelmény[];
   módok: FegyverMod[];
 }
 

@@ -3,17 +3,21 @@
     "név": "Garott",
     "súly": "könnyű",
     "kategória": "közelharci",
-    "megjegyzés": "Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára feszül. Áldozat Leforgatás/Irányítás manőverrel terelhető. Szabadulás: Belharcból kibontakozás manőver, Nehézség:9 (magasabb, mint az alap). A Garott használója is kiszolgáltatott: Helyhez kötve módosítókat szenved el.",
+    "megjegyzés": "SP: az 1. kör sebzése. Szabály: Garottos támadás.",
+    "használat_követelmény": [
+      {"típus": "harci_helyzet", "érték": ["orvtámadás", "belharci_helyzet"], "leírás": "Orvtámadás, utána a kialakult Belharci helyzet", "hiány": "tiltás"},
+      {"típus": "egyéb", "leírás": "A célpont páncél lefedettsége 100% alatti", "hiány": "tiltás"}
+    ],
     "fegyverhossz": -1,
     "akadály": 0,
     "övön_hordható": true,
     "felszerelés_pont": 0,
     "ár": null,
-    "extrák": ["belharcos_fegyver", "sfe_duplazodik", "manover_ravetodes_hatulrol_alkalmas"],
+    "extrák": ["belharcos_fegyver"],
     "módok": [
       {
         "aktor": "kivétel",
-        "jelleg": "vágó-íves",
+        "jelleg": "nincs",
         "sebzéstípus": "elsődleges",
         "TÉ": 0,
         "VÉ": 0,
@@ -134,7 +138,10 @@
     "név": "Kopja, harci",
     "súly": "átlagos",
     "kategória": "lándzsavívó",
-    "megjegyzés": "Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
+    "megjegyzés": "Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
+    "használat_követelmény": [
+      {"típus": "harci_helyzet", "érték": ["lovas_harc", "léglovas_harc"], "leírás": "Lovas harc vagy Léglovas harc", "hiány": "tiltás"}
+    ],
     "fegyverhossz": 4,
     "akadály": 2,
     "övön_hordható": false,
@@ -161,6 +168,9 @@
     "súly": "átlagos",
     "kategória": "lándzsavívó",
     "megjegyzés": "Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
+    "használat_követelmény": [
+      {"típus": "harci_helyzet", "érték": ["lovas_harc", "léglovas_harc"], "leírás": "Lovas harc vagy Léglovas harc", "hiány": "tiltás"}
+    ],
     "fegyverhossz": 4,
     "akadály": 2,
     "övön_hordható": false,

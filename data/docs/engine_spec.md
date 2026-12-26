@@ -1544,6 +1544,19 @@ FOR EACH fegyver (sor / kéz):
   sor.tiltások = a fegyver aktív tiltás-id-i (fegyvertábla ⚠ jelzés)
 ```
 
+#### Fegyver használati követelménye (`használat_követelmény`)
+
+Fegyver-szintű lista (`fegyverek.yaml` / `fegyverek_fixed.json` → `fegyverek_v2.json`; szabály: md/068_01_01 Használat). Egy elem a manőver-követelmény alakja (§47.2) `erősség` nélkül, plusz a hiány következménye; mindnek teljesülnie kell:
+
+```
+{ típus: harci_helyzet | fortély | képzettség | egyéb, név?, érték?, leírás, hiány: tiltás }
+```
+
+- Kiértékelés: `használatHiány` (`manover-dobas-calc.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez).
+- `calcHarcComputed` a hiányzó sorok leírását a `FegyverResult.használatHiány`-ba írja. Csak figyelmeztet, dobni enged; a szimulátor nem ellenőrzi.
+- Használja: Garott (Orvtámadás vagy Belharci helyzet; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc).
+- Tervezett: a `hiány` további fokozatai (levonás, szorzó, Hátrány), a pajzsok TÉ-levonása és az Erő-követelmény ide költöztetése.
+
 Data layer (`data-types.ts → HarciHelyzetEntry`):
 ```typescript
 fegyver_override?: {

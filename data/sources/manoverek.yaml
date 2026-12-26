@@ -582,11 +582,6 @@ manőverek:
     - { típus: "helyzet_be", kire: "alkalmazó", érték: "Hátulról támadás" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["orvtámadás"] }
-  helyzetfüggő_módosítók:
-    - kategória: "Fegyver"
-      mód: "single"
-      sorok:
-        - { extra_ref: "manover_ravetodes_hatulrol_alkalmas" }
 - név: "Rávetődés hátulról - egyszerűen"
   típus: "általános"
   nehézség: 6

@@ -461,22 +461,18 @@ Garott
   Átütés: 0
   Erőlimit: 5
   Aktorok: -
-  Sebzésjelleg: vágó-íves
+  Sebzésjelleg: nincs
   Sebzéstípus: elsődleges
   Forgatás: kétkezes
   Felszerelés pont: 0
   Extrák:
     Belharcos fegyver
-    SFÉ dupla ellene
-    Manőver Rávetődés hátulról alkalmas
     Övön hordható
+  Használat:
+    Orvtámadás, utána a kialakult Belharci helyzet
+    A célpont páncél lefedettsége 100% alatti
   Súly: könnyű;  Min Erő: -
-  Megjegyzés: Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP
-    mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet
-    követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára
-    feszül. Áldozat Leforgatás/Irányítás manőverrel terelhető. Szabadulás:
-    Belharcból kibontakozás manőver, Nehézség:9 (magasabb, mint az alap). A
-    Garott használója is kiszolgáltatott: Helyhez kötve módosítókat szenved el.
+  Megjegyzés: SP: az 1. kör sebzése. Szabály: Garottos támadás.
 ```
 
 ```
@@ -531,18 +527,27 @@ Hárító: Tonfa
 
 ### Garottos támadás
 
-- Követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) Harci helyzet
-- Siker esetén azonnal [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) alakul ki és a hurok az áldozat nyakára feszül, melynek sebzése:
-  - `+8 SP` az `1.körben`
-  - `+4 SP`: további körökben
-- Áldozat [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelhető, forgatható
+Követelményeit lásd a Garott adatlapján (`Használat`).
 
-Szabadulás a hurokból:
+```
+Siker esetén
+  Belharci helyzet, a hurok a nyakra feszül
+  SFÉ nem érvényesül
 
-- [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s) manőverrel
-- Nehézség: `9` (magasabb)
+Sebzés
+  1. kör:         k20 + 8 SP
+  további körök:  k20 + 4 SP (támadó dobás nélkül)
 
-A Garott használója is kiszolgáltatott külső támadó ellen: [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el.
+Szabadulás
+  Belharcból kibontakozás, Nehézség: 9
+  A támadó megsebzése itt NEM szabadít ki
+```
+
+Kapcsolódik: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás), [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet), [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s)
+
+Áldozat: [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelhető, forgatható.
+
+Garott használója: [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el, mivel kiszolgáltatott külső támadó ellen.
 
 <br />
 

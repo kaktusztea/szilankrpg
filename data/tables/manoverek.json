@@ -1535,19 +1535,7 @@
         "leírás": "Orvtámadás harci helyzet"
       }
     ],
-    "helyzetfüggő_módosítók": [
-      {
-        "kategória": "Fegyver",
-        "mód": "single",
-        "sorok": [
-          {
-            "érték": 2,
-            "leírás": "Fegyver extra: Manőver Rávetődés hátulról alkalmas",
-            "feltétel": "fegyver_extra:manover_ravetodes_hatulrol_alkalmas"
-          }
-        ]
-      }
-    ],
+    "helyzetfüggő_módosítók": [],
     "fázis_info": {
       "aktív": {},
       "passzív": {}

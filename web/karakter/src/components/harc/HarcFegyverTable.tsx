@@ -67,7 +67,8 @@ export function HarcFegyverTable({
     const spBónusz = ((r.fortély ?? fortelyMods)['SP'] ?? 0) + taktikaMods['SP'];
     const spBase = spTotal - spBónusz;
     const ph = r.fegyverhossz + (fortelyMods['fegyverhossz'] ?? 0);
-    const belharcWarning = !!r.tiltások?.length; // §42.4: a sor saját aktív tiltásai (pl. túl hosszú / nem Közelharc)
+    // §42.4: a sor saját aktív tiltásai (pl. túl hosszú / nem Közelharc) + a fegyver hiányzó használati követelményei
+    const tiltott = !!r.tiltások?.length || !!r.használatHiány?.length;
     // Megjelenített név: a fogás/kétkezes overlay-név (displayNév) > példány-becenév > fegyver-def név.
     // A `fegyver_név` MARAD a lookup/aktív-egyeztetés kulcsa (getAktívFegyverNév), csak a kijelzés vált.
     const név = displayNév ?? r.becenév ?? r.fegyver_név;
@@ -76,14 +77,14 @@ export function HarcFegyverTable({
     return (
       <tr key={név + (isOverlay ? '-overlay' : '')}
         className={isOverlay ? 'harc-fegyver-active-row' : dimmed ? 'harc-row-dimmed' : 'harc-fegyver-active-row'}>
-        <td className={`harc-fegyver-nev-clickable${belharcWarning ? ' harc-belharc-warn' : ''}`}
+        <td className={`harc-fegyver-nev-clickable${tiltott ? ' harc-tiltott-warn' : ''}`}
           onClick={() => onFegyverInfoClick(r)}>{főNév}{másodNév && <span className="harc-nev-masod"> {másodNév}</span>}</td>
         <td className="harc-tam-clickable" onClick={() => onTámInfoClick({ név: r.fegyver_név, sebesség: r.sebesség, harckeret: r.harckeret, hk_harcmodor: r.hk_harcmodor, hk_gyorsaság: r.hk_gyorsaság, hk_mgt: r.hk_mgt, hk_fortély: r.hk_fortély })}>{r.támadások}</td>
         <td>{té}</td>
         <td className={véFlashClass}>{vé}</td>
         <td>{spBónusz !== 0
           ? <>{spBase}<span className={spBónusz > 0 ? 'sp-bonus-pos' : 'sp-bonus-neg'}>{spBónusz > 0 ? '+' : ''}{spBónusz}</span></>
-          : spTotal}{r.jelleg && <>
+          : spTotal}{r.jelleg && r.jelleg !== 'nincs' && <>
             {' '}<span className="harc-jelleg-teljes">{r.jelleg}</span>
             <span className="harc-jelleg-rovid" title={r.jelleg}>{jellegRövid(r.jelleg)}</span>
           </>}</td>

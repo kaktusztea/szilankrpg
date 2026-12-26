@@ -253,12 +253,13 @@ Kopja, harci
   Extrák:
     Kopja lovas rohamban
     Lefegyverzésre alkalmatlan
+  Használat:
+    Lovas harc vagy Léglovas harc
   Súly: átlagos;  Min Erő: -
-  Megjegyzés: Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A
-    fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0)
-    - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham
-    taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM
-    tartalmazza).
+  Megjegyzés: Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta
+    miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
+    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
+    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
 ```
 
 ```
@@ -276,6 +277,8 @@ Kopja, torna
   Extrák:
     Kopja lovas rohamban
     Lefegyverzésre alkalmatlan
+  Használat:
+    Lovas harc vagy Léglovas harc
   Súly: átlagos;  Min Erő: -
   Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
     személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már

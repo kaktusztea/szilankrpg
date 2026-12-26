@@ -469,16 +469,6 @@ extrak:
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:lóhátról_lerántás"}
 
-  - id: manover_ravetodes_hatulrol_alkalmas
-    név: "Manőver Rávetődés hátulról alkalmas"
-    csoport: tulajdonság
-    állapot: aktív
-    előjel: pozitív
-    táp: +1
-    leírás: "Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott): a Rávetődés hátulról - észrevétlenül manőver Ellenpróbájára +2."
-    hatás:
-      - {cél: manőver_ellenpróba, mód: flat, érték: 2, feltétel: "manőver:rávetődés_hátulról_észrevétlenül"}
-
   - id: manover_tereles_alkalmas
     név: "Manőver Terelés alkalmas"
     csoport: tulajdonság

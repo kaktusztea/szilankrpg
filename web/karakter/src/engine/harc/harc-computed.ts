@@ -9,6 +9,7 @@ import { createFeltételEvaluator } from '../feltetel-eval';
 import { calcTaktikaMods } from './taktika-calc';
 import { buildPancelLookups, calcFogas as calcFogás } from './pancel-calc';
 import { buildFegyverRows, calcFegyverResults, jelölFegyverTiltások, calcKetkezes as calcKétkezes } from './fegyver-calc';
+import { használatHiány } from './manover-dobas-calc';
 import { calcFortelyMods } from '../fortely-mods';
 import { véVesztésSzorzó, páncélStringKontextus, páncélSzámInputok } from './shared';
 import { aktívTiltások, tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJárulékHatások, gyűjtHelyzetEffektek, gyűjtStátuszEffektek, értékCélra, flatBontás } from '../effekt';
@@ -94,6 +95,11 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
     },
     fDef => fegyverJárulékHatások(fDef, data, aktívFeltételek));
   jelölFegyverTiltások(fegyverResults, session, data, aktívFeltételek);
+  for (const r of fegyverResults) {
+    const fDef = lookupFegyver(data.fegyverek, r.fegyver_név);
+    const hiány = fDef ? használatHiány(fDef, k, data, session) : [];
+    if (hiány.length) r.használatHiány = hiány.map(h => h.leírás);
+  }
   if (támadásKorlát.length) for (const r of fegyverResults) for (const m of [r, ...r.módok]) m.támadások = alkalmazEffektek(m.támadások, támadásKorlát);
 
   const kétkezesResult = calcKétkezes(k, session, data, fortelyMods, aktívFeltételek, páncélMGT, merevvértBüntetés);

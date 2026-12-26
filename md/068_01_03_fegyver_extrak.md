@@ -226,17 +226,6 @@ Hatás: 100 % páncélfedésnél is használható
 
 Kimondottan alkalmas a páncél résein beszúrásra, még ha az ellenfél teljes fedésben is van.
 
-### Manőver Rávetődés hátulról alkalmas
-
-```
-id: manover_ravetodes_hatulrol_alkalmas
-Táp:     +1
-Állapot: Aktív
-Hatás: Rávetődés hátulról - észrevétlenül manőver Ellenpróba: +2
-```
-
-Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott: a hurok a nyakra feszül).
-
 ### Manőver Távoltartás alkalmas
 
 ```

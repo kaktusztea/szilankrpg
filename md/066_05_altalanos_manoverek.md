@@ -528,9 +528,6 @@ Ha sikeres **Észlelés + Érzékenység** vs. **Lopakodás/rejtőzés + Ügyess
 - Nehézség: `6`
 - Fázisok: `Ellenpróba`
 - 🟥 Erős követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet
-- Helyzetfüggő módosítók:
-  - Fegyver:
-    - `+2`: [Manőver Rávetődés hátulról alkalmas](068_01_03_fegyver_extrak.md#manőver-rávetődés-hátulról-alkalmas) fegyver-extra
 
 **Hatás**:
 

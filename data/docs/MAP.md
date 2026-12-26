@@ -33,7 +33,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
                                        származtatott - konstansok.yaml `extra_származtatás` - mínusz `extrak_kivétel`); a
                                        md_fegyvertablak_sync, wiki_fegyverlista és harcszimulator is ezt hívja (egy forrás)
     extrak_validator.py      extrak.yaml séma-validátor (build-gate) + `táp` ↔ md 068_01_03 `Táp:` paritás (kétirányú)
-    fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate) + fegyverek_fixed.json extra-id-k léteznek
+    fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate) + fegyverek_fixed.json extra-id-k, használat_követelmény
     md_fegyvertablak_sync.py Az éles md/068_0x fegyver-fejezetek (+ 068_09 pajzsok) tag-közi frissítése, fegyverenként egy code block (CI: update_fegyvertablazat.yml)
     wiki_fegyverlista.py     Mainstream fegyverlista (az éles code blockjai + Táp SUM sor) a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout);
                                        Táp SUM = extra-táp összeg; külön "Fix fegyverek" szakasz (fegyverek_fixed.json)

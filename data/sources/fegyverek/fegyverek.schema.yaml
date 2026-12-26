@@ -25,8 +25,18 @@ rekord:
   megjegyzés:  {kötelező: false, típus: str,  példa: "Z, kétkezes", megjegyzés: "szabad mechanika-jegyzet (a levezethetőt/strukturáltat NEM ide)"}
   extrak:      {kötelező: false, típus: list, elem_forrás: extrak, példa: [kulonleges_felkeszites], megjegyzés: "id-k a extrak.yaml-ból (a Beszorítottat a fegyverhossz-kategória örökíti, NEM ide)"}
   extrak_kivétel: {kötelező: false, típus: list, elem_forrás: extrak, példa: [manover_preciz_tamadas_pontosabb], megjegyzés: "a paraméterből SZÁRMAZTATOTT (json_export._parameter_extrak) extrák közül ezek NEM járnak a fegyverre (pl. Rapír: nincs Precíz támadás pontosabb)"}
+  használat_követelmény: {kötelező: false, típus: list, almezok: használat_követelmény, megjegyzés: "mi kell a fegyver használatához; mindnek teljesülnie kell - lásd a 'használat_követelmény' szekciót lent"}
   fegyver:     {kötelező: true,  típus: map,  almezok: fegyver, megjegyzés: "a Fegyver modell WORK paraméterei - lásd a 'fegyver' szekciót lent"}
   teszt:       {kötelező: false, típus: map,  almezok: teszt, megjegyzés: "balansz self-test mezők csoportja (teszt_minta/elvart/elvart_1kez_kétkezes) - lásd a 'teszt' szekciót lent. NEM része az éles fegyvernek."}
+
+# ── A `használat_követelmény:` lista elemei (a fegyverek_fixed.json rekordjaira is) ──
+# Same shape and evaluator as the manőver `követelmények` (schemas/manover.yaml); `hiány` = the consequence when not met.
+használat_követelmény:
+  típus:  {kötelező: true,  típus: str, enum: [harci_helyzet, fortély, képzettség, egyéb], megjegyzés: "egyéb = csak a KM tudja eldönteni"}
+  név:    {kötelező: false, típus: str, megjegyzés: "fortély / képzettség: id (kötelező)"}
+  érték:  {kötelező: false, megjegyzés: "harci_helyzet: helyzet-id lista (bármelyik elég); fortély: fok; képzettség: szint"}
+  leírás: {kötelező: true,  típus: str, megjegyzés: "az adatlap Használat sora és a webapp fegyver infó popupja"}
+  hiány:  {kötelező: true,  típus: str, enum: [tiltás], megjegyzés: "tiltás = a fegyverrel nem lehet támadni"}
 
 # ── A `teszt:` blokk almezői (balansz self-test - NEM az éles fegyver része) ──
 teszt:

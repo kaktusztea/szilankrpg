@@ -33,6 +33,12 @@ export function FegyverInfoPopup({ result, karakter, data, onClose }: Props) {
           <span className="fi-meta-label">Harcmodor</span>
           <span className="fi-meta-value">{info.harcmodorNév}: {info.harcmodorSzint}. szint</span>
         </div>
+        {info.használat.map(h => (
+          <div className="fi-meta-row" key={h.leírás}>
+            <span className="fi-meta-label">Használat</span>
+            <span className={`fi-meta-value${h.hiányzik ? ' harc-tiltott-warn' : ''}`}>{h.hiányzik && '⚠ '}{h.leírás}</span>
+          </div>
+        ))}
         {info.anyag !== null && (
           <div className="fi-meta-row">
             <span className="fi-meta-label">Anyag</span>

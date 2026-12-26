@@ -179,6 +179,10 @@ A fegyver [Felszerelés keretet](010_03_06_felszereles.md) terhelő pontja.
 
 Speciális, feltételekhez kötött tulajdonságok, hatások. Leírásukat lásd: [Fegyver Extrák](068_01_03_fegyver_extrak.md).
 
+## ⚜️ Használat
+
+Csak annál a fegyvernél szerepel, amelyiknek használati követelménye van (pl. Garott, Kopják). Minden sorának teljesülnie kell, különben a fegyverrel **nem lehet támadni**.
+
 ---
 
 🔗 [Fegyver Idea](068_01_02_fegyver_idea.md) →

@@ -9,6 +9,8 @@ Ellenőriz:
     konstansok.yaml-ból, modosito-id-k a extrak.yaml-ból
   - elvart: az aktorok érvényesek és [TÉ, VÉ] két egész
   - fegyverek_fixed.json: a `súly` ismert kategória, az `extrák` id-k léteznek az extrak.yaml-ban (a fixed fegyver nem örököl, csak ezek hatnak)
+  - `használat_követelmény` (mindkét forrásban): mezők, ismert harci helyzet, fortély / képzettség név + érték
+    (a fortély / képzettség id létezését a data/gen/hivatkozas.py nézi)
 
 A szabályok a sémából és a katalógusokból jönnek - a szkriptben NINCS beégetett adat.
 
@@ -41,6 +43,7 @@ def _forras_ertekek():
         "fejdarab":     {int(x) for x in k["fejdarab"]},
         "szálfegyver_nyélanyag": set(k["szálfegyver_nyélanyag"]),
         "extrak":    {m["id"] for m in _load("extrak.yaml")["extrak"]},
+        "harci_helyzet": {h["id"] for h in _load("../harci_helyzetek.yaml")["harci_helyzetek"]},
     }
 
 
@@ -84,6 +87,26 @@ def _blokk(cimke, rekord, semak, forras, hibak):
             hibak.append(f"{cimke}: hiányzó kötelező mező {mezo!r}")
 
 
+def _hasznalat(cimke, rekord, sema, forras, hibak):
+    lista = rekord.get("használat_követelmény", [])
+    if not isinstance(lista, list):
+        hibak.append(f"{cimke}.használat_követelmény: nem lista ({lista!r})")
+        return
+    for i, k in enumerate(lista):
+        c = f"{cimke}.használat_követelmény[{i}]"
+        _blokk(c, k, sema, forras, hibak)
+        if not isinstance(k, dict):
+            continue
+        ertek = k.get("érték")
+        if k.get("típus") == "harci_helyzet":
+            if not isinstance(ertek, list) or not ertek:
+                hibak.append(f"{c}.érték: harci helyzet id-k nem üres listája kell, kapott {ertek!r}")
+            else:
+                hibak += [f"{c}.érték: ismeretlen harci helyzet {h!r}" for h in ertek if h not in forras["harci_helyzet"]]
+        elif k.get("típus") in ("fortély", "képzettség") and not (k.get("név") and _TIPUS["int"](ertek)):
+            hibak.append(f"{c}: {k['típus']} követelményhez `név` és egész `érték` kell")
+
+
 def validate():
     schema = _load("fegyverek.schema.yaml")
     rekord_sema, fegyver_sema, teszt_sema = schema["rekord"], schema["fegyver"], schema["teszt"]
@@ -97,6 +120,7 @@ def validate():
         cimke = f"[{nev}]"
         _blokk(cimke, r, rekord_sema, forras, hibak)
         if isinstance(r, dict):
+            _hasznalat(cimke, r, schema["használat_követelmény"], forras, hibak)
             if isinstance(r.get("fegyver"), dict):
                 _blokk(f"{cimke}.fegyver", r["fegyver"], fegyver_sema, forras, hibak)
             teszt = r.get("teszt")
@@ -113,6 +137,7 @@ def validate():
                                 hibak.append(f"{cimke}.teszt.{mezo}[{aktor}]: [TÉ, VÉ] két egész kell, kapott {val!r}")
     with open(DATA / "fegyverek_fixed.json", encoding="utf-8") as fh:
         for r in json.load(fh):
+            _hasznalat(f"[{r.get('név', '???')}] (fegyverek_fixed.json)", r, schema["használat_követelmény"], forras, hibak)
             if r.get("súly") not in forras["súly"]:
                 hibak.append(f"[{r.get('név', '???')}] (fegyverek_fixed.json): hiányzó vagy ismeretlen súly {r.get('súly')!r}")
             for eid in r.get("extrák", []):

@@ -496,6 +496,21 @@ class MdFegyverBlokk(unittest.TestCase):
         slan = next(w for w in self.export.build() if w['név'] == 'Kard, Slan csatakard')
         self.assertEqual((slan['súly'], slan['erő_követelmény']), ('átlagos', 0))
 
+    def test_hasznalat_kovetelmeny(self):
+        self.assertNotIn('Használat', self.sync.blokk(self._fegyver('egykezes')))
+        garott = next(w for w in self.export.build() if w['név'] == 'Garott')
+        self.assertIn('\n  Használat:\n    Orvtámadás, utána a kialakult Belharci helyzet\n    A célpont ', self.sync.blokk(garott))
+        import fegyverek_validator as v
+        sema, forras = v._load('fegyverek.schema.yaml')['használat_követelmény'], v._forras_ertekek()
+        def hibak(**k):
+            h = []
+            v._hasznalat('x', {'használat_követelmény': [{'leírás': 'l', 'hiány': 'tiltás', **k}]}, sema, forras, h)
+            return len(h)
+        self.assertEqual(hibak(típus='harci_helyzet', érték=['orvtámadás']), 0)
+        self.assertEqual(hibak(típus='fortély', név='mesterfegyver', érték=1), 0)
+        self.assertEqual([hibak(típus='harci_helyzet', érték=['nincs_ilyen']), hibak(típus='harci_helyzet'), hibak(típus='fortély', név='mesterfegyver'),
+                          hibak(típus='ismeretlen'), hibak(típus='egyéb', hiány='más')], [1] * 5)
+
     def test_felszereles_pont_es_akadaly(self):
         pont = lambda *f, **m: self.export.felszereles_pont(self._fegyver(*f, **m))
         self.assertEqual([pont('egykezes', súly='nehéz'), pont('másfélkezes', súly='súlyos'), pont('kétkezes')], [1, 2, 2])
