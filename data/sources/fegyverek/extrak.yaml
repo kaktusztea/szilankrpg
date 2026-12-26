@@ -204,6 +204,18 @@ extrak:
     hatás:
       - {cél: manőver_ellenpróba, mód: flat, érték: -2, feltétel: "manőver:fegyvertörés"}
 
+  - id: torekeny_penge
+    név: "Törékeny penge"
+    csoport: tulajdonság
+    állapot: passzív
+    előjel: negatív
+    táp: -1
+    leírás: "Vékony penge: Fegyvertörés manővernél a passzív fél (akié a fegyver) dobása -2 (az ő fegyverét könnyebb eltörni)."
+    feltétel:
+      - {típus: narratív, név: "Ellenfél fegyvere fém"}
+    hatás:
+      - {cél: manőver_ellenpróba, mód: flat, érték: -2, feltétel: "manőver:fegyvertörés"}
+
   - id: sfe_duplazodik
     név: "SFÉ dupla ellene"
     csoport: harci_helyzet

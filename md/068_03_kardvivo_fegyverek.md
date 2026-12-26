@@ -446,6 +446,7 @@ Kard, rapír
   Extrák:
     Lefegyverzésre alkalmas
     Fegyvertörésre kevésbé alkalmas
+    Törékeny penge
     Zúzó fegyver ellen rosszabb
     Manőver Távoltartás alkalmas
     Manőver Mesterjel alkalmas

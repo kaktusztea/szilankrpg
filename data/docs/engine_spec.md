@@ -264,7 +264,8 @@ note: Fegyver = EGY rekord a fegyverek_v2.json-ban, `módok[]` listával (aktoro
       Erőlimit max 2) a v2 mód-értékekbe beépítve (generátor: konstansok.yaml → egykezes_forgatás).
       Ha a másik kézben tényleg van valami (pajzs, hárító, 2. fegyver a fogás szerint), a másfélkezes fegyvernek CSAK
       az "1 kézzel" módjai élnek (fegyver-helpers.ts → fogásSzerint; kétkezes harc: calcKétkezesHarc → egykézzelForgatva).
-      Kéz (1) státusznál (`csak_egyfegyveres_fogás`) ugyanígy, és a kétkezes fegyver is egy kézzel számol: a generátor külön
+      Hátason (Lovas / Léglovas harc, helyzet `egy_kéz: true`) a másfélkezes szintén egy kézzel számol; a kétkezes értéke marad, de tiltott (§42.4 tiltás-keret).
+      Kéz (1) státusznál (`csak_egyfegyveres_fogás`) a másfélkezes ugyanígy, és a kétkezes fegyver is egy kézzel számol: a generátor külön
       `egykezes_módok` listája (TÉ-4/VÉ-4, Átütés 0, Erőlimit 0; md/068_01_07). A Garott kézzel írt, nincs egykezes értéke: két ép kéz a használati követelménye.
       A per-fegyver kalkuláció minden módra külön fut (fegyver-calc.ts → calcFegyverResults).
 
@@ -1425,7 +1426,7 @@ Harci helyzetek speciális Státuszok, amelyek Hatásokat okoznak (080_hatasok_e
 Feltétel kulcs: `harci_helyzet:id`. Az Aktív fülön kiválaszthatók (picker overlay, csoportosítva).
 
 Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (44 helyzet)
-Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, lekerül[], kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], fegyver_override (opcionális)
+Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, lekerül[], kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], egy_kéz, fegyver_override (opcionális)
 
 Picker csoportok (csoport mező): "pozitív" (zöld `#4caf50`), "semleges" (narancs `#ff9800`), "negatív" (piros `#f44336`), "távharc"
 Rejtett elemek (rejtett: true): nem jelennek meg a picker-ben (automatikus/levezetett).
@@ -4315,7 +4316,7 @@ Több szorzó (DÖNTÉS 2026-10-16, "keverék" szabály; md/081 "Szorzó hatáso
   Példa: Belharc `{cél: TÉ, alcél: felszerelés:fegyver, mód: override, érték: 0}`; Láncos `{cél: VÉ, alcél:
   felszerelés:pajzs, mód: szorzó, érték: 0.5}`.
 - **Tiltás-keret** (`tiltás:<id>`, 2026-10-16): egy harci helyzet nevesített `tiltások[]`-a `{id, leírás, feltétel[]}`;
-  a feltétel FEGYVERENKÉNT értékelődik ki (forrás: `fegyver.fegyverhossz`, `fegyver.harcmodor`; üres lista = minden fegyverre él). Hivatkozás: feltételben
+  a feltétel FEGYVERENKÉNT értékelődik ki (forrás: `fegyver.fegyverhossz`, `fegyver.harcmodor`, `fegyver.forgatás`; üres lista = minden fegyverre él). Hivatkozás: feltételben
   `{forrás: "tiltás:<id>", operátor: "==", érték: true|false}` (pl. Belharc `fegyver_override`, Belharcos fortély).
   Feloldás: a fegyver extrája `{cél: "tiltás:<id>", mód: letilt}` hatással (pl. `belharcos_fegyver` → `belharc_fegyver`). UI: a fegyver
   aktív tiltásai a fegyvertábla ⚠ jelzése, a kézben lévőké az Aktív fül helyzet-chipjén (`getTiltásWarnings`).

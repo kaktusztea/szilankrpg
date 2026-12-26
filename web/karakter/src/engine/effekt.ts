@@ -274,7 +274,7 @@ export function arányÖsszeg(effektek: Effekt[], cél: string, arányForrás: s
 
 // ─── Tiltás-keret (engine_spec §42.4) ───────────────────────────────────────────────────────────
 // Egy harci helyzet nevesített `tiltások[]`-a fegyverenként értékelődik ki (forrás: fegyver.fegyverhossz /
-// fegyver.harcmodor; üres feltétel = minden fegyverre él). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver
+// fegyver.harcmodor / fegyver.forgatás; üres feltétel = minden fegyverre él). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver
 // egy extrája `{cél: "tiltás:<id>", mód: letilt}` hatással feloldja (pl. belharcos_fegyver → belharc_fegyver).
 
 interface AktívTiltás { id: string; leírás: string; helyzet: string }
@@ -347,7 +347,11 @@ export function tiltásokFegyverre(fDef: FegyverAlap, session: Session, data: Ga
     .filter(h => h?.tiltások?.length);
   if (!helyzetek.length) return [];
   const ctx = new Map([['fegyver.fegyverhossz', fDef.fegyverhossz]]);
-  const sctx = new Map([['fegyver.harcmodor', data.konstansok.fegyver_kategória_harcmodor[fDef.kategória] ?? 'közelharc']]);
+  const sctx = new Map([
+    ['fegyver.harcmodor', data.konstansok.fegyver_kategória_harcmodor[fDef.kategória] ?? 'közelharc'],
+    // `egykezes_módok`: only kétkezes weapons have it, and with a lost hand the row holds those modes
+    ['fegyver.forgatás', fDef.egykezes_módok ? 'kétkezes' : fDef.módok[0]?.Forgatás ?? ''],
+  ]);
   const { feltételTeljesül } = createFeltételEvaluator(new Set(), session, new Map(), ctx, sctx);
   const feloldott = feloldottTiltások(fDef, data, aktívFeltételek);
   const ki: AktívTiltás[] = [];

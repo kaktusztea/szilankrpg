@@ -4,7 +4,7 @@ import os
 from .common import hibak_kilep
 
 # A tiltás-feltételek fegyverenként kiértékelt forrásai (web: engine/effekt.ts → tiltásokFegyverre).
-TILTAS_FORRASOK = {'fegyver.fegyverhossz', 'fegyver.harcmodor'}
+TILTAS_FORRASOK = {'fegyver.fegyverhossz', 'fegyver.harcmodor', 'fegyver.forgatás'}
 
 
 def tiltas_ids_of(helyzetek):

@@ -245,6 +245,7 @@ Levéltőr
   Extrák:
     Belharcos fegyver
     Fegyvertörésre kevésbé alkalmas
+    Törékeny penge
     Manőver Precíz támadás pontosabb
     Övön hordható
   Súly: átlagos;  Min Erő: -
@@ -450,6 +451,7 @@ Tőr, kígyó
   Felszerelés pont: 0
   Extrák:
     Belharcos fegyver
+    Törékeny penge
     Övön hordható
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -

@@ -152,6 +152,7 @@ manőverek:
       sorok:
         - { extra_ref: "fegyvertores_immunis" }
         - { extra_ref: "manover_fegyvertores_ellene_konnyebb_fanyel" }
+        - { extra_ref: "torekeny_penge" }
 - név: "Felállás földről"
   típus: "általános"
   nehézség: 6

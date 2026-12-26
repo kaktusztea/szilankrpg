@@ -297,6 +297,19 @@ describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10
     expect(érték('Tőr', ['kéz (1)'])).toEqual(érték('Tőr', []));
   });
 
+  it('hátason: a kétkezes fegyver tiltott (értéke marad), a másfélkezes egy kézzel, az egykezes változatlan', () => {
+    for (const h of ['Lovas harc', 'Léglovas harc']) {
+      const érték = (név: string, aktív_helyzetek: string[]) => {
+        const r = sor(név, { fegyverfogás: 'egyfegyveres', aktív_helyzetek });
+        return [r.alap_TÉ, r.alap_VÉ, r.tiltások?.length];
+      };
+      const pika = 'Pika, széles hegyű', [té, vé] = érték(pika, []);
+      expect(érték(pika, [h])).toEqual([té, vé, 1]);
+      expect([érték('Kard, másfélkezes', []), érték('Kard, másfélkezes', [h])]).toEqual([[8, 8, 0], [6, 6, 0]]);
+      expect(érték('Tőr', [h])).toEqual(érték('Tőr', []));
+    }
+  });
+
   it('csakEgyfegyveres: kétkezes fegyver, puszta kéz, pajzs; a Lándzsa és a Kopja mellé jár pajzs', () => {
     expect(fegyverek.map(f => csakEgyfegyveres(data, k, f.id))).toEqual([false, false, true, false, false, true]);
     expect(['puszta_kéz', 'pajzs'].map(id => csakEgyfegyveres(data, k, id))).toEqual([true, true]);

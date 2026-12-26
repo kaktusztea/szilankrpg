@@ -37,6 +37,17 @@ A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverr
 
 ---
 
+## Fegyverek hátasról
+
+Az egyik kezed a kantárt fogja, ezért:
+
+- **Kétkezes** fegyver hátasról nem forgatható.
+- **Másfélkezes** fegyver hátasról csak egy kézzel forgatható, a [Másfélkezes fegyverek egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva) szabály szerint.
+
+<br />
+
+---
+
 ## Lövés hátasról
 
 [Lövés hátasról](fortelyok.tavharc/loves_hatasrol.md) fortély szükséges hozzá. Nélküle a fortély Alapeseténél leírt büntetések érvényesek. Földi és légi hátasokra is érvényes, tehát csak `1x` kell/lehet felvenni.

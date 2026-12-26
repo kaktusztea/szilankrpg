@@ -3,7 +3,7 @@ import type { GameData } from '../data-loader';
 import type { FegyverAlap } from '../data-types';
 import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
-import { lookupFegyver } from '../lookup';
+import { helyzetDef, lookupFegyver } from '../lookup';
 import { státuszCsakEgyfegyveres } from '../effekt';
 
 /** Bare-hand pseudo weapon (fegyverek_v2.json "Puszta kéz"); name compare is case-insensitive like every weapon lookup. */
@@ -31,9 +31,10 @@ export function egykézzelForgatva(fDef: FegyverAlap): FegyverAlap {
   return módok.length ? { ...fDef, módok } : fDef;
 }
 
-/** A fegyver a jelen fogásban: egy kézzel, ha az egyik kéz kiesett (Kéz (1)), vagy a másikban tényleg van valami (pajzs, hárító, 2. fegyver). */
+/** A fegyver a jelen fogásban: egy kézzel, ha az egyik kéz kiesett (Kéz (1)), vagy a másikban tényleg van valami (pajzs, hárító, 2. fegyver; hátason a kantár, ott a kétkezes fegyver tiltott, nem egykezes). */
 export function fogásSzerint(fDef: FegyverAlap, karakter: Karakter, session: Session, data: GameData): FegyverAlap {
   if (státuszCsakEgyfegyveres(session, data)) return egykézzelForgatva(fDef);
+  if (!fDef.egykezes_módok && session.aktív_helyzetek.some(h => helyzetDef(data, h)?.egy_kéz)) return egykézzelForgatva(fDef);
   const fogás = session.fegyverfogás ?? 'egyfegyveres';
   const foglalt = fogás === 'fegyver_pajzs' ? !!karakter.pajzs?.méret
     : fogás !== 'egyfegyveres' && !!balFegyver(karakter, session);

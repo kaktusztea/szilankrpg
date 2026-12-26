@@ -505,6 +505,20 @@ Hatás:    passzív fél (akié a fegyver)
 
 Fegyvered nyele fából készült, az ellenfél az ilyet könnyebben eltöri.
 
+### Törékeny penge
+
+```
+id: torekeny_penge
+Táp:     -1
+Állapot: passzív
+Feltétel: passzív fél; ellenfél fegyvere fém
+Hatás:    passzív fél (akié a fegyver)
+          Fegyvertörés manőver Ellenpróba: -2
+          (könnyebb eltörni)
+```
+
+Fegyvered pengéje vékony, az ellenfél az ilyet könnyebben eltöri.
+
 ### Manőver Lefegyverezés ellene könnyebb
 
 ```

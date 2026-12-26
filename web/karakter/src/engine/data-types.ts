@@ -166,6 +166,8 @@ export interface HarciHelyzetEntry {
   /** Goes off after this action of its owner (webapp: button, sim: automatic). */
   lekerül?: LekerülőAkció[];
   tiltott_fegyverfogások?: string[];
+  /** The other hand is busy (reins): a másfélkezes weapon counts with its one-hand modes. */
+  egy_kéz?: boolean;
   kizár_helyzetek?: string[];
   /** Helyzet ids whose `hatások` do not apply while this one is active (Vakharc → Láthatatlan). */
   nullázza_helyzetek?: string[];

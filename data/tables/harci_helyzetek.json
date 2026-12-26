@@ -1290,10 +1290,27 @@
     "megjegyzések": [
       {
         "text": "Lóhátról harcolás. A Lovas harc fortély bónuszai aktívak."
+      },
+      {
+        "text": "Kétkezes fegyver nem forgatható, másfélkezes csak egy kézzel."
       }
     ],
     "hatások": [],
     "id": "lovas_harc",
+    "egy_kéz": true,
+    "tiltások": [
+      {
+        "id": "lovas_harc_kétkezes",
+        "leírás": "Kétkezes fegyver hátasról nem forgatható",
+        "feltétel": [
+          {
+            "forrás": "fegyver.forgatás",
+            "operátor": "==",
+            "érték": "kétkezes"
+          }
+        ]
+      }
+    ],
     "csoport": "pozitív",
     "rejtett": false,
     "tiltja_taktikákat": false,
@@ -1320,10 +1337,27 @@
     "megjegyzések": [
       {
         "text": "Repülő hátas hátáról harcolás. A Léglovas harc fortély bónuszai aktívak."
+      },
+      {
+        "text": "Kétkezes fegyver nem forgatható, másfélkezes csak egy kézzel."
       }
     ],
     "hatások": [],
     "id": "léglovas_harc",
+    "egy_kéz": true,
+    "tiltások": [
+      {
+        "id": "léglovas_harc_kétkezes",
+        "leírás": "Kétkezes fegyver hátasról nem forgatható",
+        "feltétel": [
+          {
+            "forrás": "fegyver.forgatás",
+            "operátor": "==",
+            "érték": "kétkezes"
+          }
+        ]
+      }
+    ],
     "csoport": "pozitív",
     "rejtett": false,
     "tiltja_taktikákat": false,

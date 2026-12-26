@@ -346,6 +346,11 @@
             "érték": -2,
             "leírás": "Fegyver extra: Manőver Fegyvertörés ellene könnyebb (fanyél)",
             "feltétel": "fegyver_extra:manover_fegyvertores_ellene_konnyebb_fanyel"
+          },
+          {
+            "érték": -2,
+            "leírás": "Fegyver extra: Törékeny penge",
+            "feltétel": "fegyver_extra:torekeny_penge"
           }
         ]
       }
