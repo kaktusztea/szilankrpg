@@ -22,6 +22,6 @@ Hiába viselsz hárítófegyvert kiegészítésként a nem-fegyverforgató kezed
 ### Hárítófegyverek listája
 
 - [Közelharci hárítófegyverek](../068_02_kozelharci_fegyverek.md#k%C3%B6zelharci-h%C3%A1r%C3%ADt%C3%B3fegyverek)
-- [Kardvívó hárítófegyverek](../068_03_kardvivo_fegyverek.md#kard%C3%ADv%C3%B3-h%C3%A1r%C3%ADt%C3%B3fegyverek)
+- [Kardvívó hárítófegyverek](../068_03_kardvivo_fegyverek.md#kardv%C3%ADv%C3%B3-h%C3%A1r%C3%ADt%C3%B3fegyverek)
 
 ---
