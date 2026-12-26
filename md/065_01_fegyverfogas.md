@@ -2,7 +2,7 @@
 
 A harci konfiguráció meghatározza, hogyan használod a fegyveredet (kezeidet) a küzdelemben. A konfiguráció a harc előtt vagy közben is változtatható (fegyverváltás, pajzs eldobása, stb.), de egy adott pillanatban mindig kizárólag egy konfiguráció érvényes.
 
-A lovas/léglovas harc nem ide tartozik, az egy harcpozíció (lásd [Harc lóhátról, légi hátasról](067_00_harc_hatasrol.md)). A harcpozíció bármely itt leírt konfigurációval kombinálható, de hátasról kétkezes fegyver nem forgatható (lásd [Fegyverek hátasról](067_01_lovas_harc_szabalyai.md#fegyverek-hátasról)).
+A lovas/léglovas harc nem ide tartozik, az egy harcpozíció (lásd [Harc lóhátról, légi hátasról](067_00_harc_hatasrol.md)). Hátasról csak az Egyfegyveres és a Fegyver + pajzs konfiguráció használható, kétkezes fegyver pedig nem forgatható (lásd [Fegyverek hátasról](067_01_lovas_harc_szabalyai.md#fegyverek-hátasról)).
 
 ---
 
