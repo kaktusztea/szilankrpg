@@ -36,7 +36,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
     fegyverek_validator.py   fegyverek.yaml séma-validátor (build-gate) + fegyverek_fixed.json extra-id-k, használat_követelmény
     md_fegyvertablak_sync.py Az éles md/068_0x fegyver-fejezetek (+ 068_09 pajzsok) tag-közi frissítése, fegyverenként egy code block (CI: update_fegyvertablazat.yml)
     wiki_fegyverlista.py     Mainstream fegyverlista (az éles code blockjai + Táp SUM sor) a wiki STUDY.fegyvergenerator_v2_fegyverlista.md-be (stdout);
-                                       Táp SUM = extra-táp összeg; külön "Fix fegyverek" szakasz (fegyverek_fixed.json)
+                                       Táp SUM = extra-táp összeg; kategóriánként ABC-rendben, a kézzel írt fegyverekkel (fegyverek_fixed.json) együtt
     ar_selftest.py           Fegyver ár-modell önteszt (json_export.ar_alap / fegyver_ar)
     parameterek.yaml         Az ESZKÖZ-scriptek paraméterei (SUM puha gate tűrés `sum_gate.tűrés`, balansz referencia, md-szinkron
                                        fájlok + tag-ek, wiki parancs, v1-v2 alias-tábla + riport útvonal). A játékszabály-jellegű

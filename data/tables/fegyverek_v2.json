@@ -146,6 +146,143 @@
     "felszerelés_pont": 0
   },
   {
+    "név": "Garott",
+    "súly": "könnyű",
+    "kategória": "közelharci",
+    "megjegyzés": "SP: az 1. kör sebzése. Szabály: Garottos támadás.",
+    "használat_követelmény": [
+      {
+        "típus": "harci_helyzet",
+        "érték": [
+          "orvtámadás",
+          "belharci_helyzet"
+        ],
+        "leírás": "Orvtámadás, utána a kialakult Belharci helyzet",
+        "hiány": "tiltás"
+      },
+      {
+        "típus": "egyéb",
+        "leírás": "A célpont páncél lefedettsége 100% alatti",
+        "hiány": "tiltás"
+      }
+    ],
+    "fegyverhossz": -1,
+    "akadály": 0,
+    "övön_hordható": true,
+    "felszerelés_pont": 0,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "nincs",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": 0,
+        "SP": 8,
+        "Átütés": 0,
+        "Sebesség": null,
+        "Forgatás": "kétkezes",
+        "Erőlimit": 5,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél"
+  },
+  {
+    "név": "Hárító: Alkarvédő",
+    "súly": "átlagos",
+    "kategória": "közelharci",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "övön_hordható": true,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": 2,
+        "SP": -10,
+        "Átütés": 0,
+        "Sebesség": 99,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
+  },
+  {
+    "név": "Hárító: Tonfa",
+    "súly": "könnyű",
+    "kategória": "közelharci",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "övön_hordható": true,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "belharcos_fegyver",
+        "név": "Belharcos fegyver"
+      },
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": 2,
+        "SP": -3,
+        "Átütés": 0,
+        "Sebesség": 6,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
+  },
+  {
     "név": "Karambit",
     "kategória": "közelharci",
     "megjegyzés": "Gyűrűs markolatú, görbe tépőpenge. Vágásra jó, szúrásra nem.",
@@ -843,6 +980,80 @@
     "felszerelés_pont": 0
   },
   {
+    "név": "Hárító: Csatakesztyű",
+    "súly": "átlagos",
+    "kategória": "kardvívó",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár, további bónusz nem.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "övön_hordható": true,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "manover_lefegyverzes_ellene_nehezebb",
+        "név": "Manőver Lefegyverzés ellene nehezebb"
+      },
+      {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": 2,
+        "SP": 0,
+        "Átütés": 0,
+        "Sebesség": 99,
+        "Forgatás": "egykezes",
+        "Erőlimit": 99,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
+  },
+  {
+    "név": "Hárító: Köpeny",
+    "súly": "könnyű",
+    "kategória": "kardvívó",
+    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
+    "fegyverhossz": 0,
+    "akadály": 0,
+    "övön_hordható": true,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "harito_csak_rovid_fegyver_ellen",
+        "név": "Hárítás csak rövid fegyver ellen"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 0,
+        "VÉ": 3,
+        "SP": -20,
+        "Átütés": 0,
+        "Sebesség": 99,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
+  },
+  {
     "név": "Kard, dzsenn szablya",
     "kategória": "kardvívó",
     "megjegyzés": "",
@@ -1218,6 +1429,34 @@
         "Sebesség": 9,
         "Forgatás": "kétkezes",
         "Erőlimit": 99,
+        "FP": false
+      }
+    ],
+    "egykezes_módok": [
+      {
+        "aktor": "vágóél-egyenes-nagy",
+        "jelleg": "vágó-egyenes",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 6,
+        "VÉ": 6,
+        "SP": 9,
+        "Átütés": 0,
+        "Sebesség": 9,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      },
+      {
+        "aktor": "pengehegy-kard",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 4,
+        "VÉ": 4,
+        "SP": 8,
+        "Átütés": 0,
+        "Sebesség": 9,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
         "FP": false
       }
     ],
@@ -1871,6 +2110,34 @@
         "FP": false
       }
     ],
+    "egykezes_módok": [
+      {
+        "aktor": "vágóél-íves-nagy",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 6,
+        "VÉ": 6,
+        "SP": 13,
+        "Átütés": 0,
+        "Sebesség": 8,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      },
+      {
+        "aktor": "pengehegy-kard",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 6,
+        "VÉ": 6,
+        "SP": 12,
+        "Átütés": 0,
+        "Sebesség": 7,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
     "felszerelés_pont": 2
   },
   {
@@ -2318,6 +2585,47 @@
         "FP": false
       }
     ],
+    "egykezes_módok": [
+      {
+        "aktor": "vágóél-íves-nagy",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 4,
+        "VÉ": 6,
+        "SP": 10,
+        "Átütés": 0,
+        "Sebesség": 12,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-átlagos",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 4,
+        "VÉ": 6,
+        "SP": 9,
+        "Átütés": 0,
+        "Sebesség": 11,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      },
+      {
+        "aktor": "buzogányfej-tompa",
+        "jelleg": "zúzó",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 4,
+        "VÉ": 4,
+        "SP": 9,
+        "Átütés": 0,
+        "Sebesség": 11,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
     "felszerelés_pont": 2,
     "használat_követelmény": [
       {
@@ -2388,7 +2696,122 @@
         "FP": false
       }
     ],
+    "egykezes_módok": [
+      {
+        "aktor": "botvég",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 5,
+        "Átütés": 0,
+        "Sebesség": 7,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
     "felszerelés_pont": 2
+  },
+  {
+    "név": "Kopja, harci",
+    "súly": "átlagos",
+    "kategória": "lándzsavívó",
+    "megjegyzés": "Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
+    "használat_követelmény": [
+      {
+        "típus": "harci_helyzet",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
+        "leírás": "Lovas harc vagy Léglovas harc",
+        "hiány": "tiltás"
+      }
+    ],
+    "fegyverhossz": 4,
+    "akadály": 2,
+    "felszerelés_pont": 2,
+    "övön_hordható": false,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "kopjas_roham",
+        "név": "Kopja lovas rohamban"
+      },
+      {
+        "id": "lefegyverzesre_alkalmatlan",
+        "név": "Lefegyverzésre alkalmatlan"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 13,
+        "VÉ": 13,
+        "SP": 10,
+        "Átütés": 5,
+        "Sebesség": 99,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél"
+  },
+  {
+    "név": "Kopja, torna",
+    "súly": "átlagos",
+    "kategória": "lándzsavívó",
+    "megjegyzés": "Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
+    "használat_követelmény": [
+      {
+        "típus": "harci_helyzet",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
+        "leírás": "Lovas harc vagy Léglovas harc",
+        "hiány": "tiltás"
+      }
+    ],
+    "fegyverhossz": 4,
+    "akadály": 2,
+    "felszerelés_pont": 2,
+    "övön_hordható": false,
+    "ár": null,
+    "extrák": [
+      {
+        "id": "kopjas_roham",
+        "név": "Kopja lovas rohamban"
+      },
+      {
+        "id": "lefegyverzesre_alkalmatlan",
+        "név": "Lefegyverzésre alkalmatlan"
+      }
+    ],
+    "módok": [
+      {
+        "aktor": "kivétel",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 13,
+        "VÉ": 13,
+        "SP": -3,
+        "Átütés": 0,
+        "Sebesség": 99,
+        "Forgatás": "egykezes",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
+    "idea_default": 0,
+    "ár_alap": null,
+    "alapanyag": "acél"
   },
   {
     "név": "Lándzsa, átlagos",
@@ -2434,12 +2857,25 @@
         "SP": 9,
         "Átütés": 2,
         "Sebesség": 9,
-        "Forgatás": "kétkezes",
+        "Forgatás": "másfélkezes",
         "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-átlagos",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 8,
+        "VÉ": 8,
+        "SP": 9,
+        "Átütés": 0,
+        "Sebesség": 9,
+        "Forgatás": "másfélkezes · 1 kézzel",
+        "Erőlimit": 2,
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 1
   },
   {
     "név": "Lándzsa, keskeny hegyű",
@@ -2489,12 +2925,25 @@
         "SP": 8,
         "Átütés": 4,
         "Sebesség": 9,
-        "Forgatás": "kétkezes",
+        "Forgatás": "másfélkezes",
         "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-keskeny",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 8,
+        "VÉ": 8,
+        "SP": 8,
+        "Átütés": 0,
+        "Sebesség": 9,
+        "Forgatás": "másfélkezes · 1 kézzel",
+        "Erőlimit": 2,
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 1
   },
   {
     "név": "Lándzsa, széles hegyű",
@@ -2544,12 +2993,25 @@
         "SP": 10,
         "Átütés": 0,
         "Sebesség": 9,
-        "Forgatás": "kétkezes",
+        "Forgatás": "másfélkezes",
         "Erőlimit": 99,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-széles",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 8,
+        "VÉ": 8,
+        "SP": 10,
+        "Átütés": 0,
+        "Sebesség": 9,
+        "Forgatás": "másfélkezes · 1 kézzel",
+        "Erőlimit": 2,
         "FP": false
       }
     ],
-    "felszerelés_pont": 2
+    "felszerelés_pont": 1
   },
   {
     "név": "Pika, keskeny hegyű",
@@ -2605,6 +3067,21 @@
         "Sebesség": 10,
         "Forgatás": "kétkezes",
         "Erőlimit": 3,
+        "FP": false
+      }
+    ],
+    "egykezes_módok": [
+      {
+        "aktor": "lándzsahegy-rövid-keskeny",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 9,
+        "VÉ": 9,
+        "SP": 8,
+        "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
         "FP": false
       }
     ],
@@ -2664,6 +3141,21 @@
         "Sebesség": 10,
         "Forgatás": "kétkezes",
         "Erőlimit": 3,
+        "FP": false
+      }
+    ],
+    "egykezes_módok": [
+      {
+        "aktor": "lándzsahegy-rövid-széles",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 9,
+        "VÉ": 9,
+        "SP": 10,
+        "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
         "FP": false
       }
     ],
@@ -2766,6 +3258,21 @@
         "Sebesség": 9,
         "Forgatás": "kétkezes",
         "Erőlimit": 99,
+        "FP": false
+      }
+    ],
+    "egykezes_módok": [
+      {
+        "aktor": "lándzsahegy-rövid-átlagos",
+        "jelleg": "szúró",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 5,
+        "VÉ": 5,
+        "SP": 8,
+        "Átütés": 0,
+        "Sebesség": 9,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
         "FP": false
       }
     ],
@@ -2956,6 +3463,21 @@
         "Sebesség": 10,
         "Forgatás": "kétkezes",
         "Erőlimit": 99,
+        "FP": false
+      }
+    ],
+    "egykezes_módok": [
+      {
+        "aktor": "buzogányfej-tompa",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 1,
+        "SP": 9,
+        "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
         "FP": false
       }
     ],
@@ -3226,6 +3748,21 @@
         "FP": false
       }
     ],
+    "egykezes_módok": [
+      {
+        "aktor": "vágóél-íves-nagy",
+        "jelleg": "vágó-íves",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 8,
+        "Átütés": 0,
+        "Sebesség": 11,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      }
+    ],
     "felszerelés_pont": 2,
     "használat_követelmény": [
       {
@@ -3369,6 +3906,34 @@
         "Sebesség": 10,
         "Forgatás": "kétkezes",
         "Erőlimit": 99,
+        "FP": false
+      }
+    ],
+    "egykezes_módok": [
+      {
+        "aktor": "buzogányfej-tompa",
+        "jelleg": "zúzó",
+        "sebzéstípus": "elsődleges",
+        "TÉ": 3,
+        "VÉ": 1,
+        "SP": 9,
+        "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
+        "FP": false
+      },
+      {
+        "aktor": "lándzsahegy-rövid-keskeny",
+        "jelleg": "szúró",
+        "sebzéstípus": "másodlagos",
+        "TÉ": 3,
+        "VÉ": 3,
+        "SP": 7,
+        "Átütés": 0,
+        "Sebesség": 10,
+        "Forgatás": "kétkezes · 1 kézzel",
+        "Erőlimit": 0,
         "FP": false
       }
     ],
@@ -3563,317 +4128,6 @@
     "felszerelés_pont": 0
   },
   {
-    "név": "Garott",
-    "súly": "könnyű",
-    "kategória": "közelharci",
-    "megjegyzés": "SP: az 1. kör sebzése. Szabály: Garottos támadás.",
-    "használat_követelmény": [
-      {
-        "típus": "harci_helyzet",
-        "érték": [
-          "orvtámadás",
-          "belharci_helyzet"
-        ],
-        "leírás": "Orvtámadás, utána a kialakult Belharci helyzet",
-        "hiány": "tiltás"
-      },
-      {
-        "típus": "egyéb",
-        "leírás": "A célpont páncél lefedettsége 100% alatti",
-        "hiány": "tiltás"
-      }
-    ],
-    "fegyverhossz": -1,
-    "akadály": 0,
-    "övön_hordható": true,
-    "felszerelés_pont": 0,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "nincs",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 0,
-        "VÉ": 0,
-        "SP": 8,
-        "Átütés": 0,
-        "Sebesség": null,
-        "Forgatás": "kétkezes",
-        "Erőlimit": 5,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél"
-  },
-  {
-    "név": "Hárító: Csatakesztyű",
-    "súly": "átlagos",
-    "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár, további bónusz nem.",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "övön_hordható": true,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "manover_lefegyverzes_ellene_nehezebb",
-        "név": "Manőver Lefegyverzés ellene nehezebb"
-      },
-      {
-        "id": "fegyvertores_immunis",
-        "név": "Fegyvertörés-immunis"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 0,
-        "VÉ": 2,
-        "SP": 0,
-        "Átütés": 0,
-        "Sebesség": 99,
-        "Forgatás": "egykezes",
-        "Erőlimit": 99,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél",
-    "felszerelés_pont": 0
-  },
-  {
-    "név": "Hárító: Alkarvédő",
-    "súly": "átlagos",
-    "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "övön_hordható": true,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "fegyvertores_immunis",
-        "név": "Fegyvertörés-immunis"
-      },
-      {
-        "id": "harito_csak_rovid_fegyver_ellen",
-        "név": "Hárítás csak rövid fegyver ellen"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 0,
-        "VÉ": 2,
-        "SP": -10,
-        "Átütés": 0,
-        "Sebesség": 99,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél",
-    "felszerelés_pont": 0
-  },
-  {
-    "név": "Hárító: Tonfa",
-    "súly": "könnyű",
-    "kategória": "közelharci",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "övön_hordható": true,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "belharcos_fegyver",
-        "név": "Belharcos fegyver"
-      },
-      {
-        "id": "manover_lefegyverzes_ellene_nehezebb",
-        "név": "Manőver Lefegyverzés ellene nehezebb"
-      },
-      {
-        "id": "harito_csak_rovid_fegyver_ellen",
-        "név": "Hárítás csak rövid fegyver ellen"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 0,
-        "VÉ": 2,
-        "SP": -3,
-        "Átütés": 0,
-        "Sebesség": 6,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél",
-    "felszerelés_pont": 0
-  },
-  {
-    "név": "Hárító: Köpeny",
-    "súly": "könnyű",
-    "kategória": "kardvívó",
-    "megjegyzés": "Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre vonatkozik, ha támadásra próbálják használni.",
-    "fegyverhossz": 0,
-    "akadály": 0,
-    "övön_hordható": true,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "harito_csak_rovid_fegyver_ellen",
-        "név": "Hárítás csak rövid fegyver ellen"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "zúzó",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 0,
-        "VÉ": 3,
-        "SP": -20,
-        "Átütés": 0,
-        "Sebesség": 99,
-        "Forgatás": "egykezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél",
-    "felszerelés_pont": 0
-  },
-  {
-    "név": "Kopja, harci",
-    "súly": "átlagos",
-    "kategória": "lándzsavívó",
-    "megjegyzés": "Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
-    "használat_követelmény": [
-      {
-        "típus": "harci_helyzet",
-        "érték": [
-          "lovas_harc",
-          "léglovas_harc"
-        ],
-        "leírás": "Lovas harc vagy Léglovas harc",
-        "hiány": "tiltás"
-      }
-    ],
-    "fegyverhossz": 4,
-    "akadály": 2,
-    "övön_hordható": false,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "kopjas_roham",
-        "név": "Kopja lovas rohamban"
-      },
-      {
-        "id": "lefegyverzesre_alkalmatlan",
-        "név": "Lefegyverzésre alkalmatlan"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 13,
-        "VÉ": 13,
-        "SP": 10,
-        "Átütés": 5,
-        "Sebesség": 99,
-        "Forgatás": "kétkezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél",
-    "felszerelés_pont": 2
-  },
-  {
-    "név": "Kopja, torna",
-    "súly": "átlagos",
-    "kategória": "lándzsavívó",
-    "megjegyzés": "Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).",
-    "használat_követelmény": [
-      {
-        "típus": "harci_helyzet",
-        "érték": [
-          "lovas_harc",
-          "léglovas_harc"
-        ],
-        "leírás": "Lovas harc vagy Léglovas harc",
-        "hiány": "tiltás"
-      }
-    ],
-    "fegyverhossz": 4,
-    "akadály": 2,
-    "övön_hordható": false,
-    "ár": null,
-    "extrák": [
-      {
-        "id": "kopjas_roham",
-        "név": "Kopja lovas rohamban"
-      },
-      {
-        "id": "lefegyverzesre_alkalmatlan",
-        "név": "Lefegyverzésre alkalmatlan"
-      }
-    ],
-    "módok": [
-      {
-        "aktor": "kivétel",
-        "jelleg": "szúró",
-        "sebzéstípus": "elsődleges",
-        "TÉ": 13,
-        "VÉ": 13,
-        "SP": -3,
-        "Átütés": 0,
-        "Sebesség": 99,
-        "Forgatás": "kétkezes",
-        "Erőlimit": 0,
-        "FP": false
-      }
-    ],
-    "idea_default": 0,
-    "ár_alap": null,
-    "alapanyag": "acél",
-    "felszerelés_pont": 2
-  },
-  {
     "név": "Kis Pajzs",
     "súly": "könnyű",
     "kategória": "pajzs",
@@ -4017,7 +4271,7 @@
     "név": "Nagy Pajzs",
     "súly": "nehéz",
     "kategória": "pajzs",
-    "megjegyzés": "Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.",
+    "megjegyzés": "",
     "használat_követelmény": [
       {
         "típus": "fortély",

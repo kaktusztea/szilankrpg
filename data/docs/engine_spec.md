@@ -262,6 +262,10 @@ note: Fegyver = EGY rekord a fegyverek_v2.json-ban, `módok[]` listával (aktoro
       másfélkezes fegyvernél aktoronként egy "másfélkezes · 1 kézzel" mód is). A karakter példányban
       1 fegyver példány, a Harc fülön a módok jelennek meg. Az 1 kezes szabály (TÉ-2/VÉ-2, Átütés 0,
       Erőlimit max 2) a v2 mód-értékekbe beépítve (generátor: konstansok.yaml → egykezes_forgatás).
+      Ha a másik kézben tényleg van valami (pajzs, hárító, 2. fegyver a fogás szerint), a másfélkezes fegyvernek CSAK
+      az "1 kézzel" módjai élnek (fegyver-helpers.ts → fogásSzerint; kétkezes harc: calcKétkezesHarc → egykézzelForgatva).
+      Kéz (1) státusznál (`csak_egyfegyveres_fogás`) ugyanígy, és a kétkezes fegyver is egy kézzel számol: a generátor külön
+      `egykezes_módok` listája (TÉ-4/VÉ-4, Átütés 0, Erőlimit 0; md/068_01_07). A Garott kézzel írt, nincs egykezes értéke.
       A per-fegyver kalkuláció minden módra külön fut (fegyver-calc.ts → calcFegyverResults).
 
       Fegyver kategória → harcmodor képzettség mapping:
@@ -334,7 +338,7 @@ formula:  // ismételve minden egyes fegyverre
 
 output: VÉ (per fegyver, per mód)
 impl: rules.json → fegyver_VÉ; VÉ_idea és alap-csere a rules.json-on kívül, mint a §5-ben
-note: A végső VÉ-hez hozzáadódik a pajzs VÉ bónusz (lásd §13) ha session.aktív_pajzs = true.
+note: A végső VÉ-hez hozzáadódik a pajzs VÉ bónusz (lásd §13) "fegyver_pajzs" fegyverfogásnál.
       Pajzs VÉ: a pajzs saját VÉ-je a Pajzshasználat fok szerint (pajzsVédelem), lásd §13.
       Alap VÉ: kis 3, közepes 10, nagy 16; Pajzshasználat nélkül a fele (1 / 5 / 8).
       A Teljes harcértékek táblázatban a VÉ = fegyver VÉ + pajzs VÉ (ha aktív).
@@ -576,7 +580,7 @@ impl: páncél_merev (0/1) és merevvért_TÉ_büntetés_csökkentés lookup sza
 
 ```
 input:  karakter.pajzs.méret (kis/közepes/nagy/""),
-        session.fegyverfogás (fegyver_pajzs mód) VAGY session.aktív_pajzs,
+        session.fegyverfogás (fegyver_pajzs mód),
         fortélyok: Pajzshasználat fok (0-3),
         session.aktív_helyzetek (Belharci helyzet → méret-degradáció)
 source: fegyverek_v2.json → a pajzs VÉ-je és `használat_követelmény`-e (forrás: fegyverek_fixed.json),
@@ -584,7 +588,7 @@ source: fegyverek_v2.json → a pajzs VÉ-je és `használat_követelmény`-e (f
         konstansok.yaml → belharc_pajzs_max_méret
 
 formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogas és a Harcértékek fül pajzs kártyája):
-  hasPajzs = (session.aktív_pajzs VAGY fegyverfogás == "fegyver_pajzs") ÉS pajzs.méret ≠ ""
+  hasPajzs = fegyverfogás == "fegyver_pajzs" ÉS pajzs.méret ≠ ""
   if NOT hasPajzs: → VÉ_pajzs = 0, TÉ_büntetés_pajzs = 0
 
   // Belharc degradáció (§13.2): belharcban a pajzs legfeljebb belharc_pajzs_max_méret (= "kis")
@@ -596,7 +600,7 @@ formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogas és a Harcértékek
   TÉ_büntetés_pajzs = Σ hiány.TÉ
 
 output: VÉ_pajzs (fogásResult lila sorban), TÉ_büntetés_pajzs (fogásResult lila sorban)
-note: Fegyver+pajzs mód automatikusan aktív_pajzs = true.
+note: A számítás csak a fegyverfogást nézi; a session.aktív_pajzs mezőt a fogásválasztó írja, de önmagában nem hat.
       Pajzs csak fegyver_pajzs fegyverfogásban használható (nem kétkezes, nem hárító).
       Eredmény (rongálás / bénítás nélkül):
         kis:     fok0 {VÉ 1, TÉ -3}  fok1 {3, 0}   fok2 {3, 0}   fok3 {VÉ 5, TÉ 0}
@@ -2244,6 +2248,8 @@ A választás beállítja a kapcsolódó session mezőket is:
 Picker elérhetőség:
   - Puszta kéz jobb kézben → picker disabled, fix "egyfegyveres"
   - Kétkezes fegyver jobb kézben → csak "egyfegyveres" aktív, többi disabled
+    (md/064_02_10: pajzs csak egykezes / másfélkezes fegyver mellé; más párosításnál mindkettő 0, Puszta kéz értékek).
+    Fegyverváltáskor is: puszta kéz / pajzs / kétkezes fegyver → a fogás "egyfegyveres"-re áll (csakEgyfegyveres)
   - Nincs pajzs a karakteren → "fegyver_pajzs" disabled
   - Nincs hárítófegyver / nincs "Hárítófegyver használat" fortély → "fegyver_hárító" disabled
   - Nincs nem-hárító fegyver bal kézhez → "kétkezes" disabled (a hossz-limit nem tilt, §26.4)

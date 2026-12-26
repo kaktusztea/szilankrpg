@@ -10,6 +10,8 @@ import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
 import type { FegyverResult } from './types';
 import { lookupFegyver } from '../lookup';
+import { calcHarcComputed } from './harc-computed';
+import { csakEgyfegyveres } from './fegyver-helpers';
 
 /**
  * Regresszió: a Mesterfegyver-fok egyeztetés legyen kis/nagybetű-FÜGGETLEN.
@@ -219,5 +221,72 @@ describe('fegyverhátrányosExtra - Beszorítva + Beszorítható fegyver (md/065
   });
   it('rövid fegyver (nincs Beszorítható extra) beszorítva sem: nem', () => {
     expect(kar('Tőr', ['Beszorítva'])).toBe(false);
+  });
+});
+
+describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10, md/068_01_07), valós adat', () => {
+  const data = loadGameDataSync();
+  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const fegyverek = ['Kard, másfélkezes', 'Tőr', 'Pika, széles hegyű', 'Lándzsa, átlagos', 'Kopja, harci', 'Puszta kéz']
+    .map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0, felszerelésben: true }));
+  const k = { ...alap, fegyverek, pajzs: { ...alap.pajzs, méret: 'közepes' } } as Karakter;
+  const hc = (p: Partial<Session>) => {
+    const session = { ...alap.session, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, ...p } as Session;
+    return calcHarcComputed(data, { ...k, session }, session);
+  };
+  const sor = (név: string, p: Partial<Session>) => hc(p).fegyverResults.find(r => r.fegyver_név === név)!;
+  const kard = (p: Partial<Session>) => sor('Kard, másfélkezes', p);
+
+  it('másfélkezes: egyfegyveresként két kézzel, pajzs / hárító mellett csak az 1 kézzel módok', () => {
+    const két = kard({ fegyverfogás: 'egyfegyveres' });
+    expect([két.alap_TÉ, két.alap_VÉ, két.módok.length]).toEqual([8, 8, 4]);
+    for (const fegyverfogás of ['fegyver_pajzs', 'fegyver_hárító'] as const) {
+      const egy = kard({ fegyverfogás, aktív_fegyver_bal_index: fegyverfogás === 'fegyver_pajzs' ? -1 : 1 });
+      expect([egy.alap_TÉ, egy.alap_VÉ, egy.módok.length]).toEqual([6, 6, 2]);
+    }
+  });
+
+  it('üres másik kéz (törölt pajzs / hárító / 2. fegyver, beragadt fogás): két kézzel; bent maradt aktív_pajzs nem ad VÉ-t', () => {
+    const TÉ = (p: Partial<Session>, méret = 'közepes') => {
+      const session = { ...alap.session, aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, kétkezes_harc: false, ...p } as Session;
+      const c = calcHarcComputed(data, { ...k, pajzs: { ...k.pajzs, méret }, session } as Karakter, session);
+      return [c.fegyverResults.find(r => r.fegyver_név === 'Kard, másfélkezes')!.alap_TÉ, c.pajzsVÉ];
+    };
+    expect(TÉ({ fegyverfogás: 'fegyver_pajzs', aktív_pajzs: true }, '')).toEqual([8, 0]);
+    expect(TÉ({ fegyverfogás: 'fegyver_hárító' })).toEqual([8, 0]);
+    expect(TÉ({ fegyverfogás: 'kétkezes' })).toEqual([8, 0]);
+    expect(TÉ({ fegyverfogás: 'egyfegyveres', aktív_pajzs: true })).toEqual([8, 0]);
+  });
+
+  it('Lándzsa pajzs mellett: egy kézzel, Átütés nélkül, az SP marad', () => {
+    const érték = (fegyverfogás: Session['fegyverfogás']) => {
+      const r = sor('Lándzsa, átlagos', { aktív_fegyver_index: 3, fegyverfogás });
+      return [r.alap_TÉ, r.alap_VÉ, r.Átütés];
+    };
+    expect(érték('egyfegyveres')).toEqual([10, 10, 2]);
+    expect(érték('fegyver_pajzs')).toEqual([8, 8, 0]);
+  });
+
+  it('kétkezes harcban is egy kézzel', () => {
+    const r = hc({ fegyverfogás: 'kétkezes', kétkezes_harc: true, aktív_fegyver_bal_index: 1 }).kétkezesResult!;
+    expect(r.Forgatás).toBe('másfélkezes · 1 kézzel');
+  });
+
+  it('Kéz (1): másfélkezes és kétkezes fegyver egy kézzel, az SP marad', () => {
+    const érték = (név: string, aktív_státuszok: string[]) => {
+      const r = sor(név, { fegyverfogás: 'egyfegyveres', aktív_státuszok });
+      return [r.alap_TÉ, r.alap_VÉ, r.Átütés];
+    };
+    expect([érték('Kard, másfélkezes', []), érték('Kard, másfélkezes', ['kéz (1)'])]).toEqual([[8, 8, 0], [6, 6, 0]]);
+    expect(érték('Lándzsa, átlagos', ['kéz (1)'])).toEqual([8, 8, 0]);
+    const pika = lookupFegyver(data.fegyverek, 'Pika, széles hegyű')!, [két, egy] = [pika.módok[0], pika.egykezes_módok![0]];
+    expect(érték(pika.név, ['kéz (1)'])).toEqual([két.TÉ - 4, két.VÉ - 4, 0]);
+    expect([egy.SP, egy.Erőlimit]).toEqual([két.SP, 0]);
+    expect(érték('Tőr', ['kéz (1)'])).toEqual(érték('Tőr', []));
+  });
+
+  it('csakEgyfegyveres: kétkezes fegyver, puszta kéz, pajzs; a Lándzsa és a Kopja mellé jár pajzs', () => {
+    expect(fegyverek.map((_, i) => csakEgyfegyveres(data, k, i))).toEqual([false, false, true, false, false, true]);
+    expect([-1, -2].map(i => csakEgyfegyveres(data, k, i))).toEqual([true, true]);
   });
 });

@@ -229,10 +229,9 @@ def teszt_regresszio():
     FIGYELEM: csak vágó/zúzó módokat ellenőrzünk - a doksi thrust-módjai a régi
     (szúró TÉ/VÉ=0) szabállyal készültek, az új szúró szándékos eltérés lehet.
 
-    `teszt.elvart_1kez_kétkezes`: a KÉTKEZES fegyver szituációs 1-kezes (pajzs/kiesett kéz) TÉ/VÉ-je -
+    `teszt.elvart_1kez_kétkezes`: a KÉTKEZES fegyver szituációs 1-kezes (kiesett kéz) TÉ/VÉ-je -
     ez a modok()-ban NEM emittált sor (mindig_emittált: false), itt manuálisan alkalmazzuk az
-    egykezes_forgatás.kétkezes levonást, hogy a v2.md-ben kézzel leírt szituációs blokkok
-    (pl. "Lándzsa pajzzsal") ne szakadjanak el csendben a data layertől."""
+    egykezes_forgatás.kétkezes levonást."""
     print("=== REGRESSZIÓ (elvárt TÉ/VÉ, Erő-független) ===")
     ok = True
     for r in FEGYVER_RECORDS:

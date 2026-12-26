@@ -545,7 +545,7 @@ a terep megenged, azt mindkét oldal használhatja.
 | Szakadék, fal, tető | szituáció `eses_magasbol`, `maszas_osszetett_pelda`, `ugras_magasba_tavolba` |
 | Út, szekerek, lovasok | szituáció `elugrani_lovaskocsi_elol` |
 | Távolság, mozgó cél, futó lövész | `lövés` `távolság` + `szorzók` (`célpont_mozgás`, `lövész_mozgás`), `kitérés` |
-| Felkészülés a harc előtt (fegyver, fogás, páncél, pajzs) | `beállít` `session.aktív_fegyver_index` / `fegyverfogás` / `aktív_páncél` / `aktív_pajzs`, vagy a forgatókönyv `módosít` mezője |
+| Felkészülés a harc előtt (fegyver, fogás, páncél, pajzs) | `beállít` `session.aktív_fegyver_index` / `fegyverfogás` (pajzshoz: `fegyver_pajzs`) / `aktív_páncél`, vagy a forgatókönyv `módosít` mezője |
 | Menekülés harcból | manőver `kibontakozás`, utána szituáció `menekules_uldozes_futas` (rövidtáv / üldözés; a távolságot te vezeted) |
 
 A teljes lista: `data/tables/harci_helyzetek.json`, `data/tables/szituaciok.json`, `data/tables/manoverek.json`.

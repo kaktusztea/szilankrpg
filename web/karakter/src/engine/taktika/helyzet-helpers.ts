@@ -35,7 +35,7 @@ export function isHelyzetAvailable(
   return true;
 }
 
-const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 } as const;
+export const EGYFEGYVERES = { fegyverfogás: 'egyfegyveres', kétkezes_harc: false, aktív_pajzs: false, aktív_fegyver_bal_index: -1 } as const;
 
 /** Session after a status change: a status allowing only Egyfegyveres fogás (Kéz (1)) drops kétkezes / pajzs / bal kéz. */
 export function státuszFogásSzinkron(s: Session, data: GameData): Session {

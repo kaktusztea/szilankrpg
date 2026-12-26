@@ -1,7 +1,9 @@
 import type { GameData } from '../data-loader';
-import type { Karakter } from '../types';
+import type { FegyverAlap } from '../data-types';
+import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { lookupFegyver } from '../lookup';
+import { státuszCsakEgyfegyveres } from '../effekt';
 
 /** Bare-hand pseudo weapon (fegyverek_v2.json "Puszta kéz"); name compare is case-insensitive like every weapon lookup. */
 export const isPusztaKéz = (alap: string): boolean => alap.toLowerCase() === 'puszta kéz';
@@ -14,6 +16,27 @@ export function getFegyverhossz(data: GameData, alap: string): number {
 /** Hárítófegyver-e (a `Hárító: ` névprefix jelöli, l. `fegyverek_fixed.json`). */
 export function isHárító(fDef: { név: string } | undefined): boolean {
   return fDef?.név.startsWith('Hárító: ') ?? false;
+}
+
+/** Kétkezes fegyver, puszta kéz vagy pajzs a jobb kézben: csak Egyfegyveres fogás lehet (md/064_02_10: kétkezes fegyver mellé nem jár pajzs). */
+export function csakEgyfegyveres(data: GameData, karakter: Karakter, jobbIdx: number): boolean {
+  const alap = karakter.fegyverek[jobbIdx]?.alap;
+  return !alap || isPusztaKéz(alap) || !!lookupFegyver(data.fegyverek, alap)?.módok.some(m => m.Forgatás === 'kétkezes');
+}
+
+/** Másfélkezes / kétkezes fegyver egy kézben: csak az "1 kézzel" módjai (md/068_01_07); más fegyver változatlan. */
+export function egykézzelForgatva(fDef: FegyverAlap): FegyverAlap {
+  const módok = fDef.egykezes_módok ?? fDef.módok.filter(m => m.Forgatás === 'másfélkezes · 1 kézzel');
+  return módok.length ? { ...fDef, módok } : fDef;
+}
+
+/** A fegyver a jelen fogásban: egy kézzel, ha az egyik kéz kiesett (Kéz (1)), vagy a másikban tényleg van valami (pajzs, hárító, 2. fegyver). */
+export function fogásSzerint(fDef: FegyverAlap, karakter: Karakter, session: Session, data: GameData): FegyverAlap {
+  if (státuszCsakEgyfegyveres(session, data)) return egykézzelForgatva(fDef);
+  const fogás = session.fegyverfogás ?? 'egyfegyveres';
+  const foglalt = fogás === 'fegyver_pajzs' ? !!karakter.pajzs?.méret
+    : fogás !== 'egyfegyveres' && !!karakter.fegyverek[session.aktív_fegyver_bal_index];
+  return foglalt ? egykézzelForgatva(fDef) : fDef;
 }
 
 /**

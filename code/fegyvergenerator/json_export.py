@@ -32,6 +32,9 @@ import pathlib  # noqa: E402
 with open(pathlib.Path(bal.DATA_DIR).parent / "konstansok.yaml", encoding="utf-8") as _fh:
     import yaml as _yaml  # noqa: E402
     _FO_K = _yaml.safe_load(_fh)
+sys.path.append(str(pathlib.Path(bal.DATA_DIR).parents[1] / "gen"))
+from common import hu_sort_key  # noqa: E402  (data/gen/common.py)
+
 _AR_OSZTALY = _FO_K["fegyver_ár_szorzó_osztály"]
 _AR_HOSSZ = _FO_K["fegyver_ár_szorzó_hossz"]
 _AR_ALAPANYAG = _FO_K["alapanyag_ár_szorzó"]
@@ -138,6 +141,12 @@ def _fegyver_json(r):
             "Erőlimit": m["erőbónusz_limit"],
             "FP": bool(m.get("puha", False)),
         })
+    # One-handed grip of a kétkezes weapon (md/068_01_07): situational (lost hand), so not among the módok; the webapp uses it at Kéz (1)
+    egykezes_módok = []
+    if módok and módok[0]["Forgatás"] == "kétkezes":
+        lev = bal.EGYKEZES_FORGATAS["kétkezes"]
+        egykezes_módok = [{**m, "TÉ": m["TÉ"] + lev["TÉ"], "VÉ": m["VÉ"] + lev["VÉ"], "Átütés": min(m["Átütés"], lev["átütés_max"]),
+                           "Forgatás": "kétkezes · 1 kézzel", "Erőlimit": min(m["Erőlimit"], lev["erőbónusz_limit_max"])} for m in módok]
     # súly (tényleges kategória: Idea / anyag / nyél eltolás után) és erő_követelmény fegyver-szintű: minden
     # mód ugyanazt kapja (md/064_02_06 "Fegyverek Erő követelménye" - Hátrány-1 Támadó dobásra,
     # ha a karakter Ereje nem éri el).
@@ -162,6 +171,7 @@ def _fegyver_json(r):
         "extrák": [{"id": eid, "név": _EXTRAK.get(eid, {}).get("név", eid)} for eid in extra_ids],
         **({"használat_követelmény": hk} if (hk := r.get("használat_követelmény")) else {}),
         "módok": módok,
+        **({"egykezes_módok": egykezes_módok} if egykezes_módok else {}),
     }
 
 
@@ -175,7 +185,7 @@ def felszereles_pont(w):
 def build():
     """A `fegyverek.yaml` (WORK-paraméterek, a generátor modellen át) + `fegyverek_fixed.json`
     (Garott, hárítófegyverek, Kopják - már végleges módok[] JSON, nem megy át a modellen)
-    mainstream fegyvereinek egyesített listája. A `md_fegyvertablak_sync.py` is ebből ír."""
+    mainstream fegyvereinek egyesített listája, kategóriánként ABC-rendben. A `md_fegyvertablak_sync.py` is ebből ír."""
     generalt = [_fegyver_json(r) for r in bal._load("fegyverek.yaml") if "kategória" in r]
     with open(bal.DATA_DIR / "fegyverek_fixed.json", encoding="utf-8") as fh:
         fixed = json.load(fh)
@@ -198,7 +208,8 @@ def build():
         if ero := w.pop("erő_követelmény"):   # md/064_02_06: one more usage requirement
             w["használat_követelmény"] = [*w.get("használat_követelmény", []), {
                 "típus": "tulajdonság", "név": "erő", "érték": ero, "leírás": f"Erő {ero}", "hiány": bal._K["erő_hiány_hatás"]}]
-    return fegyverek
+    kategoriak = list(dict.fromkeys(w["kategória"] for w in fegyverek))
+    return sorted(fegyverek, key=lambda w: (kategoriak.index(w["kategória"]), hu_sort_key(w["név"])))
 
 
 def run():

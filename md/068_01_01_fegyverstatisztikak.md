@@ -41,7 +41,7 @@ A **Hossz** mező a fegyver fegyverhossz-kategóriája. A fegyverek mérete **fe
 - Kétkezes kard
 
 9. kategória
-- Lándzsa (kétkezes)
+- Lándzsa (másfélkezes)
 - Alabárd (kétkezes)
 
 12. kategória

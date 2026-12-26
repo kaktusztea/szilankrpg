@@ -4,6 +4,7 @@ import { ideaDelta } from './utils';
 import { HARCMODOR_ID, harcmodorNév, képzettségSzint, fortélyFok } from './azonosito';
 import { lookupFegyver, fortélyDef } from './lookup';
 import { findMfFokByName } from './mf-utils';
+import { egykézzelForgatva } from './harc/fegyver-helpers';
 import type { FegyverResultMód } from './harc/types';
 
 interface KétkezesInput {
@@ -44,9 +45,10 @@ export function kétkezesHosszMegfelel(
 
 export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null {
   const { jobbFp, balFp, fegyverek, karakter: k, konstansok, harcmodorBonusz, fortelyMods } = input;
-  const jobbDef = lookupFegyver(fegyverek, jobbFp.alap);
-  const balDef = lookupFegyver(fegyverek, balFp.alap);
-  if (!jobbDef || !balDef) return null;
+  const jobbAlap = lookupFegyver(fegyverek, jobbFp.alap);
+  const balAlap = lookupFegyver(fegyverek, balFp.alap);
+  if (!jobbAlap || !balAlap) return null;
+  const jobbDef = egykézzelForgatva(jobbAlap), balDef = egykézzelForgatva(balAlap);
 
   const jobbFh = jobbDef.fegyverhossz;
   const balFh = balDef.fegyverhossz;

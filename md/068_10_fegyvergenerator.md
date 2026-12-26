@@ -127,7 +127,8 @@ A két fegyver hossz-különbsége adja a [Fegyverelőny, Fegyverhátrány, Fegy
 **Forgatás felülírása**: ha egy fegyvert a hossza ellenére másképp forgatnak, a forgatás külön megadható. Ilyenkor a Felszerelés pont is a megadott forgatásból jön, a `TÉ`, `VÉ`, `SP` és Sebesség viszont a hosszé marad.
 
 ```
-Ostor, Ostorkard   hossz 9, egykezes   Felsz. 0
+Ostor, Ostorkard   hossz 9, egykezes      Felsz. 0
+Lándzsák           hossz 9, másfélkezes   Felsz. 1
 ```
 
 ### ⚜️ Aktorok
@@ -332,12 +333,13 @@ másfélkezes · 1 kézzel
 
 kétkezes · 1 kézzel
   TÉ:-4, VÉ:-4, Átütés:0, Erőbónusz-limit 0
-  → szituáció (pajzs, kiesett kéz)
+  → szituáció (kiesett kéz),
+    csak egyfegyveres fogással
 
 Az SP egyik esetben sem változik.
 ```
 
-Részletek: [Másfél- és kétkezes fegyverek egy kézzel](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md).
+Részletek: [Másfél- és kétkezes fegyverek egy kézzel](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md). Pajzs mellett kétkezes fegyver nem forgatható, lásd [Pajzs mellett viselt fegyverek korlátozása](064_02_10_pajzsok_pajzshasznalat.md#pajzs-mellett-viselt-fegyverek-korlátozása).
 
 <br />
 

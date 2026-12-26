@@ -1719,7 +1719,7 @@
           {
             "mód": "szöveges",
             "cél": "harci_képesség",
-            "megjegyzés": "Kétkezes fegyver nem használható",
+            "megjegyzés": "Másfélkezes és kétkezes fegyver csak egy kézzel forgatható (md/068_01_07)",
             "hatás_id": "narratív",
             "hatás_név": "Narratív"
           },

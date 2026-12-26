@@ -57,9 +57,9 @@ describe('szitFeltételTeljesül', () => {
     const X = 'fegyver_extra:manover_attores_alkalmas';
     // pajzs nincs használatban → nem illik
     expect(szitFeltételTeljesül(X, karakter, session(), makeData())).toBe(false);
-    // fegyver+pajzs fogás / pajzs toggle → illik, a hordozó a pajzs
+    // fegyver+pajzs fogás → illik, a hordozó a pajzs; a bent maradt aktív_pajzs önmagában nem
     expect(szitFeltételTeljesül(X, karakter, session({ fegyverfogás: 'fegyver_pajzs' }), makeData())).toBe(true);
-    expect(szitFeltételTeljesül(X, karakter, session({ aktív_pajzs: true } as never), makeData())).toBe(true);
+    expect(szitFeltételTeljesül(X, karakter, session({ aktív_pajzs: true } as never), makeData())).toBe(false);
     expect(extraHordozóNév('manover_attores_alkalmas', karakter, session({ fegyverfogás: 'fegyver_pajzs' }), makeData())).toBe('Közepes Pajzs');
     // a fegyver-extránál a fegyver neve jön vissza
     expect(extraHordozóNév('manover_preciz_tamadas_pontosabb', karakter, session(), makeData())).toBe('Tőrkard');

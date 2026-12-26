@@ -5,6 +5,50 @@ A lenti fegyverstatisztikák automatikusan generáltak a Szilánk saját [Fegyve
 <!-- tag: md_table_fegyver_start -->
 
 ```
+Hárító: Csatakesztyű
+  TÉ: 0;  VÉ: 2;  SP: +0
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Manőver Lefegyverzés ellene nehezebb
+    Fegyvertörés-immunis
+    Övön hordható
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
+    használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív
+    VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi
+    VÉ jár, további bónusz nem.
+```
+
+```
+Hárító: Köpeny
+  TÉ: 0;  VÉ: 3;  SP: -20
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
+    használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre
+    vonatkozik, ha támadásra próbálják használni.
+```
+
+```
 Kard, dzsenn szablya
   Hossz: 3
   Forgatás: egykezes
@@ -688,50 +732,6 @@ Vívóbot
     Manőver Fegyvertörés ellene könnyebb (fanyél)
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
-```
-
-```
-Hárító: Csatakesztyű
-  TÉ: 0;  VÉ: 2;  SP: +0
-  Sebesség: 99
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 99
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Manőver Lefegyverzés ellene nehezebb
-    Fegyvertörés-immunis
-    Övön hordható
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív
-    VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi
-    VÉ jár, további bónusz nem.
-```
-
-```
-Hárító: Köpeny
-  TÉ: 0;  VÉ: 3;  SP: -20
-  Sebesség: 99
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Hárítás csak rövid fegyver ellen
-    Övön hordható
-  Súly: könnyű;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
 ```
 
 <!-- tag: md_table_fegyver_end -->

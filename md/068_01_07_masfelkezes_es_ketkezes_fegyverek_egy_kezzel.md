@@ -18,6 +18,8 @@ egykezes:  TÉ:6, VÉ:6, SP:+6, Erőlimit:2,  Átütés:0
 ### Kétkezes fegyverek egy kézzel forgatva
 
 ```
+Fegyverfogás: egyfegyveres (kizárólag)
+
 → TÉ:-4,  VÉ:-4
 → Átütés: 0
 → Erőbónusz limit: 0

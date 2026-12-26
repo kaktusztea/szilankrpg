@@ -495,6 +495,13 @@ class MdFegyverBlokk(unittest.TestCase):
         # handwritten: Nagy Pajzs from its weight, Közepes Pajzs from its own value
         fix = {w['név']: (w['súly'], erő(w)) for w in kész if w['kategória'] == 'pajzs'}
         self.assertEqual(fix, {'Kis Pajzs': ('könnyű', 0), 'Közepes Pajzs': ('átlagos', 1), 'Nagy Pajzs': ('nehéz', 2)})
+        # lost hand (md/068_01_07): only the generated kétkezes weapons have one-handed values, Garott needs both hands
+        alabárd = next(w for w in kész if w['név'] == 'Alabárd')['egykezes_módok'][0]
+        self.assertEqual([alabárd[m] for m in ('TÉ', 'VÉ', 'Átütés', 'Erőlimit')], [4, 6, 0, 0])
+        self.assertFalse([w['név'] for w in kész if 'egykezes_módok' in w and w['módok'][0]['Forgatás'] != 'kétkezes'])
+        # handwritten weapons are listed in ABC order among the generated ones
+        lándzsavívó = [w['név'] for w in kész if w['kategória'] == 'lándzsavívó']
+        self.assertEqual(lándzsavívó[1:5], ['Bot, hosszú', 'Kopja, harci', 'Kopja, torna', 'Lándzsa, átlagos'])
         # effective category: Idea 4 makes the base "nehéz" one step lighter
         slan = next(w for w in kész if w['név'] == 'Kard, Slan csatakard')
         self.assertEqual((slan['súly'], erő(slan)), ('átlagos', 0))

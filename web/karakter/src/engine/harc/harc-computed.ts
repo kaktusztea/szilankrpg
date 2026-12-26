@@ -10,6 +10,7 @@ import { calcTaktikaMods } from './taktika-calc';
 import { buildPancelLookups, calcFogas as calcFogás } from './pancel-calc';
 import { buildFegyverRows, calcFegyverResults, jelölFegyverTiltások, calcKetkezes as calcKétkezes } from './fegyver-calc';
 import { használatHiány } from './manover-dobas-calc';
+import { fogásSzerint } from './fegyver-helpers';
 import { calcFortelyMods } from '../fortely-mods';
 import { véVesztésSzorzó, páncélStringKontextus, páncélSzámInputok } from './shared';
 import { aktívTiltások, tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJárulékHatások, gyűjtHelyzetEffektek, gyűjtStátuszEffektek, értékCélra, flatBontás } from '../effekt';
@@ -80,7 +81,7 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
   const páncélLefedettség = session.aktív_páncél ? (computed.get('páncél_lefedettség') ?? 0) : 0;
 
   // Fegyverek
-  const fegyverRows = buildFegyverRows(k, data, pajzsFegyverNév);
+  const fegyverRows = buildFegyverRows(k, data, pajzsFegyverNév).map(r => ({ ...r, fDef: fogásSzerint(r.fDef, k, session, data) }));
   const páncélMGT = session.aktív_páncél ? (computed.get('páncél_MGT') ?? 0) : 0;
   const merevvértBüntetés = session.aktív_páncél ? (computed.get('merevvért_TÉ_büntetés') ?? 0) : 0;
   const fegyverResults = calcFegyverResults(fegyverRows, k, data, fortelyMods, merevvértFok, harcmodorÖsszeg, lookupArrays, stringCtx, páncélMGT, merevvértBüntetés,

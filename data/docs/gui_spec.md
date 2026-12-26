@@ -404,7 +404,7 @@ A Fegyverfogás (Egyfegyveres / Fegyver+pajzs / Fegyver+hárító / Kétkezes ha
 
 **Inkompatibilitás (inaktív + szürke a popup-ban, nem elrejtve):**
 - Puszta kéz jobb kézben → Fegyverfogás választó disabled + szürke, fix "Egyfegyveres"
-- Kétkezes fegyver jobb kézben → csak "Egyfegyveres" aktív, többi szürke
+- Kétkezes fegyver jobb kézben → csak "Egyfegyveres" aktív, többi szürke; ha pajzs / hárító / 2. fegyver mellett VÁLTASZ rá, a fogás Egyfegyveresre áll
 - Nincs pajzs a karakteren → "Fegyver + pajzs" szürke, disabled
 - Nincs hárítófegyver / nincs fortély → "Fegyver + hárítófegyver" szürke, disabled + hint szöveg alatta
 - Össz fegyverhossz > limit, valamelyik fegyver fegyverhossza > per-fegyver limit, vagy nincs nem-hárító fegyver bal kézhez → "Kétkezes harc" szürke, disabled

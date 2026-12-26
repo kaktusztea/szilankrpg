@@ -49,7 +49,7 @@ Küzdelem közben akrobatikus elemeket - ugrásokat, vetődéseket, pörgéseket
 
 A forgatott fegyverek össz fegyverhossza nem lehet nagyobb, mint `3` (Például `1 db` hosszú kard, vagy `1 db` rövidkard és `1 db` tőr), továbbá súlyuk is fontos tényező (KM dönt).
 
-Lándzsavívásban kétkezes szálfegyverekkel lehet (nincs fegyverméret-korlát), de csak a könnyű, fából készültek, mint a hosszú bot, vagy fából készült lándzsa használható - ha van elég hely.
+Lándzsavívásban két kézzel forgatott szálfegyverekkel lehet (nincs fegyverméret-korlát), de csak a könnyű, fából készültek, mint a hosszú bot, vagy fából készült lándzsa használható - ha van elég hely.
 
 #### Alkalmazás
 

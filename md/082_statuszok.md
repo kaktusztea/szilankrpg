@@ -527,12 +527,15 @@ Törésből meggyógyul, csonkolásból nem.
 ```
 Abban a kézben semmit nem tarthatsz
   (fegyver, pajzs)
-Kétkezes fegyver nem használható
 Csak egyfegyveres fogás
+Másfélkezes és kétkezes fegyver
+  csak egy kézzel forgatható
 
 Ha az erősebb kezed:
   Gyengébb kéz harci helyzet
 ```
+
+Levonások: [Másfélkezes és kétkezes fegyverek egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md)
 
 <br />
 

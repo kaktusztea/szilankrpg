@@ -567,7 +567,7 @@ státuszok:
       megjegyzés: "Abban a kézben semmit nem tarthatsz (fegyver, pajzs)"
     - hatás: narratív
       cél: harci_képesség
-      megjegyzés: "Kétkezes fegyver nem használható"
+      megjegyzés: "Másfélkezes és kétkezes fegyver csak egy kézzel forgatható (md/068_01_07)"
     - hatás: narratív
       cél: harci_képesség
       megjegyzés: "Ha az erősebb kezed: Gyengébb kéz harci helyzet"

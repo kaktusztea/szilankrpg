@@ -499,7 +499,7 @@ export interface FegyverMod {
   SP: number;
   Átütés: number;
   Sebesség: number | null;
-  Forgatás: 'egykezes' | 'másfélkezes' | 'kétkezes';
+  Forgatás: 'egykezes' | 'másfélkezes' | 'másfélkezes · 1 kézzel' | 'kétkezes' | 'kétkezes · 1 kézzel';
   Erőlimit: number;
   FP: boolean;
 }
@@ -526,6 +526,8 @@ export interface FegyverAlap {
   /** Mi kell a fegyver használatához (mind); l. md/068_01_01 Használat. */
   használat_követelmény?: HasználatKövetelmény[];
   módok: FegyverMod[];
+  /** Kétkezes fegyver egy kézzel (kiesett kéz, md/068_01_07); a másfélkezes egykezes módjai a `módok`-ban vannak. */
+  egykezes_módok?: FegyverMod[];
 }
 
 // ============================================================

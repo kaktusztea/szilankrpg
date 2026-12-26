@@ -4,7 +4,7 @@ import type { Karakter } from '../engine/types';
 /**
  * Ha egy épp AKTÍV fegyvert „Felszerelésben: nem"-re állítanak (nincs a karakternél), a Harc fül
  * essen vissza Puszta kézre: a hivatkozó session-index(ek) reset (-1), kétkezes/fogás alaphelyzet.
- * Hasonlóan: ha a pajzsot „nincs"-re állítják (kizárt_auto) és épp `fegyver_pajzs` fogás aktív,
+ * Hasonlóan: ha a pajzsot „nincs"-re állítják (kizárt_auto) vagy törlik, és épp `fegyver_pajzs` fogás aktív,
  * váltson `egyfegyveres`-re. (A `removeFegyver` session-takarítás mintájára - useKarakterMutators.ts.)
  */
 export function useFegyverInvalidation(
@@ -31,24 +31,25 @@ export function useFegyverInvalidation(
         next.kétkezes_harc = false;
         next.fegyverfogás = 'egyfegyveres';
       } else if (kizárt(ps.aktív_fegyver_bal_index)) {
-        // Csak a bal kéz esett ki → bal reset, kétkezes vége.
+        // Csak a bal kéz esett ki → bal reset, egyfegyveres.
         next.aktív_fegyver_bal_index = -1;
         next.kétkezes_harc = false;
+        next.fegyverfogás = 'egyfegyveres';
       }
       return { ...prev, session: next };
     });
   }, [karakter?.fegyverek, setKarakter]); // eslint-disable-line react-hooks/exhaustive-deps -- only on weapon-list change; full karakter dep would re-run on every edit
 
-  // Pajzs „nincs"-re állítva (kizárt_auto) + fegyver_pajzs fogás aktív → egyfegyveres.
+  // Pajzs „nincs"-re állítva (kizárt_auto) vagy törölve + fegyver_pajzs fogás aktív → egyfegyveres.
   useEffect(() => {
     if (!karakter) return;
-    const pajzsKizárt = karakter.felszerelés?.kizárt_auto?.includes('pajzs') ?? false;
+    const pajzsKizárt = !karakter.pajzs?.méret || (karakter.felszerelés?.kizárt_auto?.includes('pajzs') ?? false);
     if (!pajzsKizárt || karakter.session.fegyverfogás !== 'fegyver_pajzs') return;
     setKarakter(prev => {
       if (!prev) return prev;
       return { ...prev, session: { ...prev.session, fegyverfogás: 'egyfegyveres', aktív_pajzs: false, aktív_fegyver_bal_index: -1 } };
     });
-  }, [karakter?.felszerelés?.kizárt_auto, karakter?.session.fegyverfogás, setKarakter]); // eslint-disable-line react-hooks/exhaustive-deps -- only on shield-exclusion / grip change
+  }, [karakter?.pajzs?.méret, karakter?.felszerelés?.kizárt_auto, karakter?.session.fegyverfogás, setKarakter]); // eslint-disable-line react-hooks/exhaustive-deps -- only on shield-exclusion / grip change
 
   // Páncél-struktúra „- nincs -" (páncél.alap üres) + Páncél viselve → kikapcsol (az SFÉ / MGT így 0, a chip letiltva).
   useEffect(() => {

@@ -72,18 +72,73 @@ Bot, hosszú
 ```
 
 ```
-Lándzsa, átlagos
-  TÉ: 10;  VÉ: 10;  SP: +9
-  Sebesség: 9
-  Hossz: 9
-  Átütés: 2
-  Erőlimit: 99
-  Aktorok:
-    lándzsahegy-rövid-átlagos
+Kopja, harci
+  TÉ: 13;  VÉ: 13;  SP: +10
+  Sebesség: 99
+  Hossz: 4
+  Átütés: 5
+  Erőlimit: 0
+  Aktorok: -
   Sebzésjelleg: szúró
   Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+  Forgatás: egykezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Kopja lovas rohamban
+    Lefegyverzésre alkalmatlan
+  Használat:
+    Lovas harc vagy Léglovas harc
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta
+    miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
+    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
+    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
+```
+
+```
+Kopja, torna
+  TÉ: 13;  VÉ: 13;  SP: -3
+  Sebesség: 99
+  Hossz: 4
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Kopja lovas rohamban
+    Lefegyverzésre alkalmatlan
+  Használat:
+    Lovas harc vagy Léglovas harc
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
+    személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
+    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
+    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
+```
+
+```
+Lándzsa, átlagos
+  Hossz: 9
+  Forgatás: másfélkezes
+  Aktorok:
+    lándzsahegy-rövid-átlagos
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 10;  VÉ: 10;  SP: +9
+      Sebesség: 9
+      Átütés: 2
+      Erőlimit: 99
+    lándzsahegy-rövid-átlagos (1 kézzel)
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 8;  SP: +9
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Beszorítható (nagyon)
@@ -96,17 +151,24 @@ Lándzsa, átlagos
 
 ```
 Lándzsa, keskeny hegyű
-  TÉ: 10;  VÉ: 10;  SP: +8
-  Sebesség: 9
   Hossz: 9
-  Átütés: 4
-  Erőlimit: 99
+  Forgatás: másfélkezes
   Aktorok:
     lándzsahegy-rövid-keskeny
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 10;  VÉ: 10;  SP: +8
+      Sebesség: 9
+      Átütés: 4
+      Erőlimit: 99
+    lándzsahegy-rövid-keskeny (1 kézzel)
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 8;  SP: +8
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Manőver Precíz támadás - rések között
@@ -120,17 +182,24 @@ Lándzsa, keskeny hegyű
 
 ```
 Lándzsa, széles hegyű
-  TÉ: 10;  VÉ: 10;  SP: +10
-  Sebesség: 9
   Hossz: 9
-  Átütés: 0
-  Erőlimit: 99
+  Forgatás: másfélkezes
   Aktorok:
     lándzsahegy-rövid-széles
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 10;  VÉ: 10;  SP: +10
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 99
+    lándzsahegy-rövid-széles (1 kézzel)
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 8;  SP: +10
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Páncéltalant jobban sebez
@@ -236,54 +305,6 @@ Szigony, kétkezes
     Manőver Lovas megakasztása
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
-```
-
-```
-Kopja, harci
-  TÉ: 13;  VÉ: 13;  SP: +10
-  Sebesség: 99
-  Hossz: 4
-  Átütés: 5
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 2
-  Extrák:
-    Kopja lovas rohamban
-    Lefegyverzésre alkalmatlan
-  Használat:
-    Lovas harc vagy Léglovas harc
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta
-    miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
-    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
-    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
-```
-
-```
-Kopja, torna
-  TÉ: 13;  VÉ: 13;  SP: -3
-  Sebesség: 99
-  Hossz: 4
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 2
-  Extrák:
-    Kopja lovas rohamban
-    Lefegyverzésre alkalmatlan
-  Használat:
-    Lovas harc vagy Léglovas harc
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
-    személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
-    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
-    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
 ```
 
 <!-- tag: md_table_fegyver_end -->

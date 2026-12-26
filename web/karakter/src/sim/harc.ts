@@ -93,8 +93,8 @@ const ÜRES_HARC: HarcÁllapot = { sorrend: [], sor: [], bónuszHasznált: {}, k
 export function cserél(v: Világ, id: string, f: (h: Harcos) => Harcos): Világ {
   return { ...v, harcosok: v.harcosok.map(h => (h.id === id ? f(h) : h)) };
 }
-/** The fighter holds a shield (calcFogas: aktív pajzs or Fegyver + pajzs fogás, with a size). */
-export const pajzsotHasznál = (k: Karakter): boolean => (k.session.aktív_pajzs || k.session.fegyverfogás === 'fegyver_pajzs') && !!k.pajzs.méret;
+/** The fighter holds a shield (calcFogas: Fegyver + pajzs fogás, with a size). */
+export const pajzsotHasznál = (k: Karakter): boolean => k.session.fegyverfogás === 'fegyver_pajzs' && !!k.pajzs.méret;
 export const sessionCsere = (h: Harcos, session: Session): Harcos => ({ ...h, karakter: { ...h.karakter, session } });
 
 /** Every ÉP box filled = ÉP 0 → dying (md/061_03). */

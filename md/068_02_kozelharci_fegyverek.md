@@ -79,6 +79,74 @@ Dzsambia
 ```
 
 ```
+Garott
+  TÉ: 0;  VÉ: 0;  SP: +8
+  Sebesség: -
+  Hossz: -1
+  Átütés: 0
+  Erőlimit: 5
+  Aktorok: -
+  Sebzésjelleg: nincs
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Használat:
+    Orvtámadás, utána a kialakult Belharci helyzet
+    A célpont páncél lefedettsége 100% alatti
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: SP: az 1. kör sebzése. Szabály: Garottos támadás.
+```
+
+```
+Hárító: Alkarvédő
+  TÉ: 0;  VÉ: 2;  SP: -10
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörés-immunis
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
+    használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre
+    vonatkozik, ha támadásra próbálják használni.
+```
+
+```
+Hárító: Tonfa
+  TÉ: 0;  VÉ: 2;  SP: -3
+  Sebesség: 6
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Lefegyverzés ellene nehezebb
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
+    használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre
+    vonatkozik, ha támadásra próbálják használni.
+```
+
+```
 Karambit
   TÉ: 1;  VÉ: 1;  SP: +1
   Sebesség: 5
@@ -453,81 +521,13 @@ Vasököl / páncélkesztyű
   Megjegyzés: -
 ```
 
-```
-Garott
-  TÉ: 0;  VÉ: 0;  SP: +8
-  Sebesség: -
-  Hossz: -1
-  Átütés: 0
-  Erőlimit: 5
-  Aktorok: -
-  Sebzésjelleg: nincs
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 0
-  Extrák:
-    Belharcos fegyver
-    Övön hordható
-  Használat:
-    Orvtámadás, utána a kialakult Belharci helyzet
-    A célpont páncél lefedettsége 100% alatti
-  Súly: könnyű;  Min Erő: -
-  Megjegyzés: SP: az 1. kör sebzése. Szabály: Garottos támadás.
-```
-
-```
-Hárító: Alkarvédő
-  TÉ: 0;  VÉ: 2;  SP: -10
-  Sebesség: 99
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Belharcos fegyver
-    Fegyvertörés-immunis
-    Hárítás csak rövid fegyver ellen
-    Övön hordható
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
-```
-
-```
-Hárító: Tonfa
-  TÉ: 0;  VÉ: 2;  SP: -3
-  Sebesség: 6
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Belharcos fegyver
-    Manőver Lefegyverzés ellene nehezebb
-    Hárítás csak rövid fegyver ellen
-    Övön hordható
-  Súly: könnyű;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
-```
-
 <!-- tag: md_table_fegyver_end -->
 
 <br />
 
 ### Garottos támadás
 
-Követelményeit lásd a Garott adatlapján (`Használat`).
+Követelményeit lásd a Garott adatlapján (`Használat`) ↑
 
 ```
 Siker esetén
@@ -539,15 +539,15 @@ Sebzés
   további körök:  k20 + 4 SP (támadó dobás nélkül)
 
 Szabadulás
-  Belharcból kibontakozás, Nehézség: 9
-  A támadó megsebzése itt NEM szabadít ki
+  Manőver: Belharcból kibontakozás, Nehézség: 9
+  Támadó megsebzése itt NEM szabadít ki
 ```
 
 Kapcsolódik: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás), [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet), [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s)
 
-Áldozat: [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelhető, forgatható.
-
-Garott használója: [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el, mivel kiszolgáltatott külső támadó ellen.
+Garott használója:
+- [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelheti, forgathatja áldozatát.
+- [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el, mivel kiszolgáltatott külső támadó ellen.
 
 <br />
 

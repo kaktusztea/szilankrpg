@@ -3,6 +3,7 @@ import { harcmodorNév as hmMegjelenítés, képzettségSzint, fortélyFok } fro
 import type { GameData } from '../../engine/data-loader';
 import { buildPajzsFegyverNév } from '../../engine/utils';
 import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
+import { fogásSzerint } from '../../engine/harc/fegyver-helpers';
 import { resolveNagyobbKisebb } from '../../engine/harc/shared';
 import { findMfFokByName, getMfBónusz } from '../../engine/mf-utils';
 import type { FegyverResult } from '../../engine/harc/types';
@@ -138,8 +139,8 @@ export function calcReszletekData(
     const balDef2 = balFp2 ? lookupFegyver(data.fegyverek, balFp2.alap) : null;
     if (jobbDef2 && balDef2) {
       const { nagyobb: nDef, kisebb: kDef } = resolveNagyobbKisebb(jobbDef2, balDef2, jobbFp2, balFp2);
-      const nMód = elsődlegesMód(nDef);
-      const kMód = elsődlegesMód(kDef);
+      const nMód = elsődlegesMód(fogásSzerint(nDef, k, session, data));
+      const kMód = elsődlegesMód(fogásSzerint(kDef, k, session, data));
       kétkezesBontás = {
         nagyobb: {
           név: nDef.név,
@@ -162,7 +163,7 @@ export function calcReszletekData(
   }
 
   // Erőbónusz
-  const fDefElsődleges = fDef ? elsődlegesMód(fDef) : null;
+  const fDefElsődleges = fDef ? elsődlegesMód(fogásSzerint(fDef, k, session, data)) : null;
   const erőBónuszLimit = fDefElsődleges?.Erőlimit ?? 99;
   const erőBónusz = Math.min(k.tulajdonságok.erő, erőBónuszLimit);
 

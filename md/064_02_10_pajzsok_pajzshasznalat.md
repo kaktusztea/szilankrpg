@@ -15,9 +15,9 @@ VÉ:+16 - Nagy pajzs
 ```
 
 ```
-Kizárólag pajzzsal támadáskor:
-  Erő minimum nem teljesül:
-    Hátrány-1 Támadó dobásra
+🛡️ Kizárólag pajzzsal támadáskor:
+    Erő minimum nem teljesül:
+      Hátrány-1 Támadó dobásra
 ```
 
 🔆 A pajzs `TÉ` értéke csak akkor használatos, ha kizárólagosan pajzzsal akarunk harcolni, és nem használunk más fegyvert.
@@ -36,6 +36,19 @@ Lásd: [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély
 
 ---
 
+### Pajzs mellett viselt fegyverek korlátozása
+
+Csak ilyen paraméterű fegyverekkel együtt forgatható pajzs:
+- "Forgatás: egykezes"
+- "Forgatás: másfélkezes" - ilyenkor [egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva)
+
+Minden más fegyverrel párban mind a pajzs, mind a fegyver harcértéke `0` értékre esik.\
+A karakter ilyenkor [Puszta kéz](068_02_kozelharci_fegyverek.md) harcértékeivel küzd.
+
+<br />
+
+---
+
 ### Pajzs Harci helyzetekben
 
 Ha a karakter 🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) támadás áldozata, akkor a `pajzs VÉ` csak akkor adódik hozzá az aktuális `Védő Értékhez`, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik.
@@ -46,7 +59,7 @@ Ha a karakter 🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) t
 
 ### Pajzs mozgást gátló hatása
 
-A pajzsokra nem vonatkozik az [MGT](069_03_MGT.md) pontrendszer, amelyet kizárólag páncélokra alkalmazunk.
+A pajzsokra **nem** vonatkozik az [MGT](069_03_MGT.md) pontrendszer - azt **kizárólag páncélokra** alkalmazzuk.
 
 A hatása a [Felszerelés kereten](010_03_06_felszereles.md) keresztül mutatkozik meg - harcon kívüli próbadobásokra.
 
@@ -62,8 +75,6 @@ Felszerelés keretben
 ---
 
 ### Hátulütők
-
-🔆 Kétkezes fegyverek nem használhatóak pajzzsal.
 
 🔆 Nagy pajzsot cipelni hosszú távon igen kimerítő, ezért is viszik lovon, vagy fegyverhordozókkal a harcosok. Továbbá behatolásnál, szűk helyen, sűrű erdőben képtelenség cipelni.
 

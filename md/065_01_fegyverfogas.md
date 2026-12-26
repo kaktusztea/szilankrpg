@@ -13,9 +13,10 @@ Ez az alapértelmezett harci konfiguráció: egyetlen fegyvert forgatsz - mindeg
 **Ide tartoznak:**
 
 - Egykezes fegyverek (kard, tőr, buzogány, stb.)
-- Kétkezes fegyverek (kétkezes kard, lándzsa, alabárd)
+- Kétkezes fegyverek (kétkezes kard, pika, alabárd)
 - Másfélkezes fegyverek két kézzel forgatva
 - Másfélkezes fegyverek egy kézzel forgatva
+- Kétkezes fegyverek [egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#kétkezes-fegyverek-egy-kézzel-forgatva)
 
 A harcérték kalkulációnál az [alapeset](062_01_ke_te_ve_ce.md) érvényesül.
 

@@ -93,7 +93,7 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
 } {
   const { konstansok } = data;
 
-  const hasPajzs = session.aktív_pajzs || session.fegyverfogás === 'fegyver_pajzs';
+  const hasPajzs = session.fegyverfogás === 'fegyver_pajzs';   // not aktív_pajzs: older saves may have it stuck on
   const { VÉ: pajzsVÉ, TÉ: pajzsTÉBüntetés } = hasPajzs ? pajzsVédelem(k, session, data) : { VÉ: 0, TÉ: 0 };
 
   let hárítóVÉ = 0;

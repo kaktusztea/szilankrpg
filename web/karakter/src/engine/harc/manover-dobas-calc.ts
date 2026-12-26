@@ -93,7 +93,7 @@ export function aktívFegyverInfo(karakter: Karakter, session: Session, data: Ga
 
 /**
  * Az éppen HASZNÁLT felszerelés: az aktív (jobb kéz) fegyver, a bal kéz fegyvere (kétkezes harc /
- * fegyver+hárító fogás, pl. a hárító passzív extrái), majd a használt pajzs (pajzs toggle / fegyver+pajzs
+ * fegyver+hárító fogás, pl. a hárító passzív extrái), majd a használt pajzs (fegyver+pajzs
  * fogás / pajzs mint fegyver). A pajzs a karakter.fegyverek-en KÍVÜL él (karakter.pajzs), ezért külön kell nézni.
  */
 export function kézbenLévőTárgyak(karakter: Karakter, session: Session, data: GameData): FegyverAlap[] {
@@ -105,7 +105,7 @@ export function kézbenLévőTárgyak(karakter: Karakter, session: Session, data
     const fdef = fp ? lookupFegyver(data.fegyverek, fp.alap) : undefined;
     if (fdef) ki.push(fdef);
   }
-  const pajzsHasznált = session.aktív_pajzs || session.fegyverfogás === 'fegyver_pajzs' || idx === -2;
+  const pajzsHasznált = session.fegyverfogás === 'fegyver_pajzs' || idx === -2;
   const pajzsNév = pajzsHasznált ? buildPajzsFegyverNév(karakter) : null;
   const pdef = pajzsNév ? lookupFegyver(data.fegyverek, pajzsNév) : undefined;
   if (pdef) ki.push(pdef);

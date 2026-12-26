@@ -79,8 +79,7 @@ Nagy Pajzs
   Használat:
     Pajzshasználat fortély
   Súly: nehéz;  Min Erő: 2
-  Megjegyzés: Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik
-    kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.
+  Megjegyzés: -
 ```
 
 <!-- tag: md_table_pajzs_end -->

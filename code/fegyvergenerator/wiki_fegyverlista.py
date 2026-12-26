@@ -7,10 +7,9 @@ ezért a kettő nem csúszhat el egymástól. A Táp SUM = a fegyver extráinak 
 Futtatás:  python3 code/fegyvergenerator/wiki_fegyverlista.py > STUDY.fegyvergenerator_v2_fegyverlista.md
 """
 import datetime
-import json
+from itertools import groupby
 
 import json_export
-import modell as bal
 from md_fegyvertablak_sync import blokk
 from parameterek import P
 
@@ -42,6 +41,7 @@ Forrás/terv: [STUDY.fegyvergenerator_v2](STUDY.fegyvergenerator_v2).
 - **Erőlimit** = Erőbónusz limit: a sebzésbe (SP) fordítható Erő felső plafonja; `99` = nincs plafon (`064_02_06`).
 - **Súly** = a tényleges súlykategória (Idea, anyag és nyél eltolása után); ebből jön a **Min Erő** (`064_02_06`: ha nincs meg, `Hátrány-1` a Támadó dobásra).
 - **Extrák** (`extrak.yaml`): a bázisra jövő, feltételhez kötött hatások neve. A lista a **felkészítetlen** bázist mutatja; ezek szituációsan jönnek rá.
+- **Kézzel írt fegyverek** (Garott, hárítók, Kopják, pajzsok): az értékeik nem a generátor modelljéből jönnek, hanem a `fegyverek_fixed.json`-ból. Náluk nincs öröklés: csak a felsorolt extrák hatnak, a Táp SUM is csak ezekből számol.
 
 A hajító- és lőfegyverek nincsenek benne.
 
@@ -59,17 +59,9 @@ def emit(cim, fegyverek):
 
 
 def main():
-    fix_nevek = {r["név"] for r in json.loads((bal.DATA_DIR / "fegyverek_fixed.json").read_text(encoding="utf-8"))}
-    generalt, fix = {}, []
-    for w in json_export.build():
-        (fix if w["név"] in fix_nevek else generalt.setdefault(w["kategória"], [])).append(w)
-
     print(INTRO.format(datum=datetime.date.today().isoformat(), cmd=P["wiki_fegyverlista"]["gen_cmd"]))
-    for kategoria, fegyverek in generalt.items():
+    for kategoria, fegyverek in groupby(json_export.build(), key=lambda w: w["kategória"]):
         emit(kategoria.capitalize(), fegyverek)
-    print("\n---\n\nA lenti fegyverek értékei kézzel írtak (`data/sources/fegyverek/fegyverek_fixed.json`), nem a generátor modelljéből "
-          "jönnek. Nincs öröklés: csak a felsorolt extrák hatnak, a Táp SUM is csak ezekből számol.")
-    emit("Fix fegyverek", fix)
 
 
 if __name__ == "__main__":
