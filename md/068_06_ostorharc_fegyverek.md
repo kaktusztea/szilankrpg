@@ -68,7 +68,6 @@ Ostorkard
     Lefegyverzésre alkalmas
     Fegyvertörésre alkalmatlan
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Fegyvertörés-immunis
     Beszorítható (nagyon)
     Pajzs megkerülése

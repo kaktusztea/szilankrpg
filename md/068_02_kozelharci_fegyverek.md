@@ -21,7 +21,7 @@ Béltépő
     Belharcos fegyver
     Páncéltalant jobban sebez
     Pocsék védekező (páncélos ellen)
-    Beakad (40%)
+    Beakad (20%)
     Övön hordható
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -

@@ -397,7 +397,7 @@ Hatás: sebző találat után ~20% esély, hogy beakad és
        harc közben nem húzható ki (KM dönti el)
 ```
 
-A "Beakad (40%)" enyhébb változata: bárdoknál, baltáknál, amelyek ritkábban ragadnak be, és a kétkezes Szigonynál, amelyet két kézzel könnyebb kirántani.
+A "Beakad (40%)" enyhébb változata: vágófegyvereknél (bárdok, balták, Béltépő), amelyek ritkábban ragadnak be, és a kétkezes Szigonynál, amelyet két kézzel könnyebb kirántani.
 
 ### Beakad (40%)
 

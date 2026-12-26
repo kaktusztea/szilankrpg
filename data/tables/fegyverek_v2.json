@@ -25,8 +25,8 @@
         "név": "Pocsék védekező (páncélos ellen)"
       },
       {
-        "id": "beakadas_kockazat",
-        "név": "Beakad (40%)"
+        "id": "beakadas_kockazat_kicsi",
+        "név": "Beakad (20%)"
       }
     ],
     "módok": [
@@ -4222,10 +4222,6 @@
       {
         "id": "panceltalant_jobban_sebez",
         "név": "Páncéltalant jobban sebez"
-      },
-      {
-        "id": "sfe_duplazodik",
-        "név": "SFÉ dupla ellene"
       },
       {
         "id": "fegyvertores_immunis",
