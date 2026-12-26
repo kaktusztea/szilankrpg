@@ -5,7 +5,10 @@ import type { KonstansokRaw } from '../data-types';
 import { fortélyFok } from '../azonosito';
 import { isHárító } from './fegyver-helpers';
 import { elsődlegesMód } from './fegyver-calc';
-import { helyzetDefId, lookupFegyver } from '../lookup';
+import { helyzetDefId, lookupFegyver, fortélyDef } from '../lookup';
+import { buildPajzsFegyverNév } from '../utils';
+import { alkalmazEffektek } from '../extrak-effekt';
+import { használatHiány } from './manover-dobas-calc';
 import { evaluate, buildContext } from '../reactive';
 import { páncélStringKontextus, páncélSzámInputok } from './shared';
 import { findMfFokByName } from '../mf-utils';
@@ -60,6 +63,29 @@ export function pajzsBénítás(data: GameData, extraId: string | undefined): { 
   return vé?.érték != null && helyzet ? { levonás: Math.abs(vé.érték), helyzet } : null;
 }
 
+/**
+ * A fegyver mellett tartott pajzs VÉ-je és TÉ levonása (engine_spec §13): a pajzs saját VÉ-je + a Pajzshasználat fok bónusza
+ * - rongálás - beakadt fegyver, majd a hiányzó használati követelmények (fokonként TÉ -3, fok nélkül VÉ fele ↓).
+ */
+export function pajzsVédelem(k: Karakter, session: Session, data: GameData): { VÉ: number; TÉ: number } {
+  // Belharcban a pajzs legfeljebb "kis" pajzsként számít (testközelben a nagy pajzs használhatatlan).
+  const méretek = ['kis', 'közepes', 'nagy'];
+  const max = data.konstansok.belharc_pajzs_max_méret;
+  const túlNagy = session.aktív_helyzetek.includes('Belharci helyzet') && méretek.indexOf(k.pajzs.méret) > méretek.indexOf(max);
+  const méret = túlNagy ? max : k.pajzs.méret;
+  const def = lookupFegyver(data.fegyverek, buildPajzsFegyverNév({ ...k, pajzs: { ...k.pajzs, méret } }) ?? '');
+  if (!def) return { VÉ: 0, TÉ: 0 };
+  const fok = fortélyFok(k.fortélyok, 'pajzshasználat');
+  const bónusz = (fortélyDef(data, 'pajzshasználat')?.fokok.find(f => f.fok === fok)?.módosítók ?? [])
+    .filter(m => m.cél === 'VÉ' && m.alcél === 'felszerelés:pajzs').reduce((s, m) => s + m.érték, 0);
+  const levonás = (k.pajzs.vé_levonás ?? 0) + (pajzsBénítás(data, session.pajzs_bénítás)?.levonás ?? 0);
+  const hatások = használatHiány(def, k, data, session).flatMap(h => (h.hiány === 'tiltás' ? [] : h.hiány));
+  return {
+    VÉ: Math.max(0, alkalmazEffektek(elsődlegesMód(def).VÉ + bónusz - levonás, hatások.filter(h => h.cél === 'VÉ'))),
+    TÉ: alkalmazEffektek(0, hatások.filter(h => h.cél === 'TÉ')),
+  };
+}
+
 /** Pajzs és Hárítófegyver VÉ + Fogás összesítő */
 export function calcFogas(k: Karakter, session: Session, data: GameData, _fortelyMods: Record<string, number>): {
   pajzsVÉ: number;
@@ -67,25 +93,8 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
 } {
   const { konstansok } = data;
 
-  // Pajzs VÉ és TÉ büntetés: egyetlen lookup a pajzs_hatások táblából (méret × Pajzshasználat fok)
-  const pajzsFok = fortélyFok(k.fortélyok, 'pajzshasználat');
-  const hasPajzs = (session.aktív_pajzs || session.fegyverfogás === 'fegyver_pajzs') && k.pajzs.méret;
-  let pajzsVÉ = 0;
-  let pajzsTÉBüntetés = 0;
-  if (hasPajzs) {
-    // Belharcban a pajzs legfeljebb "kis" pajzsként számít (testközelben a nagy pajzs használhatatlan).
-    const méretRang: Record<string, number> = { kis: 0, közepes: 1, nagy: 2 };
-    const belharciAktív = session.aktív_helyzetek.includes('Belharci helyzet');
-    const maxMéret = (konstansok.belharc_pajzs_max_méret as string) ?? 'kis';
-    let méret = k.pajzs.méret;
-    if (belharciAktív && (méretRang[méret] ?? 0) > (méretRang[maxMéret] ?? 0)) méret = maxMéret;
-    const hatások = (konstansok.pajzs_hatások as Record<string, { fok: number; VÉ: number; TÉ: number }[]>)?.[méret];
-    const entry = hatások?.find(h => h.fok === pajzsFok) ?? hatások?.[0];
-    if (entry) {
-      pajzsVÉ = Math.max(0, entry.VÉ - (k.pajzs.vé_levonás ?? 0) - (pajzsBénítás(data, session.pajzs_bénítás)?.levonás ?? 0));
-      pajzsTÉBüntetés = Math.min(0, entry.TÉ);
-    }
-  }
+  const hasPajzs = session.aktív_pajzs || session.fegyverfogás === 'fegyver_pajzs';
+  const { VÉ: pajzsVÉ, TÉ: pajzsTÉBüntetés } = hasPajzs ? pajzsVédelem(k, session, data) : { VÉ: 0, TÉ: 0 };
 
   let hárítóVÉ = 0;
   let hárítóNév = '';

@@ -97,7 +97,8 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
   jelölFegyverTiltások(fegyverResults, session, data, aktívFeltételek);
   for (const r of fegyverResults) {
     const fDef = lookupFegyver(data.fegyverek, r.fegyver_név);
-    const hiány = fDef ? használatHiány(fDef, k, data, session) : [];
+    // Only a `tiltás` marks the row: a shield's levonás is already in the numbers (pajzsVédelem).
+    const hiány = fDef ? használatHiány(fDef, k, data, session).filter(h => h.hiány === 'tiltás') : [];
     if (hiány.length) r.használatHiány = hiány.map(h => h.leírás);
   }
   if (támadásKorlát.length) for (const r of fegyverResults) for (const m of [r, ...r.módok]) m.támadások = alkalmazEffektek(m.támadások, támadásKorlát);

@@ -180,8 +180,8 @@ export interface HarciHelyzetEntry {
   };
 }
 
-/** Weapon usage requirement: a manőver requirement plus its consequence when not met (`tiltás` = no attack with it). */
-export interface HasználatKövetelmény extends Omit<ManoverKövetelmény, 'erősség'> { leírás: string; hiány: 'tiltás' }
+/** Weapon usage requirement: a manőver requirement plus its consequence when not met: `tiltás` = no attack with it, effect list = weaker use (shields). */
+export interface HasználatKövetelmény extends Omit<ManoverKövetelmény, 'erősség'> { leírás: string; hiány: 'tiltás' | ExtraHatás[] }
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
   típus: 'képzettség' | 'fortély' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'vagy' | 'egyéb';
@@ -348,7 +348,6 @@ export interface KonstansokRaw {
   páncél_csatolt_tag_mgt: { hajlékonyvért_nem_fém: Record<string, number>; hajlékonyvért_fém: Record<string, number>; merevvért_fém: Record<string, number> };
   mesterfegyver_bónuszok: { fok: number; TÉ: number; VÉ: number; CÉ: number; SP: number }[];
   merevvértviselet_bónuszok: { fok: number; TÉ_büntetés_csökkentés: number }[];
-  pajzs_hatások: Record<string, { fok: number; VÉ: number; TÉ: number }[]>;
   belharc_pajzs_max_méret: string;
   harcmodorok: { közelharci: string[]; távolsági: string[] };
   fegyver_kategória_harcmodor: Record<string, string>;

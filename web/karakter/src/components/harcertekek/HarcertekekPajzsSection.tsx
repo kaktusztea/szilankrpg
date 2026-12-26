@@ -3,7 +3,7 @@ import type { GameData } from '../../engine/data-loader';
 import { buildPajzsFegyverNév } from '../../engine/utils';
 import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
 import { lookupFegyver } from '../../engine/lookup';
-import { pajzsBénítás } from '../../engine/harc/pancel-calc';
+import { pajzsBénítás, pajzsVédelem } from '../../engine/harc/pancel-calc';
 import { Ikon } from '../common/Ikon';
 import { FokPottyok } from '../common/FokPottyok';
 import { MAX_FORTÉLY_FOK } from '../../ui-constants';
@@ -25,7 +25,8 @@ export function PajzsSection({ data, karakter: k, pajzsFok, onPajzsPopup }: Prop
     if (!pd) return null;
     const mód = elsődlegesMód(pd);
     const mf = data.konstansok.mesterfegyver_bónuszok?.find((b: { fok: number }) => b.fok === pajzsFok) ?? { TÉ: 0, VÉ: 0, SP: 0 };
-    // The shield's VÉ always counts; TÉ / SP / Sebesség only when it is the sole weapon (Egyfegyveres - Pajzs).
+    // Next to a weapon only the shield's VÉ counts (pajzsVédelem, as on the Harc fül); the `mf` bonuses, TÉ / SP / Sebesség
+    // only when it is the sole weapon (Egyfegyveres - Pajzs).
     // Otherwise they move to a small, faded "fegyverként:" line under the VÉ.
     const fegyverként = k.session.fegyverfogás === 'egyfegyveres' && k.session.aktív_fegyver_index === -2;
     const sep = <span className="he-stat-sep"> · </span>;
@@ -37,7 +38,7 @@ export function PajzsSection({ data, karakter: k, pajzsFok, onPajzsPopup }: Prop
           </div>
         ) : (
           <>
-            <div>VÉ <b>{mód.VÉ + mf.VÉ}</b></div>
+            <div>VÉ <b>{pajzsVédelem(k, k.session, data).VÉ}</b></div>
             <div className="he-stat-halvany">
               fegyverként: TÉ {mód.TÉ + mf.TÉ} · SP {mód.SP + mf.SP} · Sebesség {mód.Sebesség ?? '-'}
             </div>

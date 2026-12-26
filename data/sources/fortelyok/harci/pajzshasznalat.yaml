@@ -82,6 +82,10 @@ fokok:
   - text: "Fegyverrel VAGY pajzzsal külön támadhatsz."
   - text: "Pajzs harc: TÉ:+3, VÉ:+3, SP:+3."
   módosítók:
+  - cél: "VÉ"
+    alcél: "felszerelés:pajzs"
+    mód: "flat"
+    érték: 2
   - cél: "TÉ"
     mód: "flat"
     érték: 3

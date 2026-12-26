@@ -183,6 +183,8 @@ Speciális, feltételekhez kötött tulajdonságok, hatások. Leírásukat lásd
 
 Csak annál a fegyvernél szerepel, amelyiknek használati követelménye van (pl. Garott, Kopják). Minden sorának teljesülnie kell, különben a fegyverrel **nem lehet támadni**.
 
+Kivétel a pajzs: a [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély nélkül is használható, csak rosszabbul (`TÉ` levonás, fele `VÉ`), a fortélynál leírt fokozatok szerint.
+
 ---
 
 🔗 [Fegyver Idea](068_01_02_fegyver_idea.md) →

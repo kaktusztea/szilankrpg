@@ -5830,6 +5830,12 @@
         ],
         "módosítók": [
           {
+            "cél": "VÉ",
+            "alcél": "felszerelés:pajzs",
+            "mód": "flat",
+            "érték": 2
+          },
+          {
             "cél": "TÉ",
             "mód": "flat",
             "érték": 3,

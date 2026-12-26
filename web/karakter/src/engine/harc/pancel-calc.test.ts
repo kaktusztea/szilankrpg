@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calcFtEnyhites, calcFogas, pajzsBénítás } from './pancel-calc';
 import type { Karakter, Session } from '../types';
-import type { GameData, KonstansokRaw } from '../data-types';
+import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 const ftTable = [
   { szint: 1, enyhítés: 1 },
@@ -32,58 +32,47 @@ describe('calcFtEnyhites', () => {
   });
 });
 
-describe('calcFogas - belharc pajzs degradáció', () => {
-  const konstansok = {
-    belharc_pajzs_max_méret: 'kis',
-    pajzs_hatások: {
-      kis: [{ fok: 0, VÉ: 3, TÉ: -3 }],
-      közepes: [{ fok: 0, VÉ: 10, TÉ: -6 }],
-      nagy: [{ fok: 0, VÉ: 16, TÉ: -9 }],
-    },
-  };
-  const baseK = { fortélyok: [], pajzs: { méret: 'nagy' }, fegyverek: [] } as Partial<Karakter> as Karakter;
-  const baseSession = {
-    aktív_pajzs: true, fegyverfogás: 'egyfegyveres', aktív_fegyver_index: 0,
+describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), valós adat', () => {
+  const data = loadGameDataSync();
+  const session = {
+    aktív_pajzs: true, fegyverfogás: 'fegyver_pajzs', aktív_fegyver_index: 0,
     aktív_fegyver_bal_index: -1, aktív_helyzetek: [] as string[],
   } as Partial<Session> as Session;
-  const data = { konstansok: konstansok as Partial<KonstansokRaw> as KonstansokRaw, fegyverek: [] } as Partial<GameData> as GameData;
+  const belharc = { ...session, aktív_helyzetek: ['Belharci helyzet'] };
+  const kar = (méret: string, fok: number, vé_levonás = 0) => ({
+    fortélyok: fok ? [{ id: 'pajzshasználat', fok, elem: '' }] : [], képzettségek: [], fegyverek: [], pajzs: { méret, vé_levonás },
+  }) as unknown as Karakter;
+  const véTé = (k: Karakter, s = session) => {
+    const { pajzsVÉ, fogásResult } = calcFogas(k, s, data, {});
+    return [pajzsVÉ, fogásResult?.TÉ_büntetés];
+  };
+  const fokok = (méret: string, s = session) => [0, 1, 2, 3].map(f => véTé(kar(méret, f), s));
 
-  it('nagy pajzs teljes VÉ-t ad belharcon kívül', () => {
-    const { pajzsVÉ } = calcFogas(baseK, baseSession, data, {});
-    expect(pajzsVÉ).toBe(16);
+  it('VÉ és TÉ levonás méret × Pajzshasználat fok szerint (fok nélkül a VÉ fele, lefelé)', () => {
+    expect(fokok('kis')).toEqual([[1, -3], [3, 0], [3, 0], [5, 0]]);
+    expect(fokok('közepes')).toEqual([[5, -6], [10, -3], [10, 0], [12, 0]]);
+    expect(fokok('nagy')).toEqual([[8, -9], [16, -6], [16, -3], [18, 0]]);
   });
 
-  it('nagy pajzs belharcban kis pajzsra degradálódik', () => {
-    const session = { ...baseSession, aktív_helyzetek: ['Belharci helyzet'] };
-    const { pajzsVÉ } = calcFogas(baseK, session, data, {});
-    expect(pajzsVÉ).toBe(3);
+  it('belharcban minden pajzs kis pajzsnak számít', () => {
+    for (const méret of ['kis', 'közepes', 'nagy']) expect(fokok(méret, belharc)).toEqual(fokok('kis'));
   });
 
-  it('kis pajzs belharcban nem változik', () => {
-    const k = { ...baseK, pajzs: { méret: 'kis' } };
-    const session = { ...baseSession, aktív_helyzetek: ['Belharci helyzet'] };
-    const { pajzsVÉ } = calcFogas(k, session, data, {});
-    expect(pajzsVÉ).toBe(3);
+  it('nincs pajzs vagy nem használja: 0', () => {
+    expect(véTé(kar('', 3))).toEqual([0, undefined]);
+    expect(véTé(kar('nagy', 3), { ...session, aktív_pajzs: false, fegyverfogás: 'egyfegyveres' })).toEqual([0, undefined]);
   });
-});
-
-describe('calcFogas - Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
-  const data = {
-    konstansok: { pajzs_hatások: { közepes: [{ fok: 0, VÉ: 10, TÉ: -6 }] } } as Partial<KonstansokRaw> as KonstansokRaw,
-    fegyverek: [],
-    fegyverExtrák: { pb: { id: 'pb', név: 'PB', hatás: [{ cél: 'pajzs-VÉ', mód: 'flat', érték: -3 }, { cél: 'ellenfél_harci_helyzet:blk', mód: 'szöveges' }] } },
-    harciHelyzetek: [{ id: 'blk', név: 'Blokkolt' }],
-  } as unknown as GameData;
-  const k = { fortélyok: [], pajzs: { méret: 'közepes', vé_levonás: 2 }, fegyverek: [] } as Partial<Karakter> as Karakter;
-  const session = { aktív_pajzs: true, fegyverfogás: 'egyfegyveres', aktív_fegyver_index: 0, aktív_fegyver_bal_index: -1, aktív_helyzetek: [] as string[] } as Partial<Session> as Session;
 
   it('a rongálás és a beakadt fegyver levonódik, 0 alá nem megy', () => {
-    expect(calcFogas(k, session, data, {}).pajzsVÉ).toBe(8);
-    expect(calcFogas(k, { ...session, pajzs_bénítás: 'pb' }, data, {}).pajzsVÉ).toBe(5);
-    expect(calcFogas({ ...k, pajzs: { méret: 'közepes', vé_levonás: 20 } }, session, data, {}).pajzsVÉ).toBe(0);
+    const beakadt = { ...session, pajzs_bénítás: 'pajzsbénító_kisebb' };
+    expect(véTé(kar('közepes', 1, 2))[0]).toBe(8);
+    expect(véTé(kar('közepes', 1, 2), beakadt)[0]).toBe(5);
+    expect(véTé(kar('közepes', 0, 2))[0]).toBe(4);
+    expect(véTé(kar('közepes', 1, 20))[0]).toBe(0);
   });
+
   it('pajzsBénítás: levonás és helyzet név az adatból', () => {
-    expect(pajzsBénítás(data, 'pb')).toEqual({ levonás: 3, helyzet: 'Blokkolt' });
+    expect(pajzsBénítás(data, 'pajzsbénító_kisebb')).toEqual({ levonás: 3, helyzet: 'Blokkolt - közepesen' });
     expect(pajzsBénítás(data, undefined)).toBeNull();
   });
 });

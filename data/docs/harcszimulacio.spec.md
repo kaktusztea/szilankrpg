@@ -343,9 +343,9 @@ Hárítófegyverrel kétkezes harc **nem** végezhető. Puszta kézzel sem.
 
 | méret | fok 0 | fok 1 | fok 2 | fok 3 |
 |---|---|---|---|---|
-| kis | VÉ+3 / TÉ-3 | VÉ+3 / TÉ 0 | VÉ+3 / TÉ 0 | VÉ+5 / TÉ 0 |
-| közepes | VÉ+10 / TÉ-6 | VÉ+10 / TÉ-3 | VÉ+10 / TÉ 0 | VÉ+12 / TÉ 0 |
-| nagy | VÉ+16 / TÉ-9 | VÉ+16 / TÉ-6 | VÉ+16 / TÉ-3 | VÉ+18 / TÉ 0 |
+| kis | VÉ+1 / TÉ-3 | VÉ+3 / TÉ 0 | VÉ+3 / TÉ 0 | VÉ+5 / TÉ 0 |
+| közepes | VÉ+5 / TÉ-6 | VÉ+10 / TÉ-3 | VÉ+10 / TÉ 0 | VÉ+12 / TÉ 0 |
+| nagy | VÉ+8 / TÉ-9 | VÉ+16 / TÉ-6 | VÉ+16 / TÉ-3 | VÉ+18 / TÉ 0 |
 
 `fegyverfogás == fegyver_hárító`: `VÉ += bal_fegyver.VÉ + mesterfegyver[fok].VÉ`,
 csak ha a karakternek van `Hárítófegyver használat` fortélya ÉS `bal_fegyver.Hárító == "1"`.

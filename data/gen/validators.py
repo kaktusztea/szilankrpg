@@ -15,6 +15,7 @@ def tiltas_ids_of(helyzetek):
 # Próba-alcél (§42.4): a cél határozza meg a kötelező prefixet.
 ALCEL_PROBA_PREFIX = {'képzettségpróba': 'képzettség', 'tulajdonságpróba': 'tulajdonság', 'érzék_próba': 'érzék',
                       'fortély': 'fortély',   # fortély: Fortély hatás letiltása (md/081), alcél fortély:<id>
+                      'VÉ': 'felszerelés',    # the VÉ part of one gear piece (Pajzshasználat: felszerelés:pajzs, pajzsVédelem)
                       'szociális_próba': 'tulajdonság'}   # a dobáshoz választott Tulajdonságra szűkít (Trauma: Önuralom / Érzékenység)
 
 
@@ -40,7 +41,7 @@ def proba_alcel_refs(sources_dir, statuszok):
         tul = set(yaml.safe_load(fh)['tulajdonságok'])
     erz = {a for s in statuszok for a in (s.get('alkategóriák') or [])}
     fort = {f['id'] for f in fortely_lista(sources_dir)}
-    return {'képzettség': kepz, 'tulajdonság': tul, 'érzék': erz, 'fortély': fort}
+    return {'képzettség': kepz, 'tulajdonság': tul, 'érzék': erz, 'fortély': fort, 'felszerelés': {'pajzs'}}
 
 
 def kepzettseg_nevek(sources_dir):

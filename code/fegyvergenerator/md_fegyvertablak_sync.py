@@ -64,7 +64,7 @@ def blokk(w, sum_=None):
     if sum_ is not None:
         sorok.append(f"Táp SUM: {sum_:+d}")
     if hasznalat := w.get("használat_követelmény"):
-        sorok += ["Használat:", *(f"  {k['leírás']}" for k in hasznalat)]
+        sorok += ["Használat:", *dict.fromkeys(f"  {k['leírás']}" for k in hasznalat)]   # grades of one fortély share a line
     sorok.append(f"Súly: {w['súly']};  Min Erő: {w['erő_követelmény'] or '-'}")
     sorok += textwrap.wrap(f"Megjegyzés: {w['megjegyzés'] or '-'}", MEGJEGYZES_SZELESSEG - 2,
                            subsequent_indent="  ", break_long_words=False, break_on_hyphens=False)

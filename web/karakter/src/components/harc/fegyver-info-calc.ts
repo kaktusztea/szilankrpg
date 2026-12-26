@@ -76,8 +76,8 @@ export function buildFegyverInfó(
       név: e.név,
       leírás: data.fegyverExtrák?.[e.id]?.leírás ?? '',
     })),
-    használat: (fDef?.használat_követelmény ?? []).map(h => ({
-      leírás: h.leírás, hiányzik: !!result.használatHiány?.includes(h.leírás),
+    használat: [...new Set((fDef?.használat_követelmény ?? []).map(h => h.leírás))].map(leírás => ({
+      leírás, hiányzik: !!result.használatHiány?.includes(leírás),
     })),
     anyag: peldány?.anyag ?? null,
     idea: peldány?.idea ?? null,

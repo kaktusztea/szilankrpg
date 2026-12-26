@@ -197,6 +197,9 @@
     "súly": "könnyű",
     "kategória": "pajzs",
     "megjegyzés": "",
+    "használat_követelmény": [
+      {"típus": "fortély", "név": "pajzshasználat", "érték": 1, "leírás": "Pajzshasználat fortély", "hiány": [{"cél": "TÉ", "mód": "flat", "érték": -3}, {"cél": "VÉ", "mód": "szorzó", "érték": 0.5}]}
+    ],
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": false,
@@ -223,6 +226,10 @@
     "súly": "átlagos",
     "kategória": "pajzs",
     "megjegyzés": "",
+    "használat_követelmény": [
+      {"típus": "fortély", "név": "pajzshasználat", "érték": 1, "leírás": "Pajzshasználat fortély", "hiány": [{"cél": "TÉ", "mód": "flat", "érték": -3}, {"cél": "VÉ", "mód": "szorzó", "érték": 0.5}]},
+      {"típus": "fortély", "név": "pajzshasználat", "érték": 2, "leírás": "Pajzshasználat fortély", "hiány": [{"cél": "TÉ", "mód": "flat", "érték": -3}]}
+    ],
     "erő_követelmény": 1,
     "fegyverhossz": 0,
     "akadály": 0,
@@ -250,6 +257,11 @@
     "súly": "nehéz",
     "kategória": "pajzs",
     "megjegyzés": "Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.",
+    "használat_követelmény": [
+      {"típus": "fortély", "név": "pajzshasználat", "érték": 1, "leírás": "Pajzshasználat fortély", "hiány": [{"cél": "TÉ", "mód": "flat", "érték": -3}, {"cél": "VÉ", "mód": "szorzó", "érték": 0.5}]},
+      {"típus": "fortély", "név": "pajzshasználat", "érték": 2, "leírás": "Pajzshasználat fortély", "hiány": [{"cél": "TÉ", "mód": "flat", "érték": -3}]},
+      {"típus": "fortély", "név": "pajzshasználat", "érték": 3, "leírás": "Pajzshasználat fortély", "hiány": [{"cél": "TÉ", "mód": "flat", "érték": -3}]}
+    ],
     "fegyverhossz": 0,
     "akadály": 0,
     "övön_hordható": false,

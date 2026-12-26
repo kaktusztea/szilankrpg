@@ -335,8 +335,8 @@ formula:  // ismételve minden egyes fegyverre
 output: VÉ (per fegyver, per mód)
 impl: rules.json → fegyver_VÉ; VÉ_idea és alap-csere a rules.json-on kívül, mint a §5-ben
 note: A végső VÉ-hez hozzáadódik a pajzs VÉ bónusz (lásd §13) ha session.aktív_pajzs = true.
-      Pajzs VÉ: a konstansok.pajzs_hatások 2D táblából (méret × Pajzshasználat fok), lásd §13.
-      Alap (fok 0) VÉ: kis 3, közepes 10, nagy 16.
+      Pajzs VÉ: a pajzs saját VÉ-je a Pajzshasználat fok szerint (pajzsVédelem), lásd §13.
+      Alap VÉ: kis 3, közepes 10, nagy 16; Pajzshasználat nélkül a fele (1 / 5 / 8).
       A Teljes harcértékek táblázatban a VÉ = fegyver VÉ + pajzs VÉ (ha aktív).
 ```
 
@@ -579,35 +579,29 @@ input:  karakter.pajzs.méret (kis/közepes/nagy/""),
         session.fegyverfogás (fegyver_pajzs mód) VAGY session.aktív_pajzs,
         fortélyok: Pajzshasználat fok (0-3),
         session.aktív_helyzetek (Belharci helyzet → méret-degradáció)
-source: konstansok.yaml → pajzs_hatások (2D: méret × Pajzshasználat_fok → {VÉ, TÉ}),
+source: fegyverek_v2.json → a pajzs VÉ-je és `használat_követelmény`-e (forrás: fegyverek_fixed.json),
+        pajzshasznalat.yaml → VÉ módosító `alcél: felszerelés:pajzs` (3. fok: +2),
         konstansok.yaml → belharc_pajzs_max_méret
 
-formula:
+formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogas és a Harcértékek fül pajzs kártyája):
   hasPajzs = (session.aktív_pajzs VAGY fegyverfogás == "fegyver_pajzs") ÉS pajzs.méret ≠ ""
   if NOT hasPajzs: → VÉ_pajzs = 0, TÉ_büntetés_pajzs = 0
 
-  pajzs_fok = fortély_fok("Pajzshasználat")   // 0 ha nincs felvéve
-
   // Belharc degradáció (§13.2): belharcban a pajzs legfeljebb belharc_pajzs_max_méret (= "kis")
-  méret = pajzs.méret
-  if "Belharci helyzet" in session.aktív_helyzetek ÉS méretRang(méret) > méretRang(belharc_pajzs_max_méret):
-    méret = belharc_pajzs_max_méret
+  pajzs = fegyver(MIN(pajzs.méret, belharcban belharc_pajzs_max_méret))
 
-  // EGYETLEN 2D lookup: méret × Pajzshasználat fok → {VÉ, TÉ}
-  entry = lookup(pajzs_hatások[méret], fok == pajzs_fok)   // fallback: [0]. elem
-  VÉ_pajzs = entry.VÉ
-  TÉ_büntetés_pajzs = MIN(0, entry.TÉ)
+  hiány = a pajzs nem teljesülő használati követelményeinek hatásai (használatHiány)
+          // fokonként egy követelmény: kis 1, közepes 2, nagy 3 fok; mindegyik hiánya TÉ -3, az 1. foké VÉ ×0.5 is
+  VÉ_pajzs = MAX(0, FLOOR((pajzs.VÉ + fok_bónusz - rongálás - bénítás) × hiány.VÉ_szorzó))   // §42.3 precedencia
+  TÉ_büntetés_pajzs = Σ hiány.TÉ
 
 output: VÉ_pajzs (fogásResult lila sorban), TÉ_büntetés_pajzs (fogásResult lila sorban)
 note: Fegyver+pajzs mód automatikusan aktív_pajzs = true.
       Pajzs csak fegyver_pajzs fegyverfogásban használható (nem kétkezes, nem hárító).
-      A VÉ és a TÉ büntetés EGYETLEN pajzs_hatások lookupból jön (méret × fok), NEM külön
-      konstans + fortély-mérséklés. A Pajzshasználat fok a táblán belül csökkenti a TÉ büntetést
-      és magasabb fokon (3) emeli a VÉ-t. Impl: pancel-calc.ts → calcFogas.
-      pajzs_hatások tábla (konstansok.yaml):
-        kis:     fok0 {VÉ 3, TÉ -3}  fok1 {3, 0}   fok2 {3, 0}   fok3 {VÉ 5, TÉ 0}
-        közepes: fok0 {VÉ 10, TÉ -6} fok1 {10, -3} fok2 {10, 0}  fok3 {VÉ 12, TÉ 0}
-        nagy:    fok0 {VÉ 16, TÉ -9} fok1 {16, -6} fok2 {16, -3} fok3 {VÉ 18, TÉ 0}
+      Eredmény (rongálás / bénítás nélkül):
+        kis:     fok0 {VÉ 1, TÉ -3}  fok1 {3, 0}   fok2 {3, 0}   fok3 {VÉ 5, TÉ 0}
+        közepes: fok0 {VÉ 5, TÉ -6}  fok1 {10, -3} fok2 {10, 0}  fok3 {VÉ 12, TÉ 0}
+        nagy:    fok0 {VÉ 8, TÉ -9}  fok1 {16, -6} fok2 {16, -3} fok3 {VÉ 18, TÉ 0}
 ```
 
 ### 13.1 Pajzs fegyverként (csak pajzs harc)
@@ -624,16 +618,15 @@ Bónuszok: a Pajzshasználat fortély `fegyver_kategória:pajzs` feltételes mó
 
 Data layer: `pajzshasznalat.yaml` módosítók (feltétel: `"fegyver_kategória:pajzs"`, mód: flat).
 harc-computed.ts: `aktívFeltételek.add(`fegyver_kategória:${aktívFegyverKat}`)` → fortély módosítók automatikusan aktiválódnak.
-Pajzs adatok: a pajzs-entryk a `fegyverek_v2.json`-ban (kategória: "pajzs") + a `konstansok.pajzs_hatások`
-2D tábla (méret × Pajzshasználat fok, §13). A régi v1 pajzs-pipeline (`pajzsok.json`) archiválva (`archive/data_fegyverek_v1/`).
+Pajzs adatok: a pajzs-entryk a `fegyverek_v2.json`-ban (kategória: "pajzs"); a fegyver melletti VÉ / TÉ levonás: §13. A csak-pajzs harcra a használati követelmény levonása nem hat. A régi v1 pajzs-pipeline (`pajzsok.json`) archiválva (`archive/data_fegyverek_v1/`).
 Harcértékek fül: "pajzs" kategória kiszűrve a fegyver felvétel dropdown-ból.
 
 ### 13.2 Belharc pajzs degradáció
 
 Belharci helyzetben (`session.aktív_helyzetek` tartalmazza a "Belharci helyzet"-et) a pajzs mérete a
-`konstansok.belharc_pajzs_max_méret` (= "kis") maximumra degradálódik a `pajzs_hatások` lookup ELŐTT.
+`konstansok.belharc_pajzs_max_méret` (= "kis") maximumra degradálódik, mielőtt a VÉ és a levonások számolódnak.
 Testközelben a nagy/közepes pajzs használhatatlan, ezért belharcban minden pajzs legfeljebb Kis pajzsként
-véd (VÉ:3, Pajzshasználat 3.fok esetén 5). Kód: `pancel-calc.ts` → `calcFogas` (méretRang klamp).
+véd (VÉ:3; Pajzshasználat nélkül 1, 3.fok esetén 5). Kód: `pancel-calc.ts` → `pajzsVédelem`.
 
 Szabály (md, KM-oldali kiegészítés a védekező ellenfélre): a Belharcba kerülés manőver Ellenpróbájának
 nehézségét a védekező pajzsmérete növeli - Kis +2, Közepes +4, Nagy +6. Ezt az app nem automatizálja
@@ -641,7 +634,7 @@ nehézségét a védekező pajzsmérete növeli - Kis +2, Közepes +4, Nagy +6. 
 
 ### 13.3 Pajzsrongáló / Pajzsbénító (md/068_01_03)
 
-A `calcFogas` a `pajzs_hatások` VÉ-jéből levonja (min 0):
+A `pajzsVédelem` a pajzs VÉ-jéből levonja (min 0; a képzetlen felezés ELŐTT):
 - `karakter.pajzs.vé_levonás` (Pajzsrongáló, tartós: csak javíttatás szünteti meg, kézi mező);
 - `session.pajzs_bénítás` (a beakadt fegyver extra id-ja, kihúzásig) → `pajzsBénítás(data, id)`: a levonás az extra `pajzs-VÉ`
   hatásából, a Blokkolt helyzet az `ellenfél_harci_helyzet:<id>` hatásból (`pajzsbénító_kisebb`: -3, Blokkolt - közepesen;
@@ -1549,13 +1542,14 @@ FOR EACH fegyver (sor / kéz):
 Fegyver-szintű lista (`fegyverek.yaml` / `fegyverek_fixed.json` → `fegyverek_v2.json`; szabály: md/068_01_01 Használat). Egy elem a manőver-követelmény alakja (§47.2) `erősség` nélkül, plusz a hiány következménye; mindnek teljesülnie kell:
 
 ```
-{ típus: harci_helyzet | fortély | képzettség | egyéb, név?, érték?, leírás, hiány: tiltás }
+{ típus: harci_helyzet | fortély | képzettség | egyéb, név?, érték?, leírás, hiány: tiltás | [{cél: TÉ|VÉ, mód: flat|szorzó, érték}] }
 ```
 
 - Kiértékelés: `használatHiány` (`manover-dobas-calc.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez).
 - `calcHarcComputed` a hiányzó sorok leírását a `FegyverResult.használatHiány`-ba írja. Csak figyelmeztet, dobni enged; a szimulátor nem ellenőrzi.
-- Használja: Garott (Orvtámadás vagy Belharci helyzet; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc).
-- Tervezett: a `hiány` további fokozatai (levonás, szorzó, Hátrány), a pajzsok TÉ-levonása és az Erő-követelmény ide költöztetése.
+- `hiány: tiltás`: Garott (Orvtámadás vagy Belharci helyzet; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc). Csak ez jelöli a fegyversort.
+- `hiány: [hatás...]` = gyengébb használat, a hiányzó sorok összeadódnak (fokozatok). Csak pajzsnál megengedett (validátor), a `pajzsVédelem` olvassa (§13).
+- Tervezett: az Erő-követelmény (`Hátrány-1`) ide költöztetése.
 
 Data layer (`data-types.ts → HarciHelyzetEntry`):
 ```typescript
@@ -1881,7 +1875,7 @@ Cél referencia konvenció:
 - Speciális engine változók: `harckeret`, `fegyverhossz`, `MGT_TÉ_büntetés` → csak fortély flat
   (a `fegyverhossz` a Lovas/Léglovas harc fortély "Fegyverméretre +2" bónusza, l. lovas_harc.md;
   az `MGT_TÉ_büntetés` a Merevvértviselet merevvért-TÉ-büntetés csökkentése).
-  A pajzs TÉ büntetés NEM fortély-cél, hanem a pajzs_hatások 2D tábla (§13).
+  A pajzs TÉ büntetés NEM fortély-cél, hanem a pajzs használati követelményének hiánya (§13).
 - Manőver célok: `manőver:{id}` → fortély bónuszok manőverekhez
 
 
@@ -2266,9 +2260,8 @@ Egyfegyveres:
 
 Fegyver + pajzs:
   Implementálva (§13): pajzsVÉ bónusz + TÉ büntetés (Pajzshasználat fok-függő).
-  VÉ és TÉ büntetés EGYETLEN pajzs_hatások[méret][fok] lookupból (konstansok.yaml, §13) - NEM külön
-  konstans + fortély-mérséklés. A Pajzshasználat fok a táblán belül csökkenti a TÉ büntetést és
-  3. fokon emeli a VÉ-t (szabálykönyv: pajzshasznalat.md mátrix).
+  Mindkettő a pajzsVédelem-ből: a TÉ büntetés és a képzetlen VÉ-felezés a pajzs használati követelményének hiánya,
+  a 3. fok VÉ +2-je a fortély módosítója (szabálykönyv: pajzshasznalat.md mátrix).
   A pajzsVÉ és TÉ büntetés CSAK a lila összesítő sorban jelenik meg (normál sorokból kiszűrve).
 
 Fegyver + hárítófegyver (IMPLEMENTÁLVA):

@@ -34,6 +34,8 @@ Kis Pajzs
   Felszerelés pont: 0
   Extrák:
     Belharcos fegyver
+  Használat:
+    Pajzshasználat fortély
   Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
@@ -53,6 +55,8 @@ Közepes Pajzs
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
+  Használat:
+    Pajzshasználat fortély
   Súly: átlagos;  Min Erő: 1
   Megjegyzés: -
 ```
@@ -72,6 +76,8 @@ Nagy Pajzs
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
+  Használat:
+    Pajzshasználat fortély
   Súly: nehéz;  Min Erő: 2
   Megjegyzés: Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik
     kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.

@@ -936,7 +936,7 @@ HM vásárlás, fegyver és páncél konfiguráció. Szerkesztő módban teljes 
 - Kompakt kártya: méret (ceruza → méret választó), Pajzshasználat fok pöttyök, VÉ (és "fegyverként:" TÉ / SP / Sebesség).
 - Alatta halvány sor, két gomb (md/068_01_03, kézi): "Rongálás" (0-10 → `pajzs.vé_levonás`, tartós) és "Beakadt fegyver"
   (nincs / a Pajzsbénító extrák → `session.pajzs_bénítás`; a Blokkolt helyzetet is fel- / leveszi, "nincs" = kihúzva). A levonást
-  a `calcFogas` vonja le a Pajzs-VÉ-ből (engine_spec §13.3).
+  a `pajzsVédelem` vonja le a Pajzs-VÉ-ből (engine_spec §13.3); a kártya VÉ-je fegyver mellett ugyanez az érték, mint a Harc fülön.
 - MK (másfélkezes) fegyverek: 1 kártya a Harcértékek fülön, 2 sor a Harc fülön (1K + 2K)
 - Mesterfegyver szinkron: MF fok módosítás → `syncMfFortelyok` frissíti a fortélyok tömböt
 
@@ -1278,7 +1278,7 @@ Deklaratív számítási szabályok dependency graph-ban:
 Minden adat `fetchJson`-nel:
 - `tables/konstansok.json` - központi konstansok
 - `tables/fegyverek_v2.json` - fegyver adatok (v2, `módok[]` szerkezet; a régi v1 kivezetve → `archive/data_fegyverek_v1/`)
-- `tables/tavfegyverek_v2.json` - távfegyver adatok (a pajzs-adatok a `fegyverek_v2.json` pajzs-entryjeiben + `konstansok.pajzs_hatások`; a régi `pajzsok.json` archiválva)
+- `tables/tavfegyverek_v2.json` - távfegyver adatok (a pajzs-adatok a `fegyverek_v2.json` pajzs-entryjeiben; a régi `pajzsok.json` archiválva)
 - `tables/kepzettseg_kp.json` - KP költség tábla szintenként
 - `tables/harcmodor_kepzettsegek_bonuszok.json` - harcmodor bónuszok szintenként
 - `tables/kepzettsegek.json` - 81 képzettség definíció (+ helyzetfüggő_módosítók táblák)

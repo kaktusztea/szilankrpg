@@ -501,15 +501,21 @@ class MdFegyverBlokk(unittest.TestCase):
         garott = next(w for w in self.export.build() if w['név'] == 'Garott')
         self.assertIn('\n  Használat:\n    Orvtámadás, utána a kialakult Belharci helyzet\n    A célpont ', self.sync.blokk(garott))
         import fegyverek_validator as v
-        sema, forras = v._load('fegyverek.schema.yaml')['használat_követelmény'], v._forras_ertekek()
-        def hibak(**k):
+        sema, forras = v._load('fegyverek.schema.yaml'), v._forras_ertekek()
+        def hibak(kategória='pajzs', **k):
             h = []
-            v._hasznalat('x', {'használat_követelmény': [{'leírás': 'l', 'hiány': 'tiltás', **k}]}, sema, forras, h)
+            v._hasznalat('x', {'kategória': kategória, 'használat_követelmény': [{'leírás': 'l', 'hiány': 'tiltás', **k}]}, sema, forras, h)
             return len(h)
         self.assertEqual(hibak(típus='harci_helyzet', érték=['orvtámadás']), 0)
         self.assertEqual(hibak(típus='fortély', név='mesterfegyver', érték=1), 0)
         self.assertEqual([hibak(típus='harci_helyzet', érték=['nincs_ilyen']), hibak(típus='harci_helyzet'), hibak(típus='fortély', név='mesterfegyver'),
                           hibak(típus='ismeretlen'), hibak(típus='egyéb', hiány='más')], [1] * 5)
+        # grades: effect list, only shields read it
+        fele, rossz = [{'cél': 'VÉ', 'mód': 'szorzó', 'érték': 0.5}], [{'cél': 'VÉ', 'mód': 'szorzó', 'érték': 5}]
+        self.assertEqual([hibak(típus='egyéb', hiány=fele), hibak(típus='egyéb', hiány=rossz), hibak(típus='egyéb', hiány=[]),
+                          hibak(típus='egyéb', hiány=fele, kategória='romboló')], [0, 1, 1, 1])
+        nagy = next(w for w in self.export.build() if w['név'] == 'Nagy Pajzs')
+        self.assertIn('\n  Használat:\n    Pajzshasználat fortély\n  Súly:', self.sync.blokk(nagy))   # 3 grades, one line
 
     def test_felszereles_pont_es_akadaly(self):
         pont = lambda *f, **m: self.export.felszereles_pont(self._fegyver(*f, **m))
