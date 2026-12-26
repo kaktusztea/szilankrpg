@@ -188,7 +188,7 @@ extrak:
     állapot: passzív
     előjel: pozitív
     táp: +1
-    leírás: "Hajlékony (nem merev) fegyver, a Fegyvertörés manőver nem fog rajta."
+    leírás: "A fegyver nem törhető el és nem vágható el, a Fegyvertörés manőver nem fog rajta."
     hatás:
       - {cél: manőver_ellenpróba, mód: letilt, feltétel: "manőver:fegyvertörés"}
 

@@ -117,7 +117,7 @@ export function calcFogas(k: Karakter, session: Session, data: GameData, _fortel
   }
 
   let fogásResult: { név: string; VÉ_bónusz: number; TÉ_büntetés: number } | null = null;
-  if (session.fegyverfogás === 'fegyver_pajzs' && pajzsVÉ > 0) {
+  if (pajzsVÉ > 0 || pajzsTÉBüntetés < 0) {  // the TÉ penalty stays even if the shield VÉ is 0
     const jobbFp = jobbFegyver(k, session);
     fogásResult = { név: (jobbFp?.név || jobbFp?.alap || 'Fegyver') + ' + Pajzs', VÉ_bónusz: pajzsVÉ, TÉ_büntetés: pajzsTÉBüntetés };
   } else if (session.fegyverfogás === 'fegyver_hárító' && hárítóVÉ > 0) {

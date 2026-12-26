@@ -138,6 +138,7 @@ manőverek:
     - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
     - { erősség: "erős", típus: "egyéb", leírás: "A használt fegyver Harcmodor-követelménye teljesül" }
     - { erősség: "erős", típus: "egyéb", leírás: "Nem karom/szarv ellen (ott Csonkolás)" }
+    - { erősség: "erős", típus: "egyéb", leírás: "Hajlékony fegyver (pl. Ostor) ellen: vágó aktor használata" }
   helyzetfüggő_módosítók:
     - kategória: "Saját fegyver alkalmassága"
       mód: "single"

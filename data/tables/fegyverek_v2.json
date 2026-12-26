@@ -3983,12 +3983,12 @@
         "név": "SFÉ dupla ellene"
       },
       {
-        "id": "pajzs_megkerulese",
-        "név": "Pajzs megkerülése"
-      },
-      {
         "id": "fegyvertores_immunis",
         "név": "Fegyvertörés-immunis"
+      },
+      {
+        "id": "pajzs_megkerulese",
+        "név": "Pajzs megkerülése"
       }
     ],
     "módok": [
@@ -4040,10 +4040,6 @@
       {
         "id": "pajzs_megkerulese",
         "név": "Pajzs megkerülése"
-      },
-      {
-        "id": "fegyvertores_immunis",
-        "név": "Fegyvertörés-immunis"
       },
       {
         "id": "manover_tavoltartas_alkalmas",
@@ -4101,16 +4097,16 @@
         "név": "SFÉ dupla ellene"
       },
       {
+        "id": "fegyvertores_immunis",
+        "név": "Fegyvertörés-immunis"
+      },
+      {
         "id": "beszorithato_nagyon",
         "név": "Beszorítható (nagyon)"
       },
       {
         "id": "pajzs_megkerulese",
         "név": "Pajzs megkerülése"
-      },
-      {
-        "id": "fegyvertores_immunis",
-        "név": "Fegyvertörés-immunis"
       },
       {
         "id": "manover_tavoltartas_alkalmas",

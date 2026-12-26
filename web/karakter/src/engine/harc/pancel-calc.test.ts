@@ -68,7 +68,7 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
     expect(véTé(kar('közepes', 1, 2))[0]).toBe(8);
     expect(véTé(kar('közepes', 1, 2), beakadt)[0]).toBe(5);
     expect(véTé(kar('közepes', 0, 2))[0]).toBe(4);
-    expect(véTé(kar('közepes', 1, 20))[0]).toBe(0);
+    expect(véTé(kar('közepes', 1, 20))).toEqual([0, -3]);  // a TÉ levonás 0 VÉ-nél is marad
   });
 
   it('pajzsBénítás: levonás és helyzet név az adatból', () => {

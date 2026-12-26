@@ -744,7 +744,7 @@ Extrái (részletek a [Fegyver Extrák](068_01_03_fegyver_extrak.md) fejezetben)
 
 ---
 
-## Kardívó hárítófegyverek
+## Kardvívó hárítófegyverek
 
 A gyengébb kezedben forgatod a [Hárítófegyver használat](fortelyok.harci/haritofegyver_hasznalat.md) szabályai szerint. Nem támadhatsz velük.
 

@@ -20,8 +20,8 @@ Korbács
   Extrák:
     Fegyvertörésre alkalmatlan
     SFÉ dupla ellene
-    Pajzs megkerülése
     Fegyvertörés-immunis
+    Pajzs megkerülése
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
@@ -45,7 +45,6 @@ Ostor
     SFÉ dupla ellene
     Beszorítható (nagyon)
     Pajzs megkerülése
-    Fegyvertörés-immunis
     Manőver Távoltartás alkalmas
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -70,9 +69,9 @@ Ostorkard
     Fegyvertörésre alkalmatlan
     Páncéltalant jobban sebez
     SFÉ dupla ellene
+    Fegyvertörés-immunis
     Beszorítható (nagyon)
     Pajzs megkerülése
-    Fegyvertörés-immunis
     Manőver Távoltartás alkalmas
   Súly: átlagos;  Min Erő: -
   Megjegyzés: Urumi néven is ismert.

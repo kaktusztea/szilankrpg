@@ -550,7 +550,6 @@ súly nehéz vagy súlyos, és    Pajzsrongáló
 
 láncos                        Láncos: pajzs VÉ felezés
 hajlékony                     Pajzs megkerülése
-                              Fegyvertörés-immunis
 fanyelű nyél                  Manőver Fegyvertörés ellene
                                 könnyebb (fanyél)
 ```

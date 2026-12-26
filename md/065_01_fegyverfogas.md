@@ -43,7 +43,7 @@ Jobbik kezedben a fő fegyvered, a gyengébbikben egy hárítófegyver. Ez utób
 Bővebben lásd: [Hárítófegyver használat](fortelyok.harci/haritofegyver_hasznalat.md).
 
 → [Közelharci hárítófegyverek](068_02_kozelharci_fegyverek.md#közelharci-hárítófegyverek)\
-→ [Kardvívó hárítófegyverek](068_03_kardvivo_fegyverek.md#kardívó-hárítófegyverek)
+→ [Kardvívó hárítófegyverek](068_03_kardvivo_fegyverek.md#kardvívó-hárítófegyverek)
 
 ---
 

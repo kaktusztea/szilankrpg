@@ -45,7 +45,7 @@ Táp:     +1
 Hatás: Fegyvertörés manőver nem hat ellene
 ```
 
-Hajlékony (nem merev) fegyver.
+A fegyver nem törhető el és nem vágható el.
 
 ### Fegyvertörésre alkalmas
 

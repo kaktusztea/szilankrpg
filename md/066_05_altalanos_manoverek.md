@@ -127,6 +127,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
 - 🟥 Erős követelmény: karmok/szarvak ellen nem használható (ott **Csonkolás** szükséges).
+- 🟥 Erős követelmény: hajlékony fegyver (pl. Ostor) ellen vágó aktor használata: a fegyvert nem eltöröd, hanem elvágod.
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
     - `+2`: [Fegyvertörésre alkalmas](068_01_03_fegyver_extrak.md#fegyvertörésre-alkalmas) fegyver-extra ÉS [Manőverfókusz: Fegyvertörés](fortelyok.harci/manoverfokusz_fegyvertores.md) fortély felvéve

@@ -600,7 +600,8 @@ formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogas és a Harcértékek
   TÉ_büntetés_pajzs = Σ hiány.TÉ
 
 output: VÉ_pajzs (fogásResult lila sorban), TÉ_büntetés_pajzs (fogásResult lila sorban)
-note: Pajzs csak fegyver_pajzs fegyverfogásban használható (nem kétkezes, nem hárító).
+note: A TÉ_büntetés_pajzs 0-ra csökkent VÉ_pajzs mellett is jár.
+      Pajzs csak fegyver_pajzs fegyverfogásban használható (nem kétkezes, nem hárító).
       Eredmény (rongálás / bénítás nélkül):
         kis:     fok0 {VÉ 1, TÉ -3}  fok1 {3, 0}   fok2 {3, 0}   fok3 {VÉ 5, TÉ 0}
         közepes: fok0 {VÉ 5, TÉ -6}  fok1 {10, -3} fok2 {10, 0}  fok3 {VÉ 12, TÉ 0}

@@ -139,7 +139,7 @@ szálfegyver_nyélanyag:
 # A fegyverlista az extrákat innen örökíti (mint a fegyverhossz → beszorithato, szálfegyver_nyélanyag → fanyelű).
 hajlékony:
   0: {VÉ: 0,  sebesség: 0}
-  1: {VÉ: -2, sebesség: 1, extrak: [pajzs_megkerulese, fegyvertores_immunis]}
+  1: {VÉ: -2, sebesség: 1, extrak: [pajzs_megkerulese]}
 
 # sebzésmód rangja (aktor-sorrend: 1. = elsődleges, a többi = másodlagos) → Sebzésdobás Előny/Hátrány szint.
 # Kanonikus effekt-alak: cél=sebzésdobás (esemenyek), mód=hátrány (→ előny_hátrány, clamp [-2,+2]).
