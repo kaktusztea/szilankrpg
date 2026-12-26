@@ -65,7 +65,7 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
   const gyorsaság = k.tulajdonságok.gyorsaság ?? 0;
   const sebesség = tfDef?.Sebesség ?? -1;
   const újratöltésEnyhítés = calcÚjratöltésEnyhítés(session, k);
-  const támadásLabel = bontás.isMágikus ? '-' : calcTámadásLabel({ harcmodorSzint: bontás.harcmodorSzint, gyorsaság, sebesség, újratöltésEnyhítés, alapTámadás: konstansok.nyílpuska_alap_támadás });
+  const támadásLabel = bontás.isMágikus ? '-' : calcTámadásLabel({ harcmodorSzint: bontás.harcmodorSzint, gyorsaság, sebesség, újratöltésEnyhítés, alapTámadás: konstansok.nyílpuska_alap_támadás, tár: tfDef?.tár });
 
   // --- Távolság & VÉ ---
   const [távolság, setTávolság] = useState(10);

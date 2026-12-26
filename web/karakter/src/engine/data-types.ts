@@ -565,6 +565,7 @@ export interface TavfegyverAlap {
   Osztó: number;
   SP: number;                 // -99 sentinel = nincs / spec sebzés
   Sebesség: number;           // -1 = nincs sebesség (nyílpuskák)
+  tár?: number;               // táras nyílpuska: ennyi lövés (körönként 1) után 1 kör újratöltés
   sebzésjelleg: 'S' | 'V' | 'Z' | 'spec';
   Átütés: number;
   forgatás: string;

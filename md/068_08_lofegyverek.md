@@ -40,7 +40,7 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 | Nyílpuska          | `5` |  `5`  |     `+6`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `8`   |  `50m`  |                                                              |
 | Nehéz nyílpuska    | `5` |  `5`  |    `+14`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `15`  |  `80m`  |                                                              |
 | Shad0ni páncéltörő | `0` |  `6`  |    `+20`     |   `-1`   |     `Z`      | kétkezes       |    `0`    |  `20`  | `120m`  | Újratöltés: 1 emberrel: `3` kör, 2 emberrel: `1` kör         |
-| Kharei nyílpuska   | `4` |  `4`  |     `+3`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `0`   |  `50m`  | Míg ki nem fogy a tár. Újratöltés: `1` kör                   |
+| Kharei nyílpuska   | `4` |  `4`  |     `+3`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `0`   |  `50m`  | `5` lövéses tár: körönként `1` lövés. Újratöltés: `1` kör    |
 | Aquir nyílpuska    | `6` |  `5`  | `halál / +6` |   `-1`   |     `S`      | egykezes       |    `0`    |  `20`  |  `50m`  | Halálos hatása és Átütés értéke csak aquir kézben érvényesül |
 
 <!-- tag: md_table_tavfegyver_end -->

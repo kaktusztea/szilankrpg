@@ -120,7 +120,7 @@ export function körEleje(v: Világ, data: GameData) {
   const regeneráció: Record<string, number> = {};
   const épRegeneráció: Record<string, number> = {};
   const fpRegeneráció: Record<string, number> = {};
-  let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}),
+  let új: Világ = { ...v, harc: { ...ÜRES_HARC, előzőKörVeszteség: előző, ...(v.harc?.újratöltés ? { újratöltés: v.harc.újratöltés } : {}), ...(v.harc?.tárLövés ? { tárLövés: v.harc.tárLövés } : {}),
     ...(v.harc?.támadók ? { előzőTámadók: v.harc.támadók } : {}), ...(v.harc?.küzdelemTaktikák ? { küzdelemTaktikák: v.harc.küzdelemTaktikák } : {}),
     ...(v.harc?.küzdelemFüggő ? { küzdelemFüggő: v.harc.küzdelemFüggő } : {}), ...(v.harc?.közelharcban ? { közelharcban: v.harc.közelharcban } : {}) } };
   for (const h of v.harcosok) {

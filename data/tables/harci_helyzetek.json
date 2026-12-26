@@ -111,7 +111,7 @@
         "text": "Valami fizikailag visszafog: tudsz mozogni és harcolni, de lassabban."
       },
       {
-        "text": "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás."
+        "text": "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, lasszó, mágikus lassítás."
       }
     ],
     "hatások": [
@@ -143,7 +143,7 @@
         "text": "Valami fizikailag erősen visszafog: tudsz mozogni és harcolni, de jelentősen lassabban."
       },
       {
-        "text": "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás."
+        "text": "Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, dobóháló, mágikus lassítás."
       }
     ],
     "hatások": [
@@ -309,7 +309,7 @@
     "infó": "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik.",
     "megjegyzések": [
       {
-        "text": "Okozza: Földrevitel, Lábkirántás szálfegyverrel, Pajzzsal felöklelés, Átdobás, Gáncsolás, Lóhátról lerántás manőver."
+        "text": "Okozza: Földrevitel, Lábkirántás szálfegyverrel, Pajzzsal felöklelés, Átdobás, Gáncsolás, Lóhátról lerántás manőver; bola."
       },
       {
         "text": "Megszűnteti: Felállás földről manőver."

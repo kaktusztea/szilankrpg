@@ -1003,6 +1003,7 @@ támadások_száma = 1 + FLOOR(harckeret / fegyver_sebesség)
 
 Sebesség ≤ 0 (nyílpuskák: -1): támadások_száma = a fegyver alap címkéje (pl. "1/2 kör")
   "Nyílpuska újratöltés" helyzet aktív + "Nyílpuska újratöltés fejlesztése" fortély ≥1.fok: 1x
+  Táras nyílpuska (`tár` mező, Kharei: 5): 1x; a tár kiürülése után 1 kör újratöltés (a sim számolja, a webapp nem)
 harckeret ≤ 0: 1x
 impl: engine/tavharc/tavharc-calc.ts → calcTámadásLabel, calcÚjratöltésEnyhítés
 ```

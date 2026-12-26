@@ -189,20 +189,20 @@ export function calcCÉBontás(k: Karakter, data: GameData, session: Session, de
 
 /**
  * Ranged attacks per round (md/078 Harckeret, md/075): 1 + ⌊(távolsági harcmodor szint + Gyorsaság) / Sebesség⌋, at least 1.
- * No Sebesség (nyílpuska): 1 every 2nd round (`újratöltés`), or every round with the Nyílpuska újratöltés fejlesztése fortély.
+ * No Sebesség (nyílpuska): 1 every 2nd round (`újratöltés`), or every round with a magazine (`tár`) or with the Nyílpuska újratöltés fejlesztése fortély.
  */
 export function távTámadásokSzáma(params: {
-  harcmodorSzint: number; gyorsaság: number; sebesség: number; újratöltésEnyhítés: number;
+  harcmodorSzint: number; gyorsaság: number; sebesség: number; újratöltésEnyhítés: number; tár?: number;
 }): { szám: number; újratöltés: boolean } {
-  const { harcmodorSzint, gyorsaság, sebesség, újratöltésEnyhítés } = params;
-  if (sebesség <= 0) return { szám: 1, újratöltés: újratöltésEnyhítés < 1 };
+  const { harcmodorSzint, gyorsaság, sebesség, újratöltésEnyhítés, tár } = params;
+  if (sebesség <= 0) return { szám: 1, újratöltés: !tár && újratöltésEnyhítés < 1 };
   const harckeret = harcmodorSzint + gyorsaság;
   return { szám: harckeret <= 0 ? 1 : 1 + Math.floor(harckeret / sebesség), újratöltés: false };
 }
 
 export function calcTámadásLabel(params: {
   harcmodorSzint: number; gyorsaság: number; sebesség: number;
-  újratöltésEnyhítés: number; alapTámadás: string;
+  újratöltésEnyhítés: number; alapTámadás: string; tár?: number;
 }): string {
   const t = távTámadásokSzáma(params);
   return t.újratöltés ? params.alapTámadás : `${t.szám}x`;

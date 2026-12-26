@@ -83,6 +83,10 @@ describe('calcTámadásLabel', () => {
     expect(calcTámadásLabel({ ...base, sebesség: 0, újratöltésEnyhítés: 0 })).toBe('1/2x');
   });
 
+  it('sebesség <= 0 with a magazine (Kharei) → 1x', () => {
+    expect(calcTámadásLabel({ ...base, sebesség: -1, tár: 5 })).toBe('1x');
+  });
+
   it('sebesség <= 0 with reload help (>=1) → 1x', () => {
     expect(calcTámadásLabel({ ...base, sebesség: 0, újratöltésEnyhítés: 1 })).toBe('1x');
   });

@@ -34,8 +34,10 @@
     "hatótáv_bázis": 20,
     "hatótáv_erő_szorzó": 0,
     "idea_default": 0,
-    "extrák": [],
-    "megjegyzés": ""
+    "extrák": [
+      "tavharc_labra_tekeredik"
+    ],
+    "megjegyzés": "Találatkor a célpont Földön fekve helyzetbe kerül"
   },
   {
     "név": "Dárda",
@@ -93,9 +95,10 @@
     "hatótáv_erő_szorzó": 1,
     "idea_default": 0,
     "extrák": [
-      "pajzsbénító_kisebb"
+      "pajzsbénító_kisebb",
+      "tavharc_behalozas"
     ],
-    "megjegyzés": "Pajzsra dobva megakad és bénítja azt (Pajzsbénító extra)"
+    "megjegyzés": "Találatkor a célpont Blokkolt - erősen helyzetbe kerül. Pajzsra dobva megakad és bénítja azt (Pajzsbénító extra)"
   },
   {
     "név": "Elf íj",
@@ -257,6 +260,7 @@
     "Osztó": 4,
     "SP": 3,
     "Sebesség": -1,
+    "tár": 5,
     "sebzésjelleg": "S",
     "Átütés": 0,
     "forgatás": "kétkezes",
@@ -267,7 +271,7 @@
     "extrák": [
       "tavharc_ujratoltes_kharei"
     ],
-    "megjegyzés": "Míg ki nem fogy a tár. Újratöltés: 1 kör"
+    "megjegyzés": "5 lövéses tár: körönként 1 lövés. Újratöltés: 1 kör"
   },
   {
     "név": "Kő",
@@ -302,8 +306,10 @@
     "hatótáv_bázis": 10,
     "hatótáv_erő_szorzó": 0,
     "idea_default": 0,
-    "extrák": [],
-    "megjegyzés": "Sebesülés az esés következtében lehet."
+    "extrák": [
+      "tavharc_hurok"
+    ],
+    "megjegyzés": "Találatkor a célpont Blokkolt - közepesen helyzetbe kerül. Sebesülés az esés következtében lehet."
   },
   {
     "név": "Nehéz nyílpuska",

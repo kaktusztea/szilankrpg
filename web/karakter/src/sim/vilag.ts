@@ -47,6 +47,8 @@ export interface HarcÁllapot {
   csere: Record<string, string>;
   /** Round of the last reloading shot (nyílpuska, md/075): the next round is spent reloading. Kept across rounds. */
   újratöltés?: Record<string, number>;
+  /** Shots since the last reload of a magazine nyílpuska (`tár`). Kept across rounds. */
+  tárLövés?: Record<string, number>;
   /** Melee attackers per target in this / the previous round (automatic Közrefogás, sim/harc.ts `közrefogott`). */
   támadók?: Record<string, string[]>;
   előzőTámadók?: Record<string, string[]>;

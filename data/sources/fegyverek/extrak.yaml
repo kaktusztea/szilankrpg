@@ -586,6 +586,42 @@ extrak:
     hatás:
       - {cél: CÉ, mód: szöveges}
 
+  - id: tavharc_labra_tekeredik
+    név: "Távharc Lábra tekeredik"
+    csoport: harci_helyzet
+    állapot: aktív
+    előjel: pozitív
+    táp: +4
+    leírás: "Találatkor a célpont lábára tekeredik és elejti: Földön fekve harci helyzetbe kerül."
+    feltétel:
+      - {típus: narratív, név: "Célzó dobás találat"}
+    hatás:
+      - {cél: "ellenfél_harci_helyzet:földön_fekve", mód: szöveges}
+
+  - id: tavharc_behalozas
+    név: "Távharc Behálózás"
+    csoport: harci_helyzet
+    állapot: aktív
+    előjel: pozitív
+    táp: +4
+    leírás: "Találatkor a célpontra borul: Blokkolt - erősen harci helyzet, amíg egy Akcióval ki nem szabadítja magát."
+    feltétel:
+      - {típus: narratív, név: "Célzó dobás találat"}
+    hatás:
+      - {cél: "ellenfél_harci_helyzet:blokkolt_2_erősen", mód: szöveges}
+
+  - id: tavharc_hurok
+    név: "Távharc Hurok"
+    csoport: harci_helyzet
+    állapot: aktív
+    előjel: pozitív
+    táp: +2
+    leírás: "Találatkor a célpontra szorul: Blokkolt - közepesen harci helyzet, amíg egy Akcióval ki nem szabadítja magát."
+    feltétel:
+      - {típus: narratív, név: "Célzó dobás találat"}
+    hatás:
+      - {cél: "ellenfél_harci_helyzet:blokkolt_1_közepesen", mód: szöveges}
+
   - id: tavharc_ertekek_csak_keszito_kezeben
     név: "Távharc Értékek csak készítő kezében"
     csoport: tulajdonság
@@ -602,7 +638,7 @@ extrak:
     állapot: aktív
     előjel: pozitív
     táp: +4
-    leírás: "Míg ki nem fogy a tár, sebesség-büntetés nélkül lő; utána újratöltés 1 kör (KM)."
+    leírás: "5 lövéses tár: körönként 1 lövés, az 5. lövés után 1 kör újratöltés."
     hatás:
       - {cél: sebesség, mód: szöveges}
 

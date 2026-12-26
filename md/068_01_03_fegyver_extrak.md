@@ -342,6 +342,22 @@ Hatás:    találatkor azonnali halál;
 
 A fegyver teljes ereje csak aquir kézben bontakozik ki. Példa: Aquir nyílpuska.
 
+### Távharc Behálózás
+
+```
+id: tavharc_behalozas
+Táp:     +4
+Állapot: aktív
+Feltétel: Célzó dobás találat
+Hatás:    Harci helyzet: Blokkolt - erősen
+             (amíg a célpont egy Akcióval
+             ki nem szabadítja magát)
+```
+
+A célpontra borul, és erősen akadályozza a mozgásban. Példa: Dobóháló.
+
+Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
 ### Távharc Értékek csak készítő kezében
 
 ```
@@ -355,6 +371,22 @@ Hatás: az értékek csak ekkor érvényesek;
 
 Az egyedi (elf) íj teljes értéke csak a készítőjének jár. Példa: Elf íj.
 
+### Távharc Hurok
+
+```
+id: tavharc_hurok
+Táp:     +2
+Állapot: aktív
+Feltétel: Célzó dobás találat
+Hatás:    Harci helyzet: Blokkolt - közepesen
+             (amíg a célpont egy Akcióval
+             ki nem szabadítja magát)
+```
+
+A célpontra szorul, és akadályozza a mozgásban. Példa: Lasszó.
+
+Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+
 ### Távharc Közeli lövés automatikus bónusz
 
 ```
@@ -367,14 +399,28 @@ Hatás:    automatikus Közeli lövés fortély CÉ:+10
 
 Közeli célra a fegyver automatikusan megkapja a Közeli lövés fortély bónuszát. Példa: Hajítótőr.
 
+### Távharc Lábra tekeredik
+
+```
+id: tavharc_labra_tekeredik
+Táp:     +4
+Állapot: aktív
+Feltétel: Célzó dobás találat
+Hatás:    Harci helyzet: Földön fekve
+```
+
+A célpont lábára tekeredik és elejti. Példa: Bola.
+
+Harci helyzet: [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve)
+
 ### Távharc Újratöltés (Kharei)
 
 ```
 id: tavharc_ujratoltes_kharei
 Táp:     +4
 Állapot: Aktív
-Hatás: míg a tár ki nem fogy, sebesség-büntetés
-       nélkül lő; utána újratöltés 1 kör (KM)
+Hatás: 5 lövéses tár, körönként 1 lövés;
+       az 5. lövés után újratöltés: 1 kör
 ```
 
 Tölténytáras nyílpuska. Példa: Kharei nyílpuska.

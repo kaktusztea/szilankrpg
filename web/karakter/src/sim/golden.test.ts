@@ -291,6 +291,16 @@ describe('sim távharc kör: lövések száma (md/078), nyílpuska újratöltés
     const k2 = fut(k1, [{ lépés: 'kör_vége' }, { lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }]);
     expect(k2.harc!.sor.length).toBe(1);
   });
+  it('táras nyílpuska (Kharei): 5 kör lövés, a 6. kör újratöltés, a 7.-ben újra lő', () => {
+    let v = fut(világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ id: 'rövid_íj_1', alap: 'Kharei nyílpuska', idea: 0 }] }]);
+    const lövések = [1, 2, 3, 4, 5, 6, 7].map(() => {
+      v = fut(v, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['a'], távharc: ['a'] }]);
+      const n = v.harc!.sor.length;
+      v = fut(v, [...(n ? [lő] : []), { lépés: 'kör_vége' }]);
+      return n;
+    });
+    expect(lövések).toEqual([1, 1, 1, 1, 1, 0, 1]);
+  });
 });
 
 describe('sim páros hajítás (md/073), területlövés (md/077)', () => {

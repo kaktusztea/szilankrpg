@@ -116,8 +116,10 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   const bénítóExtra = l.pajzsba ? def.extrák?.find(id => pajzsBénítás(data, id)) : undefined;
   if (l.pajzsba && !bénítóExtra) throw new SimHiba(`pajzsba: ${def.név} nem Pajzsbénító (md/068_01_03)`);
   if (l.pajzsba && !pajzsotHasznál(c)) throw new SimHiba(`pajzsba: ${l.cél} nem használ pajzsot`);
-  // Nyílpuska without the reload fortély: the next round is the reload (md/075).
-  if (távTámadások(k, data).újratöltés) világ = { ...világ, harc: { ...(világ.harc ?? ÜRES()), újratöltés: { ...világ.harc?.újratöltés, [l.ki]: v.kör } } };
+  // Nyílpuska without the reload fortély, or the last bolt of a magazine: the next round is the reload (md/075).
+  const lőtt = def.tár ? (v.harc?.tárLövés?.[l.ki] ?? 0) + 1 : 0;
+  if (def.tár) világ = { ...világ, harc: { ...(világ.harc ?? ÜRES()), tárLövés: { ...világ.harc?.tárLövés, [l.ki]: lőtt % def.tár } } };
+  if (def.tár ? lőtt === def.tár : távTámadások(k, data).újratöltés) világ = { ...világ, harc: { ...(világ.harc ?? ÜRES()), újratöltés: { ...világ.harc?.újratöltés, [l.ki]: v.kör } } };
 
   // Multipliers: defaults, then the step's choices.
   const sz = data.tavharcSzorzok;
@@ -213,7 +215,7 @@ export function távTámadások(k: Karakter, data: GameData): { szám: number; �
   if (bontás.isMágikus) return { szám: 1, újratöltés: false };
   return távTámadásokSzáma({
     harcmodorSzint: bontás.harcmodorSzint, gyorsaság: k.tulajdonságok.gyorsaság ?? 0, sebesség: def.Sebesség ?? -1,
-    újratöltésEnyhítés: calcÚjratöltésEnyhítés(k.session, k),
+    újratöltésEnyhítés: calcÚjratöltésEnyhítés(k.session, k), tár: def.tár,
   });
 }
 
