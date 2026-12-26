@@ -265,7 +265,7 @@ note: Fegyver = EGY rekord a fegyverek_v2.json-ban, `módok[]` listával (aktoro
       Ha a másik kézben tényleg van valami (pajzs, hárító, 2. fegyver a fogás szerint), a másfélkezes fegyvernek CSAK
       az "1 kézzel" módjai élnek (fegyver-helpers.ts → fogásSzerint; kétkezes harc: calcKétkezesHarc → egykézzelForgatva).
       Kéz (1) státusznál (`csak_egyfegyveres_fogás`) ugyanígy, és a kétkezes fegyver is egy kézzel számol: a generátor külön
-      `egykezes_módok` listája (TÉ-4/VÉ-4, Átütés 0, Erőlimit 0; md/068_01_07). A Garott kézzel írt, nincs egykezes értéke.
+      `egykezes_módok` listája (TÉ-4/VÉ-4, Átütés 0, Erőlimit 0; md/068_01_07). A Garott kézzel írt, nincs egykezes értéke: két ép kéz a használati követelménye.
       A per-fegyver kalkuláció minden módra külön fut (fegyver-calc.ts → calcFegyverResults).
 
       Fegyver kategória → harcmodor képzettség mapping:
@@ -1546,13 +1546,13 @@ FOR EACH fegyver (sor / kéz):
 Fegyver-szintű lista (`fegyverek.yaml` / `fegyverek_fixed.json` → `fegyverek_v2.json`; szabály: md/068_01_01 Használat). Egy elem a manőver-követelmény alakja (§47.2) `erősség` nélkül, plusz a hiány következménye; mindnek teljesülnie kell:
 
 ```
-{ típus: harci_helyzet | fortély | képzettség | tulajdonság | egyéb, név?, érték?, leírás,
+{ típus: harci_helyzet | státusz | fortély | képzettség | tulajdonság | egyéb, név?, érték?, nincs?, leírás,
   hiány: tiltás | [{cél: TÉ|VÉ, mód: flat|szorzó, érték} | {cél: té_dobás, mód: hátrány, érték}] }
 ```
 
 - Kiértékelés: `használatHiány` (`manover-dobas-calc.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez).
 - `calcHarcComputed` a hiányzó sorok leírását a `FegyverResult.használatHiány`-ba írja. Csak figyelmeztet, dobni enged; a szimulátor nem ellenőrzi.
-- `hiány: tiltás`: Garott (Orvtámadás vagy Belharci helyzet; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc). Csak ez jelöli a fegyversort.
+- `hiány: tiltás`: Garott (Orvtámadás vagy Belharci helyzet; két ép kéz = nincs Kéz státusz; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc). Csak ez jelöli a fegyversort.
 - `hiány: [hatás...]` = gyengébb használat, a hiányzó sorok összeadódnak (fokozatok):
   - `TÉ` / `VÉ`: csak pajzsnál (validátor), a `pajzsVédelem` olvassa (§13);
   - `té_dobás` Hátrány: bármely fegyvernél, a `collectDobásInfo` olvassa (§8 c). Ma ez a Min Erő (`tulajdonság`), amit a json_export állít elő; az adatlapon külön `Min Erő` mező, nem `Használat` sor.

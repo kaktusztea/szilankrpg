@@ -79,7 +79,9 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
 
   it('használatHiány: Garott csak Orvtámadásból / Belharcban, Kopja csak hátasról; a KM-döntésű (egyéb) sor nem jelez', () => {
     const hiány = (n: string, ...aktív_helyzetek: string[]) =>
-      használatHiány(def(n), {} as Karakter, data, { aktív_helyzetek } as unknown as Session).map(h => h.típus);
+      használatHiány(def(n), {} as Karakter, data, { aktív_helyzetek, aktív_státuszok: [] } as unknown as Session).map(h => h.típus);
+    const egyKéz = { aktív_helyzetek: ['Orvtámadás'], aktív_státuszok: ['kéz (1)'] } as unknown as Session;
+    expect(használatHiány(def('Garott'), {} as Karakter, data, egyKéz).map(h => h.leírás)).toEqual(['Két ép kéz']);
     expect(hiány('Garott')).toEqual(['harci_helyzet']);
     expect(hiány('Garott', 'Orvtámadás')).toEqual([]);
     expect(hiány('Garott', 'Belharci helyzet')).toEqual([]);

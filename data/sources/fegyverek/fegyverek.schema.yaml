@@ -32,8 +32,9 @@ rekord:
 # ── A `használat_követelmény:` lista elemei (a fegyverek_fixed.json rekordjaira is) ──
 # Same shape and evaluator as the manőver `követelmények` (schemas/manover.yaml); `hiány` = the consequence when not met.
 használat_követelmény:
-  típus:  {kötelező: true,  típus: str, enum: [harci_helyzet, fortély, képzettség, egyéb], megjegyzés: "egyéb = csak a KM tudja eldönteni. A tulajdonság (Min Erő) típust a json_export írja a súlyból / a fixed rekord erő_követelmény mezőjéből, ide nem kell"}
-  név:    {kötelező: false, típus: str, megjegyzés: "fortély / képzettség: id (kötelező)"}
+  típus:  {kötelező: true,  típus: str, enum: [harci_helyzet, státusz, fortély, képzettség, egyéb], megjegyzés: "egyéb = csak a KM tudja eldönteni. A tulajdonság (Min Erő) típust a json_export írja a súlyból / a fixed rekord erő_követelmény mezőjéből, ide nem kell"}
+  név:    {kötelező: false, típus: str, megjegyzés: "fortély / képzettség / státusz: id (kötelező)"}
+  nincs:  {kötelező: false, típus: bool, megjegyzés: "harci_helyzet / státusz: true = nem lehet aktív (pl. Garott: nincs Kéz státusz)"}
   érték:  {kötelező: false, megjegyzés: "harci_helyzet: helyzet-id lista (bármelyik elég); fortély: fok; képzettség: szint"}
   leírás: {kötelező: true,  típus: str, megjegyzés: "az adatlap Használat sora és a webapp fegyver infó popupja"}
   hiány:  {kötelező: true,  megjegyzés: "\"tiltás\" = a fegyverrel nem lehet támadni; VAGY hatás-lista (használat_hiány_hatás) = gyengébb használat. A hiányzó sorok hatása összeadódik, így több sor = több fokozat"}

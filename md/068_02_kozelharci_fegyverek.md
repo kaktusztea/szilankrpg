@@ -95,6 +95,7 @@ Garott
     Övön hordható
   Használat:
     Orvtámadás, utána a kialakult Belharci helyzet
+    Két ép kéz
     A célpont páncél lefedettsége 100% alatti
   Súly: könnyű;  Min Erő: -
   Megjegyzés: SP: az 1. kör sebzése. Szabály: Garottos támadás.

@@ -11,6 +11,7 @@ import { elsődlegesMód } from './fegyver-calc';
 import { calcSzitModÖsszeg } from '../proba/kepzettseg-proba-calc';
 import { buildAktívFeltételek } from '../feltetelek';
 import { helyzetDefId, lookupFegyver } from '../lookup';
+import { aktívStátuszIdk } from '../statusz';
 import { evalRule } from '../reactive';
 import type { DobásHatás } from './combat-roll-info';
 
@@ -317,6 +318,7 @@ export function szitModÁllapot(
  * Informatív ('egyéb') követelményt NEM lehet gépileg értékelni → null (a játékos dönt).
  * "harci_helyzet": a `kire` (alkalmazó: `session`, célpont: `célSession`) bármely `érték` helyzete aktív
  *   (`nincs`: egyik sem); a session hiányában null (a webapp nem ismeri az ellenfelet: KM dönt).
+ * "státusz": a `név` id-jű státusz aktív (`nincs`: nem aktív); a session hiányában null.
  * Fegyver-alapú gépi típusok (aktívFegyver megadva):
  *   - "fegyver_kategória": az aktív fegyver Kategóriája == érték → true, egyébként false;
  *   - "fegyver_sebzéstípus": az aktív fegyver jelleg-szavának kezdőbetűje == érték-betű (V/S/Z) → true
@@ -338,6 +340,10 @@ export function követelményTeljesül(
     if (!s) return null;
     const van = (köv.érték as string[]).some(id => s.aktív_helyzetek.includes(helyzetDefId(data, id)?.név ?? id));
     return köv.nincs ? !van : van;
+  }
+  if (köv.típus === 'státusz') {
+    if (!session) return null;
+    return aktívStátuszIdk(session.aktív_státuszok).has(köv.név ?? '') !== !!köv.nincs;
   }
   if (köv.típus === 'fegyver_kategória') {
     if (!aktívFegyver) return null;

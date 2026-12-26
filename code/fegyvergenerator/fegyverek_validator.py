@@ -44,6 +44,7 @@ def _forras_ertekek():
         "szálfegyver_nyélanyag": set(k["szálfegyver_nyélanyag"]),
         "extrak":    {m["id"] for m in _load("extrak.yaml")["extrak"]},
         "harci_helyzet": {h["id"] for h in _load("../harci_helyzetek.yaml")["harci_helyzetek"]},
+        "státusz":   {x["id"] for x in _load("../statuszok.yaml")["státuszok"]},
     }
 
 
@@ -118,6 +119,9 @@ def _hasznalat(cimke, rekord, schema, forras, hibak):
                 hibak.append(f"{c}.érték: harci helyzet id-k nem üres listája kell, kapott {ertek!r}")
             else:
                 hibak += [f"{c}.érték: ismeretlen harci helyzet {h!r}" for h in ertek if h not in forras["harci_helyzet"]]
+        elif k.get("típus") == "státusz":
+            if k.get("név") not in forras["státusz"]:
+                hibak.append(f"{c}.név: ismeretlen státusz {k.get('név')!r}")
         elif k.get("típus") in ("fortély", "képzettség") and not (k.get("név") and _TIPUS["int"](ertek)):
             hibak.append(f"{c}: {k['típus']} követelményhez `név` és egész `érték` kell")
 

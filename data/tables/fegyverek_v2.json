@@ -161,6 +161,13 @@
         "hiány": "tiltás"
       },
       {
+        "típus": "státusz",
+        "név": "kéz",
+        "nincs": true,
+        "leírás": "Két ép kéz",
+        "hiány": "tiltás"
+      },
+      {
         "típus": "egyéb",
         "leírás": "A célpont páncél lefedettsége 100% alatti",
         "hiány": "tiltás"
