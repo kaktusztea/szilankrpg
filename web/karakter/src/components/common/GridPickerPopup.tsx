@@ -1,5 +1,6 @@
-import { OverlayPortal } from '../../common/OverlayPortal';
+import { OverlayPortal } from './OverlayPortal';
 
+/** Számrács egy érték kiválasztására (képzettség szint, tulajdonság, TSz): választás = bezárás. */
 interface Props {
   label: string;
   values: number[];

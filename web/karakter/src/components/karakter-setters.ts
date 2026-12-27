@@ -3,6 +3,7 @@ import { képzettségSzint } from '../engine/azonosito';
 import type { GameData } from '../engine/data-loader';
 import { njkLimitBlocked } from '../hooks/njk-slots';
 import { MAX_NJK_DB } from '../ui-constants';
+import { nyelvFortély } from '../engine/lookup';
 
 /** Generikus undo-aware field setter gyár. */
 export function makeFieldSetter(
@@ -23,20 +24,18 @@ export function makeFieldSetter(
   };
 }
 
-/** Anyanyelv setter factory (Nyelvismeret kiérdemelt szinkronnal). */
+/** Anyanyelv setter factory: the native and the common language are free (kiérdemelt) Nyelvismeret entries. */
 export function makeAnyanyelvSetter(
   setKarakter: React.Dispatch<React.SetStateAction<Karakter | null>>,
-  közösNyelv: string,
+  data: GameData,
 ) {
+  const { közös_nyelv: közösNyelv } = data.konstansok;
+  const ingyenesNyelv = (elem: string): Fortely[] =>
+    data.fortelySummaries.filter(d => d.többszörös_típus === 'nyelv').map(d => ({ id: d.id, fok: 1, elem, kiérdemelt: true }));
   return (v: string) => setKarakter(prev => {
     if (!prev) return prev;
-    const filtered = prev.fortélyok.filter(f => !(f.id === 'nyelvismeret' && f.kiérdemelt));
-    const ingyenesek: Fortely[] = [
-      { id: 'nyelvismeret', fok: 1, elem: közösNyelv, kiérdemelt: true },
-    ];
-    if (v && v !== közösNyelv) {
-      ingyenesek.push({ id: 'nyelvismeret', fok: 1, elem: v, kiérdemelt: true });
-    }
+    const filtered = prev.fortélyok.filter(f => !(nyelvFortély(data, f.id) && f.kiérdemelt));
+    const ingyenesek = [...ingyenesNyelv(közösNyelv), ...(v && v !== közösNyelv ? ingyenesNyelv(v) : [])];
     return { ...prev, anyanyelv: v, fortélyok: [...ingyenesek, ...filtered] };
   });
 }

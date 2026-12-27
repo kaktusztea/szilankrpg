@@ -24,20 +24,18 @@
   cursor: pointer;
 }
 
-/* Small "+" (add) button in a group header row */
-.csoport-label { display: flex; align-items: center; gap: 4px; }
-.csoport-uj { margin-left: auto; display: inline-flex; }
-.csoport-uj-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px;
-  background: var(--input-bg); border: 1px solid var(--border-input); border-radius: 4px;
-  color: var(--text-soft); font-size: 15px; cursor: pointer;
-}
+.item-wrapper { margin-bottom: 1px; }
+.item-nev { font-size: 17px; color: var(--text); }
+.item-jobb { display: flex; align-items: center; gap: 6px; }
+.item-over { color: var(--error) !important; }
 
 /* ===================
    Csoport fejléc (collapsible szekció title)
    =================== */
 .csoport-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: var(--szakaszcim-meret);
   font-weight: bold;
   margin-bottom: 4px;
@@ -45,6 +43,15 @@
   border-bottom: 1px solid var(--border-light);
   cursor: pointer;
   user-select: none;
+}
+.csoport-nyil { font-size: 17px; margin-left: 2px; display: inline-flex; color: var(--text-dim); }  /* after the label + count */
+/* Small "+" (add) button in a group header row */
+.csoport-uj { margin-left: auto; display: inline-flex; }
+.csoport-uj-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  background: var(--input-bg); border: 1px solid var(--border-input); border-radius: 4px;
+  color: var(--text-soft); font-size: 15px; cursor: pointer;
 }
 
 /* ===================
@@ -119,7 +126,7 @@
    =================== */
 .debug-box {
   padding: 10px;
-  border: 1px dashed #666;
+  border: 1px dashed var(--text-faint);
   border-radius: 6px;
   font-size: 12px;
   color: var(--text-soft);
@@ -163,8 +170,7 @@ details[open] > summary.debug-box-title { margin-bottom: 6px; }
   color: #000;
 }
 
-/* Selected chip in the entity's own color: skill level = skill blue, fortély fok = fortély purple
-   (button.… beats the green .kep-szint-grid .fort-fok-btn.active regardless of CSS load order) */
+/* Selected chip in the entity's own color: skill level = skill blue, fortély fok = fortély purple */
 button.fort-fok-btn.szin-kepzettseg.active { border-color: var(--color-kepzettseg); background: var(--color-kepzettseg); color: #000; }
 button.fort-fok-btn.szin-taktika.active { border-color: var(--color-taktika); background: var(--color-taktika); color: #000; }
 button.fort-fok-btn.szin-feher.active { border-color: #fff; background: #fff; color: #000; }
@@ -399,8 +405,6 @@ button.fort-fok-btn.szin-fortely.active { border-color: var(--color-fortely); ba
   border-radius: 2px;
 }
 
-
-
 .dim { font-size: 17px; color: var(--text-dim); }
 /* Inline SVG icon (Ikon component): sits on the text baseline like a glyph */
 .ikon { vertical-align: -0.125em; flex-shrink: 0; }
@@ -434,8 +438,9 @@ button.fort-fok-btn.szin-fortely.active { border-color: var(--color-fortely); ba
   background: none;
   border: 1px solid rgba(244, 67, 54, 0.6);
   border-radius: 4px;
-  color: #ef9a9a;
+  color: var(--error-soft);
   font-size: 14px;
   cursor: pointer;
 }
 .btn-halvany-veszely:active { background: rgba(244, 67, 54, 0.12); }
+.he-add-disabled { opacity: 0.4; cursor: not-allowed; }

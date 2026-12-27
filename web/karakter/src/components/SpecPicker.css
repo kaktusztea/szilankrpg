@@ -1,0 +1,25 @@
+/* SpecPicker (nyelv, fegyver, ... választó lista) */
+
+/* .fort-fok-btn, .fort-fok-btn.active, :disabled, -wide → common.css */
+
+/* --- Hint bar → common.css (.fort-hint) --- */
+
+/* --- Nyelv picker --- */
+.spec-picker { max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.spec-picker-label { font-size: 13px; font-weight: bold; color: var(--color-taktika); margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--border); }
+.spec-picker-list, .spec-picker-csoport { display: flex; flex-direction: column; gap: 3px; }
+
+.spec-picker-btn {
+  background: var(--input-bg);
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Optional stats line under the item name (e.g. Új fegyver: TÉ / VÉ / SP / Sebesség) */
+.spec-picker-nev { display: block; }
+.spec-picker-info { display: block; margin-top: 2px; font-size: 12px; font-family: monospace; color: var(--text-soft); }

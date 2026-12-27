@@ -1,9 +1,11 @@
 import { Ikon } from '../common/Ikon';
 import type { GameData } from '../../engine/data-loader';
+import type { TaktikaEntry } from '../../engine/data-types';
 import type { Karakter, Session } from '../../engine/types';
 import { taktikaTiltásOka } from '../../engine/taktika/taktika-megkotes';
 import { kötelezőTaktikaOka } from '../../engine/taktika/kotelezo-taktika';
 import { formatFokMods, területIllik, type HarcTerület } from '../../engine/taktika/taktika-helpers';
+import { előjeles } from '../../engine/utils';
 import './picker.css';
 
 interface Props {
@@ -19,68 +21,87 @@ interface Props {
   terület?: HarcTerület;
 }
 
+interface Tétel {
+  t: TaktikaEntry;
+  aktív: boolean;
+  /** Why it cannot be switched on (exclusion / restriction). */
+  tiltásOk: string | null;
+  /** Why it cannot be switched off (a státusz makes it compulsory). */
+  kötelezőOk: string | null;
+}
+
+/** Távharci taktikák last; within a section active first, then selectable, then forbidden; then the pinned ones, then by name. */
+function sorrend(rögzített: string[]) {
+  const állapotRang = ({ aktív, tiltásOk }: Tétel) => {
+    if (aktív) return 0;
+    return tiltásOk === null ? 1 : 2;
+  };
+  const rögzítettRang = (név: string) => {
+    const hely = rögzített.indexOf(név);
+    return hely >= 0 ? hely : rögzített.length;
+  };
+  return (x: Tétel, y: Tétel) =>
+    Number(x.t.csoport === 'távharc') - Number(y.t.csoport === 'távharc')
+    || állapotRang(x) - állapotRang(y)
+    || rögzítettRang(x.t.név) - rögzítettRang(y.t.név)
+    || x.t.név.localeCompare(y.t.név, 'hu');
+}
+
+function módosítóSzöveg(t: TaktikaEntry): string {
+  if (t.fokozatos && t.fokok) return t.fokok.map(f => `${f.fok}: ${formatFokMods(f)}`).join(' | ');
+  return Object.entries(t.módosítók ?? {}).filter(([, v]) => v !== 0).map(([k, v]) => `${k}: ${előjeles(v)}`).join(', ');
+}
+
 export function TaktikaPickerList({ data, karakter, session, onAddSimple, onFokválasztó, onRemove, terület }: Props) {
   const toggle = !!onRemove;
-  const pinned = (data.konstansok.rögzített_taktikák ?? []) as string[];
-  const items = data.taktikak
+  const aktívak = new Set(session.aktív_taktikák.map(a => a.név));
+  const tételek = data.taktikak
     // Add-only módban az aktívak kiszűrve; toggle-módban mind látszik (aktív/felvehető/tiltott).
-    .filter(t => toggle || !session.aktív_taktikák.some(a => a.név === t.név))
+    .filter(t => toggle || !aktívak.has(t.név))
     .filter(t => területIllik(t.csoport, terület) && !(terület && t.oldal === 'védő'))
-    .map(t => {
-      const aktív = session.aktív_taktikák.some(a => a.név === t.név);
-      // Toggle-módban a nem-aktív, de nem-engedélyezett taktikák halványan/letiltva (okkal: kizárás/megkötés).
-      const tiltásOk = toggle && !aktív ? taktikaTiltásOka(t.név, session, karakter, data) : null;
-      // Státusz által kötelező taktika: zárolt (nem kapcsolható ki, a foka nem állítható).
-      const kötelezőOk = aktív ? kötelezőTaktikaOka(t.név, session, karakter, data) : null;
-      return { t, aktív, tiltásOk, kötelezőOk };
+    .map((t): Tétel => {
+      const aktív = aktívak.has(t.név);
+      return {
+        t, aktív,
+        tiltásOk: toggle && !aktív ? taktikaTiltásOka(t.név, session, karakter, data) : null,
+        kötelezőOk: aktív ? kötelezőTaktikaOka(t.név, session, karakter, data) : null,
+      };
     })
-    .sort((x, y) => {
-      const a = x.t, b = y.t;
-      // Távharci taktikák mindig a végére kerülnek
-      const aRemote = a.csoport === 'távharc' ? 1 : 0;
-      const bRemote = b.csoport === 'távharc' ? 1 : 0;
-      if (aRemote !== bRemote) return aRemote - bRemote;
-      // Within a section: active first, then selectable, then forbidden (collapsed)
-      const rang = (i: typeof x) => i.aktív ? 0 : i.tiltásOk !== null ? 2 : 1;
-      if (rang(x) !== rang(y)) return rang(x) - rang(y);
-      const aPin = pinned.indexOf(a.név), bPin = pinned.indexOf(b.név);
-      if (aPin >= 0 && bPin >= 0) return aPin - bPin;
-      if (aPin >= 0) return -1;
-      if (bPin >= 0) return 1;
-      return a.név.localeCompare(b.név, 'hu');
-    });
+    .sort(sorrend(data.konstansok.rögzített_taktikák));
+  const elsőTávharci = tételek.findIndex(({ t }) => t.csoport === 'távharc');
 
-  let tavharcHeaderShown = false;
+  function kattintás({ t, aktív }: Tétel) {
+    if (aktív) onRemove?.(t.név);
+    else if (t.fokozatos) onFokválasztó(t.név);
+    else onAddSimple(t.név);
+  }
 
   return <>
-    {items.map(({ t, aktív, tiltásOk, kötelezőOk }) => {
-      const showHeader = t.csoport === 'távharc' && !tavharcHeaderShown && !terület;
-      if (showHeader) tavharcHeaderShown = true;
-      const tiltott = tiltásOk !== null || kötelezőOk !== null;
-      // Forbidden, not active: collapsed to its name only
-      const csukott = tiltásOk !== null;
-      return <div key={t.név}>
-        {showHeader && <div className="manover-category-label aktiv-picker-tavharc-header"><Ikon név="távharc" /> Távharci taktikák</div>}
-        {/* Forbidden (combo / restriction): really disabled, collapsed to the name */}
-        <button type="button" disabled={tiltott}
-          className={`aktiv-picker-item${aktív ? ' aktiv-picker-item-active-accent' : ''}${tiltott ? ' aktiv-picker-item-disabled-inline' : ''}`}
-          onClick={() => {
-            if (aktív) { onRemove?.(t.név); return; }
-            if (t.fokozatos) onFokválasztó(t.név);
-            else onAddSimple(t.név);
-          }}>
-          <span className="aktiv-picker-item-name">{aktív ? <><Ikon név="pipa" /> </> : null}{t.név}{t.fokozatos ? <> <Ikon név="fokozatos" /></> : null}</span>
-          {!csukott && <>
-          <span className="aktiv-picker-item-details">
-            {t.fokozatos && t.fokok
-              ? t.fokok.map(f => `${f.fok}: ${formatFokMods(f)}`).join(' | ')
-              : t.módosítók ? Object.entries(t.módosítók).filter(([, v]) => v !== 0).map(([k, v]) => `${k}: ${(v as number) > 0 ? '+' : ''}${v}`).join(', ') : ''}
-          </span>
-          {kötelezőOk && <span className="aktiv-picker-item-tiltas"><Ikon név="zár" /> kötelező: {kötelezőOk}</span>}
-          {t.megjegyzés && <span className="aktiv-picker-item-hatas">{t.megjegyzés}</span>}
-          </>}
-        </button>
-      </div>;
-    })}
+    {tételek.map((tétel, i) => (
+      <div key={tétel.t.név}>
+        {i === elsőTávharci && !terület && (
+          <div className="manover-category-label aktiv-picker-tavharc-header"><Ikon név="távharc" /> Távharci taktikák</div>
+        )}
+        <TaktikaGomb tétel={tétel} onClick={() => kattintás(tétel)} />
+      </div>
+    ))}
   </>;
+}
+
+/** One taktika. A forbidden one is really disabled and collapsed to its name. */
+function TaktikaGomb({ tétel: { t, aktív, tiltásOk, kötelezőOk }, onClick }: { tétel: Tétel; onClick: () => void }) {
+  const tiltott = tiltásOk !== null || kötelezőOk !== null;
+  return (
+    <button type="button" disabled={tiltott} onClick={onClick}
+      className={`aktiv-picker-item${aktív ? ' aktiv-picker-item-active-accent' : ''}${tiltott ? ' aktiv-picker-item-disabled-inline' : ''}`}>
+      <span className="aktiv-picker-item-name">
+        {aktív && <><Ikon név="pipa" /> </>}{t.név}{t.fokozatos && <> <Ikon név="fokozatos" /></>}
+      </span>
+      {tiltásOk === null && <>
+        <span className="aktiv-picker-item-details">{módosítóSzöveg(t)}</span>
+        {kötelezőOk && <span className="aktiv-picker-item-tiltas"><Ikon név="zár" /> kötelező: {kötelezőOk}</span>}
+        {t.megjegyzés && <span className="aktiv-picker-item-hatas">{t.megjegyzés}</span>}
+      </>}
+    </button>
+  );
 }

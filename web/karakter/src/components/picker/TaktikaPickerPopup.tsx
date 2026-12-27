@@ -18,7 +18,7 @@ interface Props extends SessionProps {
  * Taktika választó/kapcsoló ablak (toggle): aktív taktikák ✔-pal, kikapcsolhatóan; a felvehetők
  * engedélyezve, a kizártak (kombó/megkötés/helyzet-tiltás) halványan letiltva. A session.aktív_taktikák
  * az EGYETLEN állapot - így az Aktív fül és a Támadó dobás popup ugyanazt kapcsolja, ugyanazzal a kizáró
- * logikával (isTaktikaAllowed a TaktikaPickerList-ben). ponytail: egy ablak, két belépési pont.
+ * logikával (isTaktikaAllowed a TaktikaPickerList-ben).
  */
 export function TaktikaPickerPopup({ data, karakter, session, setSession, pushUndo, onClose, terület }: Props) {
   const [fokválasztó, setFokválasztó] = useState<string | null>(null);
@@ -48,8 +48,9 @@ export function TaktikaPickerPopup({ data, karakter, session, setSession, pushUn
     setFokválasztó(null);
   }
 
+  const listaCím = terület === 'távharc' ? 'Távharci taktika választó' : 'Taktika választó';
   return (
-    <PickerOverlay title={fokválasztó ? `${fokválasztó} - fok választó` : terület === 'távharc' ? 'Távharci taktika választó' : 'Taktika választó'} onClose={onClose}>
+    <PickerOverlay title={fokválasztó ? `${fokválasztó} - fok választó` : listaCím} onClose={onClose}>
       {fokválasztó
         ? <TaktikaFokPicker fokválasztó={fokválasztó} data={data} karakter={karakter} session={session} onSelect={handleFokSelect} />
         : <TaktikaPickerList data={data} karakter={karakter} session={session}

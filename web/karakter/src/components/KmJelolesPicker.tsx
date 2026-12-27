@@ -41,7 +41,7 @@ export function KmJelolesPicker({ aktuális, név, színÉrte, kombináltBetűk,
               <button
                 key={b}
                 className="km-jel-chip"
-                style={{ '--jel-szín': színÉrte(kombinált) } as React.CSSProperties}
+                style={{ '--jel-szín': színÉrte(kombinált) }}
                 onClick={() => onPick(kombinált)}
               >
                 {kombinált}
@@ -64,7 +64,7 @@ export function KmJelolesPicker({ aktuális, név, színÉrte, kombináltBetűk,
           <button
             key={b}
             className={`km-jel-chip${b === aktuális ? ' km-jel-chip-active' : ''}`}
-            style={{ '--jel-szín': színÉrte(b) } as React.CSSProperties}
+            style={{ '--jel-szín': színÉrte(b) }}
             title="Tartsd lenyomva kiegészítő betűhöz"
             {...pressProps(b)}
           >
@@ -80,7 +80,7 @@ export function KmJelolesPicker({ aktuális, név, színÉrte, kombináltBetűk,
               <button
                 key={b}
                 className={`km-jel-chip km-jel-chip-kombinalt${b === aktuális ? ' km-jel-chip-active' : ''}`}
-                style={{ '--jel-szín': színÉrte(b) } as React.CSSProperties}
+                style={{ '--jel-szín': színÉrte(b) }}
                 onClick={() => onPick(b)}
               >
                 {b}

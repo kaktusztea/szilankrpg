@@ -21,7 +21,7 @@ export function KmJegyzetPopup({ betű, szín, név, jegyzet, onSave, onClose, o
   return (
     <PopupOverlay className="kep-prompt km-jegyzet-popup" onClose={zár}>
       <label className="kep-prompt-label-bold-mb">
-        {név}{betű && <> (<span className="km-jel-betű" style={{ color: szín }}>{betű}</span>)</>}
+        {név}{betű && <> (<span className="km-jel-betű" style={{ '--jel-szín': szín }}>{betű}</span>)</>}
       </label>
       <textarea
         className="km-jegyzet-input"

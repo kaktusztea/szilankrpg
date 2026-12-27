@@ -14,15 +14,20 @@
   --text-dim: #999;
   --text-muted: #888;           /* halványabb másodlagos szöveg / keret */
   --text-soft: #aaa;            /* szekciócím / címke szürke */
+  --text-light: #ccc;           /* majdnem elsődleges szöveg (leírás, előzmény) */
+  --text-faint: #666;           /* legalsó szövegszint, szaggatott keret */
   --input-bg: #2a2a4a;
   --success: #4caf50;
   --warning: #ff9800;
   --error: #f44336;
+  --danger: #e55;               /* negative sor / keret a próba-módosítóknál */
+  --warning-soft: #c9934f;      /* a --warning visszafogott párja */
+  --error-light: #e57373;       /* negatív különbség szövege */
+  --error-soft: #ef9a9a;        /* a --error visszafogott párja (halvány veszély-gomb, belharc címke) */
 
   /* Borderek */
   --border: #444;
   --border-light: #333;
-  --border-row: #3a3a5a;
   --border-input: #555;
 
   /* Kártya/card háttér */
@@ -35,15 +40,32 @@
   --color-hatter-szin: #e6c04a;  /* Hátterek fül pötty sárgája (.szin-kor-sárga) + szekciócímek */
   --color-taktika: #90caf9;
   --color-szakasz: #8fb3d9;     /* section titles on the neutral tabs (Aktív, Harc, Távharc, Harcértékek) */
-  --szakaszcim-meret: 18px;
-  --ablakcim-meret: 17px;       /* one popup / picker title size */     /* one section-title size on every tab */
-  --color-helyzet: #4dd0e1;
-  --color-statusz: #cd7c6f;
+  --szakaszcim-meret: 18px;     /* one section-title size on every tab */
+  --ablakcim-meret: 17px;       /* one popup / picker title size */
   --color-harc-dobas: #9b1b30;   /* bordó - Harci dobás chipek (ProbaHub) hover kerete */
-  --color-manover: #b0bec5;
   --color-misztikus: #9fa8da;
   --color-positive: #66bb6a;
   --color-negative: #e53935;    /* sikertelen / hiányzó / hiba szöveg - a --color-positive párja */
+
+  /* Dobás-színek */
+  --color-elony: #81c784;       /* Előny / javító módosító */
+  --color-hatrany: #e08a8a;     /* Hátrány / rontó módosító */
+  --color-talalat: #c76a6a;     /* találat, sebzés kerete */
+  --color-normal-siker: #e0b84a; /* manőver: normál siker / könnyítés */
+  --color-tullepes: #c94646;    /* pötty: túllépett MGT / Akadály */
+  --color-ingyenes: #a5d6a7;    /* ingyenes fortély jelölése */
+  --color-villanas: #ffd54f;    /* figyelemfelhívó villanás */
+  --color-fok-potty: #a98bb0;   /* fok-pötty: a --color-fortely tompított párja */
+  --border-fok-potty: rgba(206, 147, 216, 0.55);
+
+  /* Kiemelt hátterek */
+  --bg-siker: rgba(76, 175, 80, 0.12);
+  --bg-siker-eros: rgba(76, 175, 80, 0.2);
+  --bg-talalat: rgba(199, 106, 106, 0.12);
+  --bg-taktika-aktiv: rgba(144, 202, 249, 0.22);
+  --bg-skala-aktiv: #3a3f58;    /* kijelölt cella a skála-sávokon */
+  --bg-kijelolt: #2a3a2a;       /* kijelölt sor a karaktertár listáin */
+  --bg-hiba: #c62828;           /* hibaüzenet / hibajelvény háttere */
 
   /* Háttér al-kategória (nem entitás-szín) */
   --color-hatter-cat: #7eb8da;

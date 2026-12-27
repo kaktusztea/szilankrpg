@@ -2,7 +2,7 @@ import { Ikon } from './Ikon';
 import type { Dispatch, SetStateAction } from 'react';
 import type { Kepzettseg } from '../../engine/types';
 import { képzKulcs, bontKépzKulcs } from '../../engine/azonosito';
-import { KÉPZETTSÉG_SZINT_MAGAS } from '../../ui-constants';
+import { képzettségSzintOsztály } from '../formatters';
 import { kattinthatóProps } from '../a11y';
 import { PluszGomb } from '../picker/ListaPicker';
 import './common.css';
@@ -45,15 +45,15 @@ export function HarcmodorLista({ kulcsok, felirat, felvételFelirat, fejléc, ts
       {felvett.map(h => {
         const kulcs = képzKulcs(h);
         return (
-          <div key={kulcs} className="kep-row-wrapper">
+          <div key={kulcs} className="item-wrapper">
             {/* div + role: a sorban egy törlés-gomb is van (gomb a gombban érvénytelen HTML) */}
             <div className="item-row" {...(!gameMode && kattinthatóProps(() => onKepzSzint(kulcs)))}>
-              <span className="kep-név aktiv-flex-1">{felirat(kulcs)}</span>
+              <span className="item-nev aktiv-flex-1">{felirat(kulcs)}</span>
               {!gameMode && (
                 <button type="button" className="item-delete" aria-label={`${felirat(kulcs)} törlése`}
                   onClick={e => { e.stopPropagation(); onDeleteKepz(kulcs); }}><Ikon név="bezár" /></button>
               )}
-              <strong className={`kep-szint${h.szint > tsz ? ' kep-over' : h.szint >= KÉPZETTSÉG_SZINT_MAGAS ? ' kep-szint-high' : ''}`}>{h.szint}</strong>
+              <strong className={képzettségSzintOsztály(h.szint, h.szint > tsz)}>{h.szint}</strong>
             </div>
           </div>
         );
