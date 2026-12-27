@@ -160,8 +160,7 @@
       {"típus": "harci_helyzet", "érték": ["lovas_harc", "léglovas_harc"], "leírás": "Lovas harc vagy Léglovas harc", "hiány": "tiltás"}
     ],
     "fegyverhossz": 4,
-    "akadály": 2,
-    "felszerelés_pont": 2,
+    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": ["kopjas_roham", "lefegyverzesre_alkalmatlan"],
@@ -190,8 +189,7 @@
       {"típus": "harci_helyzet", "érték": ["lovas_harc", "léglovas_harc"], "leírás": "Lovas harc vagy Léglovas harc", "hiány": "tiltás"}
     ],
     "fegyverhossz": 4,
-    "akadály": 2,
-    "felszerelés_pont": 2,
+    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": ["kopjas_roham", "lefegyverzesre_alkalmatlan"],

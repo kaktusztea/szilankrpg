@@ -18,6 +18,8 @@ Felszerelés keret
 
 Apró, vagy kis tárgyból ésszerű keretek között "bármennyi" lehet a karakternél - ezeket nem tartjuk számon.
 
+A Kopját a hátas viszi, ezért nem von le a Felszerelés keretből. Gyalog cipelve nagy tárgy (`-2` pont).
+
 A fenti Felszerelés keret értékéből vonnak le az egyes tárgyak `1` vagy `2` pontot. Ha a **Felszerelés keret** negatívba csúszik, az alábbi büntetések járnak:
 
 ```

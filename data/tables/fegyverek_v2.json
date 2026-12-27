@@ -2859,8 +2859,7 @@
       }
     ],
     "fegyverhossz": 4,
-    "akadály": 2,
-    "felszerelés_pont": 2,
+    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": [
@@ -2890,7 +2889,8 @@
     ],
     "idea_default": 0,
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Kopja, torna",
@@ -2909,8 +2909,7 @@
       }
     ],
     "fegyverhossz": 4,
-    "akadály": 2,
-    "felszerelés_pont": 2,
+    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": [
@@ -2940,7 +2939,8 @@
     ],
     "idea_default": 0,
     "ár_alap": null,
-    "alapanyag": "acél"
+    "alapanyag": "acél",
+    "felszerelés_pont": 0
   },
   {
     "név": "Lándzsa, átlagos",

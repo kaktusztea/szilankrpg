@@ -82,7 +82,7 @@ Kopja, harci
   Sebzésjelleg: szúró
   Sebzéstípus: elsődleges
   Forgatás: egykezes
-  Felszerelés pont: 2;  Akadály: 2
+  Felszerelés pont: 0
   Extrák:
     Kopja lovas rohamban
     Lefegyverzésre alkalmatlan
@@ -106,7 +106,7 @@ Kopja, torna
   Sebzésjelleg: szúró
   Sebzéstípus: elsődleges
   Forgatás: egykezes
-  Felszerelés pont: 2;  Akadály: 2
+  Felszerelés pont: 0
   Extrák:
     Kopja lovas rohamban
     Lefegyverzésre alkalmatlan
