@@ -15590,7 +15590,7 @@ Küzdelem közben akrobatikus elemeket - ugrásokat, vetődéseket, pörgéseket
 
 A forgatott fegyverek össz fegyverhossza nem lehet nagyobb, mint `3` (Például `1 db` hosszú kard, vagy `1 db` rövidkard és `1 db` tőr), továbbá súlyuk is fontos tényező (KM dönt).
 
-Lándzsavívásban kétkezes szálfegyverekkel lehet (nincs fegyverméret-korlát), de csak a könnyű, fából készültek, mint a hosszú bot, vagy fából készült lándzsa használható - ha van elég hely.
+Lándzsavívásban két kézzel forgatott szálfegyverekkel lehet (nincs fegyverméret-korlát), de csak a könnyű, fából készültek, mint a hosszú bot, vagy fából készült lándzsa használható - ha van elég hely.
 
 #### Alkalmazás
 
@@ -15783,7 +15783,7 @@ Hiába viselsz hárítófegyvert kiegészítésként a nem-fegyverforgató kezed
 ### Hárítófegyverek listája
 
 - [Közelharci hárítófegyverek](../068_02_kozelharci_fegyverek.md#k%C3%B6zelharci-h%C3%A1r%C3%ADt%C3%B3fegyverek)
-- [Kardvívó hárítófegyverek](../068_03_kardvivo_fegyverek.md#kard%C3%ADv%C3%B3-h%C3%A1r%C3%ADt%C3%B3fegyverek)
+- [Kardvívó hárítófegyverek](../068_03_kardvivo_fegyverek.md#kardv%C3%ADv%C3%B3-h%C3%A1r%C3%ADt%C3%B3fegyverek)
 
 ---
 
@@ -21667,7 +21667,7 @@ A `Szilánk` rendszere az alábbi (Primer) harci képzettségeket ismeri, az al�
 - **Ostorharc**: hajlékony, ostorjellegű fegyverek
 - **Hajítás**: dobófegyverek a tőrtől a dárdáig
 - **Íjászat**: íjak
-- **Lövészet**: számszeríjak
+- **Lövészet**: számszeríjak, fúvócsövek
 - **Ostromlövészet**: nagy hajító/lövő ostromgépek
 - **Mágikus lövészet**: mentális ismeret mágiatudóknak mágikus lövedékek, célzott hatások alkalmazására
 
@@ -22981,9 +22981,9 @@ VÉ:+16 - Nagy pajzs
 ```
 
 ```
-Kizárólag pajzzsal támadáskor:
-  Erő minimum nem teljesül:
-    Hátrány-1 Támadó dobásra
+🛡️ Kizárólag pajzzsal támadáskor:
+    Erő minimum nem teljesül:
+      Hátrány-1 Támadó dobásra
 ```
 
 🔆 A pajzs `TÉ` értéke csak akkor használatos, ha kizárólagosan pajzzsal akarunk harcolni, és nem használunk más fegyvert.
@@ -23002,6 +23002,20 @@ Lásd: [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély
 
 ---
 
+### Pajzs mellett viselt fegyverek korlátozása
+
+Csak ilyen paraméterű fegyverekkel együtt forgatható pajzs:
+
+- "Forgatás: egykezes"
+- "Forgatás: másfélkezes" - ilyenkor [egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva)
+
+Minden más fegyverrel párban mind a pajzs, mind a fegyver harcértéke `0` értékre esik.\
+A karakter ilyenkor [Puszta kéz](068_02_kozelharci_fegyverek.md) harcértékeivel küzd.
+
+<br />
+
+---
+
 ### Pajzs Harci helyzetekben
 
 Ha a karakter 🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) támadás áldozata, akkor a `pajzs VÉ` csak akkor adódik hozzá az aktuális `Védő Értékhez`, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik.
@@ -23012,7 +23026,7 @@ Ha a karakter 🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) t
 
 ### Pajzs mozgást gátló hatása
 
-A pajzsokra nem vonatkozik az [MGT](069_03_MGT.md) pontrendszer, amelyet kizárólag páncélokra alkalmazunk.
+A pajzsokra **nem** vonatkozik az [MGT](069_03_MGT.md) pontrendszer - azt **kizárólag páncélokra** alkalmazzuk.
 
 A hatása a [Felszerelés kereten](010_03_06_felszereles.md) keresztül mutatkozik meg - harcon kívüli próbadobásokra.
 
@@ -23028,8 +23042,6 @@ Felszerelés keretben
 ---
 
 ### Hátulütők
-
-🔆 Kétkezes fegyverek nem használhatóak pajzzsal.
 
 🔆 Nagy pajzsot cipelni hosszú távon igen kimerítő, ezért is viszik lovon, vagy fegyverhordozókkal a harcosok. Továbbá behatolásnál, szűk helyen, sűrű erdőben képtelenség cipelni.
 
@@ -23763,7 +23775,7 @@ Tetves
 
 A harci konfiguráció meghatározza, hogyan használod a fegyveredet (kezeidet) a küzdelemben. A konfiguráció a harc előtt vagy közben is változtatható (fegyverváltás, pajzs eldobása, stb.), de egy adott pillanatban mindig kizárólag egy konfiguráció érvényes.
 
-A lovas/léglovas harc nem ide tartozik, az egy harcpozíció (lásd [Harc lóhátról, légi hátasról](067_00_harc_hatasrol.md)). A harcpozíció bármely itt leírt konfigurációval kombinálható.
+A lovas/léglovas harc nem ide tartozik, az egy harcpozíció (lásd [Harc lóhátról, légi hátasról](067_00_harc_hatasrol.md)). Hátasról csak az Egyfegyveres és a Fegyver + pajzs konfiguráció használható, kétkezes fegyver pedig nem forgatható (lásd [Fegyverek hátasról](067_01_lovas_harc_szabalyai.md#fegyverek-hátasról)).
 
 ---
 
@@ -23774,9 +23786,10 @@ Ez az alapértelmezett harci konfiguráció: egyetlen fegyvert forgatsz - mindeg
 **Ide tartoznak:**
 
 - Egykezes fegyverek (kard, tőr, buzogány, stb.)
-- Kétkezes fegyverek (kétkezes kard, lándzsa, alabárd)
+- Kétkezes fegyverek (kétkezes kard, pika, alabárd)
 - Másfélkezes fegyverek két kézzel forgatva
 - Másfélkezes fegyverek egy kézzel forgatva
+- Kétkezes fegyverek [egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#kétkezes-fegyverek-egy-kézzel-forgatva)
 
 A harcérték kalkulációnál az [alapeset](062_01_ke_te_ve_ce.md) érvényesül.
 
@@ -23803,7 +23816,7 @@ Jobbik kezedben a fő fegyvered, a gyengébbikben egy hárítófegyver. Ez utób
 Bővebben lásd: [Hárítófegyver használat](fortelyok.harci/haritofegyver_hasznalat.md).
 
 → [Közelharci hárítófegyverek](068_02_kozelharci_fegyverek.md#közelharci-hárítófegyverek)\
-→ [Kardvívó hárítófegyverek](068_03_kardvivo_fegyverek.md#kardívó-hárítófegyverek)
+→ [Kardvívó hárítófegyverek](068_03_kardvivo_fegyverek.md#kardvívó-hárítófegyverek)
 
 ---
 
@@ -24708,7 +24721,7 @@ Fegyverviszony: Fegyverazonosság
 ## Blokkolt - közepesen
 
 Valami fizikailag visszafog: tudsz mozogni és harcolni, de lassabban.\
-Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás.
+Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, lasszó, mágikus lassítás.
 
 ```
 Hátrány-1 TÉ dobásra
@@ -24724,7 +24737,7 @@ Mozgás - feleződik
 ## Blokkolt - erősen
 
 Valami fizikailag erősen visszafog: tudsz mozogni és harcolni, de jelentősen lassabban.\
-Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, mágikus lassítás.
+Példa: rád akaszkodó ellenfél, pajzsodba akadt fegyver, dobóháló, mágikus lassítás.
 
 ```
 Hátrány-2 TÉ dobásra
@@ -24794,7 +24807,7 @@ Hátrány-2 TÉ dobásra
 VÉ veszteség duplázódik
 ```
 
-Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás](066_06_belharcos_manoverek.md#átdobás), [Gáncsolás](066_06_belharcos_manoverek.md#gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver
+Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás](066_06_belharcos_manoverek.md#átdobás), [Gáncsolás](066_06_belharcos_manoverek.md#gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver, [Távharc Lábra tekeredik](068_01_03_fegyver_extrak.md#távharc-lábra-tekeredik) extra
 
 Megszűnteti: [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver
 
@@ -26210,6 +26223,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
 - 🟥 Erős követelmény: karmok/szarvak ellen nem használható (ott **Csonkolás** szükséges).
+- 🟥 Erős követelmény: hajlékony fegyver (pl. Ostor) ellen vágó aktor használata: a fegyvert nem eltöröd, hanem elvágod.
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
     - `+2`: [Fegyvertörésre alkalmas](068_01_03_fegyver_extrak.md#fegyvertörésre-alkalmas) fegyver-extra ÉS [Manőverfókusz: Fegyvertörés](fortelyok.harci/manoverfokusz_fegyvertores.md) fortély felvéve
@@ -26218,6 +26232,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
   - Fegyver (a te fegyvered, ha ellened alkalmazzák):
     - `immunis`: [Fegyvertörés-immunis](068_01_03_fegyver_extrak.md#fegyvertörés-immunis) fegyver-extra → a Manőver nem hat a fegyveredre
     - célszám `-2`: [Manőver Fegyvertörés ellene könnyebb (fanyél)](068_01_03_fegyver_extrak.md#manőver-fegyvertörés-ellene-könnyebb-fanyél) fegyver-extra
+    - célszám `-2`: [Törékeny penge](068_01_03_fegyver_extrak.md#törékeny-penge) fegyver-extra
 
 **Hatás**: A fegyvertörés sikeres. Ellenfeled fegyvere eltörik.
 
@@ -26611,9 +26626,6 @@ Ha sikeres **Észlelés + Érzékenység** vs. **Lopakodás/rejtőzés + Ügyess
 - Nehézség: `6`
 - Fázisok: `Ellenpróba`
 - 🟥 Erős követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzet
-- Helyzetfüggő módosítók:
-  - Fegyver:
-    - `+2`: [Manőver Rávetődés hátulról alkalmas](068_01_03_fegyver_extrak.md#manőver-rávetődés-hátulról-alkalmas) fegyver-extra
 
 **Hatás**:
 
@@ -27187,6 +27199,19 @@ A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverr
 
 ---
 
+## Fegyverek hátasról
+
+Az egyik kezed a kantárt fogja, ezért:
+
+- **Kétkezes** fegyver hátasról nem forgatható.
+- **Másfélkezes** fegyver hátasról csak egy kézzel forgatható, a [Másfélkezes fegyverek egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva) szabály szerint.
+- **Hárítófegyver** és **kétkezes harc** (két fegyverrel) hátasról nem használható.
+- **Pajzs** használható, mert a karodra van szíjazva.
+
+<br />
+
+---
+
 ## Lövés hátasról
 
 [Lövés hátasról](fortelyok.tavharc/loves_hatasrol.md) fortély szükséges hozzá. Nélküle a fortély Alapeseténél leírt büntetések érvényesek. Földi és légi hátasokra is érvényes, tehát csak `1x` kell/lehet felvenni.
@@ -27526,7 +27551,7 @@ A **Hossz** mező a fegyver fegyverhossz-kategóriája. A fegyverek mérete **fe
 - Kétkezes kard
 
 9. kategória
-- Lándzsa (kétkezes)
+- Lándzsa (másfélkezes)
 - Alabárd (kétkezes)
 
 12. kategória
@@ -27664,6 +27689,16 @@ A fegyver [Felszerelés keretet](010_03_06_felszereles.md) terhelő pontja.
 
 Speciális, feltételekhez kötött tulajdonságok, hatások. Leírásukat lásd: [Fegyver Extrák](068_01_03_fegyver_extrak.md).
 
+## ⚜️ Használat
+
+Csak annál a fegyvernél szerepel, amelyiknek használati követelménye van (pl. Garott, Kopják, hárítófegyverek). Minden sorának teljesülnie kell, különben a fegyverrel **nem lehet támadni**.
+
+Kivétel a pajzs: a [Pajzshasználat](fortelyok.harci/pajzshasznalat.md) fortély nélkül is használható, csak rosszabbul (`TÉ` levonás, fele `VÉ`), a fortélynál leírt fokozatok szerint.
+
+A hárítófegyverek [Hárítófegyver használat](fortelyok.harci/haritofegyver_hasznalat.md) fortély nélkül `0` `VÉ`-t adnak, támadni pedig egyáltalán nem lehet velük.
+
+Ugyanilyen követelmény a **Min Erő** is, csak külön mezőben: hiánya `Hátrány-1` a Támadó dobásra, lásd [Fegyverek Erő követelménye](064_02_06_erobonusz_erolimit.md#fegyverek-erő-követelménye).
+
 ---
 
 🔗 [Fegyver Idea](068_01_02_fegyver_idea.md) →
@@ -27772,7 +27807,7 @@ Táp:     +1
 Hatás: Fegyvertörés manőver nem hat ellene
 ```
 
-Hajlékony (nem merev) fegyver.
+A fegyver nem törhető el és nem vágható el.
 
 ### Fegyvertörésre alkalmas
 
@@ -27833,7 +27868,7 @@ Feltétel: Manőverfókusz: Lefegyverzés fortély
 Hatás:    Lefegyverzés manőver Ellenpróba: +2
 ```
 
-Kimondottan alkalmas lefegyverzésre (bekötő markolat, kosár, horog, lánc). A bónusz csak a [Manőverfókusz: Lefegyverzés](fortelyok.harci/manoverfokusz_lefegyverzes.md) fortéllyal jár, a fortély önmagában nem ad bónuszt.
+Kimondottan alkalmas lefegyverzésre (bekötő markolat, kosár, horog, lánc, villás hegy). A bónusz csak a [Manőverfókusz: Lefegyverzés](fortelyok.harci/manoverfokusz_lefegyverzes.md) fortéllyal jár, a fortély önmagában nem ad bónuszt.
 
 ### Lóhátról hatékony
 
@@ -27953,17 +27988,6 @@ Hatás: 100 % páncélfedésnél is használható
 
 Kimondottan alkalmas a páncél résein beszúrásra, még ha az ellenfél teljes fedésben is van.
 
-### Manőver Rávetődés hátulról alkalmas
-
-```
-id: manover_ravetodes_hatulrol_alkalmas
-Táp:     +1
-Állapot: Aktív
-Hatás: Rávetődés hátulról - észrevétlenül manőver Ellenpróba: +2
-```
-
-Hátulról, észrevétlenül való támadásra alkalmas fegyver (pl. Garott: a hurok a nyakra feszül).
-
 ### Manőver Távoltartás alkalmas
 
 ```
@@ -28080,6 +28104,22 @@ Hatás:    találatkor azonnali halál;
 
 A fegyver teljes ereje csak aquir kézben bontakozik ki. Példa: Aquir nyílpuska.
 
+### Távharc Behálózás
+
+```
+id: tavharc_behalozas
+Táp:     +4
+Állapot: aktív
+Feltétel: Célzó dobás találat
+Hatás:    Harci helyzet: Blokkolt - erősen
+             (amíg a célpont egy Akcióval
+             ki nem szabadítja magát)
+```
+
+A célpontra borul, és erősen akadályozza a mozgásban. Példa: Dobóháló.
+
+Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
 ### Távharc Értékek csak készítő kezében
 
 ```
@@ -28093,17 +28133,49 @@ Hatás: az értékek csak ekkor érvényesek;
 
 Az egyedi (elf) íj teljes értéke csak a készítőjének jár. Példa: Elf íj.
 
-### Távharc Közeli lövés automatikus bónusz
+### Távharc Hurok
 
 ```
-id: tavharc_kozeli_loves_automatikus_bonusz
-Táp:     +4
-Állapot: Aktív
+id: tavharc_hurok
+Táp:     +2
+Állapot: aktív
+Feltétel: Célzó dobás találat
+Hatás:    Harci helyzet: Blokkolt - közepesen
+             (amíg a célpont egy Akcióval
+             ki nem szabadítja magát)
+```
+
+A célpontra szorul, és akadályozza a mozgásban. Példa: Lasszó.
+
+Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+
+### Távharc Közeli célra pontos
+
+```
+id: tavharc_kozeli_celra_pontos
+Táp:     +2
+Állapot: aktív
 Feltétel: célpont az 1. Cellában
-Hatás:    automatikus Közeli lövés fortély CÉ:+10
+Hatás:    CÉ:+3
 ```
 
-Közeli célra a fegyver automatikusan megkapja a Közeli lövés fortély bónuszát. Példa: Hajítótőr.
+Közeli célpontra különösen pontos. Példa: Hajítótőr (legfeljebb `3` méterre).
+
+Kapcsolódik: [Cella](072_01_tavharc_ve_oszto_cella.md#cella)
+
+### Távharc Lábra tekeredik
+
+```
+id: tavharc_labra_tekeredik
+Táp:     +4
+Állapot: aktív
+Feltétel: Célzó dobás találat
+Hatás:    Harci helyzet: Földön fekve
+```
+
+A célpont lábára tekeredik és elejti. Példa: Bola.
+
+Harci helyzet: [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve)
 
 ### Távharc Újratöltés (Kharei)
 
@@ -28111,8 +28183,8 @@ Közeli célra a fegyver automatikusan megkapja a Közeli lövés fortély bónu
 id: tavharc_ujratoltes_kharei
 Táp:     +4
 Állapot: Aktív
-Hatás: míg a tár ki nem fogy, sebesség-büntetés
-       nélkül lő; utána újratöltés 1 kör (KM)
+Hatás: 5 lövéses tár, körönként 1 lövés;
+       az 5. lövés után újratöltés: 1 kör
 ```
 
 Tölténytáras nyílpuska. Példa: Kharei nyílpuska.
@@ -28135,7 +28207,7 @@ Hatás: sebző találat után ~20% esély, hogy beakad és
        harc közben nem húzható ki (KM dönti el)
 ```
 
-A "Beakad (40%)" enyhébb változata: bárdoknál, baltáknál, amelyek ritkábban ragadnak be.
+A "Beakad (40%)" enyhébb változata: vágófegyvereknél (bárdok, balták, Béltépő), amelyek ritkábban ragadnak be, és a kétkezes Szigonynál, amelyet két kézzel könnyebb kirántani.
 
 ### Beakad (40%)
 
@@ -28242,6 +28314,20 @@ Hatás:    passzív fél (akié a fegyver)
 ```
 
 Fegyvered nyele fából készült, az ellenfél az ilyet könnyebben eltöri.
+
+### Törékeny penge
+
+```
+id: torekeny_penge
+Táp:     -1
+Állapot: passzív
+Feltétel: passzív fél; ellenfél fegyvere fém
+Hatás:    passzív fél (akié a fegyver)
+          Fegyvertörés manőver Ellenpróba: -2
+          (könnyebb eltörni)
+```
+
+Fegyvered pengéje vékony, az ellenfél az ilyet könnyebben eltöri.
 
 ### Manőver Lefegyverezés ellene könnyebb
 
@@ -28601,6 +28687,8 @@ egykezes:  TÉ:6, VÉ:6, SP:+6, Erőlimit:2,  Átütés:0
 ### Kétkezes fegyverek egy kézzel forgatva
 
 ```
+Fegyverfogás: egyfegyveres (kizárólag)
+
 → TÉ:-4,  VÉ:-4
 → Átütés: 0
 → Erőbónusz limit: 0
@@ -28640,7 +28728,7 @@ Béltépő
     Belharcos fegyver
     Páncéltalant jobban sebez
     Pocsék védekező (páncélos ellen)
-    Beakad (40%)
+    Beakad (20%)
     Övön hordható
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -28693,6 +28781,77 @@ Dzsambia
     Páncéltalant jobban sebez
     Manőver Lefegyverezés ellene könnyebb
     Övön hordható
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: -
+```
+
+```
+Garott
+  TÉ: 0;  VÉ: 0;  SP: +8
+  Sebesség: -
+  Hossz: -1
+  Átütés: 0
+  Erőlimit: 5
+  Aktorok: -
+  Sebzésjelleg: nincs
+  Sebzéstípus: elsődleges
+  Forgatás: kétkezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Övön hordható
+  Használat:
+    Orvtámadás, utána a kialakult Belharci helyzet
+    Két ép kéz
+    A célpont páncél lefedettsége 100% alatti
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: SP: az 1. kör sebzése. Szabály: Garottos támadás.
+```
+
+```
+Hárító: Alkarvédő
+  TÉ: 0;  VÉ: 2;  SP: +0
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Fegyvertörés-immunis
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: -
+```
+
+```
+Hárító: Tonfa
+  TÉ: 0;  VÉ: 2;  SP: +0
+  Sebesség: 6
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Lefegyverzés ellene nehezebb
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
   Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
@@ -28793,6 +28952,7 @@ Levéltőr
   Extrák:
     Belharcos fegyver
     Fegyvertörésre kevésbé alkalmas
+    Törékeny penge
     Manőver Precíz támadás pontosabb
     Övön hordható
   Súly: átlagos;  Min Erő: -
@@ -28927,6 +29087,28 @@ Ramiera
 ```
 
 ```
+Tonfa
+  TÉ: 2;  VÉ: 2;  SP: +1
+  Sebesség: 4
+  Hossz: 2
+  Átütés: 0
+  Erőlimit: 2
+  Aktorok:
+    botvég
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Belharcos fegyver
+    Manőver Lefegyverzés ellene nehezebb
+    Manőver Fegyvertörés ellene könnyebb (fanyél)
+    Övön hordható
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: Hárításra a gyengébb kézben: Hárító: Tonfa.
+```
+
+```
 Tőr
   Hossz: 1
   Forgatás: egykezes
@@ -28976,6 +29158,7 @@ Tőr, kígyó
   Felszerelés pont: 0
   Extrák:
     Belharcos fegyver
+    Törékeny penge
     Övön hordható
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -29072,96 +29255,34 @@ Vasököl / páncélkesztyű
   Megjegyzés: -
 ```
 
-```
-Garott
-  TÉ: 0;  VÉ: 0;  SP: +8
-  Sebesség: -
-  Hossz: -1
-  Átütés: 0
-  Erőlimit: 5
-  Aktorok: -
-  Sebzésjelleg: vágó-íves
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 0
-  Extrák:
-    Belharcos fegyver
-    SFÉ dupla ellene
-    Manőver Rávetődés hátulról alkalmas
-    Övön hordható
-  Súly: könnyű;  Min Erő: -
-  Megjegyzés: Sebzés: SP:+8 az 1. körben, +4 SP a további körökben (a fenti SP
-    mező az 1. kör értékét adja). Siker esetén (Orvtámadás Harci helyzet
-    követelmény) azonnal Belharci helyzet alakul ki, a hurok az áldozat nyakára
-    feszül. Áldozat Leforgatás/Irányítás manőverrel terelhető. Szabadulás:
-    Belharcból kibontakozás manőver, Nehézség:9 (magasabb, mint az alap). A
-    Garott használója is kiszolgáltatott: Helyhez kötve módosítókat szenved el.
-```
-
-```
-Hárító: Alkarvédő
-  TÉ: 0;  VÉ: 2;  SP: -10
-  Sebesség: 99
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Belharcos fegyver
-    Fegyvertörés-immunis
-    Hárítás csak rövid fegyver ellen
-    Övön hordható
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-10 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
-```
-
-```
-Hárító: Tonfa
-  TÉ: 0;  VÉ: 2;  SP: -3
-  Sebesség: 6
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Belharcos fegyver
-    Manőver Lefegyverzés ellene nehezebb
-    Hárítás csak rövid fegyver ellen
-    Övön hordható
-  Súly: könnyű;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-3 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
-```
-
 <!-- tag: md_table_fegyver_end -->
 
 <br />
 
 ### Garottos támadás
 
-- Követelmény: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) Harci helyzet
-- Siker esetén azonnal [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) alakul ki és a hurok az áldozat nyakára feszül, melynek sebzése:
-  - `+8 SP` az `1.körben`
-  - `+4 SP`: további körökben
-- Áldozat [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelhető, forgatható
+Követelményeit lásd a Garott adatlapján (`Használat`) ↑
 
-Szabadulás a hurokból:
+```
+Siker esetén
+  Belharci helyzet, a hurok a nyakra feszül
+  SFÉ nem érvényesül
 
-- [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s) manőverrel
-- Nehézség: `9` (magasabb)
+Sebzés
+  1. kör:         k20 + 8 SP
+  további körök:  k20 + 4 SP (támadó dobás nélkül)
 
-A Garott használója is kiszolgáltatott külső támadó ellen: [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el.
+Szabadulás
+  Manőver: Belharcból kibontakozás, Nehézség: 9
+  Támadó megsebzése itt NEM szabadít ki
+```
+
+Kapcsolódik: [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás), [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet), [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcb%C3%B3l-kibontakoz%C3%A1s)
+
+Garott használója:
+
+- [Leforgatás/Irányítás](066_06_belharcos_manoverek.md#leforgat%C3%A1sir%C3%A1ny%C3%ADt%C3%A1s) manőverrel terelheti, forgathatja áldozatát.
+- [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) módosítókat szenved el, mivel kiszolgáltatott külső támadó ellen.
 
 <br />
 
@@ -29177,6 +29298,8 @@ Ha mindkét karon/kézben az alábbi fegyverek vannak, akkor is **csak** a fenti
 
 - Hárító: Alkarvédő
 - Hárító: Tonfa
+
+Támadni a [Tonfa](#közelharci-fegyverek) nevű fegyverrel lehet, azzal viszont a hárítófegyver-szabályok nem élnek.
 
 ---
 
@@ -29194,6 +29317,51 @@ Ha mindkét karon/kézben az alábbi fegyverek vannak, akkor is **csak** a fenti
 A lenti fegyverstatisztikák automatikusan generáltak a Szilánk saját [Fegyvergenerátorrával](068_10_fegyvergenerator.md).
 
 <!-- tag: md_table_fegyver_start -->
+
+```
+Hárító: Csatakesztyű
+  TÉ: 0;  VÉ: 2;  SP: +0
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 99
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Manőver Lefegyverzés ellene nehezebb
+    Fegyvertörés-immunis
+    Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi VÉ jár.
+```
+
+```
+Hárító: Köpeny
+  TÉ: 0;  VÉ: 3;  SP: +0
+  Sebesség: 99
+  Hossz: 0
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: zúzó
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 0
+  Extrák:
+    Hárítás csak rövid fegyver ellen
+    Övön hordható
+  Használat:
+    Hárítófegyver használat fortély
+    Csak a gyengébb kézben, hárításra (támadni nem lehet vele)
+  Súly: könnyű;  Min Erő: -
+  Megjegyzés: -
+```
 
 ```
 Kard, dzsenn szablya
@@ -29217,7 +29385,6 @@ Kard, dzsenn szablya
   Felszerelés pont: 0
   Extrák:
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Lóhátról hatékony
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -29430,7 +29597,6 @@ Kard, kígyó
   Felszerelés pont: 0
   Extrák:
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Lóhátról hatékony
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -29594,6 +29760,7 @@ Kard, rapír
   Extrák:
     Lefegyverzésre alkalmas
     Fegyvertörésre kevésbé alkalmas
+    Törékeny penge
     Zúzó fegyver ellen rosszabb
     Manőver Távoltartás alkalmas
     Manőver Mesterjel alkalmas
@@ -29749,7 +29916,6 @@ Kard, szablya
   Felszerelés pont: 0
   Extrák:
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
     Lóhátról hatékony
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -29884,50 +30050,6 @@ Vívóbot
   Megjegyzés: -
 ```
 
-```
-Hárító: Csatakesztyű
-  TÉ: 0;  VÉ: 2;  SP: +0
-  Sebesség: 99
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 99
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Manőver Lefegyverzés ellene nehezebb
-    Fegyvertörés-immunis
-    Övön hordható
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Nem támadhat vele - a fenti mód csak a passzív
-    VÉ-bónuszt jelzi. Ha mindkét kéz hárítófegyvert forgat, akkor is csak ennyi
-    VÉ jár, további bónusz nem.
-```
-
-```
-Hárító: Köpeny
-  TÉ: 0;  VÉ: 3;  SP: -20
-  Sebesség: 99
-  Hossz: 0
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: zúzó
-  Sebzéstípus: elsődleges
-  Forgatás: egykezes
-  Felszerelés pont: 0
-  Extrák:
-    Hárítás csak rövid fegyver ellen
-    Övön hordható
-  Súly: könnyű;  Min Erő: -
-  Megjegyzés: Hárítófegyver: csak a gyengébb kézben forgatható, a Hárítófegyver
-    használat fortéllyal. Az SP:-20 arra a (nem rendeltetésszerű) esetre
-    vonatkozik, ha támadásra próbálják használni.
-```
-
 <!-- tag: md_table_fegyver_end -->
 
 ### Tőrkard
@@ -29938,7 +30060,7 @@ Extrái (részletek a [Fegyver Extrák](068_01_03_fegyver_extrak.md) fejezetben)
 
 ---
 
-## Kardívó hárítófegyverek
+## Kardvívó hárítófegyverek
 
 A gyengébb kezedben forgatod a [Hárítófegyver használat](fortelyok.harci/haritofegyver_hasznalat.md) szabályai szerint. Nem támadhatsz velük.
 
@@ -30032,18 +30154,73 @@ Bot, hosszú
 ```
 
 ```
-Lándzsa, átlagos
-  TÉ: 10;  VÉ: 10;  SP: +9
-  Sebesség: 9
-  Hossz: 9
-  Átütés: 2
-  Erőlimit: 99
-  Aktorok:
-    lándzsahegy-rövid-átlagos
+Kopja, harci
+  TÉ: 13;  VÉ: 13;  SP: +10
+  Sebesség: 99
+  Hossz: 4
+  Átütés: 5
+  Erőlimit: 0
+  Aktorok: -
   Sebzésjelleg: szúró
   Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+  Forgatás: egykezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Kopja lovas rohamban
+    Lefegyverzésre alkalmatlan
+  Használat:
+    Lovas harc vagy Léglovas harc
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Lándzsavívás harcmodorban forgatandó. A fegyver rögzített volta
+    miatt a személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
+    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
+    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
+```
+
+```
+Kopja, torna
+  TÉ: 13;  VÉ: 13;  SP: -3
+  Sebesség: 99
+  Hossz: 4
+  Átütés: 0
+  Erőlimit: 0
+  Aktorok: -
+  Sebzésjelleg: szúró
+  Sebzéstípus: elsődleges
+  Forgatás: egykezes
+  Felszerelés pont: 2;  Akadály: 2
+  Extrák:
+    Kopja lovas rohamban
+    Lefegyverzésre alkalmatlan
+  Használat:
+    Lovas harc vagy Léglovas harc
+  Súly: átlagos;  Min Erő: -
+  Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
+    személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
+    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
+    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
+```
+
+```
+Lándzsa, átlagos
+  Hossz: 9
+  Forgatás: másfélkezes
+  Aktorok:
+    lándzsahegy-rövid-átlagos
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 10;  VÉ: 10;  SP: +9
+      Sebesség: 9
+      Átütés: 2
+      Erőlimit: 99
+    lándzsahegy-rövid-átlagos (1 kézzel)
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 8;  SP: +9
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Beszorítható (nagyon)
@@ -30056,17 +30233,24 @@ Lándzsa, átlagos
 
 ```
 Lándzsa, keskeny hegyű
-  TÉ: 10;  VÉ: 10;  SP: +8
-  Sebesség: 9
   Hossz: 9
-  Átütés: 4
-  Erőlimit: 99
+  Forgatás: másfélkezes
   Aktorok:
     lándzsahegy-rövid-keskeny
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 10;  VÉ: 10;  SP: +8
+      Sebesség: 9
+      Átütés: 4
+      Erőlimit: 99
+    lándzsahegy-rövid-keskeny (1 kézzel)
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 8;  SP: +8
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Manőver Precíz támadás - rések között
@@ -30080,17 +30264,24 @@ Lándzsa, keskeny hegyű
 
 ```
 Lándzsa, széles hegyű
-  TÉ: 10;  VÉ: 10;  SP: +10
-  Sebesség: 9
   Hossz: 9
-  Átütés: 0
-  Erőlimit: 99
+  Forgatás: másfélkezes
   Aktorok:
     lándzsahegy-rövid-széles
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 10;  VÉ: 10;  SP: +10
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 99
+    lándzsahegy-rövid-széles (1 kézzel)
+      Sebzésjelleg: szúró
+      Sebzéstípus: elsődleges
+      TÉ: 8;  VÉ: 8;  SP: +10
+      Sebesség: 9
+      Átütés: 0
+      Erőlimit: 2
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Páncéltalant jobban sebez
@@ -30166,6 +30357,7 @@ Szigony, egykezes
   Forgatás: egykezes
   Felszerelés pont: 0
   Extrák:
+    Lefegyverzésre alkalmas
     Páncéltalant jobban sebez
     Beakad (40%)
     Manőver Fegyvertörés ellene könnyebb (fanyél)
@@ -30187,60 +30379,15 @@ Szigony, kétkezes
   Forgatás: kétkezes
   Felszerelés pont: 2;  Akadály: 1
   Extrák:
-    Lefegyverzésre kevésbé alkalmas
+    Lefegyverzésre alkalmas
     Páncéltalant jobban sebez
-    Beakad (40%)
+    Beakad (20%)
     Beszorítható (nagyon)
     Manőver Fegyvertörés ellene könnyebb (fanyél)
     Manőver Távoltartás alkalmas
     Manőver Lovas megakasztása
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
-```
-
-```
-Kopja, harci
-  TÉ: 13;  VÉ: 13;  SP: +10
-  Sebesség: 99
-  Hossz: 4
-  Átütés: 5
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 2
-  Extrák:
-    Kopja lovas rohamban
-    Lefegyverzésre alkalmatlan
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Csak lovon használható, Lándzsavívás harcmodorban forgatandó. A
-    fegyver rögzített volta miatt a személyes Erőbónusz nem számít (Erőlimit:0)
-    - a ló lendülete már beszámításra került a Sebzés értékbe. Lovas roham
-    taktika esetén a Sebzéshez +10 SP bónusz jár (a fenti SP mező ezt NEM
-    tartalmazza).
-```
-
-```
-Kopja, torna
-  TÉ: 13;  VÉ: 13;  SP: -3
-  Sebesség: 99
-  Hossz: 4
-  Átütés: 0
-  Erőlimit: 0
-  Aktorok: -
-  Sebzésjelleg: szúró
-  Sebzéstípus: elsődleges
-  Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 2
-  Extrák:
-    Kopja lovas rohamban
-    Lefegyverzésre alkalmatlan
-  Súly: átlagos;  Min Erő: -
-  Megjegyzés: Puhafa, lovagi tornákra való. A fegyver rögzített volta miatt a
-    személyes Erőbónusz nem számít (Erőlimit:0) - a ló lendülete már
-    beszámításra került a Sebzés értékbe. Lovas roham taktika esetén a Sebzéshez
-    +10 SP bónusz jár (a fenti SP mező ezt NEM tartalmazza).
 ```
 
 <!-- tag: md_table_fegyver_end -->
@@ -30551,8 +30698,8 @@ Korbács
   Extrák:
     Fegyvertörésre alkalmatlan
     SFÉ dupla ellene
-    Pajzs megkerülése
     Fegyvertörés-immunis
+    Pajzs megkerülése
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
 ```
@@ -30576,7 +30723,6 @@ Ostor
     SFÉ dupla ellene
     Beszorítható (nagyon)
     Pajzs megkerülése
-    Fegyvertörés-immunis
     Manőver Távoltartás alkalmas
   Súly: átlagos;  Min Erő: -
   Megjegyzés: -
@@ -30600,10 +30746,9 @@ Ostorkard
     Lefegyverzésre alkalmas
     Fegyvertörésre alkalmatlan
     Páncéltalant jobban sebez
-    SFÉ dupla ellene
+    Fegyvertörés-immunis
     Beszorítható (nagyon)
     Pajzs megkerülése
-    Fegyvertörés-immunis
     Manőver Távoltartás alkalmas
   Súly: átlagos;  Min Erő: -
   Megjegyzés: Urumi néven is ismert.
@@ -30640,44 +30785,182 @@ Mf: 3.fok: -
 
 Ezeknél a fegyvereknél a **Hajítás** harcmodort használjuk.
 
-A Hajítófegyverek sebzése általánosságban **Szúró** jellegű. Ahol ez másként van, ott az adott fegyver leírásánál a "Speciális/Megjegyzés" oszlopban ezt külön feltüntetjük.
+A Hajítófegyverek sebzése általánosságban **Szúró** jellegű. A kivételeket a fegyver "Sebzésjelleg" sora mutatja.
 
- Az [Erőbónusz](064_02_06_erobonusz_erolimit.md) és [Erőbónusz limit](064_02_06_erobonusz_erolimit.md#er%C5%91b%C3%B3nusz-limit) hajítófegyverek esetén is a szokásos módon működik.
+Az [Erőbónusz](064_02_06_erobonusz_erolimit.md) és [Erőbónusz limit](064_02_06_erobonusz_erolimit.md#er%C5%91b%C3%B3nusz-limit) hajítófegyverek esetén is a szokásos módon működik.
 
-<!-- tag: md_table_tavfegyver_start -->
+A lenti fegyverstatisztikák automatikusan generáltak. Az Extrák leírása: [Fegyver Extrák](068_01_03_fegyver_extrak.md).
 
-| Fegyver                        | CÉ  | Osztó |  SP   | Sebesség | Sebzés módja |  Forgatás módja   | Erőbónusz limit | Átütés |           Hatótáv | Kategória | Speciális / Megjegyzés                                                                                      |
-| ------------------------------ | :-: | :---: | :---: | :------: | :----------: | :---------------: | :-------------: | :----: | ----------------: | :-------: | ----------------------------------------------------------------------------------------------------------- |
-| 🔆 Nem dobásra készített tárgy | `0` |  `1`  | `-5`  |  `6-9`   |   `S/V/Z`    | egykezes/kétkezes |       `2`       |  `0`   |     `5-10m + Erő` |  hajító   |                                                                                                             |
-| Bola                           | `0` |  `2`  |   -   |   `11`   |      -       |     kétkezes      |       `0`       |  `0`   |             `20m` |  hajító   |                                                                                                             |
-| Dárda                          | `3` |  `3`  | `+3`  |   `9`    |     `S`      |     egykezes      |      `99`       |  `3`   |  `5m + (Erő x 3)` |  hajító   | Követelmény: Erő `+0`.<br />Pajzsba dobva megakad és bénítja a pajzsot ([Pajzsbénító - szálfegyver](068_01_03_fegyver_extrak.md#pajzsbénító---szálfegyver) extra)   |
-| Dobócsillag                    | `1` |  `2`  | `-3`  |   `5`    |     `S`      |     egykezes      |       `0`       |  `0`   |             `15m` |  hajító   | `SFÉ` duplán számít ellene                                                                                  |
-| Dobóháló                       | `0` |  `2`  |   -   |   `11`   |      -       |     kétkezes      |       `0`       |  `0`   |        `4m + Erő` |  hajító   | Pajzsra dobva megakad és bénítja azt ([Pajzsbénító - kisebb](068_01_03_fegyver_extrak.md#pajzsbénító---kisebb) extra)         |
-| Hajítóbárd                     | `2` |  `3`  | `+2`  |   `7`    |     `Z`      |     egykezes      |      `99`       |  `0`   | `20m + (Erő x 4)` |  hajító   | Pajzsba dobva megakad és bénítja a pajzsot ([Pajzsbénító - kisebb](068_01_03_fegyver_extrak.md#pajzsbénító---kisebb) extra)   |
-| Hajítótőr                      | `2` |  `3`  | `+0`  |   `6`    |     `S`      |     egykezes      |       `1`       |  `0`   |             `10m` |  hajító   | Automatikusan jár rá a **Közeli lövés** fortélynál leírt `CÉ:+10` bónusz ha a célpont az `1.` Cellában van. |
-| Kő                             | `1` |  `2`  | `-10` |   `6`    |     `Z`      |     egykezes      |       `0`       |  `0`   | `20m + (Erő x 5)` |  hajító   |                                                                                                             |
-| Lasszó                         | `0` |  `1`  |   -   |   `10`   |      -       |     kétkezes      |       `0`       |  `0`   |             `10m` |  hajító   | Sebesülés az esés következtében lehet.                                                                      |
-| Parittya                       | `1` |  `3`  | `+2`  |   `10`   |     `Z`      |     egykezes      |       `2`       |  `0`   |             `70m` |  hajító   | `SFÉ` duplán számít ellene                                                                                  |
-| Ramiera                        | `0` |  `2`  | `+0`  |   `7`    |     `S`      |     egykezes      |       `0`       |  `0`   |             `10m` |  hajító   |                                                                                                             |
-| Tőr                            | `1` |  `2`  | `+0`  |   `7`    |     `S`      |     egykezes      |       `0`       |  `0`   |             `10m` |  hajító   |                                                                                                             |
+<!-- tag: md_table_tavfegyver_hajitas_start -->
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Bola
+  CÉ: 0;  Osztó: 2;  SP: -
+  Sebesség: 11
+  Hatótáv: 20m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: -
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Lábra tekeredik
+  Megjegyzés: -
+```
+
+```
+Dárda
+  CÉ: 3;  Osztó: 3;  SP: +3
+  Sebesség: 9
+  Hatótáv: 5m + (Erő x 3)
+  Átütés: 3
+  Erőlimit: 99
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Pajzsbénító - szálfegyver
+  Megjegyzés: Követelmény: Erő +0.
+```
+
+```
+Dobócsillag
+  CÉ: 1;  Osztó: 2;  SP: -3
+  Sebesség: 5
+  Hatótáv: 15m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Távharc SFÉ duplán számít ellene
+  Megjegyzés: -
+```
+
+```
+Dobóháló
+  CÉ: 0;  Osztó: 2;  SP: -
+  Sebesség: 11
+  Hatótáv: 4m + Erő
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: -
+  Forgatás: kétkezes
+  Extrák:
+    Pajzsbénító - kisebb
+    Távharc Behálózás
+  Megjegyzés: -
+```
+
+```
+Hajítóbárd
+  CÉ: 2;  Osztó: 3;  SP: +2
+  Sebesség: 7
+  Hatótáv: 20m + (Erő x 4)
+  Átütés: 0
+  Erőlimit: 99
+  Sebzésjelleg: zúzó
+  Forgatás: egykezes
+  Extrák:
+    Pajzsbénító - kisebb
+  Megjegyzés: -
+```
+
+```
+Hajítótőr
+  CÉ: 2;  Osztó: 3;  SP: +0
+  Sebesség: 6
+  Hatótáv: 10m
+  Átütés: 0
+  Erőlimit: 1
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Távharc Közeli célra pontos
+  Megjegyzés: -
+```
+
+```
+Kő
+  CÉ: 1;  Osztó: 2;  SP: -10
+  Sebesség: 6
+  Hatótáv: 20m + (Erő x 5)
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: zúzó
+  Forgatás: egykezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Lasszó
+  CÉ: 0;  Osztó: 1;  SP: -
+  Sebesség: 10
+  Hatótáv: 10m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: -
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Hurok
+  Megjegyzés: Sebesülés az esés következtében lehet.
+```
+
+```
+Parittya
+  CÉ: 1;  Osztó: 3;  SP: +2
+  Sebesség: 10
+  Hatótáv: 70m
+  Átütés: 0
+  Erőlimit: 2
+  Sebzésjelleg: zúzó
+  Forgatás: egykezes
+  Extrák:
+    Távharc SFÉ duplán számít ellene
+  Megjegyzés: -
+```
+
+```
+Ramiera
+  CÉ: 0;  Osztó: 2;  SP: +0
+  Sebesség: 7
+  Hatótáv: 10m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Tőr
+  CÉ: 1;  Osztó: 2;  SP: +0
+  Sebesség: 7
+  Hatótáv: 10m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+<!-- tag: md_table_tavfegyver_hajitas_end -->
 
 ### 🔆 Nem dobásra készített tárgy
 
 Nevében a lényeg. Sámli, borospalack, kisasztal, malomkő...
 
 ```
-CÉ: 0 (mindig)
-Osztó: 1
-SP: [-5] (KM dönt)
-Sebesség: 6-9
-Sebzés: S/V/Z (KM dönt)
-Forgatás: egy/kétkezes
-Erőbónusz limit: [2]
-Átütés: 0
-Hatótáv: 5-10m + Erő
-Kategória: hajító
+Nem dobásra készített tárgy
+  CÉ: 0 (mindig);  Osztó: 1;  SP: [-5] (KM dönt)
+  Sebesség: 6-9
+  Hatótáv: 5-10m + Erő
+  Átütés: 0
+  Erőlimit: [2]
+  Sebzésjelleg: szúró / vágó / zúzó (KM dönt)
+  Forgatás: egykezes / kétkezes
+  Extrák: -
 ```
 
 A harcértékek a tárgy jellegétől függnek, de a fenti értékek fölé nem nyúlhatnak.
@@ -30698,7 +30981,9 @@ Kapcsolódó fortély: [Alkalmatlan tárgyak hajítása](fortelyok.tavharc/alkal
 
 ## Lőfegyverek harcértékei
 
-A Lőfegyverek sebzése általánosságban **Szúró** jellegű. Ahol ez másként van, ott az adott fegyver leírásánál a "**Speciális/Megjegyzés**" oszlopban ezt külön feltüntetjük.
+A Lőfegyverek sebzése általánosságban **Szúró** jellegű. A kivételeket a fegyver "Sebzésjelleg" sora mutatja.
+
+A lenti fegyverstatisztikák automatikusan generáltak. Az Extrák leírása: [Fegyver Extrák](068_01_03_fegyver_extrak.md).
 
 Íjaknál az **Erőbónusz** mindig hozzáadódik az **SP** értékhez, az **Erőbónusz limit**ig.
 
@@ -30706,19 +30991,75 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 
 ### Íjász lőfegyverek
 
-<!-- tag: md_table_tavfegyver_start -->
+<!-- tag: md_table_tavfegyver_ijaszat_start -->
 
-| Fegyver                 | CÉ  | Osztó |   SP   | Sebesség | Sebzés módja | Forgatás módja | Erőbónusz limit | Átütés | Hatótáv | Kategória | Speciális / Megjegyzés                                                     |
-| ----------------------- | :-: | :---: | :----: | :------: | :----------: | :------------: | :-------------: | :----: | ------: | --------- | -------------------------------------------------------------------------- |
-| Rövid íj                | `3` |  `4`  |  `+1`  |   `6`    |     `S`      |    kétkezes    |       `2`       |  `0`   |   `60m` | lőfegyver |                                                                            |
-| Hosszú íj               | `4` |  `4`  |  `+3`  |   `8`    |     `S`      |    kétkezes    |       `3`       |  `0`   |  `120m` | lőfegyver |                                                                            |
-| Visszacsapó íj          | `3` |  `4`  |  `+4`  |   `8`    |     `S`      |    kétkezes    |       `4`       |  `3`   |  `160m` | lőfegyver |                                                                            |
-| Elf íj                  | `5` |  `5`  |  `+4`  |   `7`    |     `S`      |    kétkezes    |       `0`       |  `0`   |  `120m` | lőfegyver | Csak a készítője (és egyben birtokosa) kezében érvényesek ezek az értékek. |
-| Elf íj - nem elf kézben | `4` |  `4`  |  `+3`  |   `8`    |     `S`      |    kétkezes    |       `0`       |  `0`   |  `120m` | lőfegyver |                                                                            |
-| Fúvócső, kicsi          | `2` |  `3`  | spec\* |   `9`    |     `S`      |    egykezes    |       `0`       |  `0`   |   `16m` | lőfegyver | `k20` dobásnál: `20`-as dobás: `1 ÉP`, különben `0 ÉP`                     |
-| Fúvócső, vadász         | `3` |  `4`  | `-10`  |   `10`   |     `S`      |    kétkezes    |       `0`       |  `0`   |   `30m` | lőfegyver |                                                                            |
+```
+Elf íj
+  CÉ: 5;  Osztó: 5;  SP: +4
+  Sebesség: 7
+  Hatótáv: 120m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Értékek csak készítő kezében
+  Megjegyzés: -
+```
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Elf íj - nem elf kézben
+  CÉ: 4;  Osztó: 4;  SP: +3
+  Sebesség: 8
+  Hatótáv: 120m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Hosszú íj
+  CÉ: 4;  Osztó: 4;  SP: +3
+  Sebesség: 8
+  Hatótáv: 120m
+  Átütés: 0
+  Erőlimit: 3
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Rövid íj
+  CÉ: 3;  Osztó: 4;  SP: +1
+  Sebesség: 6
+  Hatótáv: 60m
+  Átütés: 0
+  Erőlimit: 2
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Visszacsapó íj
+  CÉ: 3;  Osztó: 4;  SP: +4
+  Sebesség: 8
+  Hatótáv: 160m
+  Átütés: 3
+  Erőlimit: 4
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+<!-- tag: md_table_tavfegyver_ijaszat_end -->
 
 ---
 
@@ -30728,20 +31069,119 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 
 🔆 Az Erőbónusz **nem** adódik hozzá a Lövész lőfegyverek **SP** értékéhez.
 
-🔆 A Kézi nyílpuska kivételével mindegyik nyílpuska kétkezes fegyver.
+🔆 A Kézi és az Aquir nyílpuska kivételével mindegyik nyílpuska kétkezes fegyver.
 
-<!-- tag: md_table_tavfegyver_start -->
+<!-- tag: md_table_tavfegyver_loveszet_start -->
 
-| Fegyver            | CÉ  | Osztó |      SP      | Sebesség | Sebzés módja | Forgatás módja | Erőbónusz | Átütés | Hatótáv | Speciális / Megjegyzés                                       |
-| ------------------ | :-: | :---: | :----------: | :------: | :----------: | -------------- | :-------: | :----: | :-----: | ------------------------------------------------------------ |
-| Kézi nyílpuska     | `3` |  `4`  |     `+0`     |   `-1`   |     `S`      | egykezes       |    `0`    |  `0`   |  `20m`  | A kézi nyílpuska kevésbé pontos fegyver kis mérete miatt.    |
-| Nyílpuska          | `5` |  `5`  |     `+6`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `8`   |  `50m`  |                                                              |
-| Nehéz nyílpuska    | `5` |  `5`  |    `+14`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `15`  |  `80m`  |                                                              |
-| Shad0ni páncéltörő | `0` |  `6`  |    `+20`     |   `-1`   |     `Z`      | kétkezes       |    `0`    |  `20`  | `120m`  | Újratöltés: 1 emberrel: `3` kör, 2 emberrel: `1` kör         |
-| Kharei nyílpuska   | `4` |  `4`  |     `+3`     |   `-1`   |     `S`      | kétkezes       |    `0`    |  `0`   |  `50m`  | Míg ki nem fogy a tár. Újratöltés: `1` kör                   |
-| Aquir nyílpuska    | `6` |  `5`  | `halál / +6` |   `-1`   |     `S`      | egykezes       |    `0`    |  `20`  |  `50m`  | Halálos hatása és Átütés értéke csak aquir kézben érvényesül |
+```
+Aquir nyílpuska
+  CÉ: 6;  Osztó: 5;  SP: +6
+  Sebesség: -
+  Hatótáv: 50m
+  Átütés: 20
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Távharc Aquir kézben azonnali halál
+  Megjegyzés: -
+```
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Fúvócső, kicsi
+  CÉ: 2;  Osztó: 3;  SP: -
+  Sebesség: 9
+  Hatótáv: 16m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák:
+    Távharc Fúvócső (kicsi) hatás
+  Megjegyzés: -
+```
+
+```
+Fúvócső, vadász
+  CÉ: 3;  Osztó: 4;  SP: -10
+  Sebesség: 10
+  Hatótáv: 30m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Kézi nyílpuska
+  CÉ: 3;  Osztó: 4;  SP: +0
+  Sebesség: -
+  Hatótáv: 20m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: egykezes
+  Extrák: -
+  Megjegyzés: A kézi nyílpuska kevésbé pontos fegyver kis mérete miatt.
+```
+
+```
+Kharei nyílpuska
+  CÉ: 4;  Osztó: 4;  SP: +3
+  Sebesség: -
+  Hatótáv: 50m
+  Átütés: 0
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Újratöltés (Kharei)
+  Megjegyzés: -
+```
+
+```
+Nehéz nyílpuska
+  CÉ: 5;  Osztó: 5;  SP: +14
+  Sebesség: -
+  Hatótáv: 80m
+  Átütés: 15
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Nyílpuska
+  CÉ: 5;  Osztó: 5;  SP: +6
+  Sebesség: -
+  Hatótáv: 50m
+  Átütés: 8
+  Erőlimit: 0
+  Sebzésjelleg: szúró
+  Forgatás: kétkezes
+  Extrák: -
+  Megjegyzés: -
+```
+
+```
+Shad0ni páncéltörő
+  CÉ: 0;  Osztó: 6;  SP: +20
+  Sebesség: -
+  Hatótáv: 120m
+  Átütés: 20
+  Erőlimit: 0
+  Sebzésjelleg: zúzó
+  Forgatás: kétkezes
+  Extrák:
+    Távharc Újratöltés (Shad0ni)
+  Megjegyzés: -
+```
+
+<!-- tag: md_table_tavfegyver_loveszet_end -->
 
 ---
 
@@ -30749,16 +31189,61 @@ Egy helyen rögzített "lengő" anyagok könnyen megfoghatják az íjász löved
 
 🔆 Az Erőbónusz **nem** adódik hozzá a lövedékek **SP** értékéhez.
 
-<!-- tag: md_table_tavfegyver_start-->
+<!-- tag: md_table_tavfegyver_magikus_start -->
 
-| Fegyver      | CÉ  | Osztó |   SP   | Sebesség | Sebzés módja | Forgatás módja | Erőbónusz | Átütés | Hatótáv | Speciális / Megjegyzés |
-| ------------ | :-: | :---: | :----: | :------: | :----------: | -------------- | :-------: | :----: | :-----: | ---------------------- |
-| Mágiatáv I   | `1` |  `1`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
-| Mágiatáv II  | `2` |  `2`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
-| Mágiatáv III | `3` |  `3`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
-| Mágiatáv IV  | `4` |  `4`  | `spec` |  `spec`  |    `spec`    | `spec`         |    `0`    | `spec` | `spec`  |                        |
+```
+Mágiatáv I
+  CÉ: 1;  Osztó: 1;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
 
-<!-- tag: md_table_tavfegyver_end -->
+```
+Mágiatáv II
+  CÉ: 2;  Osztó: 2;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
+
+```
+Mágiatáv III
+  CÉ: 3;  Osztó: 3;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
+
+```
+Mágiatáv IV
+  CÉ: 4;  Osztó: 4;  SP: spec
+  Sebesség: spec
+  Hatótáv: spec
+  Átütés: spec
+  Erőlimit: 0
+  Sebzésjelleg: spec
+  Forgatás: spec
+  Extrák: -
+  Megjegyzés: Varázslat-specifikus SP/Hatótáv/Sebesség
+```
+
+<!-- tag: md_table_tavfegyver_magikus_end -->
 
 ---
 
@@ -30807,6 +31292,8 @@ Kis Pajzs
   Felszerelés pont: 0
   Extrák:
     Belharcos fegyver
+  Használat:
+    Pajzshasználat fortély
   Súly: könnyű;  Min Erő: -
   Megjegyzés: -
 ```
@@ -30826,6 +31313,8 @@ Közepes Pajzs
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
+  Használat:
+    Pajzshasználat fortély
   Súly: átlagos;  Min Erő: 1
   Megjegyzés: -
 ```
@@ -30845,9 +31334,10 @@ Nagy Pajzs
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
+  Használat:
+    Pajzshasználat fortély
   Súly: nehéz;  Min Erő: 2
-  Megjegyzés: Legfeljebb 2 fegyverhossz-kategóriájú fegyver lehet a másik
-    kézben. Minden plusz 1 fegyverhossz-kategória TÉ:-3 büntetést ad.
+  Megjegyzés: -
 ```
 
 <!-- tag: md_table_pajzs_end -->
@@ -30996,7 +31486,8 @@ A két fegyver hossz-különbsége adja a [Fegyverelőny, Fegyverhátrány, Fegy
 **Forgatás felülírása**: ha egy fegyvert a hossza ellenére másképp forgatnak, a forgatás külön megadható. Ilyenkor a Felszerelés pont is a megadott forgatásból jön, a `TÉ`, `VÉ`, `SP` és Sebesség viszont a hosszé marad.
 
 ```
-Ostor, Ostorkard   hossz 9, egykezes   Felsz. 0
+Ostor, Ostorkard   hossz 9, egykezes      Felsz. 0
+Lándzsák           hossz 9, másfélkezes   Felsz. 1
 ```
 
 ### ⚜️ Aktorok
@@ -31201,12 +31692,13 @@ másfélkezes · 1 kézzel
 
 kétkezes · 1 kézzel
   TÉ:-4, VÉ:-4, Átütés:0, Erőbónusz-limit 0
-  → szituáció (pajzs, kiesett kéz)
+  → szituáció (kiesett kéz),
+    csak egyfegyveres fogással
 
 Az SP egyik esetben sem változik.
 ```
 
-Részletek: [Másfél- és kétkezes fegyverek egy kézzel](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md).
+Részletek: [Másfél- és kétkezes fegyverek egy kézzel](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md). Pajzs mellett kétkezes fegyver nem forgatható, lásd [Pajzs mellett viselt fegyverek korlátozása](064_02_10_pajzsok_pajzshasznalat.md#pajzs-mellett-viselt-fegyverek-korlátozása).
 
 <br />
 
@@ -31417,7 +31909,6 @@ súly nehéz vagy súlyos, és    Pajzsrongáló
 
 láncos                        Láncos: pajzs VÉ felezés
 hajlékony                     Pajzs megkerülése
-                              Fegyvertörés-immunis
 fanyelű nyél                  Manőver Fegyvertörés ellene
                                 könnyebb (fanyél)
 ```
@@ -33050,8 +33541,9 @@ Nyílpuskával csak minden `2.` körben lehetséges lőni. Ilyenkor a lövés ut
 
 Ugyan veszélyes fegyverek, de újratöltésük körülményes:
 
-- Nincs Sebesség értékük (`-1`)
+- Nincs Sebesség értékük
 - Csak minden `2.körben` lehetséges velük lőni. Ilyenkor a lövés utáni körben az [Akciód](063_01_harci_kor.md#3-akció) kizárólag az újratöltésben merül ki, mást nem cselekedhetsz. [Mozgásodat](063_01_harci_kor.md#2-mozgás) viszont továbbra is elhasználhatod - ebben nincs megkötés.
+- Kivétel: a táras Kharei nyílpuska (lásd [Távharc Újratöltés (Kharei)](068_01_03_fegyver_extrak.md#távharc-újratöltés-kharei) extra)
 
 🔆 [Nyílpuska újratöltés fejlesztése](fortelyok.tavharc/nyilpuska_ujratoltes_fejlesztese.md) fortély enyhít a fentieken.
 
@@ -33333,9 +33825,9 @@ A távolsági fegyverek több kategóriába sorolhatóak attól függően, hogy 
 
 A lenti általános értékek irányadóak - a konkrét fegyverek jellemzői az alábbi linkeken találhatóak:
 
-### → [Hajítófegyverek táblázata](068_07_hajitofegyverek.md)
+### → [Hajítófegyverek](068_07_hajitofegyverek.md)
 
-### → [Lőfegyverek táblázata](068_08_lofegyverek.md)
+### → [Lőfegyverek](068_08_lofegyverek.md)
 
 ---
 
@@ -33444,7 +33936,7 @@ Harckeret =
 
 ✅ [Harckeret](063_04_tamadasok_szama_fegyverrel.md#harckeret) rendszert használjuk
 
-🏹 Távolsági fegyverek **Sebesség** értékeit lásd itt: [Hajítófegyverek táblázata](068_07_hajitofegyverek.md), [Lőfegyverek táblázata](068_08_lofegyverek.md)
+🏹 Távolsági fegyverek **Sebesség** értékeit lásd itt: [Hajítófegyverek](068_07_hajitofegyverek.md), [Lőfegyverek](068_08_lofegyverek.md)
 
 ❌ [Nyílpuskáknak](075_nyilpuskak_ujratoltese.md) nincs **Sebesség** értéke. Ezt mérsékelheti a [Nyílpuska újratöltés fejlesztése](fortelyok.tavharc/nyilpuska_ujratoltes_fejlesztese.md) harci fortély
 
@@ -34661,12 +35153,15 @@ Törésből meggyógyul, csonkolásból nem.
 ```
 Abban a kézben semmit nem tarthatsz
   (fegyver, pajzs)
-Kétkezes fegyver nem használható
 Csak egyfegyveres fogás
+Másfélkezes és kétkezes fegyver
+  csak egy kézzel forgatható
 
 Ha az erősebb kezed:
   Gyengébb kéz harci helyzet
 ```
+
+Levonások: [Másfélkezes és kétkezes fegyverek egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md)
 
 <br />
 
