@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { szitFeltételTeljesül, szitModKezdőÁllapot, extraHordozóNév, kézbenLévőExtrák } from '../../engine/harc/manover-dobas-calc';
-import type { Karakter, Session } from '../../engine/types';
-import type { GameData } from '../../engine/data-loader';
-import type { ModositoTabla } from '../../engine/data-types';
+import { szitFeltételTeljesül, szitModKezdőÁllapot, extraHordozóNév, kézbenLévőExtrák } from '.';
+import type { Karakter, Session } from '../../types';
+import type { GameData } from '../../data-loader';
+import type { ModositoTabla } from '../../data-types';
 
 // Minimál fixtures: egy Tőrkard-szerű fegyver (pontos extrával) + taktika-feltétel forrás.
 function makeData(): GameData {

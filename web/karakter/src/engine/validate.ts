@@ -1,4 +1,4 @@
-import type { Karakter } from './types';
+import type { Karakter, Kepzettseg } from './types';
 import type { GameData } from './data-loader';
 import { EGYEDI_FORTÉLY_ID, TRADÍCIÓ_ID, képzKulcs } from './azonosito';
 import { képzettségDef, lookupFegyver } from './lookup';
@@ -73,69 +73,57 @@ export function isValidKarakter(obj: unknown): obj is Karakter {
   return validateKarakter(obj).valid;
 }
 
+const MÉRET_ILLESZKEDÉSEK = ['passzol', 'nem passzol', 'borzalmas'];
+
+/** "Ismeretlen <mi>: ..." when a filled-in value is not among the known ones. */
+const ismeretlen = (mi: string, érték: string | undefined, ismert: readonly string[]): string[] =>
+  (érték && !ismert.includes(érték) ? [`Ismeretlen ${mi}: "${érték}"`] : []);
+
+/** Létező id; többszörösnél az elem a def listájából (harcmodor: kisbetűs elem) vagy szabad szöveg ('*'). */
+function képzettségRendben({ id, elem }: Kepzettseg, data: GameData): boolean {
+  const def = képzettségDef(data, id);
+  if (!def) return false;
+  if (def.id === TRADÍCIÓ_ID) return true;
+  if (!elem) return def.többszörös.length === 0;
+  return def.többszörös[0] === '*' || def.többszörös.some(n => n.toLowerCase() === elem);
+}
+
+function páncélHibák({ alap, kidolgozottság, méret_illeszkedés, fémalapanyag }: Karakter['páncél'], { konstansok }: GameData): string[] {
+  return [
+    ...ismeretlen('páncél struktúra', alap, konstansok.páncél_struktúrák.map(s => s.struktúra)),
+    ...ismeretlen('kidolgozottság', kidolgozottság, Object.keys(konstansok.páncél_csatolt_tag_mgt.merevvért_fém)),
+    ...ismeretlen('méret_illeszkedés', méret_illeszkedés, MÉRET_ILLESZKEDÉSEK),
+    ...ismeretlen('fémalapanyag', fémalapanyag, konstansok.páncél_fémalapanyagok.map(a => a.anyag)),
+  ];
+}
+
+function fegyverHibák(k: Karakter, data: GameData): string[] {
+  const idHiba = fegyverIdHiba(k);
+  return [
+    ...k.fegyverek.flatMap(({ alap, anyag }) => [
+      ...ismeretlen('fegyver anyag', anyag, data.konstansok.fegyver_anyagok),
+      ...(alap && !lookupFegyver(data.fegyverek, alap) ? [`Ismeretlen fegyver alaptípus: "${alap}"`] : []),
+    ]),
+    ...(idHiba ? [idHiba] : []),
+  ];
+}
+
+function lényRegenerációHibák(reg: Karakter['lény_regeneráció']): string[] {
+  if (reg === undefined || (typeof reg?.vé_teljes === 'boolean' && Number.isInteger(reg.ép) && reg.ép >= 0)) return [];
+  return ['Hibás lény_regeneráció: { vé_teljes: true/false, ép: nem negatív egész } kell'];
+}
+
 /** Validate referential integrity against loaded tables. Returns error message or null. */
 export function validateKarakterData(k: Karakter, data: GameData): string | null {
-  const errors: string[] = [];
-
-  if (k.hátterek.faj && !data.fajNevek.includes(k.hátterek.faj)) {
-    errors.push(`Ismeretlen faj: "${k.hátterek.faj}"`);
-  }
-
-  const nyelvNevek = new Set(data.nyelvek.map(n => n.név));
-  if (k.anyanyelv && !nyelvNevek.has(k.anyanyelv)) {
-    errors.push(`Ismeretlen anyanyelv: "${k.anyanyelv}"`);
-  }
-
-  const fortelyIdk = new Set(data.fortelySummaries.map(d => d.id));
-  for (const f of k.fortélyok) {
-    if (f.id !== EGYEDI_FORTÉLY_ID && !fortelyIdk.has(f.id)) errors.push(`Ismeretlen fortély: "${f.id}"`);
-  }
-
-  // Képzettség: létező id; többszörösnél az elem a def listájából (harcmodor: kisbetűs elem) vagy szabad szöveg ('*').
-  for (const kep of k.képzettségek) {
-    const def = képzettségDef(data, kep.id);
-    const szabad = def && (def.többszörös[0] === '*' || def.id === TRADÍCIÓ_ID);
-    const elemOk = !kep.elem ? (def?.többszörös.length ?? 0) === 0 || def?.id === TRADÍCIÓ_ID
-      : szabad || !!def?.többszörös.some(n => n.toLowerCase() === kep.elem);
-    if (!def || !elemOk) errors.push(`Ismeretlen képzettség: "${képzKulcs(kep)}"`);
-  }
-
-  const validKidolgozottság = new Set(Object.keys(data.konstansok.páncél_csatolt_tag_mgt.merevvért_fém));
-  const validMéret = new Set(['passzol', 'nem passzol', 'borzalmas']);
-  const validAnyag = new Set(['', ...data.konstansok.páncél_fémalapanyagok.map(a => a.anyag)]);
-  const validStruktúra = new Set(['', ...data.konstansok.páncél_struktúrák.map(s => s.struktúra)]);
-
-  if (k.páncél.alap && !validStruktúra.has(k.páncél.alap)) {
-    errors.push(`Ismeretlen páncél struktúra: "${k.páncél.alap}"`);
-  }
-  if (k.páncél.kidolgozottság && !validKidolgozottság.has(k.páncél.kidolgozottság)) {
-    errors.push(`Ismeretlen kidolgozottság: "${k.páncél.kidolgozottság}"`);
-  }
-  if (k.páncél.méret_illeszkedés && !validMéret.has(k.páncél.méret_illeszkedés)) {
-    errors.push(`Ismeretlen méret_illeszkedés: "${k.páncél.méret_illeszkedés}"`);
-  }
-  if (k.páncél.fémalapanyag && !validAnyag.has(k.páncél.fémalapanyag)) {
-    errors.push(`Ismeretlen fémalapanyag: "${k.páncél.fémalapanyag}"`);
-  }
-
-  const validFegyverAnyag = new Set(data.konstansok.fegyver_anyagok as string[]);
-  for (const f of k.fegyverek) {
-    if (f.anyag && !validFegyverAnyag.has(f.anyag)) {
-      errors.push(`Ismeretlen fegyver anyag: "${f.anyag}"`);
-    }
-    if (f.alap) {
-      const found = !!lookupFegyver(data.fegyverek, f.alap);
-      if (!found) errors.push(`Ismeretlen fegyver alaptípus: "${f.alap}"`);
-    }
-  }
-
-  const idHiba = fegyverIdHiba(k);
-  if (idHiba) errors.push(idHiba);
-
-  const reg = k.lény_regeneráció;
-  if (reg !== undefined && (typeof reg?.vé_teljes !== 'boolean' || !Number.isInteger(reg?.ép) || reg.ép < 0)) {
-    errors.push('Hibás lény_regeneráció: { vé_teljes: true/false, ép: nem negatív egész } kell');
-  }
-
-  return errors.length > 0 ? errors.join('; ') : null;
+  const fortélyIdk = [EGYEDI_FORTÉLY_ID, ...data.fortelySummaries.map(d => d.id)];
+  const hibák = [
+    ...ismeretlen('faj', k.hátterek.faj, data.fajNevek),
+    ...ismeretlen('anyanyelv', k.anyanyelv, data.nyelvek.map(n => n.név)),
+    ...k.fortélyok.filter(f => !fortélyIdk.includes(f.id)).map(f => `Ismeretlen fortély: "${f.id}"`),
+    ...k.képzettségek.filter(kép => !képzettségRendben(kép, data)).map(kép => `Ismeretlen képzettség: "${képzKulcs(kép)}"`),
+    ...páncélHibák(k.páncél, data),
+    ...fegyverHibák(k, data),
+    ...lényRegenerációHibák(k.lény_regeneráció),
+  ];
+  return hibák.length > 0 ? hibák.join('; ') : null;
 }

@@ -8,6 +8,7 @@ import type { KepzettsegDef } from './data-types';
  * Megjelenítéshez EGY helyen oldjuk fel a nevet (képzettségNév / fortélyNév).
  */
 import type { GameData } from './data-loader';
+import type { Fortely } from './types';
 import { fortélyDef, képzettségDef } from './lookup';
 
 /** Képzettség-id-k, amelyek eleme harcmodor (konstansok.harcmodorok) - a megjelenített név maga az elem. */
@@ -52,6 +53,13 @@ export function képzettségNév(ref: KépzRef | string, data: Pick<GameData, 'k
   return elem ? `${név}: ${elem}` : név;
 }
 
+/** Full name for lists and titles: like `képzettségNév`, but a harcmodor keeps its base name too ("Harcmodor: Kardvívás"). */
+export function képzettségTeljesNév(kulcs: string, data: Pick<GameData, 'kepzettsegDefs'>): string {
+  const { id, elem } = bontKépzKulcs(kulcs);
+  const név = képzettségNév(kulcs, data);
+  return elem && isHarcmodorId(id) ? `${képzettségDef(data, id)?.név ?? id}: ${név}` : név;
+}
+
 /** Fortély megjelenített neve (egyedi fortélynál az elem). */
 export function fortélyNév(f: { id: string; elem?: string } | string, data: Pick<GameData, 'fortelySummaries'>): string {
   const id = typeof f === 'string' ? f : f.id;
@@ -67,6 +75,15 @@ export function képzettségSzint(képzettségek: readonly (KépzRef & { szint: 
 /** A karakter adott fortélyának legmagasabb foka (több példánynál a max; 0, ha nincs). */
 export function fortélyFok(fortélyok: readonly { id: string; fok: number }[], id: string): number {
   return fortélyok.reduce((m, f) => (f.id === id && f.fok > m ? f.fok : m), 0);
+}
+
+/**
+ * The fortélyok with this one at `fok` (0 = taken off). `elemek`: the instance's names - any of them is replaced, the first one is
+ * stored ('' = a fortély without instances).
+ */
+export function fortélyFokkal(fortélyok: Fortely[], id: string, fok: number, elemek: string[] = ['']): Fortely[] {
+  const többi = fortélyok.filter(f => !(f.id === id && elemek.includes(f.elem ?? '')));
+  return fok > 0 ? [{ id, fok, elem: elemek[0] }, ...többi] : többi;
 }
 
 /** Def lookup kulcs alapján (többszörösnél az alap def). */

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { Karakter } from './types';
 import { calcKétkezesHarc, kétkezesHosszMegfelel } from './ketkezes';
 import type { FegyverAlap } from './data-types';
+import { loadGameDataSync } from '../__tests__/load-gamedata';
 
 // Minimal weapon defs - only the fields calcKétkezesHarc reads.
 // Fegyverhossz: v2 skála (egész kategóriák, 0-12) - kard=3 (pl. Kard, lovag), tőr=1.
@@ -31,19 +32,17 @@ const konstansok = {
   harcérték_alap: { TÉ: 10, VÉ: 10 },
 };
 
-const baseInput = {
-  jobbFp: { alap: 'Kard' },
-  balFp: { alap: 'Tőr' },
-  fegyverek: [kard, tőr],
-  karakter,
-  konstansok,
-  harcmodorBonusz: [{ szint: 4, TÉ: 2, VÉ: 2 }],
-  fortelyMods: { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 },
-};
+const alapData = { fegyverek: [kard, tőr], konstansok, harcmodorBonusz: [{ szint: 4, TÉ: 2, VÉ: 2 }] };
+/** calcKétkezesHarc input: Kard (jobb) + Tőr; `data` overrides the table parts. */
+const input = (mezők: object = {}, adat: object = {}) => ({
+  jobbFp: { alap: 'Kard' }, balFp: { alap: 'Tőr' }, karakter,
+  fortélyMods: { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 }, páncélMGT: 0, merevvértBüntetés: 0,
+  ...mezők, data: { ...alapData, ...adat },
+}) as unknown as Parameters<typeof calcKétkezesHarc>[0];
 
 describe('calcKétkezesHarc', () => {
   it('computes combined values for a valid two-weapon setup (Alapeset, no MF)', () => {
-    const r = calcKétkezesHarc(baseInput)!;
+    const r = calcKétkezesHarc(input())!;
     expect(r).not.toBeNull();
     // TÉ = 10 + (5+4+3) + HM_TÉ 1 + hb 2 + alap_TÉ 3 = 28
     expect(r.TÉ).toBe(28);
@@ -62,13 +61,13 @@ describe('calcKétkezesHarc', () => {
   });
 
   it('returns null when a weapon is not found', () => {
-    expect(calcKétkezesHarc({ ...baseInput, jobbFp: { alap: 'nincsilyen' } })).toBeNull();
+    expect(calcKétkezesHarc(input({ jobbFp: { alap: 'nincsilyen' } }))).toBeNull();
   });
 
   it('over the summed length limit: allowed, but the weapons own TÉ/VÉ count as 0 (md/065_05)', () => {
     // kard 3 + tőr 1 = 4 > sum-limit 3
-    const ok = calcKétkezesHarc(baseInput)!;
-    const r = calcKétkezesHarc({ ...baseInput, konstansok: { ...konstansok, kétkezes_harc_max_össz_fegyverhossz: 3 } })!;
+    const ok = calcKétkezesHarc(input())!;
+    const r = calcKétkezesHarc(input({}, { konstansok: { ...konstansok, kétkezes_harc_max_össz_fegyverhossz: 3 } }))!;
     expect(r.alap_TÉ).toBe(0);
     expect(r.alap_VÉ).toBe(0);
     expect(r.TÉ).toBe(ok.TÉ - ok.alap_TÉ!);
@@ -76,7 +75,7 @@ describe('calcKétkezesHarc', () => {
 
   it('over the per-weapon limit: allowed, weapons own TÉ/VÉ 0 (even if the sum fits)', () => {
     const nagyKard = { ...kard, név: 'Nagy kard', fegyverhossz: 4 } as unknown as FegyverAlap;
-    const r = calcKétkezesHarc({ ...baseInput, jobbFp: { alap: 'Nagy kard' }, balFp: { alap: 'Tőr' }, fegyverek: [nagyKard, tőr] })!;
+    const r = calcKétkezesHarc(input({ jobbFp: { alap: 'Nagy kard' } }, { fegyverek: [nagyKard, tőr] }))!;
     expect(r.alap_TÉ).toBe(0);
     expect(r.alap_VÉ).toBe(0);
   });
@@ -85,31 +84,41 @@ describe('calcKétkezesHarc', () => {
     const tábla = { '0': { TÉ: 0, VÉ: 0, SP: 0, sebesség: 0, súly: 0 }, '2': { TÉ: 1, VÉ: 1, SP: 2, sebesség: 0, súly: 0 } };
     const kardI = { ...kard, idea_default: 0 } as unknown as FegyverAlap;
     const tőrI = { ...tőr, idea_default: 0 } as unknown as FegyverAlap;
-    const input = {
-      ...baseInput,
-      jobbFp: { alap: 'Kard', idea: 2 }, balFp: { alap: 'Tőr', idea: 2 },
-      fegyverek: [kardI, tőrI], fegyverIdeaTabla: tábla,
+    const adat = { fegyverek: [kardI, tőrI], fegyverIdeaTabla: tábla };
+    const ideával = { jobbFp: { alap: 'Kard', idea: 2 }, balFp: { alap: 'Tőr', idea: 2 } };
+    const nélküle = { jobbFp: { alap: 'Kard', idea: 0 }, balFp: { alap: 'Tőr', idea: 0 } };
+    const eltérés = (mezők: object, adatok: object) => {
+      const r = calcKétkezesHarc(input({ ...ideával, ...mezők }, adatok))!;
+      const b = calcKétkezesHarc(input({ ...nélküle, ...mezők }, adatok))!;
+      return { TÉ: r.TÉ - b.TÉ, VÉ: r.VÉ - b.VÉ, SP: r.SP - b.SP };
     };
     // khFok 0 (mindkét_fegyver_értékei=false): csak a NAGYOBB (Kard=jobb) TÉ/VÉ idea-ja számít; SP a jobb kézből.
-    const r0 = calcKétkezesHarc(input)!;
-    const b0 = calcKétkezesHarc({ ...input, jobbFp: { alap: 'Kard', idea: 0 }, balFp: { alap: 'Tőr', idea: 0 } })!;
-    expect(r0.TÉ - b0.TÉ).toBe(1);
-    expect(r0.VÉ - b0.VÉ).toBe(1);
-    expect(r0.SP - b0.SP).toBe(2);
+    expect(eltérés({}, adat)).toEqual({ TÉ: 1, VÉ: 1, SP: 2 });
     // khFok 1 (mindkét_fegyver_értékei=true): a kisebb (Tőr) TÉ/VÉ idea-ja IS számít.
-    const kh1 = {
-      ...input,
-      karakter: { ...karakter, fortélyok: [{ id: 'kétkezes_harc', fok: 1, elem: ''}] } as unknown as Karakter,
-      konstansok: { ...konstansok, kétkezes_harc_bónuszok: [
-        { fok: 0, harckeret: 0, mindkét_fegyver_értékei: false, mf: 'nincs' },
-        { fok: 1, harckeret: 0, mindkét_fegyver_értékei: true, mf: 'nincs' },
-      ] },
-    };
-    const r1 = calcKétkezesHarc(kh1)!;
-    const b1 = calcKétkezesHarc({ ...kh1, jobbFp: { alap: 'Kard', idea: 0 }, balFp: { alap: 'Tőr', idea: 0 } })!;
-    expect(r1.TÉ - b1.TÉ).toBe(2);
-    expect(r1.VÉ - b1.VÉ).toBe(2);
-    expect(r1.SP - b1.SP).toBe(2);
+    const kh1 = { karakter: { ...karakter, fortélyok: [{ id: 'kétkezes_harc', fok: 1, elem: '' }] } };
+    const bónuszok = [
+      { fok: 0, harckeret: 0, mindkét_fegyver_értékei: false, mf: 'nincs' },
+      { fok: 1, harckeret: 0, mindkét_fegyver_értékei: true, mf: 'nincs' },
+    ];
+    expect(eltérés(kh1, { ...adat, konstansok: { ...konstansok, kétkezes_harc_bónuszok: bónuszok } })).toEqual({ TÉ: 2, VÉ: 2, SP: 2 });
+  });
+
+  it('Mesterfegyver a Kétkezes harc foka szerint: nincs / a nagyobbé / mindkettőé', () => {
+    const mf = [{ fok: 1, TÉ: 1, VÉ: 1, SP: 1 }, { fok: 2, TÉ: 2, VÉ: 2, SP: 2 }];
+    const bónuszok = ['nincs', 'nincs', 'nagyobb', 'mindkettő'].map((m, fok) => ({ fok, harckeret: 0, mindkét_fegyver_értékei: false, mf: m }));
+    const mfTÉ = [0, 1, 2, 3].map(fok => {
+      const fortélyok = [{ id: 'kétkezes_harc', fok, elem: '' }, { id: 'mesterfegyver', fok: 2, elem: 'Kard' }, { id: 'mesterfegyver', fok: 1, elem: 'Tőr' }];
+      const r = calcKétkezesHarc(input({ karakter: { ...karakter, fortélyok } }, { konstansok: { ...konstansok, kétkezes_harc_bónuszok: bónuszok, mesterfegyver_bónuszok: mf } }))!;
+      return [r.nagyobb.mf_TÉ, r.kisebb.mf_TÉ, r.mf_TÉ];
+    });
+    expect(mfTÉ).toEqual([[0, 0, 0], [0, 0, 0], [2, 0, 2], [2, 1, 3]]);
+  });
+
+  it('azonos hossznál az ügyesebb (jobb) kéz fegyvere a nagyobb; becenév csak ha van', () => {
+    const másik = { ...kard, név: 'Szablya' };
+    const r = calcKétkezesHarc(input({ jobbFp: { alap: 'Szablya' }, balFp: { alap: 'Kard' } }, { fegyverek: [kard, másik] }))!;
+    expect([r.nagyobb.név, r.kisebb.név, r.becenév]).toEqual(['Szablya', 'Kard', undefined]);
+    expect(calcKétkezesHarc(input({ balFp: { alap: 'Tőr', név: 'Fog' } }))!.becenév).toBe('Kard + Fog');
   });
 });
 
@@ -122,11 +131,9 @@ describe('calcKétkezesHarc', () => {
  * járulék-felezést kell tenni (l. calcFegyverResults post-lépés). A teszt adat-vezérelt (nincs hardcode).
  */
 describe('Beszorítva invariáns: a kétkezes ág nem érhet el beszorítható fegyvert', () => {
-  it('kétkezes_harc_max_fegyverhossz < legkisebb beszorítható fegyverhossz', async () => {
-    const { loadGameDataSync } = await import('../__tests__/load-gamedata');
+  it('kétkezes_harc_max_fegyverhossz < legkisebb beszorítható fegyverhossz', () => {
     const data = loadGameDataSync();
-    const rows = (data.fegyverek as { fegyverhossz: number; extrák?: { id: string }[] }[]);
-    const beszoríthatóHosszak = rows
+    const beszoríthatóHosszak = data.fegyverek
       .filter(f => (f.extrák ?? []).some(e => e.id.startsWith('beszorithato')))
       .map(f => f.fegyverhossz);
     const minBeszorítható = Math.min(...beszoríthatóHosszak);

@@ -1,6 +1,6 @@
 import type { Karakter, Checkpoint } from './types';
 import { alapSession } from './fegyver-id';
-import { MAX_CHECKPOINTS } from '../ui-constants';
+import { MAX_CHECKPOINTS, MAX_CHECKPOINT_NÉV } from '../ui-constants';
 
 /** Fields excluded from snapshot - these are runtime/meta, not character state. */
 const EXCLUDED_KEYS: (keyof Karakter)[] = ['uid', 'session', 'checkpoints', 'mentés_dátum', 'schema_version'];
@@ -27,7 +27,7 @@ export function createSnapshot(karakter: Karakter): Partial<Karakter> {
 export function createCheckpoint(karakter: Karakter, név: string): Checkpoint[] {
   const cp: Checkpoint = {
     id: nanoid8(),
-    név: név.slice(0, 20),
+    név: név.slice(0, MAX_CHECKPOINT_NÉV),
     dátum: new Date().toISOString(),
     snapshot: createSnapshot(karakter),
   };
@@ -67,7 +67,7 @@ export function restoreAppend(karakter: Karakter, checkpointId: string): Karakte
   // Create a new checkpoint entry (copy of the selected) at the front
   const newCp: Checkpoint = {
     id: nanoid8(),
-    név: `← ${cp.név}`.slice(0, 20),
+    név: `← ${cp.név}`.slice(0, MAX_CHECKPOINT_NÉV),
     dátum: new Date().toISOString(),
     snapshot: structuredClone(cp.snapshot),
   };

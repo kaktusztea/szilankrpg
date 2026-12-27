@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { követelményTeljesül, követelményÁllapot } from '../../engine/harc/manover-dobas-calc';
-import type { ManoverKövetelmény } from '../../engine/data-types';
-import type { Karakter } from '../../engine/types';
-import type { GameData } from '../../engine/data-loader';
+import {
+  követelményTeljesül, követelményÁllapot, helyzetKövetelményHiány, követelményJelölés, követelményCimke, type AktívFegyverInfo,
+} from '.';
+import type { ManoverKövetelmény } from '../../data-types';
+import type { Karakter, Session } from '../../types';
+import type { GameData } from '../../data-loader';
+import { loadGameDataSync } from '../../../__tests__/load-gamedata';
 
-const data = {
-  konstansok: { fegyver_kategória_harcmodor: { kard: 'kardvívás', ököl: 'közelharc' } },
-} as unknown as GameData;
+const data = loadGameDataSync();
 
 const karakter = {
   képzettségek: [
@@ -16,6 +17,8 @@ const karakter = {
   ],
   fortélyok: [{ id: 'mesterfegyver', fok: 1, elem: ''}],
 } as unknown as Karakter;
+
+const sessionWith = (helyzetek: string[]) => ({ aktív_helyzetek: helyzetek } as unknown as Session);
 
 describe('követelményTeljesül', () => {
   it('"Harcmodor" = az aktuálisan HASZNÁLT harcmodor szintje (md/066_03); aktív fegyver nélkül manuális', () => {
@@ -133,5 +136,90 @@ describe('vagy + bármely_mód (Precíz támadás - pontra: Szúró / ostor)', (
   it('bármely_mód nélkül csak az elsődleges mód számít', () => {
     const k: ManoverKövetelmény = { erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'S' };
     expect(követelményTeljesül(k, {} as Karakter, {} as GameData, undefined, af('kardvívó', 'vágó-egyenes', 'szúró'))).toBe(false);
+  });
+});
+
+describe('fegyver_kategória: a kézben lévő fegyver kategóriája', () => {
+  const köv: ManoverKövetelmény = { erősség: 'erős', típus: 'fegyver_kategória', érték: 'kardvívó' };
+  const kard: AktívFegyverInfo = { kategória: 'kardvívó', sebzésMódja: 'vágó-egyenes', harcmodorSzint: 0 };
+  const buzogány: AktívFegyverInfo = { kategória: 'romboló', sebzésMódja: 'zúzó', harcmodorSzint: 0 };
+  it('egyezik / eltér / nincs fegyver', () => {
+    expect([kard, buzogány, null].map(f => követelményTeljesül(köv, karakter, data, undefined, f))).toEqual([true, false, null]);
+  });
+  it('rossz fegyver: Erős hiány', () => {
+    expect(követelményÁllapot([köv], karakter, data, undefined, buzogány)).toMatchObject({ erősHiány: true, normálHiány: false });
+    expect(követelményÁllapot([köv], karakter, data, undefined, kard)).toMatchObject({ erősHiány: false, normálHiány: false });
+  });
+});
+
+describe('követelményTeljesül - harci_helyzet típus', () => {
+  const orvKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'alkalmazó', érték: ['orvtámadás'] };
+  const orvVagyKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'alkalmazó', érték: ['orvtámadás', 'hátulról'] };
+  const nincsKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'alkalmazó', érték: ['belharci_helyzet'], nincs: true };
+  const célKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'harci_helyzet', kire: 'cél', érték: ['földön_fekve'] };
+  const egyébKöv: ManoverKövetelmény = { erősség: 'erős', típus: 'egyéb', leírás: 'Orvtámadás harci helyzet' };
+
+  it('aktív helyzet → true, bármelyik a listából elég', () => {
+    expect(követelményTeljesül(orvKöv, karakter, data, sessionWith(['Orvtámadás']))).toBe(true);
+    expect(követelményTeljesül(orvVagyKöv, karakter, data, sessionWith(['Hátulról támadás']))).toBe(true);
+  });
+  it('nincs a helyzet → false', () => {
+    expect(követelményTeljesül(orvKöv, karakter, data, sessionWith(['Meglepetés']))).toBe(false);
+  });
+  it('nincs: true → tagadás', () => {
+    expect(követelményTeljesül(nincsKöv, karakter, data, sessionWith([]))).toBe(true);
+    expect(követelményTeljesül(nincsKöv, karakter, data, sessionWith(['Belharci helyzet']))).toBe(false);
+  });
+  it('kire: cél → az ellenfél sessionje; nélküle null', () => {
+    expect(követelményTeljesül(célKöv, karakter, data, sessionWith([]), undefined, sessionWith(['Földön fekve']))).toBe(true);
+    expect(követelményTeljesül(célKöv, karakter, data, sessionWith(['Földön fekve']))).toBeNull();
+  });
+  it('session nélkül null; egyéb típusnál nincs szövegillesztés', () => {
+    expect(követelményTeljesül(orvKöv, karakter, data)).toBeNull();
+    expect(követelményTeljesül(egyébKöv, karakter, data, sessionWith(['Orvtámadás']))).toBeNull();
+  });
+  it('követelményÁllapot / helyzetKövetelményHiány: Erős hiány', () => {
+    expect(követelményÁllapot([orvKöv], karakter, data, sessionWith([]))).toMatchObject({ erősHiány: true, normálHiány: false });
+    expect(követelményÁllapot([orvKöv], karakter, data, sessionWith(['Orvtámadás']))).toMatchObject({ erősHiány: false });
+    expect(helyzetKövetelményHiány([egyébKöv, { ...orvKöv, leírás: 'X' }], karakter, data, sessionWith([]))).toBe('X');
+    expect(helyzetKövetelményHiány([orvKöv], karakter, data, sessionWith(['Orvtámadás']))).toBeNull();
+  });
+});
+
+describe('követelményJelölés', () => {
+  it('gépi eredmény mindig nyer (döntéstől függetlenül)', () => {
+    expect(követelményJelölés(true, 'erős', 'pending')).toBe('✓');
+    expect(követelményJelölés(false, 'normál', 'mind')).toBe('✗');
+  });
+  it('null + pending → ?', () => {
+    expect(követelményJelölés(null, 'erős', 'pending')).toBe('?');
+  });
+  it('null + "mind" döntés → ✓', () => {
+    expect(követelményJelölés(null, 'erős', 'mind')).toBe('✓');
+    expect(követelményJelölés(null, 'normál', 'mind')).toBe('✓');
+  });
+  it('null + "erős" hiány → az Erős sor ✗, a Normál sor ✓', () => {
+    expect(követelményJelölés(null, 'erős', 'erős')).toBe('✗');
+    expect(követelményJelölés(null, 'normál', 'erős')).toBe('✓');
+  });
+  it('null + "normál" hiány → a Normál sor ✗, az Erős sor ✓', () => {
+    expect(követelményJelölés(null, 'normál', 'normál')).toBe('✗');
+    expect(követelményJelölés(null, 'erős', 'normál')).toBe('✓');
+  });
+});
+
+describe('követelményCimke', () => {
+  it('fegyver_kategória → "<kulcs> harcmodor"', () => {
+    expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_kategória', érték: 'kardvívó' }, data)).toBe('kardvívó harcmodor');
+  });
+  it('fegyver_sebzéstípus → "<Név>fegyver"', () => {
+    expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'V' }, data)).toBe('Vágófegyver');
+    expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'Z' }, data)).toBe('Zúzófegyver');
+    expect(követelményCimke({ erősség: 'erős', típus: 'fegyver_sebzéstípus', érték: 'V', bármely_mód: true }, data)).toBe('Vágó aktor');
+  });
+  it('képzettség / fortély → displayed name (not the id) + szint / fok', () => {
+    expect(követelményCimke({ erősség: 'normál', típus: 'képzettség', név: 'harcmodor/kardvívás', érték: 6 }, data)).toBe('Kardvívás 6.szint');
+    expect(követelményCimke({ erősség: 'normál', típus: 'képzettség', név: 'harcmodor', érték: 5 }, data)).toBe('Harcmodor 5.szint');
+    expect(követelményCimke({ erősség: 'normál', típus: 'fortély', név: 'lovas_harc', érték: 2 }, data)).toBe('Lovas harc 2.fok');
   });
 });

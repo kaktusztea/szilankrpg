@@ -1,15 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc-computed';
-import { elsődlegesMód } from './fegyver-calc';
+import { elsődlegesMód } from './fegyver-helpers';
 import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltóForrások, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
 import type { Session, Karakter } from '../types';
 import type { GameData } from '../data-loader';
 import type { SebzésjellegPáncélMátrix, FegyverAlap } from '../data-types';
 import { fortélyDef, taktikaDef } from '../lookup';
 import { státuszKulcs } from '../statusz';
+
+const data = loadGameDataSync();
+const alap = loadTestKarakter(2);
 
 // Minimal fixtures - only the fields collectDobásInfo touches for the taktika path.
 function makeData(): GameData {
@@ -22,7 +23,6 @@ function makeData(): GameData {
     taktikak: [
       {
         // Non-fokozatos taktika with structured Hátrány-2 on sebzésdobás (Visszafogott shape).
-        // Note: generated JSON uses the 'hatás' key (not 'operátor') for taktika hatások.
         név: 'Visszafogott',
         feltétel_kulcs: 'taktika:visszafogott',
         fokozatos: false,
@@ -45,7 +45,7 @@ const session = {
 const karakter = { fortélyok: [] } as unknown as Karakter;
 
 describe('collectDobásInfo - nem-fokozatos taktika strukturált hatás', () => {
-  it('a Visszafogott Hátrány-2 eljut a sebzésHatások közé (hatás kulcs feldolgozás)', () => {
+  it('a Visszafogott Hátrány-2 eljut a sebzésHatások közé', () => {
     const info = collectDobásInfo(session, karakter, makeData());
     const h = info.sebzésHatások.find(x => x.forrás === 'Visszafogott');
     expect(h).toBeDefined();
@@ -63,7 +63,7 @@ describe('collectDobásInfo - nem-fokozatos taktika strukturált hatás', () => 
 describe('collectDobásInfo - Erő-követelmény (md/064_02_06)', () => {
   const karakterGyenge = { fortélyok: [], tulajdonságok: { erő: 1 } } as unknown as Karakter;
   const karakterErős = { fortélyok: [], tulajdonságok: { erő: 3 } } as unknown as Karakter;
-  const nehézFegyver = loadGameDataSync().fegyverek.find(f => f.név === 'Alabárd')!;   // nehéz: Erő 2
+  const nehézFegyver = data.fegyverek.find(f => f.név === 'Alabárd')!;   // nehéz: Erő 2
   const sessionNincsTaktika = { aktív_helyzetek: [], aktív_taktikák: [], aktív_státuszok: [], fegyverfogás: 'egykezes' } as unknown as Session;
 
   it('Hátrány-1 a Támadó dobásra, ha a karakter Ereje a követelmény alatt van', () => {
@@ -81,7 +81,7 @@ describe('collectDobásInfo - Erő-követelmény (md/064_02_06)', () => {
   });
 
   it('pajzs mint fegyver (valódi adat): Kis nincs, Közepes Erő 1, Nagy Erő 2', () => {
-    const { fegyverek } = loadGameDataSync();
+    const { fegyverek } = data;
     const hiány = (név: string, k: Karakter) => collectDobásInfo(sessionNincsTaktika, k, makeData(), fegyverek.find(f => f.név === név))
       .téHatások.filter(x => x.forrás.includes('hiányzik: Erő')).map(x => x.érték);
     const erőNélkül = { fortélyok: [], tulajdonságok: { erő: 0 } } as unknown as Karakter;
@@ -163,8 +163,6 @@ describe('távjellegMátrixKulcs', () => {
 });
 // Fegyverfüggő SP-bónuszok a bontásban (2026-10-18): a kézben lévő fegyver kulcsaival, valódi adaton.
 describe('collectDobásInfo - Pajzshasználat / Mesterfegyver SP a bontásban', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: [] } as Session;
   const sp = (fortély: { id: string; fok: number; elem: string }, fegyverNév: string) => {
     const k = { ...alap, fortélyok: [fortély], session } as Karakter;
@@ -197,10 +195,8 @@ describe('collectDobásInfo - Pajzshasználat / Mesterfegyver SP a bontásban', 
 // A korábbi 3 rejtett eltérés (DEVSTATE, 2026-10-18) - ma egyik sem fordul elő az adatban, ezért szintetikus
 // adat-kiegészítéssel (a valódi GameData klónján) rögzítve, hogy a közös gyűjtőn mindhárom helyesen működik.
 describe('collectDobásInfo - a korábbi rejtett eltérések', () => {
-  const alapData = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const üres = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: [], fegyverfogás: 'egyfegyveres' } as Session;
-  const klón = () => structuredClone(alapData);
+  const klón = () => structuredClone(data);
   const té = (data: GameData, s: Partial<Session>, k: Karakter = alap, f?: (x: unknown) => boolean) => {
     const session = { ...üres, ...s } as Session;
     return collectDobásInfo(session, { ...k, session }, data, undefined, f).téHatások;
@@ -249,8 +245,6 @@ describe('collectDobásInfo - a korábbi rejtett eltérések', () => {
 // Páros, kétkezes hajítás (md/073): a taktika Hátrány-1-e gépi a Célzó dobáson (2026-10-19); a Kétkezesség-kivétel
 // (a 2. dobást nem sújtja) két dobás miatt szöveges marad a megjegyzésben.
 describe('collectCéDobásInfo - Páros, kétkezes hajítás', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   it('Hátrány-1 a CÉ dobásra, a Kétkezesség-megjegyzés látszik', () => {
     const session = { ...alap.session, aktív_taktikák: [{ név: 'Páros kétkezes hajítás' }], aktív_helyzetek: [], aktív_státuszok: [] } as Session;
     const info = collectCéDobásInfo(session, { ...alap, session }, data);
@@ -262,8 +256,6 @@ describe('collectCéDobásInfo - Páros, kétkezes hajítás', () => {
 
 // KÉ dobás (Kezdeményezés) E/H hatásai: Fegyverrántás fortély + helyzet, státusz - valódi adaton.
 describe('collectKéDobásInfo - Fegyverrántás és státuszok', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const kiszámol = (fok: number | null, helyzet: boolean, státuszok: string[] = []) => {
     const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: helyzet ? ['Fegyverrántás váratlanul'] : [], aktív_státuszok: státuszok } as Session;
     const k = { ...alap, fortélyok: fok ? [{ id: 'fegyverrántás', fok, elem: '' }] : [], session } as Karakter;
@@ -286,8 +278,6 @@ describe('collectKéDobásInfo - Fegyverrántás és státuszok', () => {
 
 // Automatikus kudarc KÉ dobásra (md/081): a `letilt` ké_dobás forrás nem E/H hatás, hanem automatikusKudarc felirat.
 describe('collectKéDobásInfo - automatikus kudarc', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: ['fizikai (3)'] } as Session;
   const k = { ...alap, fortélyok: [], session } as Karakter;
 
@@ -307,8 +297,6 @@ describe('collectKéDobásInfo - automatikus kudarc', () => {
 
 // Harcképtelen (md/081): a `letilt harci_képesség` források „Forrás: Hatás" feliratai - valódi adaton.
 describe('harcképtelenForrások', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const források = (st: string[]) => {
     const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: st } as Session;
     return harcképtelenForrások(session, { ...alap, fortélyok: [], session } as Karakter, data);
@@ -328,14 +316,12 @@ describe('harcképtelenForrások', () => {
 
 // Manőver nem végezhető (md/081): `letilt manőver` sources; no real source uses it unconditionally yet → injected status.
 describe('manőverTiltóForrások', () => {
-  const valódi = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
-  const teszt = { ...valódi.statuszok[0], id: 'teszt_tiltó', név: 'Teszt tiltó', alkategóriák: [],
+  const teszt = { ...data.statuszok[0], id: 'teszt_tiltó', név: 'Teszt tiltó', alkategóriák: [],
     fokok: [{ fok: 1, hatások: [{ mód: 'letilt', cél: 'manőver', hatás_id: 'manőver_nem_végezhető', hatás_név: 'Manőver nem végezhető' }] }] };
-  const data = { ...valódi, statuszok: [...valódi.statuszok, teszt] } as typeof valódi;
+  const tiltóval = { ...data, statuszok: [...data.statuszok, teszt] } as GameData;
   const források = (st: string[]) => {
     const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: st } as Session;
-    return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, data);
+    return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, tiltóval);
   };
 
   it('a letilt manőver forrás megjelenik; Harcképtelenség nem tiltja külön a manővert', () => {
@@ -348,7 +334,7 @@ describe('manőverTiltóForrások', () => {
   it('Leszorítva - tehetetlen (valódi adat): tiltja az aktív manővert, a harcol nem', () => {
     const helyzet = (h: string) => {
       const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [h], aktív_státuszok: [] } as Session;
-      return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, valódi);
+      return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, data);
     };
     expect(helyzet('Leszorítva - tehetetlen')).toHaveLength(1);
     expect(helyzet('Leszorítva - harcol')).toEqual([]);
@@ -356,8 +342,6 @@ describe('manőverTiltóForrások', () => {
 });
 
 describe('helyzetDobásMegjegyzések / Fegyverrántás meglepetésből', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const sessionHelyzet = (aktív_helyzetek: string[]) => ({ ...alap.session, aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek } as Session);
 
   it('a Fegyverrántás váratlanul a fegyverméret-megjegyzést adja a KÉ dobásra, mást nem', () => {
@@ -379,8 +363,6 @@ describe('helyzetDobásMegjegyzések / Fegyverrántás meglepetésből', () => {
 
 // Manőver Ellenpróba E/H - data-driven: every státusz fok with a `manőver_ellenpróba` E/H effect yields exactly that level.
 describe('collectManőverEllenpróbaHatások - státuszok (adatvezérelt)', () => {
-  const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
   const szint = (státuszok: string[]) => {
     const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: státuszok } as Session;
     return netElőnySzint(collectManőverEllenpróbaHatások(session, { ...alap, session } as Karakter, data));

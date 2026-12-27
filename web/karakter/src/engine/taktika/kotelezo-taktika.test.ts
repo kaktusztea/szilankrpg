@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
 import type { Karakter, Session } from '../types';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { kötelezőTaktikák, kötelezőTaktikaSzinkron, kötelezőTaktikaOka, kötelezőTaktikaKényszer } from './kotelezo-taktika';
 
 const data = loadGameDataSync();
-const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+const k = loadTestKarakter(2);
 const s = (aktív_státuszok: string[], aktív_taktikák: Session['aktív_taktikák'] = []): Session =>
   ({ ...k.session, aktív_státuszok, aktív_taktikák });
 

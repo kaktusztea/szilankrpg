@@ -4,8 +4,9 @@ import { validateKarakter, validateKarakterData, sémaVerzióHiba } from './vali
 import { sanitizeUndo } from '../hooks/useUndo';
 import { readSlots } from '../hooks/slot-utils';
 import { MAX_NÉV, MAX_BECENÉV } from '../ui-constants';
+import { dátumIdő } from './utils';
 
-function generateUid(): string {
+export function generateUid(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
   return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
@@ -73,45 +74,41 @@ function buildVersionedName(base: string, ver: number, maxLen?: number): string 
   const suffix = ` ${ver}`;
   let trimmedBase = base;
   if (maxLen !== undefined && trimmedBase.length + suffix.length > maxLen) {
-    // ponytail: truncation may collide with an existing truncated name at the same version
-    // (extreme edge - needs two ~40-char names sharing a prefix). Ceiling: rare with a
-    // 16-slot cap; upgrade path = re-scan uniqueness against the truncated base if it bites.
+    // shortcut: truncation may collide with an existing truncated name at the same version (needs two
+    // ~40-char names with a shared prefix), re-scan against the truncated base if it ever happens.
     trimmedBase = trimmedBase.slice(0, maxLen - suffix.length).trimEnd();
   }
   return `${trimmedBase}${suffix}`;
 }
 
-// Compute the next "<base> N" name: strips any trailing " N" from src to get the base,
-// then picks max(existing N for that base) + 1 (base with no suffix counts as v1 → min result is 2).
-// If maxLen is given and "<base> N" would exceed it, the base is truncated so that " N" still fits.
+export interface MentésFájl { blob: Blob; filename: string }
 
-export function generateSaveFile(karakter: Karakter, undoStack: UndoEntry[], mode: 'single' | 'backup'): { blob: Blob; filename: string } {
-  const now = new Date();
-  const dátum = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+const jsonBlob = (adat: unknown) => new Blob([JSON.stringify(adat, null, 2)], { type: 'application/json' });
 
-  let json: string;
-  let filename: string;
+/** "Kovács Béla" → "kovacs_bela": safe on every file system. */
+function fájlnévRész(név: string): string {
+  return név.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-zA-Z_-]/g, '').toLowerCase();
+}
 
-  if (mode === 'single') {
-    const saved: StoredKarakter = { ...karakter, mentés_dátum: dátum, _undo: undoStack };
-    json = JSON.stringify(saved, null, 2);
-    const charRaw = (karakter.becenév || karakter.név || 'karakter');
-    const charAscii = charRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-zA-Z_-]/g, '').toLowerCase();
-    const playerRaw = karakter.játékos || '';
-    const playerAscii = playerRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-zA-Z_-]/g, '').toLowerCase();
-    const namePart = playerAscii ? `${charAscii || 'karakter'}__${playerAscii}` : (charAscii || 'karakter');
-    filename = `${namePart}_${karakter.tsz}tsz.json`;
-  } else {
-    const slots = readSlots();
-    const karakterek = slots.map(s => {
-      try { return JSON.parse(localStorage.getItem(`szilank_char_${s.uid}`) || 'null'); } catch { return null; }
-    }).filter(Boolean);
-    const backup = { szilánk_backup: true, verzió: 1, dátum: now.toISOString(), karakterek };
-    json = JSON.stringify(backup, null, 2);
-    filename = `szilank_backup_${now.toISOString().slice(0, 10)}.json`;
-  }
+/** One character as a file, its undo history embedded. */
+export function karakterFájl(karakter: Karakter, undoStack: UndoEntry[]): MentésFájl {
+  const saved: StoredKarakter = { ...karakter, mentés_dátum: dátumIdő(new Date()), _undo: undoStack };
+  const névRész = fájlnévRész(karakter.becenév || karakter.név) || 'karakter';
+  const játékosRész = fájlnévRész(karakter.játékos || '');
+  const filename = [névRész, játékosRész].filter(Boolean).join('__');
+  return { blob: jsonBlob(saved), filename: `${filename}_${karakter.tsz}tsz.json` };
+}
 
-  return { blob: new Blob([json], { type: 'application/json' }), filename };
+/** Every stored character in one file. */
+export function biztonságiMentésFájl(): MentésFájl {
+  const dátum = new Date().toISOString();
+  const karakterek = readSlots().map(s => {
+    try { return JSON.parse(localStorage.getItem(`szilank_char_${s.uid}`) || 'null'); } catch { return null; }
+  }).filter(Boolean);
+  return {
+    blob: jsonBlob({ szilánk_backup: true, verzió: 1, dátum, karakterek }),
+    filename: `szilank_backup_${dátum.slice(0, 10)}.json`,
+  };
 }
 
 export function downloadFile(blob: Blob, filename: string) {
@@ -128,18 +125,22 @@ export async function shareFile(blob: Blob, filename: string) {
   try { await navigator.share({ files: [file] }); } catch { /* */ }
 }
 
-type LoadFileResult =
-  | { type: 'single'; karakter: Karakter; undo: UndoEntry[] }
-  | { type: 'backup'; karakterek: { karakter: Karakter; undo: UndoEntry[] }[]; dátum: string }
+export interface BetöltöttKarakter { karakter: Karakter; undo: UndoEntry[] }
+
+export type LoadFileResult =
+  | ({ type: 'single' } & BetöltöttKarakter)
+  | { type: 'backup'; karakterek: BetöltöttKarakter[]; dátum: string }
   | { error: string };
 
-function isBackupFile(obj: unknown): obj is { szilánk_backup: true; karakterek: unknown[] } {
+interface BackupFájl { szilánk_backup: true; karakterek: unknown[]; dátum?: string }
+
+function isBackupFile(obj: unknown): obj is BackupFájl {
   if (!obj || typeof obj !== 'object') return false;
   const o = obj as Record<string, unknown>;
   return o['szilánk_backup'] === true && Array.isArray(o['karakterek']);
 }
 
-function parseSingleKarakter(obj: unknown, data: GameData): { karakter: Karakter; undo: UndoEntry[] } | { error: string } {
+function parseSingleKarakter(obj: unknown, data: GameData): BetöltöttKarakter | { error: string } {
   const vHiba = sémaVerzióHiba((obj as Record<string, unknown> | null)?.schema_version);
   if (vHiba) return { error: vHiba };
   const validation = validateKarakter(obj);
@@ -152,50 +153,42 @@ function parseSingleKarakter(obj: unknown, data: GameData): { karakter: Karakter
   return { karakter, undo: sanitizeUndo(raw._undo) };
 }
 
+/** The good characters of a backup file; only an error when none of them can be loaded. */
+function parseBackup(fájl: BackupFájl, data: GameData): LoadFileResult {
+  const karakterek: BetöltöttKarakter[] = [];
+  const errors: string[] = [];
+  fájl.karakterek.forEach((nyers, i) => {
+    const result = parseSingleKarakter(nyers, data);
+    if ('error' in result) errors.push(`#${i + 1}: ${result.error}`);
+    else karakterek.push(result);
+  });
+  if (karakterek.length > 0) return { type: 'backup', karakterek, dátum: fájl.dátum || '' };
+  if (errors.length > 0) return { error: `Backup üres vagy hibás: ${errors.join('; ')}` };
+  return { error: 'A backup fájl nem tartalmaz karaktert.' };
+}
+
+/** Content of a saved file: one character or a backup of several. */
+export function parseMentésFájl(szöveg: string, data: GameData): LoadFileResult {
+  try {
+    const obj: unknown = JSON.parse(szöveg);
+    if (isBackupFile(obj)) return parseBackup(obj, data);
+    const result = parseSingleKarakter(obj, data);
+    return 'error' in result ? result : { type: 'single', ...result };
+  } catch {
+    return { error: 'Nem sikerült betölteni a fájlt (hibás JSON).' };
+  }
+}
+
+/** Opens the file picker; stays pending when the user cancels it. */
 export function loadKarakterFromFile(data: GameData): Promise<LoadFileResult> {
   return new Promise(resolve => {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = '.json';
-    input.onchange = () => {
+    input.onchange = async () => {
       const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const obj = JSON.parse(reader.result as string);
-
-          // Backup file: array of characters
-          if (isBackupFile(obj)) {
-            const karakterek: { karakter: Karakter; undo: UndoEntry[] }[] = [];
-            const errors: string[] = [];
-            for (let i = 0; i < obj.karakterek.length; i++) {
-              const result = parseSingleKarakter(obj.karakterek[i], data);
-              if ('error' in result) {
-                errors.push(`#${i + 1}: ${result.error}`);
-              } else {
-                karakterek.push(result);
-              }
-            }
-            if (karakterek.length === 0) {
-              resolve({ error: errors.length > 0 ? `Backup üres vagy hibás: ${errors.join('; ')}` : 'A backup fájl nem tartalmaz karaktert.' });
-              return;
-            }
-            const dátum = (obj as Record<string, unknown>)['dátum'] as string || '';
-            resolve({ type: 'backup', karakterek, dátum });
-            return;
-          }
-
-          // Single character file
-          const result = parseSingleKarakter(obj, data);
-          if ('error' in result) { resolve(result); return; }
-          resolve({ type: 'single', ...result });
-        } catch { resolve({ error: 'Nem sikerült betölteni a fájlt (hibás JSON).' }); }
-      };
-      reader.readAsText(file);
+      if (file) resolve(parseMentésFájl(await file.text(), data));
     };
     input.click();
   });
 }
-
-export { generateUid };

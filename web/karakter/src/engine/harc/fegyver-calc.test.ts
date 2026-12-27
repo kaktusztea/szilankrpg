@@ -1,22 +1,20 @@
 import { describe, it, expect } from 'vitest';
-import { használatHiány } from './manover-dobas-calc';
-import { buildFegyverRows, calcFegyverResults, jelölFegyverTiltások, calcKetkezes } from './fegyver-calc';
-import { buildPancelLookups } from './pancel-calc';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJárulékHatások, fegyverhátrányosExtra, fegyverhátrányosExtrák } from '../effekt';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { használatHiány } from './manover';
+import { buildFegyverRows, calcFegyverResults } from './fegyver-calc';
+import { calcKétkezesHarc } from '../ketkezes';
+import { tiltásokFegyverre, fegyverOverrideÉrtékek, fegyverJárulékHatások, fegyverhátrányosExtra, fegyverhátrányosExtrák } from '../fegyver-effekt';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import type { Karakter, Session } from '../types';
 import type { GameData } from '../data-loader';
 import type { FegyverResult } from './types';
 import { lookupFegyver } from '../lookup';
-import { calcHarcComputed } from './harc-computed';
+import { calcHarcComputed, jelölFegyverSorok } from './harc-computed';
 import { csakEgyfegyveres } from './fegyver-helpers';
 
 /**
  * Regresszió: a Mesterfegyver-fok egyeztetés legyen kis/nagybetű-FÜGGETLEN.
- * Korábban a buildFegyverRows egy `f.spec_elem === fp.alap` (case-sensitive) lookupot használt,
- * ami csendben elvesztette a MF-bónuszt, ha a fegyver `alap` és a fortély `spec_elem` betűzése eltért.
+ * Korábban a buildFegyverRows egy `f.elem === fp.alap` (case-sensitive) lookupot használt,
+ * ami csendben elvesztette a MF-bónuszt, ha a fegyver `alap` és a fortély `elem` betűzése eltért.
  * A bug csak azért nem bukott a golden teszteken, mert ott mindkét oldal azonos (kisbetűs) volt.
  */
 describe('buildFegyverRows - Mesterfegyver fok (case-insensitive)', () => {
@@ -32,12 +30,12 @@ describe('buildFegyverRows - Mesterfegyver fok (case-insensitive)', () => {
     } as unknown as Karakter;
   }
 
-  it('matches MF fok when alap and spec_elem have the SAME casing', () => {
+  it('matches MF fok when alap and elem have the SAME casing', () => {
     const rows = buildFegyverRows(karakterWith('Kard, lovag', 'Kard, lovag'), data, null);
     expect(rows.find(r => r.név === 'Kard, lovag')?.mfFok).toBe(2);
   });
 
-  it('matches MF fok when alap and spec_elem have DIFFERENT casing (regression)', () => {
+  it('matches MF fok when alap and elem have DIFFERENT casing (regression)', () => {
     // fegyver nagybetűs, fortély kisbetűs - a régi === lookup itt 0-t adott.
     const rows = buildFegyverRows(karakterWith('Kard, lovag', 'kard, lovag'), data, null);
     expect(rows.find(r => r.név === 'Kard, lovag')?.mfFok).toBe(2);
@@ -69,11 +67,11 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
     expect(tiltásokFegyverre(def('Kard, hosszú'), nincs, data, new Set())).toEqual([]);
   });
 
-  it('jelölFegyverTiltások: soronként a saját tiltások (a bemenet globális tiltás-kulcsa nem számít)', () => {
+  it('jelölFegyverSorok: soronként a saját tiltások (a bemenet globális tiltás-kulcsa nem számít)', () => {
     const r = ['Tőr', 'Kard, hosszú', 'Tőr, páncélszúró'].map(sor);
-    jelölFegyverTiltások(r, belharc, data, new Set([...af, 'tiltás:belharc_fegyver']));
+    jelölFegyverSorok(r, {} as Karakter, belharc, data, new Set([...af, 'tiltás:belharc_fegyver']));
     expect(r.map(x => x.tiltások)).toEqual([[], ['belharc_fegyver', 'belharc_harcmodor'], []]);
-    jelölFegyverTiltások(r, nincs, data, new Set());
+    jelölFegyverSorok(r, {} as Karakter, nincs, data, new Set());
     expect(r.map(x => x.tiltások)).toEqual([[], [], []]);
   });
 
@@ -108,16 +106,19 @@ describe('Belharc - soronkénti override + tiltás-keret (§42.3 / §42.4), val�
   });
 });
 
-describe('calcKetkezes - Belharc kezenként (a hosszak NEM adódnak össze)', () => {
+describe('calcKétkezesHarc - Belharc kezenként (a hosszak NEM adódnak össze)', () => {
   const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const alap: Karakter = loadTestKarakter(2);
   const tév = (a: string, b: string, h: string[]) => {
     const kar = { ...alap, fegyverek: [a, b].map((alapNév, i) => ({ id: `f${i}`, alap: alapNév, név: '', anyag: 'acél', idea: 0 })) } as Karakter;
     const session = { ...alap.session, fegyverfogás: 'kétkezes', aktív_fegyver: 'f0', aktív_fegyver_bal: 'f1', aktív_helyzetek: h } as Session;
-    const r = calcKetkezes(kar, session, data, { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0, SP_erőbónusz_arány: 0 },
-      new Set(h.length ? ['harci_helyzet:belharci_helyzet'] : []));
-    expect(r && Number.isFinite(r.TÉ) && Number.isFinite(r.VÉ)).toBe(true);
-    return [r!.TÉ, r!.VÉ];
+    const feltételek = new Set(h.length ? ['harci_helyzet:belharci_helyzet'] : []);
+    const r = calcKétkezesHarc({
+      jobbFp: kar.fegyverek[0], balFp: kar.fegyverek[1], karakter: kar, data, páncélMGT: 0, merevvértBüntetés: 0,
+      fortélyMods: { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 },
+      alapOverride: fDef => fegyverOverrideÉrtékek(fDef, session, data, feltételek),
+    })!;
+    return [r.TÉ, r.VÉ];
   };
 
   it('Tőr + Tőr: belharcban is azonos (össz hossz 2, de kezenként 1-1)', () => {
@@ -133,14 +134,14 @@ describe('calcKetkezes - Belharc kezenként (a hosszak NEM adódnak össze)', ()
 
 describe('calcFegyverResults - alapOverride (Belharc: helyzet + Puszta kéz extra), e2e valós adat', () => {
   const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const alap: Karakter = loadTestKarakter(2);
   const belharc = { ...alap.session, aktív_helyzetek: ['Belharci helyzet'] } as Session;
   const af = new Set(['harci_helyzet:belharci_helyzet']);
-  const mods = { KÉ: 0, TÉ: 0, VÉ: 0, SP: 0, CÉ: 0, harckeret: 0, SFÉ: 0, fegyverhossz: 0, SP_erőbónusz_arány: 0 };
   const futtat = (k: Karakter, ovr: boolean) => {
-    const rows = buildFegyverRows(k, data, null);
-    const res = calcFegyverResults(rows, k, data, mods, 0, 0, buildPancelLookups(data.konstansok), new Map(), 0, 0,
-      ovr ? fDef => fegyverOverrideÉrtékek(fDef, belharc, data, af) : undefined);
+    const res = calcFegyverResults({
+      sorok: buildFegyverRows(k, data, null), karakter: k, data, páncélMGT: 0, merevvértBüntetés: 0, fortélyMods: () => ({}),
+      alapOverride: ovr ? fDef => fegyverOverrideÉrtékek(fDef, belharc, data, af) : undefined,
+    });
     return Object.fromEntries(res.map(r => [r.fegyver_név, [r.TÉ, r.VÉ, r.SP]]));
   };
   const kar = (fortélyok: Karakter['fortélyok']) => ({ ...alap, fortélyok,
@@ -165,19 +166,17 @@ describe('calcFegyverResults - alapOverride (Belharc: helyzet + Puszta kéz extr
 
 describe('calcFegyverResults - Beszorítva fegyver-járulék post-szorzó (md/065_03_03), e2e valós adat', () => {
   const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
-  const beszorítva = { ...alap.session, aktív_helyzetek: ['Beszorítva'] } as Session;
+  const alap: Karakter = loadTestKarakter(2);
   const af = new Set(['harci_helyzet:beszorítva']);
-  const mods = { KÉ: 0, TÉ: 0, VÉ: 0, SP: 0, CÉ: 0, harckeret: 0, SFÉ: 0, fegyverhossz: 0, SP_erőbónusz_arány: 0 };
   // Mesterfegyver 2 a hosszú (hossz 7) kétkezes kardra - hogy a járulékban legyen MF-rész is.
   const kar = () => ({ ...alap, fortélyok: [{ id: 'mesterfegyver', fok: 2, elem: 'Kard, kétkezes' }],
     fegyverek: ['Kard, kétkezes', 'Kard, másfélkezes'].map(a => ({ alap: a, név: '', anyag: 'acél', idea: 0 })) } as Karakter);
   const futtat = (beszor: boolean) => {
     const k = kar();
-    const rows = buildFegyverRows(k, data, null);
-    const res = calcFegyverResults(rows, k, data, mods, 0, 0, buildPancelLookups(data.konstansok), new Map(), 0, 0,
-      undefined, undefined,
-      beszor ? fDef => fegyverJárulékHatások(fDef, data, af) : undefined);
+    const res = calcFegyverResults({
+      sorok: buildFegyverRows(k, data, null), karakter: k, data, páncélMGT: 0, merevvértBüntetés: 0, fortélyMods: () => ({}),
+      járulékHatások: beszor ? fDef => fegyverJárulékHatások(fDef, data, af) : undefined,
+    });
     return Object.fromEntries(res.map(r => [r.fegyver_név, r]));
   };
   // A járulék = fegyver alap TÉ/VÉ (hossz-kategória) + Mesterfegyver TÉ/VÉ (az Idea itt 0).
@@ -201,17 +200,17 @@ describe('calcFegyverResults - Beszorítva fegyver-járulék post-szorzó (md/06
     }
   });
 
-  it('beszorítva nélkül: a járulék-closure nem fut, az értékek a bázisak', () => {
+  it('rövid fegyver (nincs Beszorítható extra): nem változik, a levonás 0', () => {
     const ki = futtat(false), be = futtat(true);
-    // A rövid fegyver (nincs beszorithato extra) soha nem változik.
-    expect([be['Kard, kétkezes']].length).toBe(1); // smoke: a futás sikeres
-    expect(ki['Kard, kétkezes'].TÉ).toBeGreaterThan(be['Kard, kétkezes'].TÉ); // nagyon tényleg csökkent
+    expect(be['Puszta kéz']).toEqual(ki['Puszta kéz']);
+    expect(be['Puszta kéz'].járulék_TÉ).toBe(0);
+    expect(be['Kard, kétkezes'].járulék_TÉ).toBe(-járulék(ki['Kard, kétkezes'], 'TÉ'));
   });
 });
 
 describe('fegyverhátrányosExtra - Beszorítva + Beszorítható fegyver (md/065_03_03 Fegyverviszony), valós adat', () => {
   const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const alap: Karakter = loadTestKarakter(2);
   const extrák = (fegyver: string, helyzetek: string[]) => {
     const k = { ...alap, fegyverek: [{ id: 'f0', alap: fegyver, név: '', anyag: 'acél', idea: 0 }] } as Karakter;
     const s = { ...alap.session, aktív_fegyver: 'f0', aktív_fegyver_bal: '', fegyverfogás: 'egyfegyveres',
@@ -238,7 +237,7 @@ describe('fegyverhátrányosExtra - Beszorítva + Beszorítható fegyver (md/065
 
 describe('másfélkezes / kétkezes fegyver foglalt másik kézzel (md/064_02_10, md/068_01_07), valós adat', () => {
   const data = loadGameDataSync();
-  const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const alap: Karakter = loadTestKarakter(2);
   const fegyverek = ['Kard, másfélkezes', 'Tőr', 'Pika, széles hegyű', 'Lándzsa, átlagos', 'Kopja, harci', 'Puszta kéz']
     .map((a, i) => ({ id: `f${i}`, alap: a, név: '', anyag: 'acél', idea: 0 }));
   const k = { ...alap, fegyverek, pajzs: { ...alap.pajzs, méret: 'közepes' } } as Karakter;

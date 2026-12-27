@@ -15,19 +15,12 @@ describe('evalFormula fuzz', () => {
     }), { numRuns: 200 });
   });
 
-  it('never throws with random context values', () => {
-    fc.assert(fc.property(
-      fc.dictionary(fc.string({ minLength: 1, maxLength: 8, unit: fc.constantFrom(...'abcdefghőúü_'.split('')) }), fc.integer({ min: -1000, max: 1000 })),
-      (dict) => {
-        const ctx = makeCtx(dict);
-        const keys = Object.keys(dict);
-        if (keys.length >= 2) {
-          const formula = `${keys[0]} + ${keys[1]}`;
-          const result = evalFormula(formula, ctx, new Map(), makeArrays(), makeStr());
-          expect(typeof result).toBe('number');
-        }
-      }
-    ), { numRuns: 100 });
+  it('any accented name resolves to its context value', () => {
+    const név = fc.string({ minLength: 1, maxLength: 8, unit: fc.constantFrom(...'abcdefghőúü_') });
+    const érték = fc.integer({ min: -1000, max: 1000 });
+    fc.assert(fc.property(fc.uniqueArray(név, { minLength: 2, maxLength: 2 }), érték, érték, ([a, b], x, y) => {
+      expect(evalFormula(`${a} + ${b}`, makeCtx({ [a]: x, [b]: y }), new Map(), makeArrays(), makeStr())).toBe(x + y);
+    }), { numRuns: 200 });
   });
 
   it('arithmetic is consistent: a + b = b + a', () => {

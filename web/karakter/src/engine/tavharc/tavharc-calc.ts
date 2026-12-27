@@ -7,7 +7,8 @@ import { getMfFok } from './mesterfegyver-calc';
 import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
 import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
 import type { ExtraKontextus } from '../extrak-info-calc';
-import { helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
+import { harcmodorBónusz, helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
+import { harcmodorSzűri } from '../taktika/taktika-megkotes';
 import { buildPajzsFegyverNév, ideaDelta } from '../utils';
 import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
 import { SP_NINCS } from '../data-types';
@@ -73,9 +74,9 @@ export function getAlkalmatlanInfo(k: Karakter, data: GameData): AlkalmatlanInfo
  */
 export function távharcSession(k: Karakter, session: Session, data: GameData, alkalmatlan = getAlkalmatlanInfo(k, data)): Session {
   const aktív = session.aktív_távfegyver;
-  const id = alkalmatlan.nevek.some(n => alkalmatlanId(n) === aktív) ? 'hajítás_alkalmatlan_fegyverrel'
-    : aktív === ALKALMI_TÁRGY_ID && alkalmatlan.alkalmiTárgyDef ? 'hajítás_nem_dobásra_készített'
-    : null;
+  let id: string | undefined;
+  if (alkalmatlan.nevek.some(n => alkalmatlanId(n) === aktív)) id = 'hajítás_alkalmatlan_fegyverrel';
+  else if (aktív === ALKALMI_TÁRGY_ID && alkalmatlan.alkalmiTárgyDef) id = 'hajítás_nem_dobásra_készített';
   const def = id ? helyzetDefId(data, id) : undefined;
   if (!def || session.aktív_helyzetek.includes(def.név)) return session;
   // A manually set, mutually exclusive hajítás helyzet (the other throw type) gives way.
@@ -100,56 +101,39 @@ export function getAktívTfDef(
   return session.aktív_távfegyver === ALKALMI_TÁRGY_ID ? alkalmatlan.alkalmiTárgyDef : undefined;
 }
 
-// --- Mesterfegyver: l. mesterfegyver-calc.ts ---
-
 // --- CÉ kalkuláció ---
 
-export function getFortélyCÉ(k: Karakter, data: GameData, session: Session, fegyverAlap?: string): number {
+/** Flat CÉ of the active helyzetek. */
+const helyzetCÉ = (session: Session, data: GameData): number => session.aktív_helyzetek
+  .flatMap(név => helyzetDef(data, név)?.hatások ?? [])
+  .filter(h => h.cél === 'CÉ' && h.mód === 'flat')
+  .reduce((s, h) => s + (h.érték ?? 0), 0);
+
+/** CÉ módosító of the active taktikák that work with this weapon's harcmodor. */
+const taktikaCÉ = (session: Session, data: GameData, távfegyver: TavfegyverAlap | undefined): number => session.aktív_taktikák
+  .map(a => taktikaDef(data, a.név))
+  .filter(def => def !== undefined && !harcmodorSzűri(def, távfegyver))
+  .reduce((s, def) => s + (def?.módosítók?.CÉ ?? 0), 0);
+
+/** Conditional CÉ módosítók of the fortélyok; one tied to a taktika follows the taktika's own harcmodor filter. */
+function feltételesFortélyCÉ(k: Karakter, session: Session, data: GameData, távfegyver: TavfegyverAlap | undefined): number {
   const aktívFeltételek = buildAktívFeltételek(session, data);
-  let total = 0;
-  // Resolve target weapon def (explicit or the active one)
-  const tfPeldanyR = fegyverAlap
-    ? { alap: fegyverAlap }
-    : aktívTávfegyver(k, session);
-  const tfDefR = tfPeldanyR
-    ? lookupTávfegyver(data.tavfegyverek, tfPeldanyR.alap)
-    : undefined;
-  // Helyzet hatások: CÉ flat bónuszok aktív helyzetekből
-  for (const hNév of session.aktív_helyzetek) {
-    const def = helyzetDef(data, hNév);
-    if (!def?.hatások) continue;
-    for (const h of def.hatások) {
-      if (h.cél === 'CÉ' && h.mód === 'flat' && h.érték) total += h.érték;
-    }
-  }
-  // Taktika módosítók: CÉ bónuszok aktív taktikákból
-  for (const at of session.aktív_taktikák) {
-    const def = taktikaDef(data, at.név);
-    if (!def?.módosítók?.CÉ) continue;
-    // szűrő_harcmodorok: bónusz csak akkor jár ha az aktív távfegyver harcmodora egyezik
-    if (def.szűrő_harcmodorok?.length) {
-      if (!tfDefR || !def.szűrő_harcmodorok.includes((tfDefR.harcmodor ?? '').toLowerCase())) continue;
-    }
-    total += def.módosítók.CÉ;
-  }
-  // Fortély módosítók: feltételes CÉ bónuszok
-  for (const fDef of data.fortelySummaries) {
-    const effFok = fortélyFok(k.fortélyok, fDef.id);
-    const módosítók = fDef.fokok.find(f => f.fok === effFok)?.módosítók;
-    if (!módosítók) continue;
-    for (const mod of módosítók) {
-      if (mod.cél !== 'CÉ' || !mod.feltétel || !aktívFeltételek.has(mod.feltétel)) continue;
-      // If feltétel references a taktika with szűrő_harcmodorok, check weapon compatibility
-      if (mod.feltétel.startsWith('taktika:')) {
-        const tDef = data.taktikak.find(t => t.feltétel_kulcs === mod.feltétel);
-        if (tDef?.szűrő_harcmodorok?.length) {
-          if (!tfDefR || !tDef.szűrő_harcmodorok.includes((tfDefR.harcmodor ?? '').toLowerCase())) continue;
-        }
-      }
-      total += mod.érték;
-    }
-  }
-  return total;
+  const él = (feltétel: string) => {
+    if (!aktívFeltételek.has(feltétel)) return false;
+    const taktika = data.taktikak.find(t => t.feltétel_kulcs === feltétel);
+    return !taktika || !harcmodorSzűri(taktika, távfegyver);
+  };
+  return data.fortelySummaries
+    .flatMap(def => def.fokok.find(f => f.fok === fortélyFok(k.fortélyok, def.id))?.módosítók ?? [])
+    .filter(mod => mod.cél === 'CÉ' && !!mod.feltétel && él(mod.feltétel))
+    .reduce((s, mod) => s + mod.érték, 0);
+}
+
+/** CÉ from helyzetek, taktikák and fortélyok for a weapon (`fegyverAlap`; default: the active one). */
+export function getFortélyCÉ(k: Karakter, data: GameData, session: Session, fegyverAlap?: string): number {
+  const alap = fegyverAlap ?? aktívTávfegyver(k, session)?.alap;
+  const távfegyver = alap ? lookupTávfegyver(data.tavfegyverek, alap) : undefined;
+  return helyzetCÉ(session, data) + taktikaCÉ(session, data, távfegyver) + feltételesFortélyCÉ(k, session, data, távfegyver);
 }
 
 export function calcCÉ(p: { céAlap: number; önuralom: number; CM: number; harcmodorCÉ: number; fegyverCÉ: number; mfCÉ: number; idea: number; fortélyCÉ: number }): number {
@@ -185,7 +169,7 @@ export function calcCÉBontás(k: Karakter, data: GameData, session: Session, de
   const céAlap = konstansok.harcérték_alap.CÉ;
   const harcmodorNév = def?.harcmodor ?? 'Hajítás';
   const harcmodorSzint = képzettségSzint(k.képzettségek, `távolsági_harcmodor/${harcmodorNév.toLowerCase()}`);
-  const harcmodorCÉ = data.harcmodorBonusz.find(b => b.szint === harcmodorSzint)?.CÉ ?? -9;
+  const harcmodorCÉ = harcmodorBónusz(data, harcmodorSzint).CÉ;
   const fegyverCÉ = def?.CÉ ?? 0;
   const mfAlap = fegyverAlap ?? aktívTávfegyver(k, session)?.alap ?? '';
   const mfFok = def ? getMfFok(k, mfAlap) : 0;
@@ -232,9 +216,12 @@ export function calcVÉ(szorzóÖsszeg: number, cella: number): number {
 
 // --- Újratöltés ---
 
-export function calcÚjratöltésEnyhítés(session: Session, k: Karakter): number {
-  if (!session.aktív_helyzetek.includes('Nyílpuska újratöltés')) return 0;
-  return fortélyFok(k.fortélyok, 'nyílpuska_újratöltés_fejlesztése');
+/** Reload relief of the fortélyok (`enyhít` on `támadások_száma`, feltétel: the reload helyzet): 1+ = a shot every round. */
+export function calcÚjratöltésEnyhítés(session: Session, k: Karakter, data: GameData): number {
+  const aktív = buildAktívFeltételek(session, data);
+  return gyűjtFortélyEffektek(k, session, data, aktív, f => typeof f === 'string' && aktív.has(f))
+    .filter(e => e.cél === 'támadások_száma' && e.mód === 'enyhít')
+    .reduce((összeg, e) => összeg + (e.érték ?? 0), 0);
 }
 
 // --- Szorzó összeg ---
@@ -247,6 +234,17 @@ export interface SzorzóState {
   szélId: number;
 }
 
+/** The starting multipliers: the first row of each group; the target's size is the one without a modifier. */
+export function alapSzorzók(sz: TavharcSzorzok): SzorzóState {
+  return {
+    célMozgásId: sz.célpont_mozgás[0]?.id ?? 1,
+    lövészMozgásId: sz.lövész_mozgás[0]?.id ?? 1,
+    méretId: sz.célpont_méret.find(m => m.szorzó === 0)?.id ?? 4,
+    észlelhetőségId: sz.észlelhetőség[0]?.id ?? 0,
+    szélId: sz.szél[0]?.id ?? 0,
+  };
+}
+
 export function calcSzorzóÖsszeg(szorzok: TavharcSzorzok, state: SzorzóState): number {
   const get = (list: TavharcSzorzoEntry[], id: number) => list.find(e => e.id === id)?.szorzó ?? 0;
   return get(szorzok.célpont_mozgás, state.célMozgásId)
@@ -255,8 +253,6 @@ export function calcSzorzóÖsszeg(szorzok: TavharcSzorzok, state: SzorzóState)
     + get(szorzok.észlelhetőség, state.észlelhetőségId)
     + get(szorzok.szél, state.szélId);
 }
-
-// --- Lövéskitérés: l. loveskiteres-calc.ts ---
 
 // --- Távharci SP (engine_spec §17.6) ---
 

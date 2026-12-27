@@ -4,19 +4,11 @@
  * (pl. Taktikafókusz: Roham → Roham taktikánál "erőbónusz duplázódik", arány 1).
  * A kanonikus képlet a rules.json-ben él; ez a check a valódi szabály ellen fut.
  */
-import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { evaluate, buildContext, type Rule } from '../engine/reactive';
+import { describe, it, expect } from 'vitest';
+import { loadGameDataSync } from './load-gamedata';
+import { evaluate, buildContext } from '../engine/reactive';
 
-const DATA_ROOT = resolve(__dirname, '../../../../data');
-
-let rules: Rule[];
-
-beforeAll(() => {
-  rules = JSON.parse(readFileSync(resolve(DATA_ROOT, 'rules.json'), 'utf-8')).rules
-    .filter((r: Rule) => r.id === 'fegyver_SP');
-});
+const rules = loadGameDataSync().rules.filter(r => r.id === 'fegyver_SP');
 
 function sp(erő: number, limit: number, arány: number): number | undefined {
   const ctx = buildContext({ erő }, 1, { harcérték_alap: {}, kp: {}, arányok: {} }, {

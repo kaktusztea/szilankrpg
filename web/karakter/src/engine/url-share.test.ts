@@ -1,10 +1,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
+import { loadGameDataSync, loadTestKarakter } from '../__tests__/load-gamedata';
 import { encodeKarakterUrl, decodeKarakterFromHash, extractHashFromText, TULAJ_ORDER } from './url-share';
 import { DEFAULT_SESSION, type Karakter } from './types';
 
-const DATA_ROOT = resolve(__dirname, '../../../../data');
 let karakter: Karakter;
 
 beforeAll(() => {
@@ -12,7 +10,7 @@ beforeAll(() => {
   (globalThis as { window?: unknown }).window = {
     location: { origin: 'https://example.test', pathname: '/app/' },
   };
-  karakter = JSON.parse(readFileSync(resolve(DATA_ROOT, 'karakter/test_karakter2.json'), 'utf-8'));
+  karakter = loadTestKarakter(2);
 });
 
 function roundtrip(k: Karakter): Karakter {
@@ -104,7 +102,7 @@ describe('extractHashFromText', () => {
 
 describe('url-share - Tulajdonság order', () => {
   it('TULAJ_ORDER matches konstansok.tulajdonság_sorrend (a change would silently break sent links)', () => {
-    const k = JSON.parse(readFileSync(resolve(DATA_ROOT, 'tables/konstansok.json'), 'utf-8'));
+    const k = loadGameDataSync().konstansok;
     expect([...TULAJ_ORDER]).toEqual(k.tulajdonság_sorrend);
   });
 });

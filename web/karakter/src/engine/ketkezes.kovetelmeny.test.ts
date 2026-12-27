@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../__tests__/load-gamedata';
 import { kétkezesKövetelményHiány } from './ketkezes';
 import { checkKövetelmények } from './keret/fortely-kovetelmeny';
 import type { Karakter } from './types';
@@ -11,7 +9,7 @@ import { fortélyDef } from './lookup';
 describe('Kétkezes harc követelmények', () => {
   const data = loadGameDataSync();
   // test_karakter2: Kard, lovag (hossz 3, Kardvívás 8) + Tőr (hossz 1, Közelharc 6), kétkezes fogás
-  const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const k = loadTestKarakter(2);
   const fokkal = (fok: number) => ({ ...k, fortélyok: [...k.fortélyok.filter(f => f.id !== 'kétkezes_harc'), { id: 'kétkezes_harc', elem: '', fok }] });
   const fokDef = (fok: number) => fortélyDef(data, 'kétkezes_harc')!.fokok.find(f => f.fok === fok);
 

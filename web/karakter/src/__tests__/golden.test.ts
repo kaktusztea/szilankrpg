@@ -1,164 +1,88 @@
 /**
- * Golden test #2 - test_karakter2.json (Teszt karakter, 10. TSz, Dzsenn, komplex session)
- * Cél: minél több picker / non-default érték lefedése.
- * Bronz lánc/sodrony, sisak, végtagvédettség=3, nem passzol, rongálódás=3,
- * kétkezes harc, Támadó taktika fok 3, Hátulról támadás helyzet, Félelem státusz.
+ * Golden: known values of the two sample characters, calculated through the real rules.json + tables.
+ * #2: TSz 10 Dzsenn fighter - bronz lánc/sodrony, sisak, végtagvédettség 3, nem passzol, rongálódás 3, kétkezes harc.
+ * #3: TSz 11 Amund mage - mestermunka bőr armour, Meneth with Mesterfegyver 1.
+ * No fortély / helyzet / státusz modifiers here: those have their own tests.
  */
-import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { evaluate, buildContext, type Rule } from '../engine/reactive';
-import { buildPancelLookups, calcFtEnyhites } from '../engine/harc/pancel-calc';
+import { describe, it, expect } from 'vitest';
+import { evaluate, buildContext } from '../engine/reactive';
+import { buildPancelLookups, calcFtEnyhítés } from '../engine/harc/pancel-calc';
 import { buildFegyverRows, calcFegyverResults } from '../engine/harc/fegyver-calc';
+import { páncélStringKontextus, páncélSzámInputok } from '../engine/harc/shared';
 import { calcKétkezesHarc } from '../engine/ketkezes';
+import { fortélyFok } from '../engine/azonosito';
 import type { Karakter } from '../engine/types';
-import type { KonstansokRaw, GameData, FegyverAlap } from '../engine/data-types';
+import { loadGameDataSync, loadTestKarakter } from './load-gamedata';
 
-const DATA_ROOT = resolve(__dirname, '../../../../data');
+const data = loadGameDataSync();
+const { konstansok } = data;
+const NINCS_FORTÉLY = { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 };
 
-function loadJson<T>(path: string): T {
-  return JSON.parse(readFileSync(resolve(DATA_ROOT, path), 'utf-8'));
+function alapszámítások(k: Karakter): Map<string, number> {
+  const ctx = buildContext(k.tulajdonságok, k.tsz, konstansok, {
+    HM_TÉ: k.HM_TÉ, HM_VÉ: k.HM_VÉ, CM: k.CM,
+    merevvért_fok: fortélyFok(k.fortélyok, 'merevvértviselet'),
+    ...páncélSzámInputok(k.páncél),
+  });
+  return evaluate(data.rules, ctx, buildPancelLookups(konstansok), páncélStringKontextus(k.páncél));
 }
 
-let karakter: Karakter;
-let rules: Rule[];
-let konstansok: KonstansokRaw;
-let fegyverek: FegyverAlap[];
-let harcmodorBonusz: { szint: number; TÉ: number; VÉ: number; CÉ: number }[];
+const GOLDEN = [
+  {
+    szám: 2 as const,
+    // sfé = struktúra 10 + bronz -5 + idea 1 - rongálódás 3 = 3; lánc/sodrony is not merev
+    alap: {
+      ÉP: 40, KÉ_alap: 14, TÉ_alap: 34, VÉ_alap: 49, CÉ_alap: -12, aura: 24,
+      páncél_MGT: 14, sfé_fizikai: 3, sfé_energia: 3, páncél_lefedettség: 90, merevvért_TÉ_büntetés: 0,
+    },
+    fegyverek: {
+      'Kard, lovag': { TÉ: 47, VÉ: 62, SP: 11, harckeret: 0, támadások: 1 },
+      'Tőr': { TÉ: 41, VÉ: 56, SP: 6, harckeret: 0, támadások: 1 },
+    },
+    fájdalomtűrésEnyhítés: 2,  // level 7
+  },
+  {
+    szám: 3 as const,
+    // no metal, idea 0, no sisak / végtagvédő; bőr is not merev
+    alap: {
+      ÉP: 36, KÉ_alap: 16, TÉ_alap: 18, VÉ_alap: 36, CÉ_alap: -11, aura: 20,
+      páncél_MGT: 3, sfé_fizikai: 8, sfé_energia: 14, páncél_lefedettség: 50, merevvért_TÉ_büntetés: 0,
+    },
+    fegyverek: {
+      'Meneth': { TÉ: 25, VÉ: 43, SP: 7, harckeret: 6, támadások: 2 },
+      'Puszta kéz': { TÉ: 6, VÉ: 24, SP: -3, harckeret: 0, támadások: 1 },
+    },
+    fájdalomtűrésEnyhítés: 4,  // level 10
+  },
+];
 
-beforeAll(() => {
-  karakter = loadJson('karakter/test_karakter2.json');
-  rules = loadJson<{ rules: Rule[] }>('rules.json').rules;
-  konstansok = loadJson('tables/konstansok.json');
-  fegyverek = loadJson('tables/fegyverek_v2.json');
-  const raw = loadJson<Record<string, string>[]>('tables/harcmodor_kepzettsegek_bonuszok.json');
-  harcmodorBonusz = raw.map(e => ({
-    szint: parseInt(e['Harcmodor Szint']),
-    TÉ: parseInt(e['TÉ']),
-    VÉ: parseInt(e['VÉ']),
-    CÉ: parseInt(e['CÉ']),
-  }));
-});
+describe.each(GOLDEN)('golden: test_karakter$szám', ({ szám, alap, fegyverek, fájdalomtűrésEnyhítés }) => {
+  const k = loadTestKarakter(szám);
+  const számolt = alapszámítások(k);
 
-describe('Golden #2 - rules.json alapszámítások (Teszt karakter, 10. TSz, Dzsenn)', () => {
-  let results: Map<string, number>;
+  it.each(Object.entries(alap))('%s = %i', (szabály, érték) => expect(számolt.get(szabály)).toBe(érték));
 
-  beforeAll(() => {
-    const lookupArrays = buildPancelLookups(konstansok);
-    const stringCtx = new Map<string, string>();
-    stringCtx.set('páncél_alap', karakter.páncél.alap);
-    stringCtx.set('páncél_fémalapanyag', karakter.páncél.fémalapanyag || '');
-    stringCtx.set('páncél_kidolgozottság', karakter.páncél.kidolgozottság || '');
-    stringCtx.set('páncél_méret_illeszkedés', karakter.páncél.méret_illeszkedés || '');
-
-    const harcmodorÖsszeg = karakter.képzettségek
-      .filter(k => k.id === 'harcmodor' && (konstansok.harcmodorok.közelharci as string[]).includes(k.elem))
-      .reduce((s, k) => s + k.szint, 0);
-
-    const ctx = buildContext(karakter.tulajdonságok, karakter.tsz, konstansok, {
-      HM_TÉ: karakter.HM_TÉ, HM_VÉ: karakter.HM_VÉ, CM: karakter.CM,
-      harcmodor_összeg: harcmodorÖsszeg, alakzatharc_szint: 0,
-      merevvért_fok: karakter.fortélyok.find(f => f.id === 'merevvértviselet')?.fok ?? 0,
-      páncél_van: karakter.páncél.alap ? 1 : 0,
-      páncél_végtagvédettség: karakter.páncél.végtagvédettség,
-      páncél_sisak: karakter.páncél.sisak ? 1 : 0,
-      páncél_idea: karakter.páncél.idea,
-      páncél_rongálódás: karakter.páncél.rongálódás,
+  it.each(Object.entries(fegyverek))('%s harcértékei', (név, érték) => {
+    const sor = buildFegyverRows(k, data, null).find(r => r.név === név)!;
+    const [r] = calcFegyverResults({
+      sorok: [{ ...sor, ideaHatás: { TÉ: 0, VÉ: 0, SP: 0 } }], karakter: k, data, fortélyMods: () => NINCS_FORTÉLY,
+      páncélMGT: számolt.get('páncél_MGT')!, merevvértBüntetés: számolt.get('merevvért_TÉ_büntetés')!,
     });
-
-    results = evaluate(rules, ctx, lookupArrays, stringCtx);
+    expect(r).toMatchObject(érték);
   });
 
-  it('ÉP = 40', () => expect(results.get('ÉP')).toBe(40));
-  it('KÉ_alap = 14', () => expect(results.get('KÉ_alap')).toBe(14));
-  it('TÉ_alap = 34', () => expect(results.get('TÉ_alap')).toBe(34));
-  it('VÉ_alap = 49', () => expect(results.get('VÉ_alap')).toBe(49));
-  it('CÉ_alap = -12', () => expect(results.get('CÉ_alap')).toBe(-12));
-  it('Aura = 24 (Dzsenn)', () => expect(results.get('aura')).toBe(24));
-
-  // Bronz lánc/sodrony, idea=1, sisak, végtagvédettség=3, nem passzol, rongálódás=3
-  // sfé = struktúra(10) + bronz_sfé_bónusz(-5) + idea(1) - rongálódás(3) = 3
-  it('páncél_MGT = 14', () => expect(results.get('páncél_MGT')).toBe(14));
-  it('sfé_fizikai = 3', () => expect(results.get('sfé_fizikai')).toBe(3));
-  it('sfé_energia = 3', () => expect(results.get('sfé_energia')).toBe(3));
-  it('páncél_lefedettség = 90', () => expect(results.get('páncél_lefedettség')).toBe(90));
-  it('merevvért_TÉ_büntetés = 0 (lánc/sodrony nem merev)', () => expect(results.get('merevvért_TÉ_büntetés')).toBe(0));
-});
-
-describe('Golden #2 - fegyver kalkuláció', () => {
-  let harcmodorÖsszeg: number;
-  let lookupArrays: ReturnType<typeof buildPancelLookups>;
-  let stringCtx: Map<string, string>;
-  let data: GameData;
-
-  beforeAll(() => {
-    lookupArrays = buildPancelLookups(konstansok);
-    stringCtx = new Map<string, string>();
-    stringCtx.set('páncél_alap', karakter.páncél.alap);
-    stringCtx.set('páncél_fémalapanyag', karakter.páncél.fémalapanyag || '');
-    stringCtx.set('páncél_kidolgozottság', karakter.páncél.kidolgozottság || '');
-    stringCtx.set('páncél_méret_illeszkedés', karakter.páncél.méret_illeszkedés || '');
-    harcmodorÖsszeg = karakter.képzettségek
-      .filter(k => k.id === 'harcmodor' && (konstansok.harcmodorok.közelharci as string[]).includes(k.elem))
-      .reduce((s, k) => s + k.szint, 0);
-    data = { konstansok, fegyverek, harcmodorBonusz, rules, fortelySummaries: [] } as Partial<GameData> as GameData;
-  });
-
-  it('Kard, lovag: TÉ=47, VÉ=62, SP=11, harckeret=0, támadások=1', () => {
-    const fortelyMods = { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 };
-    const rows = buildFegyverRows(karakter, data, null);
-    const row = rows.find(r => r.név === 'Kard, lovag');
-    expect(row).toBeDefined();
-    const res = calcFegyverResults(
-      [{ fDef: row!.fDef, mfFok: row!.mfFok }],
-      karakter, data, fortelyMods, 3, harcmodorÖsszeg, lookupArrays, stringCtx,
-    );
-    expect(res[0].TÉ).toBe(47);
-    expect(res[0].VÉ).toBe(62);
-    expect(res[0].SP).toBe(11);
-    expect(res[0].harckeret).toBe(0);
-    expect(res[0].támadások).toBe(1);
-  });
-
-  it('Tőr: TÉ=41, VÉ=56, SP=6, harckeret=0, támadások=1', () => {
-    const fortelyMods = { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 };
-    const rows = buildFegyverRows(karakter, data, null);
-    const row = rows.find(r => r.név === 'Tőr');
-    expect(row).toBeDefined();
-    const res = calcFegyverResults(
-      [{ fDef: row!.fDef, mfFok: row!.mfFok }],
-      karakter, data, fortelyMods, 3, harcmodorÖsszeg, lookupArrays, stringCtx,
-    );
-    expect(res[0].TÉ).toBe(41);
-    expect(res[0].VÉ).toBe(56);
-    expect(res[0].SP).toBe(6);
-    expect(res[0].harckeret).toBe(0);
-    expect(res[0].támadások).toBe(1);
+  it('Fájdalomtűrés enyhítés', () => {
+    expect(calcFtEnyhítés(k.képzettségek, konstansok.fájdalomtűrés_enyhítés)).toBe(fájdalomtűrésEnyhítés);
   });
 });
 
-describe('Golden #2 - kétkezes harc', () => {
-  it('Kard, lovag + Tőr: TÉ=50, VÉ=65, SP=11, harckeret=0, támadások=1 (MGT=14)', () => {
-    const fortelyMods = { TÉ: 0, VÉ: 0, SP: 0, harckeret: 0 };
-    const result = calcKétkezesHarc({
-      jobbFp: karakter.fegyverek[0],
-      balFp: karakter.fegyverek[1],
-      fegyverek, karakter, konstansok, harcmodorBonusz, fortelyMods, fegyverIdeaTabla: {},
-      páncélMGT: 14,
+describe('golden: test_karakter2 kétkezes harc', () => {
+  it('Kard, lovag + Tőr (MGT 14)', () => {
+    const k = loadTestKarakter(2);
+    const r = calcKétkezesHarc({
+      jobbFp: k.fegyverek[0], balFp: k.fegyverek[1], karakter: k, data: { ...data, fegyverIdeaTabla: {} },
+      fortélyMods: NINCS_FORTÉLY, páncélMGT: 14, merevvértBüntetés: 0,
     });
-    expect(result).not.toBeNull();
-    expect(result!.TÉ).toBe(50);
-    expect(result!.VÉ).toBe(65);
-    expect(result!.SP).toBe(11);
-    expect(result!.harckeret).toBe(0);
-    expect(result!.támadások).toBe(1);
-    expect(result!.sumFegyverhossz).toBe(4);
-  });
-});
-
-describe('Golden #2 - Fájdalomtűrés enyhítés', () => {
-  it('7. szint → enyhítés = 2', () => {
-    const enyhítés = calcFtEnyhites(karakter.képzettségek, konstansok.fájdalomtűrés_enyhítés);
-    expect(enyhítés).toBe(2);
+    expect(r).toMatchObject({ TÉ: 50, VÉ: 65, SP: 11, harckeret: 0, támadások: 1, sumFegyverhossz: 4 });
   });
 });

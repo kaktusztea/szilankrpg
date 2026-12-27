@@ -37,20 +37,20 @@ export function támadóMód(módok: FegyverResultMód[] | undefined, módIndex:
  * `választható`: van ilyen hatás, és a cél pajzsa véd (Hátulról támadásnál, Orvtámadásnál nem, ott bónusz sincs).
  */
 export function célPajzsTé(
-  pajzs: CélPajzs, belharcban: boolean, támadó: Session, data: GameData, fegyverExtrák: { id: string }[] | undefined, extraKontextus: ExtraKontextus,
+  pajzs: CélPajzs, célSession: Pick<Session, 'aktív_helyzetek'>, támadó: Session, data: GameData, fegyverExtrák: { id: string }[] | undefined, extraKontextus: ExtraKontextus,
 ) {
   if (!fegyverExtrák?.some(e => data.fegyverExtrák[e.id]?.hatás?.some(h => h.feltétel?.startsWith('cél_pajzs:')))) {
     return { kontextus: extraKontextus, bónusz: 0, választható: false };
   }
   const választható = !helyzetLetilt(támadó, data, 'ellenfél_pajzs_vé') && !helyzetLetilt(támadó, data, 'ellenfél_fegyveres_vé');
-  const célPajzs = pajzs === 'nincs' || !választható ? 'nincs' : számítóPajzsméret(pajzs, belharcban, data) as CélPajzs;
+  const célPajzs = pajzs === 'nincs' || !választható ? 'nincs' : számítóPajzsméret(pajzs, célSession, data) as CélPajzs;
   const kontextus: ExtraKontextus = { ...extraKontextus, célPajzs };
   return { kontextus, bónusz: alkalmazEffektek(0, aktívHatásokCélra(fegyverExtrák, data.fegyverExtrák, kontextus, 'TÉ')), választható };
 }
 
-/** A Sebzésdobás alap Előnye a Támadó dobásból: k20 16-19 / 20, és másodlagos sebzéstípusnál Hátrány−1. */
-export function sebzésAlapElőny(téK20: number, sebzéstípus: 'elsődleges' | 'másodlagos'): number {
-  return sebzésElőnyK20ból(téK20) + (sebzéstípus === 'másodlagos' ? -1 : 0);
+/** A Sebzésdobás alap Előnye a Támadó dobásból: a k20 sávja + a másodlagos sebzéstípus Hátránya. */
+export function sebzésAlapElőny(téK20: number, sebzéstípus: 'elsődleges' | 'másodlagos', konstansok: GameData['konstansok']): number {
+  return sebzésElőnyK20ból(téK20, konstansok) + (sebzéstípus === 'másodlagos' ? konstansok.harc_feloldás.másodlagos_sebzés_eh : 0);
 }
 
 /**

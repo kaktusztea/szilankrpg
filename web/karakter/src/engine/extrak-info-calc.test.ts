@@ -191,3 +191,32 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
     });
   });
 });
+
+describe('a cél, a dobás és a státusz feltételei', () => {
+  it('ismeretlen kontextus: KM-döntés; ismert: teljesül vagy sem', () => {
+    const pajzs = { típus: 'cél_felszereles', érték: 'pajzs' };
+    expect([undefined, 'nincs', 'kis'].map(célPajzs => extraFeltételTeljesül(pajzs, ctx({ célPajzs } as Partial<ExtraKontextus>)))).toEqual([undefined, false, true]);
+    const k20 = { típus: 'támadó_k20', érték: 18 };
+    expect([undefined, 17, 18].map(támadóK20 => extraFeltételTeljesül(k20, ctx({ támadóK20 })))).toEqual([undefined, false, true]);
+    const státusz = { típus: 'státusz', érték: 'vérző' };
+    expect([[], ['vérző']].map(x => extraFeltételTeljesül(státusz, ctx({ aktívStátuszok: new Set(x) })))).toEqual([false, true]);
+    expect(extraFeltételTeljesül({ típus: 'narratív', érték: 'x' }, ctx())).toBeUndefined();
+  });
+});
+
+describe('hatás-feliratok módonként', () => {
+  it.each([
+    [{ cél: 'SP', mód: 'flat', érték: -2 }, 'SP -2'],
+    [{ cél: 'VÉ', mód: 'override', érték: 0 }, 'VÉ:0'],
+    [{ cél: 'SP', mód: 'scaled' }, 'SP +arányos'],
+    [{ cél: 'támadások', mód: 'max_limit', érték: 1 }, 'támadások ≤ 1'],
+    [{ cél: 'támadások', mód: 'min_limit', érték: 2 }, 'támadások ≥ 2'],
+    [{ cél: 'manőver', mód: 'letilt' }, 'manőver: letilt'],
+    [{ cél: 'beakadás', mód: 'szöveges' }, 'beakadás (KM)'],
+    [{ cél: 'VÉ', alcél: 'más', mód: 'flat', érték: 1 }, 'VÉ (más) +1'],
+    [{ cél: 'TÉ', mód: 'flat', érték: 2, feltétel: 'cél_pajzs:nagy' }, 'TÉ +2 (Nagy Pajzs)'],
+  ])('%o → %s', (hatás, felirat) => {
+    const d = { x: { id: 'x', név: 'X', leírás: '', hatás: [hatás] } } as unknown as Record<string, FegyverExtraDef>;
+    expect(extrakInfoTételek([{ id: 'x' }], d, ctx())[0].hatásSzöveg).toBe(felirat);
+  });
+});

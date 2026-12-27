@@ -1,13 +1,12 @@
 import type { GameData } from '../data-loader';
 import type { Karakter, Tulajdonsagok } from '../types';
 import { evaluate, buildContext } from '../reactive';
-import { HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID } from '../azonosito';
 import { calcMaxAszimmetria, calcMaxCM, calcMaxHM } from '../harc/harcertekek-helpers';
 import { calcKpDetails } from './kp-calc';
 import { képzettségLimitek } from './kepzettseg-limit';
 import { checkKövetelmények } from './fortely-kovetelmeny';
-import { EGYEDI_FORTÉLY_ID, fortélyNév } from '../azonosito';
-import { fortélyDef } from '../lookup';
+import { EGYEDI_FORTÉLY_ID, fortélyNév, isHarcmodorId, képzKulcs } from '../azonosito';
+import { fortélyDef, képzettségDef } from '../lookup';
 import type { FortelySummary } from '../data-loader';
 
 /** Szintenként ingyenes fortély (ingyenes_perszint): az eddig járó ingyenes darabszám TSz-ig (1. TSz-től minden n.). */
@@ -41,47 +40,66 @@ export function keretHibaSzöveg(h: KeretHiba): string {
   return h.hiány ? `${h.keret}: ${h.hiány}` : `${h.keret} ${h.érték} (határ ${h.határ})`;
 }
 
-export function keretHibák(data: GameData, k: Karakter): KeretHiba[] {
-  const hibák: KeretHiba[] = [];
+const túllépés = (keret: string, érték: number, határ: number): KeretHiba[] => (érték > határ ? [{ keret, érték, határ }] : []);
+
+function kpHibák(data: GameData, k: Karakter): KeretHiba[] {
   const kp = calcKpDetails(data, k);
-  if (kp.maradékKp < 0) hibák.push({ keret: 'KP', érték: kp.elköltöttKp, határ: kp.elköltöttKp + kp.maradékKp });
-  if (kp.primerMaradt < 0) hibák.push({ keret: 'primer KP', érték: kp.primerKöltés, határ: kp.primerKöltés + kp.primerMaradt });
-  const tp = tulajdonságPontok(data, k.tulajdonságok, k.tsz);
-  if (tp.elköltött > tp.keret) hibák.push({ keret: 'tulajdonság pont', érték: tp.elköltött, határ: tp.keret });
-  const abs = data.konstansok.tulajdonság_érték;
-  const faj = data.fajKeretek[k.hátterek?.faj ?? ''] ?? {};
-  for (const [n, v] of Object.entries(k.tulajdonságok)) {
-    const [min, max] = faj[n] ?? [abs.min, abs.max];
-    if (v > Math.min(max, abs.max)) hibák.push({ keret: `${n} max`, érték: v, határ: Math.min(max, abs.max) });
-    if (v < Math.max(min, abs.min)) hibák.push({ keret: `${n} min`, érték: v, határ: Math.max(min, abs.min) });
-  }
-  const lim = képzettségLimitek(data, k.tsz);
-  for (const kép of k.képzettségek) {
-    const primer = kép.id === HARCMODOR_ID || kép.id === TÁVOLSÁGI_HARCMODOR_ID || !!data.kepzettsegDefs.find(d => d.id === kép.id)?.primer;
-    const max = primer ? lim.primer : lim.szekunder;
-    if (kép.szint > max) hibák.push({ keret: `képzettség ${kép.elem ? `${kép.id}/${kép.elem}` : kép.id}`, érték: kép.szint, határ: max });
-  }
-  const cmMax = calcMaxCM(data, k.tsz);
-  if (k.CM > cmMax) hibák.push({ keret: 'CM', érték: k.CM, határ: cmMax });
-  const maxHM = calcMaxHM(data, k);
-  if (k.HM_TÉ + k.HM_VÉ > maxHM) hibák.push({ keret: 'HM', érték: k.HM_TÉ + k.HM_VÉ, határ: maxHM });
-  const aszim = calcMaxAszimmetria(data, k.tsz);
-  if (Math.abs(k.HM_TÉ - k.HM_VÉ) > aszim) hibák.push({ keret: 'HM aszimmetria', érték: Math.abs(k.HM_TÉ - k.HM_VÉ), határ: aszim });
-  // Kultúrkör / Helyismeret: over the free quota only kiérdemelt (KM-given), not bought with KP.
-  for (const d of data.fortelySummaries.filter(x => x.ingyenes_perszint > 0)) {
-    const db = k.fortélyok.filter(f => f.id === d.id && !f.kiérdemelt).length;
-    const keret = ingyenesFortélyDb(d, k.tsz);
-    if (db > keret) hibák.push({ keret: `${d.név} ingyenes keret`, érték: db, határ: keret });
-  }
-  const fajFortélyok = data.fajFortélyok[k.hátterek?.faj ?? ''] ?? {};
-  for (const f of k.fortélyok) {
-    const def = f.id === EGYEDI_FORTÉLY_ID ? undefined : fortélyDef(data, f.id);
-    if (!def) continue;
-    const név = `fortély ${fortélyNév(f.id, data)}${f.elem ? ` - ${f.elem}` : ''}`;
-    if (f.fok > def.maxfok) hibák.push({ keret: `${név} fok`, érték: f.fok, határ: def.maxfok });
-    for (const hiány of checkKövetelmények(def.fokok.find(x => x.fok === f.fok), k.képzettségek, k.fortélyok, data, undefined, fajFortélyok, f.id)) {
-      hibák.push({ keret: név, hiány });
-    }
-  }
-  return hibák;
+  return [
+    ...túllépés('KP', kp.elköltöttKp, kp.elköltöttKp + kp.maradékKp),
+    ...túllépés('primer KP', kp.primerKöltés, kp.primerKöltés + kp.primerMaradt),
+  ];
 }
+
+function tulajdonságHibák(data: GameData, k: Karakter): KeretHiba[] {
+  const pont = tulajdonságPontok(data, k.tulajdonságok, k.tsz);
+  const abszolút = data.konstansok.tulajdonság_érték;
+  const faj = data.fajKeretek[k.hátterek?.faj ?? ''] ?? {};
+  return [
+    ...túllépés('tulajdonság pont', pont.elköltött, pont.keret),
+    ...Object.entries(k.tulajdonságok).flatMap(([név, érték]) => {
+      const [fajMin, fajMax] = faj[név] ?? [abszolút.min, abszolút.max];
+      const min = Math.max(fajMin, abszolút.min);
+      return [...túllépés(`${név} max`, érték, Math.min(fajMax, abszolút.max)), ...(érték < min ? [{ keret: `${név} min`, érték, határ: min }] : [])];
+    }),
+  ];
+}
+
+function képzettségHibák(data: GameData, k: Karakter): KeretHiba[] {
+  const limit = képzettségLimitek(data, k.tsz);
+  return k.képzettségek.flatMap(kép => {
+    const primer = isHarcmodorId(kép.id) || !!képzettségDef(data, kép.id)?.primer;
+    return túllépés(`képzettség ${képzKulcs(kép)}`, kép.szint, primer ? limit.primer : limit.szekunder);
+  });
+}
+
+function harcértékHibák(data: GameData, k: Karakter): KeretHiba[] {
+  return [
+    ...túllépés('CM', k.CM, calcMaxCM(data, k.tsz)),
+    ...túllépés('HM', k.HM_TÉ + k.HM_VÉ, calcMaxHM(data, k)),
+    ...túllépés('HM aszimmetria', Math.abs(k.HM_TÉ - k.HM_VÉ), calcMaxAszimmetria(data, k.tsz)),
+  ];
+}
+
+/** Kultúrkör / Helyismeret: over the free quota only kiérdemelt (KM-given), not bought with KP. */
+function ingyenesFortélyHibák(data: GameData, k: Karakter): KeretHiba[] {
+  return data.fortelySummaries.filter(def => def.ingyenes_perszint > 0).flatMap(def => {
+    const db = k.fortélyok.filter(f => f.id === def.id && !f.kiérdemelt).length;
+    return túllépés(`${def.név} ingyenes keret`, db, ingyenesFortélyDb(def, k.tsz));
+  });
+}
+
+function fortélyHibák(data: GameData, k: Karakter): KeretHiba[] {
+  const fajFortélyok = data.fajFortélyok[k.hátterek?.faj ?? ''] ?? {};
+  return k.fortélyok.flatMap(f => {
+    const def = f.id === EGYEDI_FORTÉLY_ID ? undefined : fortélyDef(data, f.id);
+    if (!def) return [];
+    const keret = `fortély ${fortélyNév(f.id, data)}${f.elem ? ` - ${f.elem}` : ''}`;
+    const fokDef = def.fokok.find(x => x.fok === f.fok);
+    const hiányok = checkKövetelmények(fokDef, k.képzettségek, k.fortélyok, data, undefined, fajFortélyok, f.id);
+    return [...túllépés(`${keret} fok`, f.fok, def.maxfok), ...hiányok.map(hiány => ({ keret, hiány }))];
+  });
+}
+
+const KERETEK = [kpHibák, tulajdonságHibák, képzettségHibák, harcértékHibák, ingyenesFortélyHibák, fortélyHibák];
+
+export const keretHibák = (data: GameData, k: Karakter): KeretHiba[] => KERETEK.flatMap(keret => keret(data, k));

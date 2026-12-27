@@ -7,7 +7,7 @@ import {
 import type { TavharcSzorzok } from '../data-types';
 import { lookupTávfegyver } from '../lookup';
 import { collectCéDobásInfo, netElőnySzint } from '../harc/combat-roll-info';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 
 describe('calcCÉ', () => {
   it('sums every input component', () => {
@@ -101,22 +101,20 @@ describe('calcSzorzóÖsszeg', () => {
   });
 });
 
-describe('calcÚjratöltésEnyhítés', () => {
-  const withFortély = (fok: number) => ({ fortélyok: [{ id: 'nyílpuska_újratöltés_fejlesztése', fok, elem: ''}] }) as unknown as Karakter;
+describe('calcÚjratöltésEnyhítés (a fortély `enyhít` módosítója, valódi adatból)', () => {
+  const valódi = loadGameDataSync();
+  const enyhítés = (fok: number, helyzetek: string[]) => {
+    const k = { ...loadTestKarakter(2), fortélyok: fok ? [{ id: 'nyílpuska_újratöltés_fejlesztése', fok, elem: '' }] : [] };
+    return calcÚjratöltésEnyhítés({ ...k.session, aktív_helyzetek: helyzetek }, k, valódi);
+  };
 
-  it('is 0 when the reload situation is not active', () => {
-    const session = { aktív_helyzetek: [] } as unknown as Session;
-    expect(calcÚjratöltésEnyhítés(session, withFortély(3))).toBe(0);
+  it('csak a Nyílpuska újratöltés helyzetben él', () => {
+    expect(enyhítés(2, [])).toBe(0);
+    expect(enyhítés(2, ['Fegyverelőny'])).toBe(0);
   });
 
-  it('returns the fortély fok when the reload situation is active', () => {
-    const session = { aktív_helyzetek: ['Nyílpuska újratöltés'] } as unknown as Session;
-    expect(calcÚjratöltésEnyhítés(session, withFortély(3))).toBe(3);
-  });
-
-  it('is 0 when active but the fortély is missing', () => {
-    const session = { aktív_helyzetek: ['Nyílpuska újratöltés'] } as unknown as Session;
-    expect(calcÚjratöltésEnyhítés(session, { fortélyok: [] } as unknown as Karakter)).toBe(0);
+  it('fokonként 1, fortély nélkül 0', () => {
+    expect([0, 1, 2].map(fok => enyhítés(fok, ['Nyílpuska újratöltés']))).toEqual([0, 1, 2]);
   });
 });
 

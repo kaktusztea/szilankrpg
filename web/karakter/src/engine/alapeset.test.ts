@@ -6,25 +6,25 @@ type FortelyDef = Parameters<typeof evaluateAlapesetek>[0][number];
 
 const session = {} as Session; // unused when aktívFeltételek is provided
 
-function karakterWith(fortélyNevek: string[]): Karakter {
-  return { fortélyok: fortélyNevek.map(név => ({ név, fok: 1 })) } as unknown as Karakter;
+function karakterWith(fortélyIdk: string[]): Karakter {
+  return { fortélyok: fortélyIdk.map(id => ({ id, fok: 1, elem: '' })) } as unknown as Karakter;
 }
 
 const defs: FortelyDef[] = [
   // hatás-only, no módosítók → always active (if not owned)
-  { név: 'Éber', fokok: [{ fok: 0, hatás: ['Nem lephető meg'], módosítók: [] }] },
+  { id: 'éber', név: 'Éber', fokok: [{ fok: 0, hatás: ['Nem lephető meg'], módosítók: [] }] },
   // conditional módosító gated by feltétel
-  { név: 'Hátbatámadás', fokok: [{ fok: 0, hatás: [], módosítók: [{ cél: 'TÉ', mód: 'flat', érték: 2, feltétel: 'harci_helyzet:hátulról' }] }] },
+  { id: 'hátbatámadás', név: 'Hátbatámadás', fokok: [{ fok: 0, hatás: [], módosítók: [{ cél: 'TÉ', mód: 'flat', érték: 2, feltétel: 'harci_helyzet:hátulról' }] }] },
   // unconditional módosító (no feltétel)
-  { név: 'Elszánt', fokok: [{ fok: 0, hatás: [], módosítók: [{ cél: 'VÉ', mód: 'flat', érték: 1 }] }] },
+  { id: 'elszánt', név: 'Elszánt', fokok: [{ fok: 0, hatás: [], módosítók: [{ cél: 'VÉ', mód: 'flat', érték: 1 }] }] },
   // no fok-0 entry → never active
-  { név: 'Nincs0', fokok: [{ fok: 1, hatás: ['x'], módosítók: [] }] },
+  { id: 'nincs0', név: 'Nincs0', fokok: [{ fok: 1, hatás: ['x'], módosítók: [] }] },
 ];
 
 describe('evaluateAlapesetek', () => {
   it('excludes fortélyok the character already owns', () => {
-    const res = evaluateAlapesetek(defs, karakterWith(['Éber']), session, new Set());
-    expect(res.find(r => r.fortély_név === 'Éber')).toBeUndefined();
+    const res = evaluateAlapesetek(defs, karakterWith(['éber']), session, new Set());
+    expect(res.map(r => r.fortély_név)).toEqual(['Elszánt']);
   });
 
   it('includes hatás-only alapeset with empty módosítók', () => {

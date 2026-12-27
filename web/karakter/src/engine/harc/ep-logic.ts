@@ -3,10 +3,8 @@ import type { SebzésRubrika } from '../types';
 export type SebTípus = 'S' | 'V' | 'Z' | 'FP' | '';
 
 export const SEB_TÍPUSOK: SebTípus[] = ['S', 'V', 'Z', 'FP'];
-export const SEB_ALAP_MAX = 15;
-export const SEB_BŐVÍTETT_MAX = 40;
 
-interface Rubrika {
+export interface Rubrika {
   típus: SebTípus;
   sorszám: number;
 }

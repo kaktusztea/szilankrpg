@@ -1,22 +1,6 @@
 import type { Effekt } from '../effekt';
 import type { PancelPeldany } from '../types';
 
-/** Nagyobb/kisebb fegyver meghatározása fegyverhossz-kategória szerint. */
-export function resolveNagyobbKisebb<T extends { fegyverhossz: number }>(
-  jobbDef: T, balDef: T, jobbFp: { alap: string }, balFp: { alap: string },
-): { nagyobb: T; kisebb: T; nagyobbFp: { alap: string }; kisebbFp: { alap: string }; jobbFh: number; balFh: number } {
-  const jobbFh = jobbDef.fegyverhossz;
-  const balFh = balDef.fegyverhossz;
-  const jobbNagyobb = jobbFh >= balFh;
-  return {
-    nagyobb: jobbNagyobb ? jobbDef : balDef,
-    kisebb: jobbNagyobb ? balDef : jobbDef,
-    nagyobbFp: jobbNagyobb ? jobbFp : balFp,
-    kisebbFp: jobbNagyobb ? balFp : jobbFp,
-    jobbFh, balFh,
-  };
-}
-
 /** Közös TÉ kalkuláció (alap + levonás + taktika + fogás + többtám). */
 export function computeTÉ(baseTÉ: number, téLevonás: number, taktikaTÉ: number, fogásTÉ: number, támadások: number, többTámTÉ: number): number {
   return baseTÉ + téLevonás + taktikaTÉ + fogásTÉ + (támadások > 1 ? többTámTÉ : 0);

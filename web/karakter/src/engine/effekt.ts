@@ -7,22 +7,18 @@
  *
  * A `calcFortelyMods` / `calcTaktikaMods` vékony burkolók e modul fölött (2026-10-16, 4b-1); regressziós háló:
  * `effekt.regresszio.test.ts` (a régi kézi implementációval rögzített snapshot).
- * A fájl végén: a tiltás-keret (§42.4) és a fegyver_override soronkénti kiértékelése (2. szelet).
+ * A fegyverenként kiértékelt hatások (tiltás-keret §42.4, fegyver_override): `fegyver-effekt.ts`.
  */
-import { balFegyver, jobbFegyver, PAJZS_ID } from './fegyver-id';
 import { képzKulcs } from './azonosito';
-import type { Karakter, Session } from './types';
-import type { GameData, ExtraHatás } from './data-loader';
+import type { Fortely, Karakter, Session } from './types';
+import type { FortelyFokSummary, FortelySummary, GameData } from './data-loader';
 import { evaluateAlapesetek } from './alapeset';
 import { alkalmazEffektek } from './extrak-effekt';
-import { createFeltételEvaluator } from './feltetel-eval';
-import { interpolateFokDef, buildPajzsFegyverNév, fortélyToggleAktív } from './utils';
-import { extraFeltételTeljesül } from './extrak-info-calc';
-import { buildAktívFeltételek } from './feltetelek';
+import { interpolateFokDef, fortélyToggleAktív } from './utils';
 import { clampEHSzint } from './dice';
-import { lookupFegyver, fortélyDef, helyzetDef, státuszDef, taktikaDef } from './lookup';
+import { fortélyDef, helyzetDef, státuszDef, taktikaDef } from './lookup';
 import { parseStátusz, státuszCímke, alkategóriaKitölt } from './statusz';
-import type { FegyverAlap, FegyverExtraDef, HarciHelyzetEntry } from './data-types';
+import type { HarciHelyzetEntry, StatuszHatas, TaktikaEntry } from './data-types';
 
 type EffektForrásTípus = 'fortély' | 'alapeset' | 'taktika' | 'helyzet' | 'státusz';
 
@@ -68,35 +64,47 @@ export function státuszCsakEgyfegyveres(session: Pick<Session, 'aktív_státusz
   return gyűjtStátuszEffektek(session, data).some(e => e.mód === 'letilt' && e.cél === 'fegyverfogás');
 }
 
+interface FelvettFortély { felvett: Fortely; def: FortelySummary; módosítók: NonNullable<FortelyFokSummary['módosítók']> }
+
+/** The karakter's fortélyok with the módosítók of the taken fok; the ones a státusz bans are left out (md/081). */
+function élőFortélyok(k: Karakter, session: Session, data: GameData, letiltott = státuszLetiltottFortélyok(session, data)): FelvettFortély[] {
+  const ki: FelvettFortély[] = [];
+  for (const felvett of k.fortélyok) {
+    if (letiltott.has(felvett.id)) continue;
+    const def = fortélyDef(data, felvett.id);
+    const módosítók = def?.fokok.find(f => f.fok === felvett.fok)?.módosítók;
+    if (def && módosítók) ki.push({ felvett, def, módosítók });
+  }
+  return ki;
+}
+
+/** The mode and value of a fortély módosító; `scaled` from a képzettség is resolved here (floored), from the weapon later. */
+function módosítóÉrték(mod: FelvettFortély['módosítók'][number], k: Karakter): Pick<Effekt, 'mód' | 'érték' | 'arányForrás' | 'arány'> {
+  if (mod.mód !== 'scaled' || !mod.forrás) return { mód: mod.mód, érték: mod.érték };
+  if (mod.forrás === 'erőbónusz') return { mód: 'scaled', arányForrás: 'erőbónusz', arány: mod.arány };
+  const szint = k.képzettségek.find(kp => képzKulcs(kp) === mod.forrás)?.szint ?? 0;
+  return { mód: 'scaled', érték: Math.floor(szint * mod.arány) };
+}
+
 /** Fortély-módosítók + alapesetek (fok 0) aktív effektjei. Státusz által letiltott fortély kimarad (md/081). */
 export function gyűjtFortélyEffektek(
   k: Karakter, session: Session, data: GameData,
   aktívFeltételek: Set<string>,
   feltételTeljesül: (feltétel: unknown) => boolean,
 ): Effekt[] {
-  const ki: Effekt[] = [];
   const letiltott = státuszLetiltottFortélyok(session, data);
-  for (const kf of k.fortélyok) {
-    if (letiltott.has(kf.id)) continue;
-    const def = fortélyDef(data, kf.id);
-    const fokDef = def?.fokok.find(fd => fd.fok === kf.fok);
-    if (!def || !fokDef?.módosítók) continue;
-    const forrás = { típus: 'fortély' as const, név: def.név, id: def.id, ...(kf.elem ? { elem: kf.elem } : {}) };
-    for (const mod of fokDef.módosítók) {
+  const ki: Effekt[] = [];
+  for (const { felvett, def, módosítók } of élőFortélyok(k, session, data, letiltott)) {
+    const forrás = { típus: 'fortély' as const, név: def.név, id: def.id, ...(felvett.elem ? { elem: felvett.elem } : {}) };
+    // Session-toggle fortély (pl. Harci akrobatika): a TÉ/VÉ hatás csak bekapcsolt állapotban él.
+    const kikapcsolva = !!def.session_toggle && !fortélyToggleAktív(session, felvett.id);
+    for (const mod of módosítók) {
       if (!feltételTeljesül(mod.feltétel)) continue;
-      // Session-toggle fortély (pl. Harci akrobatika): a TÉ/VÉ hatás csak bekapcsolt állapotban él.
-      if (def.session_toggle && (mod.cél === 'TÉ' || mod.cél === 'VÉ')
-        && !fortélyToggleAktív(session, kf.id)) continue;
-      const alap = { cél: mod.cél, ...(mod.alcél ? { alcél: mod.alcél } : {}), ...(mod.megjegyzés ? { megjegyzés: mod.megjegyzés } : {}), forrás };
-      if (mod.mód === 'scaled' && mod.forrás === 'erőbónusz') {
-        ki.push({ ...alap, mód: 'scaled', arányForrás: 'erőbónusz', arány: mod.arány });
-      } else if (mod.mód === 'scaled' && mod.forrás) {
-        // Képzettség-forrás: a gyűjtéskor feloldva (FLOOR), additív értékként megy tovább.
-        const szint = k.képzettségek.find(kp => képzKulcs(kp) === mod.forrás)?.szint ?? 0;
-        ki.push({ ...alap, mód: 'scaled', érték: Math.floor(szint * mod.arány) });
-      } else {
-        ki.push({ ...alap, mód: mod.mód, érték: mod.érték });
-      }
+      if (kikapcsolva && (mod.cél === 'TÉ' || mod.cél === 'VÉ')) continue;
+      ki.push({
+        cél: mod.cél, ...(mod.alcél ? { alcél: mod.alcél } : {}), ...(mod.megjegyzés ? { megjegyzés: mod.megjegyzés } : {}),
+        forrás, ...módosítóÉrték(mod, k),
+      });
     }
   }
   const letiltottNevek = new Set([...letiltott.keys()].map(id => fortélyDef(data, id)?.név));
@@ -111,29 +119,34 @@ export function gyűjtFortélyEffektek(
 }
 
 /**
- * Collect "letilt" fortély modifiers that neutralize a specific taktika modifier.
- * Returns a Set of `"${taktika_feltétel_kulcs}|${cél}"` keys (e.g. "taktika:visszafogott|TÉ").
- * Number-independent: the taktika's contribution to that cél is dropped entirely.
+ * Taktika módosítók a fortély switches off (`letilt`, e.g. Taktikafókusz: Visszafogott), as `"<taktika feltétel_kulcs>|<cél>"`
+ * keys ("taktika:visszafogott|TÉ"). Number-independent: the taktika's contribution to that cél is dropped entirely.
  */
-function collectTaktikaLetiltások(k: Karakter, session: Session, data: GameData): Set<string> {
+function taktikaLetiltások(k: Karakter, session: Session, data: GameData): Set<string> {
   const letiltva = new Set<string>();
-  const státuszLetiltott = státuszLetiltottFortélyok(session, data);   // a letiltott fortély letiltása sem él
-  for (const kf of k.fortélyok) {
-    if (státuszLetiltott.has(kf.id)) continue;
-    const def = fortélyDef(data, kf.id);
-    if (!def) continue;
-    const fokDef = def.fokok.find(fd => fd.fok === kf.fok);
-    if (!fokDef?.módosítók) continue;
-    for (const mod of fokDef.módosítók) {
-      if (mod.mód === 'letilt' && typeof mod.feltétel === 'string' && mod.feltétel.startsWith('taktika:')) {
-        letiltva.add(`${mod.feltétel}|${mod.cél}`);
-      }
+  for (const { módosítók } of élőFortélyok(k, session, data)) {
+    for (const mod of módosítók) {
+      if (mod.mód === 'letilt' && typeof mod.feltétel === 'string' && mod.feltétel.startsWith('taktika:')) letiltva.add(`${mod.feltétel}|${mod.cél}`);
     }
   }
   return letiltva;
 }
 
 const TAKTIKA_CÉLOK = ['KÉ', 'TÉ', 'VÉ', 'SP'] as const;
+
+/** The taktika's numbers: of the chosen fok (interpolated past the table), or its fixed ones. */
+function taktikaMódosítók(def: TaktikaEntry, fok: number | undefined): Partial<Record<string, number>> | undefined {
+  if (def.fokozatos && def.fokok && fok != null) {
+    return interpolateFokDef(def.fokok, fok, !!def.fortély_bővítés || !!def.skálázható) as Partial<Record<string, number>> | undefined;
+  }
+  return def.módosítók;
+}
+
+/** The taktika's structured hatások: its own ones and the chosen fok's. */
+function taktikaHatások(def: TaktikaEntry, fok: number): StatuszHatas[] {
+  const fokHatások = def.fokozatos ? def.fokok?.find(f => f.fok === fok)?.hatások ?? [] : [];
+  return [...(def.hatások ?? []), ...fokHatások];
+}
 
 /**
  * Aktív taktikák effektjei, taktikánként (forrás-bontással): a numerikus `módosítók` (fokozatosnál a fok-interpoláció)
@@ -146,36 +159,29 @@ export function gyűjtTaktikaEffektek(
   session: Session, data: GameData, k: Karakter | undefined,
   feltételTeljesül: (feltétel: unknown) => boolean,
 ): Effekt[] {
-  const letiltva = k ? collectTaktikaLetiltások(k, session, data) : new Set<string>();
+  const letiltva = k ? taktikaLetiltások(k, session, data) : new Set<string>();
   const ki: Effekt[] = [];
   let véÖsszeg = 0;
-  for (const at of session.aktív_taktikák) {
-    const def = taktikaDef(data, at.név);
+  for (const aktív of session.aktív_taktikák) {
+    const def = taktikaDef(data, aktív.név);
     if (!def) continue;
-    const forrás = { típus: 'taktika' as const, név: at.név, ...(def.fokozatos ? { fok: at.fok ?? 1 } : {}) };
-    let mods: Partial<Record<string, number>> | undefined;
-    if (def.fokozatos && def.fokok && at.fok != null) {
-      mods = interpolateFokDef(def.fokok, at.fok, !!def.fortély_bővítés || !!def.skálázható) as typeof mods;
-    } else if (def.módosítók) {
-      mods = def.módosítók as typeof mods;
-    }
+    const fok = aktív.fok ?? 1;
+    const forrás = { típus: 'taktika' as const, név: aktív.név, ...(def.fokozatos ? { fok } : {}) };
+    const számok = taktikaMódosítók(def, aktív.fok);
     for (const cél of TAKTIKA_CÉLOK) {
-      const v = mods?.[cél];
-      if (!v || letiltva.has(`${def.feltétel_kulcs}|${cél}`)) continue;
-      ki.push({ cél, mód: 'flat', érték: v, forrás });
-      if (cél === 'VÉ') véÖsszeg += v;
+      const érték = számok?.[cél];
+      if (!érték || letiltva.has(`${def.feltétel_kulcs}|${cél}`)) continue;
+      ki.push({ cél, mód: 'flat', érték, forrás });
+      if (cél === 'VÉ') véÖsszeg += érték;
     }
-    const fokHatások = def.fokozatos ? def.fokok?.find(f => f.fok === (at.fok ?? 1))?.hatások ?? [] : [];
-    for (const h of [...(def.hatások ?? []), ...fokHatások]) {
+    for (const h of taktikaHatások(def, fok)) {
       if (h.feltétel && !feltételTeljesül(h.feltétel)) continue;
       ki.push({ cél: h.cél, mód: h.mód, érték: h.érték, ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), forrás });
     }
   }
-  const lim = data.konstansok.taktika_vé_eltolás_limit;
-  const vágott = Math.max(-lim, Math.min(lim, véÖsszeg));
-  if (vágott !== véÖsszeg) {
-    ki.push({ cél: 'VÉ', mód: 'flat', érték: vágott - véÖsszeg, forrás: { típus: 'taktika', név: 'Taktika VÉ-plafon' } });
-  }
+  const limit = data.konstansok.taktika_vé_eltolás_limit;
+  const vágott = Math.max(-limit, Math.min(limit, véÖsszeg));
+  if (vágott !== véÖsszeg) ki.push({ cél: 'VÉ', mód: 'flat', érték: vágott - véÖsszeg, forrás: { típus: 'taktika', név: 'Taktika VÉ-plafon' } });
   return ki;
 }
 
@@ -275,149 +281,4 @@ const KOCKA_SZINT_MÓDOK = new Set(['előny', 'hátrány', 'enyhít']);
 /** Fegyverfüggő `scaled` arányok összege (pl. SP + "erőbónusz": a fegyver Erőlimitje szerint szorzódik). */
 export function arányÖsszeg(effektek: Effekt[], cél: string, arányForrás: string): number {
   return effektek.reduce((s, e) => (e.cél === cél && e.arányForrás === arányForrás ? s + (e.arány ?? 0) : s), 0);
-}
-
-// ─── Tiltás-keret (engine_spec §42.4) ───────────────────────────────────────────────────────────
-// Egy harci helyzet nevesített `tiltások[]`-a fegyverenként értékelődik ki (forrás: fegyver.fegyverhossz /
-// fegyver.harcmodor / fegyver.forgatás; üres feltétel = minden fegyverre él). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver
-// egy extrája `{cél: "tiltás:<id>", mód: letilt}` hatással feloldja (pl. belharcos_fegyver → belharc_fegyver).
-
-interface AktívTiltás { id: string; leírás: string; helyzet: string }
-
-/** A kézben lévő fegyverek: jobb kéz (vagy pajzs) + bal kéz kétkezes / hárító fogásnál. Üres = puszta kéz. */
-function aktívFegyverDefek(k: Karakter, session: Session, data: GameData): FegyverAlap[] {
-  const ki: FegyverAlap[] = [];
-  const jobb = session.aktív_fegyver === PAJZS_ID
-    ? lookupFegyver(data.fegyverek, buildPajzsFegyverNév(k) ?? '')
-    : lookupFegyver(data.fegyverek, jobbFegyver(k, session)?.alap ?? '');
-  if (jobb) ki.push(jobb);
-  if (session.fegyverfogás === 'kétkezes' || session.fegyverfogás === 'fegyver_hárító') {
-    const bal = lookupFegyver(data.fegyverek, balFegyver(k, session)?.alap ?? '');
-    if (bal) ki.push(bal);
-  }
-  return ki;
-}
-
-/**
- * A fegyver extrái közül azok hatásai, amelyek top-level feltétele BIZTOSAN teljesül (KM / bizonytalan → kimarad),
- * és amelyeknek nincs saját al-feltétele.
- */
-function biztosExtraHatások(fDef: FegyverAlap, data: GameData, aktívFeltételek: Set<string>): ExtraHatás[] {
-  // ponytail: a kontextus csak a feltétel-kulcsokat ismeri (harci_helyzet/taktika); fortély-/státusz-/aktor-feltételű
-  // extra itt nem teljesül - ma egyetlen numerikus fegyver-extra sem ilyen. Ha lesz: a teljes ExtraKontextust kell átadni.
-  const ctx = { aktívFeltételek, fortélyFokok: new Map<string, number>(), aktívStátuszok: new Set<string>() };
-  const ki: ExtraHatás[] = [];
-  for (const { id } of fDef.extrák ?? []) {
-    const def = data.fegyverExtrák?.[id];
-    if (!def?.hatás?.length) continue;
-    if (!(def.feltétel ?? []).every(f => extraFeltételTeljesül(f, ctx) === true)) continue;
-    ki.push(...def.hatás.filter(h => !h.feltétel));
-  }
-  return ki;
-}
-
-/** Extra-hatás cél: a viselő Fegyverhátrányban van = az ellenfél Fegyverelőnyben (Beszorítható extrák, md/065_03_03). */
-const ELLENFÉL_FEGYVERELŐNY = 'ellenfél_harci_helyzet:fegyverelőny';
-
-/** A kézben lévő fegyverek biztosan aktív extrái, amelyek Fegyverhátrányba teszik a viselőt (Beszorítva + Beszorítható fegyver). */
-export function fegyverhátrányosExtrák(k: Karakter, session: Session, data: GameData): FegyverExtraDef[] {
-  const fk = buildAktívFeltételek(session, data);
-  const ki = new Map<string, FegyverExtraDef>();
-  for (const f of aktívFegyverDefek(k, session, data)) {
-    for (const e of f.extrák ?? []) {
-      const def = data.fegyverExtrák?.[e.id];
-      if (def && biztosExtraHatások({ ...f, extrák: [e] }, data, fk).some(h => h.cél === ELLENFÉL_FEGYVERELŐNY)) ki.set(e.id, def);
-    }
-  }
-  return [...ki.values()];
-}
-
-export const fegyverhátrányosExtra = (k: Karakter, session: Session, data: GameData): boolean => fegyverhátrányosExtrák(k, session, data).length > 0;
-
-/** A fegyver extrái által feloldott tiltás-id-k. */
-function feloldottTiltások(fDef: FegyverAlap, data: GameData, aktívFeltételek: Set<string>): Set<string> {
-  const ki = new Set<string>();
-  for (const h of biztosExtraHatások(fDef, data, aktívFeltételek)) {
-    {
-      if (h.mód === 'letilt' && h.cél.startsWith('tiltás:')) ki.add(h.cél.slice('tiltás:'.length));
-    }
-  }
-  return ki;
-}
-
-/** Egy fegyverre ható aktív (nem feloldott) tiltások az aktív harci helyzetekből. */
-export function tiltásokFegyverre(fDef: FegyverAlap, session: Session, data: GameData, aktívFeltételek: Set<string>): AktívTiltás[] {
-  const helyzetek = session.aktív_helyzetek
-    .map(n => helyzetDef(data, n))
-    .filter(h => h?.tiltások?.length);
-  if (!helyzetek.length) return [];
-  const ctx = new Map([['fegyver.fegyverhossz', fDef.fegyverhossz]]);
-  const sctx = new Map([
-    ['fegyver.harcmodor', data.konstansok.fegyver_kategória_harcmodor[fDef.kategória] ?? 'közelharc'],
-    // `egykezes_módok`: only kétkezes weapons have it, and with a lost hand the row holds those modes
-    ['fegyver.forgatás', fDef.egykezes_módok ? 'kétkezes' : fDef.módok[0]?.Forgatás ?? ''],
-  ]);
-  const { feltételTeljesül } = createFeltételEvaluator(new Set(), session, new Map(), ctx, sctx);
-  const feloldott = feloldottTiltások(fDef, data, aktívFeltételek);
-  const ki: AktívTiltás[] = [];
-  for (const h of helyzetek) {
-    for (const t of h!.tiltások!) {
-      if (!feloldott.has(t.id) && feltételTeljesül(t.feltétel)) ki.push({ id: t.id, leírás: t.leírás, helyzet: h!.név });
-    }
-  }
-  return ki;
-}
-
-/** A kézben lévő fegyverek tiltásainak uniója (id szerint egyedi) - a nem fegyversor-szintű feltételekhez (pl. fortély). */
-export function aktívTiltások(k: Karakter, session: Session, data: GameData, aktívFeltételek: Set<string>): AktívTiltás[] {
-  const ki = new Map<string, AktívTiltás>();
-  for (const fDef of aktívFegyverDefek(k, session, data)) {
-    for (const t of tiltásokFegyverre(fDef, session, data, aktívFeltételek)) ki.set(t.id, t);
-  }
-  return [...ki.values()];
-}
-
-const FEGYVER_KOMPONENS = 'felszerelés:fegyver';
-
-/**
- * EGY fegyverre ható alapérték-cserék (§42.3 bázis-csere, alcél felszerelés:fegyver): cél → új alapérték.
- * Források sorrendben (több override: az utolsó): a helyzetek `fegyver_override`-ja, majd a fegyver biztosan aktív
- * extrái (pl. Puszta kéz: puszta_kez_belharcban). A helyzet-feltétel a fegyver SAJÁT tiltásaival értékelődik ki
- * (a bemenet esetleges globális `tiltás:` kulcsait eldobja) - így soronként / kezenként helyes.
- */
-export function fegyverOverrideÉrtékek(fDef: FegyverAlap, session: Session, data: GameData, aktívFeltételek: Set<string>): Map<string, number> {
-  const ki = new Map<string, number>();
-  const helyzetek = session.aktív_helyzetek.map(n => helyzetDef(data, n)).filter(h => h?.fegyver_override);
-  const sor = new Set([...aktívFeltételek].filter(f => !f.startsWith('tiltás:')));
-  for (const t of tiltásokFegyverre(fDef, session, data, aktívFeltételek)) sor.add(`tiltás:${t.id}`);
-  const { feltételTeljesül } = createFeltételEvaluator(sor, session, new Map(), new Map(), new Map());
-  for (const h of helyzetek) {
-    if (!feltételTeljesül(h!.fegyver_override!.feltétel)) continue;
-    for (const m of h!.fegyver_override!.módosítók) {
-      if (m.mód === 'override' && m.alcél === FEGYVER_KOMPONENS) ki.set(m.cél, m.érték);
-    }
-  }
-  for (const h of biztosExtraHatások(fDef, data, aktívFeltételek)) {
-    if (h.mód === 'override' && h.alcél === FEGYVER_KOMPONENS && typeof h.érték === 'number') ki.set(h.cél, h.érték);
-  }
-  return ki;
-}
-
-const FEGYVER_JÁRULÉK_KOMPONENS = 'felszerelés:fegyver_járulék';
-
-/**
- * EGY fegyverre ható, a fegyver TÁRGY-járulékára (alap hossz-járulék + Mesterfegyver + Idea) vonatkozó
- * szorzó/override hatások célonként (TÉ/VÉ), a biztosan aktív extrákból (pl. Beszorítható enyhén/nagyon).
- * A hívó (fegyver-calc) ezt a fegyver-járulék rész-összegre alkalmazza post-lépésben - a karakter-rész
- * (bázis + tulajdonságok + HM + harcmodor-szint + harci fortélyok) érintetlen marad. L. md/065_03_03 „Beszorítva".
- */
-export function fegyverJárulékHatások(fDef: FegyverAlap, data: GameData, aktívFeltételek: Set<string>): Map<string, ExtraHatás[]> {
-  const ki = new Map<string, ExtraHatás[]>();
-  for (const h of biztosExtraHatások(fDef, data, aktívFeltételek)) {
-    if (h.alcél !== FEGYVER_JÁRULÉK_KOMPONENS) continue;
-    if (h.mód !== 'szorzó' && h.mód !== 'override') continue;
-    if (typeof h.érték !== 'number') continue;
-    (ki.get(h.cél) ?? ki.set(h.cél, []).get(h.cél)!).push(h);
-  }
-  return ki;
 }

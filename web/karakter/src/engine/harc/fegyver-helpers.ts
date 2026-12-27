@@ -1,6 +1,6 @@
 import { balFegyver, isHárítóNév, PAJZS_ID, PUSZTA_KÉZ_ID } from '../fegyver-id';
 import type { GameData } from '../data-loader';
-import type { FegyverAlap } from '../data-types';
+import type { FegyverAlap, FegyverMod } from '../data-types';
 import type { Hely, Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { helyzetDef, lookupFegyver } from '../lookup';
@@ -8,6 +8,11 @@ import { státuszCsakEgyfegyveres } from '../effekt';
 
 /** Bare-hand pseudo weapon (fegyverek_v2.json "Puszta kéz"); name compare is case-insensitive like every weapon lookup. */
 export const isPusztaKéz = (alap: string): boolean => alap.toLowerCase() === 'puszta kéz';
+
+/** Az elsődleges sebzéstípusú mód (a táblázat / harcérték-fejléc ezt mutatja alapból). */
+export function elsődlegesMód(fDef: FegyverAlap): FegyverMod {
+  return fDef.módok.find(m => m.sebzéstípus === 'elsődleges') ?? fDef.módok[0];
+}
 
 /** Fegyverhossz-kategória lookup közös helper */
 export function getFegyverhossz(data: GameData, alap: string): number {
@@ -56,11 +61,27 @@ export function kétkezesLehetséges(data: GameData, karakter: Karakter, jobbId:
     !isHárító(lookupFegyver(data.fegyverek, fp.alap)));
 }
 
+/** Does the equipment allow this fegyverfogás with the weapon in the right hand (md/064_02_10)? */
+export function fogásElérhető(fogás: string, data: GameData, karakter: Karakter, jobbId: string): boolean {
+  if (fogás === 'egyfegyveres') return true;
+  if (csakEgyfegyveres(data, karakter, jobbId)) return false;
+  switch (fogás) {
+    case 'fegyver_pajzs': return !!karakter.pajzs?.méret && !karakter.pajzs.hely;
+    case 'fegyver_hárító': return karakter.fortélyok.some(f => f.id === 'hárítófegyver_használat' && f.fok > 0)
+      && karakter.fegyverek.some(fp => !fp.hely && isHárító(lookupFegyver(data.fegyverek, fp.alap)));
+    case 'kétkezes': return kétkezesLehetséges(data, karakter, jobbId);
+    default: return true;
+  }
+}
+
 /** An option of the weapon selects: `id` = the session value (instance id / puszta_kéz / pajzs), `disabled` = why it cannot be chosen. */
 export interface FegyverOpció { név: string; id: string; disabled?: string }
 
 /** Why something cannot be used in combat (`hely`); undefined = with the karakter. */
-export const helyOk = (hely?: Hely): string | undefined => (hely === 'külső' ? 'külső tárolóban' : hely ? 'nincs nálad' : undefined);
+export function helyOk(hely?: Hely): string | undefined {
+  if (!hely) return undefined;
+  return hely === 'külső' ? 'külső tárolóban' : 'nincs nálad';
+}
 
 /** Fegyver opciók listázása */
 export function buildFegyverOpciók(karakter: Karakter, data: GameData): FegyverOpció[] {

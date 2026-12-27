@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { rollDie, rollK20, rollK10, clampEHSzint, k20P } from './dice';
+import { rollDie, rollK20, rollK10, clampEHSzint, k20P, rollElőnyHátrányDie, kockaBontás, előnyHátrányLabel } from './dice';
 
 describe('dice', () => {
   it('rollDie stays within [1, sides]', () => {
@@ -37,5 +37,21 @@ describe('dice', () => {
     expect(k20P(19)).toBe(0);
     expect(k20P(16)).toBe(1);
     expect(k20P(2)).toBe(1);
+  });
+});
+
+describe('Előny / Hátrány dobás (md/030_08_01)', () => {
+  /** A die giving the listed values in order. */
+  const kocka = (...értékek: number[]) => () => értékek.shift()!;
+
+  it('Előny+N: N+1 kocka, a legnagyobb; Hátrány-N: a legkisebb; sima dobás: egy kocka', () => {
+    expect(rollElőnyHátrányDie(2, 20, kocka(4, 17, 9, 20))).toEqual({ rolls: [4, 17, 9], eredmény: 17 });
+    expect(rollElőnyHátrányDie(-1, 20, kocka(4, 17, 1))).toEqual({ rolls: [4, 17], eredmény: 4 });
+    expect(rollElőnyHátrányDie(0, 20, kocka(4, 17))).toEqual({ rolls: [4], eredmény: 4 });
+  });
+  it('kockabontás és címke', () => {
+    expect(kockaBontás({ rolls: [7, 12], eredmény: 12 })).toBe(' [7, 12] → 12');
+    expect(kockaBontás({ rolls: [12], eredmény: 12 })).toBe(' (12)');
+    expect([2, -1, 0].map(előnyHátrányLabel)).toEqual(['Előny+2', 'Hátrány-1', '']);
   });
 });

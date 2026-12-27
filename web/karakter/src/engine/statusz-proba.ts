@@ -117,32 +117,33 @@ export function próbaÉrzékek(
   return { opciók, érintett };
 }
 
+/** Which próba a category covers (md/010_11); the ones not listed (fizikai / szellemi / érzék): the Tulajdonság of the roll decides. */
+const KATEGÓRIÁK: Partial<Record<string, (def: EsemenyEntry, ctx: PróbaKontextus) => boolean>> = {
+  képzettségpróba: (_def, { képzettség }) => !!képzettség,
+  tulajdonságpróba: (_def, { képzettség }) => !képzettség,
+  szociális_próba: (def, { képzettség }) => !!képzettség && !!def.képzettségek?.includes(képzettség.kulcs),
+  nem_harci_próba: (def, { képzettség }) => !!képzettség?.kulcs && !def.kizárt_csoportok?.includes(képzettség.csoport),
+};
+const tulajdonságDönt = (def: EsemenyEntry, { tulajdonság }: PróbaKontextus) => !!tulajdonság && !!def.tulajdonságok?.includes(tulajdonság);
+
+/** Specifikus alcél (§42.4): csak arra az egy képzettségre / Tulajdonságra hat. */
+function alcélIllik(cél: string, alcél: string, ctx: PróbaKontextus): boolean {
+  const [fajta, név] = alcél.split(':');
+  const kulcs = ctx.képzettség?.kulcs;
+  switch (fajta) {
+    // a képzettség-id a specializációkra is hat (képzettség:harcmodor → harcmodor/kardvívás)
+    case 'képzettség': return cél === 'képzettségpróba' && (kulcs === név || !!kulcs?.startsWith(`${név}/`));
+    case 'tulajdonság': return név === ctx.tulajdonság;
+    case 'érzék': return true;   // az érzék-szűrést a hívó végzi (hatásÉrzéke)
+    default: return false;
+  }
+}
+
 /** Eldönti, hogy egy státusz-hatás vonatkozik-e az adott próbára (md/010_11 Próba-kategóriák, esemenyek.yaml). */
 function hatásVonatkozik(h: { cél: string; alcél?: string }, esemenyek: EsemenyEntry[], ctx: PróbaKontextus): boolean {
-  const { cél } = h;
   // Only the próba events count (esemenyek.yaml `csoport: próba` - the data is the single source of the próba-kategóriák).
-  const def = eseményDef({ esemenyek }, cél);
+  const def = eseményDef({ esemenyek }, h.cél);
   if (def?.csoport !== 'próba') return false;
-  const kp = ctx.képzettség;
-
-  // Specifikus alcél (§42.4): csak arra az egy képzettségre / Tulajdonságra hat
-  if (h.alcél) {
-    const [pre, név] = h.alcél.split(':');
-    // a képzettség-id a specializációkra is hat (képzettség:harcmodor → harcmodor/kardvívás)
-    if (pre === 'képzettség') return !!kp && cél === 'képzettségpróba' && (név === kp.kulcs || kp.kulcs.startsWith(`${név}/`));
-    if (pre === 'tulajdonság') {
-      if (név !== ctx.tulajdonság) return false;
-      if (cél === 'tulajdonságpróba') return !kp;
-      // más próba-kategória (szociális_próba): a választott Tulajdonság szűkít, a kategória-illesztés lent (Trauma)
-    } else if (pre !== 'érzék') return false;   // érzék:<X>: az érzék-szűrést a hívó végzi (hatásÉrzéke)
-  }
-
-  switch (cél) {
-    case 'képzettségpróba': return !!kp;
-    case 'tulajdonságpróba': return !kp;
-    case 'szociális_próba': return !!kp && !!def?.képzettségek?.includes(kp.kulcs);
-    case 'nem_harci_próba': return !!kp && !!kp.kulcs && !(def?.kizárt_csoportok ?? []).includes(kp.csoport);
-    // fizikai_próba / szellemi_próba / érzék_próba: a dobás Tulajdonsága dönti el (Tulajdonság- és Képzettségpróbán is)
-    default: return !!ctx.tulajdonság && !!def?.tulajdonságok?.includes(ctx.tulajdonság);
-  }
+  if (h.alcél && !alcélIllik(h.cél, h.alcél, ctx)) return false;
+  return (KATEGÓRIÁK[h.cél] ?? tulajdonságDönt)(def, ctx);
 }

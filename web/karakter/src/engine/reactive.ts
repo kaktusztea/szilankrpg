@@ -1,4 +1,3 @@
-import type { Kepzettseg } from './types';
 /**
  * Reactive rule engine - evaluates declarative formulas from rules.json
  * against a context of named values (scalars and arrays).
@@ -100,90 +99,6 @@ function konstansBejegyzések(konstansok: object): [string, number][] {
     }
   }
   return out;
-}
-
-/**
- * Build array context from character data (képzettségek, fortélyok, etc.)
- */
-export function buildArrayContext(
-  képzettségek: Kepzettseg[],
-  fortélyok: readonly { id: string; fok: number; kiérdemelt?: boolean }[],
-  kepzettsegKpTable: { szint: number; kp: number }[],
-  fortelyKpMap?: Map<string, number>,
-  harciFortelyNevek?: Set<string>,
-  opts?: {
-    tsz?: number;
-    /** Primer képzettség-id-k (a karakter képzettség `id`-je szerint). */
-    primerKepNevek?: Set<string>;
-    primerFortNevek?: Set<string>;
-    szabadFortelyNevek?: Set<string>;
-  },
-): ArrayContext {
-  const arrays: ArrayContext = new Map();
-
-  arrays.set('képzettségek', képzettségek.map(k => ({ szint: k.szint })));
-
-  // Szabad fortélyok ingyenes kerete: TSz db összesen
-  const szabadIngyenesDb = (opts?.szabadFortelyNevek && opts.tsz) ? opts.tsz : 0;
-  let szabadCount = 0;
-
-  // Only include fortélyok that cost KP (kp_perfok > 0), using base name lookup
-  // Kiérdemelt fortélyok: soha nem kerülnek KP-ba
-  // Szabad fortélyok: az első TSz db ingyenes (nem kerül be a KP összegbe)
-  const kpFortélyok = fortélyok.filter(f => {
-    if (f.kiérdemelt) return false;
-    if (!fortelyKpMap) return true;
-    const perFok = fortelyKpMap.get(f.id) ?? 6;
-    if (perFok <= 0) return false;
-    if (opts?.szabadFortelyNevek?.has(f.id) && !f.kiérdemelt && szabadCount < szabadIngyenesDb) {
-      szabadCount++;
-      return false;
-    }
-    return true;
-  });
-  arrays.set('fortélyok', kpFortélyok.map(f => ({ kp: f.fok * (fortelyKpMap?.get(f.id) ?? 6) })));
-
-  // kp_bónusz_fortélyok: fortélyok with negative kp_perfok (they GIVE KP); kiérdemelt (gained later) gives none
-  if (fortelyKpMap) {
-    const bónusz: Record<string, number | string>[] = [];
-    for (const f of fortélyok) {
-      if (f.kiérdemelt) continue;
-      const perFok = fortelyKpMap.get(f.id) ?? 6;
-      if (perFok < 0) {
-        bónusz.push({ bónusz_kp: f.fok * Math.abs(perFok) });
-      }
-    }
-    arrays.set('kp_bónusz_fortélyok', bónusz);
-  }
-
-  arrays.set('kp_tábla', kepzettsegKpTable.map(e => ({ szint: e.szint, kp: e.kp })));
-
-  // harci_fortélyok: for max_HM calculation
-  if (harciFortelyNevek) {
-    const harci = fortélyok.filter(f => harciFortelyNevek.has(f.id));
-    arrays.set('harci_fortélyok', harci.map(f => ({ fok: f.fok })));
-  }
-
-  // primer_képzettségek: for primer költés calculation
-  if (opts?.primerKepNevek) {
-    const primer = képzettségek.filter(k => opts.primerKepNevek!.has(k.id));
-    arrays.set('primer_képzettségek', primer.map(k => ({ szint: k.szint })));
-  }
-
-  // primer_fortélyok: for primer költés calculation (fok * kp_perfok)
-  if (opts?.primerFortNevek && fortelyKpMap) {
-    const primerFort: Record<string, number | string>[] = [];
-    for (const f of fortélyok) {
-      if (f.kiérdemelt) continue;
-      if (opts.primerFortNevek.has(f.id)) {
-        const perFok = fortelyKpMap.get(f.id) ?? 6;
-        if (perFok > 0) primerFort.push({ kp: f.fok * perFok });
-      }
-    }
-    arrays.set('primer_fortélyok', primerFort);
-  }
-
-  return arrays;
 }
 
 /**

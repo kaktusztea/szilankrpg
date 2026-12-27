@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fejlécChip } from '../../engine/harc/manover-dobas-calc';
+import { fejlécChip } from '.';
 
 describe('fejlécChip (fázis-tudatos VÉ/TÉ a manőver-popup fejlécében)', () => {
   it('passzív mód: mindig VÉ', () => {

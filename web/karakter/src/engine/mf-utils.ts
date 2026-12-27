@@ -1,6 +1,8 @@
 import type { Karakter } from './types';
 import type { KonstansokRaw, FegyverAlap } from './data-types';
-import { lookupFegyver } from './lookup';
+import type { GameData } from './data-loader';
+import { képzettségNév, képzettségSzint } from './azonosito';
+import { fortélyDef, lookupFegyver } from './lookup';
 
 /**
  * Mesterfegyver fok keresés név alapján (case-insensitive).
@@ -29,4 +31,19 @@ export function findMfFok(karakter: Karakter, fegyverek: FegyverAlap[], alap: st
 /** MF bónusz lookup fokszám alapján. */
 export function getMfBónusz(konstansok: Pick<KonstansokRaw, 'mesterfegyver_bónuszok'>, fok: number): { TÉ: number; VÉ: number; SP: number } {
   return konstansok.mesterfegyver_bónuszok.find(b => b.fok === fok) ?? { TÉ: 0, VÉ: 0, SP: 0 };
+}
+
+/**
+ * The unmet requirement of the taken Mesterfegyver fok on this weapon as a warning text; null = fine. `harcmodor`: the
+ * weapon's own one (key + label); without it (unknown weapon) any harcmodor listed in the data counts.
+ */
+export function mfKövetelményHiány(
+  data: Pick<GameData, 'fortelySummaries' | 'kepzettsegDefs'>, k: Karakter, fok: number, harcmodor: { kulcs: string; név: string } | undefined,
+): string | null {
+  const követelmény = fortélyDef(data, 'mesterfegyver')?.fokok.find(f => f.fok === fok)?.követelmények?.find(x => x.típus === 'képzettség');
+  if (!követelmény) return null;
+  const refek = harcmodor ? [harcmodor.kulcs] : [követelmény.név].flat();
+  if (refek.some(r => képzettségSzint(k.képzettségek, r) >= Number(követelmény.érték))) return null;
+  const név = harcmodor?.név ?? refek.map(r => képzettségNév(r, data)).join(' / ');
+  return `⚠ ${név} ≥ ${követelmény.érték}`;
 }

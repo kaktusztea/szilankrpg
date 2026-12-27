@@ -1,14 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { calcTávSP, getAktívTfDef, getAlkalmatlanInfo } from './tavharc-calc';
 import { type Karakter } from '../types';
 import { SP_NINCS } from '../data-types';
 
 // Távharci SP (engine_spec §17.6, 2026-10-18): alap + Erőbónusz (hajító: mindig; íj: csak kapcsolva) + Mesterfegyver.
 const data = loadGameDataSync();
-const alap: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+const alap = loadTestKarakter(2);
 const def = (név: string) => data.tavfegyverek.find(f => f.név === név)!;
 const k = (erő: number, mf?: { elem: string; fok: number }) => ({
   ...alap, tulajdonságok: { ...alap.tulajdonságok, erő },

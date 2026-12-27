@@ -4,20 +4,18 @@
  * (+ Fárasztás with Roham) × combat situations, recorded with the OLD implementation.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc-computed';
 import { taktikaVéCsökkentésÁllapot } from './ve-csokkentes-calc';
 import type { Karakter, Session } from '../types';
 
 const data = loadGameDataSync();
-const kar = (f: string): Karakter => JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter', f), 'utf-8'));
 
 describe('taktikaVéCsökkentésÁllapot regression', () => {
   const karakterek: [string, Karakter][] = [];
-  for (const f of ['test_karakter2.json', 'test_karakter3.json']) {
-    const k = kar(f);
+  for (const szám of [2, 3] as const) {
+    const f = `test_karakter${szám}.json`;
+    const k = loadTestKarakter(szám);
     karakterek.push([f, k]);
     const fa = { ...k, fortélyok: [...k.fortélyok.filter(x => x.id !== 'fárasztás'), { id: 'fárasztás', fok: 1, elem: '' }] };
     karakterek.push([`${f}+fárasztás1`, fa]);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ideaDelta } from '../../engine/utils';
+import { ideaDelta } from './utils';
 
 // A valós konstansok.yaml idea tábla releváns sorai (fegyver_idea_tabla.json).
 const tabla = {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { parseFázisok, fázisSikeres, manőverFázisSikeres, sikertelenManőverVéCsökkentés, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '../../engine/harc/manover-dobas-calc';
-import type { FázisEredmény } from '../../engine/harc/manover-dobas-calc';
+import { parseFázisok, fázisSikeres, manőverFázisSikeres, sikertelenManőverVéCsökkentés, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '.';
+import type { FázisEredmény } from '.';
 
 describe('parseFázisok', () => {
   it('parses "M,V,E" → [M, V, E]', () => {

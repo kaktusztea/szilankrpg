@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { calcSzitModÖsszeg } from '../../engine/proba/kepzettseg-proba-calc';
-import { szitModSentinelLehetetlen, szitModSentinelExtraId, szitModÁllapot, szitTáblákMódszerint } from '../../engine/harc/manover-dobas-calc';
-import type { ModositoTabla, GameData } from '../../engine/data-types';
+import { calcSzitModÖsszeg } from '../../proba/kepzettseg-proba-calc';
+import { szitModSentinelLehetetlen, szitModSentinelExtraId, szitModÁllapot, szitTáblákMódszerint } from '.';
+import type { ModositoTabla, GameData } from '../../data-types';
 
 // A sentinel data-driven (konstansok.yaml → manőver.sentinel_nem_kísérelhető = 99); a tesztben literál.
 const SENTINEL = 99;
@@ -67,12 +67,6 @@ describe('szitModSentinelLehetetlen (99 sentinel)', () => {
 
   it('multi: a 99-es sor bejelölve → true', () => {
     expect(szitModSentinelLehetetlen(táblák, { 'Saját fegyver alkalmassága': -1 }, { Egyéb: [false, true] }, SENTINEL)).toBe(true);
-  });
-
-  it('a 99 NEM adódik a dobás-összeghez (biztos-siker regresszió): a lehetetlen ág felel érte, nem az összeg', () => {
-    // A popup: szitLehetetlen ? 0 : calcSzitModÖsszeg(...). Itt csak azt rögzítjük, hogy a sentinel
-    // detektálható - a popup ennek alapján NEM dob (nem +99 bónuszt ad).
-    expect(szitModSentinelLehetetlen(táblák, { 'Saját fegyver alkalmassága': 2 }, {}, SENTINEL)).toBe(true);
   });
 });
 

@@ -3,7 +3,8 @@ import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { buildAktívFeltételek } from '../feltetelek';
-import { aktívTiltások, státuszCsakEgyfegyveres } from '../effekt';
+import { státuszCsakEgyfegyveres } from '../effekt';
+import { aktívTiltások } from '../fegyver-effekt';
 import { lookupFegyver, helyzetDef, helyzetDefId, státuszDef } from '../lookup';
 import { parseStátusz } from '../statusz';
 import type { LekerülőAkció } from '../data-types';
@@ -88,12 +89,9 @@ export function getMinFegyverhosszWarning(
     const fokDef = fd.fokok.find(f => f.fok === fok);
     const köv = fokDef?.követelmények?.find(k => k.típus === 'min_fegyverméret' && k.feltétel === helyzetFeltételKulcs);
     if (!köv) continue;
-    const aktívFp = jobbFegyver(karakter, session);
-    const aktívFd = session.aktív_fegyver === PAJZS_ID
-      ? lookupFegyver(data.fegyverek, buildPajzsFegyverNév(karakter) ?? '')
-      : aktívFp ? lookupFegyver(data.fegyverek, aktívFp.alap) : null;
-    const ph = aktívFd?.fegyverhossz ?? 0;
-    if (ph < Number(köv.érték)) return `⚠ Min. fegyverhossz: ${köv.érték}!`;
+    const név = session.aktív_fegyver === PAJZS_ID ? buildPajzsFegyverNév(karakter) : jobbFegyver(karakter, session)?.alap;
+    const hossz = lookupFegyver(data.fegyverek, név ?? '')?.fegyverhossz ?? 0;
+    if (hossz < Number(köv.érték)) return `⚠ Min. fegyverhossz: ${köv.érték}!`;
   }
   return '';
 }

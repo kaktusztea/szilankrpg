@@ -49,6 +49,8 @@ export interface ExtraKontextus {
   célPáncélKategória?: 'vérttelen' | 'páncélos';
   /** A cél pajzsa, ha a hívó ismeri (Támadó dobás, sim) - a `cél_felszereles` feltételhez és a `cél_pajzs:<méret>` al-feltételhez. */
   célPajzs?: CélPajzs;
+  /** A Támadó dobás k20 eredménye, ha a hívó ismeri (sim) - a `támadó_k20` feltételhez. */
+  támadóK20?: number;
   /** Távharc: a célpont Cellája (távolság / Osztó ↑, md/072_01) - a `cella` típusú feltételhez. */
   cella?: number;
   /** Az aktív manőver id-je (`session.aktív_manőver`) - a hatás `feltétel: "manőver:<id>"` al-feltételéhez. */
@@ -59,41 +61,39 @@ export interface ExtraKontextus {
   sentinelNemKísérelhető?: number;
 }
 
+/** `undefined` while the caller does not know the value the feltétel asks about. */
+const haIsmert = <T>(érték: T | undefined, teljesül: (érték: T) => boolean): boolean | undefined =>
+  (érték === undefined ? undefined : teljesül(érték));
+
+/** `név` = fortély, `érték` = minimum fok (default 1). Mesterfegyver: only the grade on THIS weapon counts. */
+function fortélyFeltétel(f: ExtraFeltétel, ctx: ExtraKontextus): boolean | undefined {
+  const név = String(f.név ?? f.id);
+  const minFok = Math.max(1, Number(f.érték ?? 1));
+  if (név === 'mesterfegyver') return haIsmert(ctx.fegyverMfFok, fok => fok >= minFok);
+  return (ctx.fortélyFokok.get(név) ?? 0) >= minFok;
+}
+
+/** The feltétel types that can be decided from the context; every other one (narratív, ellenfél_fegyver_sebzésjelleg) is up to the KM. */
+const FELTÉTEL_TÍPUSOK: Partial<Record<string, (f: ExtraFeltétel, ctx: ExtraKontextus) => boolean | undefined>> = {
+  harci_helyzet: (f, ctx) => ctx.aktívFeltételek.has(`harci_helyzet:${f.id ?? f.érték}`),
+  taktika: (f, ctx) => ctx.aktívFeltételek.has(`taktika:${f.id ?? f.érték}`),
+  fortély: fortélyFeltétel,
+  státusz: (f, ctx) => ctx.aktívStátuszok.has(String(f.név ?? f.érték)),
+  // Részleges egyezés: az aktor-token szerepel-e az aktív mód aktor-nevében (pl. "pengehegy").
+  aktor: (f, ctx) => !!ctx.aktorNév?.includes(String(f.érték)),
+  forgatás: (f, ctx) => ctx.forgatás === String(f.érték),
+  cél_páncél: (f, ctx) => haIsmert(ctx.célPáncélKategória, x => x === String(f.érték)),
+  cella: (f, ctx) => haIsmert(ctx.cella, x => x <= Number(f.érték)),
+  cél_felszereles: (_f, ctx) => haIsmert(ctx.célPajzs, x => x !== 'nincs'),
+  támadó_k20: (f, ctx) => haIsmert(ctx.támadóK20, x => x >= Number(f.érték)),
+};
+
 /**
  * Egyetlen feltétel logikai kiértékelése: teljesül (true) / nem (false) / nem auto-eldönthető
  * (undefined = KM-döntés). Az oldaliságot (aktív/passzív) a rekord-szintű `állapot` + `állapotIllik` kezeli.
  */
 export function extraFeltételTeljesül(f: ExtraFeltétel, ctx: ExtraKontextus): boolean | undefined {
-  switch (f.típus) {
-    case 'harci_helyzet':
-      return ctx.aktívFeltételek.has(`harci_helyzet:${f.id ?? f.érték}`);
-    case 'taktika':
-      return ctx.aktívFeltételek.has(`taktika:${f.id ?? f.érték}`);
-    case 'fortély': {
-      // `név` = fortély, `érték` = minimum fok (default 1). Mesterfegyver: only the grade on THIS weapon counts.
-      const név = String(f.név ?? f.id);
-      const fok = név === 'mesterfegyver' ? ctx.fegyverMfFok : ctx.fortélyFokok.get(név);
-      if (fok === undefined) return név === 'mesterfegyver' ? undefined : false;
-      return fok >= Math.max(1, Number(f.érték ?? 1));
-    }
-    case 'státusz':
-      return ctx.aktívStátuszok.has(String(f.név ?? f.érték));
-    case 'aktor':
-      // Részleges egyezés: az aktor-token szerepel-e az aktív mód aktor-nevében (pl. "pengehegy").
-      return !!ctx.aktorNév && ctx.aktorNév.includes(String(f.érték));
-    case 'forgatás':
-      return ctx.forgatás === String(f.érték);
-    case 'cél_páncél':
-      if (!ctx.célPáncélKategória) return undefined; // még nincs választva ellenfél-páncél
-      return ctx.célPáncélKategória === String(f.érték);
-    case 'cella':
-      return ctx.cella === undefined ? undefined : ctx.cella <= Number(f.érték);
-    case 'cél_felszereles':
-      return ctx.célPajzs === undefined ? undefined : ctx.célPajzs !== 'nincs';
-    // Nem auto-eldönthető: narratív, ellenfél_fegyver_sebzésjelleg.
-    default:
-      return undefined;
-  }
+  return FELTÉTEL_TÍPUSOK[f.típus]?.(f, ctx);
 }
 
 /**
@@ -111,8 +111,9 @@ export function állapotIllik(def: FegyverExtraDef, ctx: ExtraKontextus): boolea
 
 /** Egyetlen feltétel kiértékelése státuszként (aktív/inaktív/KM). */
 function feltételStátusz(f: ExtraFeltétel, ctx: ExtraKontextus): ExtraStátusz {
-  const t = extraFeltételTeljesül(f, ctx);
-  return t === undefined ? 'km' : t ? 'aktív' : 'inaktív';
+  const teljesül = extraFeltételTeljesül(f, ctx);
+  if (teljesül === undefined) return 'km';
+  return teljesül ? 'aktív' : 'inaktív';
 }
 
 /** Több feltétel (ÉS-kapcsolat) aggregált státusza. */
@@ -132,7 +133,7 @@ function manőverreIllik(def: FegyverExtraDef, aktívManőver: string | undefine
 }
 
 /** Alcél → felirat-előtag (a cél al-komponense, pl. a pajzs VÉ-része). Ismeretlen alcél: zárójelben a nyers érték. */
-// ponytail: a felszerelés-komponensek fix készlete (extrak.schema.yaml alcel_felszereles_enum); újnál ide is felveendő.
+// shortcut: a felszerelés-komponensek fix készlete (extrak.schema.yaml alcel_felszereles_enum); újnál ide is felveendő.
 const ALCÉL_ELŐTAG: Record<string, string> = { 'felszerelés:fegyver': 'Fegyver-', 'felszerelés:pajzs': 'Pajzs-', 'felszerelés:páncél': 'Páncél-' };
 
 /** Egyetlen hatás olvasható összefoglalója (numerikus alkalmazás nélkül). */
@@ -155,10 +156,15 @@ function olvashatóId(id: string): string {
   return szöveg.charAt(0).toUpperCase() + szöveg.slice(1);
 }
 
+function célSzöveg({ cél, alcél }: ExtraHatás): string {
+  if (!alcél) return cél;
+  const előtag = ALCÉL_ELŐTAG[alcél];
+  return előtag ? `${előtag}${cél}` : `${cél} (${alcél})`;
+}
+
 function hatásAlapSzöveg(h: ExtraHatás): string {
   if (h.mód === 'letilt' && h.cél.startsWith('tiltás:')) return `Feloldva: ${h.cél.slice('tiltás:'.length).replace(/_/g, ' ')}`;
-  const cél = !h.alcél ? h.cél
-    : ALCÉL_ELŐTAG[h.alcél] ? `${ALCÉL_ELŐTAG[h.alcél]}${h.cél}` : `${h.cél} (${h.alcél})`;
+  const cél = célSzöveg(h);
   switch (h.mód) {
     case 'flat': return `${cél} ${(h.érték ?? 0) >= 0 ? '+' : ''}${h.érték}`;
     case 'szorzó': return `${cél} ×${h.érték}`;
@@ -176,6 +182,14 @@ function hatásAlapSzöveg(h: ExtraHatás): string {
 function hatásokSzöveg(hatások: ExtraHatás[] | undefined, sentinel?: number): string {
   if (!hatások?.length) return '';
   return hatások.map(h => hatásSzöveg(h, sentinel)).join(', ');
+}
+
+function extraStátusz(def: FegyverExtraDef, ctx: ExtraKontextus): ExtraStátusz {
+  // Oldaliság: ha a Manőver ablak módja NEM egyezik az extra állapotával → inaktív (nem rá/általa hat).
+  if (állapotIllik(def, ctx) === false) return 'inaktív';
+  // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat_nagy) → mindig KM-döntés.
+  if (def.hatás?.length && def.hatás.every(h => h.mód === 'szöveges')) return 'km';
+  return feltételekStátusz(def.feltétel, ctx);
 }
 
 /**
@@ -199,12 +213,7 @@ export function extrakInfoTételek(
     // Manőver ablak: CSAK az épp választott manőverre ható extrák (a `hatás.feltétel: "manőver:<id>"`
     // al-feltétel alapján). A többi dobás-ablak (Támadó/Sebzés/Célzó) a teljes listát mutatja.
     if (csakManőver && !manőverReleváns) continue;
-    // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat_nagy) → mindig KM-döntés.
-    const csakSzöveges = !!def.hatás?.length && def.hatás.every(h => h.mód === 'szöveges');
-    // Oldaliság: ha a Manőver ablak módja NEM egyezik az extra állapotával → inaktív (nem rá/általa hat).
-    const státusz: ExtraStátusz = állapotIllik(def, ctx) === false
-      ? 'inaktív'
-      : csakSzöveges ? 'km' : feltételekStátusz(def.feltétel, ctx);
+    const státusz = extraStátusz(def, ctx);
     ki.push({
       id: def.id,
       név: def.név,

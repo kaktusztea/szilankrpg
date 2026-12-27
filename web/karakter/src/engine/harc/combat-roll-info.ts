@@ -8,24 +8,20 @@ import type { Session, Karakter } from '../types';
 import type { GameData } from '../data-loader';
 import { buildAktívFeltételek } from '../feltetelek';
 import { createFeltételEvaluator } from '../feltetel-eval';
-import {
-  gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, gyűjtStátuszEffektek, gyűjtFortélyEffektek, kockaSzint, tiltásokFegyverre, type Effekt,
-} from '../effekt';
+import { gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, gyűjtStátuszEffektek, gyűjtFortélyEffektek, kockaSzint, type Effekt } from '../effekt';
+import { tiltásokFegyverre } from '../fegyver-effekt';
 import { lookupTávfegyver, taktikaDef, helyzetDef } from '../lookup';
-import { használatHiány } from './manover-dobas-calc';
-import type { FegyverAlap } from '../data-types';
+import { használatHiány } from './manover';
+import type { FegyverAlap, KonstansokRaw } from '../data-types';
 
 type DobásCél = 'ké_dobás' | 'té_dobás' | 'sebzésdobás' | 'cé_dobás' | 'manőver_ellenpróba';
 
 /**
- * A Támadó/Célzó k20 dobás NYERS sebzés-Előnye (a sebzésdobásra tovább adott Előny), §065:
- *  16-19 → Előny+1, 20 → Előny+2, egyébként 0. A másodlagos sebzéstípus −1 korrekciója NEM része
- *  ennek (azt a hívó külön, saját tételként kezeli).
+ * A Támadó / Célzó k20 dobás NYERS sebzés-Előnye (`konstansok.harc_feloldás.sebzés_előny_k20`). A másodlagos
+ * sebzéstípus levonása NEM része ennek (azt a hívó külön, saját tételként kezeli).
  */
-export function sebzésElőnyK20ból(k20: number): number {
-  if (k20 === 20) return 2;
-  if (k20 >= 16) return 1;
-  return 0;
+export function sebzésElőnyK20ból(k20: number, konstansok: Pick<KonstansokRaw, 'harc_feloldás'>): number {
+  return konstansok.harc_feloldás.sebzés_előny_k20.find(sor => k20 >= sor.min)?.előny ?? 0;
 }
 
 export interface DobásHatás {
@@ -269,8 +265,8 @@ export function célPáncélKategória(
  * Kanonikus betűk (extrak.schema.yaml `ellenfél_fegyver_sebzésjelleg`): S=szúró, V=vágó, Z=zúzó.
  * A közelharci fegyver v2 `jelleg` MÁR teljes szó - ott nincs szükség konverzióra.
  * `spec` → undefined (speciális sebzés, nincs páncélmátrix-interakció → nincs páncélválasztó).
- * ponytail: a `V` a `vágó-egyenes` sorra képződik (semlegesebb vágó). A táv-fegyveradat nem bontja
- *   egyenes/íves-re, és jelenleg EGYETLEN V-s távfegyver sincs - ha lenne, külön adatmező kéne.
+ * shortcut: a `V` mindig a `vágó-egyenes` sor, a távfegyver-adat nem bontja egyenes / íves vágóra;
+ *   az első V-s távfegyverhez külön adatmező kell (ma egy sincs).
  */
 export function távjellegMátrixKulcs(sebzésjelleg: string): string | undefined {
   switch (sebzésjelleg) {

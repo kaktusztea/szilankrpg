@@ -62,7 +62,7 @@ describe('összetett próba', () => {
   const d = (v: number) => ({ rolls: [v], eredmény: v });
   it('minden sornak sikerülnie kell; a másodlagos célszám a levonással könnyebb', () => {
     const célok = összetettCélszámok(5, 2, 1);
-    expect(célok.map(c => c.célszám)).toEqual([5, 4, 4]);
+    expect(célok.map(c => [c.label, c.célszám])).toEqual([['Elsődleges', 5], ['Másodlagos', 4], ['Másodlagos', 4]]);
     expect(összetettEredmény(2, [d(3), d(2), d(2)], célok).összSiker).toBe(true);
     const e = összetettEredmény(2, [d(3), d(1), d(2)], célok);
     expect(e.összSiker).toBe(false);

@@ -2,102 +2,86 @@ import { describe, it, expect } from 'vitest';
 import { isTaktikaAllowed, taktikaTiltásOka, véTúllép } from './taktika-megkotes';
 import { harcFejlécÉrtékek } from '../harc/harc-fejlec-calc';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
-import { taktikaDef } from '../lookup';
+import type { AktívTaktika, Karakter, Session } from '../types';
 
-/** „1 támadás" taktika: `támadások min 2` - a Harc fül aktív fegyverének támadásszáma dönt (rules.json fegyver_támadások). */
-describe('taktika megkötés: támadások min', () => {
-  const data = loadGameDataSync();
-  const k = data.testKarakter;
-  const támadások = (gy: number) => {
-    const kk = { ...k, tulajdonságok: { ...k.tulajdonságok, gyorsaság: gy } };
-    return { kk, n: harcFejlécÉrtékek(data, kk, kk.session).ctx!.result.támadások };
+const data = loadGameDataSync();
+const k = data.testKarakter;
+const session = (aktív_taktikák: AktívTaktika[] = [], aktív_helyzetek: string[] = []): Session => ({ ...k.session, aktív_taktikák, aktív_helyzetek });
+const oka = (név: string, s: Session = session(), karakter: Karakter = k) => taktikaTiltásOka(név, s, karakter, data);
+
+/** „1 támadás": `támadások min 2` - a Harc fül aktív fegyverének támadásszáma dönt (rules.json fegyver_támadások). */
+describe('megkötés: támadások min', () => {
+  const gyorsasággal = (gyorsaság: number) => {
+    const karakter = { ...k, tulajdonságok: { ...k.tulajdonságok, gyorsaság } };
+    return { karakter, támadások: harcFejlécÉrtékek(data, karakter, session()).ctx!.result.támadások };
   };
-  it('a Gyorsaság (harckeret) is számít, nem csak a harcmodor szint', () => {
-    const lassú = támadások(-5), gyors = támadások(20);
-    expect(gyors.n).toBeGreaterThan(lassú.n);
-  });
-  it('engedélyezett ⇔ a Harc fül támadásszáma ≥ 2', () => {
-    for (const gy of [-5, 7, 20]) {
-      const { kk, n } = támadások(gy);
-      expect(isTaktikaAllowed('1 támadás', kk.session, kk, data)).toBe(n >= 2);
-    }
+  it('a Gyorsaság (harckeret) is számít: egy támadással tiltott, kettővel nem', () => {
+    const lassú = gyorsasággal(-5), gyors = gyorsasággal(20);
+    expect([lassú.támadások, gyors.támadások >= 2]).toEqual([1, true]);
+    expect(oka('1 támadás', session(), lassú.karakter)).toBe('min. 2 támadás kell (most 1)');
+    expect(oka('1 támadás', session(), gyors.karakter)).toBeNull();
   });
 });
 
-/** Kitartott célzás `szűrő_harcmodorok: [íjászat, lövészet]` - csak íj/lőfegyverrel engedélyezett. */
-describe('taktika megkötés: szűrő_harcmodorok (Kitartott célzás)', () => {
-  const data = loadGameDataSync();
-  const k = data.testKarakter;
-  const íj = data.tavfegyverek.find(t => t.harcmodor === 'Íjászat');
-  const hajító = data.tavfegyverek.find(t => t.harcmodor === 'Hajítás');
-
-  const sessionFegyverrel = (tfNév: string) => ({
-    ...k.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_távfegyver: 't0',
+describe('megkötés: harci helyzet, harcmodor', () => {
+  it('tiltott / szükséges helyzet', () => {
+    expect(oka('Védő', session([], ['Meglepetés']))).toBe('Meglepetés helyzetben tiltott');
+    expect(oka('(Lég)Lovas roham')).toBe('Lovas harc / Léglovas harc helyzet szükséges');
+    expect(oka('(Lég)Lovas roham', session([], ['Lovas harc']))).toBeNull();
   });
-  const karakterFegyverrel = (tfNév: string) => ({ ...k, távfegyverek: [{ id: 't0', alap: tfNév, idea: 0 }] });
-
-  it('íjászat távfegyverrel engedélyezett', () => {
-    expect(íj).toBeTruthy();
-    const kk = karakterFegyverrel(íj!.név);
-    expect(isTaktikaAllowed('Kitartott célzás', sessionFegyverrel(íj!.név) as typeof k.session, kk as typeof k, data)).toBe(true);
+  it('minden taktikát tiltó helyzet (Orvtámadás)', () => {
+    expect(oka('Visszafogott', session([], ['Orvtámadás']))).toBe('Orvtámadás helyzet minden taktikát tilt');
   });
-
-  it('hajító távfegyverrel NEM engedélyezett (szűrő kiszűri)', () => {
-    expect(hajító).toBeTruthy();
-    const kk = karakterFegyverrel(hajító!.név);
-    expect(isTaktikaAllowed('Kitartott célzás', sessionFegyverrel(hajító!.név) as typeof k.session, kk as typeof k, data)).toBe(false);
+  it('tiltott harcmodor: a kézben lévő fegyveré', () => {
+    const ostorral = { ...k, fegyverek: k.fegyverek.map(f => (f.id === k.session.aktív_fegyver ? { ...f, alap: 'Ostor' } : f)) };
+    expect(oka('Roham', session(), ostorral)).toBe('ostorharc harcmodorral tiltott');
+    expect(oka('Roham')).toBeNull();
   });
-
-  // Regresszió: a Kitartott célzás kombó_mód=whitelist, kombó_lista=[] (nem kombózható mással).
-  // Ha MÁR aktív (useTaktikaInvalidation hívja rá az isTaktikaAllowed-ot), önmaga jelenléte NEM
-  // buktathatja - különben betöltéskor kiesne és a CÉ-bónusz elveszne.
-  it('már aktív, whitelist-üres taktika önmaga jelenlétében is engedélyezett (invalidáció no-op)', () => {
-    const kk = karakterFegyverrel(íj!.név);
-    const session = { ...k.session, aktív_taktikák: [{ név: 'Kitartott célzás' }], aktív_helyzetek: [], aktív_távfegyver: 't0' };
-    expect(isTaktikaAllowed('Kitartott célzás', session as typeof k.session, kk as typeof k, data)).toBe(true);
+  it('ismeretlen taktika tiltott; az isTaktikaAllowed ugyanezt a listát nézi', () => {
+    expect(oka('Nincs ilyen')).toBe('ismeretlen taktika');
+    expect([isTaktikaAllowed('Nincs ilyen', session(), k, data), isTaktikaAllowed('Támadó', session(), k, data)]).toEqual([false, true]);
   });
 });
 
-/** taktikaTiltásOka: a toggle-picker letiltott soraihoz - ha tiltott, legyen ok; ha engedélyezett, null.
- * Konzisztens az isTaktikaAllowed-dal (ugyanazok az ágak). */
-describe('taktikaTiltásOka', () => {
-  const data = loadGameDataSync();
-  const k = data.testKarakter;
-  const üresSession = { ...k.session, aktív_taktikák: [], aktív_helyzetek: [] };
+/** Kitartott célzás `szűrő_harcmodorok: [íjászat, lövészet]` - csak íj / lőfegyverrel. */
+describe('megkötés: távfegyver', () => {
+  const távfegyverrel = (alap: string): Karakter => ({ ...k, távfegyverek: [{ id: 't0', alap, idea: 0 }] });
+  const s = (taktikák: AktívTaktika[] = []): Session => ({ ...session(taktikák), aktív_távfegyver: 't0' });
 
-  it('helyzet-szükséges taktika ok-ot ad üres helyzetnél, de engedélyezve null', () => {
-    const tiltott = !isTaktikaAllowed('(Lég)Lovas roham', üresSession as typeof k.session, k, data);
-    const ok = taktikaTiltásOka('(Lég)Lovas roham', üresSession as typeof k.session, k, data);
-    // Ha a testKarakter-nél tiltott (nincs lovas helyzet), legyen értelmes ok; különben null.
-    expect(tiltott ? (ok && ok.includes('helyzet')) : ok === null).toBeTruthy();
+  it('szűrő_harcmodorok: íjjal szabad, hajító fegyverrel vagy fegyver nélkül nem', () => {
+    expect(oka('Kitartott célzás', s(), távfegyverrel('Rövid íj'))).toBeNull();
+    expect(oka('Kitartott célzás', s(), távfegyverrel('Dárda'))).toBe('íjászat / lövészet harcmodorú távfegyver kell');
+    expect(oka('Kitartott célzás', s(), { ...k, távfegyverek: [] })).toMatch(/harcmodorú távfegyver kell/);
   });
 
-  it('engedélyezett taktikára null az ok', () => {
-    // A "Támadó" alap taktika megkötés nélkül - üres session-ben engedélyezett.
-    if (isTaktikaAllowed('Támadó', üresSession as typeof k.session, k, data)) {
-      expect(taktikaTiltásOka('Támadó', üresSession as typeof k.session, k, data)).toBeNull();
-    }
+  // Regresszió: kombó_mód=whitelist, üres listával. A már aktív taktikára is hívjuk (useTaktikaInvalidation): önmaga
+  // jelenléte nem buktathatja, különben betöltéskor kiesne.
+  it('a már aktív, mással nem kombinálható taktika önmaga mellett engedélyezett', () => {
+    expect(oka('Kitartott célzás', s([{ név: 'Kitartott célzás' }]), távfegyverrel('Rövid íj'))).toBeNull();
   });
 
-  it('az ok megléte ⇔ a taktika tiltott (allow-fn-nel konzisztens)', () => {
-    for (const név of ['(Lég)Lovas roham', '(Lég)Lovas támadás galoppból', '1 támadás', 'Támadó', 'Védő']) {
-      if (!!!taktikaDef(data, név)) continue;
-      const engedélyezett = isTaktikaAllowed(név, üresSession as typeof k.session, k, data);
-      const ok = taktikaTiltásOka(név, üresSession as typeof k.session, k, data);
-      expect(engedélyezett).toBe(ok === null);
-    }
+  it('távfegyver_kategória (az adatban most egy taktika sem használja): injektált megkötés', () => {
+    const taktika = { ...data.taktikak.find(t => t.név === 'Visszafogott')!, név: 'Teszt', megkötések: [{ típus: 'távfegyver_kategória', mód: 'szükséges', érték: ['hajító'] }] };
+    const bővített = { ...data, taktikak: [...data.taktikak, taktika] } as typeof data;
+    expect(taktikaTiltásOka('Teszt', s(), távfegyverrel('Dárda'), bővített)).toBeNull();
+    expect(taktikaTiltásOka('Teszt', s(), távfegyverrel('Rövid íj'), bővített)).toBe('hajító kategóriájú távfegyver kell');
+  });
+});
+
+describe('kombó-listák', () => {
+  it('a másik listája, a saját üres lista és a saját lista is kizárhat', () => {
+    expect(oka('Támadó', session([{ név: 'Roham' }]))).toBe('nem kombinálható ezzel: Roham');
+    expect(oka('Lövéskitérés', session([{ név: '1 támadás' }]))).toBe('nem kombinálható ezzel: 1 támadás');
+    expect(oka('Kezdeményező', session([{ név: 'Támadó', fok: 3 }]))).toBeNull();
   });
 });
 
 describe('VÉ-eltolás ökölszabály ±12 (md/010_11): túllépő kombináció nem választható', () => {
-  const data = loadGameDataSync();
-  const k = data.testKarakter;
-  const s = (aktív_taktikák: { név: string; fok?: number }[]) => ({ ...k.session, aktív_taktikák, aktív_helyzetek: [] }) as typeof k.session;
   it('Kezdeményező (-3) + Támadó MAX 5 (-10) = -13: tiltott; Támadó 3 (-6) mellé szabad', () => {
     expect(véTúllép([{ név: 'Támadó', fok: 5 }], 'Kezdeményező', undefined, data)).toBe(true);
     expect(véTúllép([{ név: 'Támadó', fok: 3 }], 'Kezdeményező', undefined, data)).toBe(false);
     expect(véTúllép([{ név: 'Támadó', fok: 4 }], 'Kezdeményező', undefined, data)).toBe(false);
-    expect(taktikaTiltásOka('Kezdeményező', s([{ név: 'Támadó', fok: 5 }]), k, data)).toMatch(/VÉ-eltolás/);
+    expect(oka('Kezdeményező', session([{ név: 'Támadó', fok: 5 }]))).toBe('VÉ-eltolás ±12 fölé menne');
   });
   it('Támadó MAX 6 egyedül (-12) belefér', () => {
     expect(véTúllép([], 'Támadó', 6, data)).toBe(false);

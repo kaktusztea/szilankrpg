@@ -18,7 +18,7 @@ import { extraFeltételTeljesül, állapotIllik } from './extrak-info-calc';
 export function alkalmazEffektek(bázis: number, hatások: ExtraHatás[]): number {
   let additív = 0;
   // §42.3 halmozás (oldalon belül): a legnagyobb nagyító és a legkisebb kicsinyítő szorzó számít, a kettő szorzódik.
-  // ponytail: a nagyító/kicsinyítő keverék ma nem fordul elő az adatban; ha előfordul, a szabályt felülvizsgálni.
+  // shortcut: nagyító és kicsinyítő szorzó együtt ma nem fordul elő az adatban; ha előfordul, a szabályt felül kell vizsgálni.
   let nagyító = 1;
   let kicsinyítő = 1;
   let override: number | null = null;

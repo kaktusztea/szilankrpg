@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import type { GameData } from '../../engine/data-loader';
-import type { Karakter } from '../../engine/types';
-import { calcMaxHM, calcMaxAszimmetria, getHarcmodorok } from '../../engine/harc/harcertekek-helpers';
+import type { GameData } from '../data-loader';
+import type { Karakter } from '../types';
+import {
+  calcMaxCM, calcMaxHM, calcMaxAszimmetria, getAllKözelharciNames, getAllTávharciNames, getHarcmodorok, harciKepzDisplayName, közelMfKövetelményHiány,
+} from './harcertekek-helpers';
+import { validKarakter } from '../../__tests__/karakter-fixture';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 const data = {
@@ -54,5 +57,31 @@ describe('calcMaxAszimmetria', () => {
 
   it('0, ha a TSz kisebb az osztónál', () => {
     expect(calcMaxAszimmetria(real, osztó - 1)).toBe(0);
+  });
+});
+
+describe('harci képzettségek listái és feliratai, valódi adattal', () => {
+  const real = loadGameDataSync();
+  it('a távolsági harcmodorok külön listában, a többi harci képzettség a közelharciban', () => {
+    expect(getAllTávharciNames(real)).toEqual(['hajítás', 'íjászat', 'lövészet', 'ostromlövészet', 'mágikus célzás'].map(x => `távolsági_harcmodor/${x}`));
+    const közelharci = getAllKözelharciNames(real);
+    expect(közelharci).toEqual(expect.arrayContaining(['harcmodor/kardvívás', 'harcmodor/ostorharc', 'alakzatharc']));
+    expect(közelharci.filter(x => x.startsWith('távolsági_harcmodor'))).toEqual([]);
+  });
+  it('felirat kulcsból', () => {
+    expect(['harcmodor/kardvívás', 'távolsági_harcmodor/íjászat', 'alakzatharc'].map(x => harciKepzDisplayName(real, x)))
+      .toEqual(['Harcmodor: Kardvívás', 'Táv. harcmodor: Íjászat', 'Alakzatharc']);
+  });
+  it('Max CM a szinttel nő', () => expect(calcMaxCM(real, 10)).toBe(10 * real.konstansok.arányok.max_cm_perszint));
+
+  it('Mesterfegyver követelménye: a fegyver saját harcmodora számít', () => {
+    const k = (elem: string, szint: number) => validKarakter({
+      fortélyok: [{ id: 'mesterfegyver', elem: 'Kard, lovag', fok: 2 }], képzettségek: [{ id: 'harcmodor', elem, szint }],
+    });
+    expect(közelMfKövetelményHiány(real, k('kardvívás', 8), 'Kard, lovag')).toBeNull();
+    expect(közelMfKövetelményHiány(real, k('kardvívás', 7), 'Kard, lovag')).toBe('⚠ Kardvívás ≥ 8');
+    expect(közelMfKövetelményHiány(real, k('rombolás', 10), 'Kard, lovag')).toBe('⚠ Kardvívás ≥ 8');
+    // No Mesterfegyver on it: nothing to require.
+    expect(közelMfKövetelményHiány(real, k('kardvívás', 0), 'Tőr')).toBeNull();
   });
 });

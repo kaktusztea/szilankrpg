@@ -14,11 +14,26 @@ export interface FegyverResultMód {
   támadások: number;
   harckeret: number;
   sebesség: number;
+  /** The weapon's own values as counted (helyzet / extra / fortély base swaps included). */
   alap_TÉ: number;
   alap_VÉ: number;
+  alap_SP: number;
+  /** The harcmodor used (elem id) and its level bonus. */
+  harcmodor: string;
+  harcmodor_TÉ: number;
+  harcmodor_VÉ: number;
   /** A Mesterfegyver-bónusz TÉ/VÉ része - a fegyver-járulék post-szorzóhoz (Beszorítva). */
   mf_TÉ: number;
   mf_VÉ: number;
+  /** Példány-Idea eltérése a fegyver alap Ideájától. */
+  idea_TÉ: number;
+  idea_VÉ: number;
+  idea_SP: number;
+  /** What a járulék effect (Beszorítva) took away from the weapon's part (<= 0). */
+  járulék_TÉ: number;
+  járulék_VÉ: number;
+  /** Az Erőbónusz felső határa ennél a módnál. */
+  erőlimit: number;
   /** Az SP-ben lévő Erőbónusz (min(Erő, mód Erőlimit) × (1 + fortély-arány), FLOOR) - a Sebzés popup bontásához. */
   sp_erőbónusz: number;
   /** Az SP-ben lévő Mesterfegyver-bónusz (konstansok.mesterfegyver_bónuszok) - a Sebzés popup bontásához. */
@@ -46,6 +61,28 @@ export interface FegyverResult extends FegyverResultMód {
   fortély?: Record<string, number>;
 }
 
+/** One weapon's counted share of a kétkezes pair (0 where the rules leave it out). */
+export interface KétkezesRész {
+  név: string;
+  TÉ: number; VÉ: number;
+  idea_TÉ: number; idea_VÉ: number;
+  mf_TÉ: number; mf_VÉ: number; mf_SP: number;
+}
+
+/** Kétkezes harc: the pair's joint result, with each weapon's share. */
+export interface KétkezesFegyverResult extends FegyverResult {
+  sumFegyverhossz: number;
+  nagyobb: KétkezesRész;
+  kisebb: KétkezesRész;
+  /** Harckeret of the untrained (0. fok) fighter; a fortély fok brings its own as a módosító. */
+  hk_képzetlen: number;
+  /** Harckeret levonás of the summed weapon length (<= 0). */
+  hk_fegyverhossz: number;
+}
+
+/** Fegyver + pajzs / hárítófegyver fogás: what the other hand adds. */
+export interface FogásResult { név: string; VÉ_bónusz: number; TÉ_büntetés: number }
+
 export interface HarcComputed {
   ké: number;
   épValue: number;
@@ -63,8 +100,8 @@ export interface HarcComputed {
   helyzetVéCsökkentés: { forrás: string; érték: number }[];
   fortelyMods: Record<string, number>;
   fegyverResults: FegyverResult[];
-  kétkezesResult: (FegyverResult & { sumFegyverhossz: number }) | null;
-  fogásResult: { név: string; VÉ_bónusz: number; TÉ_büntetés: number } | null;
+  kétkezesResult: KétkezesFegyverResult | null;
+  fogásResult: FogásResult | null;
   pajzsVÉ: number;
   véVeszSzorzó: number;
   véVeszSzorzóForrás: string;

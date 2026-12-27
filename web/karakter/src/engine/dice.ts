@@ -42,7 +42,7 @@ export function előnyHátrányLabel(szint: number): string {
 }
 
 /** Az Előny/Hátrány szint értelmezési tartománya (a szabály szerint legfeljebb ±2). */
-// ponytail: a konstansok.yaml próba.előny_hátrány_max szinkron másolata (a kocka-réteg adat nélkül, szinkron fut);
+// A konstansok.yaml próba.előny_hátrány_max másolata (a kocka-réteg adat nélkül, szinkron fut);
 // az egyezést a dice.konstans.test.ts őrzi.
 export const EH_SZINT_MAX = 2;
 const EH_SZINT_MIN = -EH_SZINT_MAX;

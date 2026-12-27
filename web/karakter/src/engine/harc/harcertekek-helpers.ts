@@ -2,9 +2,9 @@ import type { GameData } from '../data-loader';
 import { bontKépzKulcs, képzettségNév, harcmodorNév, HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID, képzettségSzint } from '../azonosito';
 import type { Karakter } from '../types';
 import { harcmodorÖsszeg as calcHarcmodorÖsszeg } from '../utils';
-import { findMfFok as findMfFokCanonical } from '../mf-utils';
-import { evaluate, buildContext, buildArrayContext } from '../reactive';
-import { lookupFegyver, fortélyDef, képzettségDef } from '../lookup';
+import { findMfFok, mfKövetelményHiány } from '../mf-utils';
+import { evaluate, buildContext, type ArrayContext } from '../reactive';
+import { fegyverHarcmodorElem, lookupFegyver, képzettségDef } from '../lookup';
 
 // --- HM számítás ---
 
@@ -15,7 +15,7 @@ export function calcMaxHM(data: GameData, k: Karakter): number {
     harcmodor_összeg: calcHarcmodorÖsszeg(k, getHarcmodorok(data)),
     alakzatharc_szint: képzettségSzint(k.képzettségek, 'alakzatharc'),
   });
-  const arrays = buildArrayContext(k.képzettségek, k.fortélyok, [], undefined, harciFortelyNevek);
+  const arrays: ArrayContext = new Map([['harci_fortélyok', k.fortélyok.filter(f => harciFortelyNevek.has(f.id)).map(f => ({ fok: f.fok }))]]);
   return evaluate(data.rules.filter(r => r.id === 'max_HM'), ctx, arrays).get('max_HM') ?? 0;
 }
 
@@ -58,53 +58,15 @@ export function harciKepzDisplayName(data: GameData, kulcs: string): string {
 // --- Mesterfegyver ---
 
 export function getMfFok(data: GameData, k: Karakter, fegyverAlap: string): number {
-  return findMfFokCanonical(k, data.fegyverek, fegyverAlap);
+  return findMfFok(k, data.fegyverek, fegyverAlap);
 }
 
-export function mfKövetelményHiba(data: GameData, k: Karakter, fegyverAlap: string): boolean {
-  const fok = getMfFok(data, k, fegyverAlap);
-  if (fok === 0) return false;
-  const mfDef = fortélyDef(data, 'mesterfegyver');
-  const fokDef = mfDef?.fokok.find(f => f.fok === fok);
-  if (!fokDef?.követelmények?.length) return false;
-  const fDef = lookupFegyver(data.fegyverek, fegyverAlap);
-  const fegyverHarcmodor = fDef
-    ? (data.konstansok.fegyver_kategória_harcmodor as Record<string, string>)[fDef.kategória]
-    : undefined;
-  for (const kov of fokDef.követelmények) {
-    if (kov.típus === 'képzettség') {
-      const refek = fegyverHarcmodor
-        ? [`${HARCMODOR_ID}/${fegyverHarcmodor}`]
-        : (Array.isArray(kov.név) ? kov.név : [kov.név]);
-      if (!refek.some(r => képzettségSzint(k.képzettségek, r) >= Number(kov.érték))) return true;
-    } else if (kov.típus === 'fortély') {
-      const id = Array.isArray(kov.név) ? kov.név[0] : kov.név;
-      if (!k.fortélyok.some(f => f.id === id && f.fok >= Number(kov.érték))) return true;
-    }
-  }
-  return false;
+export function közelMfKövetelményHiány(data: GameData, k: Karakter, fegyverAlap: string): string | null {
+  const def = lookupFegyver(data.fegyverek, fegyverAlap);
+  const elem = def && fegyverHarcmodorElem(data, def.kategória);
+  return mfKövetelményHiány(data, k, getMfFok(data, k, fegyverAlap),
+    elem ? { kulcs: `${HARCMODOR_ID}/${elem}`, név: harcmodorNév(elem, data) } : undefined);
 }
-
-export function mfKövetelményText(data: GameData, k: Karakter, fegyverAlap: string): string {
-  const fok = getMfFok(data, k, fegyverAlap);
-  if (fok === 0) return '';
-  const mfDef = fortélyDef(data, 'mesterfegyver');
-  const fokDef = mfDef?.fokok.find(f => f.fok === fok);
-  if (!fokDef?.követelmények?.length) return '';
-  const fDef = lookupFegyver(data.fegyverek, fegyverAlap);
-  const fegyverHarcmodor = fDef
-    ? (data.konstansok.fegyver_kategória_harcmodor as Record<string, string>)[fDef.kategória]
-    : undefined;
-  const kov = fokDef.követelmények[0];
-  if (kov.típus === 'képzettség') {
-    const név = fegyverHarcmodor ? harcmodorNév(fegyverHarcmodor, data)
-      : (Array.isArray(kov.név) ? kov.név : [kov.név]).map(r => képzettségNév(r, data)).join(' / ');
-    return `⚠ ${név} ≥ ${kov.érték}`;
-  }
-  return '';
-}
-
-// --- Fegyver dropdown építése ---
 
 // --- Harci képzettségek ---
 
