@@ -1,58 +1,60 @@
-import type { Karakter } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
+import { SP_NINCS, type TavharcSzorzok } from '../../engine/data-types';
+import type { AktívTávfegyverÉrtékek } from '../../engine/tavharc/tavfegyver-ertekek';
+import type { SzorzóState } from '../../engine/tavharc/tavharc-calc';
+import type { Karakter } from '../../engine/types';
+import { előjeles } from '../../engine/utils';
 import { SzorzóPicker } from './SzorzoPicker';
 import { TavharcLoveskiteres } from './TavharcLoveskiteres';
-import type { TavharcSzorzok } from '../../engine/data-types';
-import { SP_NINCS } from '../../engine/data-types';
 
-interface SzorzóState {
-  célMozgásId: number;
-  lövészMozgásId: number;
-  méretId: number;
-  észlelhetőségId: number;
-  szélId: number;
+/** The VÉ multiplier tables in display order. */
+const SZORZÓ_TÁBLÁK: { mező: keyof SzorzóState; tábla: keyof TavharcSzorzok; címke: string }[] = [
+  { mező: 'célMozgásId', tábla: 'célpont_mozgás', címke: 'Cél mozgása' },
+  { mező: 'lövészMozgásId', tábla: 'lövész_mozgás', címke: 'Lövész mozgás' },
+  { mező: 'méretId', tábla: 'célpont_méret', címke: 'Méret' },
+  { mező: 'észlelhetőségId', tábla: 'észlelhetőség', címke: 'Észlelhetőség' },
+  { mező: 'szélId', tábla: 'szél', címke: 'Szél ereje' },
+];
+
+/** How likely a hit is with CÉ + k20: sure / possible / impossible. */
+function véSzín(cé: number, vé: number): string {
+  if (vé <= cé + 1) return 'th-ve-ok';
+  return vé <= cé + 20 ? 'th-ve-warn' : 'th-ve-bad';
 }
 
 interface Props {
-  cé: number;
+  értékek: AktívTávfegyverÉrtékek;
   vé: number;
-  sp: number;
-  támadásLabel: string;
   szorzóÖsszeg: number;
-  cella: number;
   távolság: number;
-  szorzok: TavharcSzorzok;
   szorzóState: SzorzóState;
-  onSzorzóChange: (key: keyof SzorzóState, id: number) => void;
+  onSzorzóChange: (mező: keyof SzorzóState, id: number) => void;
   onTávolságPopup: () => void;
   onCéDobás: () => void;
   /** >0: flash the CÉ-SP-VÉ box (ProbaHub CÉ chip); a new value restarts the animation. */
-  céFlash?: number;
+  céFlash: number;
   karakter: Karakter;
   data: GameData;
 }
 
-export function TavharcKalkulator({ cé, vé, sp, támadásLabel, szorzóÖsszeg, cella, távolság, szorzok, szorzóState, onSzorzóChange, onTávolságPopup, onCéDobás, céFlash = 0, karakter, data }: Props) {
-  const véClass = vé <= cé + 1 ? 'th-ve-ok' : vé - cé > 20 ? 'th-ve-bad' : 'th-ve-warn';
-
+export function TavharcKalkulator({ értékek, vé, szorzóÖsszeg, távolság, szorzóState, onSzorzóChange, onTávolságPopup, onCéDobás, céFlash, karakter, data }: Props) {
+  const { cé, cella, támadás, távSP: { sp } } = értékek;
   return (
     <>
       <div className="th-main-row">
         <div key={céFlash} className={`th-value-main th-ce-ve-box th-ce-ve-clickable${céFlash ? ' th-ce-ve-flash' : ''}`} onClick={onCéDobás}>
-          <span>CÉ: {cé}  ({támadásLabel})</span>
-          <span>SP: {sp === SP_NINCS ? '–' : `${sp >= 0 ? '+' : ''}${sp}`}</span>
-          <span className={véClass}>VÉ: {vé}</span>
+          <span>CÉ: {cé}  ({támadás})</span>
+          <span>SP: {sp === SP_NINCS ? '-' : előjeles(sp)}</span>
+          <span className={véSzín(cé, vé)}>VÉ: {vé}</span>
         </div>
-        <span className="th-value-main th-szc-box">Szorzó × Cella<br/><span className="th-szc-value">{szorzóÖsszeg} × {cella}</span></span>
-        <button className="th-value-main th-tav-btn" onClick={onTávolságPopup}>Táv:<br/><span className="th-tav-value">{távolság}m</span></button>
+        <span className="th-value-main th-szc-box">Szorzó × Cella<br /><span className="th-szc-value">{szorzóÖsszeg} × {cella}</span></span>
+        <button type="button" className="th-value-main th-tav-btn" onClick={onTávolságPopup}>Táv:<br /><span className="th-tav-value">{távolság}m</span></button>
       </div>
 
       <div className="th-szorzo-grid">
-        <SzorzóPicker label="Cél mozgása" list={szorzok.célpont_mozgás} activeId={szorzóState.célMozgásId} onSelect={id => onSzorzóChange('célMozgásId', id)} />
-        <SzorzóPicker label="Lövész mozgás" list={szorzok.lövész_mozgás} activeId={szorzóState.lövészMozgásId} onSelect={id => onSzorzóChange('lövészMozgásId', id)} />
-        <SzorzóPicker label="Méret" list={szorzok.célpont_méret} activeId={szorzóState.méretId} onSelect={id => onSzorzóChange('méretId', id)} />
-        <SzorzóPicker label="Észlelhetőség" list={szorzok.észlelhetőség} activeId={szorzóState.észlelhetőségId} onSelect={id => onSzorzóChange('észlelhetőségId', id)} />
-        <SzorzóPicker label="Szél ereje" list={szorzok.szél} activeId={szorzóState.szélId} onSelect={id => onSzorzóChange('szélId', id)} />
+        {SZORZÓ_TÁBLÁK.map(({ mező, tábla, címke }) => (
+          <SzorzóPicker key={mező} label={címke} list={data.tavharcSzorzok[tábla]} activeId={szorzóState[mező]} onSelect={id => onSzorzóChange(mező, id)} />
+        ))}
         <TavharcLoveskiteres karakter={karakter} data={data} />
       </div>
     </>

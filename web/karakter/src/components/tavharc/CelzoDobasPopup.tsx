@@ -1,28 +1,18 @@
-import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
 import { PopupOverlay } from '../PopupOverlay';
-import { ElonyLepteto } from '../dobas/ElonyLepteto';
-import { ForrasLista } from '../dobas/ForrasLista';
-import { ManualDicePicker } from '../dobas/ManualDicePicker';
 import { KeziBonuszBtn } from '../dobas/KeziBonuszBtn';
+import { DobasFejlec, DobasGombok, EhBlokk } from '../dobas/DobasReszek';
 import { ExtrakInfo } from '../dobas/ExtrakInfo';
 import { SebzesPopup } from '../dobas/SebzesPopup';
-import { type ProbaDobás } from '../../engine/dice';
 import { céDobás } from '../../engine/harc/dobasok';
 import { sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
 import type { DobásHatás, DobásMegjegyzés, SpBónusz } from '../../engine/harc/combat-roll-info';
-import type { SebzésjellegPáncélMátrix, FegyverExtraDef } from '../../engine/data-types';
 import type { ExtraKontextus } from '../../engine/extrak-info-calc';
 import { TaktikaHelyzetPicker } from '../picker/TaktikaHelyzetPicker';
-import { MegjegyzesLista, DobasKeplet, k20Eredmény, kéziDobás, k20BontásSzöveg, useEHSzint, type K20Eredmény } from '../dobas/K20Reszek';
+import { MegjegyzesLista, DobasKeplet, k20Eredmény, k20BontásSzöveg, useEHSzint, type K20Eredmény } from '../dobas/K20Reszek';
 import { aktívTerületen } from '../../engine/taktika/taktika-helpers';
 import { TaktikaHelyzetChipek } from '../dobas/TaktikaHelyzetChipek';
 import type { SessionProps } from '../session-props';
-
-/**
- * Derive Sebzés Előny from the CÉ k20 roll value (same rule as TÉ):
- *  16-19 → Előny+1, 20 → Előny+2, otherwise 0
- */
 
 interface Props extends SessionProps {
   /** Active weapon CÉ value */
@@ -33,7 +23,6 @@ interface Props extends SessionProps {
   sp: number;
   /** Az SP bontása a Sebzés popup „Statikus bónuszok" listájához. */
   spBónuszok: SpBónusz[];
-  /** Íj: kapcsolható Erőbónusz (md/068_08; alapból BE), l. SebzesPopup. */
   /** Fegyver Átütés értéke (informatív, ha > 0) */
   átütés?: number;
   /** Collected active effects on CÉ rolls */
@@ -44,14 +33,10 @@ interface Props extends SessionProps {
   sebzésHatások: DobásHatás[];
   /** Default Előny/Hátrány szint (from active effects) */
   defaultSzint: number;
-  /** Sebzésjelleg × páncél mátrix - az „Ellenfél páncél" választóhoz (SebzesPopup). */
-  páncélMátrix?: SebzésjellegPáncélMátrix;
   /** Az aktív távfegyver sebzésjellege a mátrix teljes-szavas kulcsaként (pl. "szúró"). */
   jelleg?: string;
   /** Az aktív távfegyver extráinak listája (`cél_páncél` SP-hatás kiértékeléséhez). */
   fegyverExtrák?: { id: string }[];
-  /** Az összes fegyver-extra definíció (id → def). */
-  extraDefs?: Record<string, FegyverExtraDef>;
   /** Harci kontextus az „Extrák" gomb + effekt-motor cél_páncél feltételeihez. */
   extraKontextus?: ExtraKontextus;
   onClose: () => void;
@@ -61,9 +46,9 @@ interface Props extends SessionProps {
  * Célzó dobás popup - three phases:
  *  Phase 1: Előny/Hátrány picker + active effects info + Dobás button
  *  Phase 2: Result display (CÉ + k20 vs VÉ) + Találat → Sebzés button
- *  Phase 3: SebzesPopup (reused from harc/, hideMásodlagos=true)
+ *  Phase 3: SebzesPopup
  */
-export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHatások, céMegjegyzések, sebzésHatások, defaultSzint, páncélMátrix, jelleg, fegyverExtrák, extraDefs, extraKontextus, data, karakter, session, setSession, pushUndo, onClose }: Props) {
+export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHatások, céMegjegyzések, sebzésHatások, defaultSzint, jelleg, fegyverExtrák, extraKontextus, data, karakter, session, setSession, pushUndo, onClose }: Props) {
   // Egyszerre legfeljebb egy al-popup (a popup korai return-nel vált rájuk).
   const [alPopup, setAlPopup] = useState<'sebzés' | 'taktika' | 'helyzet' | null>(null);
   const [result, setResult] = useState<K20Eredmény | null>(null);
@@ -72,11 +57,9 @@ export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHat
   const [szint, setSzint] = useEHSzint(defaultSzint, !!result);
   const aktívDb = aktívTerületen(session, data, 'távharc');
 
-  const rögzít = (dobás: ProbaDobás) => setResult(k20Eredmény(cé, kéziBónusz, dobás));
-
   const k20Érték = result?.dobás.eredmény ?? 0;
   const siker = result ? result.eredmény >= vé : false;
-  const sebzésElőny = sebzésElőnyK20ból(k20Érték);
+  const sebzésElőny = sebzésElőnyK20ból(k20Érték, data.konstansok);
 
   if (alPopup === 'taktika' || alPopup === 'helyzet') {
     return (
@@ -88,6 +71,7 @@ export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHat
   if (alPopup === 'sebzés') {
     return (
       <SebzesPopup
+        data={data}
         sp={sp}
         defaultElőny={sebzésElőny}
         téK20={k20Érték}
@@ -95,11 +79,8 @@ export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHat
         spBónuszok={spBónuszok}
         megjegyzések={[]}
         átütés={átütés}
-        véCsökkenésTalálatnál={data.konstansok.vé_csökkenés_találatnál}
         jelleg={jelleg}
-        páncélMátrix={páncélMátrix}
         fegyverExtrák={fegyverExtrák}
-        extraDefs={extraDefs}
         extraKontextus={extraKontextus}
         onClose={onClose}
         onEscape={() => setAlPopup(null)}
@@ -110,14 +91,11 @@ export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHat
   return (
     <PopupOverlay onClose={onClose}>
       <div className="tamado-dobas-popup">
-        {result && <button className="sebzes-reset-btn" onClick={() => setResult(null)}><Ikon név="reset" /></button>}
-        {/* Header: title + (before the roll) the Fegyver extrák icon on the right */}
-        <div className="dobas-fejlec">
-          <div className="ke-dobas-header">Célzó dobás</div>
+        <DobasFejlec cím="Célzó dobás" onReset={result ? () => setResult(null) : undefined}>
           {!result && extraKontextus && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={extraDefs} kontextus={extraKontextus} ikon />
+            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={extraKontextus} ikon />
           )}
-        </div>
+        </DobasFejlec>
 
         {!result ? (
           <>
@@ -127,19 +105,14 @@ export function CélzóDobasPopup({ cé, vé, sp, spBónuszok, átütés, céHat
             </DobasKeplet>
             <MegjegyzesLista lista={céMegjegyzések} />
             {/* Same layout as the Sebzés popup: frameless, labelled, full-width E/H block, then the modifier pills */}
-            <div className="elony-blokk-nyitott">
-              <div className="pancel-sav-cim"><span>Előny / Hátrány</span></div>
-              <ElonyLepteto szint={szint} onChange={setSzint} />
-              <ForrasLista hatások={céHatások} szint={szint} alapSzint={defaultSzint} onVissza={() => setSzint(defaultSzint)} />
-            </div>
-            <TaktikaHelyzetChipek kapszula taktikaDb={aktívDb.taktika} helyzetDb={aktívDb.helyzet}
+            <EhBlokk className="elony-blokk-nyitott" felirat="Előny / Hátrány"
+              hatások={céHatások} szint={szint} alapSzint={defaultSzint} setSzint={setSzint} />
+            <TaktikaHelyzetChipek taktikaDb={aktívDb.taktika} helyzetDb={aktívDb.helyzet}
               onTaktika={() => setAlPopup('taktika')} onHelyzet={() => setAlPopup('helyzet')}>
-              <KeziBonuszBtn kapszula bónusz={kéziBónusz} onChange={setKéziBónusz} />
+              <KeziBonuszBtn bónusz={kéziBónusz} onChange={setKéziBónusz} />
             </TaktikaHelyzetChipek>
-            <div className="dobas-btn-row">
-              <button className="tamado-dobas-btn dobas-btn-ikon" onClick={() => rögzít(céDobás(szint))}><Ikon név="kocka" méret={22} />Dobás</button>
-              <ManualDicePicker szint={szint} onSelect={v => rögzít(kéziDobás(v))} alapÉrték={cé} alapLabel="CÉ" />
-            </div>
+            <DobasGombok dob={() => céDobás(szint)} onDobás={dobás => setResult(k20Eredmény(cé, kéziBónusz, dobás))}
+              szint={szint} alap={cé} alapLabel="CÉ" />
           </>
         ) : (
           <>

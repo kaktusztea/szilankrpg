@@ -1,2 +1,2 @@
 export { usePopupState } from './usePopupState';
-export { useKarakterMutators } from './useKarakterMutators';
+export type { FegyverMező, HarcértékPopup, PajzsMező, PáncélMező } from './usePopupState';
