@@ -1,4 +1,5 @@
 import './dobas.css';
+import { előjelSzerint } from '../../engine/utils';
 
 /** Display label of an Előny/Hátrány level: "Előny +1" / "Alap" / "Hátrány -2". */
 function szintFelirat(szint: number): string {
@@ -21,7 +22,7 @@ export function ElonyLepteto({ szint, onChange, min = -2, max = 2 }: {
     <div className="elony-lepteto">
       <button type="button" className="elony-lepteto-pm" disabled={szint <= min} aria-label="Hátrány felé"
         onClick={() => onChange(Math.max(min, szint - 1))}>−</button>
-      <span className={`elony-lepteto-ertek${szint > 0 ? ' elony' : szint < 0 ? ' hatrany' : ''}`}>{szintFelirat(szint)}</span>
+      <span className={`elony-lepteto-ertek${előjelSzerint(szint, ' elony', ' hatrany')}`}>{szintFelirat(szint)}</span>
       <button type="button" className="elony-lepteto-pm" disabled={szint >= max} aria-label="Előny felé"
         onClick={() => onChange(Math.min(max, szint + 1))}>+</button>
     </div>

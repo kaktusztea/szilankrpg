@@ -1,32 +1,22 @@
-import { SkalaSav, SkalaSavFelirat } from './SkalaSav';
-import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
-import { PopupOverlay } from '../PopupOverlay';
-import { ElonyLepteto } from './ElonyLepteto';
-import { ForrasLista } from './ForrasLista';
-import { ManualDicePicker } from './ManualDicePicker';
-import { kockaBontás, type ProbaDobás, clampEHSzint } from '../../engine/dice';
-import { sebzésDobás } from '../../engine/harc/dobasok';
-import { MegjegyzesLista, BontasNyil, kéziDobás } from './K20Reszek';
+import { kockaBontás, clampEHSzint } from '../../engine/dice';
+import type { ExtraKontextus } from '../../engine/extrak-info-calc';
+import { SP_NINCS, type GameData, type Páncélosztály } from '../../engine/data-types';
 import type { DobásHatás, DobásMegjegyzés, SpBónusz } from '../../engine/harc/combat-roll-info';
 import { netElőnySzint, sebzésElőnyK20ból } from '../../engine/harc/combat-roll-info';
+import { sebzésDobás } from '../../engine/harc/dobasok';
 import { páncélSpDelta } from '../../engine/harc/tamadas-allapot';
-import type { Páncélosztály, SebzésjellegPáncélMátrix, FegyverExtraDef } from '../../engine/data-types';
+import { előjeles } from '../../engine/utils';
+import { PopupOverlay } from '../PopupOverlay';
+import { DobasFejlec, DobasGombok, EhBlokk } from './DobasReszek';
+import { EllenfelPancelSav } from './EllenfelPancelSav';
 import { ExtrakInfo } from './ExtrakInfo';
-import type { ExtraKontextus } from '../../engine/extrak-info-calc';
-import { SP_NINCS } from '../../engine/data-types';
+import { MegjegyzesLista, BontasNyil, k20Eredmény, type K20Eredmény } from './K20Reszek';
+import { SpBonuszBtn, spBónuszÖsszeg } from './SpBonuszBtn';
 import './dobas.css';
 
-/** Páncélosztály választó opciók (a mátrix 5 oszlopa) + megjelenítendő címke. */
-const PÁNCÉLOSZTÁLYOK: { id: Páncélosztály; label: string; rövid: string }[] = [
-  { id: 'csupasz', label: 'csupasz', rövid: 'csupasz' },
-  { id: 'puha', label: 'puha', rövid: 'puha' },
-  { id: 'bor', label: 'bőr', rövid: 'bőr' },
-  { id: 'lanc', label: 'lánc', rövid: 'lánc' },
-  { id: 'merev', label: 'pikkely/lemez', rövid: 'lemez' },
-];
-
 interface Props {
+  data: GameData;
   /** Weapon SP from reactive engine */
   sp: number;
   /** Default Előny level (from TÉ/CÉ k20 roll: 16-19→1, 20→2, else 0) */
@@ -35,14 +25,10 @@ interface Props {
   téK20: number;
   /** Az aktív fegyvermód sebzéstípusa. `másodlagos` → passzív info-label + a hívó már −1 E/H-t adott. */
   sebzéstípus?: 'elsődleges' | 'másodlagos';
-  /** Az aktív fegyvermód sebzésjellege (a páncélmátrix lookup kulcsa). */
+  /** Az aktív fegyvermód sebzésjellege: a páncélmátrix kulcsa. Hiányában nincs „Ellenfél páncélja" választó. */
   jelleg?: string;
-  /** Sebzésjelleg × páncélosztály mátrix. Jelenléte kapcsolja be az „Ellenfél páncél" választót. */
-  páncélMátrix?: SebzésjellegPáncélMátrix;
   /** Az aktív fegyver extráinak listája (`cél_páncél` SP-hatás kiértékeléséhez). */
   fegyverExtrák?: { id: string }[];
-  /** Az összes fegyver-extra definíció (id → def). */
-  extraDefs?: Record<string, FegyverExtraDef>;
   /** Harci kontextus az „Extrák" gomb auto-státuszához (a választott páncélosztály itt egészül ki). */
   extraKontextus?: ExtraKontextus;
   /** Active Előny/Hátrány effects on Sebzésdobás (informational) */
@@ -51,11 +37,8 @@ interface Props {
   spBónuszok: SpBónusz[];
   /** Taktika notes relevant to sebzés (e.g. "Sebzés: 0") */
   megjegyzések: DobásMegjegyzés[];
-  /** Hide the automatic SP bonuses list inside StatikusBonuszBtn (e.g. távharc) */
   /** Fegyver Átütés értéke (informatív kijelzés, ha > 0) */
   átütés?: number;
-  /** md/064_02_07: the target's fixed VÉ drop on any hit (melee and ranged), shown next to the result. */
-  véCsökkenésTalálatnál?: number;
   /** `találat`: true only if the damage step was actually resolved (rolled, or a non-damaging weapon) - closing before the roll is not a recorded hit. */
   onClose: (spEredmény?: number, találat?: boolean) => void;
   /** Sebzésdobást tiltó források (pl. Érintő taktika): nem üres → „Nem sebez" (mint a nem sebző fegyver), a VÉ csökkentés marad. */
@@ -64,232 +47,126 @@ interface Props {
   onEscape?: () => void;
 }
 
-interface SebzésEredmény {
-  dobás: ProbaDobás;
-  sp: number;
-  bónusz: number;
-  végső: number;
-}
+/** md/064_02_07: any hit (melee and ranged) lowers the target's VÉ by this much. */
+const VeCsokkenesSor = ({ data }: { data: GameData }) =>
+  <div className="sebzes-ve-talalat">−{data.konstansok.vé_csökkenés_találatnál} VÉ csökkentés</div>;
 
-/** Sebzés overlay: Előny/Hátrány picker + SP bónusz grid + ellenfél páncél + k20 roll + info. */
-export function SebzesPopup({ sp, defaultElőny, téK20, sebzéstípus, jelleg, páncélMátrix, fegyverExtrák, extraDefs, extraKontextus, sebzésHatások, spBónuszok, megjegyzések, átütés, véCsökkenésTalálatnál, nemSebez = [], onClose, onEscape }: Props) {
-  // Raw (unclamped) combined value - includes TÉ k20 bonus + active effects.
-  // A másodlagos sebzéstípus −1 E/H-ját a hívó (TamadoDobasPopup) már beépítette a defaultElőny-be.
-  const baseRaw = defaultElőny + netElőnySzint(sebzésHatások);
-  const [rawSzint, setRawSzint] = useState(baseRaw);
-  const [bónusz, setBónusz] = useState(0);
-  // Ellenfél páncélosztálya (a mátrix SP-delta lookup kulcsa). null = még nincs választva.
-  const [páncél, setPáncél] = useState<Páncélosztály | null>(null);
-  const [bestiaSúgó, setBestiaSúgó] = useState(false); // paw icon: beast hide → armour class help (picks on tap)
-  const [eredmény, setEredmény] = useState<SebzésEredmény | null>(null);
-  const [bontásNyitva, setBontásNyitva] = useState(false); // k20 + SP breakdown under the result, collapsed by default
-
-  // SP_NINCS (-99) sentinel: a fegyver nem sebez (pl. Bola, Dobóháló, Lasszó, Fúvócső).
-  // Korai kilépés (a hook-ok UTÁN, Rules of Hooks): a -99 SOHA nem kerül a delta/roll számításba.
-  // Ugyanez, ha egy forrás tiltja a sebzésdobást (pl. Érintő taktika): a találat nem sebez, a VÉ csökkentés marad.
-  if (sp === SP_NINCS || nemSebez.length > 0) {
-    return (
-      <PopupOverlay onClose={() => onClose(undefined, true)} onEscape={onEscape}>
-        <div className="tamado-dobas-popup">
-          <div className="ke-dobas-header">Sebzés</div>
-          <div className="sebzes-nincs">{sp === SP_NINCS ? 'Ez a fegyver nem sebez' : 'Nem sebez'}</div>
-          {sp !== SP_NINCS && <MegjegyzesLista lista={megjegyzések} />}
-          {véCsökkenésTalálatnál != null && <div className="sebzes-ve-talalat">−{véCsökkenésTalálatnál} VÉ csökkentés</div>}
-        </div>
-      </PopupOverlay>
-    );
-  }
-
-  const aktuális = clampEHSzint(rawSzint);
-
-  // Az „Extrák" gomb + effekt-motor kontextusa a választott ellenfél-páncél kategóriájával
-  // kiegészítve (a cél_páncél feltételes extrák - pl. panceltalant/kopjas_roham - így teljesülnek).
-
-  // Ellenfél-páncéltól függő SP-delta: (1) sebzésjelleg×páncél mátrix + (2) az aktív SP-célú extrák
-  // (§42.3 additív rész) - a teljes korreláció (ellenfél páncél) ismeretében, l. extrak-effekt.ts.
-  // Shared with the headless sim: engine/harc/tamadas-allapot.ts.
-  const { kontextus: extraKontextusPáncéllal, delta: páncélDelta } =
-    páncélSpDelta(páncélMátrix, jelleg, páncél, fegyverExtrák, extraDefs, extraKontextus);
-  const effektívSp = sp + páncélDelta;
-  // A páncélválasztó kötelező (STUDY 3g): amíg jelen van a mátrix, de nincs választva
-  // páncélosztály, a dobás blokkolva (rossz SP-eredményt adna a mátrix-lookup nélkül).
-  const páncélKell = !!páncélMátrix && páncél === null;
-
-  // E/H sources for the list under the stepper: the attack roll's k20 bonus, the secondary damage type
-  // (both already part of defaultElőny, set by the caller) and the active Sebzés effects.
-  const k20Előny = sebzésElőnyK20ból(téK20);
-  const eHForrások: DobásHatás[] = [
-    ...(k20Előny > 0 ? [{ forrás: `Támadó dobás (${téK20})`, cél: 'sebzésdobás' as const, operátor: 'előny' as const, érték: k20Előny }] : []),
-    ...(sebzéstípus === 'másodlagos' ? [{ forrás: 'Másodlagos sebzéstípus', cél: 'sebzésdobás' as const, operátor: 'hátrány' as const, érték: 1 }] : []),
-    ...sebzésHatások,
-  ];
-
-  // Formula subtitle: damage type · Átütés · the static bonus already contained in the number
-  const bónuszÖssz = spBónuszok.reduce((s, b) => s + b.érték, 0) + bónusz;
-  const képletAlcím = [
-    jelleg,
-    (átütés ?? 0) > 0 ? `Átütés ${átütés}` : null,
-    bónuszÖssz !== 0 ? `benne bónusz ${bónuszÖssz > 0 ? '+' : ''}${bónuszÖssz}` : null,
-  ].filter(Boolean).join(' · ');
-
-  const rögzít = (dobás: ProbaDobás) => setEredmény({ dobás, sp: effektívSp, bónusz, végső: dobás.eredmény + effektívSp + bónusz });
-
-  function handleBónuszClick(val: number) {
-    setBónusz(prev => prev === val ? 0 : val);
-    setEredmény(null);
-  }
-
-  function handleSzintChange(newSzint: number) {
-    // Manual chip click: set raw to the clicked value
-    setRawSzint(newSzint);
-    setEredmény(null);
-  }
-
+/**
+ * A hit that rolls no damage: the weapon has no SP (SP_NINCS, -99: Bola, Dobóháló, Lasszó, Fúvócső) or a source
+ * forbids the roll (e.g. Érintő taktika). The VÉ csökkentés stays.
+ */
+function NemSebezPopup({ data, sp, megjegyzések, onClose, onEscape }: Pick<Props, 'data' | 'sp' | 'megjegyzések' | 'onClose' | 'onEscape'>) {
+  const sebzésNélküliFegyver = sp === SP_NINCS;
   return (
-    <PopupOverlay onClose={() => onClose(eredmény?.végső, eredmény != null)} onEscape={eredmény ? undefined : onEscape}>
-      <div className="tamado-dobas-popup sebzes-popup-fix">
-        {eredmény && <button className="sebzes-reset-btn" onClick={() => setEredmény(null)}><Ikon név="reset" /></button>}
-        {/* Header: title + (before the roll) the Fegyver extrák icon on the right */}
-        <div className="dobas-fejlec">
-          <div className="ke-dobas-header">Sebzés</div>
-          {!eredmény && extraKontextusPáncéllal && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={extraDefs} kontextus={extraKontextusPáncéllal} ikon />
-          )}
-        </div>
-
-        {!eredmény ? (
-          <>
-            <MegjegyzesLista lista={megjegyzések} />
-
-            {/* Order (2026-11): formula, then the wide blocks one after the other (páncél bar, E/H box),
-                then the damage type · Átütés + Bónusz row */}
-            {/* Formula: SP (+ all static bonuses) + k20; under it what the number already contains */}
-            <div>
-              <div className="dobas-keplet">
-                {effektívSp + bónusz}<span className="dobas-keplet-op"> + </span>k20
-              </div>
-              {képletAlcím && <div className="dobas-keplet-al">{képletAlcím}</div>}
-            </div>
-
-            {/* Ellenfél páncélja: mandatory, inline segmented bar (the roll is blocked until chosen) */}
-            {páncélMátrix && (
-              <div className={`pancel-sav${páncélKell ? ' pancel-sav-kell' : ''}`}>
-                <div className="pancel-sav-cim">
-                  <span className="pancel-sav-cim-bal">Ellenfél páncélja
-                    <button type="button" className="pancel-bestia-btn" title="Bestiák páncélja" aria-label="Bestiák páncélja"
-                      onClick={() => setBestiaSúgó(true)}><Ikon név="mancs" /></button>
-                  </span>
-                  {páncél === null
-                    ? <span className="pancel-sav-valassz">válassz</span>
-                    : <span className={páncélDelta > 0 ? 'pancel-valaszto-delta-pos' : páncélDelta < 0 ? 'pancel-valaszto-delta-neg' : ''}>SP {páncélDelta > 0 ? '+' : ''}{páncélDelta}</span>}
-                </div>
-                <div className="pancel-sav-gombok">
-                  {PÁNCÉLOSZTÁLYOK.map(p => (
-                    <button key={p.id} type="button" title={p.label} aria-pressed={páncél === p.id}
-                      className={páncél === p.id ? 'active' : ''}
-                      onClick={() => { setPáncél(p.id); setEredmény(null); }}>{p.rövid}</button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {bestiaSúgó && páncélMátrix && (
-              <PopupOverlay onClose={() => setBestiaSúgó(false)}>
-                <label className="kep-prompt-text-center">Bestia bőre / irhája</label>
-                <div className="pancel-bestia-lista">
-                  {PÁNCÉLOSZTÁLYOK.map(p => (
-                    <button key={p.id} type="button" className={`pancel-bestia-sor${páncél === p.id ? ' active' : ''}`}
-                      onClick={() => { setPáncél(p.id); setEredmény(null); setBestiaSúgó(false); }}>
-                      <span>{p.rövid}</span><span className="pancel-bestia-pelda">{páncélMátrix.bestia_példák?.[p.id] ?? ''}</span>
-                    </button>
-                  ))}
-                </div>
-              </PopupOverlay>
-            )}
-
-            {/* Full popup width (like the páncél bar): fixed, does not follow the label / source text width */}
-            {/* E/H: no outer frame, a small label like the páncél bar (two wide blocks built the same way) */}
-            <div className="elony-blokk-nyitott">
-              <div className="pancel-sav-cim"><span>Előny / Hátrány</span></div>
-              <ElonyLepteto szint={aktuális} onChange={handleSzintChange} />
-              <ForrasLista hatások={eHForrások} szint={aktuális} alapSzint={clampEHSzint(baseRaw)} onVissza={() => { setRawSzint(baseRaw); setEredmény(null); }} />
-            </div>
-
-            {/* Bónusz pill (the damage type / Átütés moved under the formula) */}
-            <StatikusBonuszBtn bónusz={bónusz} spBónuszok={spBónuszok} onBónuszClick={handleBónuszClick} />
-
-            <div className="dobas-btn-row">
-              <button className="tamado-sebzes-btn dobas-btn-ikon sebzes-dobas-btn" onClick={() => rögzít(sebzésDobás(aktuális))} disabled={páncélKell}><Ikon név="kocka" méret={22} />Dobás</button>
-              <ManualDicePicker szint={aktuális} onSelect={v => rögzít(kéziDobás(v))} alapÉrték={effektívSp + bónusz} alapLabel="SP" disabled={páncélKell} />
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="ke-dobas-result">{eredmény.végső}<span className="sebzes-eredmeny-egyseg"> SP</span>
-              <BontasNyil nyitva={bontásNyitva} onVált={() => setBontásNyitva(v => !v)} label="Sebzés bontása" />
-            </div>
-            {bontásNyitva && <div className="ke-dobas-detail">
-              k20{kockaBontás(eredmény.dobás)}
-              {' + '}SP ({eredmény.sp})
-              {eredmény.bónusz !== 0 ? ` ${eredmény.bónusz > 0 ? '+' : ''}${eredmény.bónusz}` : ''}
-            </div>}
-            {(átütés ?? 0) > 0 && <div className="sebzes-atutes-result">Átütés: {átütés}</div>}
-            {véCsökkenésTalálatnál != null && <div className="sebzes-ve-talalat">−{véCsökkenésTalálatnál} VÉ csökkentés</div>}
-          </>
-        )}
+    <PopupOverlay onClose={() => onClose(undefined, true)} onEscape={onEscape}>
+      <div className="tamado-dobas-popup">
+        <div className="ke-dobas-header">Sebzés</div>
+        <div className="sebzes-nincs">{sebzésNélküliFegyver ? 'Ez a fegyver nem sebez' : 'Nem sebez'}</div>
+        {!sebzésNélküliFegyver && <MegjegyzesLista lista={megjegyzések} />}
+        <VeCsokkenesSor data={data} />
       </div>
     </PopupOverlay>
   );
 }
 
-// ─── Statikus bónusz gomb + popup ──────────────────────────────────────────
+/** Formula subtitle: damage type · Átütés · the static bonus already contained in the number. */
+function képletAlcím(jelleg: string | undefined, átütés: number, bónusz: number): string {
+  const részek: string[] = [];
+  if (jelleg) részek.push(jelleg);
+  if (átütés > 0) részek.push(`Átütés ${átütés}`);
+  if (bónusz !== 0) részek.push(`benne bónusz ${előjeles(bónusz)}`);
+  return részek.join(' · ');
+}
 
-/** Hand SP bonus scale: -6…+6. */
-const KÉZI_SP_SKÁLA: number[] = Array.from({ length: 13 }, (_, i) => i - 6);
+/**
+ * E/H sources for the list under the stepper: the attack roll's k20 bonus, the secondary damage type
+ * (both already part of defaultElőny, set by the caller) and the active Sebzés effects.
+ */
+function ehForrások({ data: { konstansok }, téK20, sebzéstípus, sebzésHatások }: Props): DobásHatás[] {
+  const források: DobásHatás[] = [];
+  const k20Előny = sebzésElőnyK20ból(téK20, konstansok);
+  if (k20Előny > 0) források.push({ forrás: `Támadó dobás (${téK20})`, cél: 'sebzésdobás', operátor: 'előny', érték: k20Előny });
+  if (sebzéstípus === 'másodlagos') {
+    források.push({ forrás: 'Másodlagos sebzéstípus', cél: 'sebzésdobás', operátor: 'hátrány', érték: -konstansok.harc_feloldás.másodlagos_sebzés_eh });
+  }
+  return [...források, ...sebzésHatások];
+}
 
-function StatikusBonuszBtn({ bónusz, spBónuszok, onBónuszClick }: {
-  bónusz: number;
-  spBónuszok: SpBónusz[];
-  onBónuszClick: (val: number) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const fortélySum = spBónuszok.reduce((s, b) => s + b.érték, 0);
-  const total = fortélySum + bónusz;
-  const colorClass = total > 0 ? 'sebzes-stat-pos' : total < 0 ? 'sebzes-stat-neg' : '';
+/** Sebzés popup of a hit: the damage roll, or the "does not hurt" note. */
+export function SebzesPopup(props: Props) {
+  if (props.sp === SP_NINCS || (props.nemSebez ?? []).length > 0) return <NemSebezPopup {...props} />;
+  return <SebzesDobas {...props} />;
+}
+
+/** Sebzés roll: Előny/Hátrány + SP bónusz + ellenfél páncél + k20, then the result. */
+function SebzesDobas(props: Props) {
+  const { data, sp, defaultElőny, jelleg, fegyverExtrák, extraKontextus, sebzésHatások, spBónuszok, megjegyzések, átütés = 0, onClose, onEscape } = props;
+  const páncélMátrix = jelleg ? data.sebzésjellegPáncélMátrix : undefined;
+  // A másodlagos sebzéstípus −1 E/H-ját a hívó (TamadoDobasPopup) már beépítette a defaultElőny-be.
+  const alapSzint = clampEHSzint(defaultElőny + netElőnySzint(sebzésHatások));
+  const [szint, setSzint] = useState(alapSzint);
+  const [bónusz, setBónusz] = useState(0);
+  const [páncél, setPáncél] = useState<Páncélosztály | null>(null);
+  const [eredmény, setEredmény] = useState<K20Eredmény | null>(null);
+  const [bontásNyitva, setBontásNyitva] = useState(false); // k20 + SP breakdown under the result, collapsed by default
+
+  // Ellenfél-páncéltól függő SP-delta: (1) sebzésjelleg×páncél mátrix + (2) az aktív SP-célú extrák
+  // (§42.3 additív rész); a kontextus a választott páncéllal kiegészítve (cél_páncél feltételes extrák).
+  // Shared with the headless sim: engine/harc/tamadas-allapot.ts.
+  const { kontextus, delta: páncélDelta } = páncélSpDelta(páncélMátrix, jelleg, páncél, fegyverExtrák, data.fegyverExtrák, extraKontextus);
+  const effektívSp = sp + páncélDelta;
+  // A páncélválasztó kötelező (STUDY 3g): amíg jelen van a mátrix, de nincs választva
+  // páncélosztály, a dobás blokkolva (rossz SP-eredményt adna a mátrix-lookup nélkül).
+  const páncélKell = !!páncélMátrix && páncél === null;
+  const alcím = képletAlcím(jelleg, átütés, spBónuszÖsszeg(spBónuszok) + bónusz);
 
   return (
-    <>
-      {/* Pill: "+ Bónusz" at 0, else "Bónusz +N" (automatic + hand bonuses together) */}
-      <button type="button" className={`dobas-kapszula${total === 0 ? ' dobas-kapszula-halvany' : ` ${colorClass}`}`} onClick={() => setOpen(true)}>
-        {total === 0 ? '+ Bónusz' : `Bónusz ${total > 0 ? '+' : ''}${total}`}
-      </button>
-      {open && (
-        <PopupOverlay onClose={() => setOpen(false)}>
-          <div className="sebzes-stat-popup">
-            <label className="harc-popup-label">Statikus SP bónuszok</label>
-            <div className="sebzes-stat-list">
-              <span className="sebzes-stat-manual-label">Automatikus bónuszok:</span>
-              {spBónuszok.length > 0 ? spBónuszok.map((b, i) => (
-                <div key={i} className="sebzes-stat-item">
-                  <span className={b.érték > 0 ? 'sebzes-stat-pos' : 'sebzes-stat-neg'}>
-                    {b.érték > 0 ? '+' : ''}{b.érték}
-                  </span>
-                  <span className="sebzes-stat-source">{b.forrás}</span>
-                </div>
-              )) : <span className="sebzes-stat-source">–</span>}
-            </div>
-            <div className="sebzes-stat-manual">
-              <div className="skala-sav-cim">
-                <span className="sebzes-stat-manual-label">Kézi bónusz:</span>
-                <span className={bónusz > 0 ? 'sebzes-stat-pos' : bónusz < 0 ? 'sebzes-stat-neg' : ''}>{bónusz > 0 ? '+' : ''}{bónusz}</span>
+    <PopupOverlay onClose={() => onClose(eredmény?.eredmény, eredmény != null)} onEscape={eredmény ? undefined : onEscape}>
+      <div className="tamado-dobas-popup sebzes-popup-fix">
+        <DobasFejlec cím="Sebzés" onReset={eredmény ? () => setEredmény(null) : undefined}>
+          {!eredmény && kontextus && (
+            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={kontextus} ikon />
+          )}
+        </DobasFejlec>
+
+        {!eredmény ? (
+          <>
+            <MegjegyzesLista lista={megjegyzések} />
+
+            {/* Formula: SP (+ all static bonuses) + k20; under it what the number already contains */}
+            <div>
+              <div className="dobas-keplet">
+                {effektívSp + bónusz}<span className="dobas-keplet-op"> + </span>k20
               </div>
-              {/* One-tap scale -6…+6 with 0 in the middle (0 clears the hand bonus) */}
-              <SkalaSav értékek={KÉZI_SP_SKÁLA} érték={bónusz} onSelect={v => { onBónuszClick(v); setOpen(false); }} />
-              <SkalaSavFelirat />
+              {alcím && <div className="dobas-keplet-al">{alcím}</div>}
             </div>
-          </div>
-        </PopupOverlay>
-      )}
-    </>
+
+            {páncélMátrix && <EllenfelPancelSav mátrix={páncélMátrix} páncél={páncél} delta={páncélDelta} onSelect={setPáncél} />}
+
+            {/* E/H: no outer frame, a small label like the páncél bar (two wide blocks built the same way);
+                fixed full popup width, does not follow the label / source text width */}
+            <EhBlokk className="elony-blokk-nyitott" felirat="Előny / Hátrány"
+              hatások={ehForrások(props)} szint={szint} alapSzint={alapSzint} setSzint={setSzint} />
+
+            <SpBonuszBtn bónusz={bónusz} spBónuszok={spBónuszok} onSelect={v => setBónusz(v === bónusz ? 0 : v)} />
+
+            <DobasGombok gombClassName="tamado-sebzes-btn dobas-btn-ikon sebzes-dobas-btn" dob={() => sebzésDobás(szint)}
+              onDobás={dobás => setEredmény(k20Eredmény(effektívSp, bónusz, dobás))}
+              szint={szint} alap={effektívSp + bónusz} alapLabel="SP" disabled={páncélKell} />
+          </>
+        ) : (
+          <>
+            <div className="ke-dobas-result">{eredmény.eredmény}<span className="sebzes-eredmeny-egyseg"> SP</span>
+              <BontasNyil nyitva={bontásNyitva} onVált={() => setBontásNyitva(v => !v)} label="Sebzés bontása" />
+            </div>
+            {bontásNyitva && <div className="ke-dobas-detail">
+              k20{kockaBontás(eredmény.dobás)} + SP ({eredmény.alap}){eredmény.kézi !== 0 && ` ${előjeles(eredmény.kézi)}`}
+            </div>}
+            {átütés > 0 && <div className="sebzes-atutes-result">Átütés: {átütés}</div>}
+            <VeCsokkenesSor data={data} />
+          </>
+        )}
+      </div>
+    </PopupOverlay>
   );
 }

@@ -1,9 +1,12 @@
 import { jobbFegyver, PAJZS_ID } from '../../engine/fegyver-id';
 import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
+import type { harcFejlécÉrtékek } from '../../engine/harc/harc-fejlec-calc';
 import { computeTÉ, computeVÉ } from '../../engine/harc/shared';
 import type { FegyverResult } from '../../engine/harc/types';
 import { lookupFegyver } from '../../engine/lookup';
+import { előjeles } from '../../engine/utils';
+import './HarcFegyver.css';
 
 /** Short damage-type label for the mobile table: "vágó-egyenes" → "V-E", "szúró" → "Sz" (Hungarian digraphs kept). */
 function jellegRövid(jelleg: string): string {
@@ -20,97 +23,81 @@ function névRészek(név: string): [string, string | null] {
   return i < 0 ? [név, null] : [név.slice(0, i), név.slice(i + 1)];
 }
 
-interface HarcFegyverTableProps {
+type Fejléc = ReturnType<typeof harcFejlécÉrtékek>;
+
+interface Props {
   karakter: Karakter;
   session: Session;
   data: GameData;
-  fegyverResults: FegyverResult[];
-  kétkezesResult: (FegyverResult & { sumFegyverhossz: number }) | null;
-  fogásResult: { név: string; VÉ_bónusz: number; TÉ_büntetés: number } | null;
-  pajzsVÉ: number;
-  pajzsFegyverNév: string | null;
-  taktikaMods: Record<string, number>;
-  /** Harci helyzetek VÉ-módosítója (pl. Láthatatlan +10) - §42. */
-  helyzetMods?: Record<string, number>;
-  fortelyMods: Record<string, number>;
-  téLevonás: number;
-  belharciAktív: boolean;
+  fejléc: Fejléc;
   véFlash: '' | 'down' | 'up';
-  onTámInfoClick: (info: { név: string; sebesség: number; harckeret: number; hk_harcmodor: number; hk_gyorsaság: number; hk_mgt: number; hk_fortély: number }) => void;
+  onTámInfoClick: (result: FegyverResult) => void;
   onFegyverInfoClick: (result: FegyverResult) => void;
 }
 
-export function HarcFegyverTable({
-  karakter, session, data, fegyverResults, kétkezesResult, fogásResult,
-  pajzsVÉ, pajzsFegyverNév, taktikaMods, helyzetMods, fortelyMods,
-  téLevonás, belharciAktív, véFlash, onTámInfoClick, onFegyverInfoClick,
-}: HarcFegyverTableProps) {
-  const { konstansok } = data;
-  const többTámTÉ = konstansok.több_támadás_TÉ_levonás;
-  const véFlashClass = véFlash === 'down' ? 've-flash-down' : véFlash === 'up' ? 've-flash-up' : '';
-  const phBonusClass = fortelyMods['fegyverhossz'] ? 'ph-bonus' : undefined;
-  const hasOverlayRow = !!(kétkezesResult || fogásResult);
+/** SP (the automatic bonus apart, coloured) + damage type. */
+function SpCella({ sp, bónusz, jelleg }: { sp: number; bónusz: number; jelleg: string }) {
+  return (
+    <td>
+      {sp - bónusz}{bónusz !== 0 && <span className={bónusz > 0 ? 'sp-bonus-pos' : 'sp-bonus-neg'}>{előjeles(bónusz)}</span>}
+      {jelleg && jelleg !== 'nincs' && <>
+        {' '}<span className="harc-jelleg-teljes">{jelleg}</span>
+        <span className="harc-jelleg-rovid" title={jelleg}>{jellegRövid(jelleg)}</span>
+      </>}
+    </td>
+  );
+}
 
-  function getAktívFegyverNév(): string {
-    if (session.aktív_fegyver === PAJZS_ID) return pajzsFegyverNév ?? '';
-    const jobbFp = jobbFegyver(karakter, session);
-    return jobbFp ? (lookupFegyver(data.fegyverek, jobbFp.alap)?.név ?? '') : 'Puszta kéz';
-  }
+function FegyverSor({ r, név, halvány, véBónusz, téExtra = 0, összHossz, props }: {
+  r: FegyverResult;
+  /** Megjelenített név: a fogás / kétkezes sor neve, különben példány-becenév > fegyver-def név (a `fegyver_név` a lookup kulcsa marad). */
+  név?: string;
+  /** Not the row that counts: dimmed. */
+  halvány?: boolean;
+  véBónusz: number;
+  téExtra?: number;
+  /** Kétkezes pair: the sum of the two lengths, in parentheses. */
+  összHossz?: number;
+  props: Props;
+}) {
+  const { data, session, fejléc: { hc, téLevonás }, véFlash, onTámInfoClick, onFegyverInfoClick } = props;
+  const { taktikaMods, helyzetMods, fortelyMods } = hc;
+  const té = computeTÉ(r.TÉ, téLevonás, taktikaMods['TÉ'], téExtra, r.támadások, data.konstansok.több_támadás_TÉ_levonás);
+  const vé = computeVÉ(r.VÉ, véBónusz, taktikaMods['VÉ'] + (helyzetMods.VÉ ?? 0), session.vé_csökkenés);
+  const spBónusz = ((r.fortély ?? fortelyMods)['SP'] ?? 0) + taktikaMods['SP'];
+  const hosszBónusz = fortelyMods['fegyverhossz'] ?? 0;
+  // §42.4: a sor saját aktív tiltásai (pl. túl hosszú / nem Közelharc) + a fegyver hiányzó használati követelményei
+  const tiltott = !!r.tiltások?.length || !!r.használatHiány?.length;
+  const [főNév, másodNév] = névRészek(név ?? r.becenév ?? r.fegyver_név);
 
-  function renderRow(r: FegyverResult, opts: {
-    veBónusz: number; téExtra: number; isOverlay: boolean; dimmed?: boolean;
-    displayNév?: string; showPh2?: number;
-  }) {
-    const { veBónusz, téExtra, isOverlay, dimmed, displayNév, showPh2 } = opts;
-    const té = computeTÉ(r.TÉ, téLevonás, taktikaMods['TÉ'], téExtra, r.támadások, többTámTÉ);
-    const vé = computeVÉ(r.VÉ, veBónusz, taktikaMods['VÉ'] + (helyzetMods?.VÉ ?? 0), session.vé_csökkenés);
-    const spTotal = r.SP + taktikaMods['SP'];
-    const spBónusz = ((r.fortély ?? fortelyMods)['SP'] ?? 0) + taktikaMods['SP'];
-    const spBase = spTotal - spBónusz;
-    const ph = r.fegyverhossz + (fortelyMods['fegyverhossz'] ?? 0);
-    // §42.4: a sor saját aktív tiltásai (pl. túl hosszú / nem Közelharc) + a fegyver hiányzó használati követelményei
-    const tiltott = !!r.tiltások?.length || !!r.használatHiány?.length;
-    // Megjelenített név: a fogás/kétkezes overlay-név (displayNév) > példány-becenév > fegyver-def név.
-    // A `fegyver_név` MARAD a lookup/aktív-egyeztetés kulcsa (getAktívFegyverNév), csak a kijelzés vált.
-    const név = displayNév ?? r.becenév ?? r.fegyver_név;
-    const [főNév, másodNév] = névRészek(név);
+  return (
+    <tr className={halvány ? 'harc-row-dimmed' : 'harc-fegyver-active-row'}>
+      <td className={`harc-fegyver-nev-clickable${tiltott ? ' harc-tiltott-warn' : ''}`} onClick={() => onFegyverInfoClick(r)}>
+        {főNév}{másodNév && <span className="harc-nev-masod"> {másodNév}</span>}
+      </td>
+      <td className="harc-tam-clickable" onClick={() => onTámInfoClick(r)}>{r.támadások}</td>
+      <td>{té}</td>
+      <td className={véFlash && `ve-flash-${véFlash}`}>{vé}</td>
+      <SpCella sp={r.SP + taktikaMods['SP']} bónusz={spBónusz} jelleg={r.jelleg} />
+      <td className={hosszBónusz ? 'ph-bonus' : undefined}>
+        {r.fegyverhossz + hosszBónusz}{összHossz != null && `(${összHossz + hosszBónusz})`}
+      </td>
+    </tr>
+  );
+}
 
-    return (
-      <tr key={név + (isOverlay ? '-overlay' : '')}
-        className={isOverlay ? 'harc-fegyver-active-row' : dimmed ? 'harc-row-dimmed' : 'harc-fegyver-active-row'}>
-        <td className={`harc-fegyver-nev-clickable${tiltott ? ' harc-tiltott-warn' : ''}`}
-          onClick={() => onFegyverInfoClick(r)}>{főNév}{másodNév && <span className="harc-nev-masod"> {másodNév}</span>}</td>
-        <td className="harc-tam-clickable" onClick={() => onTámInfoClick({ név: r.fegyver_név, sebesség: r.sebesség, harckeret: r.harckeret, hk_harcmodor: r.hk_harcmodor, hk_gyorsaság: r.hk_gyorsaság, hk_mgt: r.hk_mgt, hk_fortély: r.hk_fortély })}>{r.támadások}</td>
-        <td>{té}</td>
-        <td className={véFlashClass}>{vé}</td>
-        <td>{spBónusz !== 0
-          ? <>{spBase}<span className={spBónusz > 0 ? 'sp-bonus-pos' : 'sp-bonus-neg'}>{spBónusz > 0 ? '+' : ''}{spBónusz}</span></>
-          : spTotal}{r.jelleg && r.jelleg !== 'nincs' && <>
-            {' '}<span className="harc-jelleg-teljes">{r.jelleg}</span>
-            <span className="harc-jelleg-rovid" title={r.jelleg}>{jellegRövid(r.jelleg)}</span>
-          </>}</td>
-        <td className={phBonusClass}>{showPh2 != null ? `${ph}(${showPh2 + (fortelyMods['fegyverhossz'] ?? 0)})` : ph}</td>
-      </tr>
-    );
-  }
+/** Name of the weapon in the right hand. */
+function aktívFegyverNév({ karakter, session, data, fejléc }: Props): string {
+  if (session.aktív_fegyver === PAJZS_ID) return fejléc.hc.pajzsFegyverNév ?? '';
+  const jobb = jobbFegyver(karakter, session);
+  return jobb ? (lookupFegyver(data.fegyverek, jobb.alap)?.név ?? '') : 'Puszta kéz';
+}
 
-  function renderOverlayRow() {
-    if (kétkezesResult) {
-      return renderRow(kétkezesResult, {
-        veBónusz: pajzsVÉ, téExtra: 0, isOverlay: true, showPh2: kétkezesResult.sumFegyverhossz,
-      });
-    }
-    if (fogásResult) {
-      const jobbNév = getAktívFegyverNév();
-      const r = fegyverResults.find(fr => fr.fegyver_név === jobbNév) ?? fegyverResults[0];
-      if (!r) return null;
-      return renderRow(r, {
-        veBónusz: fogásResult.VÉ_bónusz, téExtra: fogásResult.TÉ_büntetés,
-        isOverlay: true, displayNév: fogásResult.név,
-      });
-    }
-    return null;
-  }
+/** Weapon table: one row per weapon; a two-weapon / shield grip adds its own row on top and dims the rest. */
+export function HarcFegyverTable(props: Props) {
+  const { fegyverResults, kétkezesResult, fogásResult, pajzsVÉ, belharciAktív } = props.fejléc.hc;
+  const aktívNév = aktívFegyverNév(props);
+  const fogásSor = fogásResult && (fegyverResults.find(r => r.fegyver_név === aktívNév) ?? fegyverResults[0]);
 
   return (
     <table className="harc-table">
@@ -123,13 +110,14 @@ export function HarcFegyverTable({
         </tr>
       </thead>
       <tbody>
-        {renderOverlayRow()}
-        {fegyverResults.map(r => renderRow(r, {
-          veBónusz: fogásResult ? 0 : pajzsVÉ,
-          téExtra: 0,
-          isOverlay: false,
-          dimmed: hasOverlayRow || r.fegyver_név !== getAktívFegyverNév(),
-        }))}
+        {kétkezesResult && <FegyverSor props={props} r={kétkezesResult} véBónusz={pajzsVÉ} összHossz={kétkezesResult.sumFegyverhossz} />}
+        {!kétkezesResult && fogásResult && fogásSor && (
+          <FegyverSor props={props} r={fogásSor} név={fogásResult.név} véBónusz={fogásResult.VÉ_bónusz} téExtra={fogásResult.TÉ_büntetés} />
+        )}
+        {fegyverResults.map((r, i) => (
+          <FegyverSor key={i} props={props} r={r} véBónusz={fogásResult ? 0 : pajzsVÉ}
+            halvány={!!kétkezesResult || !!fogásResult || r.fegyver_név !== aktívNév} />
+        ))}
       </tbody>
     </table>
   );

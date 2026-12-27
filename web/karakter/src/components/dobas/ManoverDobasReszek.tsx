@@ -1,24 +1,18 @@
-import { Ikon } from '../common/Ikon';
-import { useState, type Dispatch, type SetStateAction, type ReactNode } from 'react';
-import type { Karakter, Session } from '../../engine/types';
+import { useState, type ReactNode } from 'react';
 import type { GameData } from '../../engine/data-loader';
-import type { ModositoTabla } from '../../engine/data-types';
-import { PopupOverlay } from '../PopupOverlay';
-import { ManualDicePicker } from './ManualDicePicker';
+import type { ManőverFázis } from '../../engine/data-types';
 import { kockaBontás, type ProbaDobás } from '../../engine/dice';
 import { manőverDobás } from '../../engine/harc/dobasok';
-import { BontasNyil, kéziDobás } from './K20Reszek';
 import {
   type Mód, type ManőverDef, type KövetelményDöntés, type KövetelményÁllapot,
   követelményJelölés, követelményCimke, getFázisFelirat, fázisCselekvő, eredményHatás,
-  extraHordozóNév,
-} from '../../engine/harc/manover-dobas-calc';
+} from '../../engine/harc/manover';
+import { tartomány } from '../../engine/utils';
+import { Ikon } from '../common/Ikon';
+import { BontasNyil, kéziDobás } from './K20Reszek';
+import { ManualDicePicker } from './ManualDicePicker';
 import './dobas.css';
-
-export type Végeredmény = 'folyamatban' | 'sikeres' | 'sikertelen';
-
-/** Előjeles szám-felirat ("+2", "-1", "0"). */
-const előjeles = (n: number) => `${n > 0 ? '+' : ''}${n}`;
+import './manover-dobas.css';
 
 /** Dobó-sor (Dobás gomb + kézi 🎲), vagy az eredmény „alap + kocka = összeg" alakban (katt = újradobás). */
 export function ManoverDobasSor({ alap, alapLabel, kocka, szint, dobás, setDobás, cél }: {
@@ -43,9 +37,7 @@ export function ManoverDobasSor({ alap, alapLabel, kocka, szint, dobás, setDob�
         <BontasNyil nyitva={bontásNyitva} onVált={() => setBontásNyitva(v => !v)} label="Dobás bontása" />
       </div>
       {cél && <div className="manover-dobas-cel"><span className="manover-ep-vs">vs</span> {cél}</div>}
-      {bontásNyitva && <span className="ke-dobas-detail">
-        {alapLabel} ({alap}) + k{kocka}{kockaBontás(dobás)}
-      </span>}
+      {bontásNyitva && <span className="ke-dobas-detail">{alapLabel} ({alap}) + k{kocka}{kockaBontás(dobás)}</span>}
     </div>
   );
 }
@@ -86,7 +78,7 @@ export function ManoverKovetelmenyLepes({ követelmények, állapot, döntés, s
       <div className="manover-kov-lepes manover-fazis-done">
         <button type="button" className="manover-kov-fejlec" aria-expanded={nyitva} onClick={() => setNyitva(v => !v)}>
           <span className="manover-fazis-label">Követelmények</span>
-          <span className={`sebzes-bontas-nyil manover-kov-nyil${nyitva ? ' nyitva' : ''}`}><Ikon név="lenyit" /></span>
+          <span className={`sebzes-bontas-nyil${nyitva ? ' nyitva' : ''}`}><Ikon név="lenyit" /></span>
           <span className="manover-kov-eredmeny">
             {döntés === 'mind' && <span className="manover-fazis-ok"><Ikon név="pipa" /></span>}
             {döntés === 'normál' && <span className="manover-kov-normal"><Ikon név="pipa" /></span>}
@@ -113,24 +105,27 @@ export function ManoverKovetelmenyLepes({ követelmények, állapot, döntés, s
   );
 }
 
+/** Button texts of a phase. ellenpróba_bünteti + E: a rontott dobás is sikeres manőver (csak büntetés) - saját feliratok. */
+function fázisFelirat(fázis: ManőverFázis, mód: Mód, manőver: ManőverDef): { siker: string; kudarc: string } {
+  if (!manőver.ellenpróba_bünteti || fázis !== 'E') return getFázisFelirat(fázis, mód, fázisCselekvő(fázis, manőver.fázis_cselekvő));
+  return mód === 'passzív'
+    ? { siker: 'Átjutott', kudarc: 'Megcsapkodod (1x)' }
+    : { siker: 'Sikeres', kudarc: 'Rontott (megcsapkodnak)' };
+}
+
 /**
  * Az aktív fázis siker / kudarc gombjai. Szín az ALKALMAZÓ szempontjából: aktívban a manőver-siker jó (zöld),
  * passzívban ÉN védekezem, így a manőver-siker nekem ROSSZ (piros).
  */
 export function ManoverFazisChipek({ fázis, mód, manőver, biztosRontás, letiltva, onSiker }: {
-  fázis: 'M' | 'V' | 'E'; mód: Mód; manőver: ManőverDef;
+  fázis: ManőverFázis; mód: Mód; manőver: ManőverDef;
   /** 99 sentinel (aktív E fázis): a siker gomb eltűnik, a Manőver ezekkel a körülményekkel nem sikerülhet. */
   biztosRontás: boolean;
   /** A siker/kudarc gombok rejtve (aktív V/E fázisnál a Dobás megtörténtéig nincs mit elkönyvelni). */
   letiltva?: boolean;
   onSiker: (siker: boolean) => void;
 }) {
-  // ellenpróba_bünteti + E: a rontott dobás is sikeres manőver (csak büntetés) - saját feliratok.
-  const felirat = manőver.ellenpróba_bünteti && fázis === 'E'
-    ? (mód === 'passzív'
-      ? { siker: 'Átjutott', kudarc: 'Megcsapkodod (1x)' }
-      : { siker: 'Sikeres', kudarc: 'Rontott (megcsapkodnak)' })
-    : getFázisFelirat(fázis, mód, fázisCselekvő(fázis, manőver.fázis_cselekvő));
+  const felirat = fázisFelirat(fázis, mód, manőver);
   // Hidden (not just disabled) until there is a roll to book.
   if (letiltva) return null;
   const sikerZöld = mód !== 'passzív';
@@ -142,9 +137,20 @@ export function ManoverFazisChipek({ fázis, mód, manőver, biztosRontás, leti
   );
 }
 
+/** Text and colour of the result bar; the colour is from the user's side (a manőver that succeeds against me is bad). */
+function végeredményFelirat(sikeres: boolean, passzív: boolean, büntetve: boolean): { felirat: string; osztály: string } {
+  if (büntetve) {
+    return { felirat: passzív ? '⚠ Átjutott, de megcsaptad (1x)' : '⚠ Sikeres, de megcsaptak (1x)', osztály: 'manover-veg-buntetve' };
+  }
+  return {
+    felirat: `Manőver ${sikeres ? 'sikeres' : 'sikertelen'}${passzív ? ' ellened' : ''}`,
+    osztály: sikeres !== passzív ? 'manover-veg-sikeres' : 'manover-veg-sikertelen',
+  };
+}
+
 /** Végeredmény-sáv (sikeres / sikertelen / büntetve) + a hatás-mondatok. */
 export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, immunisLeírás, alsóAkció, lekerülGomb }: {
-  végeredmény: Exclude<Végeredmény, 'folyamatban'>; mód: Mód; manőver: ManőverDef;
+  végeredmény: 'sikeres' | 'sikertelen'; mód: Mód; manőver: ManőverDef;
   /** Bünteti-manőver sikeres, de rontott ellenpróbával (SÁRGA átmeneti állapot). */
   büntetve: boolean;
   immunisLeírás: string | null;
@@ -155,12 +161,7 @@ export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, i
 }) {
   const passzív = mód === 'passzív';
   const sikeres = végeredmény === 'sikeres';
-  const osztály = büntetve ? 'manover-veg-buntetve' : sikeres !== passzív ? 'manover-veg-sikeres' : 'manover-veg-sikertelen';
-  const felirat = büntetve
-    ? (passzív ? '⚠ Átjutott, de megcsaptad (1x)' : '⚠ Sikeres, de megcsaptak (1x)')
-    : sikeres
-      ? (passzív ? 'Manőver sikeres ellened' : 'Manőver sikeres')
-      : (passzív ? 'Manőver sikertelen ellened' : 'Manőver sikertelen');
+  const { felirat, osztály } = végeredményFelirat(sikeres, passzív, büntetve);
   return (
     <div className={`manover-dobas-veg ${osztály}`} role="status">
       {!büntetve && <><Ikon név={sikeres ? 'pipa' : 'kudarc'} /> </>}{felirat}
@@ -180,61 +181,12 @@ export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, i
   );
 }
 
-/** Helyzetfüggő módosítók picker (single: kategóriánként egy sor; multi: soronként kapcsoló). */
-export function ManoverSzitPicker({ táblák, szitMods, setSzitMods, multiMods, setMultiMods, összeg, karakter, session, data, onClose }: {
-  táblák: ModositoTabla[];
-  szitMods: Record<string, number>; setSzitMods: Dispatch<SetStateAction<Record<string, number>>>;
-  multiMods: Record<string, boolean[]>; setMultiMods: Dispatch<SetStateAction<Record<string, boolean[]>>>;
-  összeg: number; karakter: Karakter; session: Session; data: GameData; onClose: () => void;
-}) {
-  const sentinel = data.konstansok.manőver.sentinel_nem_kísérelhető;
-  return (
-    <PopupOverlay className="kep-prompt kep-proba-szit-popup" onClose={onClose}>
-      <label className="kep-prompt-label-bold-mb">Helyzetfüggő módosítók</label>
-      <div className="kep-proba-szit-body">
-        {táblák.map(t => (
-          <div key={t.kategória} className="kep-proba-szit-cat">
-            <span className="kep-proba-szit-label">{t.kategória}</span>
-            <div className="kep-proba-szit-items">
-              {t.sorok.map((s, i) => {
-                const isMulti = t.mód === 'multi';
-                const aktív = isMulti ? !!multiMods[t.kategória]?.[i] : szitMods[t.kategória] === i;
-                const kattintás = isMulti
-                  ? () => setMultiMods(m => ({ ...m, [t.kategória]: m[t.kategória].map((v, j) => j === i ? !v : v) }))
-                  : () => setSzitMods(m => ({ ...m, [t.kategória]: m[t.kategória] === i ? -1 : i }));
-                // Fegyver-extrából feloldott sor: a hordozó neve (aktív fegyver VAGY használt pajzs) CSAK akkor
-                // jelenik meg zárójelben, ha ténylegesen hordozza az extrát - "Fegyver extra: … (Tőrkard)".
-                const fegyverNév = s.feltétel?.startsWith('fegyver_extra:')
-                  ? extraHordozóNév(s.feltétel.slice('fegyver_extra:'.length), karakter, session, data) : null;
-                // A sentinel (99) NEM dobásmódosító, hanem „nem kísérelhető meg" jelző → tiltó (piros) ✖.
-                const isSentinel = s.érték === sentinel;
-                const színClass = isSentinel || s.érték < 0 ? ' kep-proba-szit-neg' : s.érték > 0 ? ' kep-proba-szit-pos' : '';
-                return (
-                  <button type="button" key={i} aria-pressed={aktív}
-                    className={`kep-proba-szit-item${aktív ? ' kep-proba-szit-item-active' : ''}${színClass}`} onClick={kattintás}>
-                    <span className="kep-proba-szit-val">{isSentinel ? <Ikon név="kudarc" /> : előjeles(s.érték)}</span>
-                    <span className="kep-proba-szit-desc">{fegyverNév ? `${s.leírás} (${fegyverNév})` : s.leírás}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
-      {összeg !== 0 && (
-        <div className={`kep-proba-szit-sum-footer${összeg > 0 ? ' kep-proba-szit-pos' : ' kep-proba-szit-neg'}`}>Összesen: {előjeles(összeg)}</div>
-      )}
-    </PopupOverlay>
-  );
-}
-
-/** MP-választó (0 … max), kiválasztás = bezárás. */
 /**
  * Manőver Pont step (right after picking aktív / passzív, md/066_02): max 4 (applier) / 2 (defender), at most the
  * remaining pool. Decided → a one-line summary; it can be changed until the first phase result (`zárolt`).
  */
 export function ManoverMpLepes({ mód, max, költött, kész, zárolt, onSelect, onSzerkeszt }: {
-  mód: 'aktív' | 'passzív'; max: number; költött: number; kész: boolean; zárolt: boolean;
+  mód: Mód; max: number; költött: number; kész: boolean; zárolt: boolean;
   onSelect: (n: number) => void; onSzerkeszt: () => void;
 }) {
   if (kész) {
@@ -255,33 +207,11 @@ export function ManoverMpLepes({ mód, max, költött, kész, zárolt, onSelect,
         {mód === 'aktív' ? 'Az Ellenpróba dobásodhoz' : 'Az ellenfél Célszámához'} (max {max}). A manőver végén vonódik le, megszakításnál megmarad.
       </div>
       <div className="kep-prompt-flex-fok">
-        {Array.from({ length: max + 1 }, (_, n) => (
+        {tartomány(0, max).map(n => (
           <button type="button" key={n} className={`fort-fok-btn szin-taktika${költött === n ? ' active' : ''}`} aria-pressed={költött === n}
             onClick={() => onSelect(n)}>{n === 0 ? '0' : `+${n}`}</button>
         ))}
       </div>
     </div>
-  );
-}
-
-/** Manőver TÉ módosító infó (Végrehajtás fázis). */
-export function ManoverTePopup({ módosító, standard, aktívTÉ, onClose }: { módosító: number; standard: number; aktívTÉ: number | null; onClose: () => void }) {
-  return (
-    <PopupOverlay className="kep-prompt manover-te-popup" onClose={onClose}>
-      <label className="kep-prompt-label-bold-mb">Manőver TÉ módosító</label>
-      <div className="manover-te-body">
-        {módosító > 0 ? (
-          <div className="manover-te-row">
-            <span className="manover-te-src">Végrehajtás fázis (standard)</span>
-            <span className="manover-te-val manover-szit-pos">+{módosító}</span>
-          </div>
-        ) : (
-          <div className="manover-te-none">
-            Ennél a manővernél <strong>nincs</strong> a szokásos <strong>+{standard} TÉ</strong> a Végrehajtásra - sima támadást dobsz.
-          </div>
-        )}
-      </div>
-      <div className="manover-te-sum">TÉ összesen: <strong>{(aktívTÉ ?? 0) + módosító}</strong></div>
-    </PopupOverlay>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PopupOverlay } from '../PopupOverlay';
 import { calcVéCsökkentés, type Fegyverviszony, type VéCsökkentésEredmény, type TaktikaVéCsökkentésEredmény } from '../../engine/harc/ve-csokkentes-calc';
 import './dobas.css';
+import { előjeles } from '../../engine/utils';
 
 interface Props {
   /** A Támadó dobás k20 eredménye (a sikertelen támadás VÉ csökkentésének kockatagja). Fárasztás-ágnál irreleváns. */
@@ -97,7 +98,7 @@ export function VeCsokkentesPopup({
             <div className="ke-dobas-detail ve-csokkentes-detail-col">
               <span>{FEGYVERVISZONY_LABEL[eredmény.fegyverviszony]} ({eredmény.bázis})</span>
               <span>+ k20P ({eredmény.k20} → {eredmény.k20p})</span>
-              {helyzetVéCsökkentés.map((h, i) => <span key={i}>+ {h.forrás} ({h.érték > 0 ? '+' : ''}{h.érték})</span>)}
+              {helyzetVéCsökkentés.map((h, i) => <span key={i}>+ {h.forrás} ({előjeles(h.érték)})</span>)}
               {eredmény.szorzó !== 1 && (
                 <span>× {eredmény.szorzó}{véCsökkentésSzorzóForrás ? ` (${véCsökkentésSzorzóForrás})` : ''}</span>
               )}

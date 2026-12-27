@@ -14,7 +14,7 @@ const PAJZSOK: { id: CélPajzs; címke: string }[] = [
  */
 export function useCélPajzs(session: Session, data: GameData, fegyverExtrák: { id: string }[] | undefined, extraKontextus: ExtraKontextus | undefined) {
   const [pajzs, setPajzs] = useState<CélPajzs>('nincs');
-  const r = extraKontextus && célPajzsTé(pajzs, session.aktív_helyzetek.includes('Belharci helyzet'), session, data, fegyverExtrák, extraKontextus);
+  const r = extraKontextus && célPajzsTé(pajzs, session, session, data, fegyverExtrák, extraKontextus);
   const bónusz = r?.bónusz ?? 0;
   const sáv = r?.választható ? (
     <div className="pancel-sav">

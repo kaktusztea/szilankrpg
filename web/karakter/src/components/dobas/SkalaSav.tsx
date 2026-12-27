@@ -1,23 +1,24 @@
+import { előjeles, előjelSzerint } from '../../engine/utils';
 import './dobas.css';
 
 /**
  * Segmented scale bar: one tap picks a value (negative = red, 0 = neutral, positive = green).
  * Used by the hand-bonus pickers (Sebzés SP bonus, Támadó / Célzó / Manőver TÉ bonus).
- * `előjeles`: show "+3" / "-3" instead of the bare number (only when the segments are wide enough).
+ * `előjellel`: show "+3" / "-3" instead of the bare number (only when the segments are wide enough).
  */
-export function SkalaSav({ értékek, érték, onSelect, előjeles = false }: {
+export function SkalaSav({ értékek, érték, onSelect, előjellel = false }: {
   értékek: number[];
   érték: number;
   onSelect: (v: number) => void;
-  előjeles?: boolean;
+  előjellel?: boolean;
 }) {
   return (
     <div className="skala-sav" role="group">
       {értékek.map(v => (
-        <button key={v} type="button" aria-pressed={érték === v} aria-label={v > 0 ? `+${v}` : String(v)}
-          className={`${v > 0 ? 'skala-pos' : v < 0 ? 'skala-neg' : 'skala-nulla'}${érték === v ? ' active' : ''}`}
+        <button key={v} type="button" aria-pressed={érték === v} aria-label={előjeles(v)}
+          className={`${előjelSzerint(v, 'skala-pos', 'skala-neg', 'skala-nulla')}${érték === v ? ' active' : ''}`}
           onClick={() => onSelect(v)}>
-          {előjeles && v !== 0 ? (v > 0 ? `+${v}` : v) : Math.abs(v)}
+          {előjellel ? előjeles(v) : Math.abs(v)}
         </button>
       ))}
     </div>

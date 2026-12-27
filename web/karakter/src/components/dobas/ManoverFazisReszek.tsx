@@ -1,9 +1,11 @@
 import { Ikon } from '../common/Ikon';
-import type { Mód } from '../../engine/harc/manover-dobas-calc';
-import { FÁZIS_FELIRAT, fejlécChip } from '../../engine/harc/manover-dobas-calc';
+import type { ManőverFázis } from '../../engine/data-types';
+import type { Mód } from '../../engine/harc/manover';
+import { FÁZIS_FELIRAT, fejlécChip } from '../../engine/harc/manover';
+import type { ManőverFolyamat } from './useManoverFolyamat';
 import './dobas.css';
-
-type Fázis = 'M' | 'V' | 'E';
+import { előjeles } from '../../engine/utils';
+import './manover-dobas.css';
 
 /**
  * Popup header chip, phase-aware (the popup covers the HarcHeader VÉ box):
@@ -13,7 +15,7 @@ type Fázis = 'M' | 'V' | 'E';
  * The TÉ is shown split (raw weapon TÉ + the Végrehajtás bonus), so it does not seem to contradict the V phase TÉ.
  */
 export function ManoverFejlecChip({ mód, aktFázis, fázisok, lezárt, aktívTÉ, aktívVÉ, téMódosító }: {
-  mód: Mód; aktFázis: Fázis | null; fázisok: Fázis[]; lezárt: boolean;
+  mód: Mód; aktFázis: ManőverFázis | null; fázisok: ManőverFázis[]; lezárt: boolean;
   aktívTÉ: number | null; aktívVÉ: number | null; téMódosító: number;
 }) {
   if (fejlécChip(mód, aktFázis, fázisok, lezárt) === 'VÉ') {
@@ -21,7 +23,7 @@ export function ManoverFejlecChip({ mód, aktFázis, fázisok, lezárt, aktívT�
   }
   return aktívTÉ != null ? (
     <span className="manover-dobas-ve-chip">
-      TÉ: <strong>{aktívTÉ}</strong>{téMódosító !== 0 && <span className="manover-dobas-te-bonus"> ({téMódosító > 0 ? '+' : ''}{téMódosító})</span>}
+      TÉ: <strong>{aktívTÉ}</strong>{téMódosító !== 0 && <span className="manover-dobas-te-bonus"> ({előjeles(téMódosító)})</span>}
     </span>
   ) : null;
 }
@@ -32,7 +34,7 @@ export function ManoverFejlecChip({ mód, aktFázis, fázisok, lezárt, aktívT�
  * The active Ellenpróba title is centered.
  */
 export function ManoverFazisFejlec({ fázis, aktív, kész, sikeres, lezártÉrték, téVégső, onTé }: {
-  fázis: Fázis; aktív: boolean; kész: boolean;
+  fázis: ManőverFázis; aktív: boolean; kész: boolean;
   /** Success of the closed phase for the manőver (only read when `kész`). */
   sikeres: boolean;
   /** Rolled value of the closed phase (aktív V/E), e.g. "63" or "8 vs 12+MA". */
@@ -61,29 +63,21 @@ export function ManoverFazisFejlec({ fázis, aktív, kész, sikeres, lezártÉrt
 /** Signed value of a modifier pill: dim 0, green +N, red -N. */
 function KapszulaÉrték({ n }: { n: number }) {
   if (n === 0) return <span className="dobas-kapszula-db">0</span>;
-  return <span className={n > 0 ? 'manover-szit-pos' : 'manover-szit-neg'}>{n > 0 ? '+' : ''}{n}</span>;
+  return <span className={n > 0 ? 'manover-szit-pos' : 'manover-szit-neg'}>{előjeles(n)}</span>;
 }
 
-/**
- * Ellenpróba modifier pills (same look as the Támadó dobás pills): Helyzet (only if the manőver has
- * situational tables; flashes on mount) + MP (only if there is spendable MP). Nothing when neither applies.
- */
-export function ManoverKapszulak({ vanSzit, szitÖsszeg, szitLehetetlen, szitImmunis, onSzit }: {
-  vanSzit: boolean;
-  szitÖsszeg: number; szitLehetetlen: boolean; szitImmunis: boolean;
-  onSzit: () => void;
-}) {
-  if (!vanSzit) return null;
+function SzitÁllapot({ szit }: { szit: ManőverFolyamat['szit'] }) {
+  if (szit.lehetetlen) return <span className="manover-szit-neg">letilt</span>;
+  if (szit.immunis) return <span className="manover-szit-pos">immunis</span>;
+  return <KapszulaÉrték n={szit.összeg} />;
+}
+
+/** Ellenpróba modifier pill (same look as the Támadó dobás pills); nothing when the manőver has no situational table. Flashes on mount. */
+export function ManoverKapszulak({ szit, onSzit }: { szit: ManőverFolyamat['szit']; onSzit: () => void }) {
+  if (szit.táblák.length === 0) return null;
   return (
     <div className="dobas-kapszulak manover-kapszulak">
-      {vanSzit && (
-        <button type="button" className="dobas-kapszula manover-szit-btn-flash" onClick={onSzit}>
-          Helyzet {szitLehetetlen
-            ? <span className="manover-szit-neg">letilt</span>
-            : szitImmunis ? <span className="manover-szit-pos">immunis</span>
-            : <KapszulaÉrték n={szitÖsszeg} />}
-        </button>
-      )}
+      <button type="button" className="dobas-kapszula manover-szit-btn-flash" onClick={onSzit}>Helyzet <SzitÁllapot szit={szit} /></button>
     </div>
   );
 }

@@ -1,0 +1,331 @@
+/* Harc fül: infó- és választó ablakok */
+/* Scrollable popup: max-height on the popup div itself (the overlay is a flex center). Text wraps for phones. */
+.fv-info-popup {
+  width: min(90vw, 360px);
+  box-sizing: border-box;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.fv-info-hatrany { color: var(--fv-szin); }  /* --fv-szin from .fv-hatrany (styles/common.css) */
+.fv-info-tetel p { margin: 0 0 1.4em;  /* blank line between the sentences */ white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.ve-history-list { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; gap: 4px 8px; max-width: 200px; }
+.ve-history-reset { align-self: center; margin-top: 12px; }  /* look: .btn-halvany-veszely (common.css) */
+
+/* --- Mód-választó + Ellenfél páncél választó (lista popupok) --- */
+/* A (másodlagos) jelző külön sorban a Mód gombon belül (mobil: ne lógjon ki) */
+.mod-valaszto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+}
+.mod-valaszto-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.mod-valaszto-item.active {
+  border-color: var(--accent);
+  background: var(--bg-siker);
+}
+.mod-valaszto-jelleg { font-weight: 600; }
+.mod-valaszto-tipus { font-size: 12px; color: var(--text-dim); }
+.mod-valaszto-ertekek { font-size: 12px; color: var(--text-dim); }
+
+/* --- MA (Manőver Alap) infó popup --- */
+.ma-info-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  min-width: 240px;
+}
+
+.ma-info-formula {
+  font-family: monospace;
+  font-size: 16px;
+  color: var(--text-dim);
+}
+
+.ma-info-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.ma-info-label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.ma-info-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text);
+  font-family: monospace;
+}
+
+/* A képletsor mérete egységes (14px monospace, a .ma-info-formula-ból öröklődik);
+   az eredmény csak színnel + bolddal van kiemelve. */
+.ma-info-result {
+  font-weight: bold;
+  color: var(--success);
+}
+
+/* --- Páncél info popup --- */
+.pancel-info-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  min-width: 260px;
+}
+
+.pancel-info-empty {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.pancel-info-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pancel-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pancel-info-label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.pancel-info-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.pancel-info-highlight {
+  color: var(--success);
+  font-family: monospace;
+}
+
+.pancel-info-editable {
+  border-bottom: none;
+  padding: 6px 0;
+}
+
+.pancel-info-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pancel-step-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-input);
+  border-radius: 50%;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pancel-step-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pancel-step-value {
+  font-size: 18px;
+  font-weight: bold;
+  font-family: monospace;
+  color: var(--text);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* --- Fegyver infó popup (fegyvertábla névre kattintva) --- */
+.fi-popup {
+  width: 340px;
+  max-width: 92vw;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+/* Fegyver becenév esetén a def-név kisebb alcímként a főcím alatt. */
+.fi-alcim {
+  display: block;
+  font-size: 12px;
+  font-weight: normal;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+.fi-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fi-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.fi-meta-row:last-child {
+  border-bottom: none;
+}
+
+.fi-meta-label {
+  font-size: 13px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.fi-meta-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text);
+  text-align: right;
+}
+
+.fi-szekcio {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.fi-modok-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.fi-modok-table th {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-weight: normal;
+  text-align: center;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.fi-modok-table td {
+  text-align: center;
+  padding: 6px 4px;
+  font-family: monospace;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.fi-mod-aktor {
+  text-align: left !important;
+  font-family: inherit !important;
+  line-height: 1.25;
+}
+
+.fi-mod-tipus {
+  display: block;
+  font-size: 10px;
+  color: var(--text-dim);
+  font-family: inherit;
+}
+
+.fi-mod-sp {
+  line-height: 1.25;
+}
+
+.fi-mod-jelleg {
+  display: block;
+  font-size: 10px;
+  color: var(--text-dim);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.fi-mod-masodlagos {
+  opacity: 0.72;
+}
+
+.fi-extrak-lista {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.fi-extra-tetel {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.fi-extra-tetel:last-child {
+  border-bottom: none;
+}
+
+.fi-extra-nev {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fi-extra-leiras {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+/* Modifier pills + E/H box share one column: the wider of the two sets the width (no wrapping) */
+.dobas-oszlop { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; max-width: 100%; }
+/* Támadó dobás result: Talált / Nem talált pair */
+.talalat-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.talalat-gomb {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px;
+  border-radius: 8px; cursor: pointer; font: inherit;
+  border: 1px solid var(--border-input); background: var(--input-bg); color: var(--text);
+}
+.talalat-gomb b { font-size: 16px; }
+.talalat-gomb span { font-size: 11px; color: var(--text-dim); }
+.talalat-gomb.talalt { border-color: var(--color-talalat); background: var(--bg-talalat); }
+.talalat-gomb.talalt b { color: var(--color-hatrany); }
+.aktiv-hint-disabled { font-size: 11px; color: var(--text-muted); }
+
+/* Manőver picker kategóriák - vékony színes bal-sáv a navigációhoz */
+.manover-cat { border-left: 3px solid var(--kategoria-szin, transparent); padding-left: 8px; margin-bottom: 4px; }
+/* A szekció-fejléc színe passzol a sáv színéhez */
+.manover-cat .aktiv-picker-category { color: var(--kategoria-szin); }
+.manover-cat-általános { --kategoria-szin: #6b9bd1; }   /* hideg kék */
+.manover-cat-belharcos { --kategoria-szin: #c98b5e; }   /* meleg barna */
+.manover-cat-lovas { --kategoria-szin: #8bbf6b; }       /* zöld */
+
+.manover-mod-btn { cursor: pointer; }

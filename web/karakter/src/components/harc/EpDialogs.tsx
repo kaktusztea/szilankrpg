@@ -1,6 +1,8 @@
 import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
-import { SEB_TÍPUSOK, SEB_ALAP_MAX, SEB_BŐVÍTETT_MAX, type SebTípus } from '../../engine/harc/ep-logic';
+import { SEB_TÍPUSOK, type SebTípus } from '../../engine/harc/ep-logic';
+import { tartomány } from '../../engine/utils';
+import { SEB_ALAP_MAX, SEB_BŐVÍTETT_MAX } from '../../ui-constants';
 
 /** Captions under the seb type letters. */
 const SEB_TÍPUS_FELIRAT: Record<string, string> = { S: 'szúró', V: 'vágó', Z: 'zúzó', FP: 'fájdalom' };
@@ -14,11 +16,13 @@ export function SebDialog({ onConfirm, fpCsere = 0 }: { onConfirm: (t: SebTípus
   const [csere, setCsere] = useState(true);
 
   function handleTípus(t: SebTípus) {
-    if (érték !== null) { onConfirm(t, érték, csere); } else { setTípus(t); }
+    if (érték !== null) onConfirm(t, érték, csere);
+    else setTípus(t);
   }
 
   function handleÉrték(n: number) {
-    if (típus) { onConfirm(típus as SebTípus, n, csere); } else { setÉrték(n); }
+    if (típus) onConfirm(típus, n, csere);
+    else setÉrték(n);
   }
 
   return (
@@ -40,14 +44,14 @@ export function SebDialog({ onConfirm, fpCsere = 0 }: { onConfirm: (t: SebTípus
         </div>
       )}
       <div className="kep-szint-grid">
-        {Array.from({ length: SEB_ALAP_MAX }, (_, i) => i + 1).map(n => (
+        {tartomány(1, SEB_ALAP_MAX).map(n => (
           <button key={n} className={`fort-fok-btn ${érték === n ? 'active' : ''}`} onClick={() => handleÉrték(n)}>{n}</button>
         ))}
       </div>
       {!expanded && <div className="ep-expand-btn" onClick={() => setExpanded(true)}><Ikon név="lenyit" /></div>}
       {expanded && (
         <div className="kep-szint-grid">
-          {Array.from({ length: SEB_BŐVÍTETT_MAX - SEB_ALAP_MAX }, (_, i) => i + SEB_ALAP_MAX + 1).map(n => (
+          {tartomány(SEB_ALAP_MAX + 1, SEB_BŐVÍTETT_MAX).map(n => (
             <button key={n} className={`fort-fok-btn ${érték === n ? 'active' : ''}`} onClick={() => handleÉrték(n)}>{n}</button>
           ))}
         </div>
@@ -56,27 +60,28 @@ export function SebDialog({ onConfirm, fpCsere = 0 }: { onConfirm: (t: SebTípus
   );
 }
 
-/** Gyógyulás dialógus: típus + érték választás → onConfirm. */
-export function GyógyDialog({ maxÉP, maxFP, onConfirm }: { maxÉP: number; maxFP: number; onConfirm: (t: 'FP' | 'ÉP', v: number) => void }) {
-  const autoType = maxÉP > 0 && maxFP === 0 ? 'ÉP' : maxFP > 0 && maxÉP === 0 ? 'FP' : '';
-  const [típus, setTípus] = useState<'FP' | 'ÉP' | ''>(autoType);
-  const max = típus === 'ÉP' ? maxÉP : típus === 'FP' ? maxFP : 0;
+type GyógyTípus = 'ÉP' | 'FP';
+const GYÓGY_TÍPUSOK: { id: GyógyTípus; felirat: string }[] = [{ id: 'ÉP', felirat: 'életerő' }, { id: 'FP', felirat: 'fájdalom' }];
 
-  function handleÉrték(n: number) {
-    if (típus) onConfirm(típus as 'FP' | 'ÉP', n);
-  }
+/** Gyógyulás dialógus: típus + érték választás → onConfirm. */
+export function GyógyDialog({ maxÉP, maxFP, onConfirm }: { maxÉP: number; maxFP: number; onConfirm: (t: GyógyTípus, v: number) => void }) {
+  const max = { ÉP: maxÉP, FP: maxFP };
+  const választható = GYÓGY_TÍPUSOK.filter(({ id }) => max[id] > 0);
+  const [típus, setTípus] = useState<GyógyTípus | null>(választható.length === 1 ? választható[0].id : null);
 
   return (
     <div className="kep-prompt seb-dialog" onClick={e => e.stopPropagation()}>
       <label className="overlay-label-center">Gyógyulás</label>
       <div className="seb-dialog-tipusok">
-        <button disabled={maxÉP === 0} className={`seb-dialog-tipus${típus === 'ÉP' ? ' active' : ''}`} onClick={() => setTípus('ÉP')}><b>ÉP</b><span>életerő</span></button>
-        <button disabled={maxFP === 0} className={`seb-dialog-tipus${típus === 'FP' ? ' active' : ''}`} onClick={() => setTípus('FP')}><b>FP</b><span>fájdalom</span></button>
+        {GYÓGY_TÍPUSOK.map(({ id, felirat }) => (
+          <button key={id} type="button" disabled={max[id] === 0} className={`seb-dialog-tipus${típus === id ? ' active' : ''}`}
+            onClick={() => setTípus(id)}><b>{id}</b><span>{felirat}</span></button>
+        ))}
       </div>
       {típus && (
         <div className="kep-szint-grid">
-          {Array.from({ length: max }, (_, i) => i + 1).map(n => (
-            <button key={n} className="fort-fok-btn" onClick={() => handleÉrték(n)}>{n}</button>
+          {tartomány(1, max[típus]).map(n => (
+            <button key={n} type="button" className="fort-fok-btn" onClick={() => onConfirm(típus, n)}>{n}</button>
           ))}
         </div>
       )}

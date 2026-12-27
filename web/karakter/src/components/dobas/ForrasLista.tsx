@@ -1,3 +1,4 @@
+import { előjelSzerint } from '../../engine/utils';
 import { Ikon } from '../common/Ikon';
 import type { DobásHatás } from '../../engine/harc/combat-roll-info';
 import './dobas.css';
@@ -31,7 +32,7 @@ export function ForrasLista({ hatások, szint, alapSzint, onVissza }: {
       ))}
       {kézi && (
         <span className="forras-kezi">
-          kézzel: {szint > 0 ? `E+${szint}` : szint < 0 ? `H-${-szint}` : 'Alap'}
+          kézzel: {előjelSzerint(szint, `E+${szint}`, `H-${-szint}`, 'Alap')}
           <button type="button" className="forras-vissza" onClick={onVissza}><Ikon név="reset" /> vissza a forrásokra</button>
         </span>
       )}

@@ -52,10 +52,6 @@
   cursor: default;
 }
 
-/* ÉP reset confirm: same structure as the other delete confirms (title, description, red button) */
-.ep-reset-confirm { align-items: center; text-align: center; width: 260px; max-width: 90vw; box-sizing: border-box; }
-.ep-reset-confirm-btn { align-self: center; }  /* look: .btn-halvany-veszely (common.css) */
-
 /* --- Grid --- */
 .ep-grid { display: flex; gap: 2px; }
 
@@ -94,7 +90,7 @@
   background: var(--input-bg);
 }
 
-.ep-cell.filled { color: #ececec; border-color: transparent; }
+.ep-cell.filled { background: var(--rubrika-szín); color: #ececec; border-color: transparent; }
 
 .btn-seb { border-color: #c0392b !important; }
 .btn-heal { border-color: #27ae60 !important; }
@@ -111,8 +107,24 @@
 }
 .seb-dialog-tipus b { font-size: 17px; }
 .seb-dialog-tipus span { font-size: 11px; color: var(--text-dim); }
-.seb-dialog-tipus.active { border-color: #c76a6a; background: rgba(199, 106, 106, 0.18); }
+.seb-dialog-tipus.active { border-color: var(--color-talalat); background: rgba(199, 106, 106, 0.18); }
 .seb-dialog-tipus:disabled { opacity: 0.35; cursor: default; }
 .seb-dialog .kep-szint-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .seb-dialog .kep-szint-grid .fort-fok-btn { width: 100%; height: 38px; border-radius: 4px; font-family: monospace; }
-.seb-dialog .kep-szint-grid .fort-fok-btn.active { border-color: #c76a6a; background: rgba(199, 106, 106, 0.3); color: var(--text); }
+.seb-dialog .kep-szint-grid .fort-fok-btn.active { border-color: var(--color-talalat); background: rgba(199, 106, 106, 0.3); color: var(--text); }
+
+/* Regeneráció (élőholt, szörny): accordion under the ÉP table (RegeneracioSection) - field buttons like the fegyverfogás row */
+.regen-szekcio { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 6px; }
+.regen-fejlec { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 15px; color: var(--text-dim); padding: 2px 0; }
+.regen-fejlec .regen-alcim { font-size: 12px; color: var(--text-muted); }
+.regen-mezok { display: flex; gap: 6px; margin-top: 6px; }
+.regen-mezok .aktiv-field-toggle { flex: 1; }
+.regen-mezok .aktiv-field-btn.regen-olvas:disabled { opacity: 1; cursor: default; }
+.regen-ep { flex: 1; cursor: default; align-items: center; }
+.regen-lepteto { display: flex; align-items: center; gap: 10px; }
+.regen-lepteto strong { min-width: 20px; text-align: center; font-size: 16px; }
+.regen-lepteto button {
+  background: var(--input-bg); color: var(--text); border: 1px solid var(--border-input); border-radius: 3px;
+  width: 28px; height: 24px; padding: 0; cursor: pointer; font-size: 16px; line-height: 1;
+}
+.regen-lepteto button:disabled { opacity: 0.4; cursor: default; }

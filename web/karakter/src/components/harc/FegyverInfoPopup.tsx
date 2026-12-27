@@ -17,9 +17,7 @@ interface Props {
  */
 export function FegyverInfoPopup({ result, karakter, data, onClose }: Props) {
   const info = buildFegyverInfó(result, karakter, data);
-  const ideaSzöveg = info.idea !== null
-    ? (info.idea === info.ideaDefault ? String(info.idea) : `${info.idea} (alap: ${info.ideaDefault})`)
-    : null;
+  const eltérAzAlaptól = info.idea !== info.ideaDefault;
 
   return (
     <PopupOverlay onClose={onClose} className="kep-prompt fi-popup">
@@ -45,10 +43,10 @@ export function FegyverInfoPopup({ result, karakter, data, onClose }: Props) {
             <span className="fi-meta-value">{info.anyag}</span>
           </div>
         )}
-        {ideaSzöveg !== null && (
+        {info.idea !== null && (
           <div className="fi-meta-row">
             <span className="fi-meta-label">Idea</span>
-            <span className="fi-meta-value">{ideaSzöveg}</span>
+            <span className="fi-meta-value">{info.idea}{eltérAzAlaptól && ` (alap: ${info.ideaDefault})`}</span>
           </div>
         )}
       </div>
