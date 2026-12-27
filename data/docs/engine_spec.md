@@ -184,7 +184,7 @@ note: Negatív kp_perfok-ú (KP-adó) kiemelt fortélyok: Analfabéta (-6), Sük
         - a konstansok.kp_bónusz blokk (redundáns volt a fortély |kp_perfok|-kal);
         - a karakter.fortélyok_speciális mező (a tartós_sérülés_fok-ra sosem volt UI-setter,
           a Tartós sérültség KP-ja mindig a fortélyok[] ágon jött).
-impl: reactive.ts → buildArrayContext 'kp_bónusz_fortélyok' (perFok < 0, nem kiérdemelt),
+impl: keret/kp-calc.ts → a 'kp_bónusz_fortélyok' tömb (perFok < 0, nem kiérdemelt),
       rules.json → fortély_bónusz_kp = sum(kp_bónusz_fortélyok, bónusz_kp).
 ```
 
@@ -393,7 +393,7 @@ formula:  // ismételve minden egyes fegyverre
   SP = fegyver.SP + erőbónusz + SP_mesterfegyver + SP_fortély + SP_idea
 
 output: SP (per fegyver, per mód)
-impl: rules.json → fegyver_SP; SP_idea, alap-csere és a fortély SP-override (calcSpOverride) a rules.json-on kívül, mint a §5-ben
+impl: rules.json → fegyver_SP; SP_idea, alap-csere és a fortély SP-override (fegyver-calc.ts → calcMódResult) a rules.json-on kívül, mint a §5-ben
 note: fegyver.SP és fegyver.erőbónusz_limit a mód `SP` / `Erőlimit` mezője (§5 módok[]).
       A sebzésjelleg (zúzó / szúró / vágó-egyenes / vágó-íves) a mód `jelleg` mezője, nem számítás.
       SP override: ha egy fortély `mód: "override"` + `cél: "SP"` + `feltétel: "fegyver:X"` módosítót tartalmaz,
@@ -470,11 +470,11 @@ impl: páncél_MGT a reactive engine `páncél_MGT` szabályából jön.
       Kétkezes harc: saját kalkuláció (`engine/ketkezes.ts`, §26).
       Harc fül Tám cella: kattintásra info popup (fegyver név, sebesség, harckeret).
       Moduláris harc kalkuláció:
-        - `engine/harc/fegyver-calc.ts` - buildFegyverRows, calcFegyverResults, applyFegyverOverrides, calcKetkezes
+        - `engine/harc/fegyver-calc.ts` - buildFegyverRows, calcFegyverResults
         - `engine/harc/taktika-calc.ts` - calcTaktikaMods
-        - `engine/harc/pancel-calc.ts` - buildPancelLookups, calcFogas, calcFtEnyhites
+        - `engine/harc/pancel-calc.ts` - buildPancelLookups, calcFogás, calcFtEnyhítés
         - `engine/harc/harc-computed.ts` - `calcHarcComputed` (pure): context build + evaluate + feltétel dispatch
-        - `harc/harc-reszletek-calc.ts` - calcReszletekData (aktív fegyver bontás adatok)
+        - `engine/harc/harc-reszletek.ts` - harcRészletek: a fejléc értékeinek bontása (a `harcFejlécÉrtékek` eredményéből, nem külön számítás)
         - `engine/fortely-mods.ts` - calcFortelyMods (önálló engine modul)
 ```
 
@@ -586,14 +586,14 @@ input:  karakter.pajzs.méret (kis/közepes/nagy/""),
         session.aktív_helyzetek (Belharci helyzet → méret-degradáció)
 source: fegyverek_v2.json → a pajzs VÉ-je és `használat_követelmény`-e (forrás: fegyverek_fixed.json),
         pajzshasznalat.yaml → VÉ módosító `alcél: felszerelés:pajzs` (3. fok: +2),
-        konstansok.yaml → belharc_pajzs_max_méret
+        harci_helyzetek.yaml → pajzs_max_méret (Belharci helyzet: "kis")
 
-formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogas és a Harcértékek fül pajzs kártyája):
+formula (pancel-calc.ts → pajzsVédelem, hívja: calcFogás és a Harcértékek fül pajzs kártyája):
   hasPajzs = fegyverfogás == "fegyver_pajzs" ÉS pajzs.méret ≠ ""
   if NOT hasPajzs: → VÉ_pajzs = 0, TÉ_büntetés_pajzs = 0
 
-  // Belharc degradáció (§13.2): belharcban a pajzs legfeljebb belharc_pajzs_max_méret (= "kis")
-  pajzs = fegyver(MIN(pajzs.méret, belharcban belharc_pajzs_max_méret))
+  // Belharc degradáció (§13.2): aktív helyzet `pajzs_max_méret`-e a felső határ (Belharci helyzet: "kis")
+  pajzs = fegyver(MIN(pajzs.méret, az aktív helyzetek pajzs_max_méret értékei))   // számítóPajzsméret
 
   hiány = a pajzs nem teljesülő használati követelményeinek hatásai (használatHiány)
           // fokonként egy követelmény: kis 1, közepes 2, nagy 3 fok; mindegyik hiánya TÉ -3, az 1. foké VÉ ×0.5 is
@@ -622,16 +622,16 @@ Bónuszok: a Pajzshasználat fortély `fegyver_kategória:pajzs` feltételes mó
 - 3.fok: TÉ:+3, VÉ:+3, SP:+3
 
 Data layer: `pajzshasznalat.yaml` módosítók (feltétel: `"fegyver_kategória:pajzs"`, mód: flat).
-harc-computed.ts: `aktívFeltételek.add(`fegyver_kategória:${aktívFegyverKat}`)` → fortély módosítók automatikusan aktiválódnak.
+harc-computed.ts: `harciFeltételek` felveszi a kézben lévő fegyver `fegyver_kategória:<kategória>` kulcsát → fortély módosítók automatikusan aktiválódnak.
 Pajzs adatok: a pajzs-entryk a `fegyverek_v2.json`-ban (kategória: "pajzs"); a fegyver melletti VÉ / TÉ levonás: §13. A csak-pajzs harcra a használati követelmény levonása nem hat. A régi v1 pajzs-pipeline (`pajzsok.json`) archiválva (`archive/data_fegyverek_v1/`).
 Harcértékek fül: "pajzs" kategória kiszűrve a fegyver felvétel dropdown-ból.
 
 ### 13.2 Belharc pajzs degradáció
 
-Belharci helyzetben (`session.aktív_helyzetek` tartalmazza a "Belharci helyzet"-et) a pajzs mérete a
-`konstansok.belharc_pajzs_max_méret` (= "kis") maximumra degradálódik, mielőtt a VÉ és a levonások számolódnak.
+Belharci helyzetben a pajzs mérete a helyzet `pajzs_max_méret` értékére (harci_helyzetek.yaml: "kis") degradálódik, mielőtt a VÉ és a
+levonások számolódnak. A szabály a mezőé, nem a helyzet nevéé: más helyzet is megkaphatja.
 Testközelben a nagy/közepes pajzs használhatatlan, ezért belharcban minden pajzs legfeljebb Kis pajzsként
-véd (VÉ:3; Pajzshasználat nélkül 1, 3.fok esetén 5). Kód: `pancel-calc.ts` → `pajzsVédelem`.
+véd (VÉ:3; Pajzshasználat nélkül 1, 3.fok esetén 5). Kód: `pancel-calc.ts` → `számítóPajzsméret`, `pajzsVédelem`.
 
 Szabály (md, KM-oldali kiegészítés a védekező ellenfélre): a Belharcba kerülés manőver Ellenpróbájának
 nehézségét a védekező pajzsmérete növeli - Kis +2, Közepes +4, Nagy +6. Ezt az app nem automatizálja
@@ -646,7 +646,7 @@ A `pajzsVédelem` a pajzs VÉ-jéből levonja (min 0; a képzetlen felezés ELŐ
   `pajzsbénító_szálfegyver`: -5, Blokkolt - erősen).
 
 Webapp: Harcértékek → Pajzs kártya "Rongálás" és "Beakadt fegyver" választó (kézi, a saját karakterre). A bénítás választása a
-Blokkolt helyzetet is fel- / leveszi. Sim: `csapás` automatikus rongálás (Támadó k20 11-20), `lövés` `pajzsba`, `kihúzás` lépés.
+Blokkolt helyzetet is fel- / leveszi. Sim: `csapás` automatikus rongálás (Támadó k20 11-20: az extra `támadó_k20` feltételének `érték`-e, legalább ennyi), `lövés` `pajzsba`, `kihúzás` lépés.
 
 ---
 
@@ -844,7 +844,7 @@ FOR EACH fortély_def in data.fortelySummaries:
 - Hívás helye:
   - `engine/fortely-mods.ts` → `calcFortelyMods` (harc-computed.ts-ből): a 0.fok flat módosítói a harcértékekbe (pl. Lovas/Léglovas harc 0.fok TÉ:-9 VÉ:-9)
   - `components/aktiv/aktiv-calc.ts` - Hatás pool kalkuláció (alapesetek, aktívFeltételek Set-tel)
-- Hárítófegyver: a fegyver `használat_követelmény`-e (VÉ ×0, ha nincs "Hárítófegyver használat" fortély), a pancel-calc.ts → calcFogas olvassa (a 0.fok módosítója csak jelzés)
+- Hárítófegyver: a fegyver `használat_követelmény`-e (VÉ ×0, ha nincs "Hárítófegyver használat" fortély), a pancel-calc.ts → calcFogás olvassa (a 0.fok módosítója csak jelzés)
 - Validáció: minden módosítónak kötelező a `mód` (hiányzó → build hiba), és a `konstansok.effekt_módok` eleme kell legyen
 - Validáció: `data/gen/fortelyok.py` - feltétel prefix ellenőrzés `konstansok.yaml → feltétel_prefixek` alapján
 
@@ -857,7 +857,7 @@ Lovas harc                         TÉ:-9, VÉ:-9 (harci_helyzet:lovas_harc)
 Léglovas harc                      TÉ:-9, VÉ:-9 (harci_helyzet:léglovas_harc)
 Kétkezes harc                      Hátrány-1 TÉ dobásra (fegyverfogás:kétkezes); a harckeret +1 a konstansokból (§26)
 Testőr                             vé_veszteség ×2 szorzó (harci_helyzet:vé_kiterjesztés); a helyzet is ×2, a szorzók max-a érvényes (engine/harc/shared.ts)
-Hárítófegyver használat            jelzés (fegyverfogás:fegyver_hárító) - hatás: calcFogas
+Hárítófegyver használat            jelzés (fegyverfogás:fegyver_hárító) - hatás: calcFogás
 Csak hatástext (emlékeztető):      Lövés hátasról (§38.2), Lövés reflexből fejlesztése (§17.2), Gyöngyhalász, Úszás, Infralátás, Helyhez kötve fejlesztése,
                                    Kétkezesség, Vakharc fejlesztése, Mozgó cél könnyítése
                                    (fegyveres / mágia), Lövés futás közben,
@@ -1275,7 +1275,7 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
   - `végrehajtás_té_módosító` → a Végrehajtás fázis TÉ értékébe (`aktívTÉ + módosító`). Default 5 (`konstansok.yaml → manőver.végrehajtás_TÉ_standard`); `0` = nincs bónusz (Ellenfél elfogása, Precíz támadás (mindkettő), Csonkolás - a TÉ chip popupja külön jelzi). A Manőver popup fejléc-chipje a TÉ-t bontva mutatja: `TÉ: <nyers> (+<módosító>)`, hogy ne tűnjön ellentmondásosnak a Végrehajtás-fázis `aktívTÉ + módosító` értékével.
   - `követelmények` → a Manőver dobás popup **0. lépése** (a M/V/E fázisok előtt, CSAK aktív módban). Szabály: `md/066_04` „Manőver-követelmények: Normál és Erős" (a Képzettség-kiterjesztés mintája). Az elem nélküli `harcmodor` képzettség-követelmény az aktuálisan HASZNÁLT harcmodorra vonatkozik: az aktív (jobb kéz) fegyver kategóriájához tartozó harcmodor szintje (`AktívFegyverInfo.harcmodorSzint`); aktív fegyver nélkül manuális (KM dönt).
   - `megakasztás_túldobás` (opcionális, pl. Belharcba kerülés: `4`, md/066_06 „Nagy siker"): a találó Megakasztás NEM zárja le a manővert (`manőverFázisSikeres` M-ág), az Ellenpróba dönt, de a célszáma `+többlet` (`ellenpróbaTöbblet`: csak ha az M talált; aktív: párbaj-sor / auto-kudarc határ / lezárt érték, passzív: a kiírt Célszám). A lezárt M fejléce ilyenkor is kudarc-ikon.
-  - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`maxKölthető = 0`). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
+  - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`manőverMaxMP(…, könnyített)` = 0). A kihagyott fázisok és a felirat a helyzet `manőver_könnyítés` mezőjéből jönnek (harci_helyzetek.yaml). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
     - Erősség: 🟨 `normál` (hiány → Ellenpróba `Hátrány-2`, nem halmozódik; a saját státusz E/H-ja a `manőver_ellenpróba` célra - pl. Eszmélet: Bódultság `-1`, Kábultság `-2` - előjelesen hozzáadódik, clamp `[-2,+2]`, `collectManőverEllenpróbaHatások`) · 🟥 `erős` (hiány → auto-kudarc, nem dobható; dominál a Normál felett).
     - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi fegyver (aktív (jobb kéz) fegyver kell, nélküle manuális: `típus: fegyver_kategória` - `érték` a kategória; `típus: fegyver_sebzéstípus` - `érték` V/S/Z, a jelleg kezdőbetűje, alap az elsődleges mód, `bármely_mód: true` = a fegyver bármelyik módja) · gépi VAGY (`típus: vagy`, `feltételek`: legalább 2 gépi al-feltétel erősség nélkül - bármelyik teljesül → teljesül, mind hamis → hiány, különben manuális; a felirat `leírás` vagy az al-feltételek ` VAGY `-gyal; pl. Precíz támadás - pontra: Szúró mód VAGY ostorharc) · gépi harci helyzet (`típus: harci_helyzet`, `kire: alkalmazó|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
     - Erős `harci_helyzet` hiány (`helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
@@ -1326,7 +1326,7 @@ note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A 
       `hatások`-at (nem csak `módosítók` map-et) - a combat-roll-info és aktiv-calc a nem-fokozatos ágon is begyűjti.
       Taktikafókusz: Visszafogott fortély a Visszafogott büntetéseit AKTÍV taktika mellett semlegesíti:
         - TÉ-büntetés: `letilt` a taktika `TÉ`-jére (feltétel: `taktika:visszafogott`) - szám-független, NEM additív +10.
-          A `calcTaktikaMods` a `letilt` módú, taktika-feltételes fortély-módosítót felismeri (`collectTaktikaLetiltások`),
+          A `calcTaktikaMods` a `letilt` módú, taktika-feltételes fortély-módosítót felismeri (`effekt.ts → taktikaLetiltások`),
           és az adott taktika érintett módosítóját (itt: TÉ) kihagyja az összegzésből.
         - Sebzés-hátrány: `enyhít` a sebzésdobásra (a Hátrány-2-t kioltja, netElőnySzint clamp kezeli).
         - Sebzés = fegyver alapsebzése, nincs dobás: `szöveges` hatás a sebzésdobásra (collectFortélyHatások átengedi).
@@ -1465,7 +1465,7 @@ Data layer mezők:
     Támadó: harci_helyzet/tiltott/Orvtámadás · Védő: …/Meglepetés, Orvtámadás · Támadás erőből: harcmodor/tiltott/Ostorharc
     1 támadás: támadások/min/2
     Kiértékelt típusok (taktika-megkotes.ts): harci_helyzet (tiltott/szükséges), harcmodor (tiltott), támadások (min),
-    távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1); a webappban mindkettő informatív, a headless sim érvényesíti (§44.4). A sim a Kiváró KÉ-átengedését és feltételes TÉ +3-át is modellezi (sim_spec `kezdeményezés`, `beállít`).
+    távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1); a webappban mindkettő informatív, a headless sim érvényesíti (§44.4). A sim a Kiváró KÉ-átengedését (taktika `átengedi_ké`) és feltételes TÉ +3-át (`érvényesség: első_támadás_seb_nélkül`) is modellezi (sim_spec `kezdeményezés`, `beállít`).
 
 ### 21.4 Manőverek
 
@@ -1504,7 +1504,7 @@ Aktiváláskor:
     - Közelharc harcmodor - tiltás `belharc_harcmodor`
     - Puszta kéz harcértékei: TÉ=0, VÉ=0, SP=0, sebzés FP (1ÉP/5FP) - a Puszta kéz `puszta_kez_belharcban`
       extrája (feltétel: Belharci helyzet, hatás: TÉ/VÉ/SP override 0, alcél felszerelés:fegyver).
-      Természetes fegyver fortéllyal az SP alap 1 marad (a fortély-SP override elsőbbsége, `calcSpOverride`).
+      Természetes fegyver fortéllyal az SP alap 1 marad (a fortély-SP override elsőbbsége, `fegyver-calc.ts → calcMódResult`).
 
   Nem belharcos (aki belekényszerül):
     - Saját harcmodor értékei maradnak (harcmodor bónusz jár)
@@ -1534,9 +1534,9 @@ Egyes harci helyzetek (`harci_helyzetek.yaml`) tartalmazhatnak `fegyver_override
       - { cél: "VÉ", alcél: "felszerelés:fegyver", érték: 0, mód: "override" }
 ```
 
-Kiértékelés (`engine/effekt.ts → tiltásokFegyverre / fegyverOverrideÉrtékek`; fogyasztók: `calcFegyverResults(…,
+Kiértékelés (`engine/fegyver-effekt.ts → tiltásokFegyverre / fegyverOverrideÉrtékek`; fogyasztók: `calcFegyverResults(…,
 alapOverride)` soronként - az alapérték a reactive számítás ELŐTT cserélődik, utána a fortély-SP override -,
-`calcKétkezesHarc({alapOverride})` kezenként; a sor tiltásait a `jelölFegyverTiltások` írja a `FegyverResult.tiltások`-ba):
+`calcKétkezesHarc({alapOverride})` kezenként; a sor tiltásait a `jelölFegyverSorok` írja a `FegyverResult.tiltások`-ba):
 ```
 FOR EACH fegyver (sor / kéz):
   tiltások = a helyzetek tiltásai, amelyek feltétele erre a fegyverre teljesül
@@ -1560,11 +1560,11 @@ Fegyver-szintű lista (`fegyverek.yaml` / `fegyverek_fixed.json` → `fegyverek_
   hiány: tiltás | [{cél: TÉ|VÉ, mód: flat|szorzó, érték} | {cél: té_dobás, mód: hátrány, érték}] }
 ```
 
-- Kiértékelés: `használatHiány` (`manover-dobas-calc.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez). A `kéz` sort nem a közös kiértékelő, hanem maga a `használatHiány` dönti el: hiányzik, ha a fegyver az ügyesebb kézben van.
+- Kiértékelés: `használatHiány` (`engine/harc/manover/kovetelmeny.ts`) a közös `követelményTeljesül`-lel; csak a BIZTOSAN hiányzó sort adja vissza (`egyéb` = KM dönt, sosem jelez). A `kéz` sort nem a közös kiértékelő, hanem maga a `használatHiány` dönti el: hiányzik, ha a fegyver az ügyesebb kézben van.
 - `calcHarcComputed` a hiányzó sorok leírását a `FegyverResult.használatHiány`-ba írja. Csak figyelmeztet, dobni enged; a szimulátor nem ellenőrzi.
 - `hiány: tiltás`: Garott (Orvtámadás vagy Belharci helyzet; két ép kéz = nincs Kéz státusz; 100% alatti lefedettség), Kopják (Lovas / Léglovas harc), hárítófegyverek (`kéz: gyengébb` = az ügyesebb kézben nem használható). Csak ez jelöli a fegyversort.
 - `hiány: [hatás...]` = gyengébb használat, a hiányzó sorok összeadódnak (fokozatok):
-  - `TÉ` / `VÉ`: csak pajzsnál (`pajzsVédelem`, §13), a `VÉ` hárítófegyvernél is (`calcFogas`, §27); validátor őrzi;
+  - `TÉ` / `VÉ`: csak pajzsnál (`pajzsVédelem`, §13), a `VÉ` hárítófegyvernél is (`calcFogás`, §27); validátor őrzi;
   - `té_dobás` Hátrány: bármely fegyvernél, a `collectDobásInfo` olvassa (§8 c). Ma ez a Min Erő (`tulajdonság`), amit a json_export állít elő; az adatlapon külön `Min Erő` mező, nem `Használat` sor.
 
 Data layer (`data-types.ts → HarciHelyzetEntry`):
@@ -1575,7 +1575,7 @@ fegyver_override?: {
 };
 ```
 
-note: A Kétkezes harc összesítő sorra is alkalmazódik (calcKetkezes → ugyanaz a loop).
+note: A Kétkezes harc összesítő sorra is alkalmazódik (`calcKétkezesHarc` → ugyanaz a loop).
 
 #### Fegyver-járulék post-szorzó (Beszorítva, md/065_03_03)
 
@@ -1602,10 +1602,10 @@ FOR EACH cél ∈ {TÉ, VÉ}:
 - **Fegyverviszony**: ugyanez a két extra egy `{cél: "ellenfél_harci_helyzet:fegyverelőny", mód: szöveges}` hatást is hordoz:
   a Beszorítható fegyverrel beszorított fél Fegyverhátrányban van, az ellenfele Fegyverelőnyben, a fegyverhossztól függetlenül;
   ha mindkettő ilyen, mindkettő Fegyverazonosság (`talalat.ts` `beszorítvaFegyverviszony`, a fegyver-oldali jelzés:
-  `effekt.ts` `fegyverhátrányosExtra`). A sorrend a simben: hossz szerinti viszony → Beszorítva felülírás → Közrefogás
-  (`sim/harc.ts` `hosszFegyverviszony`, `párFegyverviszony`). A webapp a viszonyt nem állítja automatikusan (a Fegyverviszony kézi
+  `fegyver-effekt.ts` `fegyverhátrányosExtra`). A sorrend a simben: hossz szerinti viszony → Beszorítva felülírás → Közrefogás
+  (`sim/harc/fegyverviszony.ts` `hosszFegyverviszony`, `párFegyverviszony`). A webapp a viszonyt nem állítja automatikusan (a Fegyverviszony kézi
   választás: Harc fül gombja / harci helyzet választó); a Beszorítva helyzet infója (Aktív fül, harci helyzet sorai) írja le a játékosnak.
-- Kiértékelés: `fegyver-calc.ts` `járulékHatásSorra` (per-fegyver, kézenként), a hatás-precedencia
+- Kiértékelés: `fegyver-effekt.ts` `fegyverJárulékHatások` (per-fegyver, kézenként; alkalmazza: `fegyver-calc.ts`), a hatás-precedencia
   az `extrak-effekt.ts` `alkalmazEffektek`-je (§42.3).
 
 ---
@@ -1703,7 +1703,7 @@ helyett `TiltvaInfoPopup` (Felülbírál gombbal; a Harcképtelen tiltás előbb
 Forrás: Leszorítva - tehetetlen harci helyzet (a Minden támadás elvesztése `max_limit 0` forrása is).
 Minden támadás elvesztése (md/081): `max_limit 0 támadások_száma` (a Többszörös támadás elvesztése `max_limit 1` párja).
 
-API: `calcStátuszPróbaEH(…, képzettség, csoport, érzék?, tulajdonság?)` (KepzettsegProbaPopup: `selTul`),
+API: `calcStátuszPróbaEH(…, képzettség, csoport, érzék?, tulajdonság?)` (`képzettségPróbaÁllapot`: a választott Tulajdonság),
 `calcStátuszTulajdonságPróbaEH(…, tulajdonság, érzék?)` (TulajdonsagProbaPopup: Előny/Hátrány alapszint = felszerelés +
 státusz, forráslista, automatikus kudarc, érzék-chip sor Érzékenység-próbánál), `próbaÉrzékek(…, képzettség | null, csoport,
 tulajdonság?)`.
@@ -1906,7 +1906,7 @@ konstansok.több_támadás_TÉ_levonás: -3
 ```
 
 Alkalmazás: `fegyver_támadások > 1` → TÉ + több_támadás_TÉ_levonás (megjelenítési rétegben: HarcFegyverTable
-→ computeTÉ, HarcScreen, harc-reszletek-calc; NEM a fegyver_TÉ reactive szabályban).
+→ computeTÉ, `harcFejlécÉrtékek`, `harcRészletek`; NEM a fegyver_TÉ reactive szabályban).
 Az "1 támadás" taktika `TÉ: +3` módosítója generikusan kioltja (taktikaMods-on keresztül).
 
 ---
@@ -1940,7 +1940,7 @@ Boolean↔number normalizálás: `true` = 1, `false` = 0 (reactive engine number
 - Kétkezesség fok 1 (harckeret): `fegyverfogás:kétkezes == true`
 - Belharcos fok 1-2 (KÉ/TÉ/VÉ): `harci_helyzet:belharci_helyzet == true` ÉS `tiltás:belharc_harcmodor == false`
   ÉS `tiltás:belharc_fegyver == false`. A TÉ/VÉ/SP/harckeret fortély-módosítók SORONKÉNT értékelődnek ki
-  (`calcHarcComputed` → `calcFegyverResults(…, fortélyModsSorra)`): a `fegyver_kategória:` és `tiltás:` kulcsok a sor
+  (`calcHarcComputed` → `calcFegyverResults({ …, fortélyMods: fDef => … })`): a `fegyver_kategória:` és `tiltás:` kulcsok a sor
   fegyverére vonatkoznak (Belharcos: csak a nem tiltott sor; Pajzshasználat `fegyver_kategória:pajzs`: csak a pajzs sora).
   A KÉ és a kétkezes eredmény a kézben lévő fegyver(ek) kulcsaival (kétkezesnél bármelyik kéz tiltása elég, §42.4)
 
@@ -1985,7 +1985,7 @@ Az `aktívFeltételek` Set tartalma (`engine/feltetelek.ts → buildAktívFelté
 - `fegyverfogás:{session.fegyverfogás}`
 - per aktív taktika: `taktika_def.feltétel_kulcs` (pl. `"taktika:támadó"`)
 - per aktív helyzet: `helyzet_def.feltétel_kulcs` (pl. `"harci_helyzet:lovas_harc"`)
-- `fegyver_kategória:{aktívFegyverKat}` (calcHarcComputed-ban hozzáadva)
+- `fegyver_kategória:<kategória>`: a kézben lévő fegyveré (`calcHarcComputed` → `harciFeltételek`)
 
 ## §25 Fortély követelmények
 
@@ -2027,8 +2027,7 @@ Ellenőrzés logika:
 **Mesterfegyver követelmény - fegyver-specifikus harcmodor szűkítés:**
 
 A Mesterfegyver fortély yaml-ban a követelmény OR listában az összes közelharci harcmodor szerepel.
-A fegyverenkénti ellenőrzés (`engine/harc/harcertekek-helpers.ts → mfKövetelményHiba`, `engine/tavharc/mesterfegyver-calc.ts →
-mfKövetelményHiba/Text`) azonban **nem az egész OR listát** vizsgálja, hanem **kizárólag az adott fegyverhez
+A fegyverenkénti ellenőrzés (`engine/mf-utils.ts → mfKövetelményHiány`; hívja: `engine/harc/harcertekek-helpers.ts`, `engine/tavharc/mesterfegyver-calc.ts`) azonban **nem az egész OR listát** vizsgálja, hanem **kizárólag az adott fegyverhez
 tartozó harcmodort** (a Fortélyok fül FortelyRow-ja csak a hiány-címkében nevezi meg a fegyver harcmodorát):
 - Közelharci fegyver: `fegyver.kategória` → `konstansok.fegyver_kategória_harcmodor[kategória]` lookup
 - Távfegyver: `távfegyver.harcmodor` mező közvetlenül (pl. Íjászat, Hajítás, Lövészet)
@@ -2229,7 +2228,7 @@ if session.fegyverfogás == kétkezes:
   fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó)
   támadások = 1 + FLOOR(harckeret / nagyobb_fegyver.sebesség)
 
-impl: engine/ketkezes.ts → calcKétkezesHarc (hívó: engine/harc/fegyver-calc.ts → calcKetkezes, + fegyver_override).
+impl: engine/ketkezes.ts → calcKétkezesHarc (hívó: engine/harc/harc-computed.ts → calcHarcComputed, + fegyver_override).
 ```
 
 ## §27 Fegyverfogás
@@ -2291,7 +2290,7 @@ Fegyver + hárítófegyver (IMPLEMENTÁLVA):
   TÉ büntetés: nincs (a hárítófegyver nem TÉ büntetést ad, mint a pajzs)
   Támadások: nem növeli (hárítófegyverrel nem támadsz)
   Kétkezes harc: hárítófegyverrel nem végezhető (szűrve picker-ben és dropdown-ban)
-  impl: `pancel-calc.ts → calcFogas()` - hárítóVÉ + hárítóMF_VÉ kalkuláció integrálva.
+  impl: `pancel-calc.ts → calcFogás()` - hárítóVÉ + hárítóMF_VÉ kalkuláció integrálva.
 
 Kétkezes harc:
   Lásd §26 (teljes implementáció).
@@ -3082,7 +3081,7 @@ UI: név (flex:1) + szint (kep-szint class, limit jelzés) + −/+ gombok + ✕ 
   Szint > tsz: piros (kep-over)
   Dropdown: "+ Harci képzettség..." (nem felvettek)
 
-Átkerült a Tul/Képz fülről: "harci" csoport kiszűrve a CSOPORT_SORREND-ből.
+Átkerült a Tul/Képz fülről: "harci" csoport ott nem jelenik meg.
 ```
 
 ---
@@ -3095,7 +3094,7 @@ Forrás: md/010_05_04_tulajdonsagproba.md, md/030_06_01_kepzettsegproba.md
 kocka, célszám-lista (`nehézségek`, `nehézségek_extra`), `kiemelt_különbség`, `másodlagos_levonás`; közös:
 `előny_hátrány_max`, `összetett_max_másodlagos`, `vállalás {max, kocka}`, `helyettesítés {min_szint, osztó, max}`.
 A két popup közös logikája: `engine/proba/proba-common.ts` (pure; E/H forrás-sorok: `státuszEHForrások`, `felszerelésEHForrás`),
-`useProbaDobas.ts` (dobás-állapot + `useVálasztottÉrzék`, `useKapcsolóHalmaz`), `ProbaReszek.tsx` (UI-részek: Összetett chip / picker,
+`components/proba/useProbaDobas.ts` (dobás-állapot), `useProbaValasztas.ts` (érzék + szituációs sorok), `ProbaReszek.tsx` (UI-részek: Összetett chip / picker,
 érzék-sor, összegző, dobás-sor, eredmény). Az E/H skála a kocka-rétegben (`engine/dice.ts EH_SZINT_MAX`) szinkron másolat,
 az egyezést teszt őrzi.
 
@@ -4039,14 +4038,14 @@ A webapp **minden numerikus kalkulációja** deklaratív szabályokból áll (`r
 Nincs hardcoded TS kalkuláció - a TypeScript kód csak context-et épít és `evaluate()`-ot hív.
 
 Kivétel (maradék TS inline logika):
-- Fájdalomtűrés enyhítés: küszöb-tábla lookup (`pancel-calc.ts → calcFtEnyhites`)
+- Fájdalomtűrés enyhítés: küszöb-tábla lookup (`pancel-calc.ts → calcFtEnyhítés`)
 - Kétkezes harc összesítő: multi-fegyver kompozíció (`engine/ketkezes.ts`)
 - Fortély módosítók iteráció: feltételes aktiválás (`engine/fortely-mods.ts`)
 - Taktika módosítók: fokozatos extrapoláció (`engine/harc/taktika-calc.ts`)
 
 Egyetlen szabály reactive kontextus nélkül: `engine/reactive.ts → evalRule(rules, id, inputok)` - a szabály `inputs` listájának
 minden eleme kötelező (a formula-motor a hiányzó változót csendben 0-nak olvasná). Ezt használja a manőver-pont
-(`manover-dobas-calc.ts → calcManőverPont`) és a páncél-lefedettség (`felszereles.ts`) a korábbi TS-képletmásolatok helyett.
+(`engine/harc/manover/ellenproba.ts → calcManőverPont`) és a páncél-lefedettség (`felszereles.ts`) a korábbi TS-képletmásolatok helyett.
 
 ### 41.2 Rule struktúra
 
@@ -4087,7 +4086,7 @@ Max iteráció limit: `rules.length * 2` (végtelen ciklus védelem).
 | Típus | Tartalom | Építés |
 |-------|----------|--------|
 | **Context** (`Map<string, number>`) | Skaláris értékek: tulajdonságok, tsz, konstansok, HM, CM, páncél inputok, fegyver inputok | `buildContext()` |
-| **ArrayContext** (`Map<string, Record<string, number|string>[]>`) | Tömbök: képzettségek, fortélyok, kp_tábla, harci_fortélyok, lookup táblák | `buildArrayContext()` + manuális `lookupArrays.set()` |
+| **ArrayContext** (`Map<string, Record<string, number|string>[]>`) | Tömbök: képzettségek, fortélyok, kp_tábla, harci_fortélyok, lookup táblák | a hívó állítja össze `Map`-ként (KP: `kp-calc.ts`; páncél: `buildPancelLookups`) |
 | **StringContext** (`Map<string, string>`) | String-keyed lookup kulcsok: páncél_alap, páncél_fémalapanyag, páncél_kidolgozottság, páncél_méret_illeszkedés, aktív_fegyver_harcmodor | Manuális `.set()` |
 
 ### 41.5 buildContext - skaláris context
@@ -4101,7 +4100,7 @@ Automatikusan bejárja:
 - `tsz` → egyetlen érték
 - `extras` → tetszőleges kulcs-érték párok (HM_TÉ, HM_VÉ, CM, páncél mezők, fegyver mezők, stb.)
 
-### 41.6 buildArrayContext - tömb context
+### 41.6 Tömb context
 
 | Tömb neve | Tartalom | Felhasználás |
 |-----------|----------|-------------|
@@ -4149,8 +4148,8 @@ Végső kiértékelés: `new Function(...)` - biztonságos (nincs user input a f
 
 | Hívó | Mit épít | Mire használja |
 |------|----------|---------------|
-| `engine/keret/kp-calc.ts` (calcKpDetails, KpBar + `keret/szabalyhuseg.ts`) | Teljes buildContext + buildArrayContext (összes tömb) | KP, primer keret, tulajdonság pont keret, max_HM, max_CM, ÉP |
-| `engine/harc/harc-computed.ts` | buildContext + páncél lookupArrays + stringCtx | Páncél SFÉ/MGT, merevvért, lefedettség, KÉ, manőver alap/pont |
+| `engine/keret/kp-calc.ts` (calcKpDetails, KpBar + `keret/szabalyhuseg.ts`) | Teljes buildContext + a KP-tömbök | KP, primer keret, tulajdonság pont keret, max_HM, max_CM, ÉP |
+| `engine/harc/harc-computed.ts` | buildContext + `buildPancelLookups` + stringCtx | Páncél SFÉ/MGT, merevvért, lefedettség, KÉ, manőver alap/pont |
 
 note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: alap / fémalapanyag / kidolgozottság / méret_illeszkedés)
       egy helyen épülnek: `engine/harc/shared.ts` `páncélSzámInputok` / `páncélStringKontextus` (harc-computed, fegyver-calc, calcPancelValues).
@@ -4375,7 +4374,7 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
   függ (`szűrő_harcmodorok`); a közös gyűjtőnek nincs távfegyver-kontextusa és a taktika-ága a CÉ-célt nem ismeri
   (bevezetve a CÉ-dobás hatás-listájába is bekerülne → dupla számolás). Ha harmadik ilyen forrás jön: a gyűjtő kapjon
   fegyver-kontextust.
-- `engine/effekt.ts` `collectTaktikaLetiltások`: a fortély `letilt` módosító `feltétel`-e itt AZONOSÍTÓ (melyik taktika
+- `engine/effekt.ts` `taktikaLetiltások`: a fortély `letilt` módosító `feltétel`-e itt AZONOSÍTÓ (melyik taktika
   hozzájárulását ejti), nem kiértékelendő feltétel - ezért nem a gyűjtőből jön.
 
 **Tudatos szűkítések (`ponytail:` megjegyzéssel a kódban; ma egyik sem tüzel, új adatnál csendben hibázna):**
@@ -4465,7 +4464,7 @@ kézbenLévőExtrák(sebző, támadóAblak):
 
 ```
 célPajzs = nincs, ha a cél nem használ pajzsot, VAGY a támadó helyzete letiltja a cél pajzs- / fegyveres VÉ-jét (Hátulról támadás, Orvtámadás)
-célPajzs = kis, ha belharcban vannak (konstansok.belharc_pajzs_max_méret)
+célPajzs = legfeljebb az aktív helyzetek `pajzs_max_méret`-e (Belharci helyzet: kis)
 támadás TÉ (Támadó dobás, Végrehajtás, Megakasztás) += Σ a célPajzs méretére szóló TÉ hatás
 forrás: webapp = "Ellenfél pajzsa" sáv a Támadó dobás és a Manőver ablakban (alap: nincs); sim = a cél használt pajzsa
 ha a fegyvernek nincs `cél_pajzs` hatása: célPajzs ismeretlen (pl. a Pajzsrongáló km marad)
@@ -4475,7 +4474,7 @@ A Támadó dobás TÉ bónusza és a Sebzés SP-hatása csak a sebző fegyver ex
 Az extra `táp` mezője (balansz-súly, SUM) csak tervezői adat, a futásidejű kiértékelés nem használja.
 
 Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a lista:
-`engine/harc/manover-dobas-calc.ts → kézbenLévőTárgyak / kézbenLévőExtrák`; a numerikus alkalmazás:
+`engine/harc/manover/targyak.ts → kézbenLévőExtrák`; a numerikus alkalmazás:
 `engine/extrak-effekt.ts`, `engine/effekt.ts`.
 
 ---
@@ -4520,7 +4519,7 @@ fegyver_ár = ár_alap × alapanyag_ár_szorzó[anyag] × ár_szorzó_idea[idea]
 
 A webapp egy-karakteres lap: a találat eldöntése, a VÉ csökkentés és a seb felvitele az ellenfél lapjára ott kézi.
 A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapot.ts` függvényeiben él; ma a headless sim
-(`sim/harc.ts`, `sim_spec.md`) használja. Konstansok: `konstansok.yaml → harc_feloldás`.
+(`sim/harc/`, `sim_spec.md`) használja. Konstansok: `konstansok.yaml → harc_feloldás`.
 
 ### 44.1 VÉ könyvelés (`véVáltozás`, `véRegeneráció`)
 
@@ -4641,7 +4640,7 @@ output: fv (T szemszögéből); V-é az ellentéte (előny ↔ hátrány, azonos
 
 Shortcut: pozíció-modell nincs, ezért a „két oldalról” = „2+ támadó”. A webappban (egy-karakteres lap) a Fegyverviszony
 kézi helyzet; a Beszorítva-átmenetet a `useFegyverviszonyAuto` hook állítja (csak az átmenetkor, a kézi választást nem írja
-felül). Implementáció: `engine/harc/talalat.ts → fegyverviszony / beszorítvaFegyverviszony`, `sim/harc.ts →
+felül). Implementáció: `engine/harc/talalat.ts → fegyverviszony / beszorítvaFegyverviszony`, `sim/harc/fegyverviszony.ts →
 párFegyverviszony / közrefogott`.
 
 ---
@@ -4728,7 +4727,7 @@ Stabilizálás: haldokló → stabilizált (a gyógyító próbát a KM / teszte
 Nem gépesített: Harci láz (2. fokozattól nincs S4 próba), vérzés ütemezése, a haldoklás-próba 2 percenkénti ütemezése,
 stabilizálás (Kirurgia képzettségpróba, Nehézség 9, md/061_03).
 Implementáció: `engine/harc/ep-logic.ts`, `engine/harc/talalat.ts → sebTípus`; a sebesülés-esemény (halál, S4 próba):
-`sim/harc.ts → sebAlkalmaz`, `haldoklásPróba`, `stabilizál`. Webapp: ÉP tábla (kézi seb / gyógyítás, Elpusztíthatatlan kapcsoló).
+`sim/harc/seb.ts → sebAlkalmaz`, `haldoklásPróba`, `stabilizál`. Webapp: ÉP tábla (kézi seb / gyógyítás, Elpusztíthatatlan kapcsoló).
 
 ---
 
@@ -4782,7 +4781,7 @@ A fegyvermód (§8 `módok[]`) a dobásnál választható: a választott mód T�
 (választott mód nyers értéke - elsődleges mód nyers értéke), így a korrekciók megmaradnak.
 
 Implementáció: `engine/harc/harc-fejlec-calc.ts → harcFejlécÉrtékek`, `harc/aktiv-fegyver-ctx.ts`, `harc/shared.ts →
-computeTÉ / computeVÉ`, `harc/pancel-calc.ts → calcFtEnyhites`, `harc/tamadas-allapot.ts → támadóMód`.
+computeTÉ / computeVÉ`, `harc/pancel-calc.ts → calcFtEnyhítés`, `harc/tamadas-allapot.ts → támadóMód`.
 
 ---
 
@@ -4898,15 +4897,15 @@ végeredmény:
   van még dobatlan fázis                            → folyamatban
   egyébként                                         → sikeres
 sikeres:
-  gépi_hatás: helyzet_be / helyzet_ki a `kire` (alkalmazó / cél) helyzetlistáján; `sebzés`: a §44.2 8. pont szerint
+  gépi_hatás: helyzet_be / helyzet_ki a `kire` (alkalmazó / cél) helyzetlistáján; `közelharcból_ki` (Kibontakozás): újra lehet nekifutása (Roham); `sebzés`: a §44.2 8. pont szerint
   a `hatás` többi része szöveg (KM)
 lezárás után (bármely kimenetel): MP elköltése (47.3), a `lekerül: manőver` helyzetek lekerülnek (pl. Orvtámadás)
 ```
 
 Nem gépesített: a `hatás` szövegének nem gépi része, az `egyéb` követelmények, a webappban a cél oldala (VÉ, helyzetek,
 páncél) - ott kézi.
-Implementáció: `engine/harc/manover-dobas-calc.ts` (a popup és a sim közös szabálylogikája), `engine/harc/dobasok.ts →
-manőverDobás`; a fázisok összekötése és az M / V csapás: `sim/manover.ts`, `sim/harc.ts → csapás`; webapp: `ManoverDobasPopup`.
+Implementáció: `engine/harc/manover/` (a popup és a sim közös szabálylogikája), `engine/harc/dobasok.ts →
+manőverDobás`; a fázisok összekötése és az M / V csapás: `sim/manover.ts`, `sim/harc/csapas.ts → csapás`; webapp: `ManoverDobasPopup`.
 
 ---
 

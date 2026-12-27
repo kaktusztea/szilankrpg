@@ -299,9 +299,9 @@ A Harc fül „⚔️ Manőver" gombjáról indul: előbb mód (Aktív = én haj
 - **Gépi hatás gomb (sikeres manőver)**: ha a manőver `gépi_hatás`-a a saját oldalon (aktív: `kire: alkalmazó`, passzív: `kire: cél`) harci helyzetet tesz fel / vesz le, a végeredmény-sáv alján gomb: „Harci helyzet: + Belharci helyzet" → egy kattintással a session `aktív_helyzetek`-be írja (`gépiHelyzetVáltozás`), utána „Harci helyzet beállítva" (letiltva). A többi gépi hatás (seb, támadás-vesztés, halál) csak a sim-ben automatikus; az appban a `hatás` szöveg írja le.
 - **Ellenem (passzív, ritka eset)**: kis „Ellenem" kapszula a fejléc alatt (csak amíg az első fázis-eredmény / dobás előtt állítható, vagy ha be van állítva) → al-popup: Alap / Meglepetés / Orvtámadás. Meglepetés → nincs Megakasztás, Orvtámadás → csak Ellenpróba, mindkettőnél nincs ellen-MP (md/066_03).
 - **Header**: `Manőver név (fázisbetűk)` - pl. „Lánccsapda (V E)". A fázisokat a `parseFázisok` tiszta betűiből (M/V/E) képezi, szóközzel. Jobb oldalt Aktív/Passzív címke.
-- **Fejléc-chip (fázis-tudatos VÉ/TÉ)**: a cím melletti chip pótolja a popup által eltakart HarcHeader VÉ/TÉ-dobozt. Passzív módban mindig `VÉ: x`. Aktív módban a jelenleg aktív fázistól függ: Megakasztás (M) fázisban `VÉ` (az ellenfél támad a VÉ-d ellen), V/E fázisban `TÉ: <nyers> (+<Végrehajtás-bónusz>)` bontva (a `(+N)` halvány/kisebb, hogy a Végrehajtás-fázis `aktívTÉ + N` chip-értéke ne tűnjön ellentmondásosnak; `N = 0`-nál nincs `(+0)`). Nincs aktív fázis (vég / követelmény-lépés) esetén a manőver Megakasztás-tartalma dönt. Logika: `fejlécChip` (`manover-dobas-calc.ts`).
+- **Fejléc-chip (fázis-tudatos VÉ/TÉ)**: a cím melletti chip pótolja a popup által eltakart HarcHeader VÉ/TÉ-dobozt. Passzív módban mindig `VÉ: x`. Aktív módban a jelenleg aktív fázistól függ: Megakasztás (M) fázisban `VÉ` (az ellenfél támad a VÉ-d ellen), V/E fázisban `TÉ: <nyers> (+<Végrehajtás-bónusz>)` bontva (a `(+N)` halvány/kisebb, hogy a Végrehajtás-fázis `aktívTÉ + N` chip-értéke ne tűnjön ellentmondásosnak; `N = 0`-nál nincs `(+0)`). Nincs aktív fázis (vég / követelmény-lépés) esetén a manőver Megakasztás-tartalma dönt. Logika: `fejlécChip` (`engine/harc/manover/fazis.ts`).
 - **0. lépés - Követelmények** (csak ha a manővernek van `követelmények`-e, és aktív módban): a M/V/E fázisok ELŐTT. Minden követelmény egymás alatt listázva (🟨 Normál / 🟥 Erős jelzéssel); a gépi (képzettség/fortély) követelményeknél auto-eredmény (✓ zöld / ✗ piros), az informatív (`egyéb`) követelménynél fehér `?`. Gombok: **Teljesül mind** (zöld, tiltva ha gépi Normál hiány) · **Normál hiány** (sárga `#e0b84a` → Ellenpróba `k10 (Hátrány-2)`; a saját státusz E/H-jával összegezve, a források listája az Ellenpróba párbaj-sor alatt) · **Erős hiány** (piros → auto-kudarc). Egy „hiány" gomb CSAK akkor jelenik meg, ha az adott erősségnek van hiányozható eleme (informatív VAGY gépi-és-nem-teljesül); ha egy erősség minden eleme gépi és mind ✓, a gombja elrejtve. Ha gépi Erős követelmény hiányzik: nincs döntés, „a manőver nem kísérelhető meg" üzenet + auto-kudarc.
-- **Fázisok lépegetése**: M/V/E fázisok egymás után; az aktív fázis diszkrét hideg-kék bal-keret + label. Fázisonként két gomb, középre igazítva. A szín az ALKALMAZÓ szempontját tükrözi: aktívban a manőver-siker felé vezető gomb zöld (nekem jó), a kudarc felé piros; PASSZÍVban fordul (ÉN védekezem → manőver-siker = piros). A végeredmény-sáv színe ugyanígy mód-függő. A FELIRATOK a KONKRÉT dobást írják le, a fázis CSELEKVŐJE (`fázis_cselekvő`, default M→ellenfél, V/E→én) + a mód alapján (`getFázisFelirat`): ha a megakasztó az ellenfél → „Elhibázta/Eltalált"; ha a cselekvő ÉN (támadás/megakasztás, pl. Távoltartás M) → „Talált/Nem talált"; Ellenpróbánál „Elértem/Nem értem el" (a nem-dobó félnél az „Elérte/…" alak). A belső siker-számítás cselekvő-alapú (`fázisSikeres`): én-cselekvőnél a találat, ellenfél-megakasztónál a hibázás a manőver-siker; a `handleSiker` ehhez igazítja a tárolt igen/nem-et.
+- **Fázisok lépegetése**: M/V/E fázisok egymás után; az aktív fázis diszkrét hideg-kék bal-keret + label. Fázisonként két gomb, középre igazítva. A szín az ALKALMAZÓ szempontját tükrözi: aktívban a manőver-siker felé vezető gomb zöld (nekem jó), a kudarc felé piros; PASSZÍVban fordul (ÉN védekezem → manőver-siker = piros). A végeredmény-sáv színe ugyanígy mód-függő. A FELIRATOK a KONKRÉT dobást írják le, a fázis CSELEKVŐJE (`fázis_cselekvő`, default M→ellenfél, V/E→én) + a mód alapján (`getFázisFelirat`): ha a megakasztó az ellenfél → „Elhibázta/Eltalált"; ha a cselekvő ÉN (támadás/megakasztás, pl. Távoltartás M) → „Talált/Nem talált"; Ellenpróbánál „Elértem/Nem értem el" (a nem-dobó félnél az „Elérte/…" alak). A belső siker-számítás cselekvő-alapú (`fázisSikeres`): én-cselekvőnél a találat, ellenfél-megakasztónál a hibázás a manőver-siker; a `useManoverFolyamat` ehhez igazítja a tárolt igen/nem-et.
   - **`ellenpróba_bünteti` manőverek** (Átsiklás, Kibontakozás): az Ellenpróba NEM buktató - mindkét kimenet sikeres manőver (leléptél), a rontás csak büntetés. Gombok: aktív „Sikeres" (zöld) / „Rontott (megcsapkodnak)" (piros); passzív (én védekezem, az ellenfél siklik) „Átjutott" (piros) / „Megcsapkodod (1x)" (zöld). A rontott-de-sikeres kimenet SÁRGA átmeneti végeredmény-sávot kap (`.manover-veg-buntetve`): „⚠ Átjutott, de megcsaptad (1x)" / „⚠ Sikeres, de megcsaptak (1x)".
   - Ha a manővernek van `fázis_info[fázis]` szövege (pl. speciális `M*` - az alkalmazó adja a Megakasztást), az aktív fázis tetején hideg-kék `ⓘ` magyarázó sor jelenik meg. `M`/`V` fázisnál a magyarázat HELYETTESÍTI a fix érték-kijelzést; `E` fázisnál KIEGÉSZÍTŐ (a dobás-UI mindig megmarad).
 - **Ellenfél pajzsa** sáv (`useCélPajzs`, ugyanaz, mint a Támadó dobásnál): aktív Végrehajtásnál a dobás előtt, passzív Megakasztásnál a TÉ alatt; a bónusz a TÉ-be (chip, bontás, dobás) beleszámít.
@@ -348,7 +348,8 @@ A box-ok fölötti „Fortélyok és Alapesetek” címsor (`.aktiv-fortely-head
 | `TaktikaFokPicker.tsx` | Fokozatos taktika fok-választó |
 | `KeDobasPopup.tsx` (harc/) | Kezdeményezés (KÉ) dobás popup (E/H léptető, Harci helyzet / Bónusz kapszula, csukott bontás) |
 | `ManoverDobasPopup.tsx` | Manőver dobás popup (követelmény 0. lépés, fázisok, Siker/Kudarc, MP+TÉ) |
-| `manover-dobas-calc.ts` | Manőver dobás pure logika (követelmény, fázisok, TÉ-bontás, eredmény-hatás) |
+| `useManoverFolyamat.ts` | A Manőver popup állapota és lépései (választások → fázis-eredmények → végeredmény) |
+| `engine/harc/manover/` | Manőver szabálylogika (követelmény, fázisok, helyzetfüggő módosítók, eredmény-hatás) - a sim is ezt hívja |
 | `aktiv-calc.ts` | Aktív fül kalkuláció (státusz/taktika hatások, fortély emlékeztetők, helyzet/taktika kötések, manőver bónuszok, alapesetek) |
 | `taktika-megkotes.ts` (engine/taktika/) | Taktika megkötés-kiértékelés (`taktikaTiltásOka`; `isTaktikaAllowed` = nincs tiltás oka) |
 | `taktika-helpers.ts` | Taktika módosító-formázás + fok-interpoláció |
@@ -366,16 +367,16 @@ mert a Harc fül is használja. A korábbi `AktivFegyverSection`/`AktivFegyverfo
 | Komponens | Felelősség |
 |-----------|------------|
 | `HarcScreen.tsx` | Fő harc screen (fegyver blokk + header boxok + fegyvertábla + ÉP tábla) |
-| `harc-computed.ts` | Hook: context build + reactive evaluate + feltétel dispatch |
-| `fegyver-calc.ts` | buildFegyverRows, calcFegyverResults, applyFegyverOverrides, calcKetkezes |
+| `harc-computed.ts` | `calcHarcComputed`: context build + reactive evaluate + feltétel dispatch |
+| `fegyver-calc.ts` | buildFegyverRows, calcFegyverResults |
 | `taktika-calc.ts` | calcTaktikaMods (fokozatos extrapoláció) |
-| `pancel-calc.ts` | buildPancelLookups, calcFogas, calcFtEnyhites |
+| `pancel-calc.ts` | buildPancelLookups, calcFogás, calcFtEnyhítés |
 | `HarcHeader.tsx` | KÉ, SFÉ, VÉ csökk, MP felső box sor |
 | `HarcFegyverTable.tsx` | Fegyver harcértékek tábla |
 | `EpTable.tsx` | ÉP sebesülés táblázat (S1-S4) |
 | `HarcPopups.tsx` | Harc fül popup-ok (Tám info, VÉ history) |
 | `HarcReszletek.tsx` | Részletes értékek box (aktív fegyver harcérték bontás) |
-| `harc-reszletek-calc.ts` | Részletes értékek kalkuláció (aktív fegyver meghatározás, bontás adatok) |
+| `harc-reszletek.ts` (engine/harc/) | `harcRészletek`: a bontás sorai a fejléc eredményéből |
 | `HarcFegyverSection.tsx` | Fegyver/fogás szekció (Ügyesebb + Gyengébb kéz + Fogás + páncél/pajzs toggle) - Aktív ÉS Harc fül közös |
 | `HarcFegyverfogas.tsx` | Fegyverfogás picker (egyfegyveres/kétkezes/fegyver_pajzs/fegyver_hárító) |
 | `UgyesebbKezSelect.tsx` / `GyengebbKezSelect.tsx` / `FegyverSelectField.tsx` | Fegyverválasztók: field-gomb → `ListaPicker` overlay (közös `FegyverSelectField`; egyetlen opciónál, pl. pajzs / egy hárító, csak kiírt érték) |
@@ -544,7 +545,8 @@ Fejléc: `<h2>🗡️ Harc</h2>`
   - Mellé koppintás (overlay háttér) = cancel mindkét popup-nál
 - **Manőver Pont**: Manőver Alap + aktuális/max MP + gombok (+1, -1). Default: max.
 - **Részletes értékek** (ÉP tábla alatt, `.debug-box` stílus: dashed border, 12px, szürke):
-  - Aktív fegyver (kétkezes összesítő / fogás sor / egyfegyveres ügyesebb kéz) harcérték bontása
+  - Aktív fegyver (kétkezes összesítő / fogás sor / egyfegyveres ügyesebb kéz) harcérték bontása; a sorok összege = a fejlécben kiírt érték (a bontás a fejléc eredményéből készül: `harcRészletek`)
+  - Formátum: a saját értékek mindig, a módosítók csak ha nem 0-k, előjellel; Erőlimit csak akkor, ha vág
   - Név: fegyver név + [kategória]
   - Támadás/kör: harcmodor szint (név), gyorsaság, sebesség, fortély harckeret, végső harckeret
   - TÉ: alap, erő, ügyesség, gyorsaság, HM, harcmodor, fegyver, MF, fortély, taktika, fogás, több tám, sérülés
@@ -576,7 +578,7 @@ Fejléc: `<h2>🏹 Távharc</h2>`
 - "Alkalmi tárgy" kártya mindig (nem törölhető, CÉ:0, Osztó:1, az Alkalmatlan tárgyak hajítása 2. fokánál Osztó:2); fortély nélkül badge: "Fortély nélkül: Hátrány-1"
 - A hajítás-helyzetet nem kell kézzel bekapcsolni: a Célzó dobásnál magától hat (`távharcSession`)
 
-**CM szerkesztő** (alul, "Részletes értékek" box mellett): −/+ gombok, max limit
+**CM szerkesztő** (alul, "Részletes értékek" box mellett): −/+ gombok, a határon letiltva
 
 **Részletes értékek** (alul, `.debug-box` stílus): CÉ összetevők bontása
 - "Helyzet/Fortély CÉ" sor: aktív harci helyzetek CÉ flat bónusza + aktív taktikák CÉ módosítója (szűrő_harcmodorok figyelembe vételével) + feltételes fortély CÉ bónuszok. Per-fegyver számolva (fegyver harcmodor szűrés).
@@ -943,7 +945,7 @@ HM vásárlás, fegyver és páncél konfiguráció. Szerkesztő módban teljes 
 - Mesterfegyver szinkron: MF fok módosítás → `syncMfFortelyok` frissíti a fortélyok tömböt
 
 - **Idea választó** (`IdeaSkala`, `common/PickerComponents.tsx`; fegyver / páncél / távfegyver közös): egysoros skála min..0..max (negatív oldal halványpiros, pozitív halványzöld, 0 kiemelt), alatta előnézet (címke + érték + változás). Koppintás → azonnal beállít, a popup NYITVA marad (a többi fok kipróbálható, az előnézet frissül); a már kiválasztott értékre újra koppintva, mellé koppintással vagy Escape-pel → bezárul.
-- **Szerkesztés menü al-ablakai** (fegyver / páncél ceruza-menü): minden menüből nyitott al-ablak bezáráskor (választás után ÉS mellé koppintás / Escape / Mégse esetén is) visszatér a szerkesztés menübe (`usePopupState.nyitMenüből` + `close`). A közvetlenül (nem a menüből) nyitott popupok (pl. MF pöttyök, MGT, Rongálódás, Végtag) egyszerűen bezárulnak. Kapcsoló jellegű menüsor (Sisak) koppintásra vált, a menü nyitva marad (`ListaPicker` `marad`). Páncél eltávolításakor (Struktúra „- nincs -”) a menü nem tér vissza.
+- **Szerkesztés menü al-ablakai** (fegyver / páncél ceruza-menü): minden menüből nyitott al-ablak bezáráskor (választás után ÉS mellé koppintás / Escape / Mégse esetén is) visszatér a szerkesztés menübe (`usePopupState`: `nyit(popup, vissza)`). A közvetlenül (nem a menüből) nyitott popupok (pl. MF pöttyök, MGT, Rongálódás, Végtag) egyszerűen bezárulnak. Kapcsoló jellegű menüsor (Sisak) koppintásra vált, a menü nyitva marad (`ListaPicker` `marad`). Páncél eltávolításakor (Struktúra „- nincs -”) a menü nem tér vissza.
 
 ### Páncél
 Kompakt kártya (2026-11, a fegyverkártya mintájára; `.he-fegyver-card`):
@@ -1125,27 +1127,26 @@ Egyetlen görgethető nézetben, felülről lefelé. A szekciók összecsukható
 Alul fix, horizontálisan scrollozható szalag.
 
 ### Tab lista (sorrend - megjelenítés balról jobbra)
-| ID | Label | editOnly |
-|----|-------|----------|
-| hatterek | 🟡 | false |
-| fortelyok | 🟣 | false |
-| tulajdonsagok | 🔵 | false |
-| misztikus | ✨ | false |
-| harcertekek | 🛡️ | false |
-| tavharc | 🏹 | false |
-| harc | 🗡️ | false |
-| aktiv | ✳️ | false |
+| ID | Label |
+|----|-------|
+| hatterek | 🟡 |
+| fortelyok | 🟣 |
+| tulajdonsagok | 🔵 |
+| misztikus | ✨ |
+| harcertekek | 🛡️ |
+| tavharc | 🏹 |
+| harc | 🗡️ |
+| aktiv | ✳️ |
 
 Overlay screen-ek:
 | ID | Nyitás | Elérhetőség |
 |----|--------|-------------|
 | overlayScreen | ✏️ fejléc gomb | mindkét mód (Felszerelés, Verziók, Napló, Jegyzetek - lásd 6b) |
 
-- Jelenleg nincs `editOnly: true` tab - Játék módban minden fül elérhető
+- Minden fül mindkét módban elérhető
 - Default aktív tab induláskor: `tulajdonsagok` (index 5 az ALL_TABS-ban)
 - **Tükrözött sorrend**: reverse() renderelés → a tömb utolsó eleme jelenik meg balra
-- Screen slider is tükrözve: `translateX(-(TABS.length-1-activeTab)*100%)`, swipe irány invertált
-- Mód váltás korrekció: `prevGameMode` ref → ID alapú index újraszámítás
+- Screen slider is tükrözve: `translateX(-(ALL_TABS.length-1-activeTab)*100%)`, swipe irány invertált
 
 ### Stílus
 - Tab gombok: fix 42×42px, `display: flex; align-items: center; justify-content: center; flex-shrink: 0`
@@ -1162,7 +1163,7 @@ Overlay screen-ek:
 
 - CSS transition: `transform 0.15s ease-out`
 - Screen-ek horizontálisan egymás mellett (`display: flex`), **tükrözött sorrendben** renderelve
-- Aktív screen: `translateX(-${(TABS.length - 1 - activeTab) * 100}%)`
+- Aktív screen: `--active-offset` = `ALL_TABS.length - 1 - activeTab`, a `.screen-slider` `translateX`-e ebből számol (`layout.css`)
 - Csak szomszédos screen-ek renderelődnek: `Math.abs(i - activeTab) <= 1`
 - Swipe gesztus: `onTouchStart`/`onTouchEnd` a `<main>` elemen, **invertált irány** (jobbra swipe = nagyobb index)
 - **Swipe isolation**: `handleTouchStart` ellenőrzi `.closest('.kep-prompt-overlay')` → ha overlay nyitva, swipe letiltva
@@ -1205,7 +1206,7 @@ A `.kep-prompt-overlay` (`display: flex; align-items: center; justify-content: c
 
 ```
 YAML források (data/sources/konstansok.yaml, sources/kepzettsegek/, sources/fortelyok/, sources/fajok/)
-     ↓  generate_tables.py (automatikus: Vite buildStart + prebuild)
+     ↓  generate_tables.py (automatikus: Vite indulás + prebuild)
 tables/*.json (runtime adat)
      ↓  fetchJson (data-loader.ts)
 GameData (memória) + rules.json
@@ -1223,7 +1224,7 @@ Deklaratív számítási szabályok dependency graph-ban:
 - **Feltételes**: `if(feltétel, then, else)` - ternary kifejezés
 - **Topológiai sorrend**: automatikus dependency resolution (inputs mező alapján)
 - **Context**: `buildContext()` - skaláris értékek (tulajdonságok, tsz, konstansok, HM, CM, páncél inputok, stb.)
-- **ArrayContext**: `buildArrayContext()` - tömbök (képzettségek, fortélyok, kp_tábla, harci_fortélyok, csatolt_mgt táblák)
+- **ArrayContext**: tömbök (képzettségek, fortélyok, kp_tábla, harci_fortélyok: `keret/kp-calc.ts`; páncél táblák: `buildPancelLookups`)
 - **StringContext**: string-keyed lookup-okhoz (pl. páncél_kidolgozottság → csatolt_mgt tábla kulcs)
 
 A szabályok teljes listája: [engine_spec §41.9](engine_spec.md#419-teljes-szabálylista).
@@ -1244,24 +1245,24 @@ Minden adat `fetchJson`-nel:
 - `tables/faj_tulajdonsag_keretek.json` - faj→tulajdonság min/max keretek
 - `tables/primer_fortelyok.json` - primer fortélyok neve (harci + távharc + misztikus)
 - `tables/fortelyok.json` - fortély összefoglaló
-- `tables/tradiciok.json` - tradíciók (altípusokkal, Szakrális istenekkel)
-- `tables/nyelvek.json` - 37 nyelv (csoportosítva)
+- `tables/tradiciok.json` (forrás: `sources/tradiciok.yaml`) - tradíciók (altípusokkal, Szakrális istenekkel)
+- `tables/nyelvek.json` - nyelvek, sorrendben: `{ név, kategória }` (forrás: `sources/nyelvek.yaml`)
 - `tables/taktikak.json` - taktikák (módosítók, fokok, kombó szabályok)
 - `tables/harci_helyzetek.json` - harci helyzetek (id, infó, hatások, csoport)
 - `tables/manoverek.json` - manőverek (id, típus, nehézség, fázisok, hatás lista, végrehajtás_té_módosító, követelmények, helyzetfüggő_módosítók)
 - `tables/statuszok.json` - státuszok (fokok, hatások)
 - `tables/esemenyek.json` - események / célpontok
 - `tables/hatterek.json` - leíró + karma hátterek
-- `tables/tavharc_szorzok.json` - 5 szorzó kategória (célpont mozgás, lövész, méret, észlelhetőség, szél)
+- `tables/tavharc_szorzok.json` (forrás: `sources/tavharc_szorzok.yaml`) - 5 szorzó kategória (célpont mozgás, lövész, méret, észlelhetőség, szél)
 - `data/rules.json` - reactive engine szabályok
 - `data/karakter/empty_karakter.json` - üres karakter template (induláskor betöltődik, validálva)
 - `data/karakter/test_karakter2.json` - teszt karakter (🧪 gomb, runtime fetch + validáció)
 
 ### Karakter state struktúra (Hook architektúra)
 - **`useKarakterState`** hook: localStorage multi-slot kezelés, karakter load/save, undo stack
-  - Exportál: `data, error, karakter, setKarakter, testMode, setTestMode, isDirty, setIsDirty, undoStack, setUndoStack, pushUndo, undoTo, setTulajdonságok, setKépzettségek, setFortélyok, setSession`
+  - Exportál: `data, error, initialWarning, karakter, setKarakter, testMode, setTestMode, isDirty, setIsDirty, viewingMode, setViewingMode, undoStack, setUndoStack, pushUndo, undoTo, setFortélyok, setSession, saveErrors`
 - **`useKarakterActions`** hook: magasabb szintű műveletek (slot limit ellenőrzés, backup restore kezelés)
-  - Exportál: `importKarakter, shareSlotUrl, duplicateKarakter, handleGenerateSave, loadKarakter, deleteSlot`
+  - Exportál: `activateKarakter, importKarakter, shareSlotUrl, saveSlotToFile, duplicateSlot, mindMentése, loadKarakter, deleteSlot`
 - **`useUndoWrappedSetters`** hook: undo-aware setter wrapperek (pushUndo + setKarakter együtt)
   - Exportál: `setTulajdonságokUndo, setKépzettségekUndo, setFortélyokUndo`
 - **`useUrlImport`** hook: URL hash import (app mount-kor automatikus)
@@ -1269,9 +1270,8 @@ Minden adat `fetchJson`-nel:
 - **`useOverlays`** hook: overlay állapotkezelés (OverlayState objektum, setOverlay, Escape/Ctrl+S, toast auto-dismiss)
 - **`useAutoSave`** hook: localStorage auto-mentés logika
 - **`useGameDataLoader`** hook: GameData betöltés + karakter inicializálás
-- **`useGameModeTabSync`** hook: Game/Szerkesztő mód váltás tab korrekció
 - **`useTaktikaInvalidation`** hook: Taktika fok invalidáció fortély törléskor
-- **`useVersionHint`** hook: Verzió double-tap hint kezelés
+- **`useCheckpointNezet`** hook: régi verzió megnézése (csak olvasható), kilépés / visszaállítás / duplikálás
 - **`useHoldRepeat`** hook: Hold-to-repeat gomb viselkedés (gyorsulás)
 - `karakter: Karakter | null` - egyetlen unified state objektum (schema v4)
 - Top-level: `schema_version`, `uid`, `név`, `becenév`, `játékos`, `jk`, `mentés_dátum`, `tsz`, `kor`, `anyanyelv`, `vallás`, `leírás`, `előtörténet`, `tulajdonságok`, `HM_TÉ`, `HM_VÉ`, `CM`, `képzettségek`, `fortélyok`, `hátterek`, `fegyverek`, `távfegyverek`, `páncél`, `pajzs`, `felszerelés`, `jegyzetek`, `napló`, `checkpoints`, `kiterjesztés_negálva`, `session`
@@ -1440,7 +1440,7 @@ QR kód generálás a karakter URL-ből (engine_spec §40). Dependency: `uqr`.
 
 - SVG előnézet (inline renderelés, `renderSVG`)
 - **PNG mentés** gomb: 512px canvas-alapú generálás, karakter név footer sávban a QR alatt
-- **Canvas fingerprint védelem**: `detectCanvasPoison()` runtime check (Firefox `privacy.resistFingerprinting`) - ha aktív, warning jelenik meg
+- **Canvas fingerprint védelem**: `vászonMérgezett()` (`engine/qr-kep.ts`) runtime check (Firefox `privacy.resistFingerprinting`) - ha aktív, warning jelenik meg
 - Háttér-katt / Escape bezár
 
 ### Import (URL hash + fájl + vágólap + QR kép)
@@ -1474,6 +1474,6 @@ Kódban `// WORKAROUND: <id>` kommenttel jelölve. Mindegyik platform-quirk vagy
 | ID | Fájl | Leírás | Miért szükséges |
 |----|------|--------|-----------------|
 | `iOS-ghost-click` | `hooks/useOverlays.ts` | 400ms guard overlay backdrop dismiss-nél | iOS touchend→click event átmegy az alatta lévő elemre |
-| `double-rAF-paint` | `components/SlotList.tsx` (2 hely) | Double requestAnimationFrame a save/download előtt | Natív file dialog blokkolja a main thread-et, a spinner paint 2 frame-et igényel |
+| `double-rAF-paint` | `hooks/useNativDialogus.ts` | Double requestAnimationFrame a save/download előtt | Natív file dialog blokkolja a main thread-et, a spinner paint 2 frame-et igényel |
 | `tab-render-delay` | `components/harc/HarcScreen.tsx` | 200ms setTimeout scrollIntoView előtt tab váltásnál | Tab transition/animáció alatt a célelem még nem DOM-ban |
 | `initial-position-no-transition` | `components/TabBar.tsx` | rAF delay a CSS transition engedélyezésére | Indikátor ne animáljon origóból mount-kor, csak pozíció beállítás után |

@@ -374,7 +374,7 @@ használható.
 
 ⚠ `Hátulról támadás` helyzetben a **pajzs VÉ nem számít** (a hárító igen).
 
-⚠ `Belharci helyzet`-ben a pajzs mérete a `konstansok.belharc_pajzs_max_méret` (= "kis") maximumra
+⚠ `Belharci helyzet`-ben a pajzs mérete a helyzet `pajzs_max_méret` értékére (harci_helyzetek.yaml: "kis")
 degradálódik: minden pajzs legfeljebb Kis pajzsként véd (VÉ 3, fok 3 esetén 5). A nagy toronypajzs
 testközelben használhatatlan. Emellett (KM-oldali szabály) a Belharcba kerülés manőver Ellenpróbájának
 nehézségét a védekező pajzsmérete növeli: Kis +2, Közepes +4, Nagy +6.
@@ -1384,7 +1384,7 @@ javítani kell, kérj rá külön döntést.
 |---|---|---|
 | 2 | ~~`data/sources/taktikak.yaml` - Fárasztás~~ | ✅ **LEZÁRVA (2026-10-02 revalidálás).** A `3 VÉ` MÁR a data layerben van, strukturált `hatások`-ként: `{hatás: override, érték: 3, cél: vé_csökkentés}` + `{hatás: flat, érték: 1, cél: vé_csökkentés, feltétel: harci_helyzet:fegyverelőny}`. A webapp a `ve-csokkentes-calc.ts`-ben számolja. A `módosítók: {}` üres, de a `hatások:` lista hordozza az adatot. (A VÉ-csökkentés data-layer munka óta megoldott, a regiszter nem frissült.) |
 | 3 | ~~`engine_spec.md §21.1` tábla~~ | ✅ **LEZÁRVA (2026-10-02).** A Fárasztás sora korábban frissült (3); a Teljes Védekezés `VÉ:+6` → `VÉ:+8` most javítva (`taktikak.yaml` és `md/065_02`: `+8`). A §21.1 tábla szinkronban a data layerrel. |
-| 4 | ~~`engine_spec.md §13`~~ | ✅ **LEZÁRVA (2026-10-02).** A spec `pajzs_TÉ_büntetés` / `pajzs_TÉ_mérséklés` (nem létező) konstansokra hivatkozott; javítva a tényleges `pajzs_hatások[méret][fok]` 2D táblára (`pancel-calc.ts → calcFogas`, szabálykönyv: `pajzshasznalat.md` mátrix). Érintett és frissített: `§13` (fő formula), `§6` (VÉ note), `§27` (Fegyverfogás), `§22.10` (cél-konvenció). A `pajzs_TÉ_mérséklés` fogalom sehol nem létezik többé. |
+| 4 | ~~`engine_spec.md §13`~~ | ✅ **LEZÁRVA (2026-10-02).** A spec `pajzs_TÉ_büntetés` / `pajzs_TÉ_mérséklés` (nem létező) konstansokra hivatkozott; javítva a tényleges `pajzs_hatások[méret][fok]` 2D táblára (`pancel-calc.ts → calcFogás`, szabálykönyv: `pajzshasznalat.md` mátrix). Érintett és frissített: `§13` (fő formula), `§6` (VÉ note), `§27` (Fegyverfogás), `§22.10` (cél-konvenció). A `pajzs_TÉ_mérséklés` fogalom sehol nem létezik többé. |
 | 5 | ~~`golden.test.ts`~~ | ✅ **LEZÁRVA (2026-10-02 revalidálás).** A "Kard, lovag" teszt címe és az `expect` MOST egyezik (`VÉ=62` mindkettőben). A korábbi 61/60 eltérés a v2 migráció újraszámolt golden értékeivel megszűnt. |
 | 7 | ~~Szabálykönyv-szintű~~ | ✅ **LEZÁRVA (2026-10-02 revalidálás).** A `1 + k20P` jelentése minden rétegben definiált: `k20P` = k20 páros/páratlan része ∈ {0,1,2} (`md/006`); Teljes Védekezésnél az elszenvedett VÉ-csökkentés `1 + k20P` + Fárasztó bónusz + méretkülönbség (`md/065_02`); a motor-szabály a §13.9-ben explicit (fegyverhossz-viszonytól függetlenül); `dice.ts → k20P(r)` implementálja (10/20→2, páratlan→0, páros→1). A homály a 2026-09-26/27-es k20P szabálydöntéssel megszűnt; a regiszter nem frissült. |
 | 8 | ~~**Webapp hiba**~~ | ✅ **LEZÁRVA (2026-10-02 revalidálás).** A fegyver Idea MOST implementálva: `fegyver-calc.ts → buildFegyverRows` per-fegyver `ideaDelta(fp.idea, fDef.idea_default, fegyverIdeaTabla)`-t számol, a `calcFegyverResults` pedig `m.TÉ/VÉ/SP += ih`-t alkalmaz (Modell 2, idea_default-hoz képesti delta). A `fegyver_idea_tabla.json` él. (A v2 fegyvermigráció bekötötte; a regiszter nem frissült.) **Megmaradó rés:** nem-0 Idea tesztlefedettség hiányzik (a golden tesztek fegyverei `idea: 0`) - opcionális teszt-kiegészítés. |
