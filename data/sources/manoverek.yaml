@@ -249,6 +249,8 @@ manőverek:
       - "Sikertelen: kibontakozott, DE minden köztes szövetségesed leadhat rá egy Megakasztó támadást."
       - "Utána Futás (Gyorsaság próba)."
   id: "kibontakozás"
+  gépi_hatás:
+    - { típus: "közelharcból_ki", kire: "alkalmazó" }
   fázis_info:
     aktív:
       E: "Nem buktató: rontott dobásnál is kibontakozol, de minden köztes ellenfél leadhat rád egy Megakasztó támadást. Utána Futás - Gyorsaság ellenpróba (Sprint fortély számít)."

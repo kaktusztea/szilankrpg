@@ -1,6 +1,6 @@
 """Közös alapok a tábla-generátorokhoz: útvonalak, YAML/JSON I/O, magyar rendezés."""
 
-import json, os
+import glob, json, os
 
 import yaml
 
@@ -55,6 +55,11 @@ _StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _n
 def load_yaml(path):
     with open(path, encoding='utf-8') as f:
         return yaml.load(f, Loader=_StrictLoader)
+
+
+def forras_fajlok(sources_dir, konyvtar):
+    """Egy forrás-könyvtár (fortelyok, kepzettsegek) összes yaml fájljának tartalma, útvonal szerint rendezve."""
+    return [load_yaml(f) for f in sorted(glob.glob(os.path.join(sources_dir, konyvtar, '**', '*.yaml'), recursive=True))]
 
 
 def hibak_kilep(cim, hibak):

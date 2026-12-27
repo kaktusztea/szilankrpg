@@ -198,6 +198,7 @@
     "S3": 0.75
   },
   "több_támadás_TÉ_levonás": -3,
+  "alap_sebesség": 6,
   "manőver": {
     "max_mp_támadó": 4,
     "max_mp_védő": 2,
@@ -244,7 +245,8 @@
     "perszint": 50,
     "szekunder_perszint": 20,
     "hm": 6,
-    "cm": 6
+    "cm": 6,
+    "egyedi_fortély_perfok": 6
   },
   "tulajdonság_érték": {
     "min": -5,
@@ -615,7 +617,6 @@
       "TÉ_büntetés_csökkentés": 15
     }
   ],
-  "belharc_pajzs_max_méret": "kis",
   "próba": {
     "előny_hátrány_max": 2,
     "összetett_max_másodlagos": 3,
@@ -751,124 +752,144 @@
     }
   ],
   "lövéskitérés": {
-    "nem_alkalmas_tárgyak": [
-      {
-        "max_táv": 1,
-        "célszám": 15
-      },
-      {
-        "max_táv": 2,
-        "célszám": 12
-      },
-      {
-        "max_táv": 3,
-        "célszám": 9
-      },
-      {
-        "max_táv": 4,
-        "célszám": 6
-      }
-    ],
-    "korlátosan_alkalmas": [
-      {
-        "max_táv": 1,
-        "célszám": 18
-      },
-      {
-        "max_táv": 2,
-        "célszám": 15
-      },
-      {
-        "max_táv": 3,
-        "célszám": 12
-      },
-      {
-        "max_táv": 4,
-        "célszám": 9
-      },
-      {
-        "max_táv": 5,
-        "célszám": 6
-      }
-    ],
-    "dobófegyverek": [
-      {
-        "max_táv": 2,
-        "célszám": 21
-      },
-      {
-        "max_táv": 4,
-        "célszám": 18
-      },
-      {
-        "max_táv": 6,
-        "célszám": 15
-      },
-      {
-        "max_táv": 8,
-        "célszám": 12
-      },
-      {
-        "max_táv": 10,
-        "célszám": 9
-      },
-      {
-        "max_táv": 12,
-        "célszám": 6
-      }
-    ],
-    "íjak": [
-      {
-        "max_táv": 5,
-        "célszám": 21
-      },
-      {
-        "max_táv": 10,
-        "célszám": 18
-      },
-      {
-        "max_táv": 15,
-        "célszám": 15
-      },
-      {
-        "max_táv": 20,
-        "célszám": 12
-      },
-      {
-        "max_táv": 25,
-        "célszám": 9
-      },
-      {
-        "max_táv": 30,
-        "célszám": 6
-      }
-    ],
-    "nyílpuskák": [
-      {
-        "max_táv": 10,
-        "célszám": 21
-      },
-      {
-        "max_táv": 20,
-        "célszám": 18
-      },
-      {
-        "max_táv": 30,
-        "célszám": 15
-      },
-      {
-        "max_táv": 40,
-        "célszám": 12
-      },
-      {
-        "max_táv": 50,
-        "célszám": 9
-      },
-      {
-        "max_táv": 60,
-        "célszám": 6
-      }
-    ]
+    "nem_alkalmas_tárgyak": {
+      "név": "Dobásra nem alkalmas tárgy",
+      "rövid": "Tárgy",
+      "sávok": [
+        {
+          "max_táv": 1,
+          "célszám": 15
+        },
+        {
+          "max_táv": 2,
+          "célszám": 12
+        },
+        {
+          "max_táv": 3,
+          "célszám": 9
+        },
+        {
+          "max_táv": 4,
+          "célszám": 6
+        }
+      ]
+    },
+    "korlátosan_alkalmas": {
+      "név": "Korlátosan alkalmas fegyver",
+      "rövid": "Korl.",
+      "sávok": [
+        {
+          "max_táv": 1,
+          "célszám": 18
+        },
+        {
+          "max_táv": 2,
+          "célszám": 15
+        },
+        {
+          "max_táv": 3,
+          "célszám": 12
+        },
+        {
+          "max_táv": 4,
+          "célszám": 9
+        },
+        {
+          "max_táv": 5,
+          "célszám": 6
+        }
+      ]
+    },
+    "dobófegyverek": {
+      "név": "Dobófegyver",
+      "rövid": "Dobó",
+      "sávok": [
+        {
+          "max_táv": 2,
+          "célszám": 21
+        },
+        {
+          "max_táv": 4,
+          "célszám": 18
+        },
+        {
+          "max_táv": 6,
+          "célszám": 15
+        },
+        {
+          "max_táv": 8,
+          "célszám": 12
+        },
+        {
+          "max_táv": 10,
+          "célszám": 9
+        },
+        {
+          "max_táv": 12,
+          "célszám": 6
+        }
+      ]
+    },
+    "íjak": {
+      "név": "Íj",
+      "rövid": "Íj",
+      "sávok": [
+        {
+          "max_táv": 5,
+          "célszám": 21
+        },
+        {
+          "max_táv": 10,
+          "célszám": 18
+        },
+        {
+          "max_táv": 15,
+          "célszám": 15
+        },
+        {
+          "max_táv": 20,
+          "célszám": 12
+        },
+        {
+          "max_táv": 25,
+          "célszám": 9
+        },
+        {
+          "max_táv": 30,
+          "célszám": 6
+        }
+      ]
+    },
+    "nyílpuskák": {
+      "név": "Nyílpuska",
+      "rövid": "Nyílp.",
+      "sávok": [
+        {
+          "max_táv": 10,
+          "célszám": 21
+        },
+        {
+          "max_táv": 20,
+          "célszám": 18
+        },
+        {
+          "max_táv": 30,
+          "célszám": 15
+        },
+        {
+          "max_táv": 40,
+          "célszám": 12
+        },
+        {
+          "max_táv": 50,
+          "célszám": 9
+        },
+        {
+          "max_táv": 60,
+          "célszám": 6
+        }
+      ]
+    }
   },
   "sebesülés_kategóriák_száma": 4,
   "hm_aszimmetria_osztó": 2,
@@ -890,6 +911,17 @@
     "túldobás_lépcső": 5,
     "túldobás_SP": 3,
     "győzelmi_vé_visszanyerés": 3,
+    "sebzés_előny_k20": [
+      {
+        "min": 20,
+        "előny": 2
+      },
+      {
+        "min": 16,
+        "előny": 1
+      }
+    ],
+    "másodlagos_sebzés_eh": -1,
     "plusz_támadás_vé_csökkenés": 3,
     "s4_próba": {
       "képzettség": "fájdalomtűrés",
@@ -926,6 +958,23 @@
   ],
   "max_manőver_per_kör": 1,
   "nyílpuska_alap_támadás": "1/2 kör",
+  "távharc": {
+    "páros_hajítás_eh": -1,
+    "területlövés": {
+      "alap_célszám": 10,
+      "távolság_osztó": 20,
+      "képzettség_osztó": 3,
+      "túldobás_lépcső": 3,
+      "pajzs_célszám": {
+        "kicsi": 3,
+        "közepes": 6,
+        "nagy": 9
+      }
+    }
+  },
+  "páncél_max_rongálódás": 5,
+  "páncél_max_végtagvédettség": 4,
+  "pajzs_max_vé_levonás": 10,
   "aura": {
     "mágiaellenállás_konstans": 10,
     "tsz_önuralom_szorzó": 2,
@@ -988,6 +1037,78 @@
       {
         "komplexitás": 30,
         "bónusz": 15
+      }
+    ],
+    "összhang": {
+      "varázsló": [
+        {
+          "érték": -2,
+          "leírás": "Erős koncentrálás másra"
+        },
+        {
+          "érték": -1,
+          "leírás": "Koncentrálás másra"
+        }
+      ],
+      "áldozat": [
+        {
+          "érték": -2,
+          "leírás": "Papi védő áldás II. (adott arkánum ellen)"
+        },
+        {
+          "érték": -2,
+          "leírás": "Isteni kegy"
+        },
+        {
+          "érték": -1,
+          "leírás": "Friss szerelmes érzelmét elorozni - nehezebb (Asztrálmágia ellen)"
+        },
+        {
+          "érték": -1,
+          "leírás": "Áldozat kiégett érzelmileg (Asztrálmágia ellen)"
+        },
+        {
+          "érték": -1,
+          "leírás": "Harci láz (Asztrál/Mentálmágia ellen)"
+        },
+        {
+          "érték": -1,
+          "leírás": "Papi védő áldás I. (adott arkánum ellen)"
+        },
+        {
+          "érték": -1,
+          "leírás": "Védőszellem"
+        },
+        {
+          "érték": 1,
+          "leírás": "Frissen összetört szívű fiatal ficsúrt asztrálmágiával elbájolni - könnyebb"
+        },
+        {
+          "érték": 2,
+          "leírás": "Áldozat érzelmi sokkban"
+        }
+      ]
+    },
+    "képzettség_bónusz": [
+      {
+        "szint": 3,
+        "bónusz": 1
+      },
+      {
+        "szint": 6,
+        "bónusz": 2
+      },
+      {
+        "szint": 9,
+        "bónusz": 3
+      },
+      {
+        "szint": 12,
+        "bónusz": 4
+      },
+      {
+        "szint": 15,
+        "bónusz": 5
       }
     ]
   },

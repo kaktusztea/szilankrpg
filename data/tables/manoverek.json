@@ -612,6 +612,12 @@
       ]
     },
     "id": "kibontakozás",
+    "gépi_hatás": [
+      {
+        "típus": "közelharcból_ki",
+        "kire": "alkalmazó"
+      }
+    ],
     "fázis_info": {
       "aktív": {
         "E": "Nem buktató: rontott dobásnál is kibontakozol, de minden köztes ellenfél leadhat rád egy Megakasztó támadást. Utána Futás - Gyorsaság ellenpróba (Sprint fortély számít)."
@@ -664,8 +670,7 @@
     "fázis_cselekvő": {},
     "nincs_vé_csökkentés": false,
     "megakasztás_túldobás": null,
-    "végrehajtás_té_módosító": 5,
-    "gépi_hatás": []
+    "végrehajtás_té_módosító": 5
   },
   {
     "név": "Lábkirántás szálfegyverrel",

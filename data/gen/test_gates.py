@@ -254,6 +254,29 @@ class AktivFulGates(unittest.TestCase):
         next(x for x in h if x.get('megjegyzés_dobásra'))['megjegyzés_dobásra']['nincs_ilyen_cél'] = 'szöveg'
         bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok)
 
+    def _aktiv_ful_bukik(self, lista, elem_id, ront):
+        """A valódi adat egy elemének elrontott másolata: a validate_aktiv_ful gate-nek buknia kell."""
+        adat = {'taktikak': copy.deepcopy(self.A.taktikak), 'helyzetek': copy.deepcopy(self.A.helyzetek)}
+        ront(next(x for x in adat[lista] if x['id'] == elem_id))
+        bukik(self, validate_aktiv_ful, adat['taktikak'], adat['helyzetek'], [], self.A.manoverek, self.A.effekt_modok)
+
+    def test_helyzet_pajzs_max_meret_bukik(self):
+        self._aktiv_ful_bukik('helyzetek', 'belharci_helyzet', lambda h: h.update(pajzs_max_méret='óriás'))
+
+    def test_helyzet_manover_konnyites_bukik(self):
+        for rossz in ({'kihagyott_fázisok': ['X'], 'infó': 'x'}, {'kihagyott_fázisok': [], 'infó': 'x'}, {'kihagyott_fázisok': ['M']}):
+            self._aktiv_ful_bukik('helyzetek', 'meglepetés', lambda h, r=rossz: h.update(manőver_könnyítés=r))
+
+    def test_taktika_ervenyesseg_bukik(self):
+        self._aktiv_ful_bukik('taktikak', 'kiváró', lambda t: t.update(érvényesség='mindig'))
+        self._aktiv_ful_bukik('taktikak', 'kiváró', lambda t: t.update(átengedi_ké='igen'))
+
+    def test_statusz_automatikus_bukik(self):
+        for ront in (lambda s: s.update(automatikus='nincs_ilyen'), lambda s: s.pop('automatikus')):
+            s = copy.deepcopy(self.A.statuszok)
+            ront(next(x for x in s if x['id'] == 'sérült'))
+            bukik(self, validate_statuszok, s, self.A.effekt_modok, self.A.esemenyek)
+
     def _st(self):
         """A státuszok másolata, a build sorrendjében előkészítve (alkategória_forrás → alkategóriák)."""
         st = copy.deepcopy(self.A.statuszok)

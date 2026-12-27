@@ -120,6 +120,8 @@
       "TÉ": 3
     },
     "megjegyzés": "KÉ átengedett. TÉ:+3 visszacsapásra, ha nem kap sebet.",
+    "átengedi_ké": true,
+    "érvényesség": "első_támadás_seb_nélkül",
     "megkötések": [
       {
         "típus": "többes_harc",
