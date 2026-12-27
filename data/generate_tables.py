@@ -14,8 +14,18 @@ import os, sys
 # A gen/ csomag importálható legyen bármelyik munkakönyvtárból indítva
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gen.common import SOURCES_DIR, hibak_kilep  # noqa: E402
 from gen.cache import sources_unchanged, invalidate_hash, write_hash  # noqa: E402
+
+try:
+    import yaml  # noqa: E402, F401
+except ModuleNotFoundError:
+    # The dev server runs this at every start: with up-to-date tables it must start from a plain terminal too.
+    if '--force' not in sys.argv and sources_unchanged():
+        print("Tables up-to-date, skipping generation (PyYAML hiányzik: a build-gate-ek sem futottak).")
+        sys.exit(0)
+    sys.exit("Hiányzik a PyYAML, a táblák pedig elavultak. Teendő: conda activate worker, majd újra.")
+
+from gen.common import SOURCES_DIR, hibak_kilep  # noqa: E402
 from gen.konstansok import generate_konstansok  # noqa: E402
 from gen.kepzettsegek import generate_kepzettsegek  # noqa: E402
 from gen.fortelyok import generate_fortelyok, generate_kiterjesztesek, generate_primer_fortelyok  # noqa: E402

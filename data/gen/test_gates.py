@@ -8,6 +8,7 @@ import contextlib
 import copy
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -488,6 +489,19 @@ class FrissessegCache(unittest.TestCase):
                         contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
                     generate_tables.main()
                 self.assertFalse(cache.sources_unchanged(), 'a bukott futás után nem maradhat érvényes hash')
+
+    def _yaml_nelkul(self, friss, *kapcsolok):
+        """The generator started in a new process that has no PyYAML (like the plain terminal of the dev server)."""
+        kod = (f"import sys; sys.modules['yaml'] = None; sys.argv = ['generate_tables.py', *{list(kapcsolok)}]\n"
+               f"from gen import cache; cache.sources_unchanged = lambda: {friss}\n"
+               "import generate_tables")
+        return subprocess.run([sys.executable, '-c', kod], cwd=os.path.dirname(SOURCES_DIR), capture_output=True, text=True)
+
+    def test_pyyaml_nelkul_csak_friss_tablaknal_indul(self):
+        self.assertEqual(self._yaml_nelkul(True).returncode, 0)
+        for futas in (self._yaml_nelkul(False), self._yaml_nelkul(True, '--force')):
+            self.assertEqual(futas.returncode, 1)
+            self.assertIn('Hiányzik a PyYAML', futas.stderr)
 
 
 class SzituacioGate(unittest.TestCase):

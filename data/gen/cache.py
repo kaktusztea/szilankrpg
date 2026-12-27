@@ -2,7 +2,7 @@
 
 import hashlib, os, unicodedata
 
-from .common import DATA_DIR, SOURCES_DIR, SCHEMAS_DIR, TABLES_DIR, GEN_DIR
+from .utak import DATA_DIR, SOURCES_DIR, SCHEMAS_DIR, TABLES_DIR, GEN_DIR
 
 FEGYVERGENERATOR_DIR = os.path.join(os.path.dirname(DATA_DIR), 'code', 'fegyvergenerator')
 

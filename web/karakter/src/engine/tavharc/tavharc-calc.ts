@@ -216,10 +216,14 @@ export function calcVÉ(szorzóÖsszeg: number, cella: number): number {
 
 // --- Újratöltés ---
 
+const ÚJRATÖLTÉS_FELTÉTEL = 'harci_helyzet:nyílpuska_újratöltés';
+
 /** Reload relief of the fortélyok (`enyhít` on `támadások_száma`, feltétel: the reload helyzet): 1+ = a shot every round. */
 export function calcÚjratöltésEnyhítés(session: Session, k: Karakter, data: GameData): number {
   const aktív = buildAktívFeltételek(session, data);
-  return gyűjtFortélyEffektek(k, session, data, aktív, f => typeof f === 'string' && aktív.has(f))
+  if (!aktív.has(ÚJRATÖLTÉS_FELTÉTEL)) return 0;
+  // Only the reload's own relief: Testőr eases `támadások_száma` as well, but in the VÉ kiterjesztés helyzet.
+  return gyűjtFortélyEffektek(k, session, data, aktív, f => f === ÚJRATÖLTÉS_FELTÉTEL)
     .filter(e => e.cél === 'támadások_száma' && e.mód === 'enyhít')
     .reduce((összeg, e) => összeg + (e.érték ?? 0), 0);
 }

@@ -116,6 +116,14 @@ describe('calcÚjratöltésEnyhítés (a fortély `enyhít` módosítója, való
   it('fokonként 1, fortély nélkül 0', () => {
     expect([0, 1, 2].map(fok => enyhítés(fok, ['Nyílpuska újratöltés']))).toEqual([0, 1, 2]);
   });
+
+  it('a Testőr támadásszám-enyhítése (VÉ kiterjesztés) nem gyorsítja az újratöltést', () => {
+    const k = { ...loadTestKarakter(2), fortélyok: [{ id: 'testőr', fok: 2, elem: '' }] };
+    const vé_kiterjesztés = valódi.harciHelyzetek.find(h => h.id === 'vé_kiterjesztés')!.név;
+    for (const aktív_helyzetek of [[vé_kiterjesztés], [vé_kiterjesztés, 'Nyílpuska újratöltés']]) {
+      expect(calcÚjratöltésEnyhítés({ ...k.session, aktív_helyzetek }, k, valódi)).toBe(0);
+    }
+  });
 });
 
 describe('calcTámadásLabel', () => {
