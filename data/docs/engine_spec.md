@@ -2644,6 +2644,9 @@ A karakter JSON `schema_version` mezője határozza meg a struktúra verzióját
 - Ellenőrzött mezők: `REQUIRED_TOP_FIELDS` + `REQUIRED_SESSION_FIELDS`
 - `validateKarakterData(k, data)` → referenciális integritás a betöltött táblák ellen (ismeretlen faj, anyanyelv, fortély, képzettség, …) → hibaüzenet vagy null
 - Fájl betöltés és localStorage betöltés egyaránt strict validációt futtat.
+- `ismeretlenFortélyFigyelmeztetés(k, data)` → üzenet, ha a megnyitott karakternek a táblákból hiányzó fortélya van (0 KP, nincs hatása,
+  a Fortélyok fülön nem látszik). Nem blokkol: „Figyelmeztetés" overlay minden megnyitáskor (`App.tsx`, uid szerint). A fájl- és
+  backup-import az ilyen karaktert eleve elutasítja (`validateKarakterData`).
 
 ---
 

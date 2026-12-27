@@ -1334,6 +1334,7 @@ Az összes globális overlay-t az `AppOverlays.tsx` komponens kezeli, központi 
 | showSavePopup | boolean | Mentés mód választó (single/backup) |
 | saveFile | {blob, filename} \| null | Fájl kész (megosztás/letöltés) overlay |
 | loadError | string | Betöltési hiba popup |
+| figyelmeztetés | string | Nem blokkoló figyelmeztetés a megnyitott karakterről (ismeretlen fortély, engine_spec §30b) |
 | showFullscreenHint | boolean | Teljes képernyő hint (iOS/Android) |
 | showNewConfirm | boolean | Új karakter megerősítő |
 | showUndo | boolean | Undo overlay |
@@ -1361,7 +1362,7 @@ Az összes globális overlay-t az `AppOverlays.tsx` komponens kezeli, központi 
 - `SaveOptionsPopup.tsx` - Mentés/Exportálás mód (link/fájl/share/QR, l. „Mentés/Exportálás popup")
 - `SaveFileOverlay.tsx` - Fájl kész (📤 Megosztás / 💾 Letöltés)
 - `UndoOverlay.tsx` - Visszavonás lista
-- `LoadErrorOverlay.tsx` - Betöltési hiba
+- `LoadErrorOverlay.tsx` - Betöltési hiba; más címmel a karakter-figyelmeztetés is
 - `FullscreenHintOverlay.tsx` - Teljes képernyő tipp
 - `OverlayScreenOverlay.tsx` - Fullscreen overlay wrapper (Jegyzetek / Napló)
 - `SharePopupOverlay.tsx` - URL share eredmény

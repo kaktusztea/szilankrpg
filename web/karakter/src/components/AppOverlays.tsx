@@ -50,6 +50,7 @@ export function AppOverlays({
         />
       )}
       {s.loadError && <LoadErrorOverlay message={s.loadError} onClose={() => set('loadError', '')} />}
+      {s.figyelmeztetés && <LoadErrorOverlay cím="⚠ Figyelmeztetés" message={s.figyelmeztetés} onClose={() => set('figyelmeztetés', '')} />}
       {s.showFullscreenHint && <FullscreenHintOverlay onClose={() => set('showFullscreenHint', false)} />}
       {s.overlayScreen && (
         <OverlayScreenOverlay karakter={karakter} setKarakter={setKarakter} data={data} onClose={() => set('overlayScreen', false)} onViewCheckpoint={onViewCheckpoint} />

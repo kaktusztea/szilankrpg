@@ -16,7 +16,7 @@ import { KpBar } from './components/KpBar';
 import { TabContent, ALL_TABS } from './components/TabContent';
 import { ScreenErrorBoundary } from './components/ScreenErrorBoundary';
 import { AppOverlays } from './components/AppOverlays';
-import { validateKarakterData } from './engine/validate';
+import { ismeretlenFortélyFigyelmeztetés, validateKarakterData } from './engine/validate';
 import { felszerelésVagyAkadályJelző } from './engine/felszereles';
 import { CheckpointNezet } from './components/CheckpointNezet';
 import { KarakterTarOverlays } from './components/KarakterTarOverlays';
@@ -37,6 +37,9 @@ function App() {
   const { overlays, setOverlay } = useOverlays();
   // Elavult aktív karakter induláskor: üzenet (a betöltés üres karakterrel folytatódott).
   useEffect(() => { if (initialWarning) setOverlay('loadError', initialWarning); }, [initialWarning, setOverlay]);
+  // By uid: every way of opening a character (start, list, NJK bar, backup, link, clipboard) warns once.
+  const ismeretlenFortély = data && karakter ? ismeretlenFortélyFigyelmeztetés(karakter, data) : '';
+  useEffect(() => { if (ismeretlenFortély) setOverlay('figyelmeztetés', ismeretlenFortély); }, [karakter?.uid, ismeretlenFortély, setOverlay]);
   const [activeTab, setActiveTab] = useState(5);
   const [gameMode, setGameMode] = useState(false);
   // ProbaHub 🗡️/🏹: a cél-fülre váltás után a Harc/Távharc screen mountkor megnyitja a kért dobás-popupot.

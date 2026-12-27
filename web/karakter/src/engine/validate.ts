@@ -1,7 +1,7 @@
-import type { Karakter, Kepzettseg } from './types';
+import type { Fortely, Karakter, Kepzettseg } from './types';
 import type { GameData } from './data-loader';
 import { EGYEDI_FORTÉLY_ID, TRADÍCIÓ_ID, képzKulcs } from './azonosito';
-import { képzettségDef, lookupFegyver } from './lookup';
+import { fortélyDef, képzettségDef, lookupFegyver } from './lookup';
 import { fegyverIdHiba } from './fegyver-id';
 
 /**
@@ -113,13 +113,28 @@ function lényRegenerációHibák(reg: Karakter['lény_regeneráció']): string[
   return ['Hibás lény_regeneráció: { vé_teljes: true/false, ép: nem negatív egész } kell'];
 }
 
+/** The character's fortélyok that the loaded tables no longer have (custom ones excepted). */
+function ismeretlenFortélyok(k: Karakter, data: GameData): Fortely[] {
+  return k.fortélyok.filter(f => f.id !== EGYEDI_FORTÉLY_ID && !fortélyDef(data, f.id));
+}
+
+/**
+ * Warning for an opened character that has fortélyok missing from the tables, else ''. Not an error: the character stays
+ * usable, but such a fortély costs 0 KP, has no effect and no row on the Fortélyok tab.
+ */
+export function ismeretlenFortélyFigyelmeztetés(k: Karakter, data: GameData): string {
+  const sorok = ismeretlenFortélyok(k, data).map(f => `- ${f.id}${f.elem ? ` (${f.elem})` : ''}, ${f.fok}. fok`);
+  if (sorok.length === 0) return '';
+  return `A karakternek olyan fortélya van, ami már nincs a szabályok között:\n${sorok.join('\n')}\n\n`
+    + 'Nem kerül KP-ba, nincs hatása, és a Fortélyok fülön sem látszik.';
+}
+
 /** Validate referential integrity against loaded tables. Returns error message or null. */
 export function validateKarakterData(k: Karakter, data: GameData): string | null {
-  const fortélyIdk = [EGYEDI_FORTÉLY_ID, ...data.fortelySummaries.map(d => d.id)];
   const hibák = [
     ...ismeretlen('faj', k.hátterek.faj, data.fajNevek),
     ...ismeretlen('anyanyelv', k.anyanyelv, data.nyelvek.map(n => n.név)),
-    ...k.fortélyok.filter(f => !fortélyIdk.includes(f.id)).map(f => `Ismeretlen fortély: "${f.id}"`),
+    ...ismeretlenFortélyok(k, data).map(f => `Ismeretlen fortély: "${f.id}"`),
     ...k.képzettségek.filter(kép => !képzettségRendben(kép, data)).map(kép => `Ismeretlen képzettség: "${képzKulcs(kép)}"`),
     ...páncélHibák(k.páncél, data),
     ...fegyverHibák(k, data),

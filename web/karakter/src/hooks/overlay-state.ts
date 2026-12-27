@@ -11,6 +11,8 @@ export interface OverlayState {
   slotDeleteTarget: { uid: string; név: string } | null;
   saveFile: MentésFájl | null;
   loadError: string;
+  /** Non-blocking warning about the opened character. */
+  figyelmeztetés: string;
   showFullscreenHint: boolean;
   showNewConfirm: boolean;
   showTestConfirm: boolean;
