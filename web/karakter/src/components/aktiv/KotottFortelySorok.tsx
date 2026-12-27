@@ -1,13 +1,13 @@
 import { Ikon } from '../common/Ikon';
 import { fmtCode } from '../formatters';
-import type { HelyzetFortélyEntry } from './aktiv-calc';
+import type { FortélySor } from './aktiv-calc';
 
-/** Egy aktív helyzethez / taktikához kötött fortélyok sorai („→ Név (fok): hatás ✔"). `alapeset`: a 0. fok külön jelölése. */
-export function KotottFortelySorok({ sorok, alapeset = false }: { sorok: HelyzetFortélyEntry[]; alapeset?: boolean }) {
+/** Rows of the fortélyok bound to an active helyzet / taktika: "→ Név (fok): hatás ✔". An alapeset (fok 0) has its own colour. */
+export function KotottFortelySorok({ sorok }: { sorok: FortélySor[] }) {
   return <>
-    {sorok.map((kf, j) => (
-      <div key={j} className={`item-row aktiv-helyzet-fortely-sor ${alapeset && kf.fok === 0 ? 'aktiv-helyzet-alapeset' : kf.aktív ? 'aktiv-helyzet-aktiv' : 'aktiv-helyzet-inaktiv'}`}>
-        <span>→ {kf.név} ({kf.fok}): {fmtCode(kf.hatás)}{kf.aktív ? <> <Ikon név="pipa" /></> : null}</span>
+    {sorok.map((s, j) => (
+      <div key={j} className={`item-row aktiv-helyzet-fortely-sor ${s.fok === 0 ? 'aktiv-helyzet-alapeset' : 'aktiv-helyzet-aktiv'}`}>
+        <span>→ {s.név} ({s.fok}): {fmtCode(s.hatás)} <Ikon név="pipa" /></span>
       </div>
     ))}
   </>;

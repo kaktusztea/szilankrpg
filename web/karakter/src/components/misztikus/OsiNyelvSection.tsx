@@ -8,13 +8,11 @@ import { MAX_AZONOS_KÉPZETTSÉG } from '../../ui-constants';
 interface Props {
   ctx: SectionContext;
   ősiNyelvek: Kepzettseg[];
-  onEdit: (név: string) => void;
-  onDelete: (név: string) => void;
   onAdd: () => void;
   onHint: (msg: string) => void;
 }
 
-export function ŐsiNyelvSection({ ctx, ősiNyelvek, onEdit, onDelete, onAdd, onHint }: Props) {
+export function ŐsiNyelvSection({ ctx, ősiNyelvek, onAdd, onHint }: Props) {
   if (ctx.gameMode && ősiNyelvek.length === 0) return null;
   const maxed = ősiNyelvek.length >= MAX_AZONOS_KÉPZETTSÉG;
 
@@ -28,8 +26,7 @@ export function ŐsiNyelvSection({ ctx, ősiNyelvek, onEdit, onDelete, onAdd, on
         )}
       </h3>
       {ősiNyelvek.map(k => (
-        <SectionRow key={képzKulcs(k)} ctx={ctx} név={képzKulcs(k)} szint={k.szint}
-          onEdit={() => onEdit(képzKulcs(k))} onDelete={() => onDelete(képzKulcs(k))} />
+        <SectionRow key={képzKulcs(k)} ctx={ctx} kulcs={képzKulcs(k)} szint={k.szint} />
       ))}
     </section>
   );

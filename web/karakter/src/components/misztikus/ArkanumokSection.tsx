@@ -8,12 +8,10 @@ interface Props {
   arkánumok: Kepzettseg[];
   elérhetőArkánumok: { id: string; név: string }[];
   feloldva: boolean;
-  onEdit: (név: string) => void;
-  onDelete: (név: string) => void;
   onAdd: (név: string) => void;
 }
 
-export function ArkánumokSection({ ctx, arkánumok, elérhetőArkánumok, feloldva, onEdit, onDelete, onAdd }: Props) {
+export function ArkánumokSection({ ctx, arkánumok, elérhetőArkánumok, feloldva, onAdd }: Props) {
   if (ctx.gameMode && arkánumok.length === 0) return null;
 
   return (
@@ -31,8 +29,7 @@ export function ArkánumokSection({ ctx, arkánumok, elérhetőArkánumok, felol
         <span className="miszt-no-faj">⚠ Tradíció vagy faj misztérium szükséges</span>
       )}
       {arkánumok.map(a => (
-        <SectionRow key={a.id} ctx={ctx} név={a.id} szint={a.szint} warning={!feloldva}
-          onEdit={() => onEdit(a.id)} onDelete={() => onDelete(a.id)} />
+        <SectionRow key={a.id} ctx={ctx} kulcs={a.id} szint={a.szint} warning={!feloldva} />
       ))}
     </section>
   );

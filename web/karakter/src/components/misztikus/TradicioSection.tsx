@@ -7,12 +7,10 @@ import { SectionRow } from './SectionRow';
 interface Props {
   ctx: SectionContext;
   tradíció: Kepzettseg | undefined;
-  onEdit: (név: string) => void;
-  onDelete: (név: string) => void;
   onPickTradíció: () => void;
 }
 
-export function TradícióSection({ ctx, tradíció, onEdit, onDelete, onPickTradíció }: Props) {
+export function TradícióSection({ ctx, tradíció, onPickTradíció }: Props) {
   if (ctx.gameMode && !tradíció) return null;
 
   return (
@@ -25,8 +23,7 @@ export function TradícióSection({ ctx, tradíció, onEdit, onDelete, onPickTra
         )}
       </h3>
       {tradíció && (
-        <SectionRow ctx={ctx} név={képzKulcs(tradíció)} szint={tradíció.szint}
-          onEdit={() => onEdit(képzKulcs(tradíció))} onDelete={() => onDelete(képzKulcs(tradíció))} />
+        <SectionRow ctx={ctx} kulcs={képzKulcs(tradíció)} szint={tradíció.szint} />
       )}
     </section>
   );

@@ -4,6 +4,7 @@ import type { GameData } from '../../engine/data-loader';
 import { OverlayPortal } from '../common/OverlayPortal';
 import { Ikon } from '../common/Ikon';
 import { akadályÁllapot, type AkadályForrás, helyBeállítva } from '../../engine/felszereles';
+import './Felszereles.css';
 
 interface Props {
   karakter: Karakter;
@@ -92,7 +93,7 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
             {források.map(forrás => (
               <tr key={forrás.kulcs} className={forrás.viselve && forrás.állapot > 0 ? '' : 'felsz-row-off'}>
                 <td>{forrás.név}</td>
-                <td style={{ textAlign: 'center' }}>{forrás.állapot > 0 ? forrás.állapot : '-'}</td>
+                <td>{forrás.állapot > 0 ? forrás.állapot : '-'}</td>
                 <td>
                   <button className="felsz-chip he-field-btn" onClick={() => setPicker(forrás)}>
                     {chipLabel(forrás)}

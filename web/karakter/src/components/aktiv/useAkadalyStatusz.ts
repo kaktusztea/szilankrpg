@@ -3,6 +3,7 @@ import type { Karakter, Session } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { akadályÁllapot } from '../../engine/felszereles';
 import { autoStátuszSession } from '../../engine/statusz';
+import { automatikusStátuszId } from '../../engine/lookup';
 
 /**
  * Az Akadály-állapot (md/010_03_07) „Fizikai (N)" státuszának automatikus karbantartása a session-ben - a
@@ -14,8 +15,8 @@ export function useAkadalyStatusz(karakter: Karakter | null, data: GameData | nu
   const célFok = karakter && data ? akadályÁllapot(karakter, data).állapot : 0;
   const vanKarakter = !!karakter;
   useEffect(() => {
-    if (!vanKarakter) return;
-    setSession(prev => autoStátuszSession(prev, 'fizikai', célFok));
+    if (!vanKarakter || !data) return;
+    setSession(prev => autoStátuszSession(prev, automatikusStátuszId(data, 'akadály'), célFok));
     // Only on target-level change: a manual status edit in between is kept (becomes the new `alatta`).
   }, [célFok]); // eslint-disable-line react-hooks/exhaustive-deps -- only on target-level change, must not override manual status choice
 }

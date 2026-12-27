@@ -1,142 +1,67 @@
-import { Ikon } from '../common/Ikon';
-import { useState } from 'react';
 import type { Kepzettseg, Fortely } from '../../engine/types';
 import type { KepzettsegDef, FortelySummary } from '../../engine/data-loader';
-import { OverlayPortal } from '../common/OverlayPortal';
-import { FortelyDetails } from '../FortelyDetails';
-import { MdLink } from '../MdLink';
+import { tartomány } from '../../engine/utils';
 import { EGYEDI_FORTELY_SENTINEL, MAX_AZONOS_FORTÉLY } from '../../ui-constants';
+import { FortelyDetails } from '../FortelyDetails';
+import { LenyithatóPicker, type LenyithatóTétel } from '../picker/LenyithatoPicker';
 import { isFreeTextPicker, RUNTIME_PICKER_TYPES } from '../SpecPicker';
-import { nyelvPontHasznált, ingyenesFortélyDb } from './helpers';
-import { kattinthatóProps } from '../a11y';
+import { ingyenesFortélyDb } from './helpers';
 
 interface Props {
   available: FortelySummary[];
   csoport: string;
+  /** Taken fortélyok of the group. */
   slotok: Fortely[];
   tsz: number;
   fortélyok: Fortely[];
   fegyverNevek: string[];
-  nyelvPontKeret: number;
+  nyelvPontMaradt: number;
   képzettségek: Kepzettseg[];
   kepzettsegDefs: KepzettsegDef[];
   onAdd: (id: string) => void;
   onClose: () => void;
 }
 
-export function FortelyPickerOverlay({ available, csoport, slotok, tsz, fortélyok, fegyverNevek, nyelvPontKeret, képzettségek, kepzettsegDefs, onAdd, onClose }: Props) {
-  const [expandedNév, setExpandedNév] = useState<string | null>(null);
-  const [allExpanded, setAllExpanded] = useState(false);
+export function FortelyPickerOverlay({ available, csoport, slotok, tsz, fortélyok, fegyverNevek, nyelvPontMaradt, képzettségek, kepzettsegDefs, onAdd, onClose }: Props) {
+  const tételek: LenyithatóTétel[] = available.map(d => {
+    const jelzés = keretJelzés(d, csoport, slotok, tsz, fortélyok, nyelvPontMaradt);
+    return {
+      kulcs: d.id,
+      név: <>
+        {d.név} <span className="fort-picker-item-maxfok">({d.maxfok})</span>
+        {jelzés && <span className="fort-picker-item-suffix">{jelzés}</span>}
+      </>,
+      mdFájl: d.md_fájl,
+      tiltva: nemVehetőFel(d, fortélyok, fegyverNevek, nyelvPontMaradt),
+      részletek: vanRészlete(d) ? () => <FortelyDetails def={d} képzettségek={képzettségek} kepzettsegDefs={kepzettsegDefs} /> : undefined,
+    };
+  });
+  if (csoport === 'szabad') tételek.push({ kulcs: EGYEDI_FORTELY_SENTINEL, név: '⭐ Egyedi fortély' });
 
-  function handlePick(név: string) {
-    onClose();
-    onAdd(név);
-  }
-
-  function toggleAll() {
-    if (allExpanded) {
-      setExpandedNév(null);
-      setAllExpanded(false);
-    } else {
-      setAllExpanded(true);
-    }
-  }
-
-  function toggleItem(név: string) {
-    if (allExpanded) {
-      // collapse all, then open only this one (if it was open → close all)
-      setAllExpanded(false);
-      setExpandedNév(null); // effectively closes all
-    } else {
-      setExpandedNév(prev => prev === név ? null : név);
-    }
-  }
-
-  return (
-    <OverlayPortal dismissible onClose={onClose}>
-      <div className="fort-picker-popup" onClick={e => e.stopPropagation()}>
-        <div className="fort-picker-header">
-          <label>+ Új fortély</label>
-          <button type="button" className={`fort-picker-expand-all${allExpanded ? ' fort-picker-dot-active' : ''}`} aria-label="Összes lenyitása" onClick={toggleAll}><Ikon név="lenyit" /></button>
-          <button type="button" className="aktiv-picker-close" aria-label="Bezárás" onClick={onClose}><Ikon név="bezár" /></button>
-        </div>
-        <div className="fort-picker-list">
-          {available.map(d => {
-            const disabled = isOptionDisabled(d, fortélyok, fegyverNevek, nyelvPontKeret);
-            const suffix = buildSuffix(d, csoport, slotok, tsz, fortélyok, nyelvPontKeret);
-            const hasDetails = !!(d.leírás || d.fokok.some(f => f.fok >= 1 && f.hatás?.length) || d.kiterjeszti_normál.length || d.kiterjeszti_erős.length);
-            const isExpanded = expandedNév === d.név || (allExpanded && hasDetails);
-
-            return (
-              <div key={d.név} className={`fort-picker-item-wrap${disabled ? ' fort-picker-disabled' : ''}`}>
-                <div className="fort-picker-item-top" {...kattinthatóProps(() => handlePick(d.id), disabled)}>
-                  <span className="fort-picker-item-name">
-                    {d.név} <span className="fort-picker-item-maxfok">({d.maxfok})</span>
-                    {suffix && <span className="fort-picker-item-suffix">{suffix}</span>}
-                  </span>
-                  {d.md_fájl && <span className="md-link-wrap" onClick={e => e.stopPropagation()}><MdLink mdFájl={d.md_fájl} /></span>}
-                  {hasDetails && (
-                    <button
-                      type="button"
-                      className={`fort-picker-dot${isExpanded ? ' fort-picker-dot-active' : ''}`}
-                      onClick={e => { e.stopPropagation(); toggleItem(d.név); }}
-                      aria-label="Részletek"
-                    ><Ikon név="lenyit" /></button>
-                  )}
-                </div>
-                {isExpanded && (
-                  <FortelyDetails def={d} képzettségek={képzettségek} kepzettsegDefs={kepzettsegDefs} />
-                )}
-              </div>
-            );
-          })}
-          {csoport === 'szabad' && (
-            <div className="fort-picker-item-wrap">
-              <div className="fort-picker-item-top" {...kattinthatóProps(() => handlePick(EGYEDI_FORTELY_SENTINEL))}>
-                <span className="fort-picker-item-name">⭐ Egyedi fortély</span>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </OverlayPortal>
-  );
+  return <LenyithatóPicker cím="+ Új fortély" tételek={tételek} onVálaszt={onAdd} onClose={onClose} />;
 }
 
-// --- Pure helpers ---
-
-function buildSuffix(
-  d: FortelySummary, csoport: string, slotok: Fortely[],
-  tsz: number, fortélyok: Fortely[], nyelvPontKeret: number,
-): string {
-  const parts: string[] = [];
-
-  if (csoport === 'szabad') {
-    const maradt = Math.max(0, tsz - slotok.filter(s => !s.kiérdemelt).length);
-    if (maradt > 0) parts.push(`●${maradt}`);
-  } else if (d.ingyenes_perszint > 0) {
-    const ingyenesDb = ingyenesFortélyDb(d, tsz);
-    const maradt = Math.max(0, ingyenesDb - fortélyok.filter(f => f.id === d.id && !f.kiérdemelt).length);
-    if (maradt > 0) parts.push(`●${maradt}`);
-  } else if (d.kp_perfok < 0) {
-    parts.push(`🎁${Array.from({ length: d.maxfok }, (_, i) => Math.abs(d.kp_perfok) * (i + 1)).join('-')}KP`);
-  }
-
-  if (d.id === 'nyelvismeret') {
-    const maradt = nyelvPontKeret - nyelvPontHasznált(fortélyok);
-    if (maradt > 0) parts.push(`●${maradt}`);
-  }
-
-  return parts.join(' ');
+function vanRészlete(d: FortelySummary): boolean {
+  return !!d.leírás || d.kiterjeszti_normál.length > 0 || d.kiterjeszti_erős.length > 0
+    || d.fokok.some(f => f.fok >= 1 && f.hatás?.length > 0);
 }
 
-function isOptionDisabled(
-  d: FortelySummary, fortélyok: Fortely[], fegyverNevek: string[], nyelvPontKeret: number,
-): boolean {
-  if (isFreeTextPicker(d, RUNTIME_PICKER_TYPES) && fortélyok.filter(f => f.id === d.id).length >= MAX_AZONOS_FORTÉLY) return true;
-  if (d.többszörös_típus === 'fegyver') {
-    return fegyverNevek.length === 0 || fegyverNevek.every(n => fortélyok.some(f => f.id === d.id && f.elem === n));
-  }
-  if (d.id === 'nyelvismeret') return nyelvPontKeret - nyelvPontHasznált(fortélyok) <= 0;
+/** ●N = still N free ones in the quota, 🎁 = KP given back per grade. */
+function keretJelzés(d: FortelySummary, csoport: string, slotok: Fortely[], tsz: number, fortélyok: Fortely[], nyelvPontMaradt: number): string {
+  const vásárolt = (lista: Fortely[]) => lista.filter(f => !f.kiérdemelt).length;
+  const ingyenes = (maradt: number) => (maradt > 0 ? `●${maradt}` : '');
+
+  if (d.többszörös_típus === 'nyelv') return ingyenes(nyelvPontMaradt);
+  if (csoport === 'szabad') return ingyenes(tsz - vásárolt(slotok));
+  if (d.ingyenes_perszint > 0) return ingyenes(ingyenesFortélyDb(d, tsz) - vásárolt(fortélyok.filter(f => f.id === d.id)));
+  if (d.kp_perfok < 0) return `🎁${tartomány(1, d.maxfok).map(fok => fok * Math.abs(d.kp_perfok)).join('-')}KP`;
+  return '';
+}
+
+function nemVehetőFel(d: FortelySummary, fortélyok: Fortely[], fegyverNevek: string[], nyelvPontMaradt: number): boolean {
+  const felvettek = fortélyok.filter(f => f.id === d.id);
+  if (isFreeTextPicker(d, RUNTIME_PICKER_TYPES)) return felvettek.length >= MAX_AZONOS_FORTÉLY;
+  if (d.többszörös_típus === 'fegyver') return fegyverNevek.every(név => felvettek.some(f => f.elem === név));
+  if (d.többszörös_típus === 'nyelv') return nyelvPontMaradt <= 0;
   return false;
 }

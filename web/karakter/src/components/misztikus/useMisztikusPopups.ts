@@ -1,51 +1,66 @@
 import { useState } from 'react';
-import type { PopupState } from './types';
+import type { FortelySummary } from '../../engine/data-loader';
+import type { Fortely } from '../../engine/types';
+import { bontKépzKulcs, képzKulcs, TRADÍCIÓ_ID } from '../../engine/azonosito';
+import { felvételLépések } from '../common/FortelyFelvetel';
+import type { MisztikusPopup, MisztikusScreenProps } from './types';
 
-const EMPTY: PopupState = {
-  deleteTarget: null,
-  szintTarget: null,
-  promptTarget: null,
-  promptValue: '',
-  tradícióPicker: false,
-  tradícióAltípusPicker: null,
-  felvételDef: null,
-  misztFokTarget: null,
-  deleteFortIdx: null,
-  mágiaAkarata: false,
-};
+/** Popup state of the tab, together with the changes its popups make. */
+export function useMisztikusPopups({ setKépzettségek, setFortélyok }: Pick<MisztikusScreenProps, 'setKépzettségek' | 'setFortélyok'>) {
+  const [popup, setPopup] = useState<MisztikusPopup | null>(null);
+  const zár = () => setPopup(null);
 
-export function useMisztikusPopups() {
-  const [state, setState] = useState<PopupState>(EMPTY);
+  /** Added at level 1 right away, then its level can be chosen. */
+  function képzettségFelvétele(kulcs: string) {
+    setKépzettségek(prev => [...prev, { ...bontKépzKulcs(kulcs), szint: 1 }]);
+    setPopup({ fajta: 'szint', kulcs });
+  }
 
-  const actions = {
-    openDelete: (név: string) => setState(s => ({ ...s, deleteTarget: név })),
-    closeDelete: () => setState(s => ({ ...s, deleteTarget: null })),
+  function képzettségTörlése(kulcs: string) {
+    setKépzettségek(prev => prev.filter(k => képzKulcs(k) !== kulcs));
+    zár();
+  }
 
-    openSzint: (név: string) => setState(s => ({ ...s, szintTarget: név })),
-    closeSzint: () => setState(s => ({ ...s, szintTarget: null })),
+  /** Level 0 = not taken; the misztérium of the character's faj is listed even then, so it may have to be added here. */
+  function szintVálasztva(kulcs: string, szint: number) {
+    if (szint === 0) { képzettségTörlése(kulcs); return; }
+    setKépzettségek(prev => (
+      prev.some(k => képzKulcs(k) === kulcs)
+        ? prev.map(k => (képzKulcs(k) === kulcs ? { ...k, szint } : k))
+        : [...prev, { ...bontKépzKulcs(kulcs), szint }]
+    ));
+    zár();
+  }
 
-    openPrompt: (target: string) => setState(s => ({ ...s, promptTarget: target, promptValue: '' })),
-    setPromptValue: (v: string) => setState(s => ({ ...s, promptValue: v })),
-    closePrompt: () => setState(s => ({ ...s, promptTarget: null })),
+  function tradícióVálasztva(tradíció: string, altípus?: string) {
+    képzettségFelvétele(`${TRADÍCIÓ_ID}/${altípus ? `${tradíció} (${altípus})` : tradíció}`);
+  }
 
-    openTradíció: () => setState(s => ({ ...s, tradícióPicker: true })),
-    closeTradíció: () => setState(s => ({ ...s, tradícióPicker: false })),
+  function fortélyFelvétele(def: FortelySummary) {
+    if (felvételLépések(def).length > 0) setPopup({ fajta: 'fortélyFelvétel', def });
+    else fortélyHozzáadva({ id: def.id, fok: 1, elem: '' });
+  }
 
-    openAltípus: (név: string) => setState(s => ({ ...s, tradícióPicker: false, tradícióAltípusPicker: név })),
-    closeAltípus: () => setState(s => ({ ...s, tradícióAltípusPicker: null, tradícióPicker: true })),
+  function fortélyHozzáadva(fortély: Fortely) {
+    setFortélyok(prev => [...prev, fortély]);
+    zár();
+  }
 
-    openFelvétel: (def: PopupState['felvételDef']) => setState(s => ({ ...s, felvételDef: def })),
-    closeFelvétel: () => setState(s => ({ ...s, felvételDef: null })),
+  function fokVálasztva(idx: number, fok: number) {
+    setFortélyok(prev => prev.map((f, i) => (i === idx ? { ...f, fok } : f)));
+    zár();
+  }
 
-    openFok: (idx: number) => setState(s => ({ ...s, misztFokTarget: idx })),
-    closeFok: () => setState(s => ({ ...s, misztFokTarget: null })),
+  function fortélyTörlése(idx: number) {
+    setFortélyok(prev => prev.filter((_, i) => i !== idx));
+    zár();
+  }
 
-    openDeleteFort: (idx: number) => setState(s => ({ ...s, deleteFortIdx: idx })),
-    closeDeleteFort: () => setState(s => ({ ...s, deleteFortIdx: null })),
-
-    openMágiaAkarata: () => setState(s => ({ ...s, mágiaAkarata: true })),
-    closeMágiaAkarata: () => setState(s => ({ ...s, mágiaAkarata: false })),
+  return {
+    popup, setPopup, zár,
+    képzettségFelvétele, képzettségTörlése, szintVálasztva, tradícióVálasztva,
+    fortélyFelvétele, fortélyHozzáadva, fokVálasztva, fortélyTörlése,
   };
-
-  return { state, actions };
 }
+
+export type MisztikusActions = ReturnType<typeof useMisztikusPopups>;

@@ -23,11 +23,9 @@ export interface FortelyCsoportProps {
   collapsed: boolean;
   gameMode: boolean;
   tsz: number;
-  többszörösNevek: Set<string>;
   fortélyok: Fortely[];
   fegyverNevek: string[];
   nyelvtanulásSzint: number;
-  nyelvFokLabels: Record<number, string>;
   képzettségek: Kepzettseg[];
   /** A karakter fajának ajánlott fortélyai (max fok) - `faj` követelmény. */
   fajFortélyok: Record<string, number>;
@@ -38,20 +36,18 @@ export interface FortelyCsoportProps {
   onFokChange: (globalIdx: number, fok: number) => void;
   onRemove: (idx: number) => void;
   onHint: (msg: string) => void;
-  infoTarget: string | null;
+  infoTarget: number | null;
 }
 
 export interface FortelyRowProps {
   slot: Fortely;
   def?: FortelySummary;
-  globalIdx: number;
   gameMode: boolean;
   isOpen: boolean;
   isIngyenes: boolean;
   overLimit: boolean;
   kiterjesztHiányos: boolean;
   nyelvPontKeret?: number;
-  nyelvFokLabels: Record<number, string>;
   képzettségek: Kepzettseg[];
   fortélyok: Fortely[];
   data: GameData;
@@ -64,15 +60,5 @@ export interface FortelyRowProps {
   onRemove: () => void;
 }
 
-export interface DeleteTarget {
-  idx: number;
-  név: string;
-  fok: number;
-}
-
-/** Felvétel előtti fortély (kiérdemelt-kérdés): a karakter-fortély alakja fok nélkül. */
-export interface SzabadTypePicker {
-  id: string;
-  elem: string;
-  kiterjeszti?: string[];
-}
+/** Fortély being taken: everything but the grade and how it was earned. */
+export type FortélyJelölt = Pick<Fortely, 'id' | 'elem' | 'kiterjeszti'>;

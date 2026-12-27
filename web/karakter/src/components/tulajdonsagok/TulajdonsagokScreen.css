@@ -6,24 +6,17 @@
 
 .tul-screen { padding-bottom: 20px; }
 
-/* --- Fejléc --- */
+/* --- Fejléc (Becenév, Név, Szint, Faj, Kor, Anyanyelv, Játékos): one compact line list, no separate boxes --- */
 .tul-header {
   display: flex;
-  gap: 0;
-  margin-bottom: 10px;
   font-size: 16px;
   color: var(--text);
 }
 
-.tul-header-col { flex-direction: column; gap: 4px; }
+.tul-header-col { flex-direction: column; }
 
-.tul-header-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 6px 12px;
-  user-select: none;
-}
+.tul-header-box, .tul-faj-row { border-bottom: 1px solid var(--border-light); padding: 7px 4px; }
+.tul-header-box { user-select: none; }
 
 .tul-header-full { width: 100%; }
 .tul-becenev-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -52,26 +45,18 @@
 .tul-kapszula-resz:active { background: var(--border-light); }
 .tul-kapszula-elotortenet { padding: 0 8px; color: var(--text-soft); border-right: 1px solid var(--border-input); }
 .tul-kapszula-jk { padding: 0 10px; color: var(--text); }
-.tul-kapszula-jk.jk { color: #81c784; }  /* JK: green text (light --success) */
-.tul-header-two-col { display: flex; gap: 6px; width: 100%; }
+.tul-kapszula-jk.jk { color: var(--color-elony); }  /* JK: green text (light --success) */
+.tul-header-two-col { display: flex; gap: 16px; width: 100%; }
 .tul-header-flex1 { flex: 1; }
 .tul-header-label { color: var(--text-dim); }
 
-.tul-faj-row {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-
-.tul-faj-kor-row { display: flex; gap: 6px; margin-bottom: 10px; }
+.tul-faj-row { font-size: 16px; cursor: pointer; }
+.tul-faj-kor-row { display: flex; gap: 16px; }
 .tul-faj-kor-row .tul-faj-row:first-child { flex: 1; }
 
-/* --- Tulajdonság pont sáv --- */
-.tul-pont-bar-styled { padding: 4px 8px; font-size: 13px; color: var(--text-dim); }
+/* --- Tulajdonság pont sáv: a readable status line --- */
+.tul-pont-bar-styled { padding: 8px 4px 10px; font-size: 14px; color: var(--text-soft); }
+.tul-pont-bar-styled.he-error { font-weight: bold; }
 
 /* --- Tulajdonságok grid --- */
 .tul-grid {
@@ -113,16 +98,10 @@
 /* Csoport fejléc → base: .csoport-label (common.css) */
 .kep-csoport-label { color: var(--color-kepzettseg); }
 
-.kep-csoport-arrow { font-size: 17px; margin-left: 2px; display: inline-flex; color: var(--text-dim); }  /* after the label + count */
-.kep-row-wrapper { margin-bottom: 1px; }
-
 /* Sor → base: .item-row (common.css) */
-.kep-név { font-size: 17px; color: var(--text); }
 .kep-szint { font-size: 17px; font-weight: bold; color: var(--text); min-width: 18px; text-align: right; }
 .kep-szint-zero { color: var(--error); }
 .kep-szint-high { color: var(--success); }
-.kep-over { color: var(--error) !important; }
-.kep-right { display: flex; align-items: center; gap: 6px; }
 
 .kep-header-actions {
   display: flex;
@@ -132,25 +111,7 @@
   margin-right: 8px;
 }
 
-/* Törlés → base: .item-delete (common.css) */
-
-/* Info panel → base: .info-panel (common.css) */
-
-/* --- Popup szint grid --- */
-.kep-szint-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 36px);
-  gap: 6px;
-  justify-content: center;
-}
-
 .tul-val-grid { grid-template-columns: repeat(5, 40px); }
-
-.kep-szint-grid .fort-fok-btn.active {
-  border-color: var(--success);
-  background: var(--success);
-  color: #000;
-}
 
 /* --- TSZ grid --- */
 .tsz-grid {
@@ -193,7 +154,6 @@
 /* Vallás picker */
 .vallas-picker { max-height: 80vh; overflow-y: auto; }
 .vallas-picker-list { max-height: 70vh; overflow-y: auto; }
-.vallas-active { border-color: var(--success) !important; background: rgba(76, 175, 80, 0.15); }
 
 /* Test karakter reset gomb */
 .tul-test-reset-btn {
@@ -207,493 +167,3 @@
   padding: 2px 4px;
 }
 .tul-test-reset-btn:active { opacity: 1; }
-
-/* --- Képzettségpróba dobás (Játék mód) --- */
-.kep-proba-dice-btn { cursor: pointer; }  /* look: .kocka-chip (common.css) */
-.kep-proba-dice-btn:active { border-color: var(--text-soft); }
-
-.kep-proba-popup {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 260px;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-.kep-proba-header {
-  font-size: 15px;
-  font-weight: normal;
-  color: var(--text);
-  text-align: center;
-  position: relative;
-}
-.kep-proba-close-btn {
-  position: absolute;
-  /* The visible X stroke sits 0.25em inside the SVG box: shift the box so the stroke lines up with
-     the column titles below (they start 6px in, see .kep-proba-oszlop-cim padding) */
-  left: calc(6px - 0.25em);
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  font-size: 26px;
-  cursor: pointer;
-  color: var(--text-dim);
-  padding: 2px 6px 2px 0;
-  line-height: 1;
-}
-.kep-proba-close-btn:active { color: var(--text); }
-.kep-proba-reset-btn {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  font-size: 24px;  /* was 36px for the old ⟲ glyph; the SVG icon is 1em, so 36px overflowed the popup top */
-  cursor: pointer;
-  color: var(--text);
-  padding: 2px 6px;
-  line-height: 1;
-  opacity: 0.8;
-  z-index: 1;
-}
-.kep-proba-reset-btn:disabled { opacity: 0.3; cursor: default; }
-.kep-proba-reset-btn:not(:disabled):active { opacity: 1; }
-.kep-proba-subtitle {
-  text-align: center;
-  color: var(--color-kepzettseg);
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: -6px;
-}
-
-/* Villódzó 💡 info ikon a próbadobás magyarázathoz */
-.kep-proba-info-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
-  padding: 0 4px;
-  vertical-align: middle;
-  animation: kep-proba-info-glow 1.6s ease-in-out infinite;
-}
-@keyframes kep-proba-info-glow {
-  0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 0 transparent); }
-  50%      { opacity: 1; filter: drop-shadow(0 0 4px #ffd54f); }
-}
-
-/* Próbadobás magyarázat popup.
-   Szélesség: az effektív app-szélesség 90%-a. Az .app konténer max-width: 600px
-   (styles/layout.css), ezért desktopon 540px a felső korlát, keskeny ablakon 90vw. */
-.kep-proba-info-popup {
-  width: min(90vw, 540px);
-  box-sizing: border-box;
-  max-height: 70vh;
-  overflow-y: auto;
-}
-.kep-proba-info-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.kep-proba-info-line {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
-  text-align: left;
-}
-.kep-proba-row {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.kep-proba-kit-btn { width: 100%; text-align: left; }
-/* A Helyzetfüggő módosítók chip megnyitáskori figyelemfelkeltő villanása (egyszeri, 3 ütem, majd leáll).
-   Ritkán jelenik meg (főleg a Tulajdonságpróbánál), ezért a megnyitáskor jelezni kell a létét. */
-.kep-proba-kit-flash { animation: kep-proba-kit-villan 0.5s ease-in-out 3; }
-@keyframes kep-proba-kit-villan {
-  0%, 100% { border-color: var(--border-input); box-shadow: none; }
-  50% { border-color: var(--warning); box-shadow: 0 0 7px 1px rgba(255, 179, 0, 0.5); }
-}
-.kep-proba-neh-tobbi { text-align: center; opacity: 0.7; padding: 2px 0; }
-.kep-proba-dual-list {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.kep-proba-dual-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.kep-proba-dual-col .he-field-btn { white-space: nowrap; }
-/* Tiltott célszám-chip (pl. Ellenpróba, amíg Másodlagos próba aktív): szürke + nem kattintható. */
-.kep-proba-dual-col .he-field-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-/* Domináns tulajdonság (data: domináns_tulajdonságok): enyhén világosabb háttér a kiemeléshez.
-   Csak nem-aktív állapotban - a kiválasztott (vallas-active) gomb saját erősebb kiemelést kap. */
-.kep-proba-dominans:not(.vallas-active) {
-  background: rgba(255, 255, 255, 0.13);
-}
-
-/* Kiterjesztés státusz pötty (kicsi, mint a Szabad fortély pötty) */
-.kep-proba-dot-green, .kep-proba-dot-yellow, .kep-proba-dot-red {
-  font-size: 11px;
-  margin-left: 4px;
-  display: inline-block;
-  transform: translateY(-1px);
-}
-.kep-proba-dot-green { color: #66bb6a; }
-.kep-proba-dot-yellow { color: #ffca28; }
-.kep-proba-dot-red { color: var(--color-negative); }
-/* Long-press affordancia jelző a többszörös kiterjesztő fortélyoknál (teljesül/nem váltás). */
-.kep-proba-kit-longpress { float: right; opacity: 0.4; font-size: 12px; }
-
-.kep-proba-summary {
-  text-align: center;
-  font-family: monospace;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 6px;
-}
-.kep-proba-sum-total { font-size: 22px; font-weight: bold; color: var(--text); }
-.kep-proba-vs { color: var(--text-muted); font-size: 13px; margin: 0 4px; }
-.kep-proba-celszam { color: var(--color-taktika); font-size: 22px; font-weight: bold; }  /* target number: TÉ blue (red read as an error) */
-.kep-proba-eh { color: #e08a8a; font-size: 13px; }
-.kep-proba-rolls { font-size: 13px; color: var(--text-dim); font-family: monospace; }
-.kep-proba-roll-sel { color: var(--text); font-weight: bold; }
-.kep-proba-bontas-nyil { background: none; border: 0; cursor: pointer; color: var(--text-dim); padding: 0 6px; margin-left: 4px; line-height: 0; vertical-align: middle; transition: transform 0.15s; }
-.kep-proba-bontas-nyil.nyitva { transform: rotate(180deg); }
-
-.kep-proba-eh-előny { color: #81c784; }
-
-.kep-proba-tiltott {
-  text-align: center;
-  color: var(--color-negative);
-  font-weight: bold;
-  font-size: 16px;
-  padding: 8px 0;
-}
-.kep-proba-biztos {
-  text-align: center;
-  color: var(--success);
-  font-weight: bold;
-  font-size: 16px;
-  padding: 8px 0;
-}
-
-.kep-proba-result {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.kep-proba-result-num {
-  font-size: 48px;
-  font-weight: bold;
-  color: var(--text);
-  font-family: monospace;
-}
-.kep-proba-result-vs { color: var(--text-muted); font-size: 0.55em; }
-.kep-proba-result-cel { color: var(--color-negative); }
-.kep-proba-siker { color: var(--success); font-weight: bold; font-size: 20px; }
-.kep-proba-sikertelen { color: var(--color-negative); font-weight: bold; font-size: 20px; }
-
-/* Helyettesítés */
-.kep-proba-strike { text-decoration: line-through; opacity: 0.5; }
-
-/* --- Extrák szekció (Összetett, Vállalás, Ellenpróba) --- */
-/* Tulajdonságpróba Extrák (accordion nélkül, közvetlenül): E/H sor + összetett sor. */
-.kep-proba-extras-flat {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-.kep-proba-eh-row {
-  display: flex;
-  gap: 6px;
-}
-.kep-proba-eh-row .kep-proba-extras-btn { flex: 1 1 0; width: auto; }
-.kep-proba-osszetett-row {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-}
-/* Érzék-választó (alkategóriás státusz, pl. Érzékvesztés: Látás): több chip → tördelhető sor */
-.kep-proba-erzek-row {
-  flex-wrap: wrap;
-  align-items: center;
-  margin: 6px 0;
-}
-/* A közös extras-btn fix 36px (V1 / +1M) - itt a felirat hossza szerint, a sort kitöltve, egy sorban */
-.kep-proba-erzek-row .kep-proba-extras-btn {
-  flex: 1 1 auto;
-  width: auto;
-  padding: 0 6px;
-  white-space: nowrap;
-}
-.kep-proba-extras-btn {
-  width: 36px;
-  height: 30px;
-  border-radius: 4px;
-  border: 1px solid var(--border-input);
-  background: var(--input-bg);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.kep-proba-extras-btn:disabled { opacity: 0.3; cursor: default; }
-.kep-proba-extras-btn-active {
-  /* Same selected look as the Tulajdonság / Célszám columns: faded blue fill, no loud green block */
-  border-color: rgba(144, 202, 249, 0.5);
-  background: rgba(144, 202, 249, 0.22);
-  color: var(--text);
-  font-weight: bold;
-}
-
-/* Szituációs módosítók popup */
-.kep-proba-szit-popup {
-  max-width: min(420px, 92vw);
-  max-height: 70vh;
-  overflow-y: auto;
-}
-.kep-proba-szit-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.kep-proba-szit-cat {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.kep-proba-szit-label {
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-.kep-proba-szit-items {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.kep-proba-szit-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
-}
-.kep-proba-szit-item:active { opacity: 0.7; }
-.kep-proba-szit-item-active {
-  border-color: var(--text-muted);
-  background: rgba(136, 136, 136, 0.12);
-}
-.kep-proba-szit-item-active.kep-proba-szit-pos {
-  border-color: var(--success);
-  background: rgba(80, 200, 120, 0.12);
-}
-.kep-proba-szit-item-active.kep-proba-szit-neg {
-  border-color: var(--danger, #e55);
-  background: rgba(230, 80, 80, 0.12);
-}
-.kep-proba-szit-val {
-  font-family: monospace;
-  font-weight: 700;
-  min-width: 28px;
-  text-align: right;
-  flex-shrink: 0;
-}
-.kep-proba-szit-desc {
-  opacity: 0.85;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.kep-proba-szit-pos .kep-proba-szit-val { color: var(--success); }
-.kep-proba-szit-neg .kep-proba-szit-val { color: var(--danger, #e55); }
-span.kep-proba-szit-pos { color: var(--success); font-weight: 700; }
-span.kep-proba-szit-neg { color: var(--danger, #e55); font-weight: 700; }
-.kep-proba-szit-old { color: var(--text-muted); font-weight: 400; }
-.kep-proba-szit-arrow { color: var(--text-muted); margin: 0 3px; font-size: 11px; }
-.kep-proba-szit-new { color: var(--success); font-weight: 700; }
-.kep-proba-szit-enyhitett .kep-proba-szit-desc { color: #ccc; }
-.kep-proba-szit-sum-footer {
-  margin-top: 10px;
-  font-family: monospace;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
-}
-
-/* Összetett próba eredmény sorok */
-.kep-proba-osszetett-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-  font-size: 14px;
-  font-family: monospace;
-}
-.kep-proba-osszetett-sor {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.kep-proba-osszetett-fail { opacity: 0.8; }
-.kep-proba-osszetett-label { color: var(--text-dim); flex: 1; }
-.kep-proba-osszetett-sum { font-weight: bold; color: var(--text); min-width: 24px; text-align: right; }
-.kep-proba-osszetett-ok { color: var(--success); font-weight: bold; }
-.kep-proba-osszetett-x { color: var(--color-negative); font-weight: bold; }
-
-/* Vállalás eredmény */
-.kep-proba-vallalás-result {
-  font-size: 13px;
-  color: var(--text-dim);
-  font-family: monospace;
-  margin-top: 4px;
-  text-align: center;
-}
-.kep-proba-vallalás-krit {
-  color: var(--color-negative);
-  font-weight: bold;
-}
-
-/* Felszerelés-túlterhelés figyelmeztetés a próba-popupban */
-
-
-/* --- Képzettségpróba, plan B: two plain columns (no chip boxes), labeled; everything stays one tap --- */
-.kep-proba-oszlop-cim { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.3px; padding: 0 6px 2px; }
-.kep-proba-dual-list { gap: 12px; }
-.kep-proba-dual-col { gap: 1px; }
-.kep-proba-dual-col .he-field-btn {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-  background: none; border: 1px solid transparent; border-radius: 4px;
-  padding: 5px 6px; font-size: 14px; text-align: left;
-}
-.kep-proba-dual-col .he-field-btn b { font-family: monospace; }
-/* Célszám column: number first (fixed width), then its name */
-.kep-proba-celszam-col .he-field-btn { justify-content: flex-start; }
-.kep-proba-celszam-col .he-field-btn b { min-width: 2ch; text-align: right; }
-.kep-proba-dual-col .he-field-btn.vallas-active { background: rgba(144, 202, 249, 0.22); border-color: transparent !important; color: var(--text); font-weight: bold; }  /* !important: beats the global .vallas-active green frame */
-/* Domináns tulajdonság: blue tone only (no mark, no background block) */
-.kep-proba-dual-col .kep-proba-dominans:not(.vallas-active) { background: none; color: var(--color-taktika); }
-/* Modifier pills */
-.kep-proba-kapszulak { display: flex; flex-wrap: wrap; gap: 6px; }
-.kep-proba-kapszulak:empty { display: none; }
-.kep-proba-kapszulak .kep-proba-row { display: contents; }
-.kep-proba-kapszulak .kep-proba-kit-btn { width: auto; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
-/* Kiterjesztő + Helyzetfüggő: one row, two equal pills */
-.kep-proba-kapszulak { flex-wrap: nowrap; }
-/* Each button = two fixed lines (caption + value), so the height never depends on the selected label */
-.kep-proba-kapszulak .kep-proba-kit-btn {
-  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  border-radius: 8px; padding: 6px 10px; text-align: left; line-height: 1.25;
-}
-.kep-proba-kap-cim { font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.kep-proba-kap-ertek { display: block; width: 100%; white-space: normal; overflow-wrap: break-word; font-size: 14px; font-weight: bold; }  /* wraps at words */
-.kep-proba-kap-jel { white-space: nowrap; }
-.kep-proba-kap-jel.kep-proba-dot-green, .kep-proba-kap-jel.kep-proba-dot-yellow, .kep-proba-kap-jel.kep-proba-dot-red { margin-left: 0; }
-.kep-proba-kap-ures { font-weight: normal; color: var(--text-muted); }
-.kep-proba-kapszulak .kep-proba-szit-btn { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
-.kep-proba-szit-cim { flex: 0 0 auto; max-width: none; white-space: normal; overflow: visible; text-overflow: clip; font-size: 12px; line-height: 1.3; }  /* never truncated: the value gives way, not the caption */
-/* Tulajdonságpróba: the chip is alone in its row → one-line caption, 1px larger */
-.kep-proba-szit-cim-egysor { font-size: 13px; }
-.kep-proba-szit-ertek { flex-shrink: 0; font-family: monospace; font-size: 20px; font-weight: bold; line-height: 1; position: relative; }
-.kep-proba-szit-ertek.kep-proba-kap-ures { font-weight: normal; }
-.kep-proba-szit-enyhitve { position: absolute; top: -4px; right: -8px; font-size: 9px; color: var(--success); }
-/* Helyettesítés / Vállalás / Összetett: small icon buttons next to the skill name */
-.kep-proba-hely-btn {
-  background: none; border: 1px solid var(--border-input); border-radius: 4px; padding: 1px 4px; margin-left: 6px;
-  color: var(--text-dim); font-size: 14px; line-height: 1; vertical-align: middle; cursor: pointer;
-}
-.kep-proba-hely-btn.aktiv { color: var(--color-taktika); border-color: var(--color-taktika); background: rgba(144, 202, 249, 0.15); }
-
-/* --- Identity block (Becenév, Név, Szint, Faj, Kor, Anyanyelv, Játékos): one compact line list, no separate boxes --- */
-.tul-header { margin-bottom: 0; }
-.tul-header-col { gap: 0; }
-.tul-header-box, .tul-faj-row {
-  background: none; border: none; border-bottom: 1px solid var(--border-light); border-radius: 0; padding: 7px 4px;
-}
-.tul-header-two-col, .tul-faj-kor-row { gap: 16px; }
-.tul-faj-kor-row { margin-bottom: 0; }
-/* Tulajdonság pontok: a readable status line (was 13px dim text) */
-.tul-pont-bar-styled { padding: 8px 4px 10px; font-size: 14px; color: var(--text-soft); }
-.tul-pont-bar-styled.he-error { font-weight: bold; }
-
-/* Próba mód bar (Ismert / Rejtett / Ellen) at the top of the Célszám column - same segmented look as the other bars */
-.proba-mod-sav { display: flex; border: 1px solid var(--border-input); border-radius: 6px; overflow: hidden; margin-bottom: 4px; }
-.proba-mod-sav button {
-  flex: 1; min-width: 0; padding: 5px 0; background: none; border: none; border-left: 1px solid var(--border-input);
-  color: var(--text-soft); font-size: 12px; cursor: pointer;
-}
-.proba-mod-sav button:first-child { border-left: none; }
-.proba-mod-sav button.active { background: rgba(144, 202, 249, 0.22); color: var(--text); font-weight: bold; }
-.proba-mod-sav button:disabled { opacity: 0.35; cursor: default; }
-.kep-proba-celszam-lista { display: flex; flex-direction: column; gap: 1px; }
-/* Rejtett: numbers faded (still tappable - a tap switches back to Ismert) */
-.kep-proba-celszam-lista.halvany { opacity: 0.4; }
-
-/* Kiterjesztő picker: "Törzstudás része" row - green check icon */
-.kep-proba-torzs-pipa { color: #81c784; margin-left: 4px; }
-
-/* Próba popups: Összetett / Vállalás chip next to the name ("2M" / "V2" text once chosen) */
-.kep-proba-osszetett-chip { font-family: monospace; font-size: 13px; font-weight: bold; padding: 2px 5px; }
-.kep-proba-hely-btn:disabled { opacity: 0.35; cursor: default; }
-/* Helyettesítés picker: width cap so very long skill names (Arkánum: …) wrap instead of widening the popup;
-   the "(3 → 1)" level part never breaks apart */
-.kep-proba-hely-popup { max-width: min(300px, 85vw); }
-.kep-proba-hely-szint { white-space: nowrap; }
-/* Vállalás / Összetett próba / Helyettesítés pickers: one shared option text size (1px under the .he-field-btn 16px) */
-.kep-proba-valaszto .he-field-btn { font-size: 15px; }
-
-/* Mode bar inside the half-width Célszám column: smaller text, so "Ismert" (bold) fits its segment */
-.kep-proba-dual-col .proba-mod-sav button { font-size: 11px; padding: 5px 1px; }
-
-/* Tulajdonságpróba: Célszám rows ~7% larger than the shared .kep-proba-dual-col base (14px, 5px 6px) - easier to hit */
-.kep-proba-celszam-nagy .he-field-btn { font-size: 15px; padding: 5.5px 6.5px; }
-
-/* Képzettségpróba popup: every text element +1px (Tulajdonságpróba unchanged). Sub-popups are portals
-   (not descendants), so they keep their own sizes. Icon-only buttons (✕, ⟲, 💡, ⇄, kézi kocka, ±) are not scaled. */
-.kep-proba-popup-kepz { font-size: 17px; }
-.kep-proba-popup-kepz .kep-proba-header { font-size: 16px; }
-.kep-proba-popup-kepz .kep-proba-subtitle { font-size: 17px; }
-.kep-proba-popup-kepz .kep-proba-osszetett-chip { font-size: 14px; }
-.kep-proba-popup-kepz .kep-proba-fizikai-toggle { font-size: 13px; }
-.kep-proba-popup-kepz .kep-proba-oszlop-cim { font-size: 12px; }
-.kep-proba-popup-kepz .kep-proba-dual-col .he-field-btn { font-size: 15px; }
-.kep-proba-popup-kepz .kep-proba-dual-col .proba-mod-sav button { font-size: 12px; }
-.kep-proba-popup-kepz .kep-proba-extras-btn { font-size: 14px; }
-.kep-proba-popup-kepz .kep-proba-kapszulak .kep-proba-kit-btn { font-size: 14px; }
-.kep-proba-popup-kepz .kep-proba-kap-cim { font-size: 12px; }
-.kep-proba-popup-kepz .kep-proba-kap-ertek { font-size: 15px; }
-.kep-proba-popup-kepz .kep-proba-szit-cim { font-size: 13px; }
-.kep-proba-popup-kepz .kep-proba-szit-ertek { font-size: 21px; }
-.kep-proba-popup-kepz .elony-lepteto-ertek { font-size: 16px; }
-.kep-proba-popup-kepz .forras-lista, .kep-proba-popup-kepz .forras-vissza { font-size: 13px; }
-.kep-proba-popup-kepz .kep-proba-sum-total, .kep-proba-popup-kepz .kep-proba-celszam { font-size: 23px; }
-.kep-proba-popup-kepz .kep-proba-vs { font-size: 14px; }
-.kep-proba-popup-kepz .kep-proba-kepzetlen-jel { font-size: 12px; }
-.kep-proba-popup-kepz .kep-proba-tiltott, .kep-proba-popup-kepz .kep-proba-biztos { font-size: 17px; }
-.kep-proba-popup-kepz .kep-proba-result-num { font-size: 49px; }
-.kep-proba-popup-kepz .kep-proba-siker, .kep-proba-popup-kepz .kep-proba-sikertelen { font-size: 21px; }
-.kep-proba-popup-kepz .kep-proba-rolls, .kep-proba-popup-kepz .kep-proba-vallalás-result { font-size: 14px; }
-.kep-proba-popup-kepz .kep-proba-osszetett-rows { font-size: 15px; }

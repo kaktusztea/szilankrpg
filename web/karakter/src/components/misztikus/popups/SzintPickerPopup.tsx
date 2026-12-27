@@ -1,29 +1,32 @@
-import { OverlayPortal } from '../../common/OverlayPortal';
-import { MAX_KÉPZETTSÉG_SZINT } from '../../../ui-constants';
+import { GridPickerPopup } from '../../common/GridPickerPopup';
+import { tartomány } from '../../../engine/utils';
+
+/** A faj misztériuma mindig látszik, ezért 0-ra is állítható (a többi képzettség törléssel tűnik el). */
+const FAJ_MISZTÉRIUM_PREFIX = 'faj_misztérium_';
 
 interface Props {
-  target: string;
+  /** Képzettség-kulcs (`id` vagy `id/elem`). */
+  kulcs: string;
+  /** Megjelenített név; a "Csoport: név" alakból csak a név látszik. */
+  név: string;
   currentSzint: number;
+  /** `konstansok.arányok.képzettség_max_szint` */
+  maxSzint: number;
   onPick: (szint: number) => void;
   onClose: () => void;
 }
 
-export function SzintPickerPopup({ target, currentSzint, onPick, onClose }: Props) {
-  const displayName = target.includes(':') ? target.split(':')[1].trim() : target;
-  const minSzint = target.startsWith('Faj misztérium') ? 0 : 1;
-  const options = Array.from({ length: MAX_KÉPZETTSÉG_SZINT + 1 - minSzint }, (_, i) => i + minSzint);
-
+export function SzintPickerPopup({ kulcs, név, currentSzint, maxSzint, onPick, onClose }: Props) {
+  const minSzint = kulcs.startsWith(FAJ_MISZTÉRIUM_PREFIX) ? 0 : 1;
+  const rövidNév = név.split(':').pop()!.trim();
   return (
-    <OverlayPortal dismissible onClose={onClose}>
-      <div className="kep-prompt" onClick={e => e.stopPropagation()}>
-        <label>{displayName} - szint:</label>
-        <div className="kep-szint-grid">
-          {options.map(n => (
-            <button key={n} className={`fort-fok-btn szin-kepzettseg${currentSzint === n ? ' active' : ''}`}
-              onClick={() => onPick(n)}>{n}</button>
-          ))}
-        </div>
-      </div>
-    </OverlayPortal>
+    <GridPickerPopup
+      label={`${rövidNév} - szint:`}
+      szín="kepzettseg"
+      values={tartomány(minSzint, maxSzint)}
+      current={currentSzint}
+      onSelect={onPick}
+      onCancel={onClose}
+    />
   );
 }

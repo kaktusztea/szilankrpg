@@ -1,173 +1,117 @@
-import type { GameData } from '../../engine/data-loader';
-import { bontKépzKulcs } from '../../engine/azonosito';
-import type { KepzettsegSlot } from './types';
-import { GridPickerPopup } from './popups';
-import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
-import { KorPicker } from './KorPicker';
+import { useState } from 'react';
+import type { Karakter } from '../../engine/types';
+import { képzKulcs, képzettségTeljesNév } from '../../engine/azonosito';
+import { tartomány } from '../../engine/utils';
+import { MAX_FREETEXT_NÉV, MAX_NÉV, MAX_BECENÉV } from '../../ui-constants';
+import { GridPickerPopup } from '../common/GridPickerPopup';
 import { OverlayPortal } from '../common/OverlayPortal';
-import { getDisplayName } from './helpers';
-import { SZINT_VALUES, MAX_FREETEXT_NÉV, MAX_NÉV, MAX_BECENÉV } from '../../ui-constants';
 import { TextInputPopup } from '../common/TextInputPopup';
+import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
+import { PopupOverlay } from '../PopupOverlay';
+import type { Props as ScreenProps } from './types';
+import { képzettségBeszúrva } from './helpers';
+import { KorPicker } from './KorPicker';
 
-interface PromptState { alapId: string }
-interface DeleteTarget { idx: number; név: string; szint: number }
+/** The open popup of the Tulajdonságok tab. */
+export type TulajdonságPopup =
+  | { fajta: 'nevek' }
+  | { fajta: 'tsz' }
+  | { fajta: 'kor' }
+  | { fajta: 'játékos' }
+  /** Free-text element of a new képzettség, then its level. */
+  | { fajta: 'alnév'; alapId: string }
+  | { fajta: 'szint'; kulcs: string }
+  | { fajta: 'törlés'; idx: number };
 
-export interface PopupState {
-  promptState: PromptState | null;
-  promptValue: string;
-  deleteTarget: DeleteTarget | null;
-  pendingNew: { kulcs: string; insertAt: number } | null;
-  editingNevek: boolean;
-  tempNév: string;
-  tempBecenév: string;
-  editingTsz: boolean;
-  editingKor: boolean;
-  editingJátékos: boolean;
-  tempJátékos: string;
+interface Props extends Pick<ScreenProps, 'data' | 'setKépzettségek' | 'setNév' | 'setBecenév' | 'setTsz' | 'setKor' | 'setJátékos'> {
+  karakter: Karakter;
+  popup: TulajdonságPopup | null;
+  setPopup: (popup: TulajdonságPopup) => void;
+  onClose: () => void;
 }
 
-export const INITIAL_POPUP_STATE: PopupState = {
-  promptState: null, promptValue: '', deleteTarget: null, pendingNew: null,
-  editingNevek: false, tempNév: '', tempBecenév: '',
-  editingTsz: false, editingKor: false, editingJátékos: false, tempJátékos: ''
-};
+export function TulajdonsagokPopups({ data, karakter, popup, setPopup, onClose, setKépzettségek, setNév, setBecenév, setTsz, setKor, setJátékos }: Props) {
+  const { min_tsz, max_tsz, képzettség_max_szint } = data.konstansok.arányok;
 
-interface Props {
-  data: GameData;
-  setKépzettségek: React.Dispatch<React.SetStateAction<KepzettsegSlot[]>>;
-  popup: PopupState;
-  setPopup: React.Dispatch<React.SetStateAction<PopupState>>;
-  onConfirmPrompt: () => void;
-  // Setterek
-  setNév: (v: string) => void;
-  setBecenév: (v: string) => void;
-  tsz: number;
-  setTsz: (v: number) => void;
-  kor: number;
-  setKor: (v: number) => void;
-  setJátékos: (v: string) => void;
+  switch (popup?.fajta) {
+    case 'nevek':
+      return (
+        <NevekPopup név={karakter.név} becenév={karakter.becenév} onClose={onClose}
+          onMent={(név, becenév) => { setBecenév(becenév); if (név) setNév(név); /* the name cannot be empty */ }} />
+      );
+    case 'játékos':
+      return <JátékosPopup játékos={karakter.játékos} onMent={setJátékos} onClose={onClose} />;
+    case 'tsz':
+      return (
+        <GridPickerPopup label="Tapasztalati szint" values={tartomány(min_tsz, max_tsz)} current={karakter.tsz} gridClass="tsz-grid"
+          onSelect={tsz => { setTsz(tsz); onClose(); }} onCancel={onClose} />
+      );
+    case 'kor':
+      return (
+        <OverlayPortal dismissible onClose={onClose}>
+          <KorPicker kor={karakter.kor} onSelect={setKor} />
+        </OverlayPortal>
+      );
+    case 'alnév':
+      return (
+        <AlnévPopup felirat={`${képzettségTeljesNév(popup.alapId, data)} - alnév:`} onClose={onClose}
+          onConfirm={alnév => setPopup({ fajta: 'szint', kulcs: `${popup.alapId}/${alnév}` })} />
+      );
+    case 'szint':
+      return (
+        <GridPickerPopup label={`${képzettségTeljesNév(popup.kulcs, data)} - szint:`} szín="kepzettseg"
+          values={tartomány(1, képzettség_max_szint)} current={0}
+          onSelect={szint => { setKépzettségek(prev => képzettségBeszúrva(prev, popup.kulcs, szint)); onClose(); }} onCancel={onClose} />
+      );
+    case 'törlés':
+      return (
+        <DeleteConfirmPopup label={képzettségTeljesNév(képzKulcs(karakter.képzettségek[popup.idx]), data)} buttonText="Képzettség törlése"
+          onConfirm={() => { setKépzettségek(prev => prev.filter((_, i) => i !== popup.idx)); onClose(); }} onClose={onClose} />
+      );
+    default:
+      return null;
+  }
 }
 
-export function TulajdonsagokPopups({
-  data, setKépzettségek,
-  popup, setPopup, onConfirmPrompt,
-  setNév, setBecenév, tsz, setTsz, kor, setKor, setJátékos
-}: Props) {
-  const p = popup;
-  const close = (fields: Partial<PopupState>) => setPopup(prev => ({ ...prev, ...fields }));
-  const saveNevek = () => {
-    setBecenév(p.tempBecenév.trim());
-    if (p.tempNév.trim()) setNév(p.tempNév.trim()); // a név nem lehet üres
-    close({ editingNevek: false });
-  };
-  const saveJátékos = () => { setJátékos(p.tempJátékos.trim()); close({ editingJátékos: false }); };
+/** Becenév + Név szerkesztő: egy ablak, nincs OK/Mégse - a mellé-katt menti és zár, Escape elvet */
+function NevekPopup({ név, becenév, onMent, onClose }: { név: string; becenév: string; onMent: (név: string, becenév: string) => void; onClose: () => void }) {
+  const [újNév, setÚjNév] = useState(név);
+  const [újBecenév, setÚjBecenév] = useState(becenév);
+  const ment = () => { onMent(újNév.trim(), újBecenév.trim()); onClose(); };
 
-  const tszValues = Array.from(
-    { length: data.konstansok.arányok.max_tsz - data.konstansok.arányok.min_tsz + 1 },
-    (_, i) => i + data.konstansok.arányok.min_tsz
+  return (
+    <PopupOverlay onClose={ment} onEscape={onClose}>
+      <label htmlFor="tul-becenev-input">{`Becenév (max ${MAX_BECENÉV})`}</label>
+      <input id="tul-becenev-input" autoFocus maxLength={MAX_BECENÉV} value={újBecenév}
+        onChange={e => setÚjBecenév(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter') document.getElementById('tul-nev-input')?.focus(); }} />
+      <label htmlFor="tul-nev-input">Név</label>
+      <input id="tul-nev-input" maxLength={MAX_NÉV} value={újNév}
+        onChange={e => setÚjNév(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter') ment(); }} />
+    </PopupOverlay>
   );
+}
 
-  return (<>
-    {/* Szabad szöveges képzettség alnév */}
-    {p.promptState && (
-      <TextInputPopup
-        label={`${getDisplayName(p.promptState.alapId, data.kepzettsegDefs)} - alnév:`}
-        value={p.promptValue}
-        onChange={v => close({ promptValue: v })}
-        onConfirm={onConfirmPrompt}
-        onCancel={() => close({ promptState: null })}
-        maxLength={MAX_FREETEXT_NÉV}
-        disabled={!p.promptValue.trim()}
-      />
-    )}
+/** Játékos szerkesztő: no OK / Mégse - Enter or tap outside saves and closes, Escape discards */
+function JátékosPopup({ játékos, onMent, onClose }: { játékos: string; onMent: (játékos: string) => void; onClose: () => void }) {
+  const [érték, setÉrték] = useState(játékos);
+  const ment = () => { onMent(érték.trim()); onClose(); };
 
-    {/* Képzettség törlés megerősítő */}
-    {p.deleteTarget && (
-      <DeleteConfirmPopup
-        label={p.deleteTarget.név}
-        buttonText="Képzettség törlése"
-        onConfirm={() => {
-          setKépzettségek(prev => prev.filter((_, i) => i !== p.deleteTarget!.idx));
-          close({ deleteTarget: null });
-        }}
-        onClose={() => close({ deleteTarget: null })}
-      />
-    )}
+  return (
+    <PopupOverlay onClose={ment} onEscape={onClose}>
+      <label htmlFor="tul-jatekos-input">Játékos neve</label>
+      <input id="tul-jatekos-input" autoFocus maxLength={MAX_NÉV} value={érték}
+        onChange={e => setÉrték(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter') ment(); }} />
+    </PopupOverlay>
+  );
+}
 
-    {/* Új képzettség szint választó */}
-    {/* Új képzettség szint választó - a képzettség csak szint választáskor kerül be */}
-    {p.pendingNew && (
-      <GridPickerPopup
-        label={`${getDisplayName(p.pendingNew.kulcs, data.kepzettsegDefs)} - szint:`}
-        szín="kepzettseg"
-        values={SZINT_VALUES}
-        current={0}
-        onSelect={n => {
-          const { kulcs, insertAt } = p.pendingNew!;
-          setKépzettségek(prev => {
-            const arr = [...prev];
-            arr.splice(insertAt, 0, { ...bontKépzKulcs(kulcs), szint: n });
-            return arr;
-          });
-          close({ pendingNew: null });
-        }}
-        onCancel={() => close({ pendingNew: null })}
-      />
-    )}
-
-    {/* Becenév + Név szerkesztő: egy ablak, nincs OK/Mégse - a mellé-katt menti és zár, Escape elvet */}
-    {p.editingNevek && (
-      <OverlayPortal
-        dismissible
-        onClose={saveNevek}
-        onEscape={() => close({ editingNevek: false })}
-      >
-        <div className="kep-prompt">
-          <label htmlFor="tul-becenev-input">{`Becenév (max ${MAX_BECENÉV})`}</label>
-          <input id="tul-becenev-input" autoFocus maxLength={MAX_BECENÉV} value={p.tempBecenév}
-            onChange={e => close({ tempBecenév: e.target.value })}
-            onKeyDown={e => { if (e.key === 'Enter') document.getElementById('tul-nev-input')?.focus(); }} />
-          <label htmlFor="tul-nev-input">Név</label>
-          <input id="tul-nev-input" maxLength={MAX_NÉV} value={p.tempNév}
-            onChange={e => close({ tempNév: e.target.value })}
-            onKeyDown={e => { if (e.key === 'Enter') saveNevek(); }} />
-        </div>
-      </OverlayPortal>
-    )}
-
-    {/* TSZ választó */}
-    {p.editingTsz && (
-      <GridPickerPopup
-        label="Tapasztalati szint"
-        values={tszValues}
-        current={tsz}
-        onSelect={n => { setTsz(n); close({ editingTsz: false }); }}
-        onCancel={() => close({ editingTsz: false })}
-        gridClass="tsz-grid"
-      />
-    )}
-
-    {/* Kor választó */}
-    {p.editingKor && (
-      <OverlayPortal dismissible onClose={() => close({ editingKor: false })}>
-        <KorPicker kor={kor} onSelect={v => setKor(v)} />
-      </OverlayPortal>
-    )}
-
-    {/* Játékos szerkesztő: no OK / Mégse - Enter or tap outside saves and closes, Escape discards */}
-    {p.editingJátékos && (
-      <OverlayPortal
-        dismissible
-        onClose={saveJátékos}
-        onEscape={() => close({ editingJátékos: false })}
-      >
-        <div className="kep-prompt">
-          <label htmlFor="tul-jatekos-input">Játékos neve</label>
-          <input id="tul-jatekos-input" autoFocus maxLength={MAX_NÉV} value={p.tempJátékos}
-            onChange={e => close({ tempJátékos: e.target.value })}
-            onKeyDown={e => { if (e.key === 'Enter') saveJátékos(); }} />
-        </div>
-      </OverlayPortal>
-    )}
-  </>);
+function AlnévPopup({ felirat, onConfirm, onClose }: { felirat: string; onConfirm: (alnév: string) => void; onClose: () => void }) {
+  const [alnév, setAlnév] = useState('');
+  return (
+    <TextInputPopup label={felirat} value={alnév} onChange={setAlnév} maxLength={MAX_FREETEXT_NÉV}
+      disabled={!alnév.trim()} onConfirm={() => onConfirm(alnév.trim())} onCancel={onClose} />
+  );
 }

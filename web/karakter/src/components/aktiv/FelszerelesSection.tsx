@@ -1,9 +1,13 @@
-import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
 import type { Hely, Karakter, FelszerelésTárgy } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
+import { Ikon } from '../common/Ikon';
 import { OverlayPortal } from '../common/OverlayPortal';
-import { felszerelésMax, felszerelésTerhelés, felszerelésSorok, felszerelésHátrány, type FelszerelésSor, helyBeállítva } from '../../engine/felszereles';
+import {
+  felszerelésMax, felszerelésTerhelés, felszerelésSorok, felszerelésHátrány, helyBeállítva, type FelszerelésHátrány,
+} from '../../engine/felszereles';
+import { tartomány } from '../../engine/utils';
+import './Felszereles.css';
 
 interface Props {
   karakter: Karakter;
@@ -11,15 +15,17 @@ interface Props {
   data: GameData;
 }
 
-type Méret = 'kicsi' | 'közepes' | 'nagy';
-const MÉRET_LABEL: Record<Méret, string> = { kicsi: 'kicsi', közepes: 'közepes', nagy: 'nagy' };
-const NINCS_LABEL = 'nincs nálad';
-const KÜLSŐ_LABEL = 'külső tárolóban';
+type Méret = FelszerelésTárgy['méret'];
+const MÉRETEK: Méret[] = ['kicsi', 'közepes', 'nagy'];
+const HELY_LABEL: Record<Hely, string> = { nincs: 'nincs nálad', külső: 'külső tárolóban' };
+const HELYEK = Object.keys(HELY_LABEL) as Hely[];
 
-/** Melyik sor pickerje nyílt: auto (fix-érték méret-neve) vagy kézi (index). */
-type PickerTarget =
-  | { fajta: 'auto'; sor: FelszerelésSor; fixMéret: Méret }
-  | { fajta: 'kézi'; idx: number };
+/** The open size / place picker of a row. */
+interface Választó {
+  méretek: Méret[];
+  onMéret: (méret: Méret) => void;
+  onHely: (hely: Hely) => void;
+}
 
 /**
  * Felszerelés accordion (Verziók/Napló/Jegyzetek overlay legfelső eleme).
@@ -30,170 +36,150 @@ type PickerTarget =
  */
 export function FelszerelesSection({ karakter, setKarakter, data }: Props) {
   const [open, setOpen] = useState(false);
-  const [picker, setPicker] = useState<PickerTarget | null>(null);
+  const [választó, setVálasztó] = useState<Választó | null>(null);
 
   const max = felszerelésMax(karakter, data);
   const terhelés = felszerelésTerhelés(karakter, data);
-  const sorok = felszerelésSorok(karakter, data);
-  const hátrány = felszerelésHátrány(terhelés, max, data);
-  const túlterhelt = terhelés > max;
+  const { méret_pont } = data.konstansok.felszerelés;
+  const autoSorok = felszerelésSorok(karakter, data).filter(s => s.típus !== 'kézi');
+  const { tárgyak } = karakter.felszerelés;
 
-  const autoSorok = sorok.filter(s => s.típus !== 'kézi');
+  /** The size an automatic row counts as: the largest one its points reach. */
+  const pontMérete = (pont: number): Méret => [...MÉRETEK].reverse().find(m => méret_pont[m] <= pont) ?? 'kicsi';
 
-  // Kézi tárgyak + mindig egy üres sor a végén.
-  const kézi = karakter.felszerelés.tárgyak;
-
-  function setKézi(tárgyak: FelszerelésTárgy[]) {
-    setKarakter(prev => prev ? { ...prev, felszerelés: { ...prev.felszerelés, tárgyak } } : prev);
+  function setTárgyak(módosít: (tárgyak: FelszerelésTárgy[]) => FelszerelésTárgy[]) {
+    setKarakter(prev => prev && { ...prev, felszerelés: { ...prev.felszerelés, tárgyak: módosít(prev.felszerelés.tárgyak) } });
   }
-
-  function setKéziNév(idx: number, név: string) {
-    if (idx === kézi.length) {
-      // Üres sorba írtak → új tárgy (default közepes, nálad), ami után megjelenik a következő üres sor.
-      if (név.trim()) setKézi([...kézi, { név, méret: 'közepes' }]);
-    } else {
-      const next = kézi.slice();
-      next[idx] = { ...next[idx], név };
-      setKézi(next);
-    }
-  }
-
-  function setKéziMéret(idx: number, méret: Méret) {
-    // Méret választása visszahelyezi a tárgyat „nálad" állapotba.
-    setKézi(kézi.map((t, i) => (i === idx ? { ...t, méret, hely: undefined } : t)));
-  }
-
-  function setKéziHely(idx: number, hely: Hely) {
-    const next = kézi.slice();
-    next[idx] = { ...next[idx], hely };
-    setKézi(next);
-  }
-
-  function törölKézi(idx: number) {
-    setKézi(kézi.filter((_, i) => i !== idx));
-  }
-
-  const setAutoHely = (sor: FelszerelésSor, hely?: Hely) => setKarakter(prev => (prev ? helyBeállítva(prev, sor.kulcs, hely) : prev));
-
-  /** A sor méret-chip felirata (háromállapot). */
-  function chipLabel(sor: FelszerelésSor): string {
-    if (sor.külső) return KÜLSŐ_LABEL;
-    if (!sor.számít) return NINCS_LABEL;
-    return `${sor.pont}`;
-  }
+  const setTárgy = (idx: number, mezők: Partial<FelszerelésTárgy>) =>
+    setTárgyak(lista => lista.map((t, i) => (i === idx ? { ...t, ...mezők } : t)));
+  const setAutoHely = (kulcs: string, hely?: Hely) => setKarakter(prev => prev && helyBeállítva(prev, kulcs, hely));
 
   return (
     <details className="naplo-cp-section" open={open} onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
       <summary className="naplo-cp-summary">
         <Ikon név="lenyit" className="naplo-cp-nyil" />
         Felszerelés
-        <span className="felsz-dots" title={`Max: ${max} / Aktuális: ${terhelés}`}>
-          {Array.from({ length: max }, (_, i) => (
-            <span key={`k-${i}`} className={`felsz-dot${i < terhelés ? ' filled' : ''}`} />
-          ))}
-          {túlterhelt && Array.from({ length: terhelés - max }, (_, i) => (
-            <span key={`t-${i}`} className="felsz-dot filled over" />
-          ))}
-        </span>
+        <TerhelésPöttyök max={max} terhelés={terhelés} />
       </summary>
 
-      {túlterhelt && (
-        <div className="felsz-warning">
-          {/* md/010_03_06: -1 / -2 → Hátrány; below -2 the Hátrány no longer matters (no fighting, auto failure) */}
-          {hátrány.nemHarcol
-            ? <>⚠ Túlterhelt ({max - terhelés}): nem tud harcolni, a Fizikai próbák automatikus kudarcok</>
-            : <>⚠ Túlterhelt ({max - terhelés}): Hátrány{hátrány.ehSzint} a Fizikai próbákra</>}
-        </div>
-      )}
+      {terhelés > max && <Túlterhelt túllépés={terhelés - max} hátrány={felszerelésHátrány(terhelés, max, data)} />}
 
       <table className="felsz-table">
         <thead>
           <tr><th>Név</th><th>Méret</th><th aria-label="törlés"></th></tr>
         </thead>
         <tbody>
-          {/* AUTO sorok (fegyver/pajzs/páncél) - read-only név, háromállapotú chip */}
-          {autoSorok.map(sor => {
-            const fixMéret: Méret = sor.pont >= 2 ? 'nagy' : sor.pont === 1 ? 'közepes' : 'kicsi';
-            return (
-              <tr key={`auto-${sor.kulcs}`} className={sor.számít ? '' : 'felsz-row-off'}>
-                <td>{sor.név}</td>
-                <td>
-                  <button
-                    className="felsz-chip he-field-btn"
-                    onClick={() => setPicker({ fajta: 'auto', sor, fixMéret })}
-                  >
-                    {chipLabel(sor)}
-                  </button>
-                </td>
-                <td>
-                  {sor.számít && (
-                    <button className="felsz-torol" title="Nincs a karakternél" onClick={() => setAutoHely(sor, 'nincs')}><Ikon név="bezár" /></button>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-
-          {/* Kézi tárgyak + 1 üres sor a végén */}
-          {[...kézi, { név: '', méret: 'közepes' as Méret } as FelszerelésTárgy].map((t, idx) => {
-            const üres = idx === kézi.length;
-            const külső = t.hely === 'külső';
-            const nincs = t.hely === 'nincs';
-            const kiszürke = külső || nincs;
-            const chip = külső ? KÜLSŐ_LABEL : nincs ? NINCS_LABEL : `${data.konstansok.felszerelés.méret_pont[t.méret]}`;
-            return (
-              <tr key={`kézi-${idx}`} className={!üres && kiszürke ? 'felsz-row-off' : ''}>
-                <td>
-                  <input
-                    className="felsz-nev-input"
-                    value={t.név}
-                    placeholder={üres ? '+ új tárgy' : ''}
-                    onChange={e => setKéziNév(idx, e.target.value)}
-                  />
-                </td>
-                <td>
-                  {!üres && (
-                    <button className="felsz-chip he-field-btn" onClick={() => setPicker({ fajta: 'kézi', idx })}>
-                      {chip}
-                    </button>
-                  )}
-                </td>
-                <td>
-                  {!üres && (
-                    <button className="felsz-torol" title="Tárgy törlése" onClick={() => törölKézi(idx)}><Ikon név="bezár" /></button>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
+          {autoSorok.map(sor => (
+            <Sor key={`auto-${sor.kulcs}`}
+              név={sor.név}
+              hely={helye(sor.külső, sor.számít)}
+              pont={sor.pont}
+              onChip={() => setVálasztó({
+                méretek: [pontMérete(sor.pont)],
+                onMéret: () => setAutoHely(sor.kulcs),
+                onHely: hely => setAutoHely(sor.kulcs, hely),
+              })}
+              törlés={sor.számít ? { title: 'Nincs a karakternél', onClick: () => setAutoHely(sor.kulcs, 'nincs') } : undefined}
+            />
+          ))}
+          {/* One array: the empty row keeps its key (and the focus) when typing into it creates the item. */}
+          {[
+            ...tárgyak.map((t, idx) => (
+              <Sor key={`kézi-${idx}`}
+                név={<NévMező név={t.név} onChange={név => setTárgy(idx, { név })} />}
+                hely={t.hely}
+                pont={méret_pont[t.méret]}
+                onChip={() => setVálasztó({
+                  méretek: MÉRETEK,
+                  onMéret: méret => setTárgy(idx, { méret, hely: undefined }), // choosing a size also puts it back "on you"
+                  onHely: hely => setTárgy(idx, { hely }),
+                })}
+                törlés={{ title: 'Tárgy törlése', onClick: () => setTárgyak(lista => lista.filter((_, i) => i !== idx)) }}
+              />
+            )),
+            <Sor key={`kézi-${tárgyak.length}`}
+              név={<NévMező név="" placeholder="+ új tárgy"
+                onChange={név => { if (név.trim()) setTárgyak(lista => [...lista, { név, méret: 'közepes' }]); }} />}
+            />,
+          ]}
         </tbody>
       </table>
 
-      {picker && (
-        <OverlayPortal dismissible onClose={() => setPicker(null)}>
-          <div className="kep-prompt-box felsz-picker">
-            {picker.fajta === 'auto' ? (
-              <>
-                <button className="felsz-picker-opt" onClick={() => { setAutoHely(picker.sor); setPicker(null); }}>
-                  {MÉRET_LABEL[picker.fixMéret]} ({picker.sor.pont})
-                </button>
-                <button className="felsz-picker-opt" onClick={() => { setAutoHely(picker.sor, 'nincs'); setPicker(null); }}>{NINCS_LABEL}</button>
-                <button className="felsz-picker-opt" onClick={() => { setAutoHely(picker.sor, 'külső'); setPicker(null); }}>{KÜLSŐ_LABEL}</button>
-              </>
-            ) : (
-              <>
-                {(['kicsi', 'közepes', 'nagy'] as Méret[]).map(m => (
-                  <button key={m} className="felsz-picker-opt" onClick={() => { setKéziMéret(picker.idx, m); setPicker(null); }}>
-                    {MÉRET_LABEL[m]} ({data.konstansok.felszerelés.méret_pont[m]})
-                  </button>
-                ))}
-                <button className="felsz-picker-opt" onClick={() => { setKéziHely(picker.idx, 'nincs'); setPicker(null); }}>{NINCS_LABEL}</button>
-                <button className="felsz-picker-opt" onClick={() => { setKéziHely(picker.idx, 'külső'); setPicker(null); }}>{KÜLSŐ_LABEL}</button>
-              </>
-            )}
-          </div>
-        </OverlayPortal>
+      {választó && (
+        <HelyVálasztó {...választó} méretPont={méret_pont} onClose={() => setVálasztó(null)} />
       )}
     </details>
+  );
+}
+
+/** Place of an automatic row; armour that is simply not worn also counts as "not on you". */
+function helye(külső: boolean, számít: boolean): Hely | undefined {
+  if (külső) return 'külső';
+  return számít ? undefined : 'nincs';
+}
+
+function TerhelésPöttyök({ max, terhelés }: { max: number; terhelés: number }) {
+  return (
+    <span className="felsz-dots" title={`Max: ${max} / Aktuális: ${terhelés}`}>
+      {tartomány(1, max).map(i => <span key={`k-${i}`} className={`felsz-dot${i <= terhelés ? ' filled' : ''}`} />)}
+      {tartomány(max + 1, terhelés).map(i => <span key={`t-${i}`} className="felsz-dot filled over" />)}
+    </span>
+  );
+}
+
+/** md/010_03_06: -1 / -2 → Hátrány; below -2 the Hátrány no longer matters (no fighting, auto failure). */
+function Túlterhelt({ túllépés, hátrány }: { túllépés: number; hátrány: FelszerelésHátrány }) {
+  return (
+    <div className="felsz-warning">
+      {hátrány.nemHarcol
+        ? <>⚠ Túlterhelt ({-túllépés}): nem tud harcolni, a Fizikai próbák automatikus kudarcok</>
+        : <>⚠ Túlterhelt ({-túllépés}): Hátrány{hátrány.ehSzint} a Fizikai próbákra</>}
+    </div>
+  );
+}
+
+interface SorProps {
+  név: React.ReactNode;
+  hely?: Hely;
+  /** No point = the empty row: no chip, no delete button. */
+  pont?: number;
+  onChip?: () => void;
+  törlés?: { title: string; onClick: () => void };
+}
+
+function Sor({ név, hely, pont, onChip, törlés }: SorProps) {
+  return (
+    <tr className={hely ? 'felsz-row-off' : ''}>
+      <td>{név}</td>
+      <td>
+        {pont !== undefined && (
+          <button className="felsz-chip he-field-btn" onClick={onChip}>{hely ? HELY_LABEL[hely] : pont}</button>
+        )}
+      </td>
+      <td>
+        {törlés && (
+          <button className="felsz-torol" title={törlés.title} onClick={törlés.onClick}><Ikon név="bezár" /></button>
+        )}
+      </td>
+    </tr>
+  );
+}
+
+function NévMező({ név, placeholder = '', onChange }: { név: string; placeholder?: string; onChange: (név: string) => void }) {
+  return <input className="felsz-nev-input" value={név} placeholder={placeholder} onChange={e => onChange(e.target.value)} />;
+}
+
+function HelyVálasztó({ méretek, onMéret, onHely, méretPont, onClose }: Választó & { méretPont: Record<string, number>; onClose: () => void }) {
+  return (
+    <OverlayPortal dismissible onClose={onClose}>
+      <div className="kep-prompt-box felsz-picker">
+        {méretek.map(m => (
+          <button key={m} className="felsz-picker-opt" onClick={() => { onMéret(m); onClose(); }}>{m} ({méretPont[m]})</button>
+        ))}
+        {HELYEK.map(h => (
+          <button key={h} className="felsz-picker-opt" onClick={() => { onHely(h); onClose(); }}>{HELY_LABEL[h]}</button>
+        ))}
+      </div>
+    </OverlayPortal>
   );
 }

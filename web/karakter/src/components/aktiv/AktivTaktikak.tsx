@@ -4,7 +4,7 @@ import type { GameData } from '../../engine/data-loader';
 import type { Karakter, Session, PushUndo, SetSession } from '../../engine/types';
 import { fmtHatás, fmtHatásSzöveg } from '../formatters';
 import { TaktikaPickerPopup } from '../picker/TaktikaPickerPopup';
-import type { TaktikaHatásPerElem } from './aktiv-calc';
+import type { FortélySor, TaktikaHatásPerElem } from './aktiv-calc';
 import { isTaktikaAllowed } from '../../engine/taktika/taktika-megkotes';
 import { getTaktikaMods } from '../../engine/taktika/taktika-helpers';
 import { taktikaDef } from '../../engine/lookup';
@@ -18,7 +18,7 @@ interface Props {
   setSession: SetSession;
   pushUndo: PushUndo;
   taktikaHatásPerElem: TaktikaHatásPerElem[];
-  taktikaFortélyok: Map<string, { név: string; fok: number; hatás: string; aktív: boolean }[]>;
+  taktikaFortélyok: Map<string, FortélySor[]>;
   eseményNév: (id: string) => string;
 }
 

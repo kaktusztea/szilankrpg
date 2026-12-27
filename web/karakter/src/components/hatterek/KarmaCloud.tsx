@@ -12,28 +12,28 @@ interface KarmaCloudProps {
 }
 
 export function KarmaCloud({ entries, aktív, gameMode, onToggle, onRemove, getMultiEntries, isMaxed }: KarmaCloudProps) {
+  const felvettek = entries.flatMap(({ név, többszörös }) => {
+    if (többszörös) return getMultiEntries(név, 'karma').map(e => ({ név: e, onClick: () => { if (!gameMode) onRemove(e, 'karma'); } }));
+    return aktív.includes(név) ? [{ név, onClick: () => onToggle(név, 'karma', false) }] : [];
+  });
+  // Nothing to choose from in game mode.
+  const választhatók = gameMode ? [] : entries
+    .filter(e => e.többszörös || !aktív.includes(e.név))
+    .sort((a, b) => a.név.localeCompare(b.név, 'hu'));
+
+  function osztály({ név, többszörös }: KarmaHátterEntry): string {
+    if (!többszörös) return 'hatter-tag';
+    return `hatter-tag hatter-tag-multi${isMaxed?.(név, 'karma') ? ' hatter-tag-disabled' : ''}`;
+  }
+
   return (
     <div className="hatter-cloud">
-      {/* Active entries first */}
-      {entries.flatMap(entry =>
-        entry.többszörös
-          ? getMultiEntries(entry.név, 'karma').map((e, i) => (
-              <span key={`a-${e}-${i}`} className="hatter-tag active" onClick={() => !gameMode && onRemove(e, 'karma')}>
-                {e}
-              </span>
-            ))
-          : aktív.includes(entry.név)
-            ? [<span key={`a-${entry.név}`} className="hatter-tag active" onClick={() => onToggle(entry.név, 'karma', false)}>{entry.név}</span>]
-            : []
-      )}
-      {/* Picker / inactive entries - hidden in game mode */}
-      {!gameMode && [...entries].sort((a, b) => a.név.localeCompare(b.név, 'hu')).map(entry =>
-        entry.többszörös
-          ? <span key={entry.név} className={`hatter-tag hatter-tag-multi${isMaxed?.(entry.név, 'karma') ? ' hatter-tag-disabled' : ''}`} onClick={() => onToggle(entry.név, 'karma', true)}>{entry.név}</span>
-          : !aktív.includes(entry.név)
-            ? <span key={entry.név} className="hatter-tag" onClick={() => onToggle(entry.név, 'karma', false)}>{entry.név}</span>
-            : null
-      )}
+      {felvettek.map(({ név, onClick }, i) => (
+        <span key={`a-${név}-${i}`} className="hatter-tag active" onClick={onClick}>{név}</span>
+      ))}
+      {választhatók.map(e => (
+        <span key={e.név} className={osztály(e)} onClick={() => onToggle(e.név, 'karma', !!e.többszörös)}>{e.név}</span>
+      ))}
     </div>
   );
 }

@@ -1,110 +1,81 @@
-import { fegyverFelvéve } from '../../engine/fegyver-id';
 import { useState } from 'react';
-import type { FortelySummary } from '../../engine/data-loader';
-import type { GameData } from '../../engine/data-loader';
+import type { FortelySummary, GameData } from '../../engine/data-loader';
 import type { Fortely, Karakter } from '../../engine/types';
-import type { SzabadTypePicker } from './types';
+import type { FortélyJelölt } from './types';
 import { EGYEDI_FORTELY_SENTINEL } from '../../ui-constants';
 import { EGYEDI_FORTÉLY_ID } from '../../engine/azonosito';
 import { fortélyDef } from '../../engine/lookup';
+import { fegyverPótolva } from './helpers';
+
+/** The open popup of the Fortélyok tab; the first four are the steps of taking a new fortély. */
+export type FortélyPopup =
+  | { fajta: 'elem'; def: FortelySummary }
+  | { fajta: 'egyedi' }
+  | { fajta: 'kiérdemelt'; jelölt: FortélyJelölt }
+  | { fajta: 'fok'; jelölt: FortélyJelölt }
+  | { fajta: 'törlés'; idx: number };
 
 interface Opts {
   data: GameData;
-  fortélyok: Fortely[];
   setFortélyok: React.Dispatch<React.SetStateAction<Fortely[]>>;
-  karakter: Karakter;
   setKarakter: React.Dispatch<React.SetStateAction<Karakter | null>>;
 }
 
-export function useFortelyActions({ data, setFortélyok, karakter, setKarakter }: Opts) {
-  const [pendingFort, setPendingFort] = useState<Fortely | null>(null);
-  const [multiPickerDef, setMultiPickerDef] = useState<FortelySummary | null>(null);
-  const [szabadTypePicker, setSzabadTypePicker] = useState<SzabadTypePicker | null>(null);
-  const [egyediPicker, setEgyediPicker] = useState(false);
+/** Taking, changing and deleting fortélyok. Nothing is added before the last step: cancelling leaves no undo entry. */
+export function useFortelyActions({ data, setFortélyok, setKarakter }: Opts) {
+  const [popup, setPopup] = useState<FortélyPopup | null>(null);
 
-  function setFok(idx: number, fok: number) {
-    setFortélyok(prev => prev.map((f, i) => i === idx ? { ...f, fok } : f));
+  const setFok = (idx: number, fok: number) => setFortélyok(prev => prev.map((f, i) => (i === idx ? { ...f, fok } : f)));
+  const hozzáad = (f: Fortely) => setFortélyok(prev => [...prev, f]);
+
+  /** Everything but the grade is known. */
+  function fokKérése(jelölt: FortélyJelölt) {
+    if ((fortélyDef(data, jelölt.id)?.maxfok ?? 1) > 1) {
+      setPopup({ fajta: 'fok', jelölt });
+    } else {
+      hozzáad({ ...jelölt, fok: 1 });
+      setPopup(null);
+    }
   }
 
-  function addFortely(id: string) {
-    if (id === EGYEDI_FORTELY_SENTINEL) {
-      setEgyediPicker(true);
-      return;
-    }
+  function felvétel(id: string) {
     const def = fortélyDef(data, id);
-    if (def && def.csoport === 'szabad') {
-      if (def.többszörös_típus) { setMultiPickerDef(def); return; }
-      // Felvett / Kiérdemelt choice only for kiérdemelhető (yaml); otherwise added directly (szabad maxfok = 1)
-      if (def.kiérdemelhető) { setSzabadTypePicker({ id, elem: '' }); return; }
+    if (id === EGYEDI_FORTELY_SENTINEL) setPopup({ fajta: 'egyedi' });
+    else if (def?.többszörös_típus) setPopup({ fajta: 'elem', def });
+    else if (def?.csoport === 'szabad' && def.kiérdemelhető) setPopup({ fajta: 'kiérdemelt', jelölt: { id, elem: '' } });
+    else fokKérése({ id, elem: '' });
+  }
+
+  function elemVálasztva(def: FortelySummary, elem: string) {
+    const jelölt = { id: def.id, elem };
+    if (def.kiérdemelhető) setPopup({ fajta: 'kiérdemelt', jelölt });
+    else fokKérése(jelölt);
+  }
+
+  function egyediMegadva(név: string, kiterjeszti: string[]) {
+    const jelölt: FortélyJelölt = { id: EGYEDI_FORTÉLY_ID, elem: név };
+    if (kiterjeszti.length > 0) jelölt.kiterjeszti = kiterjeszti;
+    setPopup({ fajta: 'kiérdemelt', jelölt });
+  }
+
+  function kiérdemeltVálasztva(jelölt: FortélyJelölt, kiérdemelt: boolean) {
+    hozzáad(kiérdemelt ? { ...jelölt, fok: 1, kiérdemelt } : { ...jelölt, fok: 1 });
+    setPopup(null);
+  }
+
+  function fokVálasztva(jelölt: FortélyJelölt, fok: number) {
+    hozzáad({ ...jelölt, fok });
+    // Mesterfegyver for a weapon the character does not have yet: the weapon comes with it.
+    if (fortélyDef(data, jelölt.id)?.többszörös_típus === 'fegyver') {
+      setKarakter(prev => prev && fegyverPótolva(prev, jelölt.elem, data));
     }
-    if (def && def.többszörös_típus) { setMultiPickerDef(def); return; }
-    // maxfok > 1: defer the insert until the user picks a fok (cancel = no add, no undo)
-    if (def && def.maxfok > 1) {
-      setPendingFort({ id, fok: 0, elem: '' });
-      return;
-    }
-    setFortélyok(prev => [...prev, { id, fok: 1, elem: '' }]);
+    setPopup(null);
   }
 
-  function confirmEgyedi(név: string, kiterjeszti: string[]) {
-    setEgyediPicker(false);
-    setSzabadTypePicker({ id: EGYEDI_FORTÉLY_ID, elem: név, kiterjeszti: kiterjeszti.length > 0 ? kiterjeszti : undefined });
+  function töröl(idx: number) {
+    setFortélyok(prev => prev.filter((_, i) => i !== idx));
+    setPopup(null);
   }
 
-  function addMultiInstance(subName: string) {
-    if (!multiPickerDef) return;
-    if (multiPickerDef.kiérdemelhető) {
-      setSzabadTypePicker({ id: multiPickerDef.id, elem: subName });
-      setMultiPickerDef(null);
-      return;
-    }
-    // maxfok > 1: defer the insert until the user picks a fok (cancel = no add, no undo)
-    if (multiPickerDef.maxfok > 1) {
-      setPendingFort({ id: multiPickerDef.id, fok: 0, elem: subName });
-      setMultiPickerDef(null);
-      return;
-    }
-    setFortélyok(prev => [...prev, { id: multiPickerDef.id, fok: 1, elem: subName }]);
-    setMultiPickerDef(null);
-  }
-
-  function confirmSzabad(kiérdemelt: boolean) {
-    if (!szabadTypePicker) return;
-    const p = szabadTypePicker;
-    setFortélyok(prev => [...prev, {
-      id: p.id, fok: 1, elem: p.elem,
-      ...(kiérdemelt ? { kiérdemelt: true } : {}),
-      ...(p.kiterjeszti ? { kiterjeszti: p.kiterjeszti } : {}),
-    }]);
-    setSzabadTypePicker(null);
-  }
-
-  function confirmFok(fok: number) {
-    if (!pendingFort) return;
-    setFortélyok(prev => [...prev, { ...pendingFort, fok }]);
-    // Auto-add weapon to karakter.fegyverek if this is a weapon-type fortély (Mesterfegyver)
-    if (fortélyDef(data, pendingFort.id)?.többszörös_típus === 'fegyver' && pendingFort.elem) {
-      ensureFegyverOnKarakter(pendingFort.elem);
-    }
-    setPendingFort(null);
-  }
-
-  /** If the weapon is not yet in karakter.fegyverek, add it automatically. */
-  function ensureFegyverOnKarakter(fegyverNév: string) {
-    const already = karakter.fegyverek.some(f => f.alap.toLowerCase() === fegyverNév.toLowerCase());
-    if (already) return;
-    const defaultAnyag = (data.konstansok.fegyver_anyagok as string[])[0] ?? '';
-    setKarakter(prev => {
-      if (!prev) return prev;
-      if (prev.fegyverek.some(f => f.alap.toLowerCase() === fegyverNév.toLowerCase())) return prev;
-      return fegyverFelvéve(prev, { alap: fegyverNév, név: '', anyag: defaultAnyag, idea: 0 });
-    });
-  }
-
-  return {
-    pendingFort, multiPickerDef, szabadTypePicker, egyediPicker,
-    setPendingFort, setMultiPickerDef, setSzabadTypePicker, setEgyediPicker,
-    setFok, addFortely, addMultiInstance, confirmSzabad, confirmEgyedi, confirmFok,
-    pendingSlot: pendingFort,
-  };
+  return { popup, setPopup, setFok, felvétel, elemVálasztva, egyediMegadva, kiérdemeltVálasztva, fokVálasztva, töröl };
 }

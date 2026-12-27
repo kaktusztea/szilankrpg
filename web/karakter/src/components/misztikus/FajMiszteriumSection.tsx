@@ -7,12 +7,10 @@ interface Props {
   /** A faj misztérium képzettség id-je ('' ha nincs ilyen képzettség). */
   fajMisztId: string;
   szint: number;
-  onEdit: (név: string) => void;
 }
 
-export function FajMisztériumSection({ ctx, fajNév, fajMisztId, szint, onEdit }: Props) {
+export function FajMisztériumSection({ ctx, fajNév, fajMisztId, szint }: Props) {
   if (ctx.gameMode && szint === 0) return null;
-
 
   return (
     <section className="miszt-section miszt-section-single">
@@ -20,8 +18,7 @@ export function FajMisztériumSection({ ctx, fajNév, fajMisztId, szint, onEdit 
       {!fajNév || !fajMisztId ? (
         <span className="miszt-no-faj">Faj nincs kiválasztva</span>
       ) : (
-        <SectionRow ctx={ctx} név={fajMisztId} szint={szint} canDelete={false}
-          onEdit={() => onEdit(fajMisztId)} />
+        <SectionRow ctx={ctx} kulcs={fajMisztId} szint={szint} canDelete={false} />
       )}
     </section>
   );

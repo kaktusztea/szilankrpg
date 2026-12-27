@@ -30,7 +30,6 @@
 
 /* --- Chip-ek --- */
 
-
 /* --- Hatás pool --- */
 .aktiv-hatas-pool {
   background: var(--bg);
@@ -121,15 +120,7 @@
 .narrativ-val-neg.selected { border-color: var(--accent); background: var(--accent); }
 
 /* --- Picker overlay (base → common.css, itt csak aktív-specifikus) --- */
-.aktiv-picker-item-hatas { font-size: 12px; color: #ccc; font-style: italic; }
-.aktiv-picker-item-disabled-inline { opacity: 0.4; pointer-events: none; }
-/* Aktív (bekapcsolt) picker-elem: ízléses, de jól látható - success keret + halk tintázott háttér. */
-.aktiv-picker-item-active-accent {
-  border-color: var(--success);
-  background: color-mix(in srgb, var(--success) 14%, var(--input-bg));
-  box-shadow: inset 3px 0 0 var(--success);
-}
-.aktiv-picker-item-active-accent .aktiv-picker-item-name { color: var(--success); }
+.aktiv-picker-item-hatas { font-size: 12px; color: var(--text-light); font-style: italic; }
 
 /* --- Add gomb --- */
 .aktiv-add-btn {
@@ -146,12 +137,11 @@
 .aktiv-add-btn-sm { margin-left: 8px; padding: 2px 8px; font-size: 13px; }
 
 /* --- Taktika --- */
-.aktiv-taktika-item { align-items: flex-start; }
 .aktiv-taktika-row-clickable { cursor: pointer; }
 .aktiv-taktika-name { color: var(--akt-text); }
 .aktiv-taktika-mods { color: var(--akt-pos); }
 .aktiv-screen .aktiv-taktika-item, .aktiv-screen .aktiv-helyzet-item, .aktiv-screen .aktiv-statusz-item { padding-left: 12px; }
-.aktiv-taktika-item { box-shadow: inset 3px 0 0 var(--akt-cat-taktika); }
+.aktiv-taktika-item { align-items: flex-start; box-shadow: inset 3px 0 0 var(--akt-cat-taktika); }
 .aktiv-helyzet-item { box-shadow: inset 3px 0 0 var(--akt-cat-helyzet); }
 .aktiv-statusz-item { box-shadow: inset 3px 0 0 var(--akt-cat-statusz); }
 .aktiv-screen .aktiv-mod-sep { color: var(--akt-text); }
@@ -165,7 +155,6 @@
 /* --- Helyzetek --- */
 .aktiv-helyzet-fortely-sor { padding-left: 12px; flex-wrap: wrap; word-break: break-word; justify-content: flex-start; }
 .aktiv-helyzet-aktiv { color: var(--akt-pos); }
-.aktiv-helyzet-inaktiv { color: var(--text-muted); }
 .aktiv-helyzet-alapeset { color: var(--akt-text-2); }
 .aktiv-min-fegyverhossz-warning { color: var(--color-negative); margin-left: 6px; }
 
@@ -188,31 +177,3 @@
 .aktiv-flex-col { display: flex; flex-direction: column; }
 .aktiv-flex-1 { flex: 1; }
 .aktiv-strong-helyzet { color: var(--akt-text); }
-.aktiv-hint-disabled { font-size: 11px; color: var(--text-muted); }
-@keyframes manover-szit-flash {
-  0%, 100% { border-color: var(--border); background: transparent; }
-  50%      { border-color: #ffd54f; background: rgba(255, 213, 79, 0.15); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .manover-szit-btn-flash { animation: none; }
-}
-.manover-te-center .manover-elony-blokk, .manover-te-center .dobas-btn-row { width: 100%; box-sizing: border-box; }
-@keyframes manover-ve-csokk-pulzal {
-  0%, 100% { border-color: currentColor; box-shadow: none; }
-  50% { border-color: var(--warning); box-shadow: 0 0 6px 1px rgba(255, 179, 0, 0.5); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .manover-ve-csokk-pulse { animation: none; }
-}
-
-/* Manőver picker kategóriák - vékony színes bal-sáv a navigációhoz */
-.manover-cat { border-left: 3px solid transparent; padding-left: 8px; margin-bottom: 4px; }
-.manover-cat-általános { border-left-color: #6b9bd1; }   /* hideg kék */
-.manover-cat-belharcos { border-left-color: #c98b5e; }   /* meleg barna */
-.manover-cat-lovas { border-left-color: #8bbf6b; }       /* zöld */
-/* A szekció-fejléc színe passzol a sáv színéhez */
-.manover-cat-általános .aktiv-picker-category { color: #6b9bd1; }
-.manover-cat-belharcos .aktiv-picker-category { color: #c98b5e; }
-.manover-cat-lovas .aktiv-picker-category { color: #8bbf6b; }
-
-.manover-mod-btn { cursor: pointer; }

@@ -5,10 +5,11 @@ import { fmtHatásSzöveg } from '../formatters';
 import { HelyzetPickerPopup } from '../picker/HelyzetPickerPopup';
 import { isHelyzetAvailable, getMinFegyverhosszWarning, getHelyzetInfoText, getTiltásWarnings } from '../../engine/taktika/helyzet-helpers';
 import { helyzetDef } from '../../engine/lookup';
+import type { FortélySor } from './aktiv-calc';
 import { KotottFortelySorok } from './KotottFortelySorok';
 
 interface Props extends SessionProps {
-  helyzetFortélyok: Map<string, { név: string; fok: number; hatás: string; aktív: boolean }[]>;
+  helyzetFortélyok: Map<string, FortélySor[]>;
 }
 
 /** Info text → one effect per line: split at a sentence end or a comma when a capital letter follows
@@ -53,7 +54,7 @@ export function AktivHelyzetek({ data, karakter, session, setSession, pushUndo, 
                   setSession(s => ({ ...s, aktív_helyzetek: s.aktív_helyzetek.filter((_, j) => j !== i) }));
                 }}><Ikon név="bezár" /></button>
               </div>
-              <KotottFortelySorok sorok={kötöttFortélyok} alapeset />
+              <KotottFortelySorok sorok={kötöttFortélyok} />
             </div>
           );
         })}

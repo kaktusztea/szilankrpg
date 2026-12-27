@@ -1,7 +1,6 @@
-import type { GameData } from '../../engine/data-loader';
+import type { FortelySummary, GameData } from '../../engine/data-loader';
 import type { Karakter, Session } from '../../engine/types';
-import type { AktívAlapeset } from '../../engine/alapeset';
-import { evaluateAlapesetek } from '../../engine/alapeset';
+import { evaluateAlapesetek, type AktívAlapeset } from '../../engine/alapeset';
 import { buildAktívFeltételek } from '../../engine/feltetelek';
 import { eseményDef, fortélyDef, státuszDef, taktikaDef, helyzetDefId } from '../../engine/lookup';
 import { parseStátusz, hatásKitöltve } from '../../engine/statusz';
@@ -11,9 +10,10 @@ import { parseStátusz, hatásKitöltve } from '../../engine/statusz';
 interface HatásEntry { cél: string; mód: string; érték?: number; megjegyzés?: string; alcél?: string; hatás_név?: string }
 export interface StátuszPerElem { név: string; alcím?: string; hatások: HatásEntry[] }
 export interface TaktikaHatásPerElem { név: string; hatások: HatásEntry[] }
-interface FortélyEmlékeztető { név: string; fok: number; hatás: string }
-export interface HelyzetFortélyEntry { név: string; fok: number; hatás: string; aktív: boolean }
-interface ManőverBónusz { név: string; manőver: string; érték: number }
+/** Row of a fortély; fok 0 = alapeset: what happens without the fortély. */
+export interface FortélySor { név: string; fok: number; hatás: string }
+/** Rows shown under an active helyzet / taktika, by its name. */
+type KötöttSorok = Map<string, FortélySor[]>;
 
 /** Aktív fül box-kombó fülkulcsok (alcsoport → fül leképezés). */
 type FülKulcs = 'harci' | 'tavharc' | 'misztikus' | 'egyeb';
@@ -38,10 +38,9 @@ const üresFülPool = <T,>(): FülPool<T> => ({ harci: [], tavharc: [], misztiku
 interface AktivCalcData {
   státuszPerElem: StátuszPerElem[];
   taktikaHatásPerElem: TaktikaHatásPerElem[];
-  fortélyEmlékeztetők: FülPool<FortélyEmlékeztető>;
-  helyzetFortélyok: Map<string, HelyzetFortélyEntry[]>;
-  taktikaFortélyok: Map<string, HelyzetFortélyEntry[]>;
-  manőverBónuszok: ManőverBónusz[];
+  fortélyEmlékeztetők: FülPool<FortélySor>;
+  helyzetFortélyok: KötöttSorok;
+  taktikaFortélyok: KötöttSorok;
   alapesetek: FülPool<AktívAlapeset>;
   eseményNév: (id: string) => string;
 }
@@ -49,139 +48,102 @@ interface AktivCalcData {
 // --- Sub-calculators ---
 
 function calcStátuszHatások(session: Session, data: GameData): StátuszPerElem[] {
-  const result: StátuszPerElem[] = [];
-  for (const st of session.aktív_státuszok) {
+  return session.aktív_státuszok.flatMap(st => {
     const p = parseStátusz(st);
-    if (!p) continue;
-    const def = státuszDef(data, p.id);
-    const fokDef = def?.fokok.find(f => f.fok === p.fok);
-    if (fokDef) {
-      // Alkategóriás státusz: a hatás-sor helyőrzője kitöltve (alcél: nyers érték, név / megjegyzés: címke)
-      const hatások = fokDef.hatások.map(h => hatásKitöltve(h, def, p.alkategória));
-      result.push({ név: st, alcím: fokDef.alcím, hatások });
-    }
-  }
-  return result;
+    const def = p && státuszDef(data, p.id);
+    const fokDef = def?.fokok.find(f => f.fok === p?.fok);
+    if (!p || !def || !fokDef) return [];
+    // Alkategóriás státusz: a hatás-sor helyőrzője kitöltve (alcél: nyers érték, név / megjegyzés: címke)
+    return [{ név: st, alcím: fokDef.alcím, hatások: fokDef.hatások.map(h => hatásKitöltve(h, def, p.alkategória)) }];
+  });
 }
 
 function calcTaktikaHatások(session: Session, data: GameData): TaktikaHatásPerElem[] {
-  const result: TaktikaHatásPerElem[] = [];
-  for (const at of session.aktív_taktikák) {
-    const def = taktikaDef(data, at.név);
-    if (!def) continue;
-    if (def.fokozatos && def.fokok && at.fok != null) {
-      const fokDef = def.fokok.find(f => f.fok === at.fok);
-      if (fokDef?.hatások?.length) result.push({ név: `${def.név} (${at.fok})`, hatások: fokDef.hatások });
-    } else if (!def.fokozatos && def.hatások?.length) {
-      result.push({ név: def.név, hatások: def.hatások });
-    }
-  }
-  return result;
+  return session.aktív_taktikák.flatMap(({ név, fok }) => {
+    const def = taktikaDef(data, név);
+    if (!def) return [];
+    const hatások = def.fokozatos ? def.fokok?.find(f => f.fok === fok)?.hatások : def.hatások;
+    if (!hatások?.length) return [];
+    return [{ név: def.fokozatos ? `${def.név} (${fok})` : def.név, hatások }];
+  });
 }
 
-/** Check if a modifier's feltétel is satisfied by the active conditions. */
-function isFeltételAktív(feltétel: unknown, aktívFeltételek: Set<string>): boolean {
-  if (!feltétel || feltétel === '') return true;
-  if (typeof feltétel === 'string') return aktívFeltételek.has(feltétel);
-  if (Array.isArray(feltétel)) {
-    const hFelt = (feltétel as { forrás: string }[]).find(p => p.forrás?.startsWith('harci_helyzet:'));
-    return !hFelt || aktívFeltételek.has(hFelt.forrás);
-  }
-  return true;
+const HELYZET_ELŐTAG = 'harci_helyzet:';
+const TAKTIKA_ELŐTAG = 'taktika:';
+
+/** The conditions of a modifier (one key, or a list of which all must hold). */
+function feltételKulcsok(feltétel: unknown): string[] {
+  if (Array.isArray(feltétel)) return (feltétel as { forrás?: string }[]).flatMap(f => f.forrás ?? []);
+  return typeof feltétel === 'string' && feltétel ? [feltétel] : [];
 }
 
-/** Extract helyzet binding key from a modifier's feltétel (if any). */
-function extractHelyzetKötés(feltétel: unknown): string {
-  if (typeof feltétel === 'string' && feltétel.startsWith('harci_helyzet:')) return feltétel.slice(14);
-  if (Array.isArray(feltétel)) {
-    const hFelt = (feltétel as { forrás: string }[]).find(p => p.forrás?.startsWith('harci_helyzet:'));
-    if (hFelt) return hFelt.forrás.slice(14);
-  }
-  return '';
+/**
+ * The active helyzet / taktika a fortély works in: the last one among its modifiers that apply now.
+ * undefined = it is not bound to any, or not to one that is active.
+ */
+function aktívKötés(módosítók: { feltétel?: unknown }[], előtag: string, aktívFeltételek: Set<string>): string | undefined {
+  return módosítók
+    .flatMap(m => feltételKulcsok(m.feltétel).find(kulcs => kulcs.startsWith(előtag)) ?? [])
+    .filter(kulcs => aktívFeltételek.has(kulcs))
+    .at(-1);
 }
 
-function calcFortélyPool(
-  karakter: Karakter, data: GameData, aktívFeltételek: Set<string>,
-): { fortélyEmlékeztetők: FülPool<FortélyEmlékeztető>; helyzetFortélyok: Map<string, HelyzetFortélyEntry[]>; taktikaFortélyok: Map<string, HelyzetFortélyEntry[]>; manőverBónuszok: ManőverBónusz[] } {
-  const fortélyEmlékeztetők = üresFülPool<FortélyEmlékeztető>();
-  const helyzetFortélyok = new Map<string, HelyzetFortélyEntry[]>();
-  const taktikaFortélyok = new Map<string, HelyzetFortélyEntry[]>();
-  const manőverBónuszok: ManőverBónusz[] = [];
+const helyzetNév = (kulcs: string, data: GameData) => {
+  const id = kulcs.slice(HELYZET_ELŐTAG.length);
+  return helyzetDefId(data, id)?.név || id;
+};
+const taktikaNév = (kulcs: string, data: GameData) =>
+  data.taktikak.find(t => t.feltétel_kulcs === kulcs)?.név || kulcs.slice(TAKTIKA_ELŐTAG.length);
 
-  for (const kf of karakter.fortélyok) {
-    const def = fortélyDef(data, kf.id);
-    if (!def) continue;
-    const fokDef = def.fokok.find(fd => fd.fok === kf.fok);
-    if (!fokDef) continue;
-
-    let helyzetKötés = '';
-    let taktikaKötés = '';
-
-    // Process modifiers: collect manőver bónusz, előny/hátrány, helyzet/taktika kötés
-    if (fokDef.módosítók && Array.isArray(fokDef.módosítók) && fokDef.módosítók.length > 0) {
-      for (const mod of fokDef.módosítók) {
-        if (!isFeltételAktív(mod.feltétel, aktívFeltételek)) continue;
-
-        if (typeof mod.cél === 'string' && mod.cél.startsWith('manőver:')) {
-          manőverBónuszok.push({ név: def.név, manőver: mod.cél.slice(8), érték: mod.érték });
-        }
-
-        const kötés = extractHelyzetKötés(mod.feltétel);
-        if (kötés) helyzetKötés = kötés;
-
-        if (typeof mod.feltétel === 'string' && mod.feltétel.startsWith('taktika:')) {
-          taktikaKötés = mod.feltétel.slice(8);
-        }
-      }
-    }
-
-    // Categorize: helyzet-bound vs taktika-bound vs box-kombó emlékeztető
-    if (helyzetKötés) {
-      const hNév = helyzetDefId(data, helyzetKötés)?.név || helyzetKötés;
-      const arr = helyzetFortélyok.get(hNév) || [];
-      arr.push({ név: def.név, fok: kf.fok, hatás: fokDef.hatás?.join(' ') ?? '', aktív: aktívFeltételek.has(`harci_helyzet:${helyzetKötés}`) });
-      helyzetFortélyok.set(hNév, arr);
-    } else if (taktikaKötés) {
-      const tNév = data.taktikak.find(d => d.feltétel_kulcs === `taktika:${taktikaKötés}`)?.név || taktikaKötés;
-      const arr = taktikaFortélyok.get(tNév) || [];
-      arr.push({ név: def.név, fok: kf.fok, hatás: fokDef.hatás?.join(' ') ?? '', aktív: aktívFeltételek.has(`taktika:${taktikaKötés}`) });
-      taktikaFortélyok.set(tNév, arr);
-    } else {
-      // Box-kombó lila rész. emlékeztető: false → soha (pl. Mesterfegyver: többször felvehető).
-      // Harci/Távharci: mindig (üres hatásnál is, csak név+fok).
-      // Mágia/Egyéb: csak ha a fortélynak van 0.foka (alapeset entry).
-      const kulcs = fülKulcs(def.alcsoport);
-      const hatásText = fokDef.hatás?.join(' ') ?? '';
-      const mindig = kulcs === 'harci' || kulcs === 'tavharc';
-      const vanAlapeset = def.fokok.some(fd => fd.fok === 0);
-      if (def.emlékeztető && (mindig || vanAlapeset)) {
-        fortélyEmlékeztetők[kulcs].push({ név: def.név, fok: kf.fok, hatás: hatásText });
-      }
-    }
-  }
-  return { fortélyEmlékeztetők, helyzetFortélyok, taktikaFortélyok, manőverBónuszok };
+function sorHozzáad(sorok: KötöttSorok, név: string, sor: FortélySor) {
+  sorok.set(név, [...(sorok.get(név) ?? []), sor]);
 }
 
+/**
+ * Is the fortély listed in the box of its group? `emlékeztető: false` = never (e.g. Mesterfegyver, which can be taken many times).
+ * Harci / Távharci: always (even without text); Mágia / Egyéb: only when lacking it has a consequence too (it has a grade 0).
+ */
+function emlékeztetőbeKerül(def: FortelySummary): boolean {
+  if (!def.emlékeztető) return false;
+  const kulcs = fülKulcs(def.alcsoport);
+  return kulcs === 'harci' || kulcs === 'tavharc' || def.fokok.some(f => f.fok === 0);
+}
+
+/** Every fortély goes to one place: under the active helyzet or taktika it works in, otherwise into the box of its group. */
+function calcFortélyPool(karakter: Karakter, data: GameData, aktívFeltételek: Set<string>) {
+  const fortélyEmlékeztetők = üresFülPool<FortélySor>();
+  const helyzetFortélyok: KötöttSorok = new Map();
+  const taktikaFortélyok: KötöttSorok = new Map();
+
+  for (const { id, fok } of karakter.fortélyok) {
+    const def = fortélyDef(data, id);
+    const fokDef = def?.fokok.find(f => f.fok === fok);
+    if (!def || !fokDef) continue;
+
+    const sor = { név: def.név, fok, hatás: fokDef.hatás?.join(' ') ?? '' };
+    const helyzet = aktívKötés(fokDef.módosítók ?? [], HELYZET_ELŐTAG, aktívFeltételek);
+    const taktika = aktívKötés(fokDef.módosítók ?? [], TAKTIKA_ELŐTAG, aktívFeltételek);
+
+    if (helyzet) sorHozzáad(helyzetFortélyok, helyzetNév(helyzet, data), sor);
+    else if (taktika) sorHozzáad(taktikaFortélyok, taktikaNév(taktika, data), sor);
+    else if (emlékeztetőbeKerül(def)) fortélyEmlékeztetők[fülKulcs(def.alcsoport)].push(sor);
+  }
+  return { fortélyEmlékeztetők, helyzetFortélyok, taktikaFortélyok };
+}
+
+/** Alapesetek of the fortélyok the character lacks; those bound to a helyzet are added under the helyzet instead. */
 function calcAlapesetPool(
-  data: GameData, karakter: Karakter, session: Session,
-  aktívFeltételek: Set<string>,
-  helyzetFortélyok: Map<string, HelyzetFortélyEntry[]>,
+  data: GameData, karakter: Karakter, session: Session, aktívFeltételek: Set<string>, helyzetFortélyok: KötöttSorok,
 ): FülPool<AktívAlapeset> {
-  const alapesetek = evaluateAlapesetek(data.fortelySummaries, karakter, session, aktívFeltételek);
   const pool = üresFülPool<AktívAlapeset>();
-  for (const ae of alapesetek) {
-    const hFelt = ae.módosítók.find(m => m.feltétel?.startsWith('harci_helyzet:'));
-    if (hFelt) {
-      // Helyzet-kötött alapeset → a helyzet-chip alá kerül, nem a box-kombóba.
-      const hId = hFelt.feltétel.slice(14);
-      const hNév = helyzetDefId(data, hId)?.név || hId;
-      const arr = helyzetFortélyok.get(hNév) || [];
-      arr.push({ név: `⚠ ${ae.fortély_név}`, fok: 0, hatás: ae.hatástext.join(' '), aktív: session.aktív_helyzetek.includes(hNév) });
-      helyzetFortélyok.set(hNév, arr);
-      continue;
+  for (const ae of evaluateAlapesetek(data.fortelySummaries, karakter, session, aktívFeltételek)) {
+    const helyzet = ae.módosítók.find(m => m.feltétel?.startsWith(HELYZET_ELŐTAG))?.feltétel;
+    if (helyzet) {
+      sorHozzáad(helyzetFortélyok, helyzetNév(helyzet, data), { név: `⚠ ${ae.fortély_név}`, fok: 0, hatás: ae.hatástext.join(' ') });
+    } else {
+      const def = data.fortelySummaries.find(d => d.név === ae.fortély_név);
+      pool[fülKulcs(def?.alcsoport)].push(ae);
     }
-    const def = data.fortelySummaries.find(d => d.név === ae.fortély_név);
-    pool[fülKulcs(def?.alcsoport)].push(ae);
   }
   return pool;
 }
@@ -190,18 +152,19 @@ function calcAlapesetPool(
 
 export function calcAktivData(data: GameData, karakter: Karakter, session: Session): AktivCalcData {
   const aktívFeltételek = buildAktívFeltételek(session, data);
+  const fortélyok = calcFortélyPool(karakter, data, aktívFeltételek);
 
-  const státuszPerElem = calcStátuszHatások(session, data);
-  const taktikaHatásPerElem = calcTaktikaHatások(session, data);
+  /** Name of an event id; a " (…)" ending is kept as it is. */
+  function eseményNév(id: string): string {
+    const [, alap, vége] = id.match(/^(.+?)( \(.+\))$/) ?? [undefined, id, ''];
+    return (eseményDef(data, alap)?.név ?? alap) + vége;
+  }
 
-  const eseményNév = (id: string) => {
-    const m = id.match(/^(.+?)( \(.+\))$/);
-    if (m) { const base = eseményDef(data, m[1])?.név ?? m[1]; return base + m[2]; }
-    return eseményDef(data, id)?.név ?? id;
+  return {
+    státuszPerElem: calcStátuszHatások(session, data),
+    taktikaHatásPerElem: calcTaktikaHatások(session, data),
+    ...fortélyok,
+    alapesetek: calcAlapesetPool(data, karakter, session, aktívFeltételek, fortélyok.helyzetFortélyok),
+    eseményNév,
   };
-
-  const { fortélyEmlékeztetők, helyzetFortélyok, taktikaFortélyok, manőverBónuszok } = calcFortélyPool(karakter, data, aktívFeltételek);
-  const alapesetek = calcAlapesetPool(data, karakter, session, aktívFeltételek, helyzetFortélyok);
-
-  return { státuszPerElem, taktikaHatásPerElem, fortélyEmlékeztetők, helyzetFortélyok, taktikaFortélyok, manőverBónuszok, alapesetek, eseményNév };
 }
