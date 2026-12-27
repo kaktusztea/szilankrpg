@@ -19,34 +19,36 @@ A **Hossz** mező a fegyver fegyverhossz-kategóriája. A fegyverek mérete **fe
 
 1. kategória
 - Tőr
-- Furkósbot
 
 2. kategória
 - Romboló fegyverek
 - Rövid kard
 - Buzogány
 - Csatabárd
-- Csatacsákány
 
 3. kategória
 - Hosszú kard
 - Rapír
-- Fokos
-- Bot, közepes
+- Furkósbot
+- Csatacsákány
 
 5. kategória
 - Másfélkezes kard
 
 7. kategória
 - Kétkezes kard
+- Hosszú bot
 
 9. kategória
 - Lándzsa (másfélkezes)
 - Alabárd (kétkezes)
 
 12. kategória
-- Lándzsa-hosszú / Pika (kétkezes)
-- Hosszú bot
+- Pika (kétkezes)
+
+Kivételek
+- Garott: -1
+- Kopja (harci, torna): 4
 ```
 
 ## ⚜️ Aktorok
@@ -153,7 +155,7 @@ Jellemzően a kis területre nagy erőt koncentráló fegyverek jellemzője (⚡
 ## ⚜️ Sebesség
 
 ```
-5..12 érték
+4..12 érték
 
 99: speciális, legfeljebb
     1 tám/kört tesz lehetővé

@@ -511,7 +511,8 @@
     "megkötések": [],
     "kombó_mód": "blacklist",
     "kombó_lista": [
-      "Kitartott célzás"
+      "Kitartott célzás",
+      "1 támadás"
     ],
     "fortély_bővítés": null,
     "csoport": "távharc",
@@ -537,7 +538,8 @@
     "kombó_mód": "blacklist",
     "kombó_lista": [
       "Kitartott célzás",
-      "Lövéskitérés"
+      "Lövéskitérés",
+      "1 támadás"
     ],
     "fortély_bővítés": null,
     "csoport": "távharc",

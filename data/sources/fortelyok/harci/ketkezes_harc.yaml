@@ -20,6 +20,20 @@ kiterjeszti:
 kp_perfok: 6
 ingyenes_perszint: 0
 fokok:
+- fok: 0
+  követelménytext: []
+  követelmények: ''
+  hatástext:
+  - text: 'Kétkezes harc fortély nélkül: Harckeret: +1, TÉ dobásra Hátrány-1.'
+  - text: Csak a nagyobb fegyver harcértékei számítanak.
+  - text: Mesterfegyver fortélyok NEM számítanak.
+  módosítók:
+  - cél: té_dobás
+    érték: -1
+    mód: "hátrány"
+    forrás: ''
+    arány: 0
+    feltétel: fegyverfogás:kétkezes
 - fok: 1
   követelménytext:
     - text: "Nagyobb fegyver harcmodora 6.szint, kisebb fegyver harcmodora 3.szint."

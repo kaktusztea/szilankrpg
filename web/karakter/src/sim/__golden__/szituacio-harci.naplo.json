@@ -2543,6 +2543,18 @@
       {
         "kocka": 20,
         "érték": 18
+      },
+      {
+        "kocka": 10,
+        "érték": 5
+      },
+      {
+        "kocka": 10,
+        "érték": 6
+      },
+      {
+        "kocka": 10,
+        "érték": 4
       }
     ],
     "eredmény": {
@@ -2563,14 +2575,14 @@
       "végeredmény": "sikeres",
       "hatás": {
         "aktív": [
-          "Eltaláltad a kiszemelt pontot: sebzés + 5 ÉP, a célpont SFÉ-je nem érvényesül."
+          "Eltaláltad a kiszemelt pontot: sebzés + 5 ÉP, a célpont SFÉ-je nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
         ],
         "passzív": [
-          "Ellenfeled egy létfontosságú, páncéllal nem fedett pontodat találta el: sebzés + 5 ÉP, az SFÉ-d nem érvényesül."
+          "Ellenfeled egy létfontosságú, páncéllal nem fedett pontodat találta el: sebzés + 5 ÉP, az SFÉ-d nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
         ]
       },
       "gépiHatás": [
-        "b: 30 SP sebzés"
+        "b: 32 SP sebzés"
       ],
       "sebzés": {
         "fajta": "sebzés",
@@ -2603,15 +2615,32 @@
         },
         "alapSP": 11,
         "túldobásSP": 0,
-        "páncélosztály": "lanc",
-        "páncélDelta": 0,
-        "sp": 25,
+        "páncélosztály": "csupasz",
+        "páncélDelta": 2,
+        "sp": 27,
         "sfé": 0,
         "átütés": 1,
         "épBónusz": 5,
-        "végsőSP": 30,
+        "végsőSP": 32,
         "véCsökkenés": 3,
-        "s4Próba": null,
+        "s4Próba": {
+          "képzettség": "fájdalomtűrés",
+          "tulajdonság": "edzettség",
+          "bázis": 10,
+          "célszám": 12,
+          "ehSzint": -2,
+          "kimenet": "dobás",
+          "dobás": {
+            "rolls": [
+              5,
+              6,
+              4
+            ],
+            "eredmény": 4
+          },
+          "összeg": 14,
+          "siker": true
+        },
         "elpusztíthatatlanFP": 1,
         "bónuszTámadás": false,
         "események": []
@@ -2760,6 +2789,14 @@
             "sorszám": 1
           },
           {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
             "típus": "FP",
             "sorszám": 2
           }
@@ -2773,7 +2810,7 @@
         ],
         "utána": [
           "hangulat (1)",
-          "sérült (1)"
+          "sérült (2)"
         ]
       },
       {
@@ -2782,7 +2819,7 @@
         "előtte": {},
         "utána": {
           "sérült": {
-            "fok": 1,
+            "fok": 2,
             "alatta": 0
           }
         }
@@ -3064,6 +3101,14 @@
             "sorszám": 1
           },
           {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
+            "típus": "S",
+            "sorszám": 1
+          },
+          {
             "típus": "FP",
             "sorszám": 2
           }
@@ -3075,7 +3120,7 @@
         "mező": "session.aktív_státuszok",
         "előtte": [
           "hangulat (1)",
-          "sérült (1)"
+          "sérült (2)"
         ],
         "utána": [
           "hangulat (1)"

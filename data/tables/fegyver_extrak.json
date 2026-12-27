@@ -888,7 +888,7 @@
     "állapot": "aktív",
     "előjel": "pozitív",
     "táp": 1,
-    "leírás": "Kimondottan alkalmas támadó lovasok megakasztására: a Lovas megakasztása manőver Ellenpróbájára +2.",
+    "leírás": "Kimondottan alkalmas támadó lovasok megakasztására: a Lovas, léglovas megakasztása manőver Ellenpróbájára +2.",
     "hatás": [
       {
         "cél": "manőver_ellenpróba",

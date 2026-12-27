@@ -214,12 +214,18 @@ describe('collectDobásInfo - a korábbi rejtett eltérések', () => {
       { cél: 'té_dobás', mód: 'előny', érték: 1, feltétel: [{ forrás: 'fegyverfogás:kétkezes', operátor: '==', érték: true }] },
       { cél: 'té_dobás', mód: 'hátrány', érték: -1, feltétel: [{ forrás: 'páncél_merev', operátor: '==', érték: true }] },
     ] as typeof fok.módosítók;
-    const k = { ...alap, fortélyok: [{ id: 'kétkezesség', fok: 1, elem: '' }] } as Karakter;
+    const k = { ...alap, fortélyok: [{ id: 'kétkezesség', fok: 1, elem: '' }, { id: 'kétkezes_harc', fok: 1, elem: '' }] } as Karakter;
     expect(té(data, {}, k)).toEqual([]);
     expect(té(data, { fegyverfogás: 'kétkezes' }, k).map(h => h.érték)).toEqual([1]);
     // computed-forrás (páncél_merev): a hívó harc-kiértékelője dönti el
     const páncélMerev = (f: unknown) => Array.isArray(f) && f.every(p => p.forrás === 'páncél_merev');
     expect(té(data, {}, k, páncélMerev).map(h => h.érték)).toEqual([-1]);
+  });
+
+  it('kétkezes harc képzetlenül: Hátrány-1 a TÉ dobásra (md Alapeset), a fortéllyal nincs', () => {
+    const k = (fok: number) => ({ ...alap, fortélyok: fok ? [{ id: 'kétkezes_harc', fok, elem: '' }] : [] }) as Karakter;
+    const eh = (fok: number, fegyverfogás: string) => té(klón(), { fegyverfogás } as Partial<Session>, k(fok)).map(h => h.érték);
+    expect([eh(0, 'kétkezes'), eh(1, 'kétkezes'), eh(0, 'egyfegyveres')]).toEqual([[-1], [], []]);
   });
 
   it('2. taktika hatás feltétele: csak teljesült feltétellel', () => {

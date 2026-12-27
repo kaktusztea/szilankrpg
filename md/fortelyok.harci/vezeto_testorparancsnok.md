@@ -19,7 +19,7 @@ Az [Észlelés](../kepzettsegek.primer/harci/alakzatharc.md) képzettséget a [c
 
 ### 1. fok
 
-A fentiek szerint kiszámolt **Észlelés** értéket egy jó testőrparancsnok képes koordinálásával megemelni.
+A fentiek szerint kiszámolt csoportos **Észlelés** értéket egy jó testőrparancsnok képes koordinálásával megemelni.
 
 🔒 **Követelmény**:
 
@@ -27,7 +27,7 @@ A fentiek szerint kiszámolt **Észlelés** értéket egy jó testőrparancsnok 
 - [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md) - `6.szint`
 - Összeszokott tagokat igényel
 
-🌟 `+2` bónusz az **Észlelés** képzettségre
+🌟 `+2` bónusz csoportos **Észlelés** értékre
 
 <br />
 
@@ -39,7 +39,7 @@ A fentiek szerint kiszámolt **Észlelés** értéket egy jó testőrparancsnok 
 - [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md) - `9.szint`
 - Összeszokott tagokat igényel
 
-🌟 `+4` bónusz az **Észlelés** képzettségre
+🌟 `+4` bónusz csoportos **Észlelés** értékre
 
 ---
 

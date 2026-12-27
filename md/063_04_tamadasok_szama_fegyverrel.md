@@ -39,9 +39,10 @@ Kézifegyvereknél az alábbi módon kategorizálunk, de ez csak irányadó, a k
 Hány Sebesség pontonként kap +1
   támadást a fegyveres
 
-6: rövid fegyverek
-7: egykezes és szálfegyverek
-8: kétkezes fegyverek
+4-6:  rövid fegyverek
+6-9:  egykezes és másfélkezes fegyverek
+7-11: kétkezes fegyverek
+7-12: szálfegyverek
 ```
 
 <br />

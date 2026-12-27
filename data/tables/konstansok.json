@@ -145,6 +145,7 @@
     "fegyver",
     "fegyver_extra",
     "fegyver_kategória",
+    "távfegyver_harcmodor",
     "fegyverfogás",
     "manőver",
     "státusz",
@@ -432,7 +433,7 @@
     },
     {
       "anyag": "lunír",
-      "sfé_bónusz": "10-20",
+      "sfé_bónusz": 15,
       "mgt": -6
     }
   ],
@@ -573,32 +574,24 @@
     {
       "fok": 0,
       "harckeret": 1,
-      "TÉ": -3,
-      "VÉ": -3,
       "mindkét_fegyver_értékei": false,
       "mf": "nincs"
     },
     {
       "fok": 1,
       "harckeret": 2,
-      "TÉ": 0,
-      "VÉ": 0,
       "mindkét_fegyver_értékei": true,
       "mf": "nincs"
     },
     {
       "fok": 2,
       "harckeret": 3,
-      "TÉ": 0,
-      "VÉ": 0,
       "mindkét_fegyver_értékei": true,
       "mf": "nagyobb"
     },
     {
       "fok": 3,
       "harckeret": 4,
-      "TÉ": 0,
-      "VÉ": 0,
       "mindkét_fegyver_értékei": true,
       "mf": "mindkettő"
     }

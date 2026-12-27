@@ -9,7 +9,7 @@ tulajdonság_keretek:
   edzettség: [-5, 3]
   ügyesség: [-2, 5]
   gyorsaság: [-5, 5]
-  intelligencia: [-5, 5]
+  intelligencia: [0, 6]
   emlékezet: [-5, 5]
   önuralom: [-5, 5]
   érzékenység: [-5, 5]

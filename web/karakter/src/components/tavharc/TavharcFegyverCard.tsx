@@ -29,8 +29,7 @@ export function távfegyverStatok(k: Karakter, data: GameData, session: Session,
   const fortélyCÉ = getFortélyCÉ(k, data, session, tf.alap);
   const bontás = calcCÉBontás(k, data, session, def, tf.idea, fortélyCÉ, tf.alap);
   const mf = getMfFok(k, tf.alap);
-  const sebesség = def?.Sebesség ?? -1;
-  const tám = bontás.isMágikus ? '-' : calcTámadásLabel({ harcmodorSzint: bontás.harcmodorSzint, gyorsaság, sebesség, újratöltésEnyhítés, alapTámadás: data.konstansok.nyílpuska_alap_támadás, tár: def?.tár });
+  const tám = bontás.isMágikus ? '-' : calcTámadásLabel({ harcmodorSzint: bontás.harcmodorSzint, gyorsaság, sebesség: bontás.sebesség, újratöltésEnyhítés, alapTámadás: data.konstansok.nyílpuska_alap_támadás, tár: def?.tár });
   const hasError = mfKövetelményHiba(k, data, tf.alap);
   const spÉrték = def?.SP === SP_NINCS ? '-' : calcTávSP(k, data, def, tf.alap).sp;
   return { bontás, mf, tám, hasError, spÉrték };

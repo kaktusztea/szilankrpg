@@ -66,6 +66,9 @@
 - Nehézség: `5`
 - Fázisok: `Megakasztás, Ellenpróba`
 - Taktikák: [Védő Taktika](065_02_harci_taktikak.md#v%C3%A9d%C5%91-taktika) és [Teljes Védekezés Taktika](065_02_harci_taktikak.md#teljes-v%C3%A9dekez%C3%A9s-taktika) közben is végezhető.
+- Helyzetfüggő módosítók:
+  - Rávetődés:
+    - `-2`: Ellenfeled [rád vetette magát hátulról](066_05_altalanos_manoverek.md#rávetődés-hátulról---egyszerűen)
 
 **Hatás**: Sikeresen kibontakoztál belharcból. Most sima harci szituációban vagy ellenfeleddel.
 

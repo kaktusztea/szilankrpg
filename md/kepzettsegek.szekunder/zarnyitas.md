@@ -38,7 +38,7 @@ A (**Kvantikum** képzettség + **Mechanika** fortély) kombináció **NEM** vá
 
 ### Bónuszok
 
-- [Mechanika](../fortelyok.altalanos/mechanika.md) fortély `+2` bónuszt ad.
+- [Mechanika](../fortelyok.altalanos/mechanika.md) fortély fokonként `+2` bónuszt ad (`+2` / `+4`).
 - [Zártörő](../fortelyok.altalanos/zartoro.md) fortély: sietős zárnyitás esetén nem jár büntetés.
 
 <br />

@@ -33,10 +33,10 @@ fokok:
         érték: 6
         típus: "képzettség"
     hatástext:
-      - text: "A \"Mozgás\" helyzetfüggő módosító büntetése rád nem vonatkozik."
+      - text: "A \"Mozgás, viselet zaja\" helyzetfüggő módosító büntetése rád nem vonatkozik."
     módosítók: ""
     próba_enyhítések:
       - képzettség: "lopakodás_rejtőzés"
-        kategória: "Mozgás"
+        kategória: "Mozgás, viselet zaja"
         sorok: []
         érték: 999

@@ -19,7 +19,7 @@ Futtatás:  python3 code/balance/harci_laz_csapat.py
 import random
 from statistics import mean
 
-REF_TE, REF_VE, REF_SP, REF_SFE, REF_EP, KE, OSZL, ENYH, REGEN = 47, 60, 11, 5, 40, 19, 10, 2, 1
+REF_TE, REF_VE, REF_SP, REF_SFE, REF_EP, KE, OSZL, ENYH, REGEN = 47, 62, 11, 3, 40, 19, 10, 2, 1
 CÉLSZÁM_KÖR = 18
 
 d20 = lambda: random.randint(1, 20)
@@ -151,8 +151,8 @@ def forgatokonyv(cim, keszlet, sajat_prof, ellen_prof, n_sajat, n_ellen, fixek=(
 
 # ELFOGADOTT készlet (E) - átvezetve a md/kepzettsegek.primer/harci/harci_laz.md-be (2026-09-13).
 # fok: (+TÉ, +SP, sebzés-Előny, virtuális ÉP). A lázas társai referencia-statúak (kaland-csapat).
-# FIGYELEM: az SP értékek (+1/+3/+5/+7) a JELENLEGI fegyver-SP skálához igazodnak. A folyamatban
-# lévő Fegyvergenerátor megváltoztathatja a fegyver-SP tartományt → akkor ezeket újra kell hangolni.
+# Az SP értékek (+1/+3/+5/+7) a fegyver-SP skálához igazodnak. 2026-12-27: a v2 fegyveradat referenciájával
+# (VÉ 62, SFÉ 3) újramérve a tükör-harc arányai ±1,5 %-on belül változatlanok.
 B = {1: (2, 1, 0, 4), 2: (5, 3, 0, 6), 3: (7, 5, 1, 9), 4: (10, 7, 1, 12)}
 
 if __name__ == '__main__':

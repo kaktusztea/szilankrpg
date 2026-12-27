@@ -20,7 +20,7 @@ from statistics import mean
 from collections import Counter
 
 # ── Referencia harcos (selftest REF-B, spec §15) ────────────────────────────
-REF_TE, REF_VE, REF_SP, REF_SFE, REF_EP, KE, OSZL, ENYH, REGEN = 47, 60, 11, 5, 40, 19, 10, 2, 1
+REF_TE, REF_VE, REF_SP, REF_SFE, REF_EP, KE, OSZL, ENYH, REGEN = 47, 62, 11, 3, 40, 19, 10, 2, 1
 CÉLSZÁM_KÖR = 18
 
 d20 = lambda: random.randint(1, 20)

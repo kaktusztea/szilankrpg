@@ -153,7 +153,8 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   const szorzóÖsszeg = calcSzorzóÖsszeg(sz, állapot);
   const vé = calcVÉ(szorzóÖsszeg, cella);
   const céInfo = collectCéDobásInfo(ts, k, data);
-  const fej = { ...alap, szorzók: állapot, szorzóÖsszeg, vé, ...(kitérés ? { kitérés } : {}) };
+  const megjegyzések = céInfo.céMegjegyzések.map(m => `${m.forrás}: ${m.szöveg}`);
+  const fej = { ...alap, szorzók: állapot, szorzóÖsszeg, vé, ...(kitérés ? { kitérés } : {}), ...(megjegyzések.length ? { megjegyzések } : {}) };
 
   /** One Célzó dobás + (hit) Sebzés. `páros`: Hátrány-1 on the CÉ roll (md/073 Páros, kétkezes hajítás). */
   const egyLövés = (vil: Világ) => {
@@ -216,7 +217,7 @@ export function távTámadások(k: Karakter, data: GameData): { szám: number; �
   const bontás = calcCÉBontás(k, data, k.session, def, undefined, 0);
   if (bontás.isMágikus) return { szám: 1, újratöltés: false };
   return távTámadásokSzáma({
-    harcmodorSzint: bontás.harcmodorSzint, gyorsaság: k.tulajdonságok.gyorsaság ?? 0, sebesség: def.Sebesség ?? -1,
+    harcmodorSzint: bontás.harcmodorSzint, gyorsaság: k.tulajdonságok.gyorsaság ?? 0, sebesség: bontás.sebesség,
     újratöltésEnyhítés: calcÚjratöltésEnyhítés(k.session, k), tár: def.tár,
   });
 }

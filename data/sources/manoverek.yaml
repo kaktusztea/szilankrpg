@@ -113,16 +113,16 @@ manőverek:
   hatás:
     aktív:
       - "Kiszolgáltatott pozíció (fegyver a nyakánál)."
-      - "Kijövetel: áldozat Kibontakozás Nehézség:10, Ellenpróbára:-5; megelőző Megakasztásodra TÉ:+10 jár."
+      - "Kijövetel: áldozat Kibontakozás Nehézség:5, Ellenpróbára:-5; megelőző Megakasztásodra TÉ:+10 jár."
     passzív:
       - "Kiszolgáltatott pozícióba kerültél (fegyver a nyakadnál)."
-      - "Kijövetel: Kibontakozás Nehézség:10, Ellenpróbára:-5; ellenfeled megelőző Megakasztására TÉ:+10 jár."
+      - "Kijövetel: Kibontakozás Nehézség:5, Ellenpróbára:-5; ellenfeled megelőző Megakasztására TÉ:+10 jár."
   id: "ellenfél_elfogása"
   fázis_info:
     aktív:
-      E: "Kijövetel a helyzetből: áldozat Kibontakozás Nehézség 10 (Ellenpróbára -5); megelőző Megakasztásodra TÉ:+10 jár."
+      E: "Kijövetel a helyzetből: áldozat Kibontakozás Nehézség 5 (Ellenpróbára -5); megelőző Megakasztásodra TÉ:+10 jár."
     passzív:
-      E: "Kijövetel a helyzetből: Kibontakozás Nehézség 10 (Ellenpróbára -5); ellenfeled megelőző Megakasztására TÉ:+10 jár."
+      E: "Kijövetel a helyzetből: Kibontakozás Nehézség 5 (Ellenpróbára -5); ellenfeled megelőző Megakasztására TÉ:+10 jár."
   végrehajtás_té_módosító: 0
 - név: "Fegyvertörés"
   típus: "általános"
@@ -530,12 +530,12 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Eltaláltad a kiszemelt pontot: sebzés + 5 ÉP, a célpont SFÉ-je nem érvényesül."
+      - "Eltaláltad a kiszemelt pontot: sebzés + 5 ÉP, a célpont SFÉ-je nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
     passzív:
-      - "Ellenfeled egy létfontosságú, páncéllal nem fedett pontodat találta el: sebzés + 5 ÉP, az SFÉ-d nem érvényesül."
+      - "Ellenfeled egy létfontosságú, páncéllal nem fedett pontodat találta el: sebzés + 5 ÉP, az SFÉ-d nem érvényesül, a sebzésjelleg-módosító a csupasz oszlop szerint jár."
   id: "precíz_támadás_pontra"
   gépi_hatás:
-    - { típus: "sebzés", kire: "cél", sfé: false, érték: 5 }
+    - { típus: "sebzés", kire: "cél", sfé: false, csupasz: true, érték: 5 }
   követelmények:
     - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás VAGY Lándzsavívás 6.szint" }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély" }
@@ -800,6 +800,10 @@ manőverek:
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
+    - kategória: "Rávetődés"
+      mód: "single"
+      sorok:
+        - { érték: -2, leírás: "Ellenfeled rád vetette magát hátulról (Rávetődés hátulról manőver)" }
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
       sorok:
@@ -985,10 +989,10 @@ manőverek:
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Azonnali halál (elfszabású anatómia)."
+      - "Kitörted ellenfeled nyakát: 1 körön belül meghal (elfszabású anatómia)."
       - "Feltétel: ellenfeled Leszorítva (harcol vagy tehetetlen) harci helyzetben van."
     passzív:
-      - "Azonnali halál (elfszabású anatómia)."
+      - "Ellenfeled kitörte a nyakad: 1 körön belül meghalsz (elfszabású anatómia)."
       - "Feltétel: Leszorítva (harcol vagy tehetetlen) harci helyzetben vagy."
   id: "nyaktörés"
   gépi_hatás:
@@ -1013,11 +1017,13 @@ manőverek:
     aktív:
       - "Feltétel: Lovas végzi."
       - "Soron kívüli Megakasztás minden harcérintkezésben lévő ellenfél ellen."
+      - "Sikeres Megakasztás: az ellenfél elveszíti a támadását, de nem sebződik."
       - "Távharc VÉ: Kiszámíthatatlan (6x)."
       - "Feltétel: Lovas harc 2.fok."
     passzív:
       - "Feltétel: lovas ellenfeled végzi."
       - "Soron kívüli Megakasztást kapsz, ha harcérintkezésben vagy vele."
+      - "Sikeres Megakasztás: elveszíted a támadásodat, de nem sebződsz."
       - "Távharc VÉ: Kiszámíthatatlan (6x)."
       - "Feltétel: Lovas harc 2.fok (nála)."
   id: "hátas_táncoltatása"
@@ -1073,7 +1079,7 @@ manőverek:
   id: "lovas_áttörés"
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Galopp vagy gyorsabb tempó" }
-- név: "Lovas megakasztása"
+- név: "Lovas, léglovas megakasztása"
   típus: "lovas"
   nehézség: 4
   fázisok: "M,E"

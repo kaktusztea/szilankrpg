@@ -23,15 +23,15 @@ Hogy mennyire veszi át a hatalmat elméd felett a tombolás, az a lenti fokozat
 Érthető, hogy a `2.` és `3.` fokozat közti egyensúlyozás művészete ez: úgy tartani fenn a lázat, hogy ne ess át véglegesen a vérgőzös őrületbe (`4.fokozat`).
 
 ```
-1.fokozat: TÉ:+2, +SP:+1
+1.fokozat: TÉ:+2, SP:+1
            Virtuális ÉP: +4
-2.fokozat: TÉ:+5, +SP:+3
+2.fokozat: TÉ:+5, SP:+3
            Virtuális ÉP: +6
-3.fokozat: TÉ:+7, +SP:+5
+3.fokozat: TÉ:+7, SP:+5
            Sebzés Előny+1
            Virtuális ÉP: +9
            Bárki ellenfelet megtámadsz
-4.fokozat: TÉ:+10, +SP:+7
+4.fokozat: TÉ:+10, SP:+7
            Sebzés Előny+1
            Virtuális ÉP: +12
            Berserk, bárkit (barátot is)

@@ -356,6 +356,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Lovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Lovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Láthatatlan - részlegesen": {
     "c": {
       "céHatások": [],
@@ -400,6 +419,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Léglovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Léglovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Lövés reflexből": {
     "c": {
       "céHatások": [
@@ -409,6 +447,13 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -1,
+        },
+        {
+          "cél": "cé_dobás",
+          "forrás": "Lövés reflexből fejlesztése",
+          "megjegyzés": undefined,
+          "operátor": "enyhít",
+          "érték": 1,
         },
       ],
       "céMegjegyzések": [],
@@ -1532,6 +1577,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Lovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Lovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Láthatatlan - részlegesen": {
     "c": {
       "céHatások": [],
@@ -1576,6 +1640,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Léglovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Léglovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Lövés reflexből": {
     "c": {
       "céHatások": [
@@ -1585,6 +1668,13 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -1,
+        },
+        {
+          "cél": "cé_dobás",
+          "forrás": "Lövés reflexből fejlesztése",
+          "megjegyzés": undefined,
+          "operátor": "enyhít",
+          "érték": 1,
         },
       ],
       "céMegjegyzések": [],
@@ -2708,6 +2798,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Lovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Lovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Láthatatlan - részlegesen": {
     "c": {
       "céHatások": [],
@@ -2752,6 +2861,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Léglovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Léglovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Lövés reflexből": {
     "c": {
       "céHatások": [
@@ -2761,6 +2889,13 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -1,
+        },
+        {
+          "cél": "cé_dobás",
+          "forrás": "Lövés reflexből fejlesztése",
+          "megjegyzés": undefined,
+          "operátor": "enyhít",
+          "érték": 1,
         },
       ],
       "céMegjegyzések": [],
@@ -3849,6 +3984,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Lovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Lovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Láthatatlan - részlegesen": {
     "c": {
       "céHatások": [],
@@ -3893,6 +4047,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Léglovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Léglovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Lövés reflexből": {
     "c": {
       "céHatások": [
@@ -3902,6 +4075,13 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
           "megjegyzés": undefined,
           "operátor": "hátrány",
           "érték": -1,
+        },
+        {
+          "cél": "cé_dobás",
+          "forrás": "Lövés reflexből fejlesztése",
+          "megjegyzés": undefined,
+          "operátor": "enyhít",
+          "érték": 1,
         },
       ],
       "céMegjegyzések": [],
@@ -4924,6 +5104,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Lovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Lovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [],
+    },
+  },
   "helyzet Láthatatlan - részlegesen": {
     "c": {
       "céHatások": [],
@@ -4965,6 +5164,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
           "érték": 2,
         },
       ],
+      "téMegjegyzések": [],
+    },
+  },
+  "helyzet Léglovas harc": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Léglovas harc",
+          "szöveg": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
       "téMegjegyzések": [],
     },
   },

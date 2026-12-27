@@ -12,19 +12,19 @@ Karakteralkotáskor kiszámoltuk, játék közben nincs szükség újrakalkulác
 Önuralom: 3
 Lövészet: 5.szint (CÉ:+2)
 Mesterfegyver: 0.fok
-Nyílpuska CÉ: 8
+Nyílpuska CÉ: 5
 ```
 
 ```
 CÉ = -15 (Konstans)
      + 3 (Önuralom)
-     + 8 (nyílpuska CÉ)
+     + 5 (nyílpuska CÉ)
      + 5 (CM)
      + 2 (Lövészet)
 ```
 
 ```
-CÉ = 3
+CÉ = 0
 ```
 
 ---
@@ -53,15 +53,15 @@ VÉ = 2 × 4 = 8
 ### `I/3` Célzó dobás
 
 ```
-3(CÉ) + k20   vs   8(VÉ)
+0(CÉ) + k20   vs   8(VÉ)
 ```
 
-azaz ha Tetves legalább `5`-öt dob `k20`-on, akkor találatot ér el. Nem egy nagy feladat (`75 % esély`).
+azaz ha Tetves legalább `8`-at dob `k20`-on, akkor találatot ér el. Nem egy nagy feladat (`65 % esély`).
 
 ```
-k20 Célzó dobás: 6
+k20 Célzó dobás: 11
 
-CÉ = 3 + 6 = 9
+CÉ = 0 + 11 = 11
  → Találat
  → Sebzésdobás
 ```
@@ -89,20 +89,20 @@ A magasabb Harcmodor (Íjászat) szint és a Mesterfegyver fortély némileg mé
 Önuralom: 3
 Íjászat: 6.szint
 Mesterfegyver: 1.fok
-Rövid íj CÉ: 5
+Rövid íj CÉ: 3
 ```
 
 ```
 CÉ = -15 (Konstans)
      + 3 (Önuralom)
-     + 5 (Rövid íj CÉ)
+     + 3 (Rövid íj CÉ)
      + 1 (Mf:1)
      + 6 (CM)
      + 3 (Íjászat)
 ```
 
 ```
-CÉ = 3
+CÉ = 1
 ```
 
 ---
@@ -135,15 +135,15 @@ VÉ = 7 × 3 = 21
 ### `II/3` Célzó dobás
 
 ```
-3 + k20  vs  21
+1 + k20  vs  21
 ```
 
-azaz Tetvesnek minimum`18`-as dobásra van szüksége `k20`-on, hogy célt találjon. Elég nehéz próba.
+azaz Tetvesnek minimum `20`-as dobásra van szüksége `k20`-on, hogy célt találjon. Elég nehéz próba.
 
 ```
-k20 Célzó dobás: 15
+k20 Célzó dobás: 17
 
-CÉ = 3 + 15 = 18
+CÉ = 1 + 17 = 18
  → Nem talált
 ```
 

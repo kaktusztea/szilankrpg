@@ -70,7 +70,7 @@
             "képzettség": "mászás",
             "kategória": "Körülmény",
             "sorok": [
-              "Mentő próba (rontás után)"
+              "Rontott próba után Mentő dobás"
             ],
             "érték": 999
           }
@@ -987,21 +987,45 @@
       {
         "fok": 1,
         "hatás": [
+          "Zárnyitás képzettségre: +2 bónusz.",
           "A kapcsolódó, kiterjesztett képzettségek követelményeként megszünteti a kiterjesztés-büntetést."
         ],
         "követelmény": [],
         "követelmények": [],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "képzettségpróba",
+            "érték": 2,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "",
+            "megjegyzés": "Zárnyitás képzettségre",
+            "alcél": "képzettség:zárnyitás"
+          }
+        ],
         "próba_enyhítések": []
       },
       {
         "fok": 2,
         "hatás": [
+          "Zárnyitás képzettségre: +4 bónusz.",
           "A kapcsolódó képzettségek kiterjesztésekor már +2 bónuszt is ad."
         ],
         "követelmény": [],
         "követelmények": [],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "képzettségpróba",
+            "érték": 4,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "",
+            "megjegyzés": "Zárnyitás képzettségre",
+            "alcél": "képzettség:zárnyitás"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],
@@ -1358,7 +1382,7 @@
       {
         "fok": 1,
         "hatás": [
-          "A \"Mozgás\" helyzetfüggő módosító büntetése rád nem vonatkozik."
+          "A \"Mozgás, viselet zaja\" helyzetfüggő módosító büntetése rád nem vonatkozik."
         ],
         "követelmény": [
           "Lopakodás/rejtőzés - 6.szint"
@@ -1374,7 +1398,7 @@
         "próba_enyhítések": [
           {
             "képzettség": "lopakodás_rejtőzés",
-            "kategória": "Mozgás",
+            "kategória": "Mozgás, viselet zaja",
             "sorok": [],
             "érték": 999
           }
@@ -2180,7 +2204,7 @@
         "próba_enyhítések": [
           {
             "képzettség": "észlelés",
-            "kategória": "Körülmény",
+            "kategória": "Keresés",
             "sorok": [
               "Gyorsan, nyomás alatt keresni"
             ],
@@ -4110,6 +4134,27 @@
     "kiterjeszti_erős": [],
     "fokok": [
       {
+        "fok": 0,
+        "hatás": [
+          "Kétkezes harc fortély nélkül: Harckeret: +1, TÉ dobásra Hátrány-1.",
+          "Csak a nagyobb fegyver harcértékei számítanak.",
+          "Mesterfegyver fortélyok NEM számítanak."
+        ],
+        "követelmény": [],
+        "követelmények": [],
+        "módosítók": [
+          {
+            "cél": "té_dobás",
+            "érték": -1,
+            "mód": "hátrány",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "fegyverfogás:kétkezes"
+          }
+        ],
+        "próba_enyhítések": []
+      },
+      {
         "fok": 1,
         "hatás": [
           "Harckeret: +2.",
@@ -4388,10 +4433,19 @@
       {
         "fok": 0,
         "hatás": [
-          "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. Lenti bónuszok NEM járnak."
+          "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak.",
+          "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
         ],
-        "követelmény": [],
-        "követelmények": [],
+        "követelmény": [
+          "Minimum fegyverméret: 3"
+        ],
+        "követelmények": [
+          {
+            "típus": "min_fegyverméret",
+            "érték": 3,
+            "feltétel": "harci_helyzet:léglovas_harc"
+          }
+        ],
         "módosítók": [
           {
             "cél": "TÉ",
@@ -4404,6 +4458,14 @@
           {
             "cél": "VÉ",
             "érték": -9,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "harci_helyzet:léglovas_harc"
+          },
+          {
+            "cél": "fegyverhossz",
+            "érték": 2,
             "mód": "flat",
             "forrás": "",
             "arány": 0,
@@ -4421,9 +4483,22 @@
           "Léglovas Manővereket végezhetsz."
         ],
         "követelmény": [
-          "Léglovaglás - 3.szint"
+          "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 3.szint",
+          "Léglovaglás - 3.szint",
+          "Minimum fegyverméret: 3"
         ],
         "követelmények": [
+          {
+            "név": [
+              "harcmodor/közelharc",
+              "harcmodor/kardvívás",
+              "harcmodor/rombolás",
+              "harcmodor/lándzsavívás",
+              "harcmodor/ostorharc"
+            ],
+            "érték": 3,
+            "típus": "képzettség"
+          },
           {
             "név": "léglovaglás",
             "érték": 3,
@@ -4472,9 +4547,22 @@
           "Léglovas Manővereket végezhetsz."
         ],
         "követelmény": [
-          "Léglovaglás - 6.szint"
+          "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 6.szint",
+          "Léglovaglás - 6.szint",
+          "Minimum fegyverméret: 3"
         ],
         "követelmények": [
+          {
+            "név": [
+              "harcmodor/közelharc",
+              "harcmodor/kardvívás",
+              "harcmodor/rombolás",
+              "harcmodor/lándzsavívás",
+              "harcmodor/ostorharc"
+            ],
+            "érték": 6,
+            "típus": "képzettség"
+          },
           {
             "név": "léglovaglás",
             "érték": 6,
@@ -4523,9 +4611,22 @@
           "Léglovas Manővereket végezhetsz."
         ],
         "követelmény": [
-          "Léglovaglás - 9.szint"
+          "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 9.szint",
+          "Léglovaglás - 9.szint",
+          "Minimum fegyverméret: 3"
         ],
         "követelmények": [
+          {
+            "név": [
+              "harcmodor/közelharc",
+              "harcmodor/kardvívás",
+              "harcmodor/rombolás",
+              "harcmodor/lándzsavívás",
+              "harcmodor/ostorharc"
+            ],
+            "érték": 9,
+            "típus": "képzettség"
+          },
           {
             "név": "léglovaglás",
             "érték": 9,
@@ -4589,10 +4690,19 @@
       {
         "fok": 0,
         "hatás": [
-          "Lovas harc fortély nélkül: TÉ:-9, VÉ:-9. Lenti bónuszok NEM járnak."
+          "Lovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak.",
+          "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
         ],
-        "követelmény": [],
-        "követelmények": [],
+        "követelmény": [
+          "Minimum fegyverméret: 3"
+        ],
+        "követelmények": [
+          {
+            "típus": "min_fegyverméret",
+            "érték": 3,
+            "feltétel": "harci_helyzet:lovas_harc"
+          }
+        ],
         "módosítók": [
           {
             "cél": "TÉ",
@@ -4605,6 +4715,14 @@
           {
             "cél": "VÉ",
             "érték": -9,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "harci_helyzet:lovas_harc"
+          },
+          {
+            "cél": "fegyverhossz",
+            "érték": 2,
             "mód": "flat",
             "forrás": "",
             "arány": 0,
@@ -6920,7 +7038,8 @@
         ],
         "követelmény": [
           "közelharc VAGY kardvívás VAGY rombolás VAGY lándzsavívás VAGY ostorharc - 6.szint",
-          "Észlelés - 6.szint"
+          "Észlelés - 6.szint",
+          "Összeszokott tagokat igényel"
         ],
         "követelmények": [
           {
@@ -6940,7 +7059,18 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "képzettségpróba",
+            "érték": 2,
+            "mód": "szöveges",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "",
+            "megjegyzés": "csoportos Észlelés értékre",
+            "alcél": "képzettség:észlelés"
+          }
+        ],
         "próba_enyhítések": []
       },
       {
@@ -6950,7 +7080,8 @@
         ],
         "követelmény": [
           "közelharc VAGY kardvívás VAGY rombolás VAGY lándzsavívás VAGY ostorharc - 6.szint",
-          "Észlelés - 9.szint"
+          "Észlelés - 9.szint",
+          "Összeszokott tagokat igényel"
         ],
         "követelmények": [
           {
@@ -6970,7 +7101,18 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "képzettségpróba",
+            "érték": 4,
+            "mód": "szöveges",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "",
+            "megjegyzés": "csoportos Észlelés értékre",
+            "alcél": "képzettség:észlelés"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],
@@ -10139,7 +10281,16 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "sebesség",
+            "érték": -1,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "távfegyver_harcmodor:hajítás"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],
@@ -10178,7 +10329,16 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "sebesség",
+            "érték": -1,
+            "mód": "flat",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "távfegyver_harcmodor:íjászat"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],
@@ -10258,27 +10418,17 @@
       {
         "fok": 0,
         "hatás": [
-          "Lovas harc körülményben: CÉ levonás: Léptetés:`-3`, Ügetés:`-7`, Vágta:`-13`."
+          "CÉ levonás a hátas tempója szerint: Léptetés:`-3`, Ügetés:`-7`, Vágta:`-13`."
         ],
         "követelmény": [],
         "követelmények": [],
-        "módosítók": [
-          {
-            "cél": "CÉ",
-            "érték": -3,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": "harci_helyzet:lovas_harc",
-            "megjegyzés": "Alapeset: léptetés CÉ levonás"
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       },
       {
         "fok": 1,
         "hatás": [
-          "Lovas harc körülményben: CÉ:`-3` ügetésben, CÉ:`-7` vágtában."
+          "CÉ:`-3` ügetésben, CÉ:`-7` vágtában."
         ],
         "követelmény": [
           "Lovaglás 6.szint, Távolsági harcmodor 6.szint"
@@ -10302,22 +10452,13 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [
-          {
-            "cél": "CÉ",
-            "érték": -3,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": "harci_helyzet:lovas_harc"
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       },
       {
         "fok": 2,
         "hatás": [
-          "Lovas harc körülményben: CÉ:`-3` vágtában."
+          "CÉ:`-3` vágtában."
         ],
         "követelmény": [
           "Lovaglás 9.szint, Távolsági harcmodor 9.szint"
@@ -10341,16 +10482,7 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [
-          {
-            "cél": "CÉ",
-            "érték": -3,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": "harci_helyzet:lovas_harc"
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       }
     ],
@@ -10370,34 +10502,24 @@
     "ingyenes_perszint": 0,
     "többszörös_típus": "",
     "többszörös_lista": [],
-    "leírás": "Hirtelen lövésnél/hajításnál nem ér CÉ büntetés.",
+    "leírás": "Hirtelen lövésnél/hajításnál nem ér hátrány.",
     "kiterjeszti_normál": [],
     "kiterjeszti_erős": [],
     "fokok": [
       {
         "fok": 0,
         "hatás": [
-          "Hirtelen lövésnél a CÉ-t `-7` levonás sújtja."
+          "Lövés reflexből harci helyzetben: Hátrány-1 CÉ dobásra."
         ],
         "követelmény": [],
         "követelmények": [],
-        "módosítók": [
-          {
-            "cél": "CÉ",
-            "érték": -7,
-            "mód": "flat",
-            "forrás": "",
-            "arány": 0,
-            "feltétel": "harci_helyzet:lövés_reflexből",
-            "megjegyzés": "Alapeset: hirtelen lövés CÉ levonás"
-          }
-        ],
+        "módosítók": [],
         "próba_enyhítések": []
       },
       {
         "fok": 1,
         "hatás": [
-          "Hirtelen lövés CÉ levonása nem sújt."
+          "A Lövés reflexből harci helyzet hátránya nem sújt."
         ],
         "követelmény": [
           "Távolsági harcmodor 5.szint"
@@ -10413,7 +10535,16 @@
             "típus": "képzettség"
           }
         ],
-        "módosítók": [],
+        "módosítók": [
+          {
+            "cél": "cé_dobás",
+            "érték": 1,
+            "mód": "enyhít",
+            "forrás": "",
+            "arány": 0,
+            "feltétel": "harci_helyzet:lövés_reflexből"
+          }
+        ],
         "próba_enyhítések": []
       }
     ],

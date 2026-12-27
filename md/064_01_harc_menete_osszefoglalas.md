@@ -23,12 +23,14 @@ VÉ = 30
    + Mf bónusz
    + Fegyver VÉ
    + Pajzs VÉ
-   +3 (Merevvértviselet 3.szint)
+   +3 (Merevvértviselet 3. fok,
+       min. 70% lefedettségnél)
 
 CÉ = -15 (Konstans)
    + Önuralom
    + CM
    + Harcmodor bónusz
+   + Mf bónusz
    + Fegyver CÉ
 
 SP Alap =

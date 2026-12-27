@@ -15,7 +15,8 @@ data/
   gen/                       Generátor modulok: common, cache, schema, konstansok, kepzettsegek,
                              fortelyok, fajok, aktiv_ful, fegyverek_v2 (sum_figyelmeztetes: SUM puha gate, csak figyelmeztet),
                              validators, naming_lint (YAML naming build-gate),
-                             hivatkozas (fortély/képzettség id-hivatkozás formátum + feloldó),
+                             hivatkozas (fortély/képzettség id-hivatkozás formátum + feloldó, próba_enyhítések sorai),
+                             fajok.keret_hibak (faj md ↔ tulajdonság_keretek szinkron build-gate),
                              kiterjesztes_check (képzettség md ↔ kiterjesztesek.json szinkron build-gate),
                              tulajdonsag (tulajdonság_kategóriák → tulajdonság_sorrend + esemény próba-kategóriák, gate)
                              hatas_sablon (hatasok.yaml sablonok validálása + a státuszok `hatás: <id>` sorainak kifejtése)

@@ -21,10 +21,15 @@ kp_perfok: 6
 ingyenes_perszint: 0
 fokok:
 - fok: 0
-  követelménytext: []
-  követelmények: ""
+  követelménytext:
+    - text: "Minimum fegyverméret: 3"
+  követelmények:
+  - típus: "min_fegyverméret"
+    érték: 3
+    feltétel: "harci_helyzet:lovas_harc"
   hatástext:
-  - text: "Lovas harc fortély nélkül: TÉ:-9, VÉ:-9. Lenti bónuszok NEM járnak."
+  - text: "Lovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak."
+  - text: "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
   módosítók:
   - cél: "TÉ"
     érték: -9
@@ -34,6 +39,12 @@ fokok:
     feltétel: "harci_helyzet:lovas_harc"
   - cél: "VÉ"
     érték: -9
+    mód: "flat"
+    forrás: ""
+    arány: 0
+    feltétel: "harci_helyzet:lovas_harc"
+  - cél: "fegyverhossz"
+    érték: 2
     mód: "flat"
     forrás: ""
     arány: 0

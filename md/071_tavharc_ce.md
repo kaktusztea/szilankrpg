@@ -41,8 +41,8 @@ Támadó CÉ =
    +1-2 → Apró, alkalmas fegyverek
    +2-3 → Hajító szálfegyverek
    +2-3 → Apró hajítófegyverek
-   +5-6 → Íjak
-   +5-8 → Nyílpuskák
+   +3-5 → Íjak
+   +3-6 → Nyílpuskák
    (+15 → Távcsöves puska)
 
 + Mesterfegyver fortély (max 3 fok)

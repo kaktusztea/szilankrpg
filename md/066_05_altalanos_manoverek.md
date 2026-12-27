@@ -238,7 +238,7 @@ Harc közben kirúgod ellenfeled lábát, vagy nekifutásból felökleled. A hat
   - Elfogva
     - `-5`: "Ellenfél elfogása" Manővert alkalmaztak ellened, megpróbálsz kiszabadulni.
 
-**Hatás**: Sikerül a harcból kibontakoznod, ellenfele(i)d már nem támadhat(nak) rád. Ha üldöznek, futás jön: támadóddal **Gyorsaság** ellenpróba ([Sprint](fortelyok.altalanos/sprint.md) fortély számít!). Ha megnyerted, leléptél, ha üldöződ nyerte, akkor utolért és leadhat egy támadást rád hátulról (`Előny+2` Támadó dobásra).
+**Hatás**: Sikerül a harcból kibontakoznod, ellenfele(i)d már nem támadhat(nak) rád. Ha üldöznek, futás jön: támadóddal **Gyorsaság** ellenpróba ([Sprint](fortelyok.altalanos/sprint.md) fortély számít!). Ha megnyerted, leléptél, ha üldöződ nyerte, akkor utolért és leadhat egy támadást rád hátulról (`Előny+1` Támadó dobásra).
 
 **Kapcsolódik**: [Manőverfókuszok: Nyúlcipő](fortelyok.harci/manoverfokuszok_nyulcipo.md) fortély
 
@@ -512,7 +512,7 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
 
 **Hatás**:
 
-- Eltaláltad a kiszemelt pontot. Ellenfél `SFÉ` **nem** érvényesül.
+- Eltaláltad a kiszemelt pontot. Ellenfél `SFÉ` **nem** érvényesül, a [sebzésjelleg-módosító](068_01_04_fegyverek_sebzese.md#️-sebzésjelleg-szerinti-sebzésmódosító) a `csupasz` oszlop szerint jár.
 - Normál sebzés + `5 ÉP` bónusz
 
 **Kapcsolódik**: [Kínokozás](fortelyok.harci/kinokozas.md) fortély
@@ -626,8 +626,8 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
     - Státusz: [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
     - Nincs fegyver sebzés
     - Vérző(1) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
-- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba. ([Újradobás](https://github.com/kaktusztea/szilankrpg/blob/master/md/066_04_manover_vegbevitele.md#-man%C5%91ver-c%C3%A9lsz%C3%A1m-extra-m%C3%B3dos%C3%ADt%C3%B3i): +2 Célszámra)
-- Speciális: ha egy  Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
+- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
+- Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
 
 ### Véreztetés (2)
 
@@ -645,7 +645,7 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
     - Státusz: [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
     - Nincs fegyver sebzés
     - Vérző(2) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
-- Speciális: Ha egy Vérző (1) Státuszú ellenfélre alkalmazod, simán átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba, nincs más extra. ([Újradobás](https://github.com/kaktusztea/szilankrpg/blob/master/md/066_04_manover_vegbevitele.md#-man%C5%91ver-c%C3%A9lsz%C3%A1m-extra-m%C3%B3dos%C3%ADt%C3%B3i): +2 Célszámra)
+- Speciális: Ha egy Vérző (1) Státuszú ellenfélre alkalmazod, simán átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba, nincs más extra. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
 - Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
 
 ---

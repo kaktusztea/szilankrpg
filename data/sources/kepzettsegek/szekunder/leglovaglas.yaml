@@ -27,7 +27,7 @@ helyzetfüggő_módosítók:
     mód: "single"
     sorok:
       - { érték: -6, leírás: "Vihar, orkán" }
-      - { érték: -3, leírás: "Erős szél vagy felhőszaggatás" }
+      - { érték: -3, leírás: "Erős szél vagy felhőszakadás" }
       - { érték: 0, leírás: "Normál időjárás" }
   - kategória: "Asszisztencia"
     mód: "single"

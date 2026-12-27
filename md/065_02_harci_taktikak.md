@@ -173,7 +173,7 @@ A roham vehemensebb (és őrültebb) verziója. A harcos ekkor szinte semmit nem
 🔆 Ha a rohamozó betalál (nem muszáj sebzőnek lennie):
 
 - `VÉ` büntetése azonnal megszűnik
-- `+5 SP` nem jár a visszatámadó félnek
+- `+7 SP` nem jár a visszatámadó félnek
 
 🔆 Rohamhoz min `5-10m` nekifutás szükséges (terepviszony, felszerelés súly függő)
 
@@ -290,7 +290,7 @@ A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. 
 
 🔆 A [lények méretkülönbségéből](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) adódó `VÉ` módosító továbbra is hozzáadódik/levonódik a fenti  `1 + k20P` dobáshoz/dobásból.
 
-🔆  Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a KM csökkentheti a fenti `VÉ` bónuszt, akár `VÉ:+3`-ig is (sima max Védekező taktika).
+🔆  Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a KM csökkentheti a fenti `VÉ` bónuszt, akár `VÉ:+3`-ig is (ennyit a [Védő taktika](#védő-taktika) `3`-as fokozata ad).
 
 ---
 

@@ -345,7 +345,7 @@ Hátrány-1 Érzék (Látás)
 
 ### ✖️ Megszűntetése harcban
 
-1` támadás feláldozásáért kitörölheted szemedből a vért.
+`1` támadás feláldozásáért kitörölheted szemedből a vért.
 
 ---
 

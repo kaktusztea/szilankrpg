@@ -4,7 +4,7 @@ import type { Karakter, Session } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 import { buildAktívFeltételek } from '../feltetelek';
 import { aktívTiltások, státuszCsakEgyfegyveres } from '../effekt';
-import { lookupFegyver, fortélyDef, helyzetDef, helyzetDefId, státuszDef } from '../lookup';
+import { lookupFegyver, helyzetDef, helyzetDefId, státuszDef } from '../lookup';
 import { parseStátusz } from '../statusz';
 import type { LekerülőAkció } from '../data-types';
 import type { Fegyverviszony } from '../harc/ve-csokkentes-calc';
@@ -82,10 +82,10 @@ export function helyzetFelvéve(s: Session, név: string, data: GameData): Sessi
 export function getMinFegyverhosszWarning(
   helyzetFeltételKulcs: string, karakter: Karakter, session: Session, data: GameData,
 ): string {
-  for (const kf of karakter.fortélyok) {
-    const fd = fortélyDef(data, kf.id);
-    if (!fd) continue;
-    const fokDef = fd.fokok.find(f => f.fok === kf.fok);
+  for (const fd of data.fortelySummaries) {
+    // Not owned: the Alapeset (0. fok) requirement applies
+    const fok = karakter.fortélyok.find(kf => kf.id === fd.id)?.fok ?? 0;
+    const fokDef = fd.fokok.find(f => f.fok === fok);
     const köv = fokDef?.követelmények?.find(k => k.típus === 'min_fegyverméret' && k.feltétel === helyzetFeltételKulcs);
     if (!köv) continue;
     const aktívFp = jobbFegyver(karakter, session);

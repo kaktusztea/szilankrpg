@@ -50,6 +50,7 @@ Automatikus kudarc
 `Hátrány-2`
 
 - Felszerelés keret aktuális értéke: `-2`
+- Láb (`1`) Használhatatlan
 - Rosszullét (`2`) Erős
 
 ---

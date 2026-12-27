@@ -36,6 +36,6 @@ fokok:
   módosítók: ""
   próba_enyhítések:
     - képzettség: "észlelés"
-      kategória: "Körülmény"
+      kategória: "Keresés"
       sorok: ["Gyorsan, nyomás alatt keresni"]
       érték: 999

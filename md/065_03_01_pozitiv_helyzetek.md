@@ -76,7 +76,7 @@ Előny+2 TÉ Dobásra
 
 🔆 [Fárasztó taktika](065_02_harci_taktikak.md#fárasztó-taktika-) használható
 
-❌ Kizárja: Lovas harc, Harci szekér, Magasabbról, Belharci helyzet, Földön fekve, Helyhez kötve, Takarásban
+❌ Kizárja: Lovas harc, Harci szekér, Magasabbról, Belharci helyzet, Földön fekve, Helyhez kötve, Elvesztett egyensúly, Takarásban
 
 <br />
 

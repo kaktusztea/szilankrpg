@@ -38,5 +38,5 @@ fokok:
     próba_enyhítések:
       - képzettség: "mászás"
         kategória: "Körülmény"
-        sorok: ["Mentő próba (rontás után)"]
+        sorok: ["Rontott próba után Mentő dobás"]
         érték: 999

@@ -25,7 +25,7 @@ A két fegyver "hossz" paraméterének összege.
 ```
 Max: 2 x 3 hossz
 
-SUM 6 hossz felett vagy Fegyverhossz > 6
+SUM 6 hossz felett vagy Fegyverhossz > 3
   fegyverek harcértéke: 0
 ```
 
@@ -56,7 +56,7 @@ SUM 6 hossz felett vagy Fegyverhossz > 6
 ## Sebzés
 
 Mindig az ügyesebb kézben levő fegyver sebez.\
-Kivéve ha direkt a [Gyengébb kézzel](065_03_04_fegyver_harci_helyzetek.md#gyengébb-kéz) akarsz támadni.
+Kivéve ha direkt a [Gyengébb kézzel](065_03_03_negativ_helyzetek.md#gyengébb-kéz) akarsz támadni.
 
 <br />
 

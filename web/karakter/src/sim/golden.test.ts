@@ -516,7 +516,7 @@ describe('sim Precíz támadás sebzése (md/066_05)', () => {
     expect(v.harc?.manőver?.fázisok).toEqual(['E']);
     const r = végrehajt(v, { lépés: 'manőver_fázis', mód: 1, dobások: [10, 14] }, 1, data); // Kard, lovag: 1 = szúró
     const s = (r.bejegyzés.eredmény as unknown as S).sebzés!;
-    expect([s.végrehajtás, s.túldobásSP, s.sfé, s.épBónusz]).toEqual([null, 0, 0, 5]);
+    expect([s.végrehajtás, s.túldobásSP, s.sfé, s.épBónusz, s.páncélosztály]).toEqual([null, 0, 0, 5, 'csupasz']);
     expect(s.végsőSP).toBe(Math.max(0, s.sp) + 5);
     expect(sebek(r.világ)).toBeGreaterThan(0);
     expect(harcos(r.világ, 'a').karakter.session.aktív_helyzetek).not.toContain('Orvtámadás');

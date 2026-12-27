@@ -13,7 +13,7 @@ többszörösség:
   spec_lista: []
 csoport: "harci"
 leírások:
-  - text: "Hirtelen lövésnél/hajításnál nem ér CÉ büntetés."
+  - text: "Hirtelen lövésnél/hajításnál nem ér hátrány."
 megjegyzések:
   - text: "Mágikus lövedékek esetén NEM használható."
 
@@ -29,15 +29,8 @@ fokok:
     követelménytext: []
     követelmények: ""
     hatástext:
-      - text: "Hirtelen lövésnél a CÉ-t `-7` levonás sújtja."
-    módosítók:
-      - cél: "CÉ"
-        érték: -7
-        mód: "flat"
-        forrás: ""
-        arány: 0
-        feltétel: "harci_helyzet:lövés_reflexből"
-        megjegyzés: "Alapeset: hirtelen lövés CÉ levonás"
+      - text: "Lövés reflexből harci helyzetben: Hátrány-1 CÉ dobásra."
+    módosítók: ""
   - fok: 1
     követelménytext:
       - text: "Távolsági harcmodor 5.szint"
@@ -46,5 +39,11 @@ fokok:
         érték: 5
         típus: "képzettség"
     hatástext:
-      - text: "Hirtelen lövés CÉ levonása nem sújt."
-    módosítók: ""
+      - text: "A Lövés reflexből harci helyzet hátránya nem sújt."
+    módosítók:
+      - cél: "cé_dobás"
+        érték: 1
+        mód: "enyhít"
+        forrás: ""
+        arány: 0
+        feltétel: "harci_helyzet:lövés_reflexből"

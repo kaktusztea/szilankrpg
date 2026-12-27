@@ -78,9 +78,11 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
 
   const khBónusz = konstansok.kétkezes_harc_bónuszok;
   const khFokEntry = khBónusz?.find(b => b.fok === khFok);
-  const khFokBónusz = khFok === 0
-    ? (khFokEntry ?? { harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: false, mf: 'nincs' })
-    : { harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: khFokEntry?.mindkét_fegyver_értékei ?? false, mf: khFokEntry?.mf ?? 'nincs' };
+  // Harckeret: only the untrained (0. fok) bonus comes from here, the fok ones are fortély módosítók
+  const khFokBónusz = {
+    harckeret: khFok === 0 ? (khFokEntry?.harckeret ?? 0) : 0,
+    mindkét_fegyver_értékei: khFokEntry?.mindkét_fegyver_értékei ?? false, mf: khFokEntry?.mf ?? 'nincs',
+  };
 
   // MF bónuszok
   let mfTÉ = 0, mfVÉ = 0, mfSP = 0;
@@ -109,9 +111,9 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   const ideaSP = jobbIdea.SP;
 
   const TÉ = konstansok.harcérték_alap.TÉ + k.tulajdonságok.erő + k.tulajdonságok.ügyesség + k.tulajdonságok.gyorsaság
-    + k.HM_TÉ + (hb?.TÉ ?? 0) + alapTÉ + mfTÉ + fortelyMods['TÉ'] + khFokBónusz.TÉ + ideaTÉ - (input.merevvértBüntetés ?? 0);
+    + k.HM_TÉ + (hb?.TÉ ?? 0) + alapTÉ + mfTÉ + fortelyMods['TÉ'] + ideaTÉ - (input.merevvértBüntetés ?? 0);
   const VÉ = konstansok.harcérték_alap.VÉ + k.tulajdonságok.gyorsaság + k.tulajdonságok.ügyesség
-    + k.HM_VÉ + (hb?.VÉ ?? 0) + alapVÉ + mfVÉ + fortelyMods['VÉ'] + khFokBónusz.VÉ + ideaVÉ;
+    + k.HM_VÉ + (hb?.VÉ ?? 0) + alapVÉ + mfVÉ + fortelyMods['VÉ'] + ideaVÉ;
 
   // SP: jobb kéz sebez (elsődleges módja)
   // Erőbónusz × (1 + fortély erőbónusz-arány), pl. Taktikafókusz: Roham "erőbónusz duplázódik" (§8, §16)
@@ -121,7 +123,7 @@ export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null
   // Harckeret
   const fhLevonás = Math.floor(sumFh / konstansok.kétkezes_harc_harckeret_levonás_osztó);
   const mgt = input.páncélMGT ?? 0;
-  const hk = Math.max(0, harcmodorSzint + k.tulajdonságok.gyorsaság + fortelyMods['harckeret'] + (khFok === 0 ? (khFokBónusz.harckeret ?? 0) : 0) - mgt - fhLevonás);
+  const hk = Math.max(0, harcmodorSzint + k.tulajdonságok.gyorsaság + fortelyMods['harckeret'] + khFokBónusz.harckeret - mgt - fhLevonás);
   const sebesség = nagyobbElsődleges.Sebesség ?? 6;
   const támadások = 1 + Math.floor(hk / sebesség);
 

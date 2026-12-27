@@ -9,7 +9,7 @@ csoport: "fizikai"
 többszörös: []
 csoportos: false
 próba: "dobható"
-domináns_tulajdonságok: ["Ügyesség", "Edzettség", "Önuralom", "Erő", "Intelligencia"]
+domináns_tulajdonságok: ["Ügyesség", "Edzettség", "Önuralom", "Intelligencia"]
 mesterbónuszok:
   - szint: 9
     leírás: ""

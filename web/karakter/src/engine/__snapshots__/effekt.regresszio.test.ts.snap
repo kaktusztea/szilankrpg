@@ -210,7 +210,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
   },
   "helyzet Lovas harc": {
     "f": {
-      "CÉ": -3,
       "KÉ": 3,
       "SFÉ": 2,
       "TÉ": 3,
@@ -906,7 +905,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
   },
   "helyzet Lovas harc": {
     "f": {
-      "CÉ": -3,
       "KÉ": 6,
       "SFÉ": 4,
       "TÉ": 6,
@@ -1602,7 +1600,6 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
   },
   "helyzet Lovas harc": {
     "f": {
-      "CÉ": -3,
       "KÉ": 9,
       "SFÉ": 6,
       "TÉ": 9,
@@ -2270,10 +2267,10 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
   },
   "helyzet Lovas harc": {
     "f": {
-      "CÉ": -3,
       "KÉ": 5,
       "TÉ": -9,
       "VÉ": -9,
+      "fegyverhossz": 2,
       "harckeret": 4,
     },
     "t": {},
@@ -2297,6 +2294,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt2 1`] =
       "KÉ": 5,
       "TÉ": -9,
       "VÉ": -9,
+      "fegyverhossz": 2,
       "harckeret": 4,
     },
     "t": {},
@@ -2710,9 +2708,9 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt3 1`] =
   },
   "helyzet Lovas harc": {
     "f": {
-      "CÉ": -3,
       "TÉ": -9,
       "VÉ": -9,
+      "fegyverhossz": 2,
     },
     "t": {},
   },
@@ -2720,12 +2718,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > teszt3 1`] =
     "f": {
       "TÉ": -9,
       "VÉ": -9,
-    },
-    "t": {},
-  },
-  "helyzet Lövés reflexből": {
-    "f": {
-      "CÉ": -7,
+      "fegyverhossz": 2,
     },
     "t": {},
   },

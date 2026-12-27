@@ -25,7 +25,7 @@ const konstansok = {
   kétkezes_harc_max_össz_fegyverhossz: 6,
   kétkezes_harc_max_fegyverhossz: 3,
   kétkezes_harc_harckeret_levonás_osztó: 2,
-  kétkezes_harc_bónuszok: [{ fok: 0, harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: false, mf: 'nincs' }],
+  kétkezes_harc_bónuszok: [{ fok: 0, harckeret: 0, mindkét_fegyver_értékei: false, mf: 'nincs' }],
   mesterfegyver_bónuszok: [{ fok: 0, TÉ: 0, VÉ: 0, SP: 0 }],
   fegyver_kategória_harcmodor: { kardvívó: 'kardvívás' },
   harcérték_alap: { TÉ: 10, VÉ: 10 },
@@ -101,8 +101,8 @@ describe('calcKétkezesHarc', () => {
       ...input,
       karakter: { ...karakter, fortélyok: [{ id: 'kétkezes_harc', fok: 1, elem: ''}] } as unknown as Karakter,
       konstansok: { ...konstansok, kétkezes_harc_bónuszok: [
-        { fok: 0, harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: false, mf: 'nincs' },
-        { fok: 1, harckeret: 0, TÉ: 0, VÉ: 0, mindkét_fegyver_értékei: true, mf: 'nincs' },
+        { fok: 0, harckeret: 0, mindkét_fegyver_értékei: false, mf: 'nincs' },
+        { fok: 1, harckeret: 0, mindkét_fegyver_értékei: true, mf: 'nincs' },
       ] },
     };
     const r1 = calcKétkezesHarc(kh1)!;

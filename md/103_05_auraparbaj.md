@@ -43,7 +43,7 @@ ME: 24
 
 ### ⚜️ Varázsló Auraerősítést alkalmaz
 
-Bár a vajákos nem ismeri a nemesember Mágiaellenállását (`ME`), de tapasztaltnak látja, ezért úgy dönt, hogy **Mágia Akaratára** kicsit még ráerősít: `+3` pontot próbál az **[Auraerősítés](103_04_magia_akarata.md#m%C3%B3dos%C3%ADt%C3%B3-auraer%C5%91s%C3%ADt%C3%A9s-formula-b%C3%B3nusza)** formulával növeli rajta. Ehhez képzettségpróba szükséges:
+Bár a varázsló nem ismeri a nemesember Mágiaellenállását (`ME`), de tapasztaltnak látja, ezért úgy dönt, hogy **Mágia Akaratára** kicsit még ráerősít: `+3` pontot próbál az **[Auraerősítés](103_04_magia_akarata.md#m%C3%B3dos%C3%ADt%C3%B3-auraer%C5%91s%C3%ADt%C3%A9s-formula-b%C3%B3nusza)** formulával növeli rajta. Ehhez képzettségpróba szükséges:
 
 ```
 Cél: +3 Mágia akaratára
@@ -63,7 +63,7 @@ Tehát elég lesz `2`-t dobni `k10`-en és megvan a bónusz, de... az istenek ma
 
 ### ⚜️ A párbaj
 
-Mivel a mágiatudó rontott a képzettségpróbán, a bónusz mértékével azonos pontot elveszít **Aktuális Aurájából**, ami kihat a **Mágia Akaratára** is:
+Mivel a mágiatudó rontott a képzettségpróbán, `2` pontot elveszít **Aktuális Aurájából**, ami kihat a **Mágia Akaratára** is:
 
 ```
 Aurapárbaj
@@ -73,12 +73,12 @@ Aurapárbaj
 ```
 Dobás
 
-  17(20-3) + k20
+  18(20-2) + k20
      vs
   24 (ME)
 ```
 
-Ám még így - az Auranövelés rontása után - is felülkerekedhet a varázsló a párbajban: egy `7`-es dobás már elég, de... megint nem kedvez a szerencse: a `k20` dobása csak `5`.
+Ám még így - az Auranövelés rontása után - is felülkerekedhet a varázsló a párbajban: egy `6`-os dobás már elég, de... megint nem kedvez a szerencse: a `k20` dobása csak `5`.
 
 A nemesembernek szerencséje volt, a mágiatudó csalódottan horkan fel - mágiája csődöt mondott. Célpontja már a testőreivel pusmorog... ideje kikérni a kabátot a ruhatárból... 🏃‍♂️‍➡️
 

@@ -41,18 +41,6 @@ Hatás: [VÉ csökkentés](064_02_03_vedo_ertek_csokkentese.md) ↓
 
 ---
 
-## Gyengébb kéz
-
-```
-Hátrány-1 TÉ dobásra
-```
-
-🔆 [Kétkezesség](fortelyok.harci/ketkezesseg.md) fortély: bármelyik kezeddel levonás nélkül tudsz harcolni - de csak `1` fegyverrel!
-
-<br />
-
----
-
 ## Hajítás alkalmatlan fegyverrel
 
 ```

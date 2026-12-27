@@ -231,7 +231,7 @@ export function collectCéDobásInfo(session: Session, karakter: Karakter, data:
   const tfPeldany = aktívTávfegyver(karakter, session);
   const tfDef = tfPeldany ? lookupTávfegyver(data.tavfegyverek, tfPeldany.alap) : undefined;
   const aktívHarcmodor = (tfDef?.harcmodor ?? '').toLowerCase();
-  const céMegjegyzések = taktikaMegjegyzések.filter(m => {
+  const taktikaCéMegjegyzések = taktikaMegjegyzések.filter(m => {
     if (!/cé|célz/i.test(m.szöveg)) return false;
     // Ha a forrás-taktikának van szűrő_harcmodorok-ja és az aktív távfegyver NEM egyezik, a megjegyzés
     // félrevezető (a CÉ-bónusz úgysem érvényesül, l. getFortélyCÉ) → kihagyjuk.
@@ -239,7 +239,7 @@ export function collectCéDobásInfo(session: Session, karakter: Karakter, data:
     if (tDef?.szűrő_harcmodorok?.length && !tDef.szűrő_harcmodorok.includes(aktívHarcmodor)) return false;
     return true;
   });
-  return { céHatások: hatások, céMegjegyzések };
+  return { céHatások: hatások, céMegjegyzések: [...helyzetDobásMegjegyzések(session, data, 'cé_dobás'), ...taktikaCéMegjegyzések] };
 }
 
 /** A hatás-lista nettó Előny/Hátrány szintje (előjeles összeg, clamp [-2,+2]) - `kockaSzint` (§42.3). */

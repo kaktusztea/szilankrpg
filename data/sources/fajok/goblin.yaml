@@ -11,7 +11,7 @@ tulajdonság_keretek:
   gyorsaság: [-5, 5]
   intelligencia: [-5, 2]
   emlékezet: [-5, 5]
-  önuralom: [-5, 5]
+  önuralom: [-5, 2]
   érzékenység: [-5, 5]
 érzék_fortélyok:
   - név: "emberentúli_szaglás"

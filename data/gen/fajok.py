@@ -1,10 +1,26 @@
 """fajok/*.yaml → fajok.json, faj_tulajdonsag_keretek.json, faj_meret.json, faj_fortelyok.json"""
 
 import os
+import re
 
 from .common import SOURCES_DIR, load_yaml, write_json, hibak_kilep
 from .tulajdonsag import tulajdonsag_sorrend
 from .schema import validate_schema
+
+
+_MD_DIR = os.path.join(os.path.dirname(os.path.dirname(SOURCES_DIR)), 'md', 'hatterek.faji')
+_KERET = re.compile(r'^\[\s*([+-]?\d+)\s*;\s*([+-]?\d+)\s*\]\s+(\S.*?)\s*$', re.M)
+
+
+def keret_hibak(md, keretek, sorrend):
+    """Tulajdonság-keretek: faj md szövege (source of truth) ↔ yaml. Amit az md nem nevez meg, az [-5; +5]."""
+    vart = {t: [-5, 5] for t in sorrend}
+    for a, b, nev in _KERET.findall(md):
+        if nev == 'xyz': continue   # ki nem dolgozott faj sablon-sora
+        celok = sorrend if nev == 'a határ minden Tulajdonságra' else [nev.lower()]
+        if not set(celok) <= set(sorrend): return [f"ismeretlen Tulajdonság az md-ben: '{nev}'"]
+        for t in celok: vart[t] = [int(a), int(b)]
+    return [f"{t}: md {vart[t]}, yaml {keretek.get(t)}" for t in sorrend if vart[t] != keretek.get(t)]
 
 
 def generate_fajok():
@@ -15,7 +31,7 @@ def generate_fajok():
     meret = {}
     faj_fortelyok = {}   # faj → {fortély-id: max_fok} (érzék + ajánlott) - a `faj` követelmény-típus forrása
     errors = []
-    required_tul = set(tulajdonsag_sorrend(load_yaml(os.path.join(SOURCES_DIR, 'konstansok.yaml'))))
+    sorrend = tulajdonsag_sorrend(load_yaml(os.path.join(SOURCES_DIR, 'konstansok.yaml')))
     for f in sorted(os.listdir(fdir)):
         if not f.endswith('.yaml'):
             continue
@@ -26,8 +42,10 @@ def generate_fajok():
         tk = data.get('tulajdonság_keretek', {})
         if not tk: errors.append(f"{ctx}: hiányzó 'tulajdonság_keretek'")
         else:
-            missing = required_tul - set(tk.keys())
+            missing = set(sorrend) - set(tk.keys())
             if missing: errors.append(f"{ctx}: hiányzó tulajdonság keretek: {missing}")
+            with open(os.path.join(_MD_DIR, f.replace('.yaml', '.md')), encoding='utf-8') as fh:
+                errors += [f"{ctx} tulajdonság_keretek ↔ md: {h}" for h in keret_hibak(fh.read(), tk, sorrend)]
         names.append(data['név'])
         keretek[data['név']] = tk
         mk = data.get('méret_kategória')

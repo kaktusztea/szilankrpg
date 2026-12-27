@@ -48,7 +48,7 @@ Fájdalomtűrés (K) + Edzettség (T)
           12
 ```
 
-Ha a karakter az `S4` (Súlyosan sebesült) kategóriába ér, egyszeri **([Fájdalomtűrés](kepzettsegek.primer/altalanos/fajdalomtures.md) + Edzettség)** képzettségpróbát kell dobnia **Nehéz** (`12`) célszám ellen.
+Ha a karakter az `S4` (halálosan sérült) kategóriába ér, egyszeri **([Fájdalomtűrés](kepzettsegek.primer/altalanos/fajdalomtures.md) + Edzettség)** képzettségpróbát kell dobnia **Nehéz** (`12`) célszám ellen.
 
 Sikertelen próba esetén a karakter elájul.\
 Siker esetén ezt a próbát a következő sebesüléskor kell csak újradobnia.

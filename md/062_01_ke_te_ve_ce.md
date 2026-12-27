@@ -135,6 +135,7 @@ A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képess�
     Harcérték módosító
 + Merevvértviselet – 3. fok
     Merev mellvérteknél VÉ:+3 bónusz
+    (min. 70% lefedettségnél)
 + Pajzs VÉ
     Készületlenül, Meglepetésnél
     pajzs VÉ nem adódik hozzá.

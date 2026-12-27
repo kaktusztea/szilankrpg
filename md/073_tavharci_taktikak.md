@@ -6,7 +6,7 @@ Néhány egyedi taktika itt is előfordul.
 - [Kitartott célzás](#kitartott-célzás)
 - [Páros, kétkezes hajítás](#páros-kétkezes-hajítás)
 
-🔆 Sima [Harci taktikákkal](065_02_harci_taktikak.md) és [Lovas harci taktikákkal](067_03_lovas_harci_taktikak.md)NEM kombinálhatóak.
+🔆 Sima [Harci taktikákkal](065_02_harci_taktikak.md) és [Lovas harci taktikákkal](067_03_lovas_harci_taktikak.md) NEM kombinálhatóak.
 
 ---
 
@@ -82,7 +82,7 @@ Leggyorsabb mozgatás (EM)
   18:  11m - 20m
   15:  21m - 30m
   12:  31m - 40m
-   9:  40m - 50m, Testközelben
+   9:  41m - 50m, Testközelben
    6:  51m - 60m
 ```
 

@@ -282,7 +282,7 @@ már a táblában van).
 | pikkely | ✔ | ✔ | 8 | 15 | 10 | 2 |
 | lemez | ✔ | ✔ | 10 | 20 | 8 | 3 |
 
-Fémalapanyagok: acél `SFÉ+0/MGT+0` · bronz `-5/+2` · abbitacél `+5/-2` · mithrill `+10/-4` · lunír `+10..20/-6`
+Fémalapanyagok: acél `SFÉ+0/MGT+0` · bronz `-5/+2` · abbitacél `+5/-2` · mithrill `+10/-4` · lunír `+15/-6` (md: +10-20)
 
 Csatolt tag MGT / db: `hajlékony nem-fém` pocsék 1 / átlagos 0,5 / mestermunka 0 ·
 `hajlékony fém` 2 / 1 / 0,25 · `merevvért fém` 3 / 2 / 1
@@ -339,7 +339,7 @@ HA valamelyik fegyver fegyverhossza > kétkezes_harc_max_fegyverhossz (3)  →  
 HA össz_fegyverhossz > kétkezes_harc_max_össz_fegyverhossz (6)  →  a fegyverek harcértéke 0 (nem használható együtt)
 
 fok = "Kétkezes harc" fortély foka (0 = nincs fortély)
-fok 0 → csak a nagyobb fegyver TÉ/VÉ, plusz TÉ:-3 / VÉ:-3, harckeret +1, MF: nincs
+fok 0 → csak a nagyobb fegyver TÉ/VÉ, TÉ dobásra Hátrány-1, harckeret +1, MF: nincs
 fok 1 → mindkét fegyver TÉ/VÉ összeadódik, TÉ/VÉ ±0, harckeret +2, MF: nincs
 fok 2 → ua., harckeret +3, MF: a nagyobb fegyveré
 fok 3 → ua., harckeret +4, MF: mindkettőé összeadva
@@ -491,7 +491,7 @@ fegyverviszony(támadó, védő):
 - `Beszorítva` helyzet Beszorítható extrás fegyverrel (§6.5.2) felülírja a hosszt: a beszorított fél `fegyverhátrány`-ban,
   az ellenfele `fegyverelőny`-ben van; ha mindkettő ilyen, `fegyverazonosság`
 - `Közrefogás` helyzet a védőn: a támadó `fegyverelőny`-e → `fegyverazonosság`-re csökken
-- `Lovas harc` / `Léglovas harc` fortély 1+ fok: a saját fegyver fegyverhossza +2 kategória
+- `Lovas harc` / `Léglovas harc` helyzet (képzetlenül is): a saját fegyver fegyverhossza +2 kategória
 - Kétkezesnél a **nagyobb** fegyver fegyverhossza számít
 
 ### 5.3 Sikertelen támadás → VÉ csökkentés
@@ -722,7 +722,7 @@ akció_feloldás(támadó, védő, tám_index):
     HA a támadó fegyverén van `sfe_duplazodik` extra:  sfé × 2    # előbb a szorzó, aztán az Átütés
     sfé = MAX(0, sfé - támadó.mód.Átütés)
     HA sikeres Precíz támadás manőver (páncéltalan területre / pontra):  sfé = 0  (pontra: + 5 ÉP)
-    HA páncéltalan területre:  jelleg_módosító a `csupasz` oszlop szerint (md/066_05)
+    HA páncéltalan területre / pontra:  jelleg_módosító a `csupasz` oszlop szerint (md/066_05)
     végső_sp = MAX(0, sp - sfé)
 
     # --- F) Alkalmazás ---
@@ -896,7 +896,7 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Közrefogás | Semlegesíti az ellenfél Fegyverelőnyét → Fegyverazonosság |
 | Fegyverrántás váratlanul | Kezdeményezés a fegyver mérete szerint: tőr méretű alapdobás, kard méretű Hátrány-1, csatabárd méretű Hátrány-2 (KM). `Fegyverrántás` fortély: ké_dobás Előny+1 / +2 (nettó szint clamp [-2,+2]) |
 | Fegyverrántás meglepetésből | ké_dobás Előny+1; nyert kezdeményezésnél a Meglepetés helyzet is jár |
-| Lovas harc / Léglovas harc | Fortély nélkül (**0.fok alapeset**): `TÉ -9, VÉ -9`. Fortély 1/2/3.fok: `TÉ/VÉ +3/+6/+9` és fegyverhossz +2 kategória (min_fegyverméret 3 követelmény, csak figyelmeztet). Kétkezes fegyver nem forgatható, másfélkezes csak egy kézzel (§3.10c). Hárítófegyver és kétkezes harc nem használható, pajzs igen |
+| Lovas harc / Léglovas harc | Fortély nélkül (**0.fok alapeset**): `TÉ -9, VÉ -9`. Fortély 1/2/3.fok: `TÉ/VÉ +3/+6/+9`. Fegyverhossz +2 kategória minden fokon, képzetlenül is (min_fegyverméret 3 követelmény, csak figyelmeztet). Kétkezes fegyver nem forgatható, másfélkezes csak egy kézzel (§3.10c). Hárítófegyver és kétkezes harc nem használható, pajzs igen |
 | Harci szekér | `Harci kocsihajtás`: TÉ/VÉ +8 / +12 |
 | Páros harc | `Páros harc` fortély: TÉ/VÉ +2/+4/+6, KÉ +1 |
 | Közönség előtt | `Gladiátor közönsége`: TÉ +3 |
@@ -1009,7 +1009,7 @@ támadások_effektív(h):
 | Harci akrobatika | TÉ/VÉ +1/+2/+3 | össz fegyverméret ≤ 3; 1-2.fok: nem fém páncél, effektív MGT ≤ 5 · 3.fok: nem merev páncél, effektív MGT ≤ 10 |
 | Belharcos | KÉ/TÉ/VÉ +1/+2/+2 · +2/+4/+4 | belharci helyzet + Közelharc + `belharcos_fegyver` extrás fegyver |
 | Páros harc | TÉ/VÉ +2/+4/+6, KÉ +1 | `harci_helyzet: páros_harc` |
-| Lovas / Léglovas harc | **0.fok: TÉ/VÉ -9** · 1-3.fok: +3/+6/+9 és fegyverhossz +2 kategória | lovas/léglovas helyzet |
+| Lovas / Léglovas harc | **0.fok: TÉ/VÉ -9** · 1-3.fok: +3/+6/+9 · minden fokon fegyverhossz +2 kategória | lovas/léglovas helyzet |
 | Harci kocsihajtás | TÉ/VÉ +8/+12 | harci szekér |
 | Gladiátor bestiái / közönsége | VÉ +3 / TÉ +3 | szörny elleni / közönség előtt |
 | Fegyverrántás | ké_dobás Előny+1/+2 | Fegyverrántás váratlanul helyzet |

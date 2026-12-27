@@ -734,7 +734,8 @@ note: feltétel == "" → mindig aktív (karakterlap számolja).
       feltétel == "prefix:érték" → feltételesen aktív (UI toggle / automatikus).
       feltétel == [{forrás, operátor, érték}] → kalkulált feltétel (lásd §24).
       Prefixek (lásd konstansok.yaml → feltétel_prefixek):
-        harci_helyzet, taktika, fegyver, fegyver_kategória, fegyverfogás, manőver, státusz, páncél
+        harci_helyzet, taktika, fegyver, fegyver_kategória, fegyverfogás, manőver, státusz, páncél,
+        távfegyver_harcmodor (az aktív távfegyver harcmodora; csak a `sebesség` cél olvassa, §17.1)
       Módok (konstansok.yaml → effekt_módok, build-validált; teljes nyelvtan: §42):
         flat, szorzó, scaled, override, max_limit, min_limit, előny, hátrány, enyhít, letilt, szöveges
       Hol kezelődik:
@@ -854,11 +855,10 @@ Fortély                            0.fok módosító (feltétel)
 ────────────────────────────────────────────────────────────────────────────
 Lovas harc                         TÉ:-9, VÉ:-9 (harci_helyzet:lovas_harc)
 Léglovas harc                      TÉ:-9, VÉ:-9 (harci_helyzet:léglovas_harc)
-Lövés hátasról                     CÉ:-3 (harci_helyzet:lovas_harc)
-Lövés reflexből fejlesztése        CÉ:-7 (harci_helyzet:lövés_reflexből)
+Kétkezes harc                      Hátrány-1 TÉ dobásra (fegyverfogás:kétkezes); a harckeret +1 a konstansokból (§26)
 Testőr                             vé_veszteség ×2 szorzó (harci_helyzet:vé_kiterjesztés); a helyzet is ×2, a szorzók max-a érvényes (engine/harc/shared.ts)
 Hárítófegyver használat            jelzés (fegyverfogás:fegyver_hárító) - hatás: calcFogas
-Csak hatástext (emlékeztető):      Gyöngyhalász, Úszás, Infralátás, Helyhez kötve fejlesztése,
+Csak hatástext (emlékeztető):      Lövés hátasról (§38.2), Lövés reflexből fejlesztése (§17.2), Gyöngyhalász, Úszás, Infralátás, Helyhez kötve fejlesztése,
                                    Kétkezesség, Vakharc fejlesztése, Mozgó cél könnyítése
                                    (fegyveres / mágia), Lövés futás közben,
                                    Nyílpuska újratöltés fejlesztése
@@ -904,6 +904,9 @@ formula:
 output: CÉ (karakter összesített Célzó Értéke az adott fegyverrel)
 impl: engine/tavharc/tavharc-calc.ts → calcCÉBontás / calcCÉ (+ fortélyCÉ, §17.2); a hívó a példány Ideáját adja át,
       az idea_delta-t a calcCÉBontás számolja (példány nélkül 0).
+      A bontás `sebesség` mezője a támadásszámhoz (§17.4) használt Sebesség: a fegyver értéke + a fortélyok `sebesség`
+      célú módosítói (Gyors lövés / Gyors hajítás: -1, feltétel `távfegyver_harcmodor:<íjászat|hajítás>`), min 1;
+      nyílpuskánál -1 (nincs Sebesség). A TávharcScreen, a TávharcFegyverCard és a sim is ezt olvassa.
 ```
 
 ### 17.1b Mágiatáv fegyverek
@@ -955,7 +958,9 @@ Három forrásból:
        → összesen +7 CÉ kitartott célzás + fortély esetén
 
 Lövés reflexből: Hátrány-1 CÉ dobásra (harci helyzet hatásként, alapesetben)
-Lövés reflexből + "Lövés reflexből fejlesztése" fortély: kioltja a hátrányát
+Lövés reflexből + "Lövés reflexből fejlesztése" fortély: kioltja a hátrányt (`enyhít` +1 a cé_dobás-ra)
+⚠ megjegyzések a Célzó dobáson: az aktív helyzetek `megjegyzés_dobásra.cé_dobás` szövege (Lovas / Léglovas harc:
+      Lövés hátasról tempó-tábla) + a taktikáké (collectCéDobásInfo → céMegjegyzések)
 
 note: Célzó dobás esetén NINCS -4 levonás az egy körön belül végzett
       újabb támadásokra (mint sima fegyveres harcnál). Minden dobás
@@ -1229,7 +1234,7 @@ A feltételes fortély módosítók (§16) ezekhez kötődnek: `feltétel: "takt
 Adatforrások (YAML → JSON generálás: `generate_tables.py` → `generate_aktiv_ful()`):
 - `data/sources/taktikak.yaml` → `tables/taktikak.json` (közelharci + távharci taktikák; módosítók, hatások, fokok, kombó szabályok, megkötések, skálázható flag)
 - `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (id, infó, hatások, csoport, rejtett, tiltja_taktikákat, kizár_helyzetek, tiltott_fegyverfogások, fegyver_override)
-- `data/sources/manoverek.yaml` → `tables/manoverek.json` (id, típus, nehézség, fázisok, `fázis_info` [opcionális map: fázis-betű → magyarázó szöveg], `fázis_cselekvő` [opcionális map: fázis-betű → "én"|"ellenfél"; default M→ellenfél, V/E→én - pl. Távoltartás/Hátas táncoltatása/Lovas megakasztása M→én], `ellenpróba_bünteti` [opcionális bool: az Ellenpróba nem buktató, rontásnál is sikeres a manőver, csak büntetés - Átsiklás, Kibontakozás], `hatás` [mondatonkénti lista; a `Sikertelen:` / `Kudarc:` / `Feltétel:` előtagú sorokat a sikeres-box kiszűri, a picker mind mutatja], `végrehajtás_té_módosító` [default 5, 0=nincs bónusz], `követelmények` [opcionális, Normál/Erős - lásd lentebb], `helyzetfüggő_módosítók` [opcionális, képzettség-minta táblák])
+- `data/sources/manoverek.yaml` → `tables/manoverek.json` (id, típus, nehézség, fázisok, `fázis_info` [opcionális map: fázis-betű → magyarázó szöveg], `fázis_cselekvő` [opcionális map: fázis-betű → "én"|"ellenfél"; default M→ellenfél, V/E→én - pl. Távoltartás/Hátas táncoltatása/Lovas, léglovas megakasztása M→én], `ellenpróba_bünteti` [opcionális bool: az Ellenpróba nem buktató, rontásnál is sikeres a manőver, csak büntetés - Átsiklás, Kibontakozás], `hatás` [mondatonkénti lista; a `Sikertelen:` / `Kudarc:` / `Feltétel:` előtagú sorokat a sikeres-box kiszűri, a picker mind mutatja], `végrehajtás_té_módosító` [default 5, 0=nincs bónusz], `követelmények` [opcionális, Normál/Erős - lásd lentebb], `helyzetfüggő_módosítók` [opcionális, képzettség-minta táblák])
 
 ID és feltétel_kulcs konvenció:
 - YAML-ban: csak `id` mező (snake_case, ékezetes, source of truth)
@@ -1884,7 +1889,7 @@ Cél referencia konvenció:
 - Harcértékek (nagybetűs): `TÉ`, `VÉ`, `KÉ`, `CÉ`, `SP`, `SFÉ` → fortély flat/scaled módosítók céljai
 - Dobások/képességek (snake_case): `té_dobás`, `vé_veszteség`, `mozgás` → esemenyek.yaml id-k (Hatás mechanika + enyhít)
 - Speciális engine változók: `harckeret`, `fegyverhossz`, `MGT_TÉ_büntetés` → csak fortély flat
-  (a `fegyverhossz` a Lovas/Léglovas harc fortély "Fegyverméretre +2" bónusza, l. lovas_harc.md;
+  (a `fegyverhossz` a Lovas/Léglovas harc "Fegyverméretre +2" bónusza, képzetlenül is, l. lovas_harc.md;
   az `MGT_TÉ_büntetés` a Merevvértviselet merevvért-TÉ-büntetés csökkentése).
   A pajzs TÉ büntetés NEM fortély-cél, hanem a pajzs használati követelményének hiánya (§13).
 - Manőver célok: `manőver:{id}` → fortély bónuszok manőverekhez
@@ -2001,7 +2006,11 @@ Típusok (felvételi gate):
 - `tiltó_fortély` - a megnevezett fortély megléte (fok ≥ érték) KIZÁRÓ ok
 - `faj` - a karakter faja ajánlja a fortélyt legalább `érték` fokig (`{név: "faj", érték: <fok>, típus: "faj"}`, §20)
 
-Id-hivatkozás build-gate (`data/gen/hivatkozas.py → id_hivatkozasi_hibak`): a követelmények és a faj-listák hivatkozásai létező fortély / képzettség **id**-re mutatnak (képzettség: `<id>` vagy `<id>/<elem>`, pl. `harcmodor/kardvívás`; 2026-10-17 óta id, nem név).
+Id-hivatkozás build-gate (`data/gen/hivatkozas.py → id_hivatkozasi_hibak`): a követelmények és a faj-listák hivatkozásai létező fortély / képzettség **id**-re mutatnak (képzettség: `<id>` vagy `<id>/<elem>`, pl. `harcmodor/kardvívás`; 2026-10-17 óta id, nem név). A fortélyok `próba_enyhítések[]` kategóriája és sorai a képzettség
+`helyzetfüggő_módosítók` tábláinak létező kategóriájára / sor-leírására mutatnak (`enyhites_hiba`).
+
+Faj Tulajdonság-keret build-gate (`data/gen/fajok.py → keret_hibak`): a `fajok/<faj>.yaml` `tulajdonság_keretek` egyezik a
+`md/hatterek.faji/<faj>.md` kereteivel (md a forrás; amit az md nem nevez meg, az `[-5; +5]`).
 
 Fegyver v2 követelmény-típusok (session-függő, harc-fül kontextus - nem a FortelyokScreen felvételi gate-je):
 - `min_fegyverméret` - az aktív fegyver fegyverhossza ≥ érték; `feltétel` mezővel harci helyzethez kötve (pl. `harci_helyzet:lovas_harc`). Webapp: **warning-only** (getMinFegyverhosszWarning), NEM blokkol - a KM/játékos döntése.
@@ -2065,7 +2074,7 @@ A **nagyobb fegyver** harcmodora számít (képzettség szint lookup).
 
 | Kétkezes harc fok | TÉ/VÉ | Mesterfegyver | Harckeret bónusz |
 |---|---|---|---|
-| Alapeset (0. fok, nincs fortély) | Csak nagyobb fegyver értékei. TÉ/VÉ: -3/-3 | mf: "nincs" | +1 (konstans) |
+| Alapeset (0. fok, nincs fortély) | Csak nagyobb fegyver értékei. TÉ dobásra Hátrány-1 (fortély yaml 0. fok) | mf: "nincs" | +1 (konstans) |
 | 1. fok | Mindkét fegyver TÉ/VÉ összeadódik | mf: "nincs" | +2 (yaml feltételes) |
 | 2. fok | Mindkét fegyver TÉ/VÉ összeadódik | mf: "nagyobb" | +3 (yaml feltételes) |
 | 3. fok | Mindkét fegyver TÉ/VÉ összeadódik | mf: "mindkettő" | +4 (yaml feltételes) |
@@ -2199,13 +2208,14 @@ if session.fegyverfogás == kétkezes:
   khFokEntry = konstansok.kétkezes_harc_bónuszok[fok]
 
   if khFokEntry.mindkét_fegyver_értékei:
-    TÉ = TÉ_alap + nagyobb.TÉ + kisebb.TÉ + harcmodor_bónusz.TÉ + HM_TÉ + MF_bónusz + fortelyMods['TÉ'] + khFokBónusz.TÉ
-    VÉ = VÉ_alap + nagyobb.VÉ + kisebb.VÉ + harcmodor_bónusz.VÉ + HM_VÉ + MF_bónusz + fortelyMods['VÉ'] + khFokBónusz.VÉ
+    TÉ = TÉ_alap + nagyobb.TÉ + kisebb.TÉ + harcmodor_bónusz.TÉ + HM_TÉ + MF_bónusz + fortelyMods['TÉ']
+    VÉ = VÉ_alap + nagyobb.VÉ + kisebb.VÉ + harcmodor_bónusz.VÉ + HM_VÉ + MF_bónusz + fortelyMods['VÉ']
   else:
-    TÉ = TÉ_alap + nagyobb.TÉ + harcmodor_bónusz.TÉ + HM_TÉ + fortelyMods['TÉ'] + khFokBónusz.TÉ
-    VÉ = VÉ_alap + nagyobb.VÉ + harcmodor_bónusz.VÉ + HM_VÉ + fortelyMods['VÉ'] + khFokBónusz.VÉ
+    TÉ = TÉ_alap + nagyobb.TÉ + harcmodor_bónusz.TÉ + HM_TÉ + fortelyMods['TÉ']
+    VÉ = VÉ_alap + nagyobb.VÉ + harcmodor_bónusz.VÉ + HM_VÉ + fortelyMods['VÉ']
 
-  // khFokBónusz: 0.fok → konstansokból (TÉ:-3, VÉ:-3), fok>=1 → {TÉ:0, VÉ:0} (yaml-ból fortelyMods-ban)
+  // khFokBónusz.harckeret: 0. fok → konstansokból (+1), fok >= 1 → 0 (a fortély yaml adja, fortelyMods-ban).
+  // A képzetlen Hátrány-1 (TÉ dobás) a fortély 0. fokának módosítója → collectDobásInfo, nem ez a képlet.
 
   MF_bónusz (TÉ/VÉ/SP) - data-driven: khFokEntry.mf
     if mf == "nincs": 0
@@ -3281,7 +3291,9 @@ Lovas harc aktiválás: a játékos az Aktív fülön a "Lovas harc" (id: `lovas
 Fortély nélkül (0.fok, Alapeset):
   TÉ: -9
   VÉ: -9
-  Lenti bónuszok NEM járnak
+  Fegyverhossz: +2 kategória bónusz (a hátas előnye, virtuális érték)
+  Követelmény: min_fegyverméret 3, mint fortéllyal (0. fok követelménye)
+  A fortély bónuszai NEM járnak
 
 Fortéllyal (1-3.fok):
   TÉ: +3 / +6 / +9 (Lovas harc fortély fokonként)
@@ -3294,24 +3306,22 @@ Fortéllyal (1-3.fok):
 
 ### 38.2 Fortélyok (meglévő data layer)
 
-Lovas harc, Léglovas harc, Harci kocsihajtás, Lövés hátasról: fokonkénti TÉ / VÉ / CÉ módosítók `harci_helyzet:<lovas_harc | léglovas_harc | harci_szekér>` feltétellel, a 0. fok Alapeset-büntetés (§16.1) - értékek: `data/sources/fortelyok/` (itt nem másoljuk).
+Lovas harc, Léglovas harc, Harci kocsihajtás: fokonkénti TÉ / VÉ módosítók `harci_helyzet:<lovas_harc | léglovas_harc | harci_szekér>` feltétellel, a 0. fok Alapeset-büntetés (§16.1) - értékek: `data/sources/fortelyok/` (itt nem másoljuk).
 
-note: A "Lövés hátasról" CÉ levonása függ a hátas tempójától (léptetés/ügetés/vágta).
-      A webapp nem modellezi a tempót automatikusan - a KM/játékos választja a megfelelő fokot.
-      A 0.fok (léptetésnél CÉ:-3) mindig aktív a `lovas_harc` helyzetnél (Alapeset mechanizmus, §16.1).
-      A fokozatok a "legrosszabb aktív tempó" CÉ-jét adják meg narratívan.
+note: A "Lövés hátasról" CÉ levonása függ a hátas tempójától (léptetés/ügetés/vágta) és a fortély fokától.
+      A webapp a tempót nem ismeri, ezért nincs automatikus módosító: a Lovas / Léglovas harc helyzet a Célzó
+      dobás ablakban ⚠ sorban mutatja a teljes táblát (`megjegyzés_dobásra.cé_dobás`), a játékos kézzel állítja be.
 
 ### 38.3 Fegyverhossz +2 kategória bónusz
 
 ```
 if "lovas_harc" ∈ aktív_helyzetek OR "léglovas_harc" ∈ aktív_helyzetek:
-  AND karakter fortélyok tartalmaz Lovas harc (fok ≥ 1) VAGY Léglovas harc (fok ≥ 1):
-    effektív_fegyverhossz = fegyver.fegyverhossz + 2
+  effektív_fegyverhossz = fegyver.fegyverhossz + 2   // képzetlenül is (0. fok, Alapeset)
 
 Hatás: a Fegyverelőny/Fegyverhátrány meghatározásnál az effektív fegyverhosszal számol.
 Követelmény (nem hatás): min_fegyverméret 3 - a fortély `követelmények` tömbjében, típus
 "min_fegyverméret", feltétel `harci_helyzet:(lég)lovas_harc". Webapp: warning-only
-(getMinFegyverhosszWarning), nem blokkol.
+(getMinFegyverhosszWarning), nem blokkol; fortély nélkül a 0. fok követelményét nézi.
 ```
 
 Implementáció:
@@ -3420,7 +3430,7 @@ Három meglévő manőver bővítés + 1 placeholder kiegészítés a `manoverek
   hatás: "Áttörés ellenfél sorain. Sikernél ellenfelek szétszóródnak, hátrány a következő körben."
   id: "lovas_áttörés"
 
-- név: "Lovas megakasztása"
+- név: "Lovas, léglovas megakasztása"
   típus: "lovas"
   nehézség: 4
   fázisok: "M,E"
@@ -3435,7 +3445,7 @@ Három meglévő manőver bővítés + 1 placeholder kiegészítés a `manoverek
   id: "lóhátról_lerántás"
 ```
 
-A meglévő `"Lovas megakasztása"` (korábbi név: "Lovas akasztása") típus: "lovas", hatás szöveg frissítve.
+A meglévő `"Lovas, léglovas megakasztása"` (id: `lovas_megakasztása`) típus: "lovas", hatás szöveg frissítve.
 
 Az Aktív fül manőver picker-ben: új "Lovas" kategória csoport megjelenik (mint "Általános"/"Belharcos" mellett).
 

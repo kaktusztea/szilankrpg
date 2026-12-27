@@ -26,10 +26,15 @@ ingyenes_perszint: 0
 
 fokok:
   - fok: 0
-    követelménytext: []
-    követelmények: ""
+    követelménytext:
+      - text: "Minimum fegyverméret: 3"
+    követelmények:
+      - típus: "min_fegyverméret"
+        érték: 3
+        feltétel: "harci_helyzet:léglovas_harc"
     hatástext:
-      - text: "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. Lenti bónuszok NEM járnak."
+      - text: "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak."
+      - text: "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
     módosítók:
       - cél: "TÉ"
         érték: -9
@@ -43,10 +48,21 @@ fokok:
         forrás: ""
         arány: 0
         feltétel: "harci_helyzet:léglovas_harc"
+      - cél: "fegyverhossz"
+        érték: 2
+        mód: "flat"
+        forrás: ""
+        arány: 0
+        feltétel: "harci_helyzet:léglovas_harc"
   - fok: 1
     követelménytext:
+      - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 3.szint"
       - text: "Léglovaglás - 3.szint"
+      - text: "Minimum fegyverméret: 3"
     követelmények:
+      - név: ["harcmodor/közelharc", "harcmodor/kardvívás", "harcmodor/rombolás", "harcmodor/lándzsavívás", "harcmodor/ostorharc"]
+        érték: 3
+        típus: "képzettség"
       - név: "léglovaglás"
         érték: 3
         típus: "képzettség"
@@ -79,8 +95,13 @@ fokok:
         feltétel: "harci_helyzet:léglovas_harc"
   - fok: 2
     követelménytext:
+      - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 6.szint"
       - text: "Léglovaglás - 6.szint"
+      - text: "Minimum fegyverméret: 3"
     követelmények:
+      - név: ["harcmodor/közelharc", "harcmodor/kardvívás", "harcmodor/rombolás", "harcmodor/lándzsavívás", "harcmodor/ostorharc"]
+        érték: 6
+        típus: "képzettség"
       - név: "léglovaglás"
         érték: 6
         típus: "képzettség"
@@ -113,8 +134,13 @@ fokok:
         feltétel: "harci_helyzet:léglovas_harc"
   - fok: 3
     követelménytext:
+      - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 9.szint"
       - text: "Léglovaglás - 9.szint"
+      - text: "Minimum fegyverméret: 3"
     követelmények:
+      - név: ["harcmodor/közelharc", "harcmodor/kardvívás", "harcmodor/rombolás", "harcmodor/lándzsavívás", "harcmodor/ostorharc"]
+        érték: 9
+        típus: "képzettség"
       - név: "léglovaglás"
         érték: 9
         típus: "képzettség"

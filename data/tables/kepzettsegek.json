@@ -1271,7 +1271,8 @@
     "többszörös": [],
     "próba": "dobható",
     "domináns_tulajdonságok": [
-      "Intelligencia"
+      "Intelligencia",
+      "Emlékezet"
     ],
     "helyzetfüggő_módosítók": [
       {
@@ -1840,7 +1841,7 @@
           },
           {
             "érték": -3,
-            "leírás": "Erős szél vagy felhőszaggatás"
+            "leírás": "Erős szél vagy felhőszakadás"
           },
           {
             "érték": 0,
@@ -2165,7 +2166,6 @@
       "Ügyesség",
       "Edzettség",
       "Önuralom",
-      "Erő",
       "Intelligencia"
     ],
     "helyzetfüggő_módosítók": [

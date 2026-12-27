@@ -35,6 +35,8 @@ export interface CÉBontás {
   fortélyCÉ: number;
   cé: number;
   osztó: number;
+  /** Weapon Sebesség with the fortély `sebesség` módosítók (Gyors lövés / hajítás); -1 = none (nyílpuska). */
+  sebesség: number;
   isMágikus: boolean;
   mágikusTulajdonságCÉ: number;
 }
@@ -191,9 +193,12 @@ export function calcCÉBontás(k: Karakter, data: GameData, session: Session, de
   const ideaDefault = def?.idea_default ?? 0;
   const inp = getCÉInputs(k, def, ideaDelta(idea ?? ideaDefault, ideaDefault, data.fegyverIdeaTabla).TÉ);
   const osztó = def?.Osztó ?? 1;
+  const sebességEffektek = gyűjtFortélyEffektek(k, session, data, new Set(), f => f === `távfegyver_harcmodor:${harcmodorNév.toLowerCase()}`);
+  const alapSebesség = def?.Sebesség ?? -1;
+  const sebesség = alapSebesség > 0 ? Math.max(1, értékCélra(sebességEffektek, 'sebesség', alapSebesség)) : -1;
   const cé = calcCÉ({ céAlap, önuralom: inp.önuralom, CM: inp.CM, harcmodorCÉ, fegyverCÉ, mfCÉ, idea: inp.idea, fortélyCÉ });
 
-  return { céAlap, önuralom: inp.önuralom, CM: inp.CM, harcmodorCÉ, harcmodorNév, harcmodorSzint, fegyverCÉ, mfCÉ, idea: inp.idea, fortélyCÉ, cé, osztó, isMágikus: inp.isMágikus, mágikusTulajdonságCÉ: inp.mágikusTulajdonságCÉ };
+  return { céAlap, önuralom: inp.önuralom, CM: inp.CM, harcmodorCÉ, harcmodorNév, harcmodorSzint, fegyverCÉ, mfCÉ, idea: inp.idea, fortélyCÉ, cé, osztó, sebesség, isMágikus: inp.isMágikus, mágikusTulajdonságCÉ: inp.mágikusTulajdonságCÉ };
 }
 
 // --- Támadás ---

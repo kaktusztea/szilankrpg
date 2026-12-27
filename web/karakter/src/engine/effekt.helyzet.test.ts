@@ -6,6 +6,7 @@ import { calcHarcComputed } from './harc/harc-computed';
 import type { Karakter, Session } from './types';
 import { gyűjtStátuszEffektek } from './effekt';
 import { collectDobásInfo, netElőnySzint } from './harc/combat-roll-info';
+import { getMinFegyverhosszWarning } from './taktika/helyzet-helpers';
 
 /** Helyzet-hatások saját oldali alkalmazása (§42 4a) - valós adat, teszt-karakter. */
 describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bővítésbe', () => {
@@ -23,6 +24,25 @@ describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bőví
     expect(be.maxVéCsökk - ki.maxVéCsökk).toBe(10);
   });
 
+  it('Lovas / Léglovas harc: a fegyverhossz +2 képzetlenül is jár (md/067_01)', () => {
+    const hossz = (helyzetek: string[]) => {
+      const session = { ...k.session, aktív_helyzetek: helyzetek } as Session;
+      return calcHarcComputed(data, { ...k, session, fortélyok: [] }, session).fortelyMods['fegyverhossz'] ?? 0;
+    };
+    expect([[], ['Lovas harc'], ['Léglovas harc']].map(hossz)).toEqual([0, 2, 2]);
+  });
+
+  it('Lovas / Léglovas harc: a minimum fegyverméret (3) képzetlenül is figyelmeztet', () => {
+    const jelez = (hid: string, alap: string, fok: number) => {
+      const fegyver = { ...k.fegyverek[0], id: 'próba', alap };
+      const kk = { ...k, fegyverek: [fegyver], fortélyok: fok ? [{ id: hid, fok, elem: '' }] : [] } as Karakter;
+      return getMinFegyverhosszWarning(`harci_helyzet:${hid}`, kk, { ...k.session, aktív_fegyver: 'próba' } as Session, data) !== '';
+    };
+    for (const hid of ['lovas_harc', 'léglovas_harc'])
+      for (const fok of [0, 1]) expect([jelez(hid, 'Tőr', fok), jelez(hid, 'Kard, hosszú', fok)]).toEqual([true, false]);
+    expect(jelez('magasabbról', 'Tőr', 0)).toBe(false);
+  });
+
   it('VÉ csökkentés bónusz max +3: Láthatatlan - teljesen + Meglepetés (2 + 2) → vágó sor -1', () => {
     expect(hc(['Láthatatlan - teljesen', 'Meglepetés']).helyzetVéCsökkentés).toEqual([
       { forrás: 'Láthatatlan - teljesen', érték: 2 }, { forrás: 'Meglepetés', érték: 2 }, { forrás: 'Bónusz max +3', érték: -1 }]);
@@ -31,7 +51,7 @@ describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bőví
 
   it('Vakharc nullázza a Láthatatlant (md/065_03_01): sötétben mindkettőt, félhomályban csak a részlegeset; a Hátrány marad', () => {
     const té = (helyzetek: string[], fok = 0) => {
-      const session = { ...k.session, aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek: helyzetek } as Session;
+      const session = { ...k.session, fegyverfogás: 'egyfegyveres', aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek: helyzetek } as Session;
       const kf = { ...k, session, fortélyok: fok ? [{ id: 'vakharc_fejlesztése', fok }] : [] } as Karakter;
       return netElőnySzint(collectDobásInfo(session, kf, data).téHatások);
     };

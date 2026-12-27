@@ -34,4 +34,10 @@ fokok:
         típus: "képzettség"
     hatástext:
       - text: "Íjad Sebesség értéke `1`-gyel csökken."
-    módosítók: ""
+    módosítók:
+      - cél: "sebesség"
+        érték: -1
+        mód: "flat"
+        forrás: ""
+        arány: 0
+        feltétel: "távfegyver_harcmodor:íjászat"

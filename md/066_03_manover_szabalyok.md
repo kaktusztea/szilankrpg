@@ -41,14 +41,6 @@ Az Orvtámadás csak `1` Manőver végrehajtásáig él - ahogy `1` közelharci 
 
 ---
 
-## ⚜️ Harci taktikák és Manőverek
-
-Manőver alkalmazásával együtt kizárólag [Támadó taktika](065_02_harci_taktikak.md#támadó-taktika) alkalmazható, illetve [Roham](065_02_harci_taktikak.md#roham-taktika) taktika egyes Manővereknél, ahol ez külön meg van említve - más Harci taktika nem.
-
-<br />
-
----
-
 ## ⚜️ Manőverek nehézsége
 
 A Manőver **Nehézségét** egy `[2;12]` intervallumból vett számértékkel jellemezzük - ez adja az [Ellenpróba](066_04_manover_vegbevitele.md#%EF%B8%8F3-ellenpr%C3%B3ba-e) dobás **Célszámának** fix alapját (az ellenfél **Manőver Alapjával** együtt). A körülményi módosítók NEM a Nehézséget változtatják, hanem az alkalmazó **Ellenpróba dobásához** adódnak hozzá - lásd "Helyzetfüggő módosítók" az egyes manőverek adatlapján.

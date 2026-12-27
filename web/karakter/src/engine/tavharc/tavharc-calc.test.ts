@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import type { Karakter, Session } from '../types';
 import {
-  calcCÉ, calcCÉBontás, calcVÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
+  calcCÉ, calcCÉBontás, getFortélyCÉ, calcVÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
   type SzorzóState,
 } from './tavharc-calc';
 import type { TavharcSzorzok } from '../data-types';
 import { lookupTávfegyver } from '../lookup';
+import { collectCéDobásInfo, netElőnySzint } from '../harc/combat-roll-info';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 describe('calcCÉ', () => {
@@ -30,6 +31,40 @@ describe('calcCÉBontás - Idea (md/068_01_02: CÉ moves like TÉ)', () => {
     expect(ideaCÉ('Nyílpuska')).toBe(0);
     const mágikus = data.tavfegyverek.find(f => f.kategória === 'mágikus')!;
     expect(ideaCÉ(mágikus.név, 5)).toBe(0);
+  });
+});
+
+describe('Távharci fortélyok a szabálykönyv szerint', () => {
+  const data = loadGameDataSync();
+  const kar = (id: string, fok: number): Karakter => ({
+    ...data.testKarakter, fortélyok: [...data.testKarakter.fortélyok.filter(f => f.id !== id), ...(fok ? [{ id, fok, elem: '' }] : [])],
+  });
+  const ses = (...aktív_helyzetek: string[]): Session => ({ ...data.testKarakter.session, aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek });
+
+  it('Gyors lövés / Gyors hajítás: Sebesség -1, only for its own harcmodor; nyílpuska has none', () => {
+    const seb = (id: string, fok: number, név: string) =>
+      calcCÉBontás(kar(id, fok), data, ses(), lookupTávfegyver(data.tavfegyverek, név), undefined, 0, név).sebesség;
+    const [íj, kő] = ['Rövid íj', 'Kő'].map(n => lookupTávfegyver(data.tavfegyverek, n)!.Sebesség);
+    expect([seb('gyors_lövés', 0, 'Rövid íj'), seb('gyors_lövés', 1, 'Rövid íj'), seb('gyors_lövés', 1, 'Kő')]).toEqual([íj, íj - 1, kő]);
+    expect([seb('gyors_hajítás', 1, 'Kő'), seb('gyors_hajítás', 1, 'Rövid íj')]).toEqual([kő - 1, íj]);
+    expect(seb('gyors_lövés', 1, 'Nyílpuska')).toBe(-1);
+  });
+
+  it('Lövés reflexből: Hátrány-1 without a CÉ penalty, cancelled by the fortély', () => {
+    const s = ses('Lövés reflexből');
+    const mér = (fok: number) => {
+      const k = kar('lövés_reflexből_fejlesztése', fok);
+      return [getFortélyCÉ(k, data, s, 'Nyílpuska'), netElőnySzint(collectCéDobásInfo(s, k, data).céHatások)];
+    };
+    expect([mér(0), mér(1)]).toEqual([[0, -1], [0, 0]]);
+  });
+
+  it('Lövés hátasról: no automatic CÉ penalty (the pace is unknown), only a reminder', () => {
+    for (const h of ['Lovas harc', 'Léglovas harc']) {
+      const k = kar('lövés_hátasról', 0);
+      expect(getFortélyCÉ(k, data, ses(h), 'Nyílpuska')).toBe(0);
+      expect(collectCéDobásInfo(ses(h), k, data).céMegjegyzések.map(m => m.forrás)).toEqual([h]);
+    }
   });
 });
 

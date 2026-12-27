@@ -53,7 +53,7 @@ A számolás szempontjából mindegy, hogy **Szellemkézzel** kinyúlt Aurával,
 
 ### Célzás
 
-❗Ne feledd: ha célzást igénylő mágiát használsz, mindegyik lövedéknél Célzó dobást kell tenned - Mágikus lövészet képzettség segítségével.
+❗Ne feledd: ha célzást igénylő mágiát használsz, mindegyik lövedéknél Célzó dobást kell tenned - Mágikus célzás képzettség segítségével.
 
 ---
 

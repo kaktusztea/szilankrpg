@@ -358,7 +358,7 @@ export interface KonstansokRaw {
   kétkezes_harc_max_össz_fegyverhossz: number;
   kétkezes_harc_max_fegyverhossz: number;
   kétkezes_harc_bónuszok: {
-    fok: number; harckeret: number; TÉ: number; VÉ: number; mindkét_fegyver_értékei: boolean; mf: string;
+    fok: number; harckeret: number; mindkét_fegyver_értékei: boolean; mf: string;
   }[];
   kétkezes_harc_harckeret_levonás_osztó: number;
   fegyverfogás_opciók: { id: string; név: string }[];

@@ -190,7 +190,7 @@ A fegyver kampója vagy horga alkalmas a lovas nyeregből lerántására (pl. al
 id: manover_lovas_megakasztasa
 Táp:     +1
 Állapot: Aktív
-Hatás: Lovas megakasztása manőver Ellenpróba: +2
+Hatás: Lovas, léglovas megakasztása manőver Ellenpróba: +2
 ```
 
 Kimondottan alkalmas támadó lovasok megakasztására.

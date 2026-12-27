@@ -31,6 +31,7 @@ fokok:
     követelménytext:
       - text: "közelharc VAGY kardvívás VAGY rombolás VAGY lándzsavívás VAGY ostorharc - 6.szint"
       - text: "Észlelés - 6.szint"
+      - text: "Összeszokott tagokat igényel"
     követelmények:
       - név: ["harcmodor/közelharc", "harcmodor/kardvívás", "harcmodor/rombolás", "harcmodor/lándzsavívás", "harcmodor/ostorharc"]
         érték: 6
@@ -40,11 +41,20 @@ fokok:
         típus: "képzettség"
     hatástext:
       - text: "+2 bónusz csoportos Észlelés értékre."
-    módosítók: ""
+    módosítók:
+      - cél: "képzettségpróba"
+        érték: 2
+        mód: "szöveges"
+        forrás: ""
+        arány: 0
+        feltétel: ""
+        megjegyzés: "csoportos Észlelés értékre"
+        alcél: "képzettség:észlelés"
   - fok: 2
     követelménytext:
       - text: "közelharc VAGY kardvívás VAGY rombolás VAGY lándzsavívás VAGY ostorharc - 6.szint"
       - text: "Észlelés - 9.szint"
+      - text: "Összeszokott tagokat igényel"
     követelmények:
       - név: ["harcmodor/közelharc", "harcmodor/kardvívás", "harcmodor/rombolás", "harcmodor/lándzsavívás", "harcmodor/ostorharc"]
         érték: 6
@@ -54,4 +64,12 @@ fokok:
         típus: "képzettség"
     hatástext:
       - text: "+4 bónusz csoportos Észlelés értékre."
-    módosítók: ""
+    módosítók:
+      - cél: "képzettségpróba"
+        érték: 4
+        mód: "szöveges"
+        forrás: ""
+        arány: 0
+        feltétel: ""
+        megjegyzés: "csoportos Észlelés értékre"
+        alcél: "képzettség:észlelés"

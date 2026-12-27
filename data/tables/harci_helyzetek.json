@@ -1253,7 +1253,7 @@
   },
   {
     "név": "Vér elvakít",
-    "infó": "Hátrány-1 Támadó dobásra, Hátrány-1 Érzék(Látás). 1 Akció: kitörlés.",
+    "infó": "Hátrány-1 Támadó dobásra, Hátrány-1 Érzék(Látás). Kitörlés: 1 támadás feláldozása.",
     "megjegyzések": [
       {
         "text": "Megszűntetése harcban: 1 támadás feláldozásáért kitörölheted szemedből a vért."
@@ -1329,6 +1329,9 @@
       "fegyver_hárító",
       "kétkezes"
     ],
+    "megjegyzés_dobásra": {
+      "cé_dobás": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel."
+    },
     "feltétel_kulcs": "harci_helyzet:lovas_harc"
   },
   {
@@ -1376,6 +1379,9 @@
       "fegyver_hárító",
       "kétkezes"
     ],
+    "megjegyzés_dobásra": {
+      "cé_dobás": "Lövés hátasról, CÉ levonás léptetés / ügetés / vágta közben: fortély nélkül -3 / -7 / -13, 1. fok 0 / -3 / -7, 2. fok 0 / 0 / -3. Állítsd be kézzel."
+    },
     "feltétel_kulcs": "harci_helyzet:léglovas_harc"
   },
   {

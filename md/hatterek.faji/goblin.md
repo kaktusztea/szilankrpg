@@ -9,7 +9,7 @@ bevezető ⭕
 [-2; +3] Edzettség
 [-5; +6] Ügyesség
 [-5; +2] Intelligencia
-[-5 ;+2] Önuralom
+[-5; +2] Önuralom
 ```
 
 ### ⚜️Érzék-Fortélyok maximuma

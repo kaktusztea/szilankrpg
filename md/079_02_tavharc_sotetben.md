@@ -27,10 +27,10 @@ Speciális (k10)
 ### `I/1` Harcos Célzó Értéke nyílpuskával
 
 ```
-CÉ = 2
+CÉ = -1
  – 15(konstans)
  + 3 (Önuralom)
- + 8 (nyílpuska CÉ)
+ + 5 (nyílpuska CÉ)
  + 5 (CM)
  + 1 (Lövészet 4.szint)
 ```
@@ -81,8 +81,8 @@ VÉ = 7 × 2 = 14
 ```
 Célzó dobás #1
 
-2(CÉ) + k20   vs   14(VÉ)
- → találati esély: 40%
+-1(CÉ) + k20   vs   14(VÉ)
+ → találati esély: 30%
 ```
 
 ### ⚡Példa-2 Célpont 🔆áll, zajos, sötét
@@ -108,8 +108,8 @@ VÉ = 6 × 2 = 12
 ```
 Célzó dobás #2
 
-2(CÉ) + k20   vs   12(VÉ)
- → találati esély: 50%
+-1(CÉ) + k20   vs   12(VÉ)
+ → találati esély: 40%
 ```
 
 ---

@@ -294,7 +294,7 @@ taktikák:
   megjegyzés: "Akrobatika próba (Gyorsaság) a lövedék elkerülésére. Fortéllyal +2."
   megkötések: []
   kombó_mód: "blacklist"
-  kombó_lista: ["Kitartott célzás"]
+  kombó_lista: ["Kitartott célzás", "1 támadás"]
   fortély_bővítés: null
   csoport: "távharc"
   szűrő_harcmodorok: []
@@ -311,7 +311,7 @@ taktikák:
   megjegyzés: "2 db Célzó dobás Hátrány-1 büntetéssel. 1 támadásnak számít. Kétkezesség fortéllyal a második dobást NEM sújtja a Hátrány-1."
   megkötések: []
   kombó_mód: "blacklist"
-  kombó_lista: ["Kitartott célzás", "Lövéskitérés"]
+  kombó_lista: ["Kitartott célzás", "Lövéskitérés", "1 támadás"]
   fortély_bővítés: null
   csoport: "távharc"
   szűrő_harcmodorok: []

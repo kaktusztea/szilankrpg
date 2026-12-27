@@ -5,10 +5,10 @@ név: "Khál"
 leírás: ""
 méret_kategória: 4           # lénykategória 1-7 (az md nem adja meg; KM döntés 2026-12-04: egyelőre 4)
 tulajdonság_keretek:
-  erő: [-5, 5]
-  edzettség: [-5, 5]
-  ügyesség: [-5, 5]
-  gyorsaság: [-5, 5]
+  erő: [1, 6]
+  edzettség: [1, 6]
+  ügyesség: [1, 5]
+  gyorsaság: [1, 6]
   intelligencia: [-5, 2]
   emlékezet: [-5, 5]
   önuralom: [-5, 2]

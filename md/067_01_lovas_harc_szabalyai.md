@@ -6,12 +6,13 @@ Mikor lóra szállsz, számos előnyhöz juthatsz, amennyiben képzett lovas vag
 
 ```
 TÉ/VÉ: -9
+Fegyverméretre +2 bónusz
 
-Lenti bónuszok
+A fortély bónuszai
 nem járnak
 ```
 
-Hiába van **Lovaglás/Léglovaglás** képzettséged magas szinten, a [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély nélkül képzetlen vagy a lovas harcban. Ilyen - képzetlen - helyzetben a fenti `TÉ/VÉ` büntetések járnak, továbbá semmilyen lent leírt bónusz sem jár.
+Hiába van **Lovaglás/Léglovaglás** képzettséged magas szinten, a [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély nélkül képzetlen vagy a lovas harcban. Ilyen - képzetlen - helyzetben a fenti `TÉ/VÉ` büntetések járnak, és a fortély egyetlen bónusza sem jár. A Fegyverméretre adott `+2` viszont igen, mert az a hátas előnye, nem a képzettségedé.
 
 ---
 
@@ -27,7 +28,7 @@ Fegyverméretre +2 bónusz
 Minimum fegyverméret: 3
 ```
 
-A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverrel harcolnál.
+A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverrel harcolnál. Ez virtuális érték, a lovas előnyét fejezi ki.
 
 🗡️  [Lovas harc](fortelyok.harci/lovas_harc.md) fortély, [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély határozza meg a bónuszokat
 

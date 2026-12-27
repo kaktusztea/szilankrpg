@@ -9,7 +9,7 @@ csoport: "tudományos"
 többszörös: []
 csoportos: false
 próba: "dobható"
-domináns_tulajdonságok: ["Intelligencia"]
+domináns_tulajdonságok: ["Intelligencia", "Emlékezet"]
 mesterbónuszok:
   - szint: 9
     leírás: ""

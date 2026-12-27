@@ -29,15 +29,8 @@ fokok:
     követelménytext: []
     követelmények: ""
     hatástext:
-      - text: "Lovas harc körülményben: CÉ levonás: Léptetés:`-3`, Ügetés:`-7`, Vágta:`-13`."
-    módosítók:
-      - cél: "CÉ"
-        érték: -3
-        mód: "flat"
-        forrás: ""
-        arány: 0
-        feltétel: "harci_helyzet:lovas_harc"
-        megjegyzés: "Alapeset: léptetés CÉ levonás"
+      - text: "CÉ levonás a hátas tempója szerint: Léptetés:`-3`, Ügetés:`-7`, Vágta:`-13`."
+    módosítók: ""
   - fok: 1
     követelménytext:
       - text: "Lovaglás 6.szint, Távolsági harcmodor 6.szint"
@@ -49,14 +42,8 @@ fokok:
         érték: 6
         típus: "képzettség"
     hatástext:
-      - text: "Lovas harc körülményben: CÉ:`-3` ügetésben, CÉ:`-7` vágtában."
-    módosítók:
-      - cél: "CÉ"
-        érték: -3
-        mód: "flat"
-        forrás: ""
-        arány: 0
-        feltétel: "harci_helyzet:lovas_harc"
+      - text: "CÉ:`-3` ügetésben, CÉ:`-7` vágtában."
+    módosítók: ""
   - fok: 2
     követelménytext:
       - text: "Lovaglás 9.szint, Távolsági harcmodor 9.szint"
@@ -68,11 +55,5 @@ fokok:
         érték: 9
         típus: "képzettség"
     hatástext:
-      - text: "Lovas harc körülményben: CÉ:`-3` vágtában."
-    módosítók:
-      - cél: "CÉ"
-        érték: -3
-        mód: "flat"
-        forrás: ""
-        arány: 0
-        feltétel: "harci_helyzet:lovas_harc"
+      - text: "CÉ:`-3` vágtában."
+    módosítók: ""

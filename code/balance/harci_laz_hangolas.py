@@ -2,8 +2,8 @@
 """Harci láz fokozat-bónuszok balansz hangolása.
 
 A harcszimulacio.spec.md §3-§6 REF-B motorjára épül (lásd harcszimulacio_selftest.py,
-B1 validált: 1v1 tükör-harc → 50% / 3,9 kör). Egy Harci láz-os PC-t mérünk egy azonos
-REFERENCIA harcos ellen (TÉ47/VÉ60/SP11/SFÉ5/ÉP40, oszlopméret 10).
+B1 validált: 1v1 tükör-harc → 50% / 4,5 kör). Egy Harci láz-os PC-t mérünk egy azonos
+REFERENCIA harcos ellen (TÉ47/VÉ62/SP11/SFÉ3/ÉP40, oszlopméret 10).
 
 A fokozat egy PC-nek ad: +TÉ (támadás), +SP (sebzés), sebzés-Előny szint, virtuális ÉP.
 CSERÉBE (a szabály ára): nincs pajzs-VÉ, harci taktikák tiltottak (kivéve Roham), a
@@ -21,7 +21,7 @@ import random
 from statistics import mean
 
 # ── Referencia harcos (a selftest REF-B konstansai, spec §15) ────────────────
-REF_TE, REF_VE, REF_SP, REF_SFE, REF_EP, KE, OSZL, ENYH, REGEN = 47, 60, 11, 5, 40, 19, 10, 2, 1
+REF_TE, REF_VE, REF_SP, REF_SFE, REF_EP, KE, OSZL, ENYH, REGEN = 47, 62, 11, 3, 40, 19, 10, 2, 1
 
 d20 = lambda: random.randint(1, 20)
 k20P = lambda r: 2 if r in (10, 20) else (0 if r % 2 == 1 else 1)

@@ -8,7 +8,7 @@ A skála `[-5;+5]` - ez némi harcérték változást is okoz és az **árra** i
 
 ```
 -5
-  TÉ,CÉ:-3; VÉ:-2; SP:-5; Ár:1/13 x
+  TÉ,CÉ:-3; VÉ:-2; SP:-5; Ár:1/20 x
 -4
   TÉ,CÉ:-2; VÉ:-2; SP:-4; Ár:1/10 x
 -3

@@ -22,7 +22,7 @@ Kivétel: Érzékvesztés (érzékenként).
 - [Láb (1)](#%EF%B8%8F-l%C3%A1b-1-haszn%C3%A1lhatatlan)
 - [Mérgezés\*](#%EF%B8%8F-m%C3%A9rgez%C3%A9s)
 - [Rosszullét (2)](#%EF%B8%8F--rosszull%C3%A9t-1-k%C3%B6zepes)
-- [Sérült (2)](#%EF%B8%8F-s%C3%A9r%C3%BClt-1-s3)
+- [Sérült (3)](#%EF%B8%8F-s%C3%A9r%C3%BClt-1-s3)
 - [Szellemi (3)](#%EF%B8%8F-szellemi-1-kialvatlans%C3%A1g)
 - [Trauma (2)](#%EF%B8%8F-trauma-1-l%C3%A9lekreped%C3%A9s)
 - [Vérző (2)](#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)

@@ -26,7 +26,8 @@ from .validators import (
     proba_alcel_refs,
 )
 from .szituaciok import szituacio_hibak, szituacio_mapping
-from .hivatkozas import id_hivatkozasi_hibak, manover_ref_hibak, kepz_ref_hiba, fortely_ids
+from .fajok import keret_hibak
+from .hivatkozas import enyhites_hiba, id_hivatkozasi_hibak, manover_ref_hibak, kepz_ref_hiba, fortely_ids, modosito_tablak
 from .kiterjesztes_check import kiterjesztes_sync_hibak, kiterjesztes_leiras_hibak, md_tetel_leiras_van
 
 
@@ -53,6 +54,23 @@ class Adat:
     esemeny_kategoria_kifejt(esemenyek, konstansok)   # as in the pipeline: `tulajdonság_kategória` → `tulajdonságok`
     effekt_modok = set(konstansok['effekt_módok'])
     harcertek_celok = konstansok.get('harcérték_célok', [])
+
+
+class MdSzinkronGate(unittest.TestCase):
+    def test_faj_keretek(self):
+        sorrend = ['erő', 'önuralom']
+        md = '```\n[ 0; +5] Erő\n[-5 ;+2] Önuralom\n```\n'   # both loose spacings occur in the md
+        self.assertEqual(keret_hibak(md, {'erő': [0, 5], 'önuralom': [-5, 2]}, sorrend), [])
+        self.assertEqual(len(keret_hibak(md, {'erő': [-5, 5], 'önuralom': [-5, 5]}, sorrend)), 2)
+        self.assertEqual(len(keret_hibak('[-5; +5] xyz\n', {'erő': [0, 5], 'önuralom': [-5, 5]}, sorrend)), 1)
+        self.assertEqual(len(keret_hibak('[-5; +5] Eroo\n', {'erő': [-5, 5], 'önuralom': [-5, 5]}, sorrend)), 1)
+
+    def test_proba_enyhites_sorai(self):
+        t = modosito_tablak()
+        pe = {'képzettség': 'mászás', 'kategória': 'Körülmény', 'sorok': ['Rontott próba után Mentő dobás']}
+        self.assertIsNone(enyhites_hiba(pe, t))
+        self.assertIn('nincs ilyen sor', enyhites_hiba({**pe, 'sorok': ['Mentő próba (rontás után)']}, t))
+        self.assertIn('kategória', enyhites_hiba({**pe, 'kategória': 'Mozgás'}, t))
 
 
 class SchemaGate(unittest.TestCase):

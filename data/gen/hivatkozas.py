@@ -107,6 +107,24 @@ def kovetelmeny_vissza(k):
     return {**k, 'név': [f(n) for n in nev] if isinstance(nev, list) else f(nev)}
 
 
+def enyhites_hiba(pe, tablak):
+    """próba_enyhítések elem → létező módosító-kategória és sor? `tablak`: képzettség-id → {kategória: {sor-leírások}}. None = jó."""
+    sorok = tablak.get(pe['képzettség'], {}).get(pe['kategória'])
+    if sorok is None:
+        return f"nincs ilyen helyzetfüggő módosító-kategória: {pe['képzettség']} / '{pe['kategória']}'"
+    rossz = [s for s in pe.get('sorok') or [] if s not in sorok]
+    return f"nincs ilyen sor: {pe['képzettség']} / '{pe['kategória']}' / {rossz}" if rossz else None
+
+
+def modosito_tablak():
+    """képzettség-id → {helyzetfüggő módosító-kategória: {sor-leírások}} a képzettség-yaml-okból."""
+    ki = {}
+    for f in glob.glob(os.path.join(SOURCES_DIR, 'kepzettsegek', '**', '*.yaml'), recursive=True):
+        d = load_yaml(f)
+        ki[d['id']] = {t['kategória']: {s['leírás'] for s in t['sorok']} for t in d.get('helyzetfüggő_módosítók') or []}
+    return ki
+
+
 def id_hivatkozasi_hibak():
     """Build-gate (2026-10-17, id-átállás F2): a FORRÁS-YAML-ok fortély / képzettség / harcmodor-hivatkozásai
     létező id-re mutatnak (gen/hivatkozas.py formátum). Hatókör: fortély követelmények / kiterjeszti /
@@ -116,6 +134,7 @@ def id_hivatkozasi_hibak():
     """
     src = SOURCES_DIR
     F, HM = fortely_ids(), harcmodor_elemek()
+    tablak = modosito_tablak()
     alcel_ok = {f"felszerelés:{v}" for v in load_yaml(os.path.join(src, 'fegyverek', 'extrak.schema.yaml'))['alcel_felszereles_enum']}
     fogas_ok = {o['id'] for o in load_yaml(os.path.join(src, 'konstansok.yaml'))['fegyverfogás_opciók']}
     errors = []
@@ -152,7 +171,9 @@ def id_hivatkozasi_hibak():
                         errors.append(f"{cf} követelmény feltétel: ismeretlen fegyverfogás '{k['feltétel']}'")
                 for m in lst(fok.get('módosítók')):
                     for kk in ('cél', 'alcél', 'feltétel'): prefix(f"{cf} módosító {kk}", m.get(kk))
-                for pe in lst(fok.get('próba_enyhítések')): kepz(f"{cf} próba_enyhítés", pe['képzettség'])
+                for pe in lst(fok.get('próba_enyhítések')):
+                    kepz(f"{cf} próba_enyhítés", pe['képzettség'])
+                    if (hiba := enyhites_hiba(pe, tablak)): errors.append(f"{cf} próba_enyhítés: {hiba}")
     fdir = os.path.join(src, 'fajok')
     for fn in sorted(os.listdir(fdir)):
         if not fn.endswith('.yaml'): continue

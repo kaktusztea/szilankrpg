@@ -7,7 +7,7 @@ leírás: "Kétkezi mesterségek ismerete és gyakorlása."
 primer: false
 csoport: "világi"
 többszörös: []
-csoportos: true
+csoportos: false
 próba: "dobható"
 domináns_tulajdonságok: ["Ügyesség", "Intelligencia"]
 mesterbónuszok:

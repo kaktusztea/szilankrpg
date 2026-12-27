@@ -29,8 +29,8 @@ describe('fortélyPróbaBónuszok', () => {
     expect(tul(k, 'ügyesség')).toEqual([]);
   });
 
-  it('Vezető (csoportos érték, szöveges) és Mechanika (kiterjesztés) nem ad flat próba-bónuszt', () => {
+  it('Vezető (csoportos érték, szöveges) nem ad flat próba-bónuszt; Mechanika: Zárnyitás +2 fokonként', () => {
     expect(kép(kar([['Vezető: Nyomozó', 2]]), 'Nyomozás')).toEqual([]);
-    expect(kép(kar([['Mechanika', 2]]), 'Zárnyitás')).toEqual([]);
+    expect([1, 2].map(fok => kép(kar([['Mechanika', fok]]), 'Zárnyitás').map(b => b.érték))).toEqual([[2], [4]]);
   });
 });

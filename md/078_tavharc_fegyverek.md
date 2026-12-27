@@ -28,7 +28,7 @@ Nem hajításra alkotott tárgyak 🔆
 
 ```
 Korlátosan alkalmas fegyverek
-  CÉ: +2
+  CÉ: +0/+1
   Osztó: 2
   Példa fegyverek:
     Tőr, kő, bola
@@ -37,7 +37,7 @@ Korlátosan alkalmas fegyverek
 
 ```
 Apró hajítófegyverek, szálfegyverek
-  CÉ: +3/+4
+  CÉ: +2/+3
   Osztó: 3
   Példa fegyverek:
     Hajítótőr, hajítóbárd, dárda
@@ -46,7 +46,7 @@ Apró hajítófegyverek, szálfegyverek
 
 ```
 Íjak
-  CÉ: +5/6
+  CÉ: +3/+5
   Osztó: 4
   Példa fegyverek:
     Rövid, hosszú íj, Kézi nyílpuska
@@ -57,7 +57,7 @@ Apró hajítófegyverek, szálfegyverek
 
 ```
 Nyílpuskák
-  CÉ: +8
+  CÉ: +5/+6
   Osztó: 5
   Példa fegyverek:
     Nyílpuskák, kivéve Kézi, Kh4rei

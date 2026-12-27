@@ -20,6 +20,7 @@ CÉ =
 - 15 (CÉ Alap)
 + (TSz + Gyorsaság + Intelligencia)
 + CM
++ CÉ: Mágikus célzás szintje szerint
 + CÉ: (1-4) Mágiatáv I-IV
 + CÉ: (0-3) Mesterfegyver (Mágiatáv) foka
 + CÉ: (0-3) Forma egyedi értéke
