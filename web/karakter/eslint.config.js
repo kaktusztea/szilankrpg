@@ -8,10 +8,10 @@ const engineNoComponents = {
 };
 
 // Tab rule: a tab folder must not import another tab (or the app-level overlays/); shared UI lives in
-// components/ root, common/, dobas/, picker/ and shared logic in engine/. Regex on the relative path,
+// components/ root, common/, dobas/, picker/, proba/ and shared logic in engine/. Regex on the relative path,
 // so "../../engine/harc/…" does not match the "harc" tab.
 const TABS = ['aktiv', 'harc', 'harcertekek', 'tavharc', 'tulajdonsagok', 'misztikus', 'fortelyok', 'hatterek'];
-const SHARED_UI = ['common', 'dobas', 'picker'];
+const SHARED_UI = ['common', 'dobas', 'picker', 'proba'];
 // Dice rule: components/ do not roll dice themselves; the named rolls (engine/harc/dobasok.ts, engine/proba próbaKockák /
 // vállalásDobás) are shared with the headless sim, so the dice count and order match (AGENTS.md: Rétegek és modulhatárok).
 const noRawDice = {
@@ -28,7 +28,7 @@ const tabBlocks = TABS.map(tab => ({
   ignores: ['**/*.test.ts'],
   rules: {
     'no-restricted-imports': ['error', noImportOf([...TABS.filter(t => t !== tab), 'overlays'],
-      `components/${tab}/ must not import another tab; move shared UI to components/common|dobas|picker, shared logic to engine/ (AGENTS.md: Rétegek és modulhatárok).`)],
+      `components/${tab}/ must not import another tab; move shared UI to components/common|dobas|picker|proba, shared logic to engine/ (AGENTS.md: Rétegek és modulhatárok).`)],
   },
 }));
 
@@ -43,6 +43,11 @@ export default tseslint.config(
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
+      // Styling lives in the CSS files; a dynamic value is passed as a custom property (style={{ '--név': érték }}).
+      'no-restricted-syntax': ['error', {
+        selector: "JSXAttribute[name.name='style'] Property:not([key.value=/^--/])",
+        message: "No inline CSS: use a class, or pass the dynamic value as a custom property (style={{ '--név': érték }}).",
+      }],
     },
   },
   {
