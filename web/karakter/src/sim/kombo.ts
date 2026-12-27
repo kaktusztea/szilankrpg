@@ -1,12 +1,13 @@
 import type { GameData } from '../engine/data-loader';
 import type { AktívTaktika, Karakter } from '../engine/types';
 import type { TaktikaEntry } from '../engine/data-types';
+import { taktikaDef } from '../engine/lookup';
 import { getExtraFokok, taktikaVÉ } from '../engine/taktika/taktika-helpers';
 import { taktikaTiltásOka, véTúllép } from '../engine/taktika/taktika-megkotes';
-import { taktikaHiba } from './feloldas';
+import { taktikaHiba } from './beallit';
 import { SimHiba } from './kocka';
 import { harcos, type Világ } from './vilag';
-import { monteCarlo } from './montecarlo';
+import { kerek, monteCarlo } from './montecarlo';
 
 /**
  * Taktika combo search: every legal combo of one harcos (melee taktikák, up to 4) fights N `egyszeru` duels, the combo
@@ -15,7 +16,14 @@ import { monteCarlo } from './montecarlo';
  * taktika per question), `szabad` = no kombó rule. In every mode: megkötések, ±VÉ ceiling, "csak magában" taktikák alone.
  */
 export type KombóSzabály = 'mai' | 'negy_kerdes' | 'szabad';
-export const KOMBÓ_SZABÁLYOK: KombóSzabály[] = ['mai', 'negy_kerdes', 'szabad'];
+const KOMBÓ_SZABÁLYOK: KombóSzabály[] = ['mai', 'negy_kerdes', 'szabad'];
+
+/** The szabály named by a CLI / MCP argument (default `mai`), checked. */
+export function kombóSzabály(érték: unknown, mező: string): KombóSzabály {
+  const szabály = (érték ?? 'mai') as KombóSzabály;
+  if (!KOMBÓ_SZABÁLYOK.includes(szabály)) throw new SimHiba(`${mező}: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
+  return szabály;
+}
 
 // "Négy kérdés" proposal (not in the rules yet): taktika id → question.
 const KÉRDÉS: Record<string, string> = {
@@ -48,8 +56,8 @@ export function kombók(k: Karakter, data: GameData, szabály: KombóSzabály): 
     if (szabály === 'mai') return !taktikaHiba({ ...k, session: { ...k.session, aktív_taktikák: c } }, 1, data);
     const elő = c.slice(0, -1);
     const új = c[c.length - 1];
-    if (elő.length && (egyedül(d) || elő.some(t => egyedül(data.taktikak.find(x => x.név === t.név)!)))) return false;
-    const kérdés = (név: string) => KÉRDÉS[data.taktikak.find(x => x.név === név)?.id ?? ''];
+    if (elő.length && (egyedül(d) || elő.some(t => egyedül(taktikaDef(data, t.név)!)))) return false;
+    const kérdés = (név: string) => KÉRDÉS[taktikaDef(data, név)?.id ?? ''];
     if (szabály === 'negy_kerdes' && elő.some(t => kérdés(t.név) === kérdés(d.név))) return false;
     return !véTúllép(elő, új.név, új.fok, data);
   };
@@ -81,52 +89,50 @@ export interface KombóOpció {
   seedTól?: number;
 }
 
-const kerek = (x: number) => Math.round(x * 1000) / 1000;
 const hibahatár = (p: number, n: number) => kerek(1.96 * Math.sqrt((p * (1 - p)) / n));
+
+type Mérés = { kombó: string; taktikák: AktívTaktika[]; n: number; győzelem: number; hibahatár: number; körök: number; véEltolás: number };
 
 export function kombóKeresés(kezdő: Világ, data: GameData, o: KombóOpció) {
   const én = harcos(kezdő, o.ki);
   const lista = kombók(én.karakter, data, o.szabály);
-  const egyszeru = Object.fromEntries(kezdő.harcosok.map(h => [h.id, 'egyszeru' as const]));
-  const véEltolás = (c: AktívTaktika[]) => c.reduce((s, t) => s + taktikaVÉ(data.taktikak.find(d => d.név === t.név)!, t.fok), 0);
-  const futás = (v: Világ, rögzített: Record<string, AktívTaktika[]>, n: number) =>
-    monteCarlo(v, data, { n, seedTól: o.seedTól, maxKör: o.maxKör, irányítás: egyszeru, rögzítettTaktika: rögzített, rögzítettSzabad: o.szabály !== 'mai' });
+  const irányítás = Object.fromEntries(kezdő.harcosok.map(h => [h.id, 'egyszeru' as const]));
+  /** Win rate per side when the given harcosok always declare the given combo. */
+  const futás = (v: Világ, rögzítettTaktika: Record<string, AktívTaktika[]>, n: number) =>
+    monteCarlo(v, data, { n, seedTól: o.seedTól, maxKör: o.maxKör, irányítás, rögzítettTaktika, rögzítettSzabad: o.szabály !== 'mai' });
+  const győzelmiArány = (r: ReturnType<typeof monteCarlo>, oldal: number) => r.győzelem[`oldal ${oldal}`] ?? 0;
 
   // 1. Screening against the scenario's opponents (their own taktikák): every combo with n/4 fights, the best ones again with n.
-  const mér = (c: AktívTaktika[], n: number) => {
-    const r = futás(kezdő, { [o.ki]: c }, n);
-    const p = r.győzelem[`oldal ${én.oldal}`] ?? 0;
-    return { kombó: kombóNév(c), taktikák: c, n, győzelem: p, hibahatár: hibahatár(p, n), körök: r.körök.átlag, véEltolás: véEltolás(c) };
+  const mér = (taktikák: AktívTaktika[], n: number): Mérés => {
+    const r = futás(kezdő, { [o.ki]: taktikák }, n);
+    const győzelem = győzelmiArány(r, én.oldal);
+    const véEltolás = taktikák.reduce((s, t) => s + taktikaVÉ(taktikaDef(data, t.név)!, t.fok), 0);
+    return { kombó: kombóNév(taktikák), taktikák, n, győzelem, hibahatár: hibahatár(győzelem, n), körök: r.körök.átlag, véEltolás };
   };
-  const sorba = <T extends { győzelem: number }>(xs: T[]) => xs.sort((a, b) => b.győzelem - a.győzelem);
+  const sorba = (xs: Mérés[]) => xs.sort((a, b) => b.győzelem - a.győzelem);
   const elő = sorba(lista.map(c => mér(c, Math.max(1, Math.ceil(o.n / 4)))));
   const tovább = Math.max(o.top * 4, ELŐSZŰRÉS_MIN);
   const szűrés = sorba([...elő.slice(0, tovább).map(s => mér(s.taktikák, o.n)), ...elő.slice(tovább)]);
 
-  // 2. Round robin of the top K, both sides the same karakter (1 v 1).
-  let döntő;
-  if (o.top > 1) {
-    if (kezdő.harcosok.length !== 2) throw new SimHiba('körmérkőzés csak 1 v 1 forgatókönyvvel (vagy top: 0)');
-    const másik = kezdő.harcosok.find(h => h.id !== o.ki)!;
+  /** 2. Round robin of the top combos, both sides the same karakter (1 v 1). */
+  const körmérkőzés = () => {
+    const másik = kezdő.harcosok.find(h => h.id !== o.ki);
+    if (!másik || kezdő.harcosok.length !== 2) throw new SimHiba('körmérkőzés csak 1 v 1 forgatókönyvvel (vagy top: 0)');
     const tükör: Világ = { ...kezdő, harcosok: kezdő.harcosok.map(h => (h.id === o.ki ? h : { ...h, karakter: structuredClone(én.karakter) })) };
     const top = szűrés.filter(s => s.n === o.n).slice(0, o.top);
+    /** mátrix[i][j]: win rate of combo i against combo j. */
     const mátrix = top.map(() => top.map(() => null as number | null));
     for (let i = 0; i < top.length; i++) {
       for (let j = i + 1; j < top.length; j++) {
         const r = futás(tükör, { [o.ki]: top[i].taktikák, [másik.id]: top[j].taktikák }, o.nDöntő);
-        const p = r.győzelem[`oldal ${én.oldal}`] ?? 0;
-        const q = r.győzelem[`oldal ${másik.oldal}`] ?? 0;
-        mátrix[i][j] = p;
-        mátrix[j][i] = q;
+        mátrix[i][j] = győzelmiArány(r, én.oldal);
+        mátrix[j][i] = győzelmiArány(r, másik.oldal);
       }
     }
-    döntő = {
-      kombók: top.map(t => t.kombó),
-      // mátrix[i][j]: win rate of combo i against combo j
-      mátrix,
-      rangsor: top.map((t, i) => ({ kombó: t.kombó, átlagGyőzelem: kerek(mátrix[i].reduce<number>((s, x) => s + (x ?? 0), 0) / (top.length - 1)) }))
-        .sort((a, b) => b.átlagGyőzelem - a.átlagGyőzelem),
-    };
-  }
+    const átlag = (sor: (number | null)[]) => kerek(sor.reduce<number>((s, x) => s + (x ?? 0), 0) / (top.length - 1));
+    const rangsor = top.map((t, i) => ({ kombó: t.kombó, átlagGyőzelem: átlag(mátrix[i]) })).sort((a, b) => b.átlagGyőzelem - a.átlagGyőzelem);
+    return { kombók: top.map(t => t.kombó), mátrix, rangsor };
+  };
+  const döntő = o.top > 1 ? körmérkőzés() : undefined;
   return { szabály: o.szabály, kombóSzám: lista.length, n: o.n, szűrés: szűrés.map(({ taktikák: _, ...s }) => s), ...(döntő ? { döntő } : {}) };
 }

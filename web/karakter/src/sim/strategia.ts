@@ -5,10 +5,10 @@ import { karakterPáncélosztály } from '../engine/harc/tamadas-allapot';
 import { képzettségSzint } from '../engine/azonosito';
 import { buildRubrikák } from '../engine/harc/ep-logic';
 import type { Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
-import { aktívFegyverInfo, követelményÁllapot, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover-dobas-calc';
+import { aktívFegyverInfo, követelményÁllapot, aktívKönnyítések, manőverMaxMP, szitTáblákMódszerint } from '../engine/harc/manover';
 import { fegyverhossz, haldoklik, harcképtelen, hosszFegyverviszony, közrefogott, párFegyverviszony } from './harc';
-import { harcos, type Harcos, type Világ } from './vilag';
-import { keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
+import { harcos, kitöltött, type Harcos, type Világ } from './vilag';
+import { keretHibaSzöveg, keretHibák, tulajdonságPontok } from '../engine/keret/szabalyhuseg';
 import { calcKpDetails } from '../engine/keret/kp-calc';
 import type { Lépés } from './feloldas';
 import type { ManőverLépés } from './manover';
@@ -130,18 +130,24 @@ function pythonFeltétel(mid: string, v: Világ, id: string, cél: string, data:
 
 type ManőverTáblák = GameData['manoverek'][number]['helyzetfüggő_módosítók'];
 
+/** The Python model's Célszám modifier and the table it belongs to; `mod: 0` = none. */
+function pythonHelyzetMód(mid: string, h: Helyzet): { kat: RegExp; mod: number } {
+  if (mid === 'mögékerülés') {
+    const arány = Math.abs(h.túlerőEllene) + 1;
+    if (arány >= 4) return { kat: /túlerő/i, mod: -4 };
+    return { kat: /túlerő/i, mod: arány === 3 ? -2 : 0 };
+  }
+  const erős = ['belharcba_kerülés', 'földrevitel', 'gáncsolás', 'átdobás', 'pajzzsal_felöklelés'].includes(mid);
+  return { kat: /belharc körülmények|erő különbség/i, mod: erős ? -3 * Math.sign(h.erőKülönbség) : 0 };
+}
+
 /**
  * Python `*_helyzetfuggo_mod`: Erő difference (Belharc körülmények / Erő különbség) and outnumbering (Túlerő) as the
  * nearest row of the manőver's own table. The Python value is on the Célszám (- = easier), the sim table on the roll.
  */
 function szituációs(mid: string, táblák: ManőverTáblák, data: GameData, belharcos: boolean, h: Helyzet): Pick<ManőverLépés, 'szituációs'> {
-  const arány = Math.abs(h.túlerőEllene) + 1;
-  const python = mid === 'mögékerülés'
-    ? { kat: /túlerő/i, mod: arány >= 4 ? -4 : arány === 3 ? -2 : 0 }
-    : ['belharcba_kerülés', 'földrevitel', 'gáncsolás', 'átdobás', 'pajzzsal_felöklelés'].includes(mid)
-      ? { kat: /belharc körülmények|erő különbség/i, mod: h.erőKülönbség > 0 ? -3 : h.erőKülönbség < 0 ? 3 : 0 }
-      : null;
-  if (!python || python.mod === 0) return {};
+  const python = pythonHelyzetMód(mid, h);
+  if (python.mod === 0) return {};
   const t = szitTáblákMódszerint(táblák, 'aktív', data, belharcos).find(x => python.kat.test(x.kategória) && x.mód !== 'multi');
   const cél = -python.mod;
   const sorok = (t?.sorok ?? []).map((s, i) => ({ i, é: s.érték })).filter(s => Math.sign(s.é) === Math.sign(cél));
@@ -158,10 +164,12 @@ function manőverLépés(mid: string, v: Világ, id: string, cél: string, data:
   const { tk, ck } = párFegyverviszony(v, id, cél, data);
   const köv = követelményÁllapot(def.követelmények ?? [], k, data, tk.session, aktívFegyverInfo(k, k.session, data), ck.session);
   if (köv.erősHiány) return null;
-  const követelmény = !def.követelmények?.length || köv.kezdőDöntés !== 'pending' ? undefined : köv.normálHiány ? 'normál' as const : 'mind' as const;
+  // The KM's answer where the engine cannot decide.
+  const kérdéses = !!def.követelmények?.length && köv.kezdőDöntés === 'pending';
+  const követelmény: ManőverLépés['követelmény'] = köv.normálHiány ? 'normál' : 'mind';
   return {
     lépés: 'manőver', ki: id, cél, manőver: mid, mp: manőverMaxMP(k, k.session, data, 'aktív'),
-    ...(követelmény ? { követelmény } : {}), ...szituációs(def.id, def.helyzetfüggő_módosítók, data, def.típus === 'belharcos', h),
+    ...(kérdéses ? { követelmény } : {}), ...szituációs(def.id, def.helyzetfüggő_módosítók, data, def.típus === 'belharcos', h),
   };
 }
 
@@ -221,8 +229,8 @@ export function aiKörDöntés(v: Világ, id: string, data: GameData, rnd: Rnd, 
 /** Python `ellenfel_mp_counter_dontes`: the victim's counter MP (0..its max). */
 export function aiEllenMp(v: Világ, célId: string, mid: string, támadóId: string, data: GameData, rnd: Rnd): number {
   const c = harcos(v, célId).karakter;
-  const kk = harcos(v, támadóId).karakter.session.aktív_helyzetek;
-  const max = manőverMaxMP(c, c.session, data, 'passzív', kk.includes('Meglepetés') || kk.includes(ORVTÁMADÁS));
+  const könnyítve = aktívKönnyítések(harcos(v, támadóId).karakter.session, data).length > 0;
+  const max = manőverMaxMP(c, c.session, data, 'passzív', könnyítve);
   if (max <= 0) return 0;
   const ch = harcFejlécÉrtékek(data, c);
   let veszély = 0.3;
@@ -236,6 +244,13 @@ export function aiEllenMp(v: Világ, célId: string, mid: string, támadóId: st
 
 // ---------------------------------------------------------------- nézet (for an AI agent)
 
+/** Can the harcos start this manőver now, as far as the machine knows. */
+function követelményCímke(köv: ReturnType<typeof követelményÁllapot>): string {
+  if (köv.erősHiány) return 'erős hiány';
+  if (köv.kezdőDöntés === 'pending') return 'KM dönt';
+  return köv.normálHiány ? 'normál hiány' : 'teljesül';
+}
+
 /** A compact view of one harcos for a decision (the full karakter JSON is too big for an agent). */
 function nézet(v: Világ, id: string, data: GameData) {
   const h = harcos(v, id);
@@ -243,7 +258,7 @@ function nézet(v: Világ, id: string, data: GameData) {
   const hf = harcFejlécÉrtékek(data, k);
   const ép = hf.hc.épValue;
   return {
-    id, oldal: h.oldal, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}), név: k.név, tsz: k.tsz,
+    id, oldal: h.oldal, ...kitöltött({ szerep: h.szerep, njk: h.njk }), név: k.név, tsz: k.tsz,
     ...(k.lény_regeneráció?.vé_teljes || k.lény_regeneráció?.ép ? { lényRegeneráció: k.lény_regeneráció } : {}), halott: !!h.halott, harcképtelen: harcképtelen(h, data), haldoklik: haldoklik(k, data), stabilizált: !!h.stabilizált,
     // Közrefogás: who attacked it in melee this round (a 2nd attacker neutralizes its Fegyverelőny - sim/harc.ts közrefogott).
     közrefogva: közrefogott(v, id, data), támadói: v.harc?.támadók?.[id] ?? [],
@@ -258,7 +273,7 @@ function nézet(v: Világ, id: string, data: GameData) {
     manőverek: data.manoverek.filter(m => m.típus !== 'lovas').map(m => {
       const köv = követelményÁllapot(m.követelmények ?? [], k, data, k.session, aktívFegyverInfo(k, k.session, data));
       return { id: m.id, nehézség: m.nehézség, fázisok: m.fázisok,
-        követelmény: köv.erősHiány ? 'erős hiány' : köv.kezdőDöntés === 'pending' ? 'KM dönt' : köv.normálHiány ? 'normál hiány' : 'teljesül' };
+        követelmény: követelményCímke(köv) };
     }).filter(m => m.követelmény !== 'erős hiány'),
   };
 }
@@ -277,10 +292,14 @@ export function keretJelentés(világ: Világ, data: GameData) {
     const tp = tulajdonságPontok(data, k.tulajdonságok, k.tsz);
     const n = nézetek.find(x => x.id === h.id)!;
     return {
-      id: h.id, oldal: h.oldal, név: k.név, tsz: k.tsz, faj: k.hátterek?.faj, ...(h.szerep ? { szerep: h.szerep } : {}), ...(h.njk ? { njk: h.njk } : {}),
+      id: h.id, oldal: h.oldal, név: k.név, tsz: k.tsz, faj: k.hátterek?.faj, ...kitöltött({ szerep: h.szerep, njk: h.njk }),
       keretek: { KP: `${kp.elköltöttKp}/${kp.elköltöttKp + kp.maradékKp}`, primer: `${kp.primerKöltés}/${kp.primerKöltés + kp.primerMaradt}`, tulajdonságPont: `${tp.elköltött}/${tp.keret}` },
       hibák: keretHibák(data, k),
       harc: { ÉP: n.ÉP.max, KÉ: n.KÉ, TÉ: n.TÉ, VÉ: n.VÉ, SP: n.SP, fegyver: n.fegyver, támadások: n.támadások, páncélosztály: n.páncélosztály, SFÉ: n.SFÉ, MP: n.manőverPont },
     };
   });
 }
+
+/** Broken creation limits, one line each ("a: ..."). */
+export const keretFigyelmeztetések = (v: Világ, data: GameData): string[] =>
+  v.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${keretHibaSzöveg(x)}`));

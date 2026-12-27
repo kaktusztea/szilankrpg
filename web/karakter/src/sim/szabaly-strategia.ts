@@ -14,14 +14,13 @@ import { getExtraFokok } from '../engine/taktika/taktika-helpers';
  */
 export const ÁLLAPOT_MEZŐK = ['sajátÉpArány', 'célÉpArány', 'sajátVéCsökkenés', 'célVéCsökkenés', 'túlerőEllene', 'ellenfélSzám', 'kör', 'fegyverviszony'] as const;
 export type ÁllapotMező = typeof ÁLLAPOT_MEZŐK[number];
-const OPERÁTOROK = ['<', '<=', '>', '>=', '=', '!='] as const;
-type Operátor = typeof OPERÁTOROK[number];
+type Operátor = '<' | '<=' | '>' | '>=' | '=' | '!=';
 /** `fok: "max"`: the harcos' highest available fok (Harcmodor / fortély dependent). */
 export interface StratégiaTaktika { név: string; fok?: number | 'max' }
 export interface StratégiaSzabály { ha: Partial<Record<ÁllapotMező, [Operátor, number | string]>>; akkor: StratégiaTaktika[] }
 export type Stratégia = StratégiaSzabály[];
 
-export function harcÁllapot(v: Világ, id: string, data: GameData): Record<ÁllapotMező, number | string> {
+function harcÁllapot(v: Világ, id: string, data: GameData): Record<ÁllapotMező, number | string> {
   const én = harcos(v, id);
   const cél = célválasztás(v, id, data);
   const ck = cél ? harcos(v, cél).karakter : null;
@@ -35,14 +34,16 @@ export function harcÁllapot(v: Világ, id: string, data: GameData): Record<Áll
   };
 }
 
-const teljesül = (x: number | string, op: Operátor, y: number | string) =>
-  op === '=' ? x === y : op === '!=' ? x !== y : op === '<' ? x < y : op === '<=' ? x <= y : op === '>' ? x > y : x >= y;
+const ÖSSZEVETÉS: Record<Operátor, (x: number | string, y: number | string) => boolean> = {
+  '<': (x, y) => x < y, '<=': (x, y) => x <= y, '>': (x, y) => x > y, '>=': (x, y) => x >= y, '=': (x, y) => x === y, '!=': (x, y) => x !== y,
+};
 
 /** The combo of the first matching rule whose taktikák can be declared now (a Roham in melee cannot: nekifutás); none → no taktika. */
 export function stratégiaKombó(s: Stratégia, v: Világ, id: string, data: GameData): AktívTaktika[] {
   const á = harcÁllapot(v, id, data);
-  const akkor = s.find(r => Object.entries(r.ha).every(([m, [op, érték]]) => teljesül(á[m as ÁllapotMező], op, érték))
-    && !r.akkor.some(t => nekifutásHiányzik(v, id, t.név, data)))?.akkor ?? [];
+  const teljesül = (r: StratégiaSzabály) => Object.entries(r.ha).every(([mező, [op, érték]]) => ÖSSZEVETÉS[op](á[mező as ÁllapotMező], érték));
+  const bejelenthető = (r: StratégiaSzabály) => !r.akkor.some(t => nekifutásHiányzik(v, id, t.név, data));
+  const akkor = s.find(r => teljesül(r) && bejelenthető(r))?.akkor ?? [];
   const k = harcos(v, id).karakter;
   return akkor.map(t => {
     if (t.fok !== 'max') return t as AktívTaktika;
@@ -81,7 +82,7 @@ export function stratégiaEllenőrzés(s: unknown): Stratégia {
     if (typeof r !== 'object' || r === null || typeof r.ha !== 'object' || !Array.isArray(r.akkor)) throw new SimHiba(`stratégia ${i}: { ha: {...}, akkor: [...] }`);
     for (const [m, f] of Object.entries(r.ha as object)) {
       if (!ÁLLAPOT_MEZŐK.includes(m as ÁllapotMező)) throw new SimHiba(`stratégia ${i}: ismeretlen mező "${m}" (${ÁLLAPOT_MEZŐK.join(', ')})`);
-      if (!Array.isArray(f) || f.length !== 2 || !OPERÁTOROK.includes(f[0])) throw new SimHiba(`stratégia ${i}.${m}: [operátor (${OPERÁTOROK.join(' ')}), érték]`);
+      if (!Array.isArray(f) || f.length !== 2 || !Object.keys(ÖSSZEVETÉS).includes(f[0])) throw new SimHiba(`stratégia ${i}.${m}: [operátor (${Object.keys(ÖSSZEVETÉS).join(' ')}), érték]`);
     }
   }
   return s as Stratégia;

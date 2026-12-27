@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { kezdőVilág } from './vilag';
-import { taktikaHiba } from './feloldas';
+import { taktikaHiba } from './beallit';
 import { kombók, kombóKeresés, kombóNév } from './kombo';
 import { autoFuttat } from './auto';
 

@@ -60,35 +60,58 @@ export interface AutoEredmény {
   kör: number;
 }
 
-const TELJES_VÉDEKEZÉS = 'teljes_védekezés';
-const FÁRASZTÁS = 'fárasztás';
+/** Rounds before an undecided fight stops. */
+export const MAX_KÖR = 40;
+/** The seed of the AI's own decisions: apart from the dice of the steps (sim/kocka.ts), so it does not shift them. */
+const DÖNTÉS_SEED = 0x5eed5eed;
+/** What an external controller may do at the round start. */
+const KÖR_ELEJI_LÉPÉSEK: Lépés['lépés'][] = ['beállít', 'tulajdonságpróba', 'képzettségpróba', 'szituáció'];
 
-export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): Generator<Kérdés, AutoEredmény, Válasz> {
-  let világ = kezdő;
-  const napló: NaplóBejegyzés[] = [];
-  const rnd = mulberry32((kezdő.seed ^ 0x5eed5eed) >>> 0);
-  const emlék: AiEmlék = { rohamHasznált: new Set() };
-  const irányító = (id: string): Irányító => o.irányítás?.[id] ?? 'taktikai_ai';
-  const maxKör = o.maxKör ?? 40;
-  const tvNév = data.taktikak.find(t => t.id === TELJES_VÉDEKEZÉS)?.név;
-  const fárasztóNév = data.taktikak.find(t => t.id === FÁRASZTÁS)?.név;
+type Kérdező<T> = Generator<Kérdés, T, Válasz>;
 
-  const lép = (l: Lépés) => {
-    const r = végrehajt(világ, l, (o.kezdőN ?? 0) + napló.length, data);
-    világ = r.világ;
-    napló.push(r.bejegyzés);
+/** One automatic fight: the world, its journal and the controllers' memory. */
+class AutoHarc {
+  világ: Világ;
+  readonly napló: NaplóBejegyzés[] = [];
+  private readonly emlék: AiEmlék = { rohamHasznált: new Set() };
+  private readonly rnd: () => number;
+  /** Manőver planned at the round start per harcos, for its first own attack. */
+  private tervek: Record<string, ManőverLépés | undefined> = {};
+
+  constructor(private readonly kezdő: Világ, private readonly data: GameData, private readonly o: AutoOpció) {
+    this.világ = kezdő;
+    this.rnd = mulberry32((kezdő.seed ^ DÖNTÉS_SEED) >>> 0);
+  }
+
+  private irányító(id: string): Irányító { return this.o.irányítás?.[id] ?? 'taktikai_ai'; }
+  private get elteltKör(): number { return this.világ.kör - this.kezdő.kör; }
+  private get talponOldalak(): number[] {
+    return [...new Set(this.világ.harcosok.filter(h => !harcképtelen(h, this.data)).map(h => h.oldal))];
+  }
+  private get vége(): boolean { return this.talponOldalak.length <= 1; }
+  private taktikaAktív(id: string, taktikaId: string): boolean {
+    return harcos(this.világ, id).karakter.session.aktív_taktikák.some(t => taktikaDef(this.data, t.név)?.id === taktikaId);
+  }
+
+  private lép = (l: Lépés) => {
+    const r = végrehajt(this.világ, l, (this.o.kezdőN ?? 0) + this.napló.length, this.data);
+    this.világ = r.világ;
+    this.napló.push(r.bejegyzés);
   };
-  const oldalak = () => [...new Set(világ.harcosok.filter(h => !harcképtelen(h, data)).map(h => h.oldal))];
-  const vége = () => oldalak().length <= 1;
-  const haldoklásPróbák = () => {
-    for (const h of világ.harcosok) if (!h.halott && !h.stabilizált && haldoklik(h.karakter, data)) lép({ lépés: 'haldoklás_próba', ki: h.id });
-  };
+
+  private taktikátBeállít(ki: string, érték: AktívTaktika[], kombóSzabad = false) {
+    this.lép({ lépés: 'beállít', ki, mező: 'session.aktív_taktikák', érték, ...(kombóSzabad ? { kombóSzabad } : {}) });
+  }
+
+  private haldoklásPróbák() {
+    for (const h of this.világ.harcosok) if (!h.halott && !h.stabilizált && haldoklik(h.karakter, this.data)) this.lép({ lépés: 'haldoklás_próba', ki: h.id });
+  }
 
   /** Ask until the answer runs without a rule error. */
-  function* kérdez(k: Kérdés, futtat: (v: Válasz) => void): Generator<Kérdés, void, Válasz> {
+  private *kérdez(k: Kérdés, futtat: (v: Válasz) => void): Kérdező<void> {
     let hiba: string | undefined;
     for (;;) {
-      const v: Válasz = yield { ...k, jelenet: jelenet(világ, data), ...(hiba ? { hiba } : {}) };
+      const v: Válasz = yield { ...k, jelenet: jelenet(this.világ, this.data), ...(hiba ? { hiba } : {}) };
       try { futtat(v); return; } catch (e) {
         if (!(e instanceof SimHiba)) throw e;
         hiba = e.message;
@@ -97,12 +120,13 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
   }
 
   /** The defender's counter MP: by its controller (the agent gets asked). */
-  function* ellenMp(l: ManőverLépés): Generator<Kérdés, number, Válasz> {
+  private *ellenMp(l: ManőverLépés): Kérdező<number> {
     if (l.ellenMp !== undefined) return l.ellenMp;
-    if (irányító(l.cél) === 'egyszeru') return 0;
-    if (irányító(l.cél) === 'taktikai_ai') return aiEllenMp(világ, l.cél, l.manőver, l.ki, data, rnd);
+    const védő = this.irányító(l.cél);
+    if (védő === 'egyszeru') return 0;
+    if (védő === 'taktikai_ai') return aiEllenMp(this.világ, l.cél, l.manőver, l.ki, this.data, this.rnd);
     let mp = 0;
-    yield* kérdez({ fajta: 'ellenMp', ki: l.cél, manőver: l.manőver, támadó: l.ki, jelenet: jelenet(világ, data) }, v => {
+    yield* this.kérdez({ fajta: 'ellenMp', ki: l.cél, manőver: l.manőver, támadó: l.ki, jelenet: jelenet(this.világ, this.data) }, v => {
       if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) throw new SimHiba('ellenMp: nem negatív egész');
       mp = v;
     });
@@ -110,89 +134,119 @@ export function* autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): G
   }
 
   /** A step of `ki` on its turn; a manőver gets the defender's counter MP and its phases run to the end. */
-  function* akció(l: Lépés): Generator<Kérdés, void, Válasz> {
-    if (l.lépés === 'manőver') l = { ...l, ellenMp: yield* ellenMp(l) };
-    lép(l);
-    while (világ.harc?.manőver) lép({ lépés: 'manőver_fázis' });
+  private *akció(l: Lépés): Kérdező<void> {
+    this.lép(l.lépés === 'manőver' ? { ...l, ellenMp: yield* this.ellenMp(l) } : l);
+    while (this.világ.harc?.manőver) this.lép({ lépés: 'manőver_fázis' });
   }
 
-  while (világ.kör - kezdő.kör < maxKör && !vége()) {
-    lép({ lépés: 'kör_eleje' });
-    const tervek: Record<string, ManőverLépés | undefined> = {};
+  /** The combo declared at the round start: a state-dependent strategy or a fixed one; none: the controller decides. */
+  private körKombó(id: string): AktívTaktika[] | undefined {
+    const rögzített = this.o.rögzítettTaktika?.[id];
+    // taktikai_ai: its taktika comes from AI_STRATÉGIA (state-dependent), its weighted roll only picks the manőver.
+    const alap = this.irányító(id) === 'taktikai_ai' && !rögzített ? AI_STRATÉGIA : undefined;
+    const stratégia = this.o.stratégia?.[id] ?? alap;
+    return stratégia ? stratégiaKombó(stratégia, this.világ, id, this.data) : rögzített;
+  }
+
+  /** The taktika may still be declared in this fight (`per_küzdelem` limit, nekifutás). */
+  private bejelenthető(id: string, név: string): boolean {
+    const max = taktikaDef(this.data, név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
+    const eddig = this.világ.harc?.küzdelemTaktikák?.[id]?.[név] ?? 0;
+    return (typeof max !== 'number' || eddig < max) && !nekifutásHiányzik(this.világ, id, név, this.data);
+  }
+
+  /** A combo the rules refuse this round → no taktika. */
+  private kombótBeállít(id: string, kombó: AktívTaktika[]) {
+    try { this.taktikátBeállít(id, kombó.filter(t => this.bejelenthető(id, t.név)), this.o.rögzítettSzabad); } catch (e) {
+      if (!(e instanceof SimHiba)) throw e;
+      this.taktikátBeállít(id, []);
+    }
+  }
+
+  /** Round-start decision of an external controller; returns whether it fights with its ranged weapon this round. */
+  private *külsőKörDöntés(id: string): Kérdező<boolean> {
+    let távharc = false;
+    yield* this.kérdez({ fajta: 'kör', ki: id, jelenet: jelenet(this.világ, this.data) }, v => {
+      if (typeof v !== 'object' || v === null || 'lépés' in v) throw new SimHiba('kör: { lépések?: [...], távharc?: true } kell');
+      for (const l of v.lépések ?? []) {
+        if (!KÖR_ELEJI_LÉPÉSEK.includes(l.lépés)) throw new SimHiba(`kör: ${l.lépés} itt nem (csak beállít / próba)`);
+        if ('ki' in l && l.ki !== id) throw new SimHiba(`kör: csak a saját harcosod (${id})`);
+      }
+      (v.lépések ?? []).forEach(this.lép);
+      távharc = !!v.távharc;
+    });
+    return távharc;
+  }
+
+  private *körEleje(): Kérdező<void> {
+    this.lép({ lépés: 'kör_eleje' });
+    this.tervek = {};
     const távharc: string[] = [];
-    for (const h of világ.harcosok) {
-      if (harcképtelen(h, data)) continue;
-      // taktikai_ai: its taktika comes from AI_STRATÉGIA (state-dependent), its weighted roll only picks the manőver.
-      const st = o.stratégia?.[h.id] ?? (irányító(h.id) === 'taktikai_ai' && !o.rögzítettTaktika?.[h.id] ? AI_STRATÉGIA : undefined);
-      const rögzített = st ? stratégiaKombó(st, világ, h.id, data) : o.rögzítettTaktika?.[h.id];
-      if (rögzített) {
-        const érték = rögzített.filter(t => {
-          const max = taktikaDef(data, t.név)?.megkötések?.find(m => m.típus === 'per_küzdelem' && m.mód === 'max')?.érték;
-          return (typeof max !== 'number' || (világ.harc?.küzdelemTaktikák?.[h.id]?.[t.név] ?? 0) < max) && !nekifutásHiányzik(világ, h.id, t.név, data);
-        });
-        try { lép({ lépés: 'beállít', ki: h.id, mező: 'session.aktív_taktikák', érték, ...(o.rögzítettSzabad ? { kombóSzabad: true } : {}) }); } catch (e) {
-          if (!(e instanceof SimHiba)) throw e;
-          lép({ lépés: 'beállít', ki: h.id, mező: 'session.aktív_taktikák', érték: [] });
-        }
-      }
-      if (irányító(h.id) === 'egyszeru') continue;
-      if (irányító(h.id) === 'taktikai_ai') {
-        const d = aiKörDöntés(világ, h.id, data, rnd, emlék);
-        d.lépések.forEach(lép);
-        tervek[h.id] = d.manőver;
-      } else {
-        yield* kérdez({ fajta: 'kör', ki: h.id, jelenet: jelenet(világ, data) }, v => {
-          if (typeof v !== 'object' || v === null || 'lépés' in v) throw new SimHiba('kör: { lépések?: [...], távharc?: true } kell');
-          for (const l of v.lépések ?? []) {
-            if (!['beállít', 'tulajdonságpróba', 'képzettségpróba', 'szituáció'].includes(l.lépés)) throw new SimHiba(`kör: ${l.lépés} itt nem (csak beállít / próba)`);
-            if ('ki' in l && l.ki !== h.id) throw new SimHiba(`kör: csak a saját harcosod (${h.id})`);
-          }
-          (v.lépések ?? []).forEach(lép);
-          if (v.távharc) távharc.push(h.id);
-        });
+    for (const h of this.világ.harcosok) {
+      if (harcképtelen(h, this.data)) continue;
+      const kombó = this.körKombó(h.id);
+      if (kombó) this.kombótBeállít(h.id, kombó);
+      if (this.irányító(h.id) === 'taktikai_ai') {
+        const d = aiKörDöntés(this.világ, h.id, this.data, this.rnd, this.emlék);
+        d.lépések.forEach(this.lép);
+        this.tervek[h.id] = d.manőver;
+      } else if (this.irányító(h.id) === 'kulso' && (yield* this.külsőKörDöntés(h.id))) {
+        távharc.push(h.id);
       }
     }
-    lép({ lépés: 'kezdeményezés', ...(távharc.length ? { távharc } : {}) });
-
-    while (!vége()) {
-      // The queue head that can act (the sim drops harcképtelen heads the same way).
-      const tétel = világ.harc?.sor.find(t => !harcképtelen(harcos(világ, t.ki), data));
-      if (!tétel) break;
-      const ki = tétel.ki;
-      if (irányító(ki) === 'kulso') {
-        yield* kérdez({ fajta: 'támadás', ki, jelenet: jelenet(világ, data) }, v => {
-          if (typeof v !== 'object' || v === null || !('lépés' in v)) throw new SimHiba('támadás: egy lépés kell');
-          if (!('ki' in v) || v.ki !== ki) throw new SimHiba(`támadás: "${ki}" lépése kell`);
-          const it = akció(v);
-          // the counter-MP of an AI defender needs no question: run the inner generator to its end
-          for (let r = it.next(); !r.done; r = it.next()) throw new SimHiba('a védő ellen-MP-jét a lépésben add meg (ellenMp)');
-        });
-        continue;
-      }
-      // Orvtámadás (`tiltja_taktikákat`): no harci taktika while it holds.
-      if (taktikaTiltóHelyzet(harcos(világ, ki).karakter.session, data) && harcos(világ, ki).karakter.session.aktív_taktikák.length) {
-        lép({ lépés: 'beállít', ki, mező: 'session.aktív_taktikák', érték: [] });
-      }
-      const k = harcos(világ, ki).karakter;
-      const terv = tervek[ki];
-      tervek[ki] = undefined;
-      const cél = célválasztás(világ, ki, data);
-      if (tvNév && k.session.aktív_taktikák.some(t => t.név === tvNév)) { lép({ lépés: 'passz', ki }); continue; }
-      if (terv && !harcképtelen(harcos(világ, terv.cél), data)) {
-        try { yield* akció(terv); continue; } catch (e) { if (!(e instanceof SimHiba)) throw e; }
-      }
-      // Fárasztó (the only taktika then, changeable mid-round) is not allowed against a Láthatatlan target.
-      if (cél && k.session.aktív_taktikák.some(t => t.név === fárasztóNév) && fárasztásTiltott(harcos(világ, cél).karakter, data)) {
-        lép({ lépés: 'beállít', ki, mező: 'session.aktív_taktikák', érték: [] });
-      }
-      lép(cél ? { lépés: 'támadás', ki, cél } : { lépés: 'passz', ki });
-    }
-    lép({ lépés: 'kör_vége' });
-    if (o.haldoklásKör && (világ.kör - kezdő.kör) % o.haldoklásKör === 0) haldoklásPróbák();
+    this.lép({ lépés: 'kezdeményezés', ...(távharc.length ? { távharc } : {}) });
   }
-  haldoklásPróbák();
-  const maradt = oldalak();
-  return { világ, napló, győztes: maradt.length === 1 ? maradt[0] : null, kör: világ.kör - kezdő.kör };
+
+  private *külsőTámadás(ki: string): Kérdező<void> {
+    yield* this.kérdez({ fajta: 'támadás', ki, jelenet: jelenet(this.világ, this.data) }, v => {
+      if (typeof v !== 'object' || v === null || !('lépés' in v)) throw new SimHiba('támadás: egy lépés kell');
+      if (!('ki' in v) || v.ki !== ki) throw new SimHiba(`támadás: "${ki}" lépése kell`);
+      // The counter-MP of an AI defender needs no question; an external one's must be in the step.
+      if (!this.akció(v).next().done) throw new SimHiba('a védő ellen-MP-jét a lépésben add meg (ellenMp)');
+    });
+  }
+
+  private *aiTámadás(ki: string): Kérdező<void> {
+    const aktívTaktika = () => harcos(this.világ, ki).karakter.session.aktív_taktikák.length > 0;
+    // Orvtámadás (`tiltja_taktikákat`): no harci taktika while it holds.
+    if (aktívTaktika() && taktikaTiltóHelyzet(harcos(this.világ, ki).karakter.session, this.data)) this.taktikátBeállít(ki, []);
+    const terv = this.tervek[ki];
+    this.tervek[ki] = undefined;
+    const cél = célválasztás(this.világ, ki, this.data);
+    if (this.taktikaAktív(ki, 'teljes_védekezés')) { this.lép({ lépés: 'passz', ki }); return; }
+    if (terv && !harcképtelen(harcos(this.világ, terv.cél), this.data)) {
+      try { yield* this.akció(terv); return; } catch (e) { if (!(e instanceof SimHiba)) throw e; }
+    }
+    // Fárasztó (the only taktika then, changeable mid-round) is not allowed against a Láthatatlan target.
+    if (cél && this.taktikaAktív(ki, 'fárasztás') && fárasztásTiltott(harcos(this.világ, cél).karakter, this.data)) this.taktikátBeállít(ki, []);
+    this.lép(cél ? { lépés: 'támadás', ki, cél } : { lépés: 'passz', ki });
+  }
+
+  private *támadásiSor(): Kérdező<void> {
+    while (!this.vége) {
+      // The queue head that can act (the sim drops harcképtelen heads the same way).
+      const tétel = this.világ.harc?.sor.find(t => !harcképtelen(harcos(this.világ, t.ki), this.data));
+      if (!tétel) return;
+      yield* this.irányító(tétel.ki) === 'kulso' ? this.külsőTámadás(tétel.ki) : this.aiTámadás(tétel.ki);
+    }
+  }
+
+  *futtat(): Kérdező<AutoEredmény> {
+    const maxKör = this.o.maxKör ?? MAX_KÖR;
+    while (this.elteltKör < maxKör && !this.vége) {
+      yield* this.körEleje();
+      yield* this.támadásiSor();
+      this.lép({ lépés: 'kör_vége' });
+      if (this.o.haldoklásKör && this.elteltKör % this.o.haldoklásKör === 0) this.haldoklásPróbák();
+    }
+    this.haldoklásPróbák();
+    const maradt = this.talponOldalak;
+    return { világ: this.világ, napló: this.napló, győztes: maradt.length === 1 ? maradt[0] : null, kör: this.elteltKör };
+  }
+}
+
+export function autoHarc(kezdő: Világ, data: GameData, o: AutoOpció = {}): Kérdező<AutoEredmény> {
+  return new AutoHarc(kezdő, data, o).futtat();
 }
 
 /** Run a fight where every controller is the built-in AI (no questions). */
@@ -201,4 +255,10 @@ export function autoFuttat(kezdő: Világ, data: GameData, o: AutoOpció = {}): 
   const r = it.next();
   if (!r.done) throw new SimHiba(`külső irányító kérdez (${r.value.fajta} - ${r.value.ki}): az autoFuttat csak taktikai_ai-val megy`);
   return r.value;
+}
+
+/** The end of a fight for the CLI / MCP answer: winner, rounds, every harcos' state. */
+export function harcÖsszegzés({ világ, napló, győztes, kör }: AutoEredmény, data: GameData) {
+  const harcosok = jelenet(világ, data).harcosok.map(h => ({ id: h.id, oldal: h.oldal, halott: h.halott, harcképtelen: h.harcképtelen, ÉP: h.ÉP }));
+  return { győztes, kör, lépések: napló.length, harcosok };
 }
