@@ -27,6 +27,7 @@ from .validators import (
 )
 from .szituaciok import szituacio_hibak, szituacio_mapping
 from .fajok import keret_hibak
+from .listak import nyelv_hibak, tradicio_hibak, tavharc_szorzo_hibak
 from .hivatkozas import enyhites_hiba, id_hivatkozasi_hibak, manover_ref_hibak, kepz_ref_hiba, fortely_ids, modosito_tablak
 from .kiterjesztes_check import kiterjesztes_sync_hibak, kiterjesztes_leiras_hibak, md_tetel_leiras_van
 
@@ -94,6 +95,37 @@ class NamingGate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, 'x.yaml'), 'w', encoding='utf-8') as f: f.write('RosszKulcs: 1\njó_kulcs: 2\n')
             self.assertEqual(len(lint([d])), 1)
+
+
+class ListaGates(unittest.TestCase):
+    def setUp(self):
+        self.nyelvek = src('nyelvek.yaml')['nyelvek']
+        self.tradiciok = src('tradiciok.yaml')['tradíciók']
+        self.szorzok = src('tavharc_szorzok.yaml')
+
+    def test_valodi_ok(self):
+        self.assertEqual(nyelv_hibak(self.nyelvek) + tradicio_hibak(self.tradiciok) + tavharc_szorzo_hibak(self.szorzok), [])
+
+    def test_ismetlodo_azonosito_bukik(self):
+        self.assertEqual(len(nyelv_hibak(self.nyelvek + self.nyelvek[:1])), 1)
+        self.szorzok['szél'].append(dict(self.szorzok['szél'][0]))
+        self.assertEqual(len(tavharc_szorzo_hibak(self.szorzok)), 1)
+
+    def test_ismeretlen_tradicio_tipus_bukik(self):
+        self.tradiciok[0]['típus'] = 'pszi'
+        self.assertEqual(len(tradicio_hibak(self.tradiciok)), 1)
+
+    def test_ismeretlen_altipus_mezo_bukik(self):
+        self.tradiciok[-1]['altípusok'][0]['panteon'] = 'x'
+        bukik(self, tradicio_hibak, self.tradiciok)
+
+    def test_hianyzo_szorzo_csoport_bukik(self):
+        del self.szorzok['szél']
+        bukik(self, tavharc_szorzo_hibak, self.szorzok)
+
+    def test_sikertelen_kiteres_sor_kotelezo(self):
+        for sor in self.szorzok['célpont_mozgás']: sor.pop('sikertelen_kitérés', None)
+        self.assertEqual(len(tavharc_szorzo_hibak(self.szorzok)), 1)
 
 
 class AktivFulGates(unittest.TestCase):

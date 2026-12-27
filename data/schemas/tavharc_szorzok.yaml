@@ -1,0 +1,29 @@
+---
+# Schema: tavharc_szorzok.yaml
+# Mind az öt csoport kötelező, a soraik alakja azonos.
+
+célpont_mozgás:
+  - id: 0                      # kötelező, int (csoporton belül egyedi)
+    leírás: ""                 # kötelező, string
+    szorzó: 0                  # kötelező, int
+    sikertelen_kitérés: true   # opcionális: a sikertelen Lövéskitérés (md/073) ezt a sort állítja be
+
+lövész_mozgás:
+  - id: 0                      # kötelező, int (csoporton belül egyedi)
+    leírás: ""                 # kötelező, string
+    szorzó: 0                  # kötelező, int
+
+célpont_méret:
+  - id: 0                      # kötelező, int (csoporton belül egyedi)
+    leírás: ""                 # kötelező, string
+    szorzó: 0                  # kötelező, int
+
+észlelhetőség:
+  - id: 0                      # kötelező, int (csoporton belül egyedi)
+    leírás: ""                 # kötelező, string
+    szorzó: 0                  # kötelező, int
+
+szél:
+  - id: 0                      # kötelező, int (csoporton belül egyedi)
+    leírás: ""                 # kötelező, string
+    szorzó: 0                  # kötelező, int
