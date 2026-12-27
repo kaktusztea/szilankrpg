@@ -8,9 +8,8 @@ A forrás-YAML-ok a fortélyokra és képzettségekre `id`-vel hivatkoznak:
   - harcmodor-elem (fegyver-kategória, taktika-megkötés, helyzet-tiltás): a `konstansok.harcmodorok` eleme,
                  pl. "kardvívás"
 
-ÁTMENETI (F2-F3): a webapp és a code/balance még NÉV szerint dolgozik, ezért a generátor a táblák kiírásakor
-ezekkel a függvényekkel visszafordítja a hivatkozásokat névre. ponytail: a visszafordítás az F4-ben megszűnik
-(a táblák id-t visznek, a GUI old fel), addig ez az egyetlen hely, ami a két világot összeköti.
+A táblák is id-t visznek, a nevet a webapp oldja fel. A `*_nev` / `kovetelmeny_vissza` függvények csak a
+code/balance riportjainak adnak olvasható nevet.
 """
 
 import glob
@@ -84,16 +83,6 @@ def kepz_ref_hiba(ref):
     if alap == 'távolsági_harcmodor' and elem and elem not in m['hm_tav']:
         return f"ismeretlen távolsági harcmodor: '{elem}'"
     return None
-
-
-def prefixes_vissza(s):
-    """'képzettség:<ref>' / 'fortély:<id>' → névre (a többi érték változatlan)."""
-    if isinstance(s, str):
-        if s.startswith('képzettség:'):
-            return 'képzettség:' + kepz_nev(s[len('képzettség:'):])
-        if s.startswith('fortély:'):
-            return 'fortély:' + fort_nev(s[len('fortély:'):])
-    return s
 
 
 def kovetelmeny_vissza(k):

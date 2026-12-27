@@ -15,7 +15,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gen.common import SOURCES_DIR, hibak_kilep  # noqa: E402
-from gen.cache import sources_unchanged, invalidate_hash, write_hash, write_marker  # noqa: E402
+from gen.cache import sources_unchanged, invalidate_hash, write_hash  # noqa: E402
 from gen.konstansok import generate_konstansok  # noqa: E402
 from gen.kepzettsegek import generate_kepzettsegek  # noqa: E402
 from gen.fortelyok import generate_fortelyok, generate_kiterjesztesek, generate_primer_fortelyok  # noqa: E402
@@ -53,7 +53,6 @@ def main():
 
     if not force and sources_unchanged():
         print("Tables up-to-date, skipping generation.")
-        write_marker()   # the hash says fresh: refresh the Vite mtime marker too (a touched-but-unchanged input would keep it stale)
         sum_figyelmeztetes()   # puha gate: a skip ágon is látszódjon
         return
 
@@ -67,7 +66,6 @@ def main():
     hibak_kilep("Fortély / képzettség id-hivatkozási hibák", id_hivatkozasi_hibak())
     hibak_kilep("Kiterjesztés md ↔ data layer eltérések (a képzettség md a source of truth)", kiterjesztes_sync_hibak())
     hibak_kilep("Kiterjesztés leírás: md-formázás maradéka (a fortély yaml kiterjeszti leírását javítsd)", kiterjesztes_leiras_hibak())
-    write_marker()   # Vite plugin freshness detection
     write_hash()     # a következő futás skip-ellenőrzéséhez
     sum_figyelmeztetes()   # SUM-balansz puha gate (csak figyelmeztet)
     print("Done.")

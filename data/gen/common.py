@@ -1,6 +1,8 @@
 """Közös alapok a tábla-generátorokhoz: útvonalak, YAML/JSON I/O, magyar rendezés."""
 
-import yaml, json, os
+import json, os
+
+import yaml
 
 # Resolve data directory (a gen/ csomag szülője)
 DATA_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +28,11 @@ def write_json(filename, data):
     print(f"  ✓ {filename}")
 
 
-class _StrictLoader(yaml.SafeLoader):
+# libyaml: ugyanaz az eredmény, sokszoros sebesség; ha a PyYAML nélküle épült, a tiszta Python változat
+GyorsLoader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
+
+
+class _StrictLoader(GyorsLoader):
     """SafeLoader, ami duplikált mapping-kulcsnál hibát dob.
     A PyYAML alapból CSENDBEN felülírja a korábbi értéket (pl. egy második `megkötések: []`
     eltüntette a taktikák valódi megkötéseit) - ez build-gate, nem warning."""
@@ -40,7 +46,7 @@ def _no_dup_mapping(loader, node, deep=False):
             raise yaml.constructor.ConstructorError(
                 None, None, f"duplikált kulcs: {key!r}", key_node.start_mark)
         seen.add(key)
-    return yaml.SafeLoader.construct_mapping(loader, node, deep)
+    return GyorsLoader.construct_mapping(loader, node, deep)
 
 
 _StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _no_dup_mapping)

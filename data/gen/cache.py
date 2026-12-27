@@ -7,7 +7,6 @@ from .common import DATA_DIR, SOURCES_DIR, SCHEMAS_DIR, TABLES_DIR, GEN_DIR
 FEGYVERGENERATOR_DIR = os.path.join(os.path.dirname(DATA_DIR), 'code', 'fegyvergenerator')
 
 HASH_FILE = os.path.join(TABLES_DIR, '.sources_hash')
-MARKER_FILE = os.path.join(TABLES_DIR, '.generated_marker')
 
 
 def _rel(path):
@@ -69,9 +68,3 @@ def write_hash():
     """Hash kiírása sikeres generálás után (a következő futás skip-ellenőrzéséhez)."""
     with open(HASH_FILE, 'w') as f:
         f.write(compute_sources_hash())
-
-
-def write_marker():
-    """Marker fájl a Vite plugin freshness ellenőrzéséhez."""
-    with open(MARKER_FILE, 'w') as f:
-        f.write('')
