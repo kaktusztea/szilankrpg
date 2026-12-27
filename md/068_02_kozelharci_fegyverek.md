@@ -20,7 +20,6 @@ Béltépő
   Extrák:
     Belharcos fegyver
     Páncéltalant jobban sebez
-    Pocsék védekező (páncélos ellen)
     Beakad (20%)
     Övön hordható
   Súly: átlagos;  Min Erő: -
@@ -116,7 +115,6 @@ Hárító: Alkarvédő
   Extrák:
     Belharcos fegyver
     Fegyvertörés-immunis
-    Hárítás csak rövid fegyver ellen
     Övön hordható
   Használat:
     Hárítófegyver használat fortély
@@ -140,7 +138,6 @@ Hárító: Tonfa
   Extrák:
     Belharcos fegyver
     Manőver Lefegyverzés ellene nehezebb
-    Hárítás csak rövid fegyver ellen
     Övön hordható
   Használat:
     Hárítófegyver használat fortély

@@ -74,7 +74,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver", "fegyvertores_immunis", "harito_csak_rovid_fegyver_ellen"],
+    "extrák": ["belharcos_fegyver", "fegyvertores_immunis"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -104,7 +104,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["belharcos_fegyver", "manover_lefegyverzes_ellene_nehezebb", "harito_csak_rovid_fegyver_ellen"],
+    "extrák": ["belharcos_fegyver", "manover_lefegyverzes_ellene_nehezebb"],
     "módok": [
       {
         "aktor": "kivétel",
@@ -134,7 +134,7 @@
     "akadály": 0,
     "övön_hordható": true,
     "ár": null,
-    "extrák": ["harito_csak_rovid_fegyver_ellen"],
+    "extrák": [],
     "módok": [
       {
         "aktor": "kivétel",

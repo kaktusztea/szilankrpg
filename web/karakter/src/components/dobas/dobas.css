@@ -237,20 +237,6 @@
   white-space: nowrap;
 }
 
-/* --- VÉ-csökkentés popup: ellenfél-infó nélküli VÉ-extra figyelmeztetés --- */
-.ve-csokkentes-warning {
-  padding: 8px 10px;
-  margin: 6px 0;
-  border: 1px solid var(--warning);
-  border-radius: 6px;
-  background: rgba(255, 179, 0, 0.1);
-  color: var(--warning);
-  font-size: 13px;
-  text-align: center;
-}
-
-
-
 .sebzes-atutes-result {
   font-size: 13px;
   color: var(--warning, #ffa726);

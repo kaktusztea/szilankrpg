@@ -82,18 +82,6 @@ extrak:
     hatás:
       - {cél: SP, mód: flat, érték: 3}
 
-  - id: pocsek_vedekezo_pancelos_ellen
-    név: "Pocsék védekező (páncélos ellen)"
-    csoport: harci_helyzet
-    állapot: passzív
-    előjel: negatív
-    táp: -4
-    leírás: "Páncélos ellenfél ellen a hárítási hátrány kiütközik - VÉ:0. Páncéltalan ellen a kontakt-fenyegetés miatt a bázis VÉ marad."
-    feltétel:
-      - {típus: cél_páncél, érték: páncélos}
-    hatás:
-      - {cél: VÉ, alcél: "felszerelés:fegyver", mód: override, érték: 0}
-
   - id: belharcos_fegyver
     név: "Belharcos fegyver"
     csoport: harci_helyzet
@@ -378,20 +366,6 @@ extrak:
       - {típus: ellenfél_fegyver_sebzésjelleg, érték: Z}   # Z = zúzó (kanonikus egybetűs sebzésjelleg)
     hatás:
       - {cél: vé_veszteség, mód: szorzó, érték: 2}
-
-  - id: harito_csak_rovid_fegyver_ellen
-    név: "Hárítás csak rövid fegyver ellen"
-    csoport: tulajdonság
-    állapot: passzív
-    előjel: negatív
-    táp: -4
-    leírás: >
-      Hárítófegyver, ami csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít.
-      Hosszabb fegyver ellen a VÉ-bónusza nem számít (KM).
-    feltétel:
-      - {típus: narratív, név: "Ellenfél fegyvere 3-nál hosszabb"}
-    hatás:
-      - {cél: VÉ, mód: szöveges}
 
   - id: lefegyverzesre_alkalmas
     név: "Lefegyverzésre alkalmas"

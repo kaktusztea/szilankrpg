@@ -17,7 +17,7 @@
 
 A backlog a wikiben él (2026-12-06 óta), itt csak a mutatók vannak:
 
-- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: másik fegyvert ismerő fegyver-extrák, pajzs rongálódás állítása, "Beakad" extra, Harci taktikák és kizáró listák egyszerűsítése, Vajákos- és Alkimista készítmény generátor.
+- [NEXT](https://github.com/kaktusztea/szilankrpg/wiki/NEXT) - rögtön csinálható: másik fegyvert ismerő fegyver-extrák, "Beakad" extra, Harci taktikák és kizáró listák egyszerűsítése, Vajákos- és Alkimista készítmény generátor.
 - [LATER](https://github.com/kaktusztea/szilankrpg/wiki/LATER) - ráér: Harc alakzatban (§28), Méreggenerátor (§39), csapatharc-validálás és fegyver használati követelmények a simben, Ellenfél statblokk nézet, hiányzó szabálykönyv-részek.
 - [feature.teszt](https://github.com/kaktusztea/szilankrpg/wiki/feature.teszt) - tesztek, hangolások.
 - [ADR.fegyver.extrak.balanszolas](https://github.com/kaktusztea/szilankrpg/wiki/ADR.fegyver.extrak.balanszolas) - fegyver-extrák Táp SUM-balansza: lezárva (2026-12-27), a döntések indoklása.

@@ -408,8 +408,8 @@ Sebzésjelleg × ellenfél páncél SP-delta (dobásonként, NEM statikus fegyve
   Ezen felül a `cél_páncél` extrák SP-hatású ága ad delta-t (pl. `panceltalant_jobban_sebez`
   +3 SP vérttelen célon), forrás: `data/tables/fegyver_extrak.json`.
   Az "Ellenfél páncél" választó a Sebzés popupban KÖTELEZŐ (l. gui_spec). A cél_páncél
-  VÉ/SFÉ-hatású ága (Meneth, Béltépő) az egységes "Extrák" gombon át jelenik meg
-  (aktív/inaktív/KM státusz + hatás-összefoglaló, numerikus VÉ/SFÉ-alkalmazás nélkül - l. DEVSTATE §42).
+  SFÉ-hatású ága (pl. Meneth) az egységes "Extrák" gombon át jelenik meg
+  (aktív/inaktív/KM státusz + hatás-összefoglaló, numerikus SFÉ-alkalmazás nélkül - l. DEVSTATE §42).
 
 Szabálykönyvi sebzés-mechanikák (md/064_02_07_sebzes.md):
   // Ezek a szabálykönyvben rögzített sebzés-kiegészítések. A statikus SP (fenti képlet) ezektől független.
@@ -4387,7 +4387,7 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
 - **Precedencia** (42.3): override (bázis-csere) → additív → szorzó → max_limit → előny_hátrány → letilt; kerekítés FLOOR.
   Az override 2026-10-16-ig „mindent felülír" volt; a futó adat (Fárasztás `override 3` + `flat +1` = 4, Belharc
   `fegyver_override`: a fegyver alap TÉ/VÉ 0, a harcmodor/MF/fortély megmarad) bázis-cserét használt, ezért a szabály
-  ehhez igazodott. Az override-extrák (`beszorithato`, `pikas_kozrefogasa`, `pocsek_vedekezo`) szintén bázis-csere:
+  ehhez igazodott. Az override-extrák (`beszorithato`, `pikas_kozrefogasa`) szintén bázis-csere:
   a fegyver alapértéke nullázódik, a harcos képzettsége marad. Végső nullázásra: `letilt` vagy `max_limit 0`.
 - **Cél-vokabulár: explicit alcél (2026-10-16)**: a `fegyver_TÉ`/`fegyver_VÉ` effekt-cél megszűnt → `TÉ`/`VÉ` +
   `alcél: felszerelés:fegyver`. A pajzs-komponens `fegyverfogás:fegyver_pajzs` → `felszerelés:pajzs`. Az alcél a

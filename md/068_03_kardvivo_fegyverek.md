@@ -40,7 +40,6 @@ Hárító: Köpeny
   Forgatás: egykezes
   Felszerelés pont: 0
   Extrák:
-    Hárítás csak rövid fegyver ellen
     Övön hordható
   Használat:
     Hárítófegyver használat fortély

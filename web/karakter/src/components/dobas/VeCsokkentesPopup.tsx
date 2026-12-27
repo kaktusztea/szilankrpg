@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { PopupOverlay } from '../PopupOverlay';
 import { calcVéCsökkentés, type Fegyverviszony, type VéCsökkentésEredmény, type TaktikaVéCsökkentésEredmény } from '../../engine/harc/ve-csokkentes-calc';
-import type { FegyverExtraDef } from '../../engine/data-types';
-import type { ExtraKontextus } from '../../engine/extrak-info-calc';
-import { hiányzóInfósExtrák } from '../../engine/extrak-effekt';
 import './dobas.css';
 
 interface Props {
@@ -11,12 +8,6 @@ interface Props {
   k20: number;
   /** `konstansok.yaml` → `vé_csökkentés_alap`. */
   alapTáblázat: Record<Fegyverviszony, number>;
-  /** Az aktív fegyver extrái - a VÉ-t érintő, ellenfél-infó nélküli extrák warning-jához. */
-  fegyverExtrák?: { id: string }[];
-  /** Az összes fegyver-extra definíció (id → def). */
-  extraDefs?: Record<string, FegyverExtraDef>;
-  /** Harci kontextus (a VÉ-warning feltétel-kiértékeléséhez). */
-  extraKontextus?: ExtraKontextus;
   /** Taktika-eredetű szorzó a Fegyverviszony-alapú VÉ csökkentésre (pl. Roham/Öngyilkos roham: 2). */
   véCsökkentésSzorzó?: number;
   /** A szorzót adó taktika(k) neve (pl. "Roham") - a bontásban a szorzó mellett jelenik meg. */
@@ -55,7 +46,7 @@ const FEGYVERVISZONY_LABEL: Record<Fegyverviszony, string> = {
  * `.végső`-t használja, l. HarcScreen.tsx `changeVé`).
  */
 export function VeCsokkentesPopup({
-  k20, alapTáblázat, fegyverExtrák, extraDefs, extraKontextus, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés = [], taktikaVéCsökkentés, taktikaCím, kijelölt, onClose,
+  k20, alapTáblázat, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés = [], taktikaVéCsökkentés, taktikaCím, kijelölt, onClose,
 }: Props) {
   const [eredmény, setEredmény] = useState<VéCsökkentésEredmény | null>(null);
 
@@ -63,12 +54,6 @@ export function VeCsokkentesPopup({
     const flat = helyzetVéCsökkentés.reduce((s, h) => s + h.érték, 0);
     setEredmény(calcVéCsökkentés(fv, k20, alapTáblázat, véCsökkentésSzorzó ?? 1, flat));
   }
-
-  // VÉ-t érintő, ellenfél-infó nélküli extrák (pl. Béltépő „Pocsék védekező" páncélos ellen): nem
-  // számoljuk (hiányos korreláció - a VÉ-csökkentésnél nincs ellenfél-páncél infó), csak WARNING.
-  const véWarningok = extraKontextus
-    ? hiányzóInfósExtrák(fegyverExtrák, extraDefs, extraKontextus, 'VÉ')
-    : [];
 
   if (taktikaVéCsökkentés) {
     const t = taktikaVéCsökkentés;
@@ -90,12 +75,6 @@ export function VeCsokkentesPopup({
     <PopupOverlay onClose={() => onClose(eredmény)}>
       <div className="tamado-dobas-popup ve-csokkentes-popup">
         <div className="ke-dobas-header">VÉ csökkentés</div>
-
-        {véWarningok.length > 0 && (
-          <div className="ve-csokkentes-warning">
-            ⚠ Ellenfél-páncéltól függő VÉ-extra: {véWarningok.join(', ')} - ellenőrizd az „Extrák" ablakban.
-          </div>
-        )}
 
         {!eredmény ? (
           <>

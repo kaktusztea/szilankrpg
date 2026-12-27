@@ -505,18 +505,6 @@ Hatás:   Fegyvertörés manőver Ellenpróba: -2
 
 Kisebb / alkalmatlanabb törésre.
 
-### Hárítás csak rövid fegyver ellen
-
-```
-id: harito_csak_rovid_fegyver_ellen
-Táp:     -4
-Állapot: passzív
-Feltétel: ellenfél fegyvere 3-nál hosszabb fegyverhossz-kategóriájú
-Hatás:    a hárítófegyver VÉ-bónusza nem számít
-```
-
-Hárítófegyver, ami csak legfeljebb 3 fegyverhossz-kategóriájú fegyver ellen hárít.
-
 ### Lefegyverzésre alkalmatlan
 
 ```
@@ -621,18 +609,6 @@ Hatás:    TÉ:0, VÉ:0 az egyik (választott) támadó ellen
 ```
 
 Ha pikával harcolsz és közrefognak, a fegyver az egyik támadó ellen `TÉ/VÉ:0` harcértékű.
-
-### Pocsék védekező (páncélos ellen)
-
-```
-id: pocsek_vedekezo_pancelos_ellen
-Táp:     -4
-Állapot: passzív
-Feltétel: cél páncélos
-Hatás:    VÉ:0
-```
-
-Páncélos ellenfél ellen a hárítási hátrány kiütközik.
 
 ### SFÉ dupla ellene
 

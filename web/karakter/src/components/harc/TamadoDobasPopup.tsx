@@ -147,9 +147,6 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
         véCsökkentésSzorzó={véCsökkentésSzorzó}
         véCsökkentésSzorzóForrás={véCsökkentésSzorzóForrás}
         helyzetVéCsökkentés={helyzetVéCsökkentés}
-        fegyverExtrák={fegyverExtrák}
-        extraDefs={extraDefs}
-        extraKontextus={aktívExtraKontextus}
         onClose={(eredmény) => {
           if (eredmény) {
             onClose(téResult ? { té: téResult.eredmény, vé_csökkentés: eredmény.végső } : null);

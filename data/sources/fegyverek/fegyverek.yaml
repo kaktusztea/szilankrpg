@@ -13,7 +13,7 @@
 
 
 # ── Közelharci ──
-- {név: "Béltépő", state: raw, kategória: közelharci, megjegyzés: "", extrak: [belharcos_fegyver, panceltalant_jobban_sebez, pocsek_vedekezo_pancelos_ellen, beakadas_kockazat_kicsi], fegyver: {hossz: 1, aktorok: [vágóél-íves-rövid], fejdarab: 1, pengés: 1, erőbónusz_limit: 0}}
+- {név: "Béltépő", state: raw, kategória: közelharci, megjegyzés: "", extrak: [belharcos_fegyver, panceltalant_jobban_sebez, beakadas_kockazat_kicsi], fegyver: {hossz: 1, aktorok: [vágóél-íves-rövid], fejdarab: 1, pengés: 1, erőbónusz_limit: 0}}
 - {név: "Bot, rövid", state: raw, kategória: közelharci, megjegyzés: "", extrak: [belharcos_fegyver], fegyver: {hossz: 2, aktorok: [botvég], alapanyag: fa, súly: könnyű, erőbónusz_limit: 2, szálfegyver_nyélanyag: fanyelű}}
 - {név: "Dzsambia", state: raw, kategória: közelharci, megjegyzés: "", extrak: [belharcos_fegyver, fegyvertoresre_kevesbe_alkalmas, panceltalant_jobban_sebez, manover_lefegyverezes_ellene_konnyebb], fegyver: {hossz: 1, aktorok: [vágóél-íves-rövid, pengehegy-apró], fejdarab: 1, pengés: 1, súly: könnyű, erőbónusz_limit: 2}}
 - {név: "Karambit", state: raw, kategória: közelharci, megjegyzés: "Gyűrűs markolatú, görbe tépőpenge. Vágásra jó, szúrásra nem.", extrak: [belharcos_fegyver, manover_lefegyverzes_ellene_nehezebb, panceltalant_jobban_sebez, fegyvertoresre_kevesbe_alkalmas, sfe_duplazodik], fegyver: {hossz: 0, aktorok: [vágóél-íves-rövid], fejdarab: 1, pengés: 1, súly: könnyű, erőbónusz_limit: 1}}

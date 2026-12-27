@@ -7,7 +7,7 @@
  * Ez a §42 3. fázisának izolált, tesztelhető magja. JELENLEG csak ott hívjuk, ahol a teljes
  * korreláció (saját + ellenfél érintett statisztikái) ismert - pl. a Sebzés popup SP-oldalán, ahol
  * az „Ellenfél páncél" választó megadja a hiányzó cél-páncél infót. Ahol az infó hiányos, NEM
- * alkalmazzuk (warning + „Extrák" jelzés helyettesíti).
+ * alkalmazzuk (az „Extrák" jelzés helyettesíti).
  */
 
 import type { ExtraFeltétel, ExtraHatás, FegyverExtraDef } from './data-types';
@@ -90,29 +90,4 @@ function célIllik(h: ExtraHatás, cél: string, alcél?: string): boolean {
 function feltételekBiztosanTeljesülnek(feltételek: ExtraFeltétel[] | undefined, ctx: ExtraKontextus): boolean {
   if (!feltételek?.length) return true;
   return feltételek.every(f => extraFeltételTeljesül(f, ctx) === true);
-}
-
-/**
- * Az adott CÉLRA ható azon extrák nevei, amelyek státusza a jelen kontextusban BIZONYTALAN (KM):
- * a hatás érinti a célt (pl. VÉ), de valamelyik feltétele nem eldönthető (pl. hiányzik az ellenfél
- * páncél-infó). Ezekre a hívó WARNING-ot ad - NEM alkalmazza a hatást (hiányos korreláció).
- */
-export function hiányzóInfósExtrák(
-  fegyverExtrák: { id: string }[] | undefined,
-  extraDefs: Record<string, FegyverExtraDef> | undefined,
-  ctx: ExtraKontextus,
-  cél: string,
-  alcél?: string,
-): string[] {
-  if (!fegyverExtrák?.length || !extraDefs) return [];
-  const nevek: string[] = [];
-  for (const { id } of fegyverExtrák) {
-    const def = extraDefs[id];
-    if (!def?.hatás?.some(h => célIllik(h, cél, alcél))) continue;
-    if (!def.feltétel?.length) continue;
-    const részek = def.feltétel.map(f => extraFeltételTeljesül(f, ctx));
-    // Bizonytalan (KM), ha nincs hamis tag, de van legalább egy undefined.
-    if (!részek.some(r => r === false) && részek.some(r => r === undefined)) nevek.push(def.név);
-  }
-  return nevek;
 }

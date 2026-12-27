@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { alkalmazEffektek, aktívHatásokCélra, hiányzóInfósExtrák } from './extrak-effekt';
+import { alkalmazEffektek, aktívHatásokCélra } from './extrak-effekt';
 import type { ExtraKontextus } from './extrak-info-calc';
 import type { FegyverExtraDef, ExtraHatás } from './data-types';
 
@@ -63,15 +63,15 @@ const defs: Record<string, FegyverExtraDef> = {
     feltétel: [{ típus: 'taktika', id: 'lovas_roham' }],
     hatás: [{ cél: 'SP', mód: 'flat', érték: 10 }],
   },
-  pocsek_vedekezo: {
-    id: 'pocsek_vedekezo', név: 'Pocsék védekező',
+  sfe_duplazodik: {
+    id: 'sfe_duplazodik', név: 'SFÉ dupla ellene',
     feltétel: [{ típus: 'cél_páncél', érték: 'páncélos' }],
-    hatás: [{ cél: 'VÉ', mód: 'override', érték: 0 }],
+    hatás: [{ cél: 'SFÉ', mód: 'szorzó', érték: 2 }],
   },
 };
 
 describe('aktívHatásokCélra - csak teljesült feltételű hatások', () => {
-  const extrák = [{ id: 'panceltalant' }, { id: 'kopjas_roham' }, { id: 'pocsek_vedekezo' }];
+  const extrák = [{ id: 'panceltalant' }, { id: 'kopjas_roham' }, { id: 'sfe_duplazodik' }];
 
   it('hiányos infó (nincs cél_páncél) → a cél_páncél-feltételes SP-hatás NEM alkalmazódik', () => {
     // Csak a taktika-feltételes kopjas_roham teljesül (lovas_roham aktív), a panceltalant KM.
@@ -84,10 +84,10 @@ describe('aktívHatásokCélra - csak teljesült feltételű hatások', () => {
     expect(h).toEqual([{ cél: 'SP', mód: 'flat', érték: 3 }]);
   });
 
-  it('cél-szűrés: VÉ célra a pocsek_vedekezo csak páncélos infónál', () => {
-    expect(aktívHatásokCélra(extrák, defs, ctx(), 'VÉ')).toEqual([]); // nincs cél_páncél → KM, kihagyva
-    expect(aktívHatásokCélra(extrák, defs, ctx({ célPáncélKategória: 'páncélos' }), 'VÉ'))
-      .toEqual([{ cél: 'VÉ', mód: 'override', érték: 0 }]);
+  it('cél-szűrés: SFÉ célra az sfe_duplazodik csak páncélos infónál', () => {
+    expect(aktívHatásokCélra(extrák, defs, ctx(), 'SFÉ')).toEqual([]); // nincs cél_páncél → KM, kihagyva
+    expect(aktívHatásokCélra(extrák, defs, ctx({ célPáncélKategória: 'páncélos' }), 'SFÉ'))
+      .toEqual([{ cél: 'SFÉ', mód: 'szorzó', érték: 2 }]);
   });
 });
 
@@ -99,23 +99,6 @@ describe('Lóhátról hatékony (valós adat) - Lovas harc helyzetben SP +2, TÉ
     expect(aktívHatásokCélra(ex, d, lovas, 'SP')).toEqual([{ cél: 'SP', mód: 'flat', érték: 2 }]);
     expect(aktívHatásokCélra(ex, d, ctx(), 'SP')).toEqual([]);
     expect(aktívHatásokCélra(ex, d, lovas, 'TÉ')).toEqual([]);
-  });
-});
-
-describe('hiányzóInfósExtrák - VÉ warning (hiányos korreláció)', () => {
-  const extrák = [{ id: 'pocsek_vedekezo' }, { id: 'kopjas_roham' }];
-
-  it('nincs ellenfél-páncél infó → a VÉ-extra warning-ba kerül (nevesítve)', () => {
-    expect(hiányzóInfósExtrák(extrák, defs, ctx(), 'VÉ')).toEqual(['Pocsék védekező']);
-  });
-
-  it('ismert cél-páncél → nincs warning (eldönthető, nem KM)', () => {
-    expect(hiányzóInfósExtrák(extrák, defs, ctx({ célPáncélKategória: 'páncélos' }), 'VÉ')).toEqual([]);
-    expect(hiányzóInfósExtrák(extrák, defs, ctx({ célPáncélKategória: 'vérttelen' }), 'VÉ')).toEqual([]);
-  });
-
-  it('nem-VÉ célú extra nem ad VÉ-warningot', () => {
-    expect(hiányzóInfósExtrák([{ id: 'kopjas_roham' }], defs, ctx(), 'VÉ')).toEqual([]);
   });
 });
 
@@ -132,7 +115,6 @@ describe('alcél - a pajzs ×0 csak a pajzs VÉ-komponensre hat', () => {
 
   it('sima VÉ lekérés nem kapja meg az alcélos szorzót (teljes VÉ érintetlen)', () => {
     expect(aktívHatásokCélra(extrák, pajzsDefs, ctx(), 'VÉ')).toEqual([]);
-    expect(hiányzóInfósExtrák(extrák, pajzsDefs, ctx(), 'VÉ')).toEqual([]);
   });
 
   it('pajzs-alcél lekérés megkapja, és nullázza a pajzs VÉ-t', () => {

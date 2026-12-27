@@ -127,7 +127,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `lookup.ts` | GameData entitás-keresők (tömbönként egyszer épített, `WeakMap`-ben tárolt index): `lookupFegyver`, `lookupTávfegyver`, `taktikaDef`, `helyzetDef` (név, kis/nagybetű-független), `helyzetDefId`, `státuszDef`, `fortélyDef`, `képzettségDef`, `eseményDef` (id, pontos; egy tömbön több index is lehet); ismeretlen → `undefined`; adatteszt: kulcs-egyediség a táblákban |
 | `utils.ts` | evaluateFeltétel, describeKepChange, `interpolateFokDef` (taktika fok-extrapoláció), `ideaDelta` (§16 Idea-delta), `buildPajzsFegyverNév` |
 | `extrak-info-calc.ts` | Fegyver-extrák (fegyver_extrak.json) futásidejű állapot-kiértékelése (engine_spec §42.8) (aktív/inaktív/KM) az "Extrák" gombhoz (§42 info-szelet, pure fn). Aktív-jelzés: harci_helyzet/taktika/fortély/státusz/aktor/forgatás/cél_páncél/cella feltételek + aktív manőverhez kapcsolt hatás-al-feltétel ("manőver:<id>") |
-| `extrak-effekt.ts` | Egységes effekt-precedencia (§42.3: override (bázis-csere)→additív→szorzó→max_limit, FLOOR) pure motor + aktívHatásokCélra (csak teljesült feltételű hatások) + hiányzóInfósExtrák (KM-warning, hiányos korreláció). Bekötve: Sebzés popup SP-delta, VÉ-csökkentés warning |
+| `extrak-effekt.ts` | Egységes effekt-precedencia (§42.3: override (bázis-csere)→additív→szorzó→max_limit, FLOOR) pure motor + aktívHatásokCélra (csak teljesült feltételű hatások). Bekötve: Sebzés popup SP-delta, távharc CÉ (`cella` feltétel), sim SFÉ (`találatSFÉ`) |
 
 ### Headless sim (`sim/`) - spec: `sim_spec.md`
 
@@ -337,7 +337,7 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
   SebzesPopup.tsx          Sebzésdobás popup (SP bontás, mód-választó, kötelező "Ellenfél páncél" választó → sebzésjelleg×páncél mátrix + cél_páncél SP-delta, másodlagos passzív info-label, újradobás)
   TaktikaHelyzetChipek.tsx Taktika / Harci helyzet gyors-chipek (Támadó + Célzó dobás popup)
   TiltvaInfoPopup.tsx      Tiltás-indok infó popup (Teljes védekezés taktika; Harcképtelen: TÉ / aktív Manőver / CÉ dobás helyett, a tiltó forrásokkal; „Felülbírál" gomb)
-  VeCsokkentesPopup.tsx    VÉ csökkentés popup (fegyverviszony választó + taktika/extra hatások, k20P; a Roham/Öngyilkos roham ×2 szorzó forrás-taktikája kiírva a gombon és a bontásban)
+  VeCsokkentesPopup.tsx    VÉ csökkentés popup (fegyverviszony választó + taktika / harci helyzet hatások, k20P; a Roham/Öngyilkos roham ×2 szorzó forrás-taktikája kiírva a gombon és a bontásban)
 
 picker/                    Taktika- / helyzet-választók (Aktív fül + dobás-popupok; fület nem importálhat)
   picker.css               A pickerek stílusai
