@@ -372,6 +372,7 @@ export function HarcScreen({ data, karakter, session, setSession, setKarakter, p
           téHatások={dobásInfo().téHatások}
           ellenpróbaHatások={collectManőverEllenpróbaHatások(session, karakter, data, hc.feltételTeljesül)}
           fegyverExtrák={extrakManőver}
+          sebzőExtrák={aktívFegyverDef?.extrák}
           extraDefs={data.fegyverExtrák}
           extraKontextus={hc.extraKontextus}
           onTéDobás={(té, vé_csökkentés) => setSession(prev => ({ ...prev, té_dobások: pushTéDobás(prev.té_dobások ?? [], { té, vé_csökkentés }) }))}

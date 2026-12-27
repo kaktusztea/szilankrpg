@@ -105,13 +105,13 @@ describe('Lóhátról hatékony (valós adat) - Lovas harc helyzetben SP +2, TÉ
 describe('alcél - a pajzs ×0 csak a pajzs VÉ-komponensre hat', () => {
   const PAJZS = 'felszerelés:pajzs';
   const pajzsDefs: Record<string, FegyverExtraDef> = {
-    pajzs_megkerules: {
-      id: 'pajzs_megkerules', név: 'Pajzs megkerülése',
+    pajzs_nulla: {
+      id: 'pajzs_nulla', név: 'Pajzs nulla',
       feltétel: [],
       hatás: [{ cél: 'VÉ', alcél: PAJZS, mód: 'szorzó', érték: 0 }],
     },
   };
-  const extrák = [{ id: 'pajzs_megkerules' }];
+  const extrák = [{ id: 'pajzs_nulla' }];
 
   it('sima VÉ lekérés nem kapja meg az alcélos szorzót (teljes VÉ érintetlen)', () => {
     expect(aktívHatásokCélra(extrák, pajzsDefs, ctx(), 'VÉ')).toEqual([]);

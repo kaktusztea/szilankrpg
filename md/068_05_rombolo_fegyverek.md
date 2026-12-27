@@ -101,7 +101,7 @@ Buzogány, láncos
   Felszerelés pont: 1
   Extrák:
     Önsebzés-kockázat: közepes
-    Láncos: pajzs VÉ felezés
+    Láncos: pajzs részleges megkerülése
   Súly: nehéz;  Min Erő: 2
   Megjegyzés: -
 ```

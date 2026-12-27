@@ -201,10 +201,9 @@ fejdarab  TÉ  Sebesség
 pengés     TÉ:+1, VÉ:+1, SP:+1
            kard jellegű, "van éle"
 láncos     SP:+1, Sebesség:+1
-           extra: a pajzs VÉ-je feleződik
+           extra: Láncos: pajzs részleges megkerülése
 hajlékony  VÉ:-2, Sebesség:+1
-           extra: megkerüli a pajzsot,
-           fegyvertörés-immunis
+           extra: Pajzs megkerülése
 ```
 
 ### ⚜️ Súly
@@ -548,7 +547,7 @@ súly nehéz vagy súlyos, és    Pajzsrongáló
   elsődleges íves vagy nagy
   vágóél (súlyosnál bármi)
 
-láncos                        Láncos: pajzs VÉ felezés
+láncos                        Láncos: pajzs részleges megkerülése
 hajlékony                     Pajzs megkerülése
 fanyelű nyél                  Manőver Fegyvertörés ellene
                                 könnyebb (fanyél)

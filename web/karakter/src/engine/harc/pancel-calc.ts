@@ -64,16 +64,19 @@ export function pajzsBénítás(data: GameData, extraId: string | undefined): { 
   return vé?.érték != null && helyzet ? { levonás: Math.abs(vé.érték), helyzet } : null;
 }
 
+/** Belharcban a pajzs legfeljebb "kis" pajzsként számít (testközelben a nagy pajzs használhatatlan). */
+export function számítóPajzsméret(méret: string, belharcban: boolean, data: GameData): string {
+  const méretek = ['kis', 'közepes', 'nagy'];
+  const max = data.konstansok.belharc_pajzs_max_méret;
+  return belharcban && méretek.indexOf(méret) > méretek.indexOf(max) ? max : méret;
+}
+
 /**
  * A fegyver mellett tartott pajzs VÉ-je és TÉ levonása (engine_spec §13): a pajzs saját VÉ-je + a Pajzshasználat fok bónusza
  * - rongálás - beakadt fegyver, majd a hiányzó használati követelmények (fokonként TÉ -3, fok nélkül VÉ fele ↓).
  */
 export function pajzsVédelem(k: Karakter, session: Session, data: GameData): { VÉ: number; TÉ: number } {
-  // Belharcban a pajzs legfeljebb "kis" pajzsként számít (testközelben a nagy pajzs használhatatlan).
-  const méretek = ['kis', 'közepes', 'nagy'];
-  const max = data.konstansok.belharc_pajzs_max_méret;
-  const túlNagy = session.aktív_helyzetek.includes('Belharci helyzet') && méretek.indexOf(k.pajzs.méret) > méretek.indexOf(max);
-  const méret = túlNagy ? max : k.pajzs.méret;
+  const méret = számítóPajzsméret(k.pajzs.méret, session.aktív_helyzetek.includes('Belharci helyzet'), data);
   const def = lookupFegyver(data.fegyverek, buildPajzsFegyverNév({ ...k, pajzs: { ...k.pajzs, méret } }) ?? '');
   if (!def) return { VÉ: 0, TÉ: 0 };
   const fok = fortélyFok(k.fortélyok, 'pajzshasználat');

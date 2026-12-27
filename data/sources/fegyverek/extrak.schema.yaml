@@ -36,7 +36,8 @@ feltetel_tipus_enum:
 cel_prefix_enum: [fortély, képzettség, tiltás, ellenfél_harci_helyzet]   # tiltás:<id> = harci_helyzetek.yaml tiltások[] (feloldás: mód letilt); ellenfél_harci_helyzet:<id> = a célpontra kerülő helyzet (Pajzsbénító)
 
 # hatás.feltétel (al-feltétel) prefixek ("prefix:érték")
-alfeltetel_prefix_enum: [manőver, ellenfél_harci_helyzet]   # ellenfél_harci_helyzet:<helyzet id> = az ELLENFÉL helyzete (KM)
+alfeltetel_prefix_enum: [manőver, ellenfél_harci_helyzet, cél_pajzs]   # ellenfél_harci_helyzet:<helyzet id> = az ELLENFÉL helyzete (KM); cél_pajzs:<méret> = a cél ekkora pajzsot használ
+cel_pajzs_enum: [kis, közepes, nagy]
 
 # hatás.alcél (a cél al-scope-ja) prefixek ("prefix:érték") - webapp-bound prefix
 alcel_prefix_enum: [felszerelés]

@@ -1,8 +1,11 @@
 import type { Karakter, Session } from '../types';
 import type { FegyverExtraDef, Páncélosztály, SebzésjellegPáncélMátrix } from '../data-types';
-import type { ExtraKontextus } from '../extrak-info-calc';
+import type { GameData } from '../data-loader';
+import type { CélPajzs, ExtraKontextus } from '../extrak-info-calc';
 import type { FegyverResultMód } from './types';
 import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
+import { helyzetLetilt } from '../effekt';
+import { számítóPajzsméret } from './pancel-calc';
 import { aktuálisSFÉ } from './talalat';
 import { célPáncélKategória, sebzésElőnyK20ból, sebzésPáncélDelta } from './combat-roll-info';
 
@@ -26,6 +29,23 @@ export function támadóMód(módok: FegyverResultMód[] | undefined, módIndex:
     átütés: mód?.Átütés ?? átütés,
     sebzéstípus: mód?.sebzéstípus ?? 'elsődleges' as const,
   };
+}
+
+/**
+ * A fegyver-extrák TÉ bónusza a cél pajzsa szerint (`cél_pajzs:<méret>`: Láncos, Pajzs megkerülése) + a pajzzsal kiegészített kontextus.
+ * Ilyen hatás nélkül a kontextus változatlan (a cél pajzsa ismeretlen): pl. a Pajzsrongáló KM-döntés marad.
+ * `választható`: van ilyen hatás, és a cél pajzsa véd (Hátulról támadásnál, Orvtámadásnál nem, ott bónusz sincs).
+ */
+export function célPajzsTé(
+  pajzs: CélPajzs, belharcban: boolean, támadó: Session, data: GameData, fegyverExtrák: { id: string }[] | undefined, extraKontextus: ExtraKontextus,
+) {
+  if (!fegyverExtrák?.some(e => data.fegyverExtrák[e.id]?.hatás?.some(h => h.feltétel?.startsWith('cél_pajzs:')))) {
+    return { kontextus: extraKontextus, bónusz: 0, választható: false };
+  }
+  const választható = !helyzetLetilt(támadó, data, 'ellenfél_pajzs_vé') && !helyzetLetilt(támadó, data, 'ellenfél_fegyveres_vé');
+  const célPajzs = pajzs === 'nincs' || !választható ? 'nincs' : számítóPajzsméret(pajzs, belharcban, data) as CélPajzs;
+  const kontextus: ExtraKontextus = { ...extraKontextus, célPajzs };
+  return { kontextus, bónusz: alkalmazEffektek(0, aktívHatásokCélra(fegyverExtrák, data.fegyverExtrák, kontextus, 'TÉ')), választható };
 }
 
 /** A Sebzésdobás alap Előnye a Támadó dobásból: k20 16-19 / 20, és másodlagos sebzéstípusnál Hátrány−1. */

@@ -199,6 +199,11 @@ export function gyűjtHelyzetEffektek(session: Session, data: GameData): Effekt[
   return ki;
 }
 
+/** Egy saját oldali harci helyzet hatás `letilt <cél>`-t ad-e (Hátulról támadás, Közrefogás, ...). */
+export function helyzetLetilt(s: Session, data: GameData, cél: string): boolean {
+  return gyűjtHelyzetEffektek(s, data).some(e => e.mód === 'letilt' && e.cél === cél);
+}
+
 /**
  * Az aktív státuszok (`"<id> (fok)"` / `"<id>: <alkategória> (fok)"`, engine/statusz.ts) adott fokának `hatások[]`-a
  * közös alakban. Alkategóriás státusznál a hatás-sor `{alkategória}` helyőrzője (alcél, megjegyzés) a felvett

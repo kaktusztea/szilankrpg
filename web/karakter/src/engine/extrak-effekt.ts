@@ -73,8 +73,8 @@ export function aktívHatásokCélra(
     if (!feltételekBiztosanTeljesülnek(def.feltétel, ctx)) continue;
     for (const h of def.hatás) {
       if (!célIllik(h, cél, alcél)) continue;
-      // Hatás-al-feltétel (pl. "manőver:<id>"): csak ha az aktív manőverre illik.
-      if (h.feltétel && h.feltétel !== `manőver:${ctx.aktívManőver ?? ''}`) continue;
+      // Hatás-al-feltétel: az aktív manőverre ("manőver:<id>") vagy a cél pajzsára ("cél_pajzs:<méret>") illik-e.
+      if (h.feltétel && h.feltétel !== `manőver:${ctx.aktívManőver ?? ''}` && h.feltétel !== `cél_pajzs:${ctx.célPajzs ?? ''}`) continue;
       ki.push(h);
     }
   }

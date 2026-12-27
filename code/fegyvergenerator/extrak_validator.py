@@ -136,6 +136,9 @@ def validate():
                     hibak.append(f"{c}.hatás.feltétel: string kell ({h['feltétel']!r})")
                 else:
                     _prefix_ok(h["feltétel"], alfeltetel_prefix, f"{c}.hatás.feltétel", hibak, prefix_kotelezo=True)
+                    pre, _, ert = h["feltétel"].partition(":")
+                    if pre == "cél_pajzs" and ert not in s["cel_pajzs_enum"]:
+                        hibak.append(f"{c}.hatás.feltétel: ismeretlen pajzsméret {ert!r} - megengedett: {s['cel_pajzs_enum']}")
     yaml_ids = {e.get("id") for e in doc["extrak"] if isinstance(e, dict)}
     for mid in md_t.keys() - yaml_ids:
         hibak.append(f"[{mid}]: az md-ben szerepel ({EXTRAK_MD.name}), az extrak.yaml-ban nincs")

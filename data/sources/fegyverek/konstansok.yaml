@@ -66,7 +66,7 @@ pengés:
 # láncos: 0/1 -> SP, sebesség (láncos fej: nagyobb lendület, de lassabb lendítés)
 láncos:
   0: {SP: 0, sebesség: 0}
-  1: {SP: 1, sebesség: 1, extrak: [lancos_pajzs_ve_felezes]}   # a láncos fej megkerüli a pajzsot
+  1: {SP: 1, sebesség: 1, extrak: [lancos_pajzs_reszleges_megkerulese]}   # a láncos fej részben megkerüli a pajzsot
 
 # nehéz/súlyos: SP VAGY átütés (a fegyver súly_delta_cél dönt).
 súly:

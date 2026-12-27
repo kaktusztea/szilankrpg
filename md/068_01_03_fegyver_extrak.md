@@ -84,17 +84,24 @@ Hatás:    Mesterfegyver e fegyverre adott bónuszai megduplázódnak
 
 A feltételek nélkül nem jár a bónusz. Lásd még: [Harci iskola](fortelyok.szabad/harci_iskola.md) 🔁 fortély.
 
-### Láncos: pajzs VÉ felezés
+### Láncos: pajzs részleges megkerülése
 
 ```
-id: lancos_pajzs_ve_felezes
+id: lancos_pajzs_reszleges_megkerulese
 Táp:     +4
 Állapot: aktív
 Feltétel: cél pajzsot használ
-Hatás: pajzs adta VÉ feleződik
+Hatás:    Támadó dobás TÉ bónusz a cél pajzsa szerint
+            Kis Pajzs:     +2
+            Közepes Pajzs: +5
+            Nagy Pajzs:    +8
 ```
 
-A láncos fej megkerüli a pajzsot.
+A láncos fej részben megkerüli a pajzsot. A bónusz a pajzs VÉ-jének fele, a védő VÉ-je nem változik.
+
+- A Manőverek [Végrehajtás](066_04_manover_vegbevitele.md#️2-végrehajtás-v) és Megakasztás fázisára is érvényes, azok is támadások.
+- Belharcban minden pajzs Kis Pajzsnak számít.
+- Nincs bónusz, ha a pajzs eleve nem véd: [Hátulról támadás](065_03_01_pozitiv_helyzetek.md#hátulról-támadás), [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás).
 
 ### Lefegyverzésre alkalmas
 
@@ -287,11 +294,13 @@ id: pajzs_megkerulese
 Táp:     +6
 Állapot: aktív
 Feltétel: cél pajzsot használ
-Hatás: pajzs adta VÉ NEM számít ellene
-       (teljes megkerülés)
+Hatás:    Támadó dobás TÉ bónusz a cél pajzsa szerint
+            Kis Pajzs:     +3
+            Közepes Pajzs: +10
+            Nagy Pajzs:    +16
 ```
 
-Hajlékony fegyver a pajzs mögé csap.
+Hajlékony fegyver a pajzs mögé csap. A bónusz a pajzs teljes VÉ-je, a védő VÉ-je nem változik. A kivételek ugyanazok, mint a [Láncos: pajzs részleges megkerülése](#láncos-pajzs-részleges-megkerülése) extránál.
 
 ### Pajzsrongáló
 

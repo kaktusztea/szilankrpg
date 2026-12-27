@@ -5,15 +5,16 @@ import { SP_NINCS } from '../engine/data-types';
 import { clampEHSzint, type Kocka } from '../engine/dice';
 import { kéDobás, sebzésDobás, támadóDobás } from '../engine/harc/dobasok';
 import { helyzetDef, taktikaDef } from '../engine/lookup';
-import { fegyverhátrányosExtra, gyűjtFortélyEffektek, gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
+import { fegyverhátrányosExtra, helyzetLetilt, gyűjtFortélyEffektek, gyűjtTaktikaEffektek, hatóHelyzetek } from '../engine/effekt';
 import { parseStátusz } from '../engine/statusz';
+import type { CélPajzs } from '../engine/extrak-info-calc';
 import { harcFejlécÉrtékek, fortélyCélérték } from './harc-cache';
 import { collectDobásInfo, collectKéDobásInfo, harcképtelenForrások, netElőnySzint, type DobásHatás } from '../engine/harc/combat-roll-info';
 import { calcVéCsökkentés, taktikaVéCsökkentésÁllapot, type Fegyverviszony } from '../engine/harc/ve-csokkentes-calc';
 import { applySeb, applySebFpCserével, buildRubrikák, toSebzések, type SebTípus } from '../engine/harc/ep-logic';
 import { pajzsBénítás } from '../engine/harc/pancel-calc';
 import { beszorítvaFegyverviszony, fegyverviszony, lényRegeneráció, sebTípus, túldobásSP, véRegeneráció, véVáltozás } from '../engine/harc/talalat';
-import { karakterPáncélosztály, páncélSpDelta, találatSFÉ, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
+import { célPajzsTé, karakterPáncélosztály, páncélSpDelta, találatSFÉ, sebzésAlapElőny, támadóMód } from '../engine/harc/tamadas-allapot';
 import { képzettségPróbaKontextus, képzettségPróbaÁllapot, próbaDobás } from '../engine/proba/proba-allapot';
 import { képzKulcs } from '../engine/azonosito';
 import { EGYFEGYVERES, fegyverviszonyBeállít, lekerülőkLe } from '../engine/taktika/helyzet-helpers';
@@ -406,8 +407,12 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
       : tétel?.bónusz && th.ctx.result.támadások < 2 ? levonás : 0;
   const sebzésFajta = l.fajta === 'sebzés';
   const előző = l.előző ?? null;
+  // Láncos / Pajzs megkerülése: TÉ bonus by the target's shield size.
+  const pajzsTÉ = célPajzsTé(pajzsotHasznál(ck) ? ck.pajzs.méret as CélPajzs : 'nincs', ck.session.aktív_helyzetek.includes('Belharci helyzet'),
+    tk.session, data, fegyverDef?.extrák, th.hc.extraKontextus).bónusz;
+  const téÖsszes = mód.té + bónuszLevonás + pajzsTÉ;
   const téDobás = sebzésFajta ? null : támadóDobás(eh, kocka);
-  const támadóÉrték = téDobás ? mód.té + bónuszLevonás + (l.kézi ?? 0) + téDobás.eredmény : (előző?.támadóÉrték ?? 0);
+  const támadóÉrték = téDobás ? téÖsszes + (l.kézi ?? 0) + téDobás.eredmény : (előző?.támadóÉrték ?? 0);
   const k20 = téDobás?.eredmény ?? előző?.k20 ?? null;
   // Hátulról támadás (`letilt ellenfél_pajzs_vé`): the target's shield / parrying weapon VÉ does not count.
   const pajzsNélkül = helyzetLetilt(tk.session, data, 'ellenfél_pajzs_vé');
@@ -421,7 +426,7 @@ export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, d
   const dobásRész = sebzésFajta ? { ...módRész, végrehajtás: előző } : {
     ...módRész,
     módok: th.sebző.módok.map(m => ({ jelleg: m.jelleg, sebzéstípus: m.sebzéstípus, TÉ: m.TÉ, SP: m.SP })),
-    té: mód.té + bónuszLevonás, téEh: eh, téHatások: téHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`),
+    té: téÖsszes, ...(pajzsTÉ ? { pajzsTÉ } : {}), téEh: eh, téHatások: téHatások.map(h => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`),
     téDobás, támadóÉrték, védőVÉ: vé, ...(rongál ? { pajzsRongálás: -1 } : {}), ...(pusztakezes != null ? { pusztakezesVÉ: true, fegyveresVÉ: ch.aktívVÉ } : pajzsNélkül ? { pajzsVÉNemSzámít: ch.ctx.veBónusz } : {}),
   };
 
@@ -575,14 +580,9 @@ export function közrefogott(v: Világ, id: string, data: GameData, plusz?: stri
   return [...ők].filter(x => { const h = harcos(v, x); return h.oldal !== én.oldal && !harcképtelen(h, data); }).length >= 2;
 }
 
-/** Egy saját oldali harci helyzet hatás `letilt <cél>`-t ad-e (Hátulról támadás, Közrefogás, ...). */
 /** The active harci helyzet that forbids every taktika (`tiltja_taktikákat`: Orvtámadás), if any. */
 export function taktikaTiltóHelyzet(s: Session, data: GameData): string | undefined {
   return s.aktív_helyzetek.find(h => helyzetDef(data, h)?.tiltja_taktikákat);
-}
-
-function helyzetLetilt(s: Session, data: GameData, cél: string): boolean {
-  return gyűjtHelyzetEffektek(s, data).some(e => e.mód === 'letilt' && e.cél === cél);
 }
 
 /** The harcos' VÉ with bare hands, without shield / second weapon (md/065_03_01 Orvtámadás). */

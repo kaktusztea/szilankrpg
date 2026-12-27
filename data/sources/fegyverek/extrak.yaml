@@ -146,17 +146,19 @@ extrak:
     hatás:
       - {cél: SP, mód: flat, érték: 10}
 
-  - id: lancos_pajzs_ve_felezes
-    név: "Láncos: pajzs VÉ felezés"
+  - id: lancos_pajzs_reszleges_megkerulese
+    név: "Láncos: pajzs részleges megkerülése"
     csoport: harci_helyzet
     állapot: aktív
     előjel: pozitív
     táp: +4
-    leírás: "A láncos fej megkerüli a pajzsot - a pajzs adta VÉ feleződik."
+    leírás: "A láncos fej részben megkerüli a pajzsot: a Támadó dobás TÉ bónuszt kap a cél pajzsának mérete szerint (a pajzs VÉ-jének fele). A védő VÉ-je nem változik."
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
     hatás:
-      - {cél: VÉ, alcél: "felszerelés:pajzs", mód: szorzó, érték: 0.5}
+      - {cél: TÉ, mód: flat, érték: 2, feltétel: "cél_pajzs:kis"}
+      - {cél: TÉ, mód: flat, érték: 5, feltétel: "cél_pajzs:közepes"}
+      - {cél: TÉ, mód: flat, érték: 8, feltétel: "cél_pajzs:nagy"}
 
   - id: pajzs_megkerulese
     név: "Pajzs megkerülése"
@@ -164,11 +166,13 @@ extrak:
     állapot: aktív
     előjel: pozitív
     táp: +6
-    leírás: "Hajlékony fegyver a pajzs mögé csap, a pajzs adta VÉ NEM számít ellene (teljes megkerülés)."
+    leírás: "Hajlékony fegyver a pajzs mögé csap: a Támadó dobás TÉ bónuszt kap a cél pajzsának mérete szerint (a pajzs teljes VÉ-je). A védő VÉ-je nem változik."
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
     hatás:
-      - {cél: VÉ, alcél: "felszerelés:pajzs", mód: szorzó, érték: 0}
+      - {cél: TÉ, mód: flat, érték: 3, feltétel: "cél_pajzs:kis"}
+      - {cél: TÉ, mód: flat, érték: 10, feltétel: "cél_pajzs:közepes"}
+      - {cél: TÉ, mód: flat, érték: 16, feltétel: "cél_pajzs:nagy"}
 
   - id: fegyvertores_immunis
     név: "Fegyvertörés-immunis"

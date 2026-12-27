@@ -8,8 +8,9 @@
  *
  * A feltétel-típusok két csoportba esnek:
  *  - KIÉRTÉKELHETŐ a jelen contextből: harci_helyzet, taktika, fortély, státusz, aktor, forgatás,
- *    cél_páncél (ha a hívó megadta a választott páncélosztályt), cella (távharc, ha a hívó megadta).
- *  - KM-DÖNTÉSES / narratív: narratív, manőver_állapot, cél_felszereles,
+ *    cél_páncél (ha a hívó megadta a választott páncélosztályt), cella (távharc, ha a hívó megadta),
+ *    cél_felszereles (ha a hívó megadta a cél pajzsát).
+ *  - KM-DÖNTÉSES / narratív: narratív, manőver_állapot,
  *    ellenfél_fegyver_sebzésjelleg + minden `szöveges` mód → a KM/játékos dönt, nem auto.
  */
 
@@ -28,6 +29,8 @@ interface ExtraInfoTétel {
   forrás?: string;
 }
 
+export type CélPajzs = 'nincs' | 'kis' | 'közepes' | 'nagy';
+
 /** A jelen harci kontextus, amiből az auto-kiértékelhető feltételek eldőlnek. */
 export interface ExtraKontextus {
   /** Aktív feltétel-kulcsok Set-je (`harci_helyzet:id`, `taktika:id`, `fegyver_kategória:id`, …). */
@@ -44,6 +47,8 @@ export interface ExtraKontextus {
   forgatás?: string;
   /** A durva cél-páncél kategória, ha a hívó (Sebzés popup) már választott: "vérttelen"|"páncélos". */
   célPáncélKategória?: 'vérttelen' | 'páncélos';
+  /** A cél pajzsa, ha a hívó ismeri (Támadó dobás, sim) - a `cél_felszereles` feltételhez és a `cél_pajzs:<méret>` al-feltételhez. */
+  célPajzs?: CélPajzs;
   /** Távharc: a célpont Cellája (távolság / Osztó ↑, md/072_01) - a `cella` típusú feltételhez. */
   cella?: number;
   /** Az aktív manőver id-je (`session.aktív_manőver`) - a hatás `feltétel: "manőver:<id>"` al-feltételéhez. */
@@ -83,7 +88,9 @@ export function extraFeltételTeljesül(f: ExtraFeltétel, ctx: ExtraKontextus):
       return ctx.célPáncélKategória === String(f.érték);
     case 'cella':
       return ctx.cella === undefined ? undefined : ctx.cella <= Number(f.érték);
-    // Nem auto-eldönthető: narratív, cél_felszereles, ellenfél_fegyver_sebzésjelleg.
+    case 'cél_felszereles':
+      return ctx.célPajzs === undefined ? undefined : ctx.célPajzs !== 'nincs';
+    // Nem auto-eldönthető: narratív, ellenfél_fegyver_sebzésjelleg.
     default:
       return undefined;
   }
@@ -133,12 +140,13 @@ function hatásSzöveg(h: ExtraHatás, sentinel?: number): string {
   // Al-feltétel az ellenfél helyzetére (KM-döntés): a felirat megnevezi, mikor él a hatás.
   const ellenfél = h.feltétel?.startsWith('ellenfél_harci_helyzet:')
     ? ` (ha az ellenfél: ${h.feltétel.split(':')[1].replace(/_/g, ' ')})` : '';
+  const pajzs = h.feltétel?.startsWith('cél_pajzs:') ? ` (${olvashatóId(h.feltétel.split(':')[1])} Pajzs)` : '';
   // Manőver al-feltétel: a felirat ELŐTAGként megnevezi, MELYIK manőverre szól a hatás
   // (pl. "Precíz támadás: manőver_ellenpróba +2") - különben csak a leírásból derülne ki.
   const manőver = h.feltétel?.startsWith('manőver:')
     ? `${olvashatóId(h.feltétel.split(':')[1])}: ` : '';
   const alap = h.mód === 'flat' && sentinel != null && h.érték === sentinel ? 'nem kísérelhető meg' : hatásAlapSzöveg(h);
-  return manőver + alap + ellenfél;
+  return manőver + alap + ellenfél + pajzs;
 }
 
 /** id-token → olvasható felirat: aláhúzás→szóköz, első betű nagy (pl. "precíz_támadás" → "Precíz támadás"). */

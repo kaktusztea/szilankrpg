@@ -7,6 +7,7 @@ import { ElonyLepteto } from './ElonyLepteto';
 import { ForrasLista } from './ForrasLista';
 import { KeziBonuszBtn } from './KeziBonuszBtn';
 import { ExtrakInfo } from './ExtrakInfo';
+import { useCélPajzs } from './CelPajzsSav';
 import type { FegyverExtraDef } from '../../engine/data-types';
 import type { ExtraKontextus } from '../../engine/extrak-info-calc';
 import { netElőnySzint } from '../../engine/harc/combat-roll-info';
@@ -44,6 +45,8 @@ interface Props {
   ellenpróbaHatások?: DobásHatás[];
   /** Az „Extrák" gomb listája: a kézben lévő tárgyak (sebző fegyver, bal kéz, pajzs) extrái, forrással + definíciók + kontextus. */
   fegyverExtrák?: { id: string; forrás?: string }[];
+  /** A sebző fegyver extrái - a pajzs elleni TÉ bónuszhoz (Végrehajtás, passzív Megakasztás). */
+  sebzőExtrák?: { id: string }[];
   extraDefs?: Record<string, FegyverExtraDef>;
   extraKontextus?: ExtraKontextus;
   /** A sikertelen manőver (V dobás, ha volt) + a fix VÉ-csökkentésének a TÉ-chip history-ba vezetése
@@ -61,8 +64,10 @@ const ELLENEM_LEÍRÁS: Record<EllenemHelyzet, string> = {
   nincs: '', meglepetés: 'Nincs Megakasztás, nincs ellen-MP', orvtámadás: 'Csak Ellenpróba, nincs ellen-MP',
 };
 
-export function ManoverDobasPopup({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ, aktívVÉ, téHatások = [], ellenpróbaHatások = [], fegyverExtrák, extraDefs, extraKontextus, onTéDobás, harcképtelen = false, onClose }: Props) {
+export function ManoverDobasPopup({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ: alapTÉ, aktívVÉ, téHatások = [], ellenpróbaHatások = [], fegyverExtrák, sebzőExtrák, extraDefs, extraKontextus, onTéDobás, harcképtelen = false, onClose }: Props) {
   const könnyítés = mód === 'aktív' ? helyzetKönnyítés(session) : { meglepetés: false, orvtámadás: false };
+  const { bónusz: pajzsBónusz, sáv: pajzsSáv } = useCélPajzs(session, data, sebzőExtrák, extraKontextus);
+  const aktívTÉ = alapTÉ != null ? alapTÉ + pajzsBónusz : null;
   const vanKönnyítés = könnyítés.meglepetés || könnyítés.orvtámadás;
   const aktívFegyver = mód === 'aktív' ? aktívFegyverInfo(karakter, session, data) : null;
   const nyersFázisok = parseFázisok(manőver.fázisok);
@@ -228,6 +233,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
         <div className="manover-fazis-info">
           <div className="manover-fazis-desc">Megakasztás támadás</div>
           {aktívTÉ != null && <div className="manover-fazis-ertek">TÉ: <strong>{aktívTÉ}</strong></div>}
+          {pajzsSáv}
         </div>
       );
     }
@@ -260,6 +266,7 @@ export function ManoverDobasPopup({ manőver, mód, karakter, session, setSessio
     if (mód === 'aktív') {
       return (
         <div className="manover-fazis-info manover-te-center">
+          {!vDobás && pajzsSáv}
           {/* Same E/H block as the Támadó dobás: stepper + its sources (with "back to computed") */}
           {téVégső != null && !vDobás && (
             <div className="elony-blokk manover-elony-blokk">

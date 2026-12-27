@@ -3649,8 +3649,8 @@
         "név": "Önsebzés-kockázat: közepes"
       },
       {
-        "id": "lancos_pajzs_ve_felezes",
-        "név": "Láncos: pajzs VÉ felezés"
+        "id": "lancos_pajzs_reszleges_megkerulese",
+        "név": "Láncos: pajzs részleges megkerülése"
       }
     ],
     "módok": [

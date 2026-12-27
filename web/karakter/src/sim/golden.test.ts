@@ -258,6 +258,28 @@ describe('sim SFÉ dupla ellene', () => {
   });
 });
 
+describe('sim Láncos / Pajzs megkerülése: TÉ bónusz a cél pajzsa szerint (md/068_01_03)', () => {
+  const té = (alap: string, méret: string, támadóH: string[] = [], célH: string[] = []) => {
+    const t = data.testKarakter;
+    const a = { ...t, fegyverek: t.fegyverek.map((f, i) => i ? f : { ...f, alap }), session: { ...t.session, aktív_fegyver: t.fegyverek[0].id, fegyverfogás: 'egyfegyveres' as const, aktív_fegyver_bal: '', aktív_taktikák: [], aktív_helyzetek: támadóH } };
+    const b = { ...t, pajzs: { méret }, session: { ...t.session, fegyverfogás: 'fegyver_pajzs' as const, aktív_helyzetek: célH } };
+    const v = kezdőVilág({ seed: 2, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: a }, { id: 'b', oldal: 1, karakter: b }] }, data);
+    return (végrehajt(v, { lépés: 'támadás', ki: 'a', cél: 'b', eh: 0 } as Lépés, 0, data, [10, 10]).bejegyzés.eredmény as { pajzsTÉ?: number }).pajzsTÉ ?? 0;
+  };
+  it.each([['Buzogány, láncos', 0.5], ['Ostor', 1]] as const)('%s: a bónusz a pajzs VÉ-jének megfelelő része', (fegyver, arány) => {
+    for (const [méret, név] of [['kis', 'Kis Pajzs'], ['közepes', 'Közepes Pajzs'], ['nagy', 'Nagy Pajzs']]) {
+      expect(té(fegyver, méret)).toBe(Math.ceil(data.fegyverek.find(f => f.név === név)!.módok[0].VÉ * arány));
+    }
+  });
+  it('belharcban Kis Pajzs; Hátulról támadás, Orvtámadás, pajzs nélkül és más fegyverrel nincs bónusz', () => {
+    expect(té('Ostor', 'nagy', [], ['Belharci helyzet'])).toBe(3);
+    expect(té('Ostor', 'nagy', ['Hátulról támadás'])).toBe(0);
+    expect(té('Ostor', 'nagy', ['Orvtámadás'])).toBe(0);
+    expect(té('Ostor', '')).toBe(0);
+    expect(té('Kard, lovag', 'nagy')).toBe(0);
+  });
+});
+
 describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
   const pajzsos = { ...data.testKarakter, pajzs: { méret: 'közepes' }, session: { ...data.testKarakter.session, fegyverfogás: 'fegyver_pajzs' as const } };
   const világ = kezdőVilág({ seed: 3, kör: 0, környezet: {}, harcosok: [{ id: 'a', oldal: 0, karakter: data.testKarakter }, { id: 'b', oldal: 1, karakter: pajzsos }] }, data);

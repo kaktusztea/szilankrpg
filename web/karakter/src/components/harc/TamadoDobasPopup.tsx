@@ -19,6 +19,7 @@ import { támadódobástTiltóTaktika } from '../../engine/harc/ve-csokkentes-ca
 import { netElőnySzint, fegyverSpBónuszok } from '../../engine/harc/combat-roll-info';
 import { támadóMód, sebzésAlapElőny } from '../../engine/harc/tamadas-allapot';
 import { ExtrakInfo } from '../dobas/ExtrakInfo';
+import { useCélPajzs } from '../dobas/CelPajzsSav';
 import { KeziBonuszBtn } from '../dobas/KeziBonuszBtn';
 import type { ExtraKontextus } from '../../engine/extrak-info-calc';
 import { taktikaDef } from '../../engine/lookup';
@@ -85,8 +86,15 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
   // más módra váltáskor a mód nyers-értékei közti DELTÁ-t adjuk hozzá, hogy a korrekciók
   // (taktika/levonás) megmaradjanak.
   // Shared with the headless sim: engine/harc/tamadas-allapot.ts.
-  const { mód: aktívMód, elsődleges, té: aktívTé, sp: aktívSp, átütés: aktívÁtütés, sebzéstípus: aktívSebzéstípus } =
+  const { mód: aktívMód, elsődleges, té: módTé, sp: aktívSp, átütés: aktívÁtütés, sebzéstípus: aktívSebzéstípus } =
     támadóMód(módok, módIndex, té, sp, átütés);
+
+  // Az aktuálisan választott mód aktorára igazított extra-kontextus (az `aktor`-feltételes extrák -
+  // pl. `pontos` - mód-váltásra reagáljanak). A forgatás a base kontextusból (elsődleges mód) jön,
+  // a cél_páncél-t a Sebzés popup adja.
+  const { kontextus: aktívExtraKontextus, bónusz: pajzsBónusz, sáv: pajzsSáv } = useCélPajzs(session, data, fegyverExtrák,
+    extraKontextus && { ...extraKontextus, aktorNév: aktívMód?.aktor ?? extraKontextus.aktorNév });
+  const aktívTé = módTé + pajzsBónusz;
 
   function rögzít(dobás: ProbaDobás) {
     setBontásNyitva(false);
@@ -104,14 +112,6 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
   const aktívDb = aktívTerületen(session, data, 'közelharc');
   const tiltóTaktika = támadódobástTiltóTaktika(session, data);
   const tiltóMegjegyzés = tiltóTaktika ? taktikaDef(data, tiltóTaktika)?.megjegyzés ?? '' : '';
-
-  // Az aktuálisan választott mód aktorára igazított extra-kontextus (az `aktor`-feltételes extrák -
-  // pl. `pontos` - mód-váltásra reagáljanak). A forgatás a base kontextusból (elsődleges mód) jön,
-  // a cél_páncél-t a Sebzés popup adja.
-  const aktívExtraKontextus: ExtraKontextus | undefined = extraKontextus && {
-    ...extraKontextus,
-    aktorNév: aktívMód?.aktor ?? extraKontextus.aktorNév,
-  };
 
   if (alPopup === 'sebzés') {
     return (
@@ -209,6 +209,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, pán
                 Mód <span className="dobas-kapszula-db">{aktívMód?.jelleg}{aktívSebzéstípus === 'másodlagos' && ' (másodlagos)'}</span>
               </button>
             )}
+            {!tiltóTaktika && pajzsSáv}
             {/* Modifier pills above the E/H box (stepper + its sources); both share one column */}
             <div className="dobas-oszlop">
               <TaktikaHelyzetChipek kapszula taktikaDb={aktívDb.taktika} helyzetDb={aktívDb.helyzet}

@@ -4297,18 +4297,18 @@ Több szorzó (DÖNTÉS 2026-10-16, "keverék" szabály; md/081 "Szorzó hatáso
   szorzó számít, nem kumulál (globális szabály; a korábbi `duplázás.halmozás: legnagyobb` operátor-mező megszűnt). Kicsinyítő szorzóknál
   (<1) a legkisebb számít; ha nagyító és kicsinyítő is van, a kettő szorzódik (ma nincs ilyen ütközés az adatban).
 - **A két fél között**: a szorzók összeszorzódnak - pl. A Roham ×2 · B Helyhez kötve ×2 = ×4 B VÉ-veszteségére.
-  Gyakorlati plafon: ×4. A támadó fegyver-extrái (pl. `pajzs_ve_felezes` ×0.5 B pajzs-VÉ-jére) A-oldali szorzók.
+  Gyakorlati plafon: ×4. A támadó fegyver-extrái A-oldali hatások; B pajzsa ellen TÉ bónuszt adnak (`cél_pajzs:<méret>`, §42.8), B VÉ-jét nem módosítják.
   A két fél appja egymástól függetlenül alkalmazza a saját oldali szorzót (a támadó popup a duplázott értéket adja,
   a védő `changeVé` a sajátjával szoroz) - külön koordináció nem kell.
-- **Alcél**: az `alcél`-os szorzó CSAK a cél adott komponensére hat (pl. `pajzs_megkerules` ×0 →
-  `alcél: felszerelés:pajzs` = a túloldal pajzs-VÉ-je nullázódik, a VÉ többi része nem).
+- **Alcél**: az `alcél`-os szorzó CSAK a cél adott komponensére hat (pl. `alcél: felszerelés:pajzs` ×0 =
+  a pajzs-VÉ nullázódik, a VÉ többi része nem).
   A motor (`extrak-effekt.ts`) cél+alcél pontos egyezéssel szűr.
 
 ### 42.4 Cél-fajták (prefix-vokabulár)
 
 - **Csupasz** (harcérték / esemény-cél): `TÉ VÉ SP SFÉ CÉ KÉ harckeret fegyverhossz pajzs-VÉ vé_veszteség manőver_ellenpróba …` (esemény-célok: `esemenyek.yaml`)
 - **Entitás cél-prefix**: `fortély:<név>`, `képzettség:<név>`. Státusz-alcél: `fortély:<id>` a `fortély` célponton (Fortély hatás letiltása, §22.4).
-- **Al-feltétel prefix** (per-hatás `feltétel`): `manőver:<id>` (a konkrét manőver, `manoverek.yaml` id) - a manőver-effektek célja `manőver_ellenpróba`, a KONKRÉT manővert al-feltétel adja.
+- **Al-feltétel prefix** (per-hatás `feltétel`): `manőver:<id>` (a konkrét manőver, `manoverek.yaml` id) - a manőver-effektek célja `manőver_ellenpróba`, a KONKRÉT manővert al-feltétel adja; `cél_pajzs:<méret>` (kis / közepes / nagy: a cél pajzsa, §42.8); `ellenfél_harci_helyzet:<id>` (KM).
 - A prefix-készletet a `konstansok.yaml → feltétel_prefixek`-kel kell összehangolni (közös vokabulár a
   cél- és a feltétel-oldalon).
 - **Alcél - felszerelés-komponens** (`alcél: "felszerelés:<komponens>"`, 2026-10-16): a harcérték melyik
@@ -4317,8 +4317,7 @@ Több szorzó (DÖNTÉS 2026-10-16, "keverék" szabály; md/081 "Szorzó hatáso
   **override-hoz kötelező** (build-gate: `extrak_validator.py`, `validate_aktiv_ful` a `fegyver_override`-ra): az
   override a megnevezett komponens bázisát cseréli (§42.3), a többi tag (harcérték-alap, tulajdonság, HM, harcmodor,
   MF, fortély, taktika, helyzet) additív hozzájárulásként marad. Alcél nélküli harcérték-override nem megengedett.
-  Példa: Belharc `{cél: TÉ, alcél: felszerelés:fegyver, mód: override, érték: 0}`; Láncos `{cél: VÉ, alcél:
-  felszerelés:pajzs, mód: szorzó, érték: 0.5}`.
+  Példa: Belharc `{cél: TÉ, alcél: felszerelés:fegyver, mód: override, érték: 0}`.
 - **Tiltás-keret** (`tiltás:<id>`, 2026-10-16): egy harci helyzet nevesített `tiltások[]`-a `{id, leírás, feltétel[]}`;
   a feltétel FEGYVERENKÉNT értékelődik ki (forrás: `fegyver.fegyverhossz`, `fegyver.harcmodor`, `fegyver.forgatás`; üres lista = minden fegyverre él). Hivatkozás: feltételben
   `{forrás: "tiltás:<id>", operátor: "==", érték: true|false}` (pl. Belharc `fegyver_override`, Belharcos fortély).
@@ -4428,7 +4427,8 @@ feltétel(f, kontextus) → true | false | km:
   forgatás                   → az aktív mód forgatása (egykezes / kétkezes) == érték
   cél_páncél                 → a választott cél-páncél kategória == érték; még nincs választva → km
   cella                      → távharc: a célpont Cellája ≤ érték; távolság nélkül → km
-  minden más (narratív, cél_felszereles, ellenfél_fegyver_sebzésjelleg, ...) → km
+  cél_felszereles: pajzs     → a cél pajzsa != nincs; ismeretlen → km
+  minden más (narratív, ellenfél_fegyver_sebzésjelleg, ...) → km
 
 státusz(extra):
   HA manőver-kontextusban vagyunk ÉS extra.állapot meg van adva ÉS != a manőver módja → inaktív
@@ -4451,7 +4451,17 @@ kézbenLévőExtrák(sebző, támadóAblak):
                (a sebzésre / támadásra ható aktív extrája nem erre a támadásra hat); a Manőver ablak a teljes listát kapja
 ```
 
-A Sebzés SP-hatása és a VÉ-csökkentés figyelmeztetése továbbra is csak a sebző fegyver extráiból számol.
+**TÉ bónusz a cél pajzsa szerint** (`célPajzsTé`; al-feltétel: `cél_pajzs:kis | közepes | nagy`; Láncos: pajzs részleges megkerülése, Pajzs megkerülése):
+
+```
+célPajzs = nincs, ha a cél nem használ pajzsot, VAGY a támadó helyzete letiltja a cél pajzs- / fegyveres VÉ-jét (Hátulról támadás, Orvtámadás)
+célPajzs = kis, ha belharcban vannak (konstansok.belharc_pajzs_max_méret)
+támadás TÉ (Támadó dobás, Végrehajtás, Megakasztás) += Σ a célPajzs méretére szóló TÉ hatás
+forrás: webapp = "Ellenfél pajzsa" sáv a Támadó dobás és a Manőver ablakban (alap: nincs); sim = a cél használt pajzsa
+ha a fegyvernek nincs `cél_pajzs` hatása: célPajzs ismeretlen (pl. a Pajzsrongáló km marad)
+```
+
+A Támadó dobás TÉ bónusza és a Sebzés SP-hatása csak a sebző fegyver extráiból számol.
 Az extra `táp` mezője (balansz-súly, SUM) csak tervezői adat, a futásidejű kiértékelés nem használja.
 
 Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a lista:
