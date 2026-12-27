@@ -221,7 +221,7 @@ aktiv/                     Aktív fül (taktika, helyzet, manőver, státusz, fe
   CheckpointSection.tsx    Karakter verziók accordion (lista, létrehozás, törlés, megtekintés)
   NaploSection.tsx         Napló accordion (bejegyzések, szerkesztő form, opcionális checkpoint)
   FelszerelesSection.tsx   Felszerelés accordion (keret Max/Aktuális, tárgy-táblázat; fegyver/pajzs/páncél auto + kézi tárgyak; §15/§33.1)
-  AkadalySection.tsx       Akadály accordion (read-only származtatott: tartós viselet/cipelés Akadály-állapota; páncél/pajzs forrásonként viselve/külső/nincs; engine `felszereles.ts` `akadályÁllapot`)
+  AkadalySection.tsx       Akadály accordion (read-only származtatott: tartós viselet/cipelés Akadály-állapota; páncél/pajzs/fegyver forrásonként viselve/külső/nincs; engine `felszereles.ts` `akadályÁllapot`)
 
 harc/                      Harc fül (harcértékek, ÉP, fegyvertábla)
   HarcScreen.tsx           Fő screen

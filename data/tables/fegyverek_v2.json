@@ -2777,7 +2777,7 @@
     "kategória": "lándzsavívó",
     "megjegyzés": "",
     "fegyverhossz": 7,
-    "akadály": 1,
+    "akadály": 0,
     "súly": "átlagos",
     "övön_hordható": false,
     "ár": 0.2,
@@ -4278,7 +4278,6 @@
       }
     ],
     "fegyverhossz": 0,
-    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": [
@@ -4305,6 +4304,7 @@
     "idea_default": 0,
     "ár_alap": null,
     "alapanyag": "acél",
+    "akadály": 0,
     "felszerelés_pont": 0
   },
   {
@@ -4359,7 +4359,6 @@
       }
     ],
     "fegyverhossz": 0,
-    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": [
@@ -4390,6 +4389,7 @@
     "idea_default": 0,
     "ár_alap": null,
     "alapanyag": "acél",
+    "akadály": 1,
     "felszerelés_pont": 1
   },
   {
@@ -4457,7 +4457,6 @@
       }
     ],
     "fegyverhossz": 0,
-    "akadály": 0,
     "övön_hordható": false,
     "ár": null,
     "extrák": [
@@ -4488,6 +4487,7 @@
     "idea_default": 0,
     "ár_alap": null,
     "alapanyag": "acél",
+    "akadály": 2,
     "felszerelés_pont": 2
   }
 ]

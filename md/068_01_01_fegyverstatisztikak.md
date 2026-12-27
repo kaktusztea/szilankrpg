@@ -175,6 +175,10 @@ A fegyver forgatás-kategóriája.
 
 A fegyver [Felszerelés keretet](010_03_06_felszereles.md) terhelő pontja.
 
+## ⚜️ Akadály
+
+Csak akkor szerepel, ha nem `0`. Az itt megadott [Akadály állapotot](010_03_07_akadaly.md) váltja ki a fegyver, ha egész nap cipeled. Harcértéket nem módosít.
+
 ## ⚜️ Extrák
 
 Speciális, feltételekhez kötött tulajdonságok, hatások. Leírásukat lásd: [Fegyver Extrák](068_01_03_fegyver_extrak.md).

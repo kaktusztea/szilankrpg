@@ -2919,7 +2919,7 @@ Adatmodell:
 
 A hosszútávú viselet Akadály-fejezete (md/010_03_07) külön, KM-mérlegeléses, nem próba-EH.
 Akadály állapot (`felszereles.ts → akadályÁllapot`): a viselt források közül a legnagyobb `konstansok.akadály_állapot` érték
-(fém páncél hajlékony / merev, pajzs kis / közepes / nagy); nem-fém páncél 0; „úton” kikapcsolva 0.
+(fém páncél hajlékony / merev, pajzs kis / közepes / nagy) vagy fegyver-`akadály` (`fegyverek_v2.json`); nem-fém páncél 0; „úton” kikapcsolva 0.
 ```
 
 ---
@@ -3818,12 +3818,12 @@ String (idea 0) vagy [alap, idea] pár:
 ### 40.7 Felszerelés tömörítése
 
 ```
-Ha üres (nincs kézi tárgy, minden nálad van, úton: igen): kihagyható.
-Különben "fl": { t?: [[név, méret, hely?], ...], fh?: [[fegyver index, hely], ...], ph?: hely, ut?: 0 }
+Ha üres (nincs kézi tárgy, minden nálad van, úton: nem): kihagyható.
+Különben "fl": { t?: [[név, méret, hely?], ...], fh?: [[fegyver index, hely], ...], ph?: hely, ut?: 1 }
   t    = felszerelés.tárgyak (méret: kicsi/közepes/nagy; hely: nincs/külső)
   fh   = a nem nálad lévő fegyverek (a link sorrendje szerinti index; az id nem utazik)
   ph   = pajzs.hely (a páncélé a "pa" objektumban)
-  ut   = 0, ha felszerelés.úton === false
+  ut   = 1, ha felszerelés.úton
 
 Példa: {"fl": {"t": [["Hátizsák", "közepes"]], "fh": [[2, "nincs"]]}}
 ```

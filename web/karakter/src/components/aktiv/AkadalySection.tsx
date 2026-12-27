@@ -17,7 +17,7 @@ const ÁLLAPOT_HATÁS: Record<number, string> = {
   2: 'Státusz: Fizikai (2) + napi táv negyede (hátráltatja a csapatot)',
 };
 
-const VISELVE_LABEL = 'viselve';
+const viselveLabel = (f: AkadályForrás) => (f.típus === 'fegyver' ? 'nálad' : 'viselve');
 const KÜLSŐ_LABEL = 'külső tárolóban';
 const NINCS_LABEL = 'nincs nálad';
 
@@ -25,10 +25,10 @@ const NINCS_LABEL = 'nincs nálad';
  * Akadály accordion (✏️ overlay, a Felszerelés accordion alatt).
  *
  * Informatív (read-only) származtatott panel: a tartós viselet/cipelés Akadály-állapota
- * (md/010_03_07) a viselt páncél/pajzs alapján. Nem additív - a legnagyobb forrás számít.
+ * (md/010_03_07) a viselt páncél/pajzs és a cipelt fegyverek alapján. Nem additív - a legnagyobb forrás számít.
  * A header pöttyökkel jelzi az állapotot (üres/teli), mint a Felszerelés accordion.
  *
- * A páncél/pajzs "viselve / külső tárolóban / nincs nálad" háromállapota UGYANAZT a tárolót
+ * A források "viselve (fegyver: nálad) / külső tárolóban / nincs nálad" háromállapota UGYANAZT a tárolót
  * írja, mint a Felszerelés accordion AUTO-sorai (`helyBeállítva`) - egy igazságforrás, csak egy második belépési pont.
  */
 export function AkadalySection({ karakter, setKarakter, data }: Props) {
@@ -39,8 +39,7 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
   // A pötty-skála a maximális lehetséges állapot; teli = aktuális állapot.
   const MAX = Math.max(...Object.values(data.konstansok.akadály_állapot));
 
-  // Default: igen (missing field = on); only an explicit false turns it off.
-  const úton = karakter.felszerelés.úton !== false;
+  const úton = karakter.felszerelés.úton === true;
 
   /** "Úton vagy" kapcsoló: az Akadály büntetései csak ekkor hatnak (md/010_03_07). */
   function setÚton(be: boolean) {
@@ -49,13 +48,13 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
 
   /** A forrás áthelyezése; `hely` nélkül = viselve. */
   function válaszd(forrás: AkadályForrás, hely?: Hely) {
-    setKarakter(prev => (prev ? helyBeállítva(prev, forrás.típus, hely) : prev));
+    setKarakter(prev => (prev ? helyBeállítva(prev, forrás.kulcs, hely) : prev));
     setPicker(null);
   }
 
   function chipLabel(forrás: AkadályForrás): string {
     if (!forrás.viselve) return forrás.külső ? KÜLSŐ_LABEL : NINCS_LABEL;
-    return VISELVE_LABEL;
+    return viselveLabel(forrás);
   }
 
   return (
@@ -83,7 +82,7 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
       )}
 
       {források.length === 0 ? (
-        <p className="akadaly-ures">Nincs olyan felszerelés (fém páncél / közepes-nagy pajzs), ami Akadályt okozna.</p>
+        <p className="akadaly-ures">Nincs olyan felszerelés (fém páncél / közepes-nagy pajzs / nagy fegyver), ami Akadályt okozna.</p>
       ) : (
         <table className="felsz-table">
           <thead>
@@ -91,7 +90,7 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
           </thead>
           <tbody>
             {források.map(forrás => (
-              <tr key={forrás.név} className={forrás.viselve && forrás.állapot > 0 ? '' : 'felsz-row-off'}>
+              <tr key={forrás.kulcs} className={forrás.viselve && forrás.állapot > 0 ? '' : 'felsz-row-off'}>
                 <td>{forrás.név}</td>
                 <td style={{ textAlign: 'center' }}>{forrás.állapot > 0 ? forrás.állapot : '-'}</td>
                 <td>
@@ -108,7 +107,7 @@ export function AkadalySection({ karakter, setKarakter, data }: Props) {
       {picker && (
         <OverlayPortal dismissible onClose={() => setPicker(null)}>
           <div className="kep-prompt-box felsz-picker">
-            <button className="felsz-picker-opt" onClick={() => válaszd(picker)}>{VISELVE_LABEL}</button>
+            <button className="felsz-picker-opt" onClick={() => válaszd(picker)}>{viselveLabel(picker)}</button>
             <button className="felsz-picker-opt" onClick={() => válaszd(picker, 'külső')}>{KÜLSŐ_LABEL}</button>
             <button className="felsz-picker-opt" onClick={() => válaszd(picker, 'nincs')}>{NINCS_LABEL}</button>
           </div>

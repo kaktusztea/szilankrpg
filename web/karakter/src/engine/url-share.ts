@@ -60,7 +60,7 @@ interface CompactKarakter {
   tf: (string | [string, number])[];
   pa?: Record<string, string | number | boolean>;
   pj?: string;
-  fl?: { t?: [string, string, string?][]; fh?: [number, string][]; ph?: string; ut?: 0 };
+  fl?: { t?: [string, string, string?][]; fh?: [number, string][]; ph?: string; ut?: 1 };
   sh?: string;
 }
 
@@ -128,8 +128,7 @@ function compactEncode(k: Karakter): CompactKarakter {
     const fh = k.fegyverek.flatMap((f, i): [number, string][] => (f.hely ? [[i, f.hely]] : []));
     if (fh.length) fl.fh = fh;
     if (k.pajzs.hely) fl.ph = k.pajzs.hely;
-    // úton defaults to igen: only the explicit "nem" is encoded
-    if (k.felszerelés.úton === false) fl.ut = 0;
+    if (k.felszerelés.úton) fl.ut = 1;
     if (Object.keys(fl).length) c.fl = fl;
   }
 
@@ -215,7 +214,7 @@ function compactDecode(c: CompactKarakter): Omit<Karakter, 'uid' | 'mentés_dát
         méret: méret as 'kicsi' | 'közepes' | 'nagy',
         ...helyMező(hely),
       })) || [],
-      úton: c.fl?.ut !== 0,
+      úton: c.fl?.ut === 1,
     },
     előtörténet: { ...DEFAULT_ELOTORTENET, ...(c.sh ? { származás_helye: c.sh } : {}) },
     kiterjesztés_negálva: [],

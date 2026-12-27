@@ -280,9 +280,10 @@ erőbónusz-limit
   0-5           tőrök, könnyű, finom pengék
 
 akadály
-  0 / 1 / 2: hosszú cipelésnél mennyire
-  akadályoz, harcértéket nem módosít
-  (lásd: Páncél MGT, Akadály)
+  0 / 1 / 2: egész napos cipelésnél
+  ekkora Akadály állapotot vált ki,
+  harcértéket nem módosít
+  (lásd: Akadály fejezet)
 ```
 
 <br />

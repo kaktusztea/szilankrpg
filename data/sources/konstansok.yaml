@@ -31,6 +31,7 @@ közös_nyelv: "Közös (pyarroni)"
 szilánk_max: 3
 
 # Akadály állapot kiváltói (md/010_03_07): a viselt források közül a legnagyobb számít.
+# A fegyvereké a saját rekordjukban van (fegyverek.yaml `akadály`); a pajzsok adatlapja innen kapja.
 # Csak FÉM páncél vált ki Akadályt; a skála hossza a tábla legnagyobb értéke.
 akadály_állapot:
   fém_páncél_hajlékony: 1

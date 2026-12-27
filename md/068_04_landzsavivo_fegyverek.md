@@ -59,7 +59,7 @@ Bot, hosszú
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: kétkezes
-  Felszerelés pont: 2;  Akadály: 1
+  Felszerelés pont: 2
   Extrák:
     Lefegyverzésre kevésbé alkalmas
     Manőver Lábkirántás könnyebb

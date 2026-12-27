@@ -175,10 +175,14 @@ def _fegyver_json(r):
     }
 
 
+def _pajzs_meret(w):
+    return w["név"].split()[0].lower()   # "Nagy Pajzs" -> nagy
+
+
 def felszereles_pont(w):
     """MAX(forgatás pont, súly pont), md/010_03_06. The only place of the rule: md, wiki and webapp read the result."""
     if w["kategória"] == "pajzs":
-        return _FELSZERELES["pajzs_pont"][w["név"].split()[0].lower()]
+        return _FELSZERELES["pajzs_pont"][_pajzs_meret(w)]
     return max(_FELSZERELES["forgatás_pont"][w["módok"][0]["Forgatás"]], _FELSZERELES["súly_pont"][w["súly"]])
 
 
@@ -204,6 +208,8 @@ def build():
         r["extrák"] = [{"id": eid, "név": _EXTRAK.get(eid, {}).get("név", eid)} for eid in r.get("extrák", [])]
     fegyverek = generalt + fixed
     for w in fegyverek:
+        if w["kategória"] == "pajzs":   # md/010_03_07: the shields' Akadály lives in konstansok.yaml (the webapp reads it from there)
+            w["akadály"] = _FO_K["akadály_állapot"][f"pajzs_{_pajzs_meret(w)}"]
         w.setdefault("felszerelés_pont", felszereles_pont(w))   # own value in fegyverek_fixed.json wins (Garott)
         if ero := w.pop("erő_követelmény"):   # md/064_02_06: one more usage requirement
             w["használat_követelmény"] = [*w.get("használat_követelmény", []), {

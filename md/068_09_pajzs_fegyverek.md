@@ -51,7 +51,7 @@ Közepes Pajzs
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
-  Felszerelés pont: 1
+  Felszerelés pont: 1;  Akadály: 1
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas
@@ -72,7 +72,7 @@ Nagy Pajzs
   Sebzésjelleg: zúzó
   Sebzéstípus: elsődleges
   Forgatás: egykezes
-  Felszerelés pont: 2
+  Felszerelés pont: 2;  Akadály: 2
   Extrák:
     Belharcos fegyver
     Manőver Áttörés alkalmas

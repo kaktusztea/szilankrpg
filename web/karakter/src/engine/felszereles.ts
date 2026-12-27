@@ -132,11 +132,13 @@ export function fizikaiTulajdonság(tulajdonság: string, data: Pick<GameData, '
 // Akadály: hosszútávú viselet, barangolás (md/010_03_07_akadaly.md)
 // ============================================================
 
-/** Egy akadály-forrás (páncél vagy pajzs) hozzájárulása. */
+/** Egy akadály-forrás (páncél, pajzs vagy fegyver) hozzájárulása. */
 export interface AkadályForrás {
   /** Megjelenítendő név (a felszerelés-sor neve). */
   név: string;
-  típus: 'páncél' | 'pajzs';
+  típus: 'páncél' | 'pajzs' | 'fegyver';
+  /** A felszerelés-sor kulcsa (`helyBeállítva`). */
+  kulcs: string;
   /** Külső tárolóban van. */
   külső: boolean;
   /** Az általa kiváltott Akadály-állapot (1 vagy 2; 0 = nem vált ki). */
@@ -148,7 +150,7 @@ export interface AkadályForrás {
 interface AkadályÁllapot {
   /** A végső Akadály-állapot: a viselt források állapotainak MAX-a (nem additív). 0 = nincs. */
   állapot: number;
-  /** A két potenciális forrás (páncél / pajzs) - akkor is megjelenítve, ha épp nem viselt (0 állapot). */
+  /** A potenciális források (páncél / pajzs / Akadály értékű fegyverek) - akkor is megjelenítve, ha épp nem viselt (0 állapot). */
   források: AkadályForrás[];
 }
 
@@ -156,10 +158,10 @@ interface AkadályÁllapot {
  * Akadály-állapot a tartós viselet/cipelés szabálya szerint (md/010_03_07).
  *
  * Kiváltók (bármelyik a legnagyobbat adja - NEM additív):
- * - 1. állapot: hajlékony FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY közepes pajzs
- * - 2. állapot: merev FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY nagy pajzs
+ * - 1. állapot: hajlékony FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY közepes pajzs VAGY `akadály: 1` fegyver
+ * - 2. állapot: merev FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY nagy pajzs VAGY `akadály: 2` fegyver
  *
- * ponytail: a páncél/pajzs "viselve" eldöntését a felszerelésSorok `számít` flagje adja (egy
+ * ponytail: a "viselve" eldöntését a felszerelésSorok `számít` flagje adja (egy
  * igazságforrás a Felszerelés accordionnal) - csak a viselt forrás számít az állapotba. A nem-fém
  * páncél (bőr/posztó) és a kis pajzs soha nem vált ki Akadályt.
  */
@@ -173,19 +175,25 @@ export function akadályÁllapot(karakter: Karakter, data: GameData): AkadályÁ
     const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
     // Akadályt csak FÉM páncél vált ki (bőr/posztó nem).
     const állapot = !struktúra?.fém ? 0 : struktúra.merev ? ak.fém_páncél_merev : ak.fém_páncél_hajlékony;
-    források.push({ név: páncélSor.név, típus: 'páncél', külső: páncélSor.külső, állapot, viselve: páncélSor.számít });
+    források.push({ név: páncélSor.név, típus: 'páncél', kulcs: páncélSor.kulcs, külső: páncélSor.külső, állapot, viselve: páncélSor.számít });
   }
 
   const pajzsSor = sorok.find(s => s.típus === 'pajzs');
   if (pajzsSor) {
     const állapot = { nagy: ak.pajzs_nagy, közepes: ak.pajzs_közepes, kis: ak.pajzs_kis }[karakter.pajzs.méret] ?? 0;
-    források.push({ név: pajzsSor.név, típus: 'pajzs', külső: pajzsSor.külső, állapot, viselve: pajzsSor.számít });
+    források.push({ név: pajzsSor.név, típus: 'pajzs', kulcs: pajzsSor.kulcs, külső: pajzsSor.külső, állapot, viselve: pajzsSor.számít });
+  }
+
+  for (const f of karakter.fegyverek) {
+    const állapot = lookupFegyver(data.fegyverek, f.alap)?.akadály ?? 0;
+    const sor = sorok.find(s => s.típus === 'fegyver' && s.kulcs === f.id);
+    if (sor && állapot > 0) források.push({ név: sor.név, típus: 'fegyver', kulcs: sor.kulcs, külső: sor.külső, állapot, viselve: sor.számít });
   }
 
   // Az Akadály büntetései CSAK 1 nap viselet/utazás után hatnak (md/010_03_07) - a "úton" kapcsoló
-  // aktiválja (alapból BE: hiányzó mező = igen, csak explicit false kapcsolja ki). Kikapcsolva a végső állapot 0 (nincs warning / státusz), de a `források` lista marad,
+  // aktiválja (hiányzó mező = nem). Kikapcsolva a végső állapot 0 (nincs warning / státusz), de a `források` lista marad,
   // hogy a UI mutassa a potenciális forrásokat.
-  if (karakter.felszerelés.úton === false) {
+  if (!karakter.felszerelés.úton) {
     return { állapot: 0, források };
   }
 

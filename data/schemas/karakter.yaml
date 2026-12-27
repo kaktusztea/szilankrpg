@@ -87,7 +87,7 @@ felszerelés:
     - név: ""
       méret: "közepes"         # kicsi (0 pont) / közepes (1) / nagy (2)
       hely: "nincs"            # opcionális: "nincs" (nincs nálad) / "külső" (külső tárolóban: lovon, szekéren); hiányzik → nálad van. A nincs/külső nem számít a terhelésbe
-  úton: true                   # opcionális, hiányzik → igen (a simben: nem). Az Akadály büntetései (md/010_03_07) CSAK 1 nap viselet után hatnak - ez a kapcsoló aktiválja. false → nincs Akadály-hatás; true → a viselt fém páncél / közepes-nagy pajzs "Fizikai (N)" státuszt ad
+  úton: false                  # opcionális, hiányzik → nem. Az Akadály büntetései (md/010_03_07) CSAK 1 nap viselet után hatnak - ez a kapcsoló aktiválja. false → nincs Akadály-hatás; true → a viselt fém páncél / közepes-nagy pajzs / nagy fegyver "Fizikai (N)" státuszt ad
 
 jegyzetek: ""                   # Szabad szöveges jegyzetmező
 

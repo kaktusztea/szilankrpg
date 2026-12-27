@@ -58,6 +58,7 @@ describe('url-share encode/decode roundtrip', () => {
     const d = roundtrip({ ...karakter, fegyverek: [a, { ...b, hely: 'külső' }], pajzs: { méret: 'nagy', hely: 'nincs' }, páncél: { ...karakter.páncél, hely: 'külső' } });
     expect([...d.fegyverek.map(f => f.hely), d.pajzs.hely, d.páncél.hely]).toEqual([undefined, 'külső', 'nincs', 'külső']);
     expect(roundtrip({ ...karakter, pajzs: { méret: 'nagy', hely: 'x' as never } }).pajzs).toEqual({ méret: 'nagy' });
+    expect([undefined, false, true].map(úton => roundtrip({ ...karakter, felszerelés: { tárgyak: [], úton } }).felszerelés.úton)).toEqual([false, false, true]);
   });
 
   it('resets non-shared fields (uid, session) on decode', () => {

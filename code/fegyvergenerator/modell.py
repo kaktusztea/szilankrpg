@@ -114,7 +114,7 @@ class Fegyver:
     szálfegyver_nyélanyag: str = "sima"   # sima/fanyelű/vasaltszárú/tömörszárú - súly/SP hatás
     erőbónusz_limit: int = 99        # SP-re alkalmazható Erőbónusz plafonja (md/064_02_06); 99 = nincs plafon; passthrough (Erő=0 bázist nem érinti)
     forgatás: str = ""                # felülírás (séma: forgatás); "" = a hossz-táblából
-    akadály: int = 0                  # 0/1/2 - utazásnál mennyire akadályoz; NINCS harcérték-hatás, csak leíró/logisztikai
+    akadály: int = 0                  # 0/1/2 - Akadály állapot 1 nap cipelés után (md/010_03_07); NINCS harcérték-hatás
 
     def modok(self, ero=2):
         """Fegyvermódonként (fogás × aktor) a végső harcértékek.

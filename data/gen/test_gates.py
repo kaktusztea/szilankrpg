@@ -557,6 +557,8 @@ class MdFegyverBlokk(unittest.TestCase):
         self.assertEqual(pont('egykezes', kategória='pajzs', név='Nagy Pajzs'), 2)
         kész = {w['név']: w['felszerelés_pont'] for w in self.export.build()}
         self.assertEqual([kész['Garott'], kész['Balta']], [0, 1])   # Garott: own value in fegyverek_fixed.json
+        akadály = {w['név']: w['akadály'] for w in self.export.build()}
+        self.assertEqual([akadály[n] for n in ('Kis Pajzs', 'Közepes Pajzs', 'Nagy Pajzs', 'Bot, hosszú', 'Pika, széles hegyű')], [0, 1, 2, 0, 2])
         self.assertIn('  Felszerelés pont: 2;  Akadály: 1\n', self.sync.blokk(self._fegyver('kétkezes', akadály=1, felszerelés_pont=2)))
 
 

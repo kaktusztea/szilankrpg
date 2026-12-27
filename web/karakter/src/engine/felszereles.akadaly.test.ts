@@ -1,6 +1,6 @@
 /**
  * Akadály pure logika önteszt (engine/felszereles.ts, md/010_03_07_akadaly.md).
- * Fedi: a szabály példáit - fém páncél merev/hajlékony, pajzs méret, nem-fém kizárás,
+ * Fedi: a szabály példáit - fém páncél merev/hajlékony, pajzs méret, fegyver, nem-fém kizárás,
  * nem-additív MAX, és a "viselve" háromállapot (külső/nincs → nem számít).
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -110,6 +110,23 @@ describe('akadályÁllapot', () => {
   });
 });
 
+describe('akadályÁllapot - fegyverek (az adatlap Akadály értéke)', () => {
+  const fut = (...fegyverek: [alap: string, hely?: 'külső' | 'nincs'][]) => akadályÁllapot({
+    ...base, felszerelés: útonFelsz(),
+    fegyverek: fegyverek.map(([alap, hely], i) => ({ id: `f${i}`, alap, név: '', anyag: 'acél', idea: 0, hely })),
+  }, data);
+
+  it('a legnagyobb nálad lévő számít; a külső tárolóban / nem nálad lévő nem', () => {
+    expect(fut(['Lándzsa, átlagos']).állapot).toBe(1);
+    expect(fut(['Lándzsa, átlagos'], ['Alabárd']).állapot).toBe(2);
+    expect(fut(['Lándzsa, átlagos'], ['Alabárd', 'külső'], ['Pika, széles hegyű', 'nincs']).állapot).toBe(1);
+  });
+
+  it('Akadály nélküli fegyver nem forrás; a hosszú Bot és a Kopja sem', () => {
+    expect(fut(['Tőr'], ['Bot, hosszú'], ['Kopja, harci']).források.filter(f => f.típus === 'fegyver')).toEqual([]);
+  });
+});
+
 describe('akadályÁllapot - "úton" gate (md/010_03_07: csak 1 nap után hat)', () => {
   it('úton=false: viselt merev páncél → állapot 0, de a forrás látszik', () => {
     const k: Karakter = {
@@ -123,13 +140,13 @@ describe('akadályÁllapot - "úton" gate (md/010_03_07: csak 1 nap után hat)',
     expect(r.források.find(f => f.név.includes('lemez'))).toMatchObject({ állapot: 2, viselve: true });
   });
 
-  it('úton hiányzik (default = igen): viselt nagy pajzs → állapot 2', () => {
+  it('úton hiányzik (default = nem): viselt nagy pajzs → állapot 0', () => {
     const k: Karakter = {
       ...base,
       pajzs: { méret: 'nagy' },
       felszerelés: { tárgyak: [] },
     };
-    expect(akadályÁllapot(k, data).állapot).toBe(2);
+    expect(akadályÁllapot(k, data).állapot).toBe(0);
   });
 
   it('úton=true: ugyanaz a nagy pajzs → állapot 2', () => {

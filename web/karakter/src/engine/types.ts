@@ -187,7 +187,7 @@ export interface Karakter {
   távfegyverek: TavfegyverPeldany[];
   páncél: PancelPeldany;
   pajzs: PajzsPeldany;
-  felszerelés: { tárgyak: FelszerelésTárgy[]; /** Default igen: hiányzó = true, csak explicit false = nem. */ úton?: boolean };
+  felszerelés: { tárgyak: FelszerelésTárgy[]; /** Hiányzó = nem. */ úton?: boolean };
   előtörténet: Előtörténet;
   jegyzetek: string;
   napló: NaploBejegyzes[];
