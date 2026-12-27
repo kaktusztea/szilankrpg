@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
-import type { OverlayState } from '../components/AppOverlays';
+import type { SetOverlay } from './overlay-state';
 import { generateUid } from '../engine/file-ops';
 import { decodeKarakterFromHash } from '../engine/url-share';
-import { readSlots } from './slot-utils';
+import { azonosNevűSlot } from './slot-utils';
 
 export function useUrlImport(
   data: GameData | null,
-  setOverlay: <K extends keyof OverlayState>(key: K, value: OverlayState[K]) => void,
+  setOverlay: SetOverlay,
   importKarakter: (k: Karakter, overwriteUid: string | false) => void,
 ) {
   const hashImportDone = useRef(false);
@@ -25,8 +25,7 @@ export function useUrlImport(
       return;
     }
     const imported = result.karakter;
-    const slots = readSlots();
-    const match = slots.find(s => s.név === imported.név && s.tsz === imported.tsz);
+    const match = azonosNevűSlot(imported);
     imported.uid = generateUid();
     if (match) {
       setOverlay('importConfirm', { karakter: imported, matchUid: match.uid });

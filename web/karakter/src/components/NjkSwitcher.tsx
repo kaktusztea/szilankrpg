@@ -72,13 +72,13 @@ export function NjkSwitcher({ aktív, data, onLoad, onLoadError }: Props) {
           <button
             key={s.uid}
             className={`njk-box${s.uid === aktív.uid ? ' njk-box-active' : ''}${halott ? ' njk-box-halott' : ''}`}
-            style={stat ? { '--ep-arány': stat.arány, '--ep-szín': epSzín(stat.arány) } as React.CSSProperties : undefined}
+            style={stat ? { '--ep-arány': stat.arány, '--ep-szín': epSzín(stat.arány) } : undefined}
             {...pressProps(s.uid)}
           >
             {jel?.betű && (
               <span
                 className="njk-jel"
-                style={{ '--jel-szín': jel.szín } as React.CSSProperties}
+                style={{ '--jel-szín': jel.szín }}
                 title={jel.jegyzet || 'Jegyzet írása'}
                 // Betű-karika tap: jegyzet popup. A pointer eseményeket elnyeljük, hogy a chip
                 // long-press/váltás logikája (pressProps) ne induljon el a betűn.

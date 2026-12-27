@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import type { OverlayState } from '../components/AppOverlays';
+import type { OverlayState } from './overlay-state';
 import { TOAST_DURATION_MS } from '../ui-constants';
-import { nestedEscapeActive } from './useEscapeClose';
+import { nestedEscapeActive } from './escape-verem';
 
 const INITIAL_OVERLAYS: OverlayState = {
   showSzilánkPicker: false, showSlotList: false,
@@ -73,5 +73,5 @@ export function useOverlays() {
     return () => document.removeEventListener('click', handler);
   }, [closeTopmost]);
 
-  return { overlays, setOverlay, setOverlays, anyOverlayOpen, INITIAL_OVERLAYS };
+  return { overlays, setOverlay };
 }

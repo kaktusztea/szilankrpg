@@ -3,7 +3,6 @@ import type { Karakter } from '../../engine/types';
 
 interface Props {
   karakter: Karakter;
-  matchUid: string;
   onOverwrite: () => void;
   onNewCopy: () => void;
   onCancel: () => void;

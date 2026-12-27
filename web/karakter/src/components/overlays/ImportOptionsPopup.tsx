@@ -1,8 +1,14 @@
+import { useRef, useState } from 'react';
 import { Ikon } from '../common/Ikon';
-import { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import jsQR from 'jsqr';
-import { FEEDBACK_TIMEOUT_MS } from '../../ui-constants';
+import { OverlayPortal } from '../common/OverlayPortal';
+import { kirajzolásUtán, useNativDialogus } from '../../hooks/useNativDialogus';
+import { qrKépből, type QrOlvasás } from '../../engine/qr-kep';
+import { ToltoGomb } from './ToltoGomb';
+
+const QR_HIBA = {
+  nincs_qr: 'Nem található QR kód a képen.',
+  olvashatatlan: 'A képfájl nem olvasható.',
+};
 
 interface Props {
   onFileLoad: () => void;
@@ -13,160 +19,86 @@ interface Props {
 /** 📥 Importálás popup: JSON fájlból, vágólapról, vagy QR kód képfájlból. */
 export function ImportOptionsPopup({ onFileLoad, onClipboardLoad, onClose }: Props) {
   const [clipError, setClipError] = useState('');
-  const [loadingFile, setLoadingFile] = useState(false);
   const [qrError, setQrError] = useState('');
+  const [loadingFile, setLoadingFile] = useState(false);
   const [loadingQr, setLoadingQr] = useState(false);
   const qrInputRef = useRef<HTMLInputElement>(null);
 
-  // Escape: close this popup only (capture phase + stopPropagation prevents parent overlays from closing)
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        e.stopImmediatePropagation();
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKey, true);
-    return () => document.removeEventListener('keydown', onKey, true);
-  }, [onClose]);
-
-  // Close popup when native file dialog steals focus (window blur), or fallback timeout.
-  // Only for JSON file load - QR image picker needs the popup alive for the onChange callback.
-  useEffect(() => {
-    if (!loadingFile) return;
-    const finish = () => onClose();
-    window.addEventListener('blur', finish, { once: true });
-    const t = setTimeout(finish, FEEDBACK_TIMEOUT_MS);
-    return () => { window.removeEventListener('blur', finish); clearTimeout(t); };
-  }, [loadingFile, onClose]);
-
-  // Reset QR loading state when window regains focus (user returned from file picker)
-  useEffect(() => {
-    if (!loadingQr) return;
-    const reset = () => setLoadingQr(false);
-    window.addEventListener('focus', reset, { once: true });
-    const t = setTimeout(reset, FEEDBACK_TIMEOUT_MS);
-    return () => { window.removeEventListener('focus', reset); clearTimeout(t); };
-  }, [loadingQr]);
-
-  const handleBackdrop = (e: React.MouseEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).classList.contains('kep-prompt-overlay')) {
-      e.stopPropagation();
-      onClose();
-    }
-  };
+  // The popup closes when the JSON dialog opens. The QR image picker needs it alive for its onChange.
+  useNativDialogus(loadingFile, 'blur', onClose);
+  useNativDialogus(loadingQr, 'focus', () => setLoadingQr(false));
 
   function handleFileLoad() {
-    if (loadingFile) return;
     setLoadingFile(true);
-    // WORKAROUND: double-rAF-paint - ensures spinner paints before blocking native file dialog
-    requestAnimationFrame(() => requestAnimationFrame(() => onFileLoad()));
+    kirajzolásUtán(onFileLoad);
+  }
+
+  function handleQrPick() {
+    setLoadingQr(true);
+    kirajzolásUtán(() => qrInputRef.current?.click());
+  }
+
+  function átad(olvasás: QrOlvasás, setHiba: (msg: string) => void) {
+    if ('szöveg' in olvasás) onClipboardLoad(olvasás.szöveg);
+    else setHiba(QR_HIBA[olvasás.hiba]);
+  }
+
+  async function handleQrImageSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const input = e.target;
+    const file = input.files?.[0];
+    setQrError('');
+    if (!file) return;
+    átad(await qrKépből(file), setQrError);
+    input.value = ''; // the same file can be picked again
   }
 
   async function handleClipboard() {
     setClipError('');
+    const szöveg = await vágólapSzöveg();
+    if (szöveg) { onClipboardLoad(szöveg); return; }
     try {
-      // Try text first
-      const text = await navigator.clipboard.readText();
-      if (text.trim()) { onClipboardLoad(text.trim()); return; }
-    } catch { /* text read failed, try image */ }
-
-    // Try reading image from clipboard (e.g. copied QR code image)
-    try {
-      const items = await navigator.clipboard.read();
-      for (const item of items) {
-        const imageType = item.types.find(t => t.startsWith('image/'));
-        if (imageType) {
-          const blob = await item.getType(imageType);
-          const objectUrl = URL.createObjectURL(blob);
-          const decoded = await decodeQrFromUrl(objectUrl);
-          if (decoded) { onClipboardLoad(decoded); return; }
-          setClipError('Nem található QR kód a képen.');
-          return;
-        }
-      }
-      setClipError('A vágólap üres.');
+      const kép = await vágólapKép();
+      if (kép) átad(await qrKépből(kép), setClipError);
+      else setClipError('A vágólap üres.');
     } catch {
       setClipError('Nincs hozzáférés a vágólaphoz.');
     }
   }
 
-  /** QR text from an image object URL: string = decoded, null = no QR on the image, undefined = unreadable image. */
-  function decodeQrFromUrl(objectUrl: string): Promise<string | null | undefined> {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth || img.width;
-        canvas.height = img.naturalHeight || img.height;
-        const ctx = canvas.getContext('2d')!;
-        ctx.drawImage(img, 0, 0);
-        URL.revokeObjectURL(objectUrl);
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        resolve(jsQR(imageData.data, canvas.width, canvas.height)?.data || null);
-      };
-      img.onerror = () => { URL.revokeObjectURL(objectUrl); resolve(undefined); };
-      img.src = objectUrl;
-    });
-  }
-
-  function handleQrImageSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    setQrError('');
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    // SVG files need special handling: inject width/height for proper rasterization
-    if (file.type === 'image/svg+xml' || file.name.endsWith('.svg')) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        let svgText = reader.result as string;
-        // Extract viewBox dimensions and inject as width/height
-        const vbMatch = svgText.match(/viewBox="0 0 (\d+) (\d+)"/);
-        if (vbMatch) {
-          svgText = svgText.replace('<svg ', `<svg width="${vbMatch[1]}" height="${vbMatch[2]}" `);
-        }
-        const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
-        loadImageAndDecode(URL.createObjectURL(blob));
-      };
-      reader.onerror = () => setQrError('A képfájl nem olvasható.');
-      reader.readAsText(file);
-    } else {
-      loadImageAndDecode(URL.createObjectURL(file));
-    }
-  }
-
-  async function loadImageAndDecode(objectUrl: string) {
-    const data = await decodeQrFromUrl(objectUrl);
-    if (data) onClipboardLoad(data);
-    else setQrError(data === undefined ? 'A képfájl nem olvasható.' : 'Nem található QR kód a képen.');
-    // Reset input so same file can be re-selected
-    if (qrInputRef.current) qrInputRef.current.value = '';
-  }
-
-  return createPortal(
-    <div className="kep-prompt-overlay" onClick={handleBackdrop}>
+  return (
+    <OverlayPortal dismissible onClose={onClose}>
       <div className="kep-prompt overlay-menu">
         <label className="overlay-label-center">Importálás</label>
 
-        <button className="menu-item" disabled={loadingFile} onClick={handleFileLoad}>
-          {loadingFile ? <span className="slot-btn-spinner" /> : <><Ikon név="mappa" /> JSON fájlból</>}
-        </button>
-
-        <button className="menu-item" disabled={loadingQr} onClick={() => {
-          if (loadingQr) return;
-          setLoadingQr(true);
-          requestAnimationFrame(() => requestAnimationFrame(() => qrInputRef.current?.click()));
-        }}>
-          {loadingQr ? <span className="slot-btn-spinner" /> : <><Ikon név="qr" /> QR kód képfájlból</>}
-        </button>
+        <ToltoGomb tölt={loadingFile} onClick={handleFileLoad}><Ikon név="mappa" /> JSON fájlból</ToltoGomb>
+        <ToltoGomb tölt={loadingQr} onClick={handleQrPick}><Ikon név="qr" /> QR kód képfájlból</ToltoGomb>
         <input ref={qrInputRef} type="file" accept="image/*" hidden onChange={handleQrImageSelect} />
 
-        <button className="menu-item" onClick={handleClipboard}><Ikon név="vágólap" /> Vágólapról<span className="slot-btn-label import-sub-hint">(URL / QR)</span></button>
+        <button className="menu-item" onClick={handleClipboard}>
+          <Ikon név="vágólap" /> Vágólapról<span className="slot-btn-label import-sub-hint">(URL / QR)</span>
+        </button>
 
         {clipError && <span className="import-clip-error">{clipError}</span>}
         {qrError && <span className="import-clip-error">{qrError}</span>}
       </div>
-    </div>,
-    document.body
+    </OverlayPortal>
   );
+}
+
+/** Text on the clipboard; empty when there is none or the browser does not hand it over. */
+async function vágólapSzöveg(): Promise<string> {
+  try {
+    return (await navigator.clipboard.readText()).trim();
+  } catch {
+    return '';
+  }
+}
+
+/** First image on the clipboard (e.g. a copied QR code). Throws when the browser denies access. */
+async function vágólapKép(): Promise<Blob | null> {
+  for (const item of await navigator.clipboard.read()) {
+    const képTípus = item.types.find(t => t.startsWith('image/'));
+    if (képTípus) return item.getType(képTípus);
+  }
+  return null;
 }

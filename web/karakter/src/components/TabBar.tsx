@@ -1,6 +1,6 @@
 import { useRef, useEffect, type ReactNode } from 'react';
 
-export interface TabDef { id: string; label: ReactNode; editOnly: boolean; }
+export interface TabDef { id: string; label: ReactNode; }
 
 interface Props {
   tabs: TabDef[];
@@ -32,7 +32,7 @@ export function TabBar({ tabs, activeTab, setActiveTab }: Props) {
   });
 
   return (
-    <nav className="tab-bar" ref={tabBarRef} style={{ '--tab-count': tabs.length } as React.CSSProperties}>
+    <nav className="tab-bar" ref={tabBarRef} style={{ '--tab-count': tabs.length }}>
       <div className="tab-indicator" ref={indicatorRef} />
       {[...tabs].reverse().map((tab) => {
         const i = tabs.indexOf(tab);

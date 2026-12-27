@@ -2,7 +2,6 @@ import { Ikon } from '../common/Ikon';
 import { OverlayPortal } from '../common/OverlayPortal';
 
 interface UndoEntry {
-  timestamp: number;
   leírás: string;
 }
 
@@ -16,6 +15,7 @@ interface Props {
 }
 
 export function UndoOverlay({ entries, selected, onSelect, onApply, onReset, onClose }: Props) {
+  const kijelölt = (i: number) => selected !== null && i <= selected;
   return (
     <OverlayPortal dismissible onClose={onClose}>
       <div className="kep-prompt overlay-undo">
@@ -26,9 +26,9 @@ export function UndoOverlay({ entries, selected, onSelect, onApply, onReset, onC
         </div>
         <div className="undo-list">
           {entries.map((entry, i) => (
-            <div key={entry.timestamp} onClick={() => onSelect(i)}
-              className={`undo-entry ${selected !== null && i <= selected ? 'undo-entry-selected' : ''} ${i === selected ? 'undo-entry-target' : ''}`}>
-              {selected !== null && i <= selected ? '●' : '○'} {entry.leírás}
+            <div key={i} onClick={() => onSelect(i)}
+              className={`undo-entry ${kijelölt(i) ? 'undo-entry-selected' : ''} ${i === selected ? 'undo-entry-target' : ''}`}>
+              {kijelölt(i) ? '●' : '○'} {entry.leírás}
             </div>
           ))}
         </div>

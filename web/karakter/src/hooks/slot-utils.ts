@@ -50,6 +50,18 @@ export function upsertSlotEntry(k: Karakter): void {
   writeSlots(slots);
 }
 
+/**
+ * Display name per uid. Nameless characters are numbered when there are several of them:
+ * oldest = 1 (`slots` is newest first).
+ */
+export function slotNevek(slots: SlotEntry[]): Map<string, string> {
+  const névtelenek = slots.filter(s => !s.név && !s.becenév).reverse();
+  const nevek = new Map<string, string>();
+  for (const s of slots) nevek.set(s.uid, s.név || s.becenév || 'Névtelen');
+  if (névtelenek.length > 1) névtelenek.forEach((s, i) => nevek.set(s.uid, `Névtelen ${i + 1}`));
+  return nevek;
+}
+
 /** Returns true if the slot list has reached MAX_KARAKTER_DB. */
 export function isSlotFull(): boolean {
   return readSlots().length >= MAX_KARAKTER_DB;
@@ -58,6 +70,11 @@ export function isSlotFull(): boolean {
 /** Van már ilyen uid-ú slot? */
 export function isUidTaken(uid: string): boolean {
   return readSlots().some(s => s.uid === uid);
+}
+
+/** Stored character with the same name and level: an import then asks whether to overwrite it. */
+export function azonosNevűSlot(k: Karakter): SlotEntry | undefined {
+  return readSlots().find(s => s.név === k.név && s.tsz === k.tsz);
 }
 
 /**

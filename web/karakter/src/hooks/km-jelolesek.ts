@@ -70,8 +70,8 @@ export function kombináltBetűk(tár: KmJelölésTár = readKmJelölések()): s
  *
  * 1. Ha ez a betű már szerepel valahol → ugyanazt a színt kapja (betű↔szín konzisztens).
  * 2. Különben a legkevésbé használt szabad színt választja (holtversenynél a paletta sorrendje dönt).
- *    ponytail: ha >12 eltérő betű van (paletta kimerül), a legritkábban használt szín ismétlődik -
- *    a KM-nek max 10 NJK-ja van, ez a gyakorlatban nem érhető el.
+ *    shortcut: 12 eltérő betű fölött (a paletta kimerül) a legritkábban használt szín ismétlődik; több szín kell,
+ *    ha a KM-nek 10-nél több NJK-ja lehet.
  *
  * @param betű a jelölő betű
  * @param tár a jelenlegi jelölés-tár (kizárható belőle a szerkesztett uid, ha kell)

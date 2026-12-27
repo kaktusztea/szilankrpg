@@ -6,22 +6,14 @@ import { UNDO_MAX } from '../ui-constants';
 function applyPatch(k: Karakter, patch: UndoPatch): Karakter {
   const field = patch.field as keyof Karakter;
   if ('op' in patch) {
-    const arr = [...(k[field] as unknown[])] ;
-    switch (patch.op) {
-      case 'add':
-        // Item was added → undo = remove it (find by equality)
-        { const idx = arr.findIndex(x => JSON.stringify(x) === JSON.stringify(patch.item));
-          if (idx >= 0) arr.splice(idx, 1);
-        }
-        break;
-      case 'remove':
-        // Item was removed → undo = re-insert at original index
-        arr.splice(patch.index, 0, patch.item);
-        break;
-      case 'update':
-        // Item was updated → undo = restore prev at index
-        if (patch.index < arr.length) arr[patch.index] = patch.prev;
-        break;
+    const arr = [...(k[field] as unknown[])];
+    if (patch.op === 'add') {
+      const idx = arr.findIndex(x => JSON.stringify(x) === JSON.stringify(patch.item));
+      if (idx >= 0) arr.splice(idx, 1);
+    } else if (patch.op === 'remove') {
+      arr.splice(patch.index, 0, patch.item);
+    } else if (patch.index < arr.length) {
+      arr[patch.index] = patch.prev;
     }
     return { ...k, [field]: arr };
   }
@@ -38,15 +30,25 @@ export function sanitizeUndo(raw: unknown): UndoEntry[] {
 function loadInitialUndo(): UndoEntry[] {
   try {
     const activeUid = localStorage.getItem('szilank_active');
-    if (activeUid) {
-      const charData = localStorage.getItem(`szilank_char_${activeUid}`);
-      if (charData) {
-        const p = JSON.parse(charData);
-        return sanitizeUndo(p._undo);
-      }
-    }
-    return [];
+    const charData = activeUid && localStorage.getItem(`szilank_char_${activeUid}`);
+    return charData ? sanitizeUndo(JSON.parse(charData)._undo) : [];
   } catch { return []; }
+}
+
+/** Every field but the notes and the journal, as scalar patches: the undo of a change that names no patches. */
+function teljesPillanatkép(k: Karakter): UndoPatch[] {
+  const { _undo, jegyzetek: _j, napló: _n, ...mezők } = structuredClone(k) as StoredKarakter;
+  return Object.entries(mezők).map(([field, prev]) => ({ field, prev }));
+}
+
+/** Put `entry` on the stack; an edit of the same element as the top one keeps the top's (older) previous value. */
+export function undoHozzáad(verem: UndoEntry[], entry: UndoEntry, nextValue?: unknown): UndoEntry[] {
+  const kulcs = coalesceKey(entry.patches);
+  const [felső, ...többi] = verem;
+  if (!kulcs || !felső || coalesceKey(felső.patches) !== kulcs) return [entry, ...verem].slice(0, UNDO_MAX);
+  // Back to the original value (e.g. erő 3→4→3): nothing left to undo.
+  if (nextValue !== undefined && isNoopAfterCoalesce(felső.patches, nextValue)) return többi;
+  return [{ ...entry, patches: felső.patches }, ...többi];
 }
 
 /** Fields eligible for coalescing (consecutive edits to same element merge into one entry). */
@@ -60,28 +62,16 @@ const COALESCE_FIELDS = new Set(['HM_TÉ', 'HM_VÉ', 'CM', 'jk', 'képzettségek
 export function coalesceKey(patches: UndoPatch[]): string | null {
   if (patches.length !== 1) return null;
   const p = patches[0];
+  if ('op' in p) {
+    if (!COALESCE_FIELDS.has(p.field)) return null;
+    const elem = (p.op === 'update' ? p.prev : p.item) as { id?: string; elem?: string } | null;
+    return `${p.field}:${elem?.id ?? ''}:${elem?.elem ?? ''}`;
+  }
   // 'session' is coalescable only when the caller opts in via an explicit ckey
   // discriminator (e.g. toggles like Páncél Igen/Nem). Discrete session events
   // (sebzés, taktika, státusz) omit ckey and stay as separate undo entries.
-  const eligible = COALESCE_FIELDS.has(p.field) || (p.field === 'session' && 'ckey' in p && !!(p as { ckey?: string }).ckey);
-  if (!eligible) return null;
-  if ('op' in p) {
-    // Array element: key by field + item identity
-    if (p.op === 'update') {
-      const prev = p.prev as Record<string, unknown>;
-      return `${p.field}:${prev?.['id'] ?? ''}:${prev?.['elem'] ?? ''}`;
-    }
-    if (p.op === 'add') {
-      const item = p.item as Record<string, unknown>;
-      return `${p.field}:${item?.['id'] ?? ''}:${item?.['elem'] ?? ''}`;
-    }
-    if (p.op === 'remove') {
-      const item = p.item as Record<string, unknown>;
-      return `${p.field}:${item?.['id'] ?? ''}:${item?.['elem'] ?? ''}`;
-    }
-  }
-  // Scalar field - include optional discriminator so edits to distinct
-  // sub-fields (e.g. individual tulajdonságok) don't coalesce into one entry.
+  if (!COALESCE_FIELDS.has(p.field) && !(p.field === 'session' && p.ckey)) return null;
+  // The discriminator keeps edits to distinct sub-fields (e.g. individual tulajdonságok) in separate entries.
   return p.ckey ? `${p.field}:${p.ckey}` : p.field;
 }
 
@@ -130,35 +120,8 @@ export function useUndo(
     if (testMode) setTestMode(false);
     if (!isDirty) setIsDirty(true);
 
-    // If no explicit patches, fall back to full scalar snapshot
-    const entry: UndoEntry = patches
-      ? { timestamp: Date.now(), leírás, patches }
-      : (() => {
-          const clone = structuredClone(k) as StoredKarakter;
-          delete clone._undo;
-          const { jegyzetek: _n, napló: _na, ...rest } = clone;
-          const allPatches: UndoPatch[] = Object.entries(rest).map(
-            ([field, prev]) => ({ field, prev })
-          );
-          return { timestamp: Date.now(), leírás, patches: allPatches };
-        })();
-
-    setUndoStack(prev => {
-      const newKey = coalesceKey(entry.patches);
-      if (newKey && prev.length > 0) {
-        const topKey = coalesceKey(prev[0].patches);
-        if (topKey === newKey) {
-          // Coalesce: keep the original patch (oldest prev value), update leírás + timestamp
-          const merged: UndoEntry = { timestamp: entry.timestamp, leírás: entry.leírás, patches: prev[0].patches };
-          // Noop detection: if the merged prev equals the post-modification value, drop the entry
-          if (nextValue !== undefined && isNoopAfterCoalesce(merged.patches, nextValue)) {
-            return prev.slice(1);
-          }
-          return [merged, ...prev.slice(1)].slice(0, UNDO_MAX);
-        }
-      }
-      return [entry, ...prev].slice(0, UNDO_MAX);
-    });
+    const entry: UndoEntry = { timestamp: Date.now(), leírás, patches: patches ?? teljesPillanatkép(k) };
+    setUndoStack(verem => undoHozzáad(verem, entry, nextValue));
   }, [testMode, isDirty, karakterRef, setTestMode, setIsDirty]);
 
   /** Sequential undo: apply patches from entry 0 through index (inclusive). */
