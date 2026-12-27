@@ -1226,52 +1226,7 @@ Deklaratív számítási szabályok dependency graph-ban:
 - **ArrayContext**: `buildArrayContext()` - tömbök (képzettségek, fortélyok, kp_tábla, harci_fortélyok, csatolt_mgt táblák)
 - **StringContext**: string-keyed lookup-okhoz (pl. páncél_kidolgozottság → csatolt_mgt tábla kulcs)
 
-#### Jelenlegi rules.json szabályok (54 db):
-| ID | Formula típus | Leírás |
-|----|--------------|--------|
-| ÉP | képlet | 28 + edzettség x 4 |
-| S1_max, S2_max, S3_max | képlet | ÉP/4, ÉP/2, ÉPx3/4 |
-| KÉ | képlet | alap + gyorsaság + intelligencia + tsz + fortélyMod |
-| TÉ_alap | képlet | alap + erő + ügyesség + gyorsaság + HM_TÉ |
-| VÉ_alap | képlet | alap + gyorsaság + ügyesség + HM_VÉ |
-| CÉ_alap | képlet | alap + önuralom + CM |
-| összes_kp | képlet | tsz x (perszint + intelligencia) |
-| összes_szekunder_kp | képlet | tsz x (szekunder_perszint + emlékezet) |
-| tulajdonság_pont_keret | képlet | alap + floor(tsz/2) |
-| manőver_pont | képlet | ceil(harcmodor_összeg / tsz) x 2 |
-| max_CM | képlet | tsz x max_cm_perszint |
-| max_HM | sum | harci fortélyok (MF is) + harcmodorok + alakzatharc |
-| max_HM_aszimmetria | képlet | floor(tsz / 2) |
-| kp_képzettségek | sum_lookup | képzettség szintek → KP tábla lookup → összeg |
-| kp_fortélyok | sum | fortély fok x kp_perfok összege |
-| kp_hm | képlet | (HM_TÉ + HM_VÉ) x kp.hm |
-| kp_cm | képlet | CM x kp.cm |
-| elköltött_kp | képlet | kp_képzettségek + kp_fortélyok + kp_hm + kp_cm |
-| maradék_kp | képlet | összes_kp + fortély_bónusz_kp + összes_szekunder_kp - elköltött_kp |
-| sfé_fizikai | képlet | struktúra + alapanyag + idea - rongálódás |
-| sfé_energia | képlet | struktúra + alapanyag + idea - rongálódás |
-| páncél_MGT | képlet | max(0, struktúra_mgt + alapanyag_mgt + csatolt_mgt + méret_mgt - erő) |
-| merevvért_TÉ_büntetés | if | if(merev, max(0, MGT - csökkentés), 0) |
-| képzettség_max_szint_primer | képlet | min(max_szint, tsz) |
-| képzettség_max_szint_szekunder | képlet | min(max_szint, tsz + plusz) |
-| fegyver_TÉ | képlet | alap + erő + ügy + gyor + HM + harcmodor + fegyver + MF + fortély |
-| fegyver_VÉ | képlet | alap + gyor + ügy + HM + harcmodor + fegyver + MF + fortély |
-| fegyver_SP | képlet | fegyver + min(erő, limit) + MF + fortély |
-| fegyver_harckeret | képlet | max(0, harcmodor + gyor - MGT + fortély) |
-| fegyver_támadások | képlet | 1 + floor(harckeret / sebesség) |
-| fortély_bónusz_kp | sum | KP bónusz fortélyok (negatív kp_perfok, Tartós sérültség is) |
-| kp_primer_képzettségek | sum_lookup | primer képzettség szintek → KP tábla |
-| kp_primer_fortélyok | sum | primer fortélyok fok x kp_perfok |
-| primer_költés | képlet | kp_primer_képzettségek + kp_primer_fortélyok + kp_hm + kp_cm |
-| primer_maradék | képlet | összes_kp + fortély_bónusz_kp - primer_költés |
-| páncél_struktúra_mgt | lookup | struktúrák tábla → mgt |
-| páncél_struktúra_sfé_* | lookup | struktúrák tábla → sfé_fizikai/energia |
-| páncél_merev, páncél_fém | lookup | struktúrák tábla → merev/fém flag |
-| páncél_alapanyag_* | lookup | fémalapanyagok tábla → mgt/sfé_bónusz |
-| páncél_méret_mgt | lookup | méret tábla → érték |
-| merevvért_TÉ_büntetés_csökkentés | lookup | merevvért_tábla → csökkentés |
-| páncél_csatolt_db | képlet | végtagvédettség + sisak |
-| páncél_lefedettség | if | if(van, 50 + végtagx10 + sisakx10, 0) |
+A szabályok teljes listája: [engine_spec §41.9](engine_spec.md#419-teljes-szabálylista).
 
 #### TS-ben maradó logika (nem deklaratív):
 - Fájdalomtűrés enyhítés (küszöb-tábla lookup)
@@ -1283,22 +1238,22 @@ Minden adat `fetchJson`-nel:
 - `tables/tavfegyverek_v2.json` - távfegyver adatok (a pajzs-adatok a `fegyverek_v2.json` pajzs-entryjeiben; a régi `pajzsok.json` archiválva)
 - `tables/kepzettseg_kp.json` - KP költség tábla szintenként
 - `tables/harcmodor_kepzettsegek_bonuszok.json` - harcmodor bónuszok szintenként
-- `tables/kepzettsegek.json` - 81 képzettség definíció (+ helyzetfüggő_módosítók táblák)
+- `tables/kepzettsegek.json` - képzettség definíciók (+ helyzetfüggő_módosítók táblák)
 - `tables/kiterjesztesek.json` - képzettség→fortély inverz mapping
 - `tables/fajok.json` - 27 faj neve
 - `tables/faj_tulajdonsag_keretek.json` - faj→tulajdonság min/max keretek
-- `tables/primer_fortelyok.json` - 62 primer fortély neve (harci + távharc + misztikus)
-- `tables/fortelyok.json` - 177 fortély összefoglaló
+- `tables/primer_fortelyok.json` - primer fortélyok neve (harci + távharc + misztikus)
+- `tables/fortelyok.json` - fortély összefoglaló
 - `tables/tradiciok.json` - tradíciók (altípusokkal, Szakrális istenekkel)
 - `tables/nyelvek.json` - 37 nyelv (csoportosítva)
-- `tables/taktikak.json` - 19 taktika (módosítók, fokok, kombó szabályok)
-- `tables/harci_helyzetek.json` - 44 harci helyzet (id, infó, hatások, csoport)
-- `tables/manoverek.json` - 38 manőver (id, típus, nehézség, fázisok, hatás lista, végrehajtás_té_módosító, követelmények, helyzetfüggő_módosítók)
-- `tables/statuszok.json` - 19 státusz (fokok, hatások)
-- `tables/esemenyek.json` - 23 esemény/célpont
+- `tables/taktikak.json` - taktikák (módosítók, fokok, kombó szabályok)
+- `tables/harci_helyzetek.json` - harci helyzetek (id, infó, hatások, csoport)
+- `tables/manoverek.json` - manőverek (id, típus, nehézség, fázisok, hatás lista, végrehajtás_té_módosító, követelmények, helyzetfüggő_módosítók)
+- `tables/statuszok.json` - státuszok (fokok, hatások)
+- `tables/esemenyek.json` - események / célpontok
 - `tables/hatterek.json` - leíró + karma hátterek
 - `tables/tavharc_szorzok.json` - 5 szorzó kategória (célpont mozgás, lövész, méret, észlelhetőség, szél)
-- `data/rules.json` - reactive engine szabályok (54 db)
+- `data/rules.json` - reactive engine szabályok
 - `data/karakter/empty_karakter.json` - üres karakter template (induláskor betöltődik, validálva)
 - `data/karakter/test_karakter2.json` - teszt karakter (🧪 gomb, runtime fetch + validáció)
 
@@ -1403,7 +1358,7 @@ Az összes globális overlay-t az `AppOverlays.tsx` komponens kezeli, központi 
 - `NewCharConfirmOverlay.tsx` - Új karakter megerősítő
 - `SlotListOverlay.tsx` - Karaktertár (slot lista + 🧪 teszt + 📁 fájlból)
 - `SlotDeleteOverlay.tsx` - Slot törlés confirm (az egységes `DeleteConfirmPopup` megjelenéssel: cím + halvány leírás + halvány-veszély "Törlés" gomb; mellé-katt / Escape = mégse, csak ezt a popupot zárja, a Karakterek ablakot nem)
-- `SaveOptionsPopup.tsx` - Mentés/Exportálás mód (link/fájl/share/QR, l. §1385)
+- `SaveOptionsPopup.tsx` - Mentés/Exportálás mód (link/fájl/share/QR, l. „Mentés/Exportálás popup")
 - `SaveFileOverlay.tsx` - Fájl kész (📤 Megosztás / 💾 Letöltés)
 - `UndoOverlay.tsx` - Visszavonás lista
 - `LoadErrorOverlay.tsx` - Betöltési hiba

@@ -111,7 +111,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   // Alkalmatlan weapon / Alkalmi tárgy: its hajítás helyzet applies automatically (md/074).
   const ts = távharcSession(k, k.session, data, alkalmatlan);
   const példány = aktívTávfegyver(k, k.session);
-  const bontás = calcCÉBontás(k, data, k.session, def, (példány?.idea ?? 0) - (def.idea_default ?? 0), getFortélyCÉ(k, data, k.session, példány?.alap));
+  const bontás = calcCÉBontás(k, data, k.session, def, példány?.idea, getFortélyCÉ(k, data, k.session, példány?.alap));
   const cella = Math.ceil(l.távolság / bontás.osztó);
   const extraKontextus = { ...harcFejlécÉrtékek(data, k).hc.extraKontextus, cella };
   const cé = bontás.cé + calcExtraCÉ(def, data, extraKontextus);
@@ -213,7 +213,7 @@ const ÜRES = (): HarcÁllapot => ({ sorrend: [], sor: [], bónuszHasznált: {},
 export function távTámadások(k: Karakter, data: GameData): { szám: number; újratöltés: boolean } {
   const def = getAktívTfDef(k, k.session, data, getAlkalmatlanInfo(k, data));
   if (!def) throw new SimHiba('nincs aktív távfegyver (session.aktív_távfegyver)');
-  const bontás = calcCÉBontás(k, data, k.session, def, 0, 0);
+  const bontás = calcCÉBontás(k, data, k.session, def, undefined, 0);
   if (bontás.isMágikus) return { szám: 1, újratöltés: false };
   return távTámadásokSzáma({
     harcmodorSzint: bontás.harcmodorSzint, gyorsaság: k.tulajdonságok.gyorsaság ?? 0, sebesség: def.Sebesség ?? -1,
@@ -246,7 +246,7 @@ export function területlövés(v: Világ, l: TerületlövésLépés, data: Game
     const b = calcTávSP(k, data, íj, íj.név).bónuszok;
     const érték = (f: (forrás: string) => boolean) => b.filter(x => f(x.forrás)).reduce((s, x) => s + x.érték, 0);
     return {
-      szint: calcCÉBontás(k, data, k.session, íj, 0, 0).harcmodorSzint,
+      szint: calcCÉBontás(k, data, k.session, íj, undefined, 0).harcmodorSzint,
       erő: érték(f => f === 'Erőbónusz'), mf: érték(f => f.startsWith('Mesterfegyver')),
     };
   });

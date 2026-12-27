@@ -85,19 +85,19 @@ súly_delta_cél:
   sp:     {leírás: "a súly-delta az SP-be megy (alap eset)"}
   átütés: {leírás: "a súly-delta az Átütésbe megy az SP helyett (pl. Csatabárd)"}
 
-# idea: szint -> TÉ, VÉ, SP, sebesség, súly-delta (súly)
+# idea: szint -> TÉ, VÉ, SP (md/068_01_02), sebesség, súly-delta (súly)
 idea:
-  -5: {TÉ: -3, VÉ: -3, SP: -5, sebesség: 2,  súly: 0}
+  -5: {TÉ: -3, VÉ: -2, SP: -5, sebesség: 2,  súly: 0}
   -4: {TÉ: -2, VÉ: -2, SP: -4, sebesség: 1,  súly: 0}
-  -3: {TÉ: -1, VÉ: -1, SP: -3, sebesség: 1,  súly: 0}
+  -3: {TÉ: -2, VÉ: -1, SP: -3, sebesség: 1,  súly: 0}
   -2: {TÉ: -1, VÉ: -1, SP: -2, sebesség: 0,  súly: 0}
-  -1: {TÉ: 0,  VÉ: 0,  SP: -1, sebesség: 0,  súly: 0}
+  -1: {TÉ: -1, VÉ: 0,  SP: -1, sebesség: 0,  súly: 0}
   0:  {TÉ: 0,  VÉ: 0,  SP: 0,  sebesség: 0,  súly: 0}
-  1:  {TÉ: 0,  VÉ: 0,  SP: 1,  sebesség: 0,  súly: 0}
+  1:  {TÉ: 1,  VÉ: 0,  SP: 1,  sebesség: 0,  súly: 0}
   2:  {TÉ: 1,  VÉ: 1,  SP: 2,  sebesség: 0,  súly: 0}
-  3:  {TÉ: 1,  VÉ: 1,  SP: 3,  sebesség: -1, súly: 0}
+  3:  {TÉ: 2,  VÉ: 1,  SP: 3,  sebesség: -1, súly: 0}
   4:  {TÉ: 2,  VÉ: 2,  SP: 4,  sebesség: -1, súly: -1}
-  5:  {TÉ: 3,  VÉ: 3,  SP: 5,  sebesség: -2, súly: -2}
+  5:  {TÉ: 3,  VÉ: 2,  SP: 5,  sebesség: -2, súly: -2}
 
 # alapanyag: név -> TÉ, VÉ, SP, opcionális súly-delta (súly) és átütés, mágikus (a "mundán" szűréshez, pl. teszt_tempo)
 alapanyag:

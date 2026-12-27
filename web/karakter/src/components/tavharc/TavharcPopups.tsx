@@ -74,18 +74,17 @@ export function TavharcPopups({ karakter, data, session, setKarakter, popup, clo
         <PopupOverlay onClose={() => closePopup('ideaPopup')}>
           <label className="kep-prompt-text-center">Idea érték</label>
           {(() => {
-            // Preview: CÉ with the current Idea (Idea is 1:1 to CÉ, relative to the weapon's idea_default)
+            // Preview: CÉ with the current Idea
             const idx = popup.ideaPopup!;
             const tf = k.távfegyverek[idx];
             const def = tf ? lookupTávfegyver(data.tavfegyverek, tf.alap) : undefined;
-            const delta = (tf?.idea ?? 0) - (def?.idea_default ?? 0);
-            const cé = tf ? calcCÉBontás(k, data, session, def, delta, getFortélyCÉ(k, data, session, tf.alap), tf.alap).cé : 0;
+            const bontás = tf && calcCÉBontás(k, data, session, def, tf.idea, getFortélyCÉ(k, data, session, tf.alap), tf.alap);
             const range = data.konstansok.fegyver_idea_plusz_minusz;
             return (
               <IdeaSkala minIdea={-range} maxIdea={range} current={tf?.idea ?? 0}
                 onSelect={n => setKarakter(prev => prev ? { ...prev, távfegyverek: prev.távfegyverek.map((t, i) => i === idx ? { ...t, idea: n } : t) } : prev)}
                 onKész={() => closePopup('ideaPopup')}
-                előnézet={tf ? [{ címke: 'CÉ', érték: String(cé), változás: delta }] : []} />
+                előnézet={bontás ? [{ címke: 'CÉ', érték: String(bontás.cé), változás: bontás.idea }] : []} />
             );
           })()}
         </PopupOverlay>

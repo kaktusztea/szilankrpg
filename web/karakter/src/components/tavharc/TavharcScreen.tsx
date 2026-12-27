@@ -50,11 +50,8 @@ export function TavharcScreen({ data, karakter, session, setSession, setKarakter
   }, [pendingDobás, onPendingDobásConsumed]);
 
   // --- CÉ bontás ---
-  // Per-fegyver CÉ-Idea delta (Modell 2, spec §17): az aktív példány Ideája a idea_default-tól eltérve
-  // módosít 1:1 a CÉ-hez. A v2 CÉ a idea_default-ot MÁR tartalmazza.
-  const ideaDelta = (tfPeldany?.idea ?? 0) - (tfDef?.idea_default ?? 0);
   const fortélyCÉ = getFortélyCÉ(k, data, session, tfPeldany?.alap);
-  const bontás = calcCÉBontás(k, data, session, tfDef, ideaDelta, fortélyCÉ);
+  const bontás = calcCÉBontás(k, data, session, tfDef, tfPeldany?.idea, fortélyCÉ);
   // MF-kulcs: mint a calcCÉBontás (az aktív példány alapja; virtuális fegyvernél üres → nincs MF).
   const távSP = calcTávSP(k, data, tfDef, tfPeldany?.alap ?? '');
 

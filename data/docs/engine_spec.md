@@ -305,7 +305,7 @@ impl: rules.json → fegyver_TÉ; a rules.json-on KÍVÜL: a TÉ_idea-t a calcFe
 ```
 source: tables/fegyver_idea_tabla.json (Idea szint → TÉ/VÉ/SP; generátor-forrás: fegyverek/konstansok.yaml → idea)
 formula:
-  ideaDelta(példány_idea, idea_default) = IDEA[példány_idea] - IDEA[idea_default]   // TÉ, VÉ, SP külön
+  ideaDelta(példány_idea, idea_default) = IDEA[példány_idea] - IDEA[idea_default]   // TÉ, VÉ, SP külön; távfegyver CÉ = TÉ oszlop
 note: A v2 harcértékek a fegyver idea_default-ját (gyári példány) MÁR tartalmazzák; a felvett példány
       idea_default-ról indul, és csak az ettől való eltérés hat (sérülés lefelé, áldás felfelé).
 impl: engine/utils.ts → ideaDelta(); bekötve: calcFegyverResults (§5-§8), ketkezes.ts (§26.8),
@@ -881,7 +881,7 @@ source: konstansok.yaml → mesterfegyver_bónuszok
 formula:
   CÉ_alap = konstansok.harcérték_alap.CÉ   // -15
 
-  idea_delta = példány.idea - távfegyver.idea_default   // §5.1 Modell 2 (CÉ-be 1:1)
+  idea_delta = ideaDelta(példány.idea, távfegyver.idea_default).TÉ   // §5.1; a CÉ a TÉ-vel együtt változik (md/068_01_02)
 
   if távfegyver.kategória == "mágikus":
     // Mágiatáv egyedi CÉ formula (076_tavharc_csatamagia_eseten.md)
@@ -902,8 +902,8 @@ formula:
        + idea_delta
 
 output: CÉ (karakter összesített Célzó Értéke az adott fegyverrel)
-impl: engine/tavharc/tavharc-calc.ts → calcCÉBontás / calcCÉ (+ fortélyCÉ, §17.2); az idea_delta-t a hívó
-      (TavharcFegyverCard / TavharcScreen) számolja.
+impl: engine/tavharc/tavharc-calc.ts → calcCÉBontás / calcCÉ (+ fortélyCÉ, §17.2); a hívó a példány Ideáját adja át,
+      az idea_delta-t a calcCÉBontás számolja (példány nélkül 0).
 ```
 
 ### 17.1b Mágiatáv fegyverek
@@ -1227,9 +1227,9 @@ A feltételes fortély módosítók (§16) ezekhez kötődnek: `feltétel: "takt
 ### Implementációs illeszkedés
 
 Adatforrások (YAML → JSON generálás: `generate_tables.py` → `generate_aktiv_ful()`):
-- `data/sources/taktikak.yaml` → `tables/taktikak.json` (19 taktika: 16 közelharci + 3 távharci; módosítók, hatások, fokok, kombó szabályok, megkötések, skálázható flag)
-- `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (40 helyzet: id, infó, hatások, csoport, rejtett, tiltja_taktikákat, kizár_helyzetek, tiltott_fegyverfogások, fegyver_override)
-- `data/sources/manoverek.yaml` → `tables/manoverek.json` (38 manőver: id, típus, nehézség, fázisok, `fázis_info` [opcionális map: fázis-betű → magyarázó szöveg], `fázis_cselekvő` [opcionális map: fázis-betű → "én"|"ellenfél"; default M→ellenfél, V/E→én - pl. Távoltartás/Hátas táncoltatása/Lovas megakasztása M→én], `ellenpróba_bünteti` [opcionális bool: az Ellenpróba nem buktató, rontásnál is sikeres a manőver, csak büntetés - Átsiklás, Kibontakozás], `hatás` [mondatonkénti lista; a `Sikertelen:` / `Kudarc:` / `Feltétel:` előtagú sorokat a sikeres-box kiszűri, a picker mind mutatja], `végrehajtás_té_módosító` [default 5, 0=nincs bónusz], `követelmények` [opcionális, Normál/Erős - lásd lentebb], `helyzetfüggő_módosítók` [opcionális, képzettség-minta táblák])
+- `data/sources/taktikak.yaml` → `tables/taktikak.json` (közelharci + távharci taktikák; módosítók, hatások, fokok, kombó szabályok, megkötések, skálázható flag)
+- `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (id, infó, hatások, csoport, rejtett, tiltja_taktikákat, kizár_helyzetek, tiltott_fegyverfogások, fegyver_override)
+- `data/sources/manoverek.yaml` → `tables/manoverek.json` (id, típus, nehézség, fázisok, `fázis_info` [opcionális map: fázis-betű → magyarázó szöveg], `fázis_cselekvő` [opcionális map: fázis-betű → "én"|"ellenfél"; default M→ellenfél, V/E→én - pl. Távoltartás/Hátas táncoltatása/Lovas megakasztása M→én], `ellenpróba_bünteti` [opcionális bool: az Ellenpróba nem buktató, rontásnál is sikeres a manőver, csak büntetés - Átsiklás, Kibontakozás], `hatás` [mondatonkénti lista; a `Sikertelen:` / `Kudarc:` / `Feltétel:` előtagú sorokat a sikeres-box kiszűri, a picker mind mutatja], `végrehajtás_té_módosító` [default 5, 0=nincs bónusz], `követelmények` [opcionális, Normál/Erős - lásd lentebb], `helyzetfüggő_módosítók` [opcionális, képzettség-minta táblák])
 
 ID és feltétel_kulcs konvenció:
 - YAML-ban: csak `id` mező (snake_case, ékezetes, source of truth)
@@ -1429,7 +1429,7 @@ Implementáció:
 Harci helyzetek speciális Státuszok, amelyek Hatásokat okoznak (080_hatasok_es_statuszok.md).
 Feltétel kulcs: `harci_helyzet:id`. Az Aktív fülön kiválaszthatók (picker overlay, csoportosítva).
 
-Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json` (44 helyzet)
+Data layer: `data/sources/harci_helyzetek.yaml` → `tables/harci_helyzetek.json`
 Schema mezők: név, id, infó, hatások[], csoport, rejtett, tiltja_taktikákat, lekerül[], kizár_helyzetek[], nullázza_helyzetek[], tiltott_fegyverfogások[], egy_kéz, fegyver_override (opcionális)
 
 Picker csoportok (csoport mező): "pozitív" (zöld `#4caf50`), "semleges" (narancs `#ff9800`), "negatív" (piros `#f44336`), "távharc"
@@ -1614,10 +1614,10 @@ Forrás: md/080_hatasok_es_statuszok.md, md/081_hatasok.md, md/082_statuszok.md
 | Réteg | Fájl / Forrás | Leírás |
 |-------|------|--------|
 | **Hatás mechanika** | `konstansok.yaml → effekt_módok` | Egységes effekt-módok (§42.2): flat, szorzó, override, max_limit, min_limit, előny, hátrány, enyhít, letilt, szöveges, scaled |
-| **Célpontok** | `esemenyek.yaml` | Amire a hatás mechanika vonatkozhat (24 db): dobások, képességek, fizikai |
-| **Hatások** | `hatasok.yaml` (30 db paraméterezhető sablon, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
-| **Státuszok** | `statuszok.yaml` (19 db) | Állapotok fokozatokkal, amelyek Hatás(oka)t okoznak. |
-| **Harci helyzetek** | `harci_helyzetek.yaml` (40 db) | Speciális harci státuszok, amelyek szintén Hatás(oka)t okoznak. |
+| **Célpontok** | `esemenyek.yaml` | Amire a hatás mechanika vonatkozhat: dobások, képességek, fizikai |
+| **Hatások** | `hatasok.yaml` (paraméterezhető sablonok, build-idejű kifejtés, §22.4) | Elnevezett, magas szintű játékfogalmak: "Vérzés - erős", "Mozgás - képtelen", "VÉ veszteség duplázódik" stb. Minden Hatás = 1+ mechanika+cél kombináció. |
+| **Státuszok** | `statuszok.yaml` | Állapotok fokozatokkal, amelyek Hatás(oka)t okoznak. |
+| **Harci helyzetek** | `harci_helyzetek.yaml` | Speciális harci státuszok, amelyek szintén Hatás(oka)t okoznak. |
 
 A lánc: **Státusz/Harci helyzet** → okoz **Hatás(oka)t** → minden Hatás leírható **mechanika+cél** párral.
 
@@ -2098,7 +2098,7 @@ Implementáció: `engine/ketkezes.ts → kétkezesHosszMegfelel` (`calcKétkezes
 ### 26.5 Harckeret módosítás
 
 ```
-input: Kétkezes harc fok, Kétkezesség fortély, fegyverek fegyverhossza (egész)
+input: Kétkezes harc fok, Kétkezesség fortély, fegyverek fegyverhossza (egész), páncél_MGT (§11)
 formula:
   // Harckeret bónusz forrása:
   //   0. fok (nincs fortély): konstansok.kétkezes_harc_bónuszok[0].harckeret (= +1)
@@ -2114,7 +2114,7 @@ formula:
   sum_fegyverhossz = fegyver_jobb.fegyverhossz + fegyver_bal.fegyverhossz
   fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó)
 
-  harckeret = harcmodorSzint + gyorsaság + fortelyMods['harckeret'] + kh_harckeret_bónusz - fegyverlevonás
+  harckeret = MAX(0, harcmodorSzint + gyorsaság + fortelyMods['harckeret'] + kh_harckeret_bónusz - páncél_MGT - fegyverlevonás)
 
 note: A fegyverhossz a fegyverek_v2.json-ból jön (egész, fegyverhossz-kategória skálán).
       Két limit vonatkozik a párban foghatóságra (§26.4): per-fegyver
@@ -2215,7 +2215,7 @@ if session.fegyverfogás == kétkezes:
   SP = fegyver_jobb.SP + erőbónusz + MF_bónusz.SP + fortelyMods['SP'] + idea_SP   // §26.6, §26.8
   // TÉ/VÉ-hez + idea_TÉ / idea_VÉ (§26.8) és - merevvért_TÉ_büntetés (TÉ)
 
-  harckeret = harcmodorSzint + gyorsaság + fortelyMods['harckeret'] + khFokBónusz.harckeret - fegyverlevonás
+  harckeret = MAX(0, harcmodorSzint + gyorsaság + fortelyMods['harckeret'] + khFokBónusz.harckeret - páncél_MGT - fegyverlevonás)
   fegyverlevonás = FLOOR(sum_fegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó)
   támadások = 1 + FLOOR(harckeret / nagyobb_fegyver.sebesség)
 
@@ -4025,7 +4025,7 @@ Forrás: `web/karakter/src/engine/reactive.ts`, `data/rules.json`
 
 ### 41.1 Architektúra
 
-A webapp **minden numerikus kalkulációja** deklaratív szabályokból áll (`rules.json`, 57 szabály).
+A webapp **minden numerikus kalkulációja** deklaratív szabályokból áll (`rules.json`, teljes lista: §41.9).
 Nincs hardcoded TS kalkuláció - a TypeScript kód csak context-et épít és `evaluate()`-ot hív.
 
 Kivétel (maradék TS inline logika):
@@ -4154,13 +4154,13 @@ note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: 
 
 note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc-calc.ts (calcVÉ, calcSzorzóÖsszeg).
 
-### 41.9 Teljes szabálylista (57 db)
+### 41.9 Teljes szabálylista
 
 | ID | Típus | Bemenet összefoglaló |
 |----|-------|---------------------|
 | ÉP | képlet | edzettség |
 | S1_max, S2_max, S3_max | képlet | ÉP |
-| KÉ | képlet | gyorsaság, intelligencia, tsz |
+| KÉ_alap | képlet | gyorsaság, intelligencia, tsz |
 | TÉ_alap | képlet | erő, ügyesség, gyorsaság, HM_TÉ |
 | VÉ_alap | képlet | gyorsaság, ügyesség, HM_VÉ |
 | CÉ_alap | képlet | önuralom, CM |
@@ -4211,7 +4211,7 @@ note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc
 | fegyver_SP | képlet | fegyver + floor(min(erő, limit) × (1 + erőbónusz-arány)) + MF + fortély |
 | fegyver_harckeret | képlet | harcmodor + gyorsaság - MGT + fortély |
 | fegyver_támadások | képlet | 1 + floor(harckeret / sebesség) |
-| Aura | képlet | tsz, önuralom |
+| aura | képlet | tsz, önuralom |
 
 ### 41.10 Szabály hozzáadás workflow
 

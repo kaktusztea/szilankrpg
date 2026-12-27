@@ -2,7 +2,7 @@
 """SFÉ struktúra hangolási kísérlet (nem pipeline, tervezői eszköz).
 
 A harcszimulacio.spec.md §3-§6 motorját általánosítja tetszőleges statblokkra,
-és beépíti a §6.5.1 jelleg/íves SP bónuszt + a §8 harci helyzeteket, mert a
+és beépíti a §6.5.1 sebzésjelleg × páncél mátrixot + a §8 harci helyzeteket, mert a
 Szilánk alapelve, hogy a szituáció dönt - és épp ez befolyásolja, hogy egy
 SFÉ érték "jó"-e játékélmény szempontjából.
 
@@ -16,19 +16,19 @@ Importálható: a demó csak `__main__`-ben fut, így az A/B szkript is használ
 """
 import random
 import json
+from pathlib import Path
 from statistics import mean
 
-DATA = '/repo/github/szilank.code/data'
+DATA = Path(__file__).resolve().parents[2] / 'data'
 K = json.load(open(f'{DATA}/tables/konstansok.json'))
+MÁTRIX = json.load(open(f'{DATA}/tables/sebzesjelleg_pancel_matrix.json'))
 STRUKT = {s['struktúra']: s for s in K['páncél_struktúrák']}
 
 CLAMP = lambda v, lo, hi: max(lo, min(hi, v))
 d20 = lambda: random.randint(1, 20)
 k20P = lambda r: 2 if r in (10, 20) else (0 if r % 2 == 1 else 1)
 
-FÉM_STRUKT = {'lánc/sodrony', 'pikkely', 'lemez'}
-KÖNNYŰ_VAGY_LÁNC = {'posztó', 'fegyverkabát', 'bőr', 'lánc/sodrony'}
-BŐR_VAGY_GYENGÉBB = {'', 'posztó', 'fegyverkabát', 'bőr'}
+JELLEG = {'Z': 'zúzó', 'S': 'szúró', 'V': 'vágó-egyenes'}
 STRUKTÚRÁK = ['posztó', 'fegyverkabát', 'bőr', 'lánc/sodrony', 'pikkely', 'lemez']
 
 
@@ -42,15 +42,9 @@ def sebzes_elony(k):
 
 
 def jelleg_bonusz(jelleg, struktura):
-    """§6.5.1 - a fegyver elsődleges jellegére adódó SP bónusz."""
-    j = jelleg[0] if jelleg else ''
-    if j == 'Z' and struktura in FÉM_STRUKT:
-        return 3
-    if j == 'S' and struktura in KÖNNYŰ_VAGY_LÁNC:
-        return 3
-    if j == 'V' and struktura in BŐR_VAGY_GYENGÉBB:
-        return 1
-    return 0
+    """§6.5.1 - a fegyver elsődleges jellegére adódó SP módosító (sebzésjelleg × páncél mátrix)."""
+    osztály = MÁTRIX['struktúra_osztály'].get(struktura, 'csupasz')
+    return MÁTRIX['matrix'][JELLEG[jelleg[0]]][osztály] if jelleg else 0
 
 
 def tul_bonusz(t):

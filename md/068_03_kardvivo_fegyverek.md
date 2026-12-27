@@ -489,28 +489,28 @@ Kard, Slan
     vágóél-íves-átlagos
       Sebzésjelleg: vágó-íves
       Sebzéstípus: elsődleges
-      TÉ: 7;  VÉ: 7;  SP: +10
+      TÉ: 8;  VÉ: 7;  SP: +10
       Sebesség: 7
       Átütés: 0
       Erőlimit: 99
     pengehegy-kard
       Sebzésjelleg: szúró
       Sebzéstípus: másodlagos
-      TÉ: 7;  VÉ: 7;  SP: +10
+      TÉ: 8;  VÉ: 7;  SP: +10
       Sebesség: 6
       Átütés: 1
       Erőlimit: 99
     vágóél-íves-átlagos (1 kézzel)
       Sebzésjelleg: vágó-íves
       Sebzéstípus: elsődleges
-      TÉ: 5;  VÉ: 5;  SP: +10
+      TÉ: 6;  VÉ: 5;  SP: +10
       Sebesség: 7
       Átütés: 0
       Erőlimit: 2
     pengehegy-kard (1 kézzel)
       Sebzésjelleg: szúró
       Sebzéstípus: másodlagos
-      TÉ: 5;  VÉ: 5;  SP: +10
+      TÉ: 6;  VÉ: 5;  SP: +10
       Sebesség: 6
       Átütés: 0
       Erőlimit: 2
@@ -614,14 +614,14 @@ Mara-sequor
     vágóél-íves-átlagos
       Sebzésjelleg: vágó-íves
       Sebzéstípus: elsődleges
-      TÉ: 8;  VÉ: 8;  SP: +11
+      TÉ: 9;  VÉ: 8;  SP: +11
       Sebesség: 7
       Átütés: 0
       Erőlimit: 99
     vágóél-íves-átlagos (1 kézzel)
       Sebzésjelleg: vágó-íves
       Sebzéstípus: elsődleges
-      TÉ: 6;  VÉ: 6;  SP: +11
+      TÉ: 7;  VÉ: 6;  SP: +11
       Sebesség: 7
       Átütés: 0
       Erőlimit: 2

@@ -247,18 +247,18 @@ lunír         +1     0   súly -2 kategória
 élőereklye    +2    +3   törhetetlen, egy
                          viselőhöz kötődik
 
-idea   TÉ/VÉ   SP   Sebesség   egyéb
- -5     -3     -5      +2
- -4     -2     -4      +1
- -3     -1     -3      +1
- -2     -1     -2       0
- -1      0     -1       0
-  0      0      0       0
- +1      0     +1       0
- +2     +1     +2       0
- +3     +1     +3      -1
- +4     +2     +4      -1      súly -1 kategória
- +5     +3     +5      -2      súly -2 kategória
+idea   TÉ   VÉ   SP   Sebesség   egyéb
+ -5    -3   -2   -5      +2
+ -4    -2   -2   -4      +1
+ -3    -2   -1   -3      +1
+ -2    -1   -1   -2       0
+ -1    -1    0   -1       0
+  0     0    0    0       0
+ +1    +1    0   +1       0
+ +2    +1   +1   +2       0
+ +3    +2   +1   +3      -1
+ +4    +2   +2   +4      -1   súly -1 kategória
+ +5    +3   +2   +5      -2   súly -2 kategória
 ```
 
 A legendás anyagok és a magas Idea ritkák és drágák - a `+4`/`+5` Idea narratív indoklást kíván. Részletek: [Fegyver Ideája](068_01_02_fegyver_idea.md).
@@ -498,9 +498,9 @@ WORK
 
 GAME
   2 kézzel: vágóél-íves-átlagos (vágó-íves)
-    TÉ:8, VÉ:8, SP:+11, Átütés:0, Sebesség:7
+    TÉ:9, VÉ:8, SP:+11, Átütés:0, Sebesség:7
   1 kézzel: vágóél-íves-átlagos (vágó-íves)
-    TÉ:6, VÉ:6, SP:+11, Átütés:0, Sebesség:7
+    TÉ:7, VÉ:6, SP:+11, Átütés:0, Sebesség:7
     Erőbónusz-limit: 2
   ár_alap  fém(1x) × fejdarab 1 × hossz 5(1x) = 1
            (a feketeacél + Idea +3 a példány-árban hat, nem az ár_alap-ban)

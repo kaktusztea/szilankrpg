@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import type { Karakter, Session } from '../types';
 import {
-  calcCÉ, calcVÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
+  calcCÉ, calcCÉBontás, calcVÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
   type SzorzóState,
 } from './tavharc-calc';
 import type { TavharcSzorzok } from '../data-types';
+import { lookupTávfegyver } from '../lookup';
+import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 describe('calcCÉ', () => {
   it('sums every input component', () => {
@@ -12,6 +14,22 @@ describe('calcCÉ', () => {
       céAlap: 10, önuralom: 3, CM: 2, harcmodorCÉ: -1,
       fegyverCÉ: 4, mfCÉ: 1, idea: 2, fortélyCÉ: 5,
     })).toBe(26);
+  });
+});
+
+describe('calcCÉBontás - Idea (md/068_01_02: CÉ moves like TÉ)', () => {
+  const data = loadGameDataSync();
+  const k = data.testKarakter;
+  const ideaCÉ = (név: string, idea?: number) => calcCÉBontás(k, data, k.session, lookupTávfegyver(data.tavfegyverek, név), idea, 0, név).idea;
+
+  it('follows the Idea table, not the raw Idea', () => {
+    expect([-5, -3, -1, 0, 1, 3, 5].map(i => ideaCÉ('Nyílpuska', i))).toEqual([-3, -2, -1, 0, 1, 2, 3]);
+  });
+
+  it('no weapon instance → factory Idea, no change; mágikus: Idea never counts', () => {
+    expect(ideaCÉ('Nyílpuska')).toBe(0);
+    const mágikus = data.tavfegyverek.find(f => f.kategória === 'mágikus')!;
+    expect(ideaCÉ(mágikus.név, 5)).toBe(0);
   });
 });
 

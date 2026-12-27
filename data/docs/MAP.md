@@ -10,7 +10,7 @@ data/
   schemas/                   YAML sémák (karakter, fortely, kepzettseg, fegyver, stb.)
   tables/                    Generált JSON (runtime adat, NE kézzel szerkeszd)
   karakter/                  Template-ek (empty_karakter.json, test_karakter2.json, test_karakter3.json)
-  rules.json                 Reactive engine: 57 deklaratív szabály
+  rules.json                 Reactive engine: deklaratív szabályok
   generate_tables.py         YAML→JSON belépési pont (Vite buildStart + prebuild futtatja)
   gen/                       Generátor modulok: common, cache, schema, konstansok, kepzettsegek,
                              fortelyok, fajok, aktiv_ful, fegyverek_v2 (sum_figyelmeztetes: SUM puha gate, csak figyelmeztet),
@@ -18,6 +18,7 @@ data/
                              hivatkozas (fortély/képzettség id-hivatkozás formátum + feloldó),
                              kiterjesztes_check (képzettség md ↔ kiterjesztesek.json szinkron build-gate),
                              tulajdonsag (tulajdonság_kategóriák → tulajdonság_sorrend + esemény próba-kategóriák, gate)
+                             hatas_sablon (hatasok.yaml sablonok validálása + a státuszok `hatás: <id>` sorainak kifejtése)
                              common.hibak_kilep (gate-kimenet + SystemExit), hivatkozas.id_hivatkozasi_hibak /
                              manover_ref_hibak; test_gates.py (gate-ek pozitív + negatív tesztje, `npm run test:gates`)
 web/karakter/                React app gyökere
@@ -141,6 +142,9 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `strategia.ts` | `taktikai_ai` (a Python taktikai_ai.py portja: kör-döntés, célválasztás, ellen-MP) + `jelenet` / nézet az agentnek + `keretJelentés` (`ellenoriz`) |
 | `auto.ts` | `autoHarc` (generátor: teljes harc, külső irányító kérdés-válasz), `autoFuttat` - `sim.mjs auto` |
 | `montecarlo.ts` | `monteCarlo` (N `autoFuttat` egymást követő seedekkel, statisztika), `tisztaVilág` (`--tiszta`) - `sim.mjs monte` |
+| `kombo.ts` | Taktika-kombó keresés: minden szabályos kombó N párbajban, majd a legjobbak körmérkőzése |
+| `strategia-kereses.ts` | Állapotfüggő taktika-stratégia keresése egy forgatókönyv-készleten |
+| `szabaly-strategia.ts` | Szabálylistás stratégia (`ha` feltétel → `akkor` kombó), minden kör elején kiértékelve |
 | `tavharc.ts` | `lövés`: szorzók, Lövéskitérés, Célzó dobás (CÉ + k20 vs szorzó × cella), sebzés (táv-SP) - md/07x, `engine/tavharc/` |
 | `manover.ts` | `manőver` (indítás: fázissor, követelmény, MP, helyzetfüggő) + `manőver_fázis` (M / V a közös `csapás`-sal, E: Manőver Alap + k10 vs Célszám) - md/066 |
 | `harc.ts` | Közelharci kör: kör eleje (regeneráció), kezdeményezés + támadási sor, támadás (találat / VÉ csökkentés / sebzés / S4 / Kaszabolás), passz, haldoklás-próba, stabilizál, Győzelmi szabály (engine_spec §44) |
@@ -183,6 +187,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 
 ```
 App.tsx                    Shell: tab navigáció, mód toggle, KP számítás
+(src/) ui-constants.ts     UI layout-konstansok (nem játékszabály-értékek, azok a konstansok.yaml-ban)
 Header.tsx                 Fejléc (cím, menü, mód toggle)
 NjkSwitcher.tsx            NJK switcher fix sáv (KM eszköz, Header alatt - csak NJK karakternél). Chipenként KM harci jelölés: long-press → betű-picker, betű-karika tap → jegyzet
 KmJelolesPicker.tsx        KM harci jelölés betű-picker overlay (A–Z színes karika chipek)
@@ -205,6 +210,7 @@ karakter-setters.ts        Karakter mező-setter factory-k (undo-wrapped)
 fegyver-groups.ts          Fegyver kategória-csoportosítás (dropdown rendezés)
 formatters.tsx             Szöveg-formázók (fmtCode, md-inline → ReactNode)
 session-props.ts           `SessionProps` (data, karakter, session, setSession, pushUndo): pickerek, dobás-popupok, Aktív / Harc / Távharc fül alap-propjai
+ProbaDispatcher.tsx        A próba-hub által választott próba popupjának indítása
 a11y.ts                    `kattinthatóProps`: nem-<button> kattintható elem (gomb a sorban) billentyűzettel: role=button, Enter/Szóköz
 
 aktiv/                     Aktív fül (taktika, helyzet, manőver, státusz, fegyverválasztás)
@@ -222,6 +228,7 @@ aktiv/                     Aktív fül (taktika, helyzet, manőver, státusz, fe
   NaploSection.tsx         Napló accordion (bejegyzések, szerkesztő form, opcionális checkpoint)
   FelszerelesSection.tsx   Felszerelés accordion (keret Max/Aktuális, tárgy-táblázat; fegyver/pajzs/páncél auto + kézi tárgyak; §15/§33.1)
   AkadalySection.tsx       Akadály accordion (read-only származtatott: tartós viselet/cipelés Akadály-állapota; páncél/pajzs/fegyver forrásonként viselve/külső/nincs; engine `felszereles.ts` `akadályÁllapot`)
+  useAkadalyStatusz.ts     Az Akadály-állapot „Fizikai (N)" státuszának automatikus karbantartása
 
 harc/                      Harc fül (harcértékek, ÉP, fegyvertábla)
   HarcScreen.tsx           Fő screen
@@ -312,6 +319,9 @@ harcertekek/               Harcértékek fül (HM, fegyver, páncél, pajzs)
   HarcertekekPajzsSection.tsx      Pajzs szekció (méret, pajzshasználat)
   HarcertekekPopups.tsx    Harcértékek fül popup-dispatcher
   hooks/                   Harcértékek fül-lokális hookok
+    useKarakterMutators.ts Karakter-módosító függvények (fegyver, páncél, pajzs; Mesterfegyver-, pajzs- és vértviselet-fok)
+    usePopupState.ts       A fül popup-állapotai
+  undo-cimke.ts            Visszavonás-címke: mi változott a fegyver / páncél / pajzs szerkesztőben
 
 common/                    Közös UI-elemek (több fül használja; fület nem importálhat - ESLint)
   common.css               A common/ elemek stílusai
@@ -319,6 +329,8 @@ common/                    Közös UI-elemek (több fül használja; fület nem 
   FortelyFelvetel.tsx      Felvétel wizard (többszörös, kiérdemelt)
   HarcmodorLista.tsx       Harcmodor-képzettség lista (felvettek + felvétel select) - Harcértékek + Távharc közös
   HarciKepzettsegSzintPopup.tsx  Harcmodor-képzettség szint popup (Harcértékek + Távharc; mégse → a 0 szintű felvétel visszavonása)
+  Ikon.tsx                 Az app ikonjai (egyetlen hely, ami az ikonkészletet importálja)
+  SzinKor.tsx              Színes kör: a Tulajdonságok / Fortélyok / Hátterek színkódja
   OverlayPortal.tsx        createPortal overlay-wrapper
   PickerComponents.tsx     Közös picker elemek (FokRadios, ColumnPicker)
   TextInputPopup.tsx       Közös szöveg-input popup (becenév, név, prompt)
@@ -331,6 +343,9 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
   ExtrakInfo.tsx           "Extrák" gomb (kard „+" jellel; fejléc-ikonként mindig, szöveges gombként aktív extránál pulzál) + popup: extrák listája státusz-jelzéssel (Támadó + Manőver popupban a kézben lévő tárgyaké, forrással; Sebzés popupban a sebző fegyveré)
   CelPajzsSav.tsx          `useCélPajzs`: „Ellenfél pajzsa” sáv + pajzs elleni TÉ bónusz (Támadó dobás, Manőver Végrehajtás / Megakasztás)
   KeziBonuszBtn.tsx        Kézi „Statikus bónuszok" gomb + popup (Támadó / CÉ / Manőver dobás)
+  LekerulGomb.tsx          Támadás / manőver után lekerülő helyzetek és státuszok levétele egy gombbal
+  SkalaSav.tsx             Szegmentált értékválasztó sáv (kézi bónuszok)
+  SzituaciosEHLista.tsx    KM-függő státusz Előny/Hátrány sorok, koppintással számítanak bele
   ManoverDobasPopup.tsx    Manőver dobás popup (követelmény 0. lépés Normál/Erős, fázis lépegetés, Siker/Kudarc, helyzetfüggő módosítók, MP+TÉ popup, passzív „Ellenem" kapszula)
   ManoverDobasReszek.tsx   A manőver popup al-komponensei (dobó-sor, követelmény-lépés, fázis-gombok, végeredmény, módosító / MP / TÉ popupok)
   ManoverFazisReszek.tsx   A manőver popup fázis-elemei (fejléc VÉ/TÉ chip, fázis-fejléc: érték + pipa / TÉ chip, Helyzet / MP kapszulák, Ellenpróba párbaj-sor)
@@ -405,15 +420,15 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | Fájl | Tartalom | Generált JSON |
 |------|----------|--------------|
 | `konstansok.yaml` | Központi konstansok (harcértékek, arányok, limitek; `tulajdonság_kategóriák` → derivált `tulajdonság_sorrend`) | `konstansok.json` |
-| `fortelyok/{harci,tavharc,altalanos,erzekek,szabad,kiemelt,misztikus}/*.yaml` | Fortély definíciók (184 db, stabil `id` + `név`) | `fortelyok.json` |
-| `kepzettsegek/{primer,szekunder}/*.yaml` | Képzettség definíciók (81 db, stabil `id` + `név`) | `kepzettsegek.json` |
-| `fajok/*.yaml` | Faj hátterek (27 db) | `fajok.json`, `faj_tulajdonsag_keretek.json`, `faj_fortelyok.json` (faj → {fortély: max_fok}, `faj` követelmény) |
-| `taktikak.yaml` | Harci taktikák (19 db) | `taktikak.json` |
-| `harci_helyzetek.yaml` | Harci helyzetek (45 db) | `harci_helyzetek.json` |
-| `manoverek.yaml` | Manőverek (41 db) | `manoverek.json` |
-| `statuszok.yaml` | Státuszok (22 db) | `statuszok.json` |
+| `fortelyok/{harci,tavharc,altalanos,erzekek,szabad,kiemelt,misztikus}/*.yaml` | Fortély definíciók (stabil `id` + `név`) | `fortelyok.json` |
+| `kepzettsegek/{primer,szekunder}/*.yaml` | Képzettség definíciók (stabil `id` + `név`) | `kepzettsegek.json` |
+| `fajok/*.yaml` | Faj hátterek | `fajok.json`, `faj_tulajdonsag_keretek.json`, `faj_fortelyok.json` (faj → {fortély: max_fok}, `faj` követelmény) |
+| `taktikak.yaml` | Harci taktikák | `taktikak.json` |
+| `harci_helyzetek.yaml` | Harci helyzetek | `harci_helyzetek.json` |
+| `manoverek.yaml` | Manőverek | `manoverek.json` |
+| `statuszok.yaml` | Státuszok | `statuszok.json` |
 | `hatasok.yaml` | Hatás mechanikák | - (csak validáció, az app nem tölti be) |
-| `esemenyek.yaml` | Célpontok/események (24 db) | `esemenyek.json` |
+| `esemenyek.yaml` | Célpontok/események | `esemenyek.json` |
 | `hatterek.yaml` | Leíró + Karma hátterek | `hatterek.json` |
 | `szituaciok.yaml` | md/150 szituációk gépi kivonata (próba-ágak, nehézség-tábla, ellenpróba, dobásmódosítók; gate: `gen/szituaciok.py` az md-vel) + képzettség / fortély kapcsolatok (`kapcsolódik`: `képzettség:<id>[/<elem>]` / `fortély:<id>`) | → `szituaciok.json` (sim `szituáció` lépés), `kepzettsegek.json` (`kapcsolódó_szituációk`, `kapcsolódó_szituációk_elem`), `fortelyok.json` (`kapcsolódó_szituációk`) |
 | `fegyverek/fegyverek.yaml` (+ `fegyverek_fixed.json`) | Fegyver v2 definíciók (módok[], fegyverhossz, sebzésjelleg) | `fegyverek_v2.json` |

@@ -8,7 +8,7 @@ import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
 import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
 import type { ExtraKontextus } from '../extrak-info-calc';
 import { helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
-import { buildPajzsFegyverNév } from '../utils';
+import { buildPajzsFegyverNév, ideaDelta } from '../utils';
 import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
 import { SP_NINCS } from '../data-types';
 
@@ -174,8 +174,11 @@ function getCÉInputs(k: Karakter, def: TavfegyverAlap | undefined, idea: number
   };
 }
 
-/** Teljes CÉ bontás kiszámítása egy adott fegyverhez */
-export function calcCÉBontás(k: Karakter, data: GameData, session: Session, def: TavfegyverAlap | undefined, idea: number, fortélyCÉ: number, fegyverAlap?: string): CÉBontás {
+/**
+ * Teljes CÉ bontás kiszámítása egy adott fegyverhez. `idea`: the weapon instance's Idea (undefined = no instance, the
+ * factory Idea holds). CÉ moves like TÉ in the Idea table (md/068_01_02); fegyver.CÉ already contains the idea_default.
+ */
+export function calcCÉBontás(k: Karakter, data: GameData, session: Session, def: TavfegyverAlap | undefined, idea: number | undefined, fortélyCÉ: number, fegyverAlap?: string): CÉBontás {
   const konstansok = data.konstansok;
   const céAlap = konstansok.harcérték_alap.CÉ;
   const harcmodorNév = def?.harcmodor ?? 'Hajítás';
@@ -185,7 +188,8 @@ export function calcCÉBontás(k: Karakter, data: GameData, session: Session, de
   const mfAlap = fegyverAlap ?? aktívTávfegyver(k, session)?.alap ?? '';
   const mfFok = def ? getMfFok(k, mfAlap) : 0;
   const mfCÉ = konstansok.mesterfegyver_bónuszok.find(b => b.fok === mfFok)?.CÉ ?? 0;
-  const inp = getCÉInputs(k, def, idea);
+  const ideaDefault = def?.idea_default ?? 0;
+  const inp = getCÉInputs(k, def, ideaDelta(idea ?? ideaDefault, ideaDefault, data.fegyverIdeaTabla).TÉ);
   const osztó = def?.Osztó ?? 1;
   const cé = calcCÉ({ céAlap, önuralom: inp.önuralom, CM: inp.CM, harcmodorCÉ, fegyverCÉ, mfCÉ, idea: inp.idea, fortélyCÉ });
 

@@ -26,11 +26,8 @@ interface Props {
 export function távfegyverStatok(k: Karakter, data: GameData, session: Session, index: number, gyorsaság: number, újratöltésEnyhítés: number) {
   const tf = k.távfegyverek[index];
   const def = lookupTávfegyver(data.tavfegyverek, tf.alap);
-  // Per-fegyver CÉ-Idea delta (Modell 2, spec §17: az Idea 1:1 a CÉ-hez). A v2 CÉ a idea_default-ot
-  // MÁR tartalmazza, ezért a példány Ideájának a default-tól való ELTÉRÉSE módosít.
-  const ideaDelta = tf.idea - (def?.idea_default ?? 0);
   const fortélyCÉ = getFortélyCÉ(k, data, session, tf.alap);
-  const bontás = calcCÉBontás(k, data, session, def, ideaDelta, fortélyCÉ, tf.alap);
+  const bontás = calcCÉBontás(k, data, session, def, tf.idea, fortélyCÉ, tf.alap);
   const mf = getMfFok(k, tf.alap);
   const sebesség = def?.Sebesség ?? -1;
   const tám = bontás.isMágikus ? '-' : calcTámadásLabel({ harcmodorSzint: bontás.harcmodorSzint, gyorsaság, sebesség, újratöltésEnyhítés, alapTámadás: data.konstansok.nyílpuska_alap_támadás, tár: def?.tár });
