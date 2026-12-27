@@ -42,8 +42,6 @@ export function useKarakterState() {
       setKarakter(prev => prev ? { ...prev, [field]: typeof val === 'function' ? (val as Function)(prev[field]) : val } : prev);
     }, []);
 
-  const setTulajdonságok = useMemo(() => setField('tulajdonságok'), [setField]);
-  const setKépzettségek = useMemo(() => setField('képzettségek'), [setField]);
   const setFortélyok = useMemo(() => setField('fortélyok'), [setField]);
   const setSession = useCallback((val: Session | ((prev: Session) => Session)) => {
     setKarakter(prev => prev ? { ...prev, session: typeof val === 'function' ? val(prev.session) : val } : prev);
@@ -54,7 +52,7 @@ export function useKarakterState() {
     testMode, setTestMode, isDirty, setIsDirty,
     viewingMode, setViewingMode,
     undoStack, setUndoStack, pushUndo, undoTo,
-    setTulajdonságok, setKépzettségek, setFortélyok, setSession,
+    setFortélyok, setSession,
     saveErrors,
   };
 }

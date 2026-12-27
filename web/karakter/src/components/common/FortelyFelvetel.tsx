@@ -1,108 +1,89 @@
 import { useState } from 'react';
 import type { FortelySummary } from '../../engine/data-loader';
 import type { Fortely } from '../../engine/types';
-import { PopupOverlay } from '../PopupOverlay';
+import { tartomány } from '../../engine/utils';
 import { MAX_FREETEXT_NÉV } from '../../ui-constants';
+import { PopupOverlay } from '../PopupOverlay';
+import { FokRadios } from './PickerComponents';
 import './common.css';
 
-/**
- * Generikus fortély felvételi wizard overlay.
- * Lépések: [többszörösség] → [kiérdemelt] → [fok]
- */
+type Lépés = 'elem' | 'kiérdemelt' | 'fok';
 
-interface FortélyFelvételProps {
+/** The questions to ask before the fortély can be taken, in order; none = it can be added at once. */
+export function felvételLépések(def: FortelySummary): Lépés[] {
+  const lépések: Lépés[] = [];
+  if (def.többszörös_típus) lépések.push('elem');
+  if (def.kiérdemelhető) lépések.push('kiérdemelt');
+  if (def.maxfok > 1) lépések.push('fok');
+  return lépések;
+}
+
+interface Props {
   def: FortelySummary;
-  kiérdemeltOpció: boolean;
-  felvettSpecElemek: string[];
-  onDone: (result: Fortely) => void;
+  /** Elements of this fortély the character already has. */
+  felvettElemek: string[];
+  onDone: (fortély: Fortely) => void;
   onCancel: () => void;
 }
 
-type Step = 'többszörös' | 'kiérdemelt' | 'fok' | null;
+/** Wizard of taking a fortély: asks its steps one after the other in one popup. */
+export function FortélyFelvétel({ def, felvettElemek, onDone, onCancel }: Props) {
+  const [hátralévő, setHátralévő] = useState(() => felvételLépések(def));
+  const [fortély, setFortély] = useState<Fortely>({ id: def.id, fok: 1, elem: '' });
+  const cím = fortély.elem ? `${def.név} - ${fortély.elem}` : def.név;
 
-export function FortélyFelvétel({ def, kiérdemeltOpció, felvettSpecElemek, onDone, onCancel }: FortélyFelvételProps) {
-  const hasTöbbszörös = !!def.többszörös_típus;
-  const hasLista = hasTöbbszörös && def.többszörös_lista.length > 0;
-  const hasFreeText = hasTöbbszörös && def.többszörös_lista.length === 0;
-
-  const firstStep: Step = hasTöbbszörös ? 'többszörös' : kiérdemeltOpció ? 'kiérdemelt' : def.maxfok > 1 ? 'fok' : null;
-
-  const [step, setStep] = useState<Step>(firstStep);
-  const [specElem, setSpecElem] = useState('');
-  const [kiérdemelt, setKiérdemelt] = useState(false);
-  const [freetextValue, setFreetextValue] = useState('');
-
-  if (firstStep === null) {
-    onDone({ id: def.id, fok: 1, elem: '', kiérdemelt: false });
-    return null;
-  }
-
-  function finish(fok = 1) {
-    onDone({ id: def.id, fok, elem: specElem, kiérdemelt });
-  }
-
-  function handleListaSelect(item: string) {
-    setSpecElem(item);
-    if (def.maxfok > 1) { setSpecElem(item); setStep('fok'); return; }
-    onDone({ id: def.id, fok: 1, elem: item, kiérdemelt: false });
-  }
-
-  function handleFreetextOk() {
-    if (!freetextValue.trim()) return;
-    const val = freetextValue.trim();
-    setSpecElem(val);
-    if (kiérdemeltOpció) { setSpecElem(val); setStep('kiérdemelt'); return; }
-    if (def.maxfok > 1) { setSpecElem(val); setStep('fok'); return; }
-    onDone({ id: def.id, fok: 1, elem: val, kiérdemelt: false });
-  }
-
-  function handleKiérdemelt(value: boolean) {
-    setKiérdemelt(value);
-    if (def.maxfok > 1) { setStep('fok'); return; }
-    onDone({ id: def.id, fok: 1, elem: specElem, kiérdemelt: value });
+  function tovább(válasz: Partial<Fortely>) {
+    const következő = { ...fortély, ...válasz };
+    if (hátralévő.length === 1) { onDone(következő); return; }
+    setFortély(következő);
+    setHátralévő(hátralévő.slice(1));
   }
 
   return (
     <PopupOverlay onClose={onCancel}>
-      {step === 'többszörös' && hasLista && (
+      {hátralévő[0] === 'elem' && def.többszörös_lista.length > 0 && (
         <>
           <label className="kep-prompt-label-bold-mb">{def.név}</label>
           <div className="kep-prompt-flex-col-list">
-            {def.többszörös_lista.filter(l => !felvettSpecElemek.includes(l)).map(l => (
-              <button key={l} className="he-field-btn" onClick={() => handleListaSelect(l)}>{l}</button>
+            {def.többszörös_lista.filter(elem => !felvettElemek.includes(elem)).map(elem => (
+              <button key={elem} className="he-field-btn" onClick={() => tovább({ elem })}>{elem}</button>
             ))}
           </div>
         </>
       )}
-      {step === 'többszörös' && hasFreeText && (
-        <>
-          <label>{def.név}: {def.többszörös_típus}</label>
-          <input autoFocus maxLength={MAX_FREETEXT_NÉV} value={freetextValue} onChange={e => setFreetextValue(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter') handleFreetextOk(); if (e.key === 'Escape') onCancel(); }} />
-          <div className="kep-prompt-btns">
-            <button onClick={handleFreetextOk} disabled={!freetextValue.trim()}>OK</button>
-          </div>
-        </>
+      {hátralévő[0] === 'elem' && def.többszörös_lista.length === 0 && (
+        <SzabadElem felirat={`${def.név}: ${def.többszörös_típus}`} onKész={elem => tovább({ elem })} />
       )}
-      {step === 'kiérdemelt' && (
+      {hátralévő[0] === 'kiérdemelt' && (
         <>
-          <label className="kep-prompt-label-bold">{specElem ? `${def.név} - ${specElem}` : def.név}</label>
+          <label className="kep-prompt-label-bold">{cím}</label>
           <div className="kep-prompt-flex-btns-mt">
-            <button className="he-field-btn kep-prompt-btn-lg" onClick={() => handleKiérdemelt(false)}>Felvett</button>
-            <button className="he-field-btn kep-prompt-btn-lg" onClick={() => handleKiérdemelt(true)}>⭐ Kiérdemelt</button>
+            <button className="he-field-btn kep-prompt-btn-lg" onClick={() => tovább({})}>Felvett</button>
+            <button className="he-field-btn kep-prompt-btn-lg" onClick={() => tovább({ kiérdemelt: true })}>⭐ Kiérdemelt</button>
           </div>
         </>
       )}
-      {step === 'fok' && (
+      {hátralévő[0] === 'fok' && (
         <>
-          <label>{def.név}{specElem ? ` - ${specElem}` : ''} - fok:</label>
-          <div className="kep-prompt-flex-fok">
-            {Array.from({ length: def.maxfok }, (_, i) => i + 1).map(n => (
-              <button key={n} className="fort-fok-btn" onClick={() => finish(n)}>{n}</button>
-            ))}
-          </div>
+          <label>{cím} - fok:</label>
+          <FokRadios values={tartomány(1, def.maxfok)} current={0} szín="fortely" onSelect={fok => tovább({ fok })} />
         </>
       )}
     </PopupOverlay>
+  );
+}
+
+function SzabadElem({ felirat, onKész }: { felirat: string; onKész: (elem: string) => void }) {
+  const [érték, setÉrték] = useState('');
+  const elem = érték.trim();
+  return (
+    <>
+      <label>{felirat}</label>
+      <input autoFocus maxLength={MAX_FREETEXT_NÉV} value={érték} onChange={e => setÉrték(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter' && elem) onKész(elem); }} />
+      <div className="kep-prompt-btns">
+        <button onClick={() => onKész(elem)} disabled={!elem}>OK</button>
+      </div>
+    </>
   );
 }

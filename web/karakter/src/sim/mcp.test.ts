@@ -25,7 +25,7 @@ describe('MCP szerver (F4f): JSON-RPC kezelő', () => {
     expect(hív('nincs/ilyen').error.code).toBe(-32601);
   });
 
-  it('betolt → lepes → nezet; hibás lépés: eszköz-hiba, az állapot marad', () => {
+  it('betolt → lepes → nezet → allapot; hibás lépés: eszköz-hiba, az állapot marad', () => {
     const { adat } = eszköz('betolt', { fajl: 'harc-alap.forgatokonyv.json', tiszta: true });
     const m = adat.munkamenet;
     expect(adat.jelenet.harcosok.length).toBe(2);
@@ -33,6 +33,8 @@ describe('MCP szerver (F4f): JSON-RPC kezelő', () => {
     const b = eszköz('lepes', { munkamenet: m, lepes: { lépés: 'kezdeményezés' } });
     expect([b.hiba, b.adat.n]).toEqual([false, 0]);
     expect(eszköz('nezet', { munkamenet: m }).adat.következő).not.toBeNull();
+    expect(eszköz('allapot', { munkamenet: m }).adat.harcosok.map((h: { id: string }) => h.id)).toEqual(['a', 'b']);
+    expect(eszköz('allapot', { munkamenet: m, harcos: 'a' }).adat.név).toBe(data.testKarakter.név);
   });
 
   it('harc: külső irányító kérdez, a válasz viszi tovább; mentett napló visszajátszható', () => {

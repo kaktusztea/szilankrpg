@@ -8,64 +8,21 @@
 /* Csoport fejléc → base: .csoport-label (common.css) */
 .fort-csoport-label { color: var(--color-fortely); }
 
-.fort-csoport-arrow { font-size: 17px; margin-left: 2px; display: inline-flex; color: var(--text-dim); }  /* after the label + count (same as the Tulajdonságok tab) */
-.fort-row-wrapper { margin-bottom: 1px; }
-
 /* Sor → base: .item-row (common.css) */
-.fort-név { font-size: 17px; color: var(--text); }
-.fort-right { display: flex; align-items: center; gap: 6px; }
 .fort-fok { min-width: 20px; text-align: right; }
 .fort-fok.nyelvismeret-fok { font-size: 17px; font-weight: bold; color: var(--success); }
-
-/* Fok pöttyök */
-.fort-fok-dots { display: inline-flex; gap: 3px; align-items: center; }
-.fort-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(206, 147, 216, 0.55); background: transparent; }  /* same purple as .he-mf-dot */
-.fort-dot.filled { background: #a98bb0; border-color: #a98bb0; }
-.fort-dot-hidden { visibility: hidden; }
 
 /* Törlés → base: .item-delete (common.css) */
 
 /* Info panel → base: .info-panel (common.css) */
 .fort-info-desc { color: var(--text-dim); margin-bottom: 4px; font-style: italic; }
 
-/* --- Fok radio buttons --- */
-.fort-fok-radios { display: flex; gap: 8px; justify-content: center; }
-
-/* .fort-fok-btn, .fort-fok-btn.active, :disabled, -wide → common.css */
-
-/* --- Hint bar → common.css (.fort-hint) --- */
-
-.fort-over { color: var(--error) !important; }
-
-/* --- Nyelv picker --- */
-.spec-picker { max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-.spec-picker-label { font-size: 13px; font-weight: bold; color: var(--color-taktika); margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--border); }
-.spec-picker-csoport-label { font-size: 13px; font-weight: bold; color: var(--color-taktika); margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--border); }
-.spec-picker-list { display: flex; flex-direction: column; gap: 3px; }
-.spec-picker-csoport { display: flex; flex-direction: column; gap: 3px; }
-
-.spec-picker-btn {
-  background: var(--input-bg);
-  border: 1px solid var(--border-input);
-  border-radius: 4px;
-  padding: 8px 12px;
-  font-size: 15px;
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-}
-
-/* Optional stats line under the item name (e.g. Új fegyver: TÉ / VÉ / SP / Sebesség) */
-.spec-picker-nev { display: block; }
-.spec-picker-info { display: block; margin-top: 2px; font-size: 12px; font-family: monospace; color: var(--text-soft); }
-
 /* --- Követelmény --- */
 .fort-kov-hiba { border-left: 3px solid var(--error); }
-.fort-ingyenes-dot { color: #a5d6a7; font-size: 11px; margin-left: 4px; display: inline-block; transform: translateY(-3px); }
-.fort-csoport-ingyenes { color: #a5d6a7; font-size: 13px; font-weight: normal; margin-left: 6px; }
+.fort-ingyenes-dot { color: var(--color-ingyenes); font-size: 11px; margin-left: 4px; display: inline-block; transform: translateY(-3px); }
+.fort-csoport-ingyenes { color: var(--color-ingyenes); font-size: 13px; font-weight: normal; margin-left: 6px; }
 .fort-req-met { color: var(--success); }
 .fort-req-unmet { color: var(--color-negative); }
-.fort-label-centered { text-align: center; width: 100%; }
 
 /* --- Egyedi fortély popup --- */
 .egyedi-kit-section { width: 100%; display: flex; flex-direction: column; gap: 4px; }
@@ -73,92 +30,3 @@
 .egyedi-kit-list { display: flex; flex-direction: column; gap: 4px; max-height: calc(6 * 36px); overflow-y: auto; }
 .egyedi-kit-btn { background: var(--input-bg); border: 1px solid var(--border-input); border-radius: 4px; padding: 6px 10px; font-size: 14px; color: var(--text); cursor: pointer; text-align: left; }
 .egyedi-kit-btn.active { background: var(--primary); border-color: var(--color-kepzettseg); color: #fff; }
-
-/* --- Fortély picker overlay --- */
-.fort-picker-popup {
-  max-width: 380px;
-  max-height: 80vh;
-  overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--border-input);
-  border-radius: 8px;
-}
-
-.fort-picker-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  font-weight: bold;
-}
-
-.fort-picker-list {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.fort-picker-item-wrap {
-  background: var(--input-bg);
-  border: 1px solid var(--border-input);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.fort-picker-item-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  cursor: pointer;
-}
-.fort-picker-item-top:active { background: var(--primary); }
-
-.fort-picker-item-name { font-weight: bold; font-size: 15px; color: var(--text); flex: 1; }
-.fort-picker-item-maxfok { font-weight: normal; color: var(--text-dim); font-size: 13px; }
-.fort-picker-item-suffix { color: #a5d6a7; font-size: 13px; margin-left: 6px; }
-
-/* Info dot (accordion trigger) */
-.fort-picker-dot {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  color: #fff;
-  font-size: 32px;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: transform 0.15s ease;
-}
-.fort-picker-dot:active { background: var(--primary); }
-.fort-picker-dot-active { transform: rotate(180deg); background: var(--primary); }
-
-/* Expand all toggle (header) */
-.fort-picker-expand-all {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  color: #fff;
-  font-size: 36px;
-  cursor: pointer;
-  border-radius: 50%;
-  margin-left: auto;
-  transition: transform 0.15s ease;
-}
-
-/* Accordion details panel */
-.fort-picker-disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-

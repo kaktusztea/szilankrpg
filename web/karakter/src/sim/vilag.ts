@@ -7,9 +7,11 @@ import { validateKarakter, validateKarakterData } from '../engine/validate';
 import { akadályÁllapot } from '../engine/felszereles';
 import { harcFejlécÉrtékek } from './harc-cache';
 import { buildRubrikák, calcSérültFok } from '../engine/harc/ep-logic';
+import type { DobásHatás } from '../engine/harc/combat-roll-info';
 import { autoStátuszSession } from '../engine/statusz';
-import { calcManőverPont } from '../engine/harc/manover-dobas-calc';
+import { calcManőverPont } from '../engine/harc/manover';
 import { SimHiba } from './kocka';
+import { automatikusStátuszId } from '../engine/lookup';
 
 /** A participant: a working copy of a karakter (its `session` is the live state) + its place in the scene. */
 export interface Harcos {
@@ -84,6 +86,9 @@ export interface ManőverFolyamat {
   végrehajtás?: { mód: number; támadóÉrték: number; vé: number; k20: number };
 }
 
+/** A fight that has no round yet. */
+export const ÜRES_HARC: HarcÁllapot = { sorrend: [], sor: [], bónuszHasznált: {}, körVeszteség: {}, előzőKörVeszteség: {}, csere: {} };
+
 /** The whole scene state. */
 export interface Világ {
   seed: number;
@@ -96,6 +101,16 @@ export interface Világ {
   környezet: Record<string, unknown>;
   harcosok: Harcos[];
   harc?: HarcÁllapot;
+}
+
+/** One changed field of a step's journal entry. */
+export interface Változás {
+  harcos?: string;
+  mező: string;
+  előtte: unknown;
+  utána: unknown;
+  /** Why, when not the step itself (e.g. "auto: fizikai" - an automatic státusz source). */
+  ok?: string;
 }
 
 /**
@@ -216,8 +231,8 @@ export function autoStátuszCélok(k: Karakter, data: GameData): Record<string, 
   const { hc } = harcFejlécÉrtékek(data, k);
   const seb = buildRubrikák(k.session.sebzések ?? [], hc.épValue).filter(r => r.típus !== '').length;
   return {
-    fizikai: akadályÁllapot(k, data).állapot,
-    sérült: calcSérültFok(seb, hc.oszlopMéret, data.konstansok.sebesülés_kategóriák_száma),
+    [automatikusStátuszId(data, 'akadály')]: akadályÁllapot(k, data).állapot,
+    [automatikusStátuszId(data, 'sérülés')]: calcSérültFok(seb, hc.oszlopMéret, data.konstansok.sebesülés_kategóriák_száma),
   };
 }
 
@@ -237,3 +252,12 @@ export function autoStátuszok(k: Karakter, data: GameData, előzőCélok?: Reco
   }
   return { karakter: session === k.session ? k : { ...k, session }, források };
 }
+
+/** The entries that hold something: a step's result leaves out the empty ones (undefined, null, false, 0, '', [], {}). */
+export function kitöltött<T extends object>(o: T): Partial<T> {
+  const üres = (x: unknown) => !x || (typeof x === 'object' && Object.keys(x).length === 0);
+  return Object.fromEntries(Object.entries(o).filter(([, x]) => !üres(x))) as Partial<T>;
+}
+
+/** One Előny / Hátrány source as a line of the step's result. */
+export const hatásSor = (h: DobásHatás): string => `${h.forrás.replace('\n', ' ')}: ${h.operátor} ${h.érték}`;

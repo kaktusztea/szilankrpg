@@ -8,6 +8,7 @@ import contextlib
 import copy
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -27,6 +28,7 @@ from .validators import (
 )
 from .szituaciok import szituacio_hibak, szituacio_mapping
 from .fajok import keret_hibak
+from .listak import nyelv_hibak, tradicio_hibak, tavharc_szorzo_hibak
 from .hivatkozas import enyhites_hiba, id_hivatkozasi_hibak, manover_ref_hibak, kepz_ref_hiba, fortely_ids, modosito_tablak
 from .kiterjesztes_check import kiterjesztes_sync_hibak, kiterjesztes_leiras_hibak, md_tetel_leiras_van
 
@@ -94,6 +96,37 @@ class NamingGate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, 'x.yaml'), 'w', encoding='utf-8') as f: f.write('RosszKulcs: 1\njó_kulcs: 2\n')
             self.assertEqual(len(lint([d])), 1)
+
+
+class ListaGates(unittest.TestCase):
+    def setUp(self):
+        self.nyelvek = src('nyelvek.yaml')['nyelvek']
+        self.tradiciok = src('tradiciok.yaml')['tradíciók']
+        self.szorzok = src('tavharc_szorzok.yaml')
+
+    def test_valodi_ok(self):
+        self.assertEqual(nyelv_hibak(self.nyelvek) + tradicio_hibak(self.tradiciok) + tavharc_szorzo_hibak(self.szorzok), [])
+
+    def test_ismetlodo_azonosito_bukik(self):
+        self.assertEqual(len(nyelv_hibak(self.nyelvek + self.nyelvek[:1])), 1)
+        self.szorzok['szél'].append(dict(self.szorzok['szél'][0]))
+        self.assertEqual(len(tavharc_szorzo_hibak(self.szorzok)), 1)
+
+    def test_ismeretlen_tradicio_tipus_bukik(self):
+        self.tradiciok[0]['típus'] = 'pszi'
+        self.assertEqual(len(tradicio_hibak(self.tradiciok)), 1)
+
+    def test_ismeretlen_altipus_mezo_bukik(self):
+        self.tradiciok[-1]['altípusok'][0]['panteon'] = 'x'
+        bukik(self, tradicio_hibak, self.tradiciok)
+
+    def test_hianyzo_szorzo_csoport_bukik(self):
+        del self.szorzok['szél']
+        bukik(self, tavharc_szorzo_hibak, self.szorzok)
+
+    def test_sikertelen_kiteres_sor_kotelezo(self):
+        for sor in self.szorzok['célpont_mozgás']: sor.pop('sikertelen_kitérés', None)
+        self.assertEqual(len(tavharc_szorzo_hibak(self.szorzok)), 1)
 
 
 class AktivFulGates(unittest.TestCase):
@@ -221,6 +254,29 @@ class AktivFulGates(unittest.TestCase):
         h = copy.deepcopy(self.A.helyzetek)
         next(x for x in h if x.get('megjegyzés_dobásra'))['megjegyzés_dobásra']['nincs_ilyen_cél'] = 'szöveg'
         bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok)
+
+    def _aktiv_ful_bukik(self, lista, elem_id, ront):
+        """A valódi adat egy elemének elrontott másolata: a validate_aktiv_ful gate-nek buknia kell."""
+        adat = {'taktikak': copy.deepcopy(self.A.taktikak), 'helyzetek': copy.deepcopy(self.A.helyzetek)}
+        ront(next(x for x in adat[lista] if x['id'] == elem_id))
+        bukik(self, validate_aktiv_ful, adat['taktikak'], adat['helyzetek'], [], self.A.manoverek, self.A.effekt_modok)
+
+    def test_helyzet_pajzs_max_meret_bukik(self):
+        self._aktiv_ful_bukik('helyzetek', 'belharci_helyzet', lambda h: h.update(pajzs_max_méret='óriás'))
+
+    def test_helyzet_manover_konnyites_bukik(self):
+        for rossz in ({'kihagyott_fázisok': ['X'], 'infó': 'x'}, {'kihagyott_fázisok': [], 'infó': 'x'}, {'kihagyott_fázisok': ['M']}):
+            self._aktiv_ful_bukik('helyzetek', 'meglepetés', lambda h, r=rossz: h.update(manőver_könnyítés=r))
+
+    def test_taktika_ervenyesseg_bukik(self):
+        self._aktiv_ful_bukik('taktikak', 'kiváró', lambda t: t.update(érvényesség='mindig'))
+        self._aktiv_ful_bukik('taktikak', 'kiváró', lambda t: t.update(átengedi_ké='igen'))
+
+    def test_statusz_automatikus_bukik(self):
+        for ront in (lambda s: s.update(automatikus='nincs_ilyen'), lambda s: s.pop('automatikus')):
+            s = copy.deepcopy(self.A.statuszok)
+            ront(next(x for x in s if x['id'] == 'sérült'))
+            bukik(self, validate_statuszok, s, self.A.effekt_modok, self.A.esemenyek)
 
     def _st(self):
         """A státuszok másolata, a build sorrendjében előkészítve (alkategória_forrás → alkategóriák)."""
@@ -433,6 +489,19 @@ class FrissessegCache(unittest.TestCase):
                         contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
                     generate_tables.main()
                 self.assertFalse(cache.sources_unchanged(), 'a bukott futás után nem maradhat érvényes hash')
+
+    def _yaml_nelkul(self, friss, *kapcsolok):
+        """The generator started in a new process that has no PyYAML (like the plain terminal of the dev server)."""
+        kod = (f"import sys; sys.modules['yaml'] = None; sys.argv = ['generate_tables.py', *{list(kapcsolok)}]\n"
+               f"from gen import cache; cache.sources_unchanged = lambda: {friss}\n"
+               "import generate_tables")
+        return subprocess.run([sys.executable, '-c', kod], cwd=os.path.dirname(SOURCES_DIR), capture_output=True, text=True)
+
+    def test_pyyaml_nelkul_csak_friss_tablaknal_indul(self):
+        self.assertEqual(self._yaml_nelkul(True).returncode, 0)
+        for futas in (self._yaml_nelkul(False), self._yaml_nelkul(True, '--force')):
+            self.assertEqual(futas.returncode, 1)
+            self.assertIn('Hiányzik a PyYAML', futas.stderr)
 
 
 class SzituacioGate(unittest.TestCase):

@@ -1,28 +1,55 @@
+import type { GameData } from '../../engine/data-loader';
+import type { Karakter } from '../../engine/types';
 import { újFegyverId } from '../../engine/fegyver-id';
-import type { TavharcProps } from './types';
-import { getAlkalmatlanInfo, calcÚjratöltésEnyhítés } from '../../engine/tavharc/tavharc-calc';
+import type { TavharcPopup, TavharcProps } from './types';
+import { getAlkalmatlanInfo } from '../../engine/tavharc/tavharc-calc';
 import { TavharcFegyverCard } from './TavharcFegyverCard';
-import { MAX_FEGYVER_DARAB } from '../../ui-constants';
 import { lookupTávfegyver } from '../../engine/lookup';
 import { useState } from 'react';
 import { Ikon } from '../common/Ikon';
 import { SpecPicker, type PickerSource, type PickerItem } from '../SpecPicker';
 import { FokPottyok } from '../common/FokPottyok';
-import { MAX_FORTÉLY_FOK } from '../../ui-constants';
-import { távfegyverStatok } from './TavharcFegyverCard';
+import { MAX_FEGYVER_DARAB, MAX_FORTÉLY_FOK } from '../../ui-constants';
+import { távfegyverStatok } from '../../engine/tavharc/tavfegyver-ertekek';
 
 interface Props extends TavharcProps {
-  onMfTarget: (idx: number) => void;
-  onDeleteTarget: (idx: number) => void;
-  onIdeaPopup: (idx: number) => void;
+  onPopup: (popup: TavharcPopup) => void;
 }
 
-export function TavharcFegyverLista({ data, karakter, session, setSession, setKarakter, onMfTarget, onDeleteTarget, onIdeaPopup }: Props) {
-  const k = karakter;
-  const gyorsaság = k.tulajdonságok.gyorsaság ?? 0;
-  const újratöltésEnyhítés = calcÚjratöltésEnyhítés(session, k);
+function HajíthatóKártya({ név, osztó, megjegyzés }: { név: string; osztó: number; megjegyzés?: string }) {
+  return (
+    <div className="th-card th-card-dim">
+      <div className="th-card-header"><strong>🔆 {név}</strong></div>
+      <div className="th-card-fields">
+        <span className="th-badge">CÉ: 0, Osztó: {osztó}</span>
+        {megjegyzés && <span className="th-badge">{megjegyzés}</span>}
+      </div>
+    </div>
+  );
+}
 
-  const alkalmatlan = getAlkalmatlanInfo(k, data);
+/** Melee weapons and the Alkalmi tárgy that can be thrown (alkalmatlan, md/074). */
+function HajíthatóFegyverek({ karakter, data }: { karakter: Karakter; data: GameData }) {
+  const { nevek, alkalmiTárgyNév, alkalmiTárgyDef } = getAlkalmatlanInfo(karakter, data);
+  const { fortélyok } = karakter;
+  if (nevek.length === 0 && !alkalmiTárgyNév) return null;
+  const tárgyFortély = fortélyok.some(f => f.id === 'alkalmatlan_tárgyak_hajítása');
+  return (
+    <>
+      <h3 className="th-hajithato-title">Hajítható fegyverek (alkalmatlan)</h3>
+      {nevek.map(név => {
+        const fok = fortélyok.find(f => f.id === 'alkalmatlan_fegyver_hajítása' && f.elem === név)?.fok ?? 0;
+        return <HajíthatóKártya key={név} név={név} osztó={1} megjegyzés={fok ? `Fortély ${fok}. fok` : 'Fortély nélkül: Hátrány-2'} />;
+      })}
+      {alkalmiTárgyNév && (
+        <HajíthatóKártya név={alkalmiTárgyNév} osztó={alkalmiTárgyDef?.Osztó ?? 1} megjegyzés={tárgyFortély ? undefined : 'Fortély nélkül: Hátrány-1'} />
+      )}
+    </>
+  );
+}
+
+export function TavharcFegyverLista({ data, karakter, session, setSession, setKarakter, onPopup }: Props) {
+  const k = karakter;
   const felvett = new Set(k.távfegyverek.map(tf => tf.alap.toLowerCase()));
   // Mágiatáv I–IV kölcsönösen kizáró: a felvett (aktív) verzió a `felvett` szűrő
   // miatt nem jelenik meg, de a másik 3 igen - így lehet fokozatot váltani.
@@ -39,12 +66,12 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
     const csoportok = new Map<string, PickerItem[]>();
     for (const f of felvehető) {
       const próba = { ...k, távfegyverek: [...k.távfegyverek, { id: '', alap: f.név, idea: f.idea_default ?? 0 }] };
-      const st = távfegyverStatok(próba, data, session, próba.távfegyverek.length - 1, gyorsaság, újratöltésEnyhítés);
+      const st = távfegyverStatok(próba, session, data, próba.távfegyverek.length - 1);
       const arr = csoportok.get(f.harcmodor) ?? [];
       arr.push({
         value: f.név, label: f.név,
-        info: `CÉ: ${st.bontás.cé}, Támadás: ${st.tám}, SP: ${st.spÉrték}`,
-        nevUtán: <FokPottyok név="MF fok" fok={st.mf} max={MAX_FORTÉLY_FOK} hiba={st.mf > 0 && st.hasError} />,
+        info: `CÉ: ${st.cé}, Támadás: ${st.támadás}, SP: ${st.sp}`,
+        nevUtán: <FokPottyok név="MF fok" fok={st.mfFok} max={MAX_FORTÉLY_FOK} hiba={!!st.mfHiány} />,
       });
       csoportok.set(f.harcmodor, arr);
     }
@@ -57,14 +84,9 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
       if (!prev) return prev;
       const új = { id: újFegyverId(alap, prev.távfegyverek), alap, idea: ideaDefault };
       // Mágiatáv: mindig csak 1 a 4-ből - ha már van mágikus, cseréljük (nem új példány).
-      if (isMágikusDef(alap)) {
-        const existingIdx = prev.távfegyverek.findIndex(tf => isMágikusDef(tf.alap));
-        if (existingIdx >= 0) {
-          const távfegyverek = prev.távfegyverek.map((tf, i) => i === existingIdx ? új : tf);
-          return { ...prev, távfegyverek, session: { ...prev.session, aktív_távfegyver: új.id } };
-        }
-      }
-      return { ...prev, távfegyverek: [...prev.távfegyverek, új], session: { ...prev.session, aktív_távfegyver: új.id } };
+      const csere = isMágikusDef(alap) ? prev.távfegyverek.findIndex(tf => isMágikusDef(tf.alap)) : -1;
+      const távfegyverek = csere >= 0 ? prev.távfegyverek.map((tf, i) => (i === csere ? új : tf)) : [...prev.távfegyverek, új];
+      return { ...prev, távfegyverek, session: { ...prev.session, aktív_távfegyver: új.id } };
     });
   }
 
@@ -86,42 +108,13 @@ export function TavharcFegyverLista({ data, karakter, session, setSession, setKa
           karakter={k}
           session={session}
           data={data}
-          gyorsaság={gyorsaság}
-          újratöltésEnyhítés={újratöltésEnyhítés}
           onSelect={() => setSession(s => ({ ...s, aktív_távfegyver: tf.id }))}
-          onMfTarget={() => onMfTarget(i)}
-          onDeleteTarget={() => onDeleteTarget(i)}
-          onIdeaPopup={() => onIdeaPopup(i)}
+          onPopup={típus => onPopup({ típus, idx: i })}
         />
       ))}
 
 
-      {(alkalmatlan.nevek.length > 0 || alkalmatlan.alkalmiTárgyNév) && (
-        <>
-          <h3 className="th-hajithato-title">Hajítható fegyverek (alkalmatlan)</h3>
-          {alkalmatlan.nevek.map((név, i) => {
-            const fok = k.fortélyok.find(f => f.id === 'alkalmatlan_fegyver_hajítása' && f.elem === név)?.fok ?? 0;
-            return (
-              <div key={`alk-${i}`} className="th-card th-card-dim">
-                <div className="th-card-header"><strong>🔆 {név}</strong></div>
-                <div className="th-card-fields">
-                  <span className="th-badge">CÉ: 0, Osztó: 1</span>
-                  <span className="th-badge">{fok ? `Fortély ${fok}. fok` : 'Fortély nélkül: Hátrány-2'}</span>
-                </div>
-              </div>
-            );
-          })}
-          {alkalmatlan.alkalmiTárgyNév && (
-            <div className="th-card th-card-dim">
-              <div className="th-card-header"><strong>🔆 {alkalmatlan.alkalmiTárgyNév}</strong></div>
-              <div className="th-card-fields">
-                <span className="th-badge">CÉ: 0, Osztó: {alkalmatlan.alkalmiTárgyDef?.Osztó ?? 1}</span>
-                {!k.fortélyok.some(f => f.id === 'alkalmatlan_tárgyak_hajítása') && <span className="th-badge">Fortély nélkül: Hátrány-1</span>}
-              </div>
-            </div>
-          )}
-        </>
-      )}
+      <HajíthatóFegyverek karakter={k} data={data} />
       {pickerOpen && (
         <SpecPicker
           source={pickerSource()}

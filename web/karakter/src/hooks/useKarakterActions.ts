@@ -1,28 +1,27 @@
 import { useCallback } from 'react';
 import type { Karakter, StoredKarakter, UndoEntry } from '../engine/types';
 import type { GameData } from '../engine/data-loader';
-import { generateUid, duplicateKarakter as dupKarakter, generateSaveFile, loadKarakterFromFile, downloadFile, shareFile } from '../engine/file-ops';
+import { generateUid, duplicateKarakter as dupKarakter, karakterFájl, biztonságiMentésFájl, loadKarakterFromFile, downloadFile, shareFile } from '../engine/file-ops';
 import { encodeKarakterUrl } from '../engine/url-share';
-import type { OverlayState } from '../components/AppOverlays';
+import type { SetOverlay } from './overlay-state';
 import { sanitizeUndo } from './useUndo';
-import { isSlotFull, isUidTaken, readSlots, writeSlots, upsertSlotEntry, loadSlotKarakter } from './slot-utils';
+import { isSlotFull, isUidTaken, readSlots, removeSlotData, upsertSlotEntry, loadSlotKarakter } from './slot-utils';
 import { njkLimitBlocked } from './njk-slots';
-import { removeKmJelölés } from './km-jelolesek';
 
 interface Deps {
   data: GameData | null;
   karakter: Karakter | null;
   setKarakter: React.Dispatch<React.SetStateAction<Karakter | null>>;
-  undoStack: UndoEntry[];
   setUndoStack: React.Dispatch<React.SetStateAction<UndoEntry[]>>;
   setTestMode: (v: boolean) => void;
   setIsDirty: (v: boolean) => void;
-  setOverlay: <K extends keyof OverlayState>(key: K, value: OverlayState[K]) => void;
+  setOverlay: SetOverlay;
   /** Duplikálás után (az új karakter már aktív): pl. a Becenév + Név szerkesztő megnyitása. */
   onDuplicated?: () => void;
 }
 
-export function useKarakterActions({ data, karakter, setKarakter, undoStack, setUndoStack, setTestMode, setIsDirty, setOverlay, onDuplicated }: Deps) {
+/** Load, import, share, save, duplicate and delete characters of the character store. */
+export function useKarakterActions({ data, karakter, setKarakter, setUndoStack, setTestMode, setIsDirty, setOverlay, onDuplicated }: Deps) {
 
   /**
    * Egy karakter aktívvá tétele: state csere + undo stack + teszt mód ki + dirty.
@@ -71,8 +70,7 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
     if (!charData) return;
     let parsed: StoredKarakter;
     try { parsed = JSON.parse(charData); } catch { setOverlay('toast', { msg: 'Hiba a mentés generálásakor.', type: 'error' }); return; }
-    const undo = sanitizeUndo(parsed._undo);
-    const { blob, filename } = generateSaveFile(parsed, undo, 'single');
+    const { blob, filename } = karakterFájl(parsed, sanitizeUndo(parsed._undo));
     if (action === 'download') downloadFile(blob, filename);
     else await shareFile(blob, filename);
   }
@@ -91,9 +89,8 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
     onDuplicated?.();
   }
 
-  function handleGenerateSave(mode: 'single' | 'backup') {
-    if (!karakter) return;
-    const { blob, filename } = generateSaveFile(karakter, undoStack, mode);
+  function mindMentése() {
+    const { blob, filename } = biztonságiMentésFájl();
     // Desktop (no Web Share API): only "Helyi mentés" would show - skip the
     // overlay and download directly. Mobile keeps the share/download choice.
     if (typeof navigator.share !== 'function') { downloadFile(blob, filename); return; }
@@ -101,20 +98,18 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
   }
 
   function deleteSlot(uid: string) {
-    localStorage.removeItem(`szilank_char_${uid}`);
-    removeKmJelölés(uid);
-    const sl = readSlots().filter(x => x.uid !== uid);
-    writeSlots(sl);
-    if (karakter?.uid === uid) {
-      const next = sl.length > 0 ? loadSlotKarakter(sl[0].uid) : null;
-      if (next && 'karakter' in next) {
-        setKarakter(next.karakter);
-        setUndoStack(next.undo);
-      } else if (data) {
-        setKarakter({ ...data.emptyKarakter, uid: generateUid() });
-        setUndoStack([]);
-        setIsDirty(false);
-      }
+    removeSlotData(uid);
+    if (karakter?.uid !== uid) return;
+    // The active character is gone: the first remaining one, or an empty sheet.
+    const [első] = readSlots();
+    const next = első ? loadSlotKarakter(első.uid) : null;
+    if (next && 'karakter' in next) {
+      setKarakter(next.karakter);
+      setUndoStack(next.undo);
+    } else if (data) {
+      setKarakter({ ...data.emptyKarakter, uid: generateUid() });
+      setUndoStack([]);
+      setIsDirty(false);
     }
   }
 
@@ -130,11 +125,8 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
     }
 
     // Single character load - check uid collision
-    const slots = readSlots();
-    const match = slots.find(s => s.uid === result.karakter.uid);
-    if (match) {
-      // uid already exists → ask for confirmation
-      setOverlay('importConfirm', { karakter: result.karakter, matchUid: match.uid });
+    if (isUidTaken(result.karakter.uid)) {
+      setOverlay('importConfirm', { karakter: result.karakter, matchUid: result.karakter.uid });
     } else {
       if (isSlotFull()) { setOverlay('slotLimit', 'total'); return; }
       if (njkLimitBlocked(result.karakter.jk)) { setOverlay('slotLimit', 'njk'); return; }
@@ -142,5 +134,7 @@ export function useKarakterActions({ data, karakter, setKarakter, undoStack, set
     }
   }
 
-  return { activateKarakter, importKarakter, shareSlotUrl, saveSlotToFile, duplicateSlot, handleGenerateSave, loadKarakter, deleteSlot };
+  return { activateKarakter, importKarakter, shareSlotUrl, saveSlotToFile, duplicateSlot, mindMentése, loadKarakter, deleteSlot };
 }
+
+export type KarakterActions = ReturnType<typeof useKarakterActions>;

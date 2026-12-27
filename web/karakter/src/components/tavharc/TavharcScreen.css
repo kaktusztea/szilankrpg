@@ -8,14 +8,13 @@
 .th-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .th-controls { gap: 6px; }
 
-
 .th-badge {
   background: var(--input-bg);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 6px 10px;
   font-size: 13px;
-  color: #ccc;
+  color: var(--text-light);
 }
 
 /* --- Fegyver kártyák --- */
@@ -54,7 +53,7 @@
 .th-ce-ve-clickable { cursor: pointer; }
 .th-ce-ve-flash { animation: th-ce-ve-flash 0.5s ease-in-out 2; }
 @keyframes th-ce-ve-flash {
-  50% { border-color: #ffd54f; box-shadow: 0 0 8px 2px rgba(255, 213, 79, 0.6); }
+  50% { border-color: var(--color-villanas); box-shadow: 0 0 8px 2px rgba(255, 213, 79, 0.6); }
 }
 @media (prefers-reduced-motion: reduce) {
   .th-ce-ve-flash { animation: none; }
@@ -118,8 +117,8 @@
 .th-picker-item:hover { background: var(--border-light); }
 .th-picker-szorzo { flex: 0 0 2.4em; text-align: right; font-family: monospace; color: var(--text-dim); }
 /* Selected: quiet fill, no green frame */
-.th-picker-active { background: rgba(76, 175, 80, 0.2); color: var(--text); font-weight: bold; }
-.th-picker-active .th-picker-szorzo { color: #81c784; }
+.th-picker-active { background: var(--bg-siker-eros); color: var(--text); font-weight: bold; }
+.th-picker-active .th-picker-szorzo { color: var(--color-elony); }
 
 /* --- Lövéskitérés box (a szorzó-grid utolsó cellája: Szél ereje mellett / keskeny képernyőn alatta) --- */
 .th-lk-box { display: flex; flex-direction: column; gap: 6px; border-color: var(--border); background: var(--surface-alt); }
@@ -133,7 +132,7 @@
   flex: 1; min-width: 0; padding: 6px 0; border: none; border-radius: 6px;
   background: var(--input-bg); color: var(--text-dim); font-size: 12px; cursor: pointer; white-space: nowrap;
 }
-.th-lk-chip.active { background: rgba(144, 202, 249, 0.22); color: var(--text); font-weight: bold; }
+.th-lk-chip.active { background: var(--bg-taktika-aktiv); color: var(--text); font-weight: bold; }
 /* Distance-band list: one row per band (distance / célszám / chance), only the chance text is colored */
 .th-lk-sav { display: flex; flex-direction: column; gap: 2px; }
 .th-lk-sav-fejlec, .th-lk-sav-cella { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 62px; gap: 4px; padding: 0 8px; text-align: left; }  /* fixed px last column: header and rows must align despite different font sizes */
@@ -145,10 +144,10 @@
 }
 .th-lk-sav-celszam { font-family: monospace; color: var(--text-dim); }
 .th-lk-sav-cella strong { text-align: right; }
-.th-lk-sav-cella.rossz strong, .th-lk-kiteres-esely.rossz { color: #e08a8a; }
+.th-lk-sav-cella.rossz strong, .th-lk-kiteres-esely.rossz { color: var(--color-hatrany); }
 .th-lk-sav-cella.kozepes strong, .th-lk-kiteres-esely.kozepes { color: var(--color-hatter-szin); }
-.th-lk-sav-cella.jo strong, .th-lk-kiteres-esely.jo { color: #81c784; }
-.th-lk-sav-cella.active { background: rgba(76, 175, 80, 0.2); }  /* same as .th-picker-active */
+.th-lk-sav-cella.jo strong, .th-lk-kiteres-esely.jo { color: var(--color-elony); }
+.th-lk-sav-cella.active { background: var(--bg-siker-eros); }  /* same as .th-picker-active */
 .th-lk-kiteres-btn {
   background: var(--input-bg);
   color: var(--text);
@@ -162,8 +161,8 @@
 }
 .th-lk-kiteres-esely { font-weight: normal; }
 .th-lk-kiteres-btn:disabled { opacity: 0.4; cursor: default; border-color: var(--border); }
-.th-lk-kiteres-btn.biztos:disabled { opacity: 1; color: #81c784; border-color: var(--success); }  /* 100%: no roll needed */
-.th-lk-kiteres-btn.lehetetlen:disabled { opacity: 1; color: #e08a8a; border-color: #e08a8a; }  /* 0%: no roll possible */
+.th-lk-kiteres-btn.biztos:disabled { opacity: 1; color: var(--color-elony); border-color: var(--success); }  /* 100%: no roll needed */
+.th-lk-kiteres-btn.lehetetlen:disabled { opacity: 1; color: var(--color-hatrany); border-color: var(--color-hatrany); }  /* 0%: no roll possible */
 .th-lk-siker { color: var(--success); font-weight: bold; font-size: 15px; }
 .th-lk-sikertelen { color: var(--color-negative); font-weight: bold; font-size: 15px; }
 .th-lk-vs { color: var(--text-muted); font-size: 0.55em; }
@@ -236,11 +235,13 @@
   color: var(--text);
   cursor: pointer;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-
-.th-fegyver-picker-item { display: flex; flex-direction: column; gap: 2px; }
 .th-fegyver-picker-nev { display: flex; align-items: center; }
 .th-fegyver-picker-stat { font-size: 14px; color: var(--text-dim); white-space: nowrap; }
 .th-fegyver-picker-stat b { color: var(--text); }
 .th-fegyver-picker-item:hover { background: var(--border-light); }
-.th-fegyver-picker-active { border-color: var(--success); background: rgba(76, 175, 80, 0.12); }
+.th-fegyver-picker-active { border-color: var(--success); background: var(--bg-siker); }
+.dobas-keplet-ve { color: var(--warning); }  /* same size as the CÉ value */

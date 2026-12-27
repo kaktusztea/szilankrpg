@@ -1,11 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { evalRule, type Rule } from './reactive';
+import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { evalRule } from './reactive';
 
 // The real rules.json: evalRule replaced the hand-written TS copies of these formulas (refactor phase 4).
-const RULES: Rule[] = (JSON.parse(readFileSync(resolve(__dirname, '../../../../data/rules.json'), 'utf-8')) as { rules: Rule[] }).rules;
-const KONSTANSOK: object = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/tables/konstansok.json'), 'utf-8'));
+const { rules: RULES, konstansok: KONSTANSOK } = loadGameDataSync();
 
 describe('evalRule', () => {
   it('manőver_pont = ceil(harcmodor_összeg / tsz) * 2 (md/066_02: előbb kerekít, utána szoroz)', () => {

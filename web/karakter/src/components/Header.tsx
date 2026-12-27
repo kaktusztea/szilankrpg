@@ -1,6 +1,6 @@
 import { Ikon } from './common/Ikon';
 import type { Session } from '../engine/types';
-import type { OverlayState } from './AppOverlays';
+import type { SetOverlay } from '../hooks/overlay-state';
 
 interface Props {
   testMode: boolean;
@@ -9,13 +9,12 @@ interface Props {
   viewingCheckpoint: boolean;
   session: Session;
   undoCount: number;
-  setOverlay: <K extends keyof OverlayState>(key: K, value: OverlayState[K]) => void;
+  setOverlay: SetOverlay;
   /** Piros jelző pötty a ✏️ chipen: Felszerelés túllépés VAGY Akadály-állapot. */
   felszerelésJelző: boolean;
   /** konstansok.szilánk_max */
   szilánkMax: number;
 }
-
 
 /** One crystal shard mark: filled (owned) or outline (empty). */
 function SzilánkJel({ tele }: { tele: boolean }) {

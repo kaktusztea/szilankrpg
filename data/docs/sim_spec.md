@@ -177,7 +177,7 @@ ugyanezt a viszonyt használja (Közrefogás nélkül). A `jelenet` harcosonkén
 ### Manőver (F4a, md/066_03-04)
 
 Fázisonként külön lépés: a manőver állapota a világban él (`harc.manőver`), amíg be nem fejeződik, más harci lépés
-(támadás, passz, manőver, kör_eleje, kör_vége) hiba. Szabálylogika: `engine/harc/manover-dobas-calc.ts` (a popup is ezt hívja).
+(támadás, passz, manőver, kör_eleje, kör_vége) hiba. Szabálylogika: `engine/harc/manover/` (a popup is ezt hívja).
 
 | Lépés | Mezők | Hatás |
 |---|---|---|

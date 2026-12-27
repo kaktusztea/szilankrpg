@@ -1,0 +1,41 @@
+---
+# Választható nyelvek (anyanyelv, Nyelvismeret, Nyelvtanulás). Séma: schemas/nyelv.yaml
+
+nyelvek:
+  - { név: "Közös (pyarroni)", kategória: "Godoni" }
+  - { név: "Syburri", kategória: "Godoni" }
+  - { név: "Shadoni/Gorviki", kategória: "Godoni" }
+  - { név: "Aszisz", kategória: "Általános" }
+  - { név: "Emrelin", kategória: "Általános" }
+  - { név: "Erv", kategória: "Általános" }
+  - { név: "Dwoon", kategória: "Általános" }
+  - { név: "Dzsadal", kategória: "Általános" }
+  - { név: "Dzsad/Dzsenn", kategória: "Általános" }
+  - { név: "Dzsad - Fayumi", kategória: "Általános" }
+  - { név: "Dzsad - Gredh", kategória: "Általános" }
+  - { név: "Sinemosi", kategória: "Általános" }
+  - { név: "Tiadlani", kategória: "Általános" }
+  - { név: "Dolamin", kategória: "Általános" }
+  - { név: "Enoszukei", kategória: "Általános" }
+  - { név: "Ilanori", kategória: "Általános" }
+  - { név: "Lupár", kategória: "Általános" }
+  - { név: "Dakh", kategória: "Általános" }
+  - { név: "Kráni/Khors", kategória: "Általános" }
+  - { név: "Niarei", kategória: "Általános" }
+  - { név: "Yanna'an", kategória: "Általános" }
+  - { név: "Eme-Chran", kategória: "Crantai" }
+  - { név: "Anagmar", kategória: "Crantai" }
+  - { név: "Amund", kategória: "Faj" }
+  - { név: "Aquir", kategória: "Faj" }
+  - { név: "Csaska", kategória: "Faj" }
+  - { név: "Elf", kategória: "Faj" }
+  - { név: "Gnóm", kategória: "Faj" }
+  - { név: "Ork", kategória: "Faj" }
+  - { név: "Törpe - Híl", kategória: "Faj" }
+  - { név: "Törpe - Vanír", kategória: "Faj" }
+  - { név: "Snil", kategória: "Faj" }
+  - { név: "Ókyr", kategória: "Kyr" }
+  - { név: "Godorai", kategória: "Kyr" }
+  - { név: "Ryeki", kategória: "Kyr" }
+  - { név: "Toroni", kategória: "Kyr" }
+  - { név: "Köztoroni", kategória: "Kyr" }

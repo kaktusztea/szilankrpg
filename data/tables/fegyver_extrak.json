@@ -417,8 +417,9 @@
         "érték": "pajzs"
       },
       {
-        "típus": "narratív",
-        "név": "Támadó dobás k20: 11-20"
+        "típus": "támadó_k20",
+        "név": "Támadó dobás k20: 11-20",
+        "érték": 11
       }
     ],
     "hatás": [

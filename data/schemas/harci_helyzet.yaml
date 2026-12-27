@@ -15,6 +15,11 @@ harci_helyzetek:
     egy_kéz: false             # opcionális, bool (ha true: a másik kéz foglalt, pl. kantár - a másfélkezes fegyver egy kézzel számol)
     csoport: ""                # kötelező: "fegyverviszony" | "pozitív" | "semleges" | "negatív" | "távharc" - picker csoportosítás
                                # (fegyverviszony: Fegyverelőny / Fegyverhátrány, a választóban + Fegyverazonosság = egyik sem; rádió)
+    pajzs_max_méret: ""        # opcionális, enum: "kis" | "közepes" | "nagy" - amíg a helyzet aktív, a pajzs legfeljebb ekkorának számít (VÉ, TÉ levonás, követelmények)
+    # Manőver könnyítés (md/066_03): az alkalmazó helyzete, az áldozatnak nincs ellen-MP-je
+    manőver_könnyítés:         # opcionális
+      kihagyott_fázisok: []    # M | V | E - ezek a fázisok kimaradnak
+      infó: ""                 # a Manőver ablak felirata
     rejtett: false             # opcionális, bool (ha true: nem jelenik meg a picker-ben, automatikus)
     lekerül: []                # opcionális, lista, enum: "támadás" | "manőver" - az alkalmazó ezen akciója után lekerül (webapp: gomb, sim: automatikus)
     # ⚠ megjegyzés a dobás-popupban, amíg a helyzet aktív: dobás-cél (esemény-id) → szöveg (pl. ké_dobás: Kezdeményezés popup)

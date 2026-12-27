@@ -7,7 +7,7 @@ import { loadGameDataSync } from '../__tests__/load-gamedata';
 import { forgatókönyvFájl, harcos, kezdőVilág, type Világ } from './vilag';
 import { jelenet } from './strategia';
 import { cserél, párFegyverviszony } from './harc';
-import { manőverMaxMP } from '../engine/harc/manover-dobas-calc';
+import { manőverMaxMP } from '../engine/harc/manover';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
 import { autoFuttat, autoHarc } from './auto';

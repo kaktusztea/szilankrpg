@@ -1,4 +1,4 @@
-/* components/common/ - a közös common komponensek stílusai (refaktor 7. fázis: a HarcScreen.css-ből). */
+/* components/common/ - a közös komponensek stílusai */
 
 /* --- Harcmodor lista --- */
 .he-harcmodor-list { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 16px; }
@@ -10,8 +10,9 @@
 /* Button: tap = MF fok picker; padding enlarges the tap area around the small dots */
 .he-mf-dots { display: inline-flex; gap: 3px; align-items: center; margin-left: -4px; padding: 6px; background: none; border: none; cursor: pointer; }
 .he-mf-dots-statikus { cursor: inherit; padding: 0 0 0 4px; margin-left: 0; }
-.he-mf-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(206, 147, 216, 0.55); box-sizing: border-box; }
-.he-mf-dot.filled { background: #a98bb0; border-color: #a98bb0; }
+.he-mf-dot, .fort-dot { border-radius: 50%; border: 1.5px solid var(--border-fok-potty); }
+.he-mf-dot { width: 9px; height: 9px; }
+.he-mf-dot.filled, .fort-dot.filled { background: var(--color-fok-potty); border-color: var(--color-fok-potty); }
 .he-mf-dots.he-error .he-mf-dot { border-color: var(--error); }
 .he-mf-dots.he-error .he-mf-dot.filled { background: var(--error); }
 
@@ -24,14 +25,14 @@
 }
 .idea-skala-cella.neg { background: rgba(199, 106, 106, 0.14); }
 .idea-skala-cella.poz { background: rgba(76, 175, 80, 0.14); }
-.idea-skala-cella.nulla { background: #3a3f58; color: var(--text); }
-.idea-skala-cella.active { outline: 2px solid #81c784; outline-offset: -2px; color: var(--text); font-weight: bold; }
+.idea-skala-cella.nulla { background: var(--bg-skala-aktiv); color: var(--text); }
+.idea-skala-cella.active { outline: 2px solid var(--color-elony); outline-offset: -2px; color: var(--text); font-weight: bold; }
 .idea-elonezet { display: flex; justify-content: space-around; gap: 4px; text-align: center; }
 .idea-elonezet-cella { display: flex; flex-direction: column; gap: 2px; }
 .idea-elonezet-cimke { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.3px; }
 .idea-elonezet-ertek { font-family: monospace; font-size: 16px; font-weight: bold; color: var(--text); white-space: nowrap; }
-.idea-poz { font-size: 12px; color: #81c784; }
-.idea-neg { font-size: 12px; color: #e08a8a; }
+.idea-poz { font-size: 12px; color: var(--color-elony); }
+.idea-neg { font-size: 12px; color: var(--color-hatrany); }
 .idea-skala-sugo { font-size: 11px; color: var(--text-muted); text-align: center; }
 
 /* Flat color dot (SzinKor): tab color codes without emoji. Sized by the surrounding font (1em). */
@@ -39,3 +40,25 @@
 .szin-kor-kék { background: var(--color-kepzettseg); }
 .szin-kor-lila { background: var(--color-fortely); }
 .szin-kor-sárga { background: var(--color-hatter-szin); }
+
+/* --- Popup szint grid --- */
+.kep-szint-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 36px);
+  gap: 6px;
+  justify-content: center;
+}
+.vallas-active { border-color: var(--success) !important; background: rgba(76, 175, 80, 0.15); }
+
+/* Fok pöttyök */
+.fort-fok-dots { display: inline-flex; gap: 3px; align-items: center; }
+.fort-dot { width: 10px; height: 10px; }
+.fort-dot-hidden { visibility: hidden; }
+
+/* --- Fok radio buttons --- */
+.fort-fok-radios { display: flex; gap: 8px; justify-content: center; }
+.fort-label-centered { text-align: center; width: 100%; }
+.miszt-section-label { font-size: 13px; color: var(--text-dim); margin-top: 6px; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+
+/* --- Tradíció altípus picker --- */
+.miszt-pantheon-group { display: flex; flex-direction: column; gap: 4px; }

@@ -40,9 +40,6 @@ const GAME_DATA_FÁJLOK = {
 
 type FájlKulcs = keyof typeof GAME_DATA_FÁJLOK;
 
-interface KepzettsegKpEntry { 'Képzettség Szint': string; 'KP igény': string; }
-interface HarcmodorBonuszEntry { 'Harcmodor Szint': string; 'TÉ': string; 'VÉ': string; 'CÉ': string; }
-
 /** Read every table with `olvas` (path → parsed JSON) and assemble the GameData. */
 export async function betöltGameData(olvas: (útvonal: string) => unknown | Promise<unknown>): Promise<GameData> {
   const kulcsok = Object.keys(GAME_DATA_FÁJLOK) as FájlKulcs[];
@@ -62,16 +59,8 @@ function összeállít(r: Record<FájlKulcs, unknown>): GameData {
     fegyverek: r.fegyverek as FegyverAlap[],
     tavfegyverek: r.tavfegyverek as TavfegyverAlap[],
     tavharcSzorzok: r.tavharcSzorzok as TavharcSzorzok,
-    kepzettsegKp: (r.kepzettsegKp as KepzettsegKpEntry[]).map(e => ({
-      szint: parseInt(e['Képzettség Szint']),
-      kp: parseInt(e['KP igény']),
-    })),
-    harcmodorBonusz: (r.harcmodorBonusz as HarcmodorBonuszEntry[]).map(e => ({
-      szint: parseInt(e['Harcmodor Szint']),
-      TÉ: parseInt(e['TÉ']),
-      VÉ: parseInt(e['VÉ']),
-      CÉ: parseInt(e['CÉ']),
-    })),
+    kepzettsegKp: r.kepzettsegKp as GameData['kepzettsegKp'],
+    harcmodorBonusz: r.harcmodorBonusz as GameData['harcmodorBonusz'],
     kepzettsegDefs: r.kepzettsegDefs as KepzettsegDef[],
     kiterjesztesek: r.kiterjesztesek as Record<string, KiterjesztesEntry[]>,
     fajNevek: r.fajNevek as string[],

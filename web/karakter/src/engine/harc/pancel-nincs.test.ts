@@ -3,14 +3,12 @@
  * with "Páncél viselve: Igen". rules.json: sfé_fizikai / sfé_energia / páncél_MGT are gated on páncél_van.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc-computed';
 import type { Karakter } from '../types';
 
 const data = loadGameDataSync();
-const teszt2 = (): Karakter => JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+const teszt2 = () => loadTestKarakter(2);
 
 describe('páncél struktúra "nincs"', () => {
   it('SFÉ / MGT / merevvért = 0 even if worn and the leftover fields are set', () => {

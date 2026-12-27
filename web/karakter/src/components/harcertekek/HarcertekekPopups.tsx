@@ -1,248 +1,196 @@
 import { useState } from 'react';
-import type { Kepzettseg } from '../../engine/types';
-import { FORTÉLY_FOK_VALUES } from '../../ui-constants';
-import { képzKulcs, fortélyFok } from '../../engine/azonosito';
-import type { Karakter } from '../../engine/types';
+import { fortélyFok, fortélyFokkal, képzKulcs } from '../../engine/azonosito';
 import type { GameData } from '../../engine/data-loader';
-import { PopupOverlay } from '../PopupOverlay';
-import { PancelPopup } from './HarcertekekPancelPopup';
-import { FokRadios, ColumnPicker, IdeaSkala, type IdeaElőnézet } from '../common/PickerComponents';
-import { lookupFegyver } from '../../engine/lookup';
-import { elsődlegesMód } from '../../engine/harc/fegyver-calc';
-import { ideaDelta } from '../../engine/utils';
-import { fegyverÁr, isFémFegyver } from './fegyver-ar-calc';
-import { getMfBónusz } from '../../engine/mf-utils';
-import { árFormátum } from '../formatters';
-import { calcPancelValues } from '../../engine/harc/pancel-calc';
-import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
-import { TextInputPopup } from '../common/TextInputPopup';
-import { pajzsBénítás } from '../../engine/harc/pancel-calc';
 import { getMfFok, harciKepzDisplayName } from '../../engine/harc/harcertekek-helpers';
+import { calcPancelValues, pajzsBénítás } from '../../engine/harc/pancel-calc';
+import { lookupFegyver } from '../../engine/lookup';
+import type { FegyverPeldany, Karakter, Kepzettseg, PajzsPeldany, PancelPeldany } from '../../engine/types';
+import { tartomány } from '../../engine/utils';
+import { FORTÉLY_FOK_VALUES } from '../../ui-constants';
 import { HarciKepzettsegSzintPopup } from '../common/HarciKepzettsegSzintPopup';
+import { ColumnPicker, FokRadios, IdeaSkala, type IdeaElőnézet } from '../common/PickerComponents';
+import { TextInputPopup } from '../common/TextInputPopup';
+import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
+import { árFormátum } from '../formatters';
+import { PopupOverlay } from '../PopupOverlay';
+import { fegyverKártyaÉrtékek, típusNév } from './fegyver-ar-calc';
+import { PancelPopup } from './HarcertekekPancelPopup';
+import type { FegyverMező, HarcértékPopup, PajzsMező } from './hooks';
+import { fegyverMódosítva, fegyverNélkül, mesterfegyverrel, pajzsBénítással } from './karakter-modositok';
 
-interface PopupState {
-  ideaTarget: { type: 'fegyver' | 'páncél'; idx: number } | null;
-  mfTarget: number | null;
-  anyagTarget: number | null;
-  becenévTarget: number | null;
-  pancelPopup: string | null;
-  pajzsPopup: string | null;
-  deleteTarget: number | null;
-  deleteKepzTarget: string | null;
-  kepzSzintTarget: string | null;
-}
+const MAX_BECENÉV_HOSSZ = 15;
 
-interface Props {
+interface PopupProps {
   data: GameData;
   karakter: Karakter;
+  módosít: (változás: (k: Karakter) => Karakter) => void;
+  /** Closes the popup (after a selection or without one); may return to the card's edit menu. */
+  onClose: () => void;
+}
+
+/** Applies immediately; the popup stays open so other values can be tried (the preview updates). */
+function IdeaPopup({ határ, idea, előnézet, onSelect, onClose }: {
+  határ: number; idea: number; előnézet: IdeaElőnézet[]; onSelect: (idea: number) => void; onClose: () => void;
+}) {
+  return (
+    <PopupOverlay onClose={onClose}>
+      <label className="kep-prompt-text-center">Idea érték</label>
+      <IdeaSkala minIdea={-határ} maxIdea={határ} current={idea} onSelect={onSelect} onKész={onClose} előnézet={előnézet} />
+    </PopupOverlay>
+  );
+}
+
+function fegyverElőnézet(k: Karakter, fegyver: FegyverPeldany, data: GameData): IdeaElőnézet[] {
+  const def = lookupFegyver(data.fegyverek, fegyver.alap);
+  if (!def) return [];
+  const { TÉ, VÉ, SP, ideaHatás, ár } = fegyverKártyaÉrtékek(k, fegyver, def, data);
+  const előnézet: IdeaElőnézet[] = [
+    { címke: 'TÉ', érték: String(TÉ), változás: ideaHatás.TÉ },
+    { címke: 'VÉ', érték: String(VÉ), változás: ideaHatás.VÉ },
+    { címke: 'SP', érték: String(SP), változás: ideaHatás.SP },
+  ];
+  if (ár !== null) előnézet.push({ címke: 'Ár', érték: `${árFormátum(ár)}x` });
+  return előnézet;
+}
+
+function páncélElőnézet(k: Karakter, data: GameData): IdeaElőnézet[] {
+  const most = calcPancelValues(k, data);
+  const ideaNélkül = calcPancelValues({ ...k, páncél: { ...k.páncél, idea: 0 } }, data);
+  return [
+    { címke: 'SFÉ F', érték: String(most.sfé_fizikai), változás: most.sfé_fizikai - ideaNélkül.sfé_fizikai },
+    { címke: 'SFÉ E', érték: String(most.sfé_energia), változás: most.sfé_energia - ideaNélkül.sfé_energia },
+    { címke: 'Ár', érték: `${árFormátum(most.ár)}x` },
+  ];
+}
+
+function BecenévPopup({ kezdő, onMent, onClose }: { kezdő: string; onMent: (név: string) => void; onClose: () => void }) {
+  const [szöveg, setSzöveg] = useState(kezdő);
+  return (
+    <TextInputPopup label={`Fegyver beceneve (max ${MAX_BECENÉV_HOSSZ}):`} value={szöveg} maxLength={MAX_BECENÉV_HOSSZ}
+      onChange={setSzöveg} onConfirm={() => onMent(szöveg.trim())} onCancel={onClose} />
+  );
+}
+
+function FegyverPopup({ idx, mező, data, karakter, módosít, onClose }: PopupProps & { idx: number; mező: FegyverMező }) {
+  const { konstansok } = data;
+  const fegyver = karakter.fegyverek[idx];
+  /** Change and close. */
+  const kész = (változás: (k: Karakter) => Karakter) => { módosít(változás); onClose(); };
+  switch (mező) {
+    case 'idea':
+      return (
+        <IdeaPopup határ={konstansok.fegyver_idea_plusz_minusz} idea={fegyver.idea} előnézet={fegyverElőnézet(karakter, fegyver, data)}
+          onSelect={idea => módosít(k => fegyverMódosítva(k, idx, { idea }))} onClose={onClose} />
+      );
+    case 'mf':
+      return (
+        <PopupOverlay onClose={onClose}>
+          <label className="kep-prompt-text-center">Mesterfegyver fok<br /><span className="overlay-desc-dim">{fegyver.név || fegyver.alap}</span></label>
+          <FokRadios values={FORTÉLY_FOK_VALUES} current={getMfFok(data, karakter, fegyver.alap)} szín="fortely"
+            onSelect={fok => kész(k => mesterfegyverrel(k, fegyver.alap, fok, data))} />
+        </PopupOverlay>
+      );
+    case 'anyag':
+      return (
+        <PopupOverlay onClose={onClose}>
+          <ColumnPicker options={konstansok.fegyver_anyagok.map(a => ({ value: a, label: a }))} current={fegyver.anyag}
+            onSelect={anyag => kész(k => fegyverMódosítva(k, idx, { anyag }))} />
+        </PopupOverlay>
+      );
+    case 'becenév':
+      return <BecenévPopup kezdő={fegyver.név} onMent={név => kész(k => fegyverMódosítva(k, idx, { név }))} onClose={onClose} />;
+    case 'törlés':
+      return (
+        <DeleteConfirmPopup label={típusNév(fegyver)} buttonText="Fegyver törlése"
+          onConfirm={() => kész(k => fegyverNélkül(k, idx, data))} onClose={onClose} />
+      );
+  }
+}
+
+/** Options / current value / change of the shield's pickers. */
+function pajzsVálasztó(mező: Exclude<PajzsMező, 'pajzshasználat'>, k: Karakter, data: GameData) {
+  const pajzs = (patch: Partial<PajzsPeldany>) => (prev: Karakter): Karakter => ({ ...prev, pajzs: { ...prev.pajzs, ...patch } });
+  switch (mező) {
+    case 'méret':
+      return {
+        options: [{ value: '', label: '- nincs -' }, ...['kis', 'közepes', 'nagy'].map(m => ({ value: m, label: m }))],
+        current: k.pajzs.méret,
+        változás: (v: string) => pajzs({ méret: v }),
+      };
+    case 'rongálás':
+      return {
+        options: tartomány(0, data.konstansok.pajzs_max_vé_levonás).map(n => ({ value: String(n), label: n ? `Pajzs-VÉ -${n}` : '- ép -' })),
+        current: String(k.pajzs.vé_levonás ?? 0),
+        változás: (v: string) => pajzs({ vé_levonás: Number(v) || undefined }),
+      };
+    case 'bénítás': {
+      const extrák = Object.values(data.fegyverExtrák).flatMap(({ id, név }) => {
+        const bénítás = pajzsBénítás(data, id);
+        return bénítás ? [{ value: id, label: `${név}: Pajzs-VÉ -${bénítás.levonás}, ${bénítás.helyzet}` }] : [];
+      });
+      return {
+        options: [{ value: '', label: '- nincs (kihúzva) -' }, ...extrák],
+        current: k.session.pajzs_bénítás ?? '',
+        változás: (v: string) => (prev: Karakter) => pajzsBénítással(prev, v, data),
+      };
+    }
+  }
+}
+
+function PajzsPopup({ mező, data, karakter, módosít, onClose }: PopupProps & { mező: PajzsMező }) {
+  if (mező === 'pajzshasználat') {
+    return (
+      <PopupOverlay onClose={onClose}>
+        <label className="kep-prompt-text-center">Pajzshasználat fortély fok</label>
+        <FokRadios values={FORTÉLY_FOK_VALUES} current={fortélyFok(karakter.fortélyok, 'pajzshasználat')} szín="fortely"
+          onSelect={fok => { módosít(k => ({ ...k, fortélyok: fortélyFokkal(k.fortélyok, 'pajzshasználat', fok) })); onClose(); }} />
+      </PopupOverlay>
+    );
+  }
+  const { options, current, változás } = pajzsVálasztó(mező, karakter, data);
+  return (
+    <PopupOverlay onClose={onClose}>
+      <ColumnPicker wide options={options} current={current} onSelect={v => { módosít(változás(v)); onClose(); }} />
+    </PopupOverlay>
+  );
+}
+
+interface Props extends PopupProps {
+  popup: HarcértékPopup;
   képzettségek: Kepzettseg[];
-  state: PopupState;
-  /** Close after a selection. */
-  onClose: (key: keyof PopupState) => void;
-  /** Close without a selection (tap outside / Escape / Mégse) - may return to the card's edit menu. */
-  onDismiss: (key: keyof PopupState) => void;
-  updateFegyver: (idx: number, patch: { idea?: number; anyag?: string; név?: string }) => void;
-  updatePancel: (patch: Record<string, unknown>) => void;
-  setMfFok: (fegyverAlap: string, fok: number) => void;
-  setMerevvertFok: (fok: number) => void;
-  setPajzsFok: (fok: number) => void;
-  updatePajzs: (patch: { méret?: string; vé_levonás?: number }) => void;
-  setPajzsBénítás: (extraId: string) => void;
-  removeFegyver: (idx: number) => void;
   setKépzettségek: React.Dispatch<React.SetStateAction<Kepzettseg[]>>;
 }
 
-export function Popups({
-  data, karakter: k, képzettségek, state, onClose, onDismiss,
-  updateFegyver, updatePancel, setMfFok, setMerevvertFok,
-  setPajzsFok, updatePajzs, setPajzsBénítás, removeFegyver, setKépzettségek,
-}: Props) {
-  const { ideaTarget, mfTarget, anyagTarget, becenévTarget, pancelPopup, pajzsPopup, deleteTarget, deleteKepzTarget, kepzSzintTarget } = state;
-  const { konstansok } = data;
-
-  const pancelIdeaRange = konstansok.páncél_struktúrák
-    .find(s => s.struktúra === k.páncél.alap)?.idea_plusz_minusz ?? 0;
-  const fegyverIdeaRange = konstansok.fegyver_idea_plusz_minusz;
-
-  /** Idea popup preview: the card's values with the current Idea (weapon: TÉ/VÉ/SP/Ár, armour: SFÉ/Ár). */
-  function ideaElőnézet(): IdeaElőnézet[] {
-    if (!ideaTarget) return [];
-    if (ideaTarget.type === 'páncél') {
-      if (!k.páncél.alap) return [];
-      const most = calcPancelValues(k, data);
-      const alap = calcPancelValues({ ...k, páncél: { ...k.páncél, idea: 0 } }, data);
-      return [
-        { címke: 'SFÉ F', érték: String(most.sfé_fizikai), változás: most.sfé_fizikai - alap.sfé_fizikai },
-        { címke: 'SFÉ E', érték: String(most.sfé_energia), változás: most.sfé_energia - alap.sfé_energia },
-        { címke: 'Ár', érték: `${árFormátum(most.ár)}x` },
-      ];
+/** The open popup of the Harcértékek fül. */
+export function Popups({ popup, képzettségek, setKépzettségek, ...p }: Props) {
+  const { data, karakter, módosít, onClose } = p;
+  switch (popup.tárgy) {
+    case 'fegyver':
+      return <FegyverPopup {...p} idx={popup.idx} mező={popup.mező} />;
+    case 'pajzs':
+      return <PajzsPopup {...p} mező={popup.mező} />;
+    case 'páncél': {
+      const páncél = (patch: Partial<PancelPeldany>) => módosít(k => ({ ...k, páncél: { ...k.páncél, ...patch } }));
+      if (popup.mező === 'idea') {
+        const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
+        return (
+          <IdeaPopup határ={struktúra?.idea_plusz_minusz ?? 0} idea={karakter.páncél.idea} előnézet={páncélElőnézet(karakter, data)}
+            onSelect={idea => páncél({ idea })} onClose={onClose} />
+        );
+      }
+      return (
+        <PancelPopup mező={popup.mező} karakter={karakter} konstansok={data.konstansok} onClose={onClose}
+          onUpdate={patch => { páncél(patch); onClose(); }}
+          onMerevvért={fok => { módosít(k => ({ ...k, fortélyok: fortélyFokkal(k.fortélyok, 'merevvértviselet', fok) })); onClose(); }} />
+      );
     }
-    const fp = k.fegyverek[ideaTarget.idx];
-    const fd = fp ? lookupFegyver(data.fegyverek, fp.alap) : undefined;
-    if (!fp || !fd) return [];
-    const mód = elsődlegesMód(fd);
-    const mf = getMfBónusz(konstansok, getMfFok(data, k, fp.alap));
-    const d = ideaDelta(fp.idea, fd.idea_default, data.fegyverIdeaTabla);
-    const ár = fegyverÁr(fd.ár_alap, isFémFegyver(fd.alapanyag, konstansok) ? fp.anyag : fd.alapanyag, fp.idea, konstansok);
-    return [
-      { címke: 'TÉ', érték: String(mód.TÉ + mf.TÉ + d.TÉ), változás: d.TÉ },
-      { címke: 'VÉ', érték: String(mód.VÉ + mf.VÉ + d.VÉ), változás: d.VÉ },
-      { címke: 'SP', érték: String(mód.SP + mf.SP + d.SP), változás: d.SP },
-      ...(ár == null ? [] : [{ címke: 'Ár', érték: `${árFormátum(ár)}x` }]),
-    ];
+    case 'képzettség':
+      if (popup.mező === 'szint') {
+        return <HarciKepzettsegSzintPopup data={data} kulcs={popup.kulcs} képzettségek={képzettségek} setKépzettségek={setKépzettségek} onDone={onClose} />;
+      }
+      return (
+        <DeleteConfirmPopup label={harciKepzDisplayName(data, popup.kulcs)} buttonText="Képzettség törlése" onClose={onClose}
+          onConfirm={() => { setKépzettségek(prev => prev.filter(kp => képzKulcs(kp) !== popup.kulcs)); onClose(); }} />
+      );
   }
-
-  return (
-    <>
-      {ideaTarget && (
-        <PopupOverlay onClose={() => onDismiss('ideaTarget')}>
-          <label className="kep-prompt-text-center">Idea érték</label>
-          <IdeaSkala
-            minIdea={ideaTarget.type === 'fegyver' ? -fegyverIdeaRange : -pancelIdeaRange}
-            maxIdea={ideaTarget.type === 'fegyver' ? fegyverIdeaRange : pancelIdeaRange}
-            current={ideaTarget.type === 'fegyver' ? k.fegyverek[ideaTarget.idx]?.idea ?? 0 : k.páncél.idea}
-            onSelect={n => {
-              // Applies immediately; the popup stays open so other values can be tried (preview updates)
-              if (ideaTarget.type === 'fegyver') updateFegyver(ideaTarget.idx, { idea: n });
-              else updatePancel({ idea: n });
-            }}
-            onKész={() => onClose('ideaTarget')}
-            előnézet={ideaElőnézet()}
-          />
-        </PopupOverlay>
-      )}
-
-      {mfTarget !== null && (
-        <PopupOverlay onClose={() => onDismiss('mfTarget')}>
-          <label className="kep-prompt-text-center">Mesterfegyver fok<br /><span className="overlay-desc-dim">{k.fegyverek[mfTarget]?.név || k.fegyverek[mfTarget]?.alap}</span></label>
-          <FokRadios
-            values={FORTÉLY_FOK_VALUES}
-            current={getMfFok(data, k, k.fegyverek[mfTarget]?.alap ?? '')}
-            onSelect={n => { setMfFok(k.fegyverek[mfTarget]?.alap ?? '', n); onClose('mfTarget'); }}
-            szín="fortely"
-          />
-        </PopupOverlay>
-      )}
-
-      {anyagTarget !== null && (
-        <PopupOverlay onClose={() => onDismiss('anyagTarget')}>
-          <ColumnPicker
-            options={(konstansok.fegyver_anyagok as string[]).map(a => ({ value: a, label: a }))}
-            current={k.fegyverek[anyagTarget]?.anyag ?? (konstansok.fegyver_anyagok as string[])[0] ?? ''}
-            onSelect={a => { updateFegyver(anyagTarget, { anyag: a }); onClose('anyagTarget'); }}
-          />
-        </PopupOverlay>
-      )}
-
-      {becenévTarget !== null && (
-        <BecenévPopup
-          kezdő={k.fegyverek[becenévTarget]?.név ?? ''}
-          onMent={név => { updateFegyver(becenévTarget, { név: név.trim() }); onClose('becenévTarget'); }}
-          onMégse={() => onDismiss('becenévTarget')}
-        />
-      )}
-
-      {pancelPopup && (
-        <PancelPopup
-          popup={pancelPopup}
-          páncél={k.páncél}
-          struktúrák={konstansok.páncél_struktúrák}
-          fémalapanyagok={konstansok.páncél_fémalapanyagok}
-          kidolgozottságOpciók={Object.keys(konstansok.páncél_csatolt_tag_mgt.hajlékonyvért_nem_fém)}
-          méretOpciók={(konstansok.páncél_méret_illeszkedés as { fokozat: string; mgt: number }[]).map(m => m.fokozat)}
-          merevvertFok={fortélyFok(k.fortélyok, 'merevvértviselet')}
-          onUpdate={patch => { updatePancel(patch); onClose('pancelPopup'); }}
-          onDismiss={() => onDismiss('pancelPopup')}
-          onMerevvert={fok => { setMerevvertFok(fok); onClose('pancelPopup'); }}
-        />
-      )}
-
-      {pajzsPopup && (
-        <PopupOverlay onClose={() => onDismiss('pajzsPopup')}>
-          {pajzsPopup === 'méret' && (
-            <ColumnPicker
-              wide
-              options={[
-                { value: '', label: '- nincs -' },
-                { value: 'kis', label: 'kis' },
-                { value: 'közepes', label: 'közepes' },
-                { value: 'nagy', label: 'nagy' },
-              ]}
-              current={k.pajzs.méret}
-              onSelect={v => { updatePajzs({ méret: v }); onClose('pajzsPopup'); }}
-            />
-          )}
-          {pajzsPopup === 'rongálás' && (
-            <ColumnPicker
-              wide
-              options={Array.from({ length: 11 }, (_, n) => ({ value: String(n), label: n ? `Pajzs-VÉ -${n}` : '- ép -' }))}
-              current={String(k.pajzs.vé_levonás ?? 0)}
-              onSelect={v => { updatePajzs({ vé_levonás: Number(v) || undefined }); onClose('pajzsPopup'); }}
-            />
-          )}
-          {pajzsPopup === 'bénítás' && (
-            <ColumnPicker
-              wide
-              options={[{ value: '', label: '- nincs (kihúzva) -' }, ...Object.values(data.fegyverExtrák)
-                .filter(e => pajzsBénítás(data, e.id))
-                .map(e => { const b = pajzsBénítás(data, e.id)!; return { value: e.id, label: `${e.név}: Pajzs-VÉ -${b.levonás}, ${b.helyzet}` }; })]}
-              current={k.session.pajzs_bénítás ?? ''}
-              onSelect={v => { setPajzsBénítás(v); onClose('pajzsPopup'); }}
-            />
-          )}
-          {pajzsPopup === 'pajzshasználat' && (<>
-            <label className="kep-prompt-text-center">Pajzshasználat fortély fok</label>
-            <FokRadios
-              values={FORTÉLY_FOK_VALUES}
-              current={fortélyFok(k.fortélyok, 'pajzshasználat')}
-              onSelect={n => { setPajzsFok(n); onClose('pajzsPopup'); }}
-              szín="fortely"
-            />
-          </>)}
-        </PopupOverlay>
-      )}
-
-      {deleteTarget !== null && (
-        <DeleteConfirmPopup
-          label={k.fegyverek[deleteTarget]?.alap.replace(/ \(1K\)$| 1K$/, '') ?? ''}
-          buttonText="Fegyver törlése"
-          onConfirm={() => { removeFegyver(deleteTarget); onClose('deleteTarget'); }}
-          onClose={() => onClose('deleteTarget')}
-        />
-      )}
-
-      {deleteKepzTarget && (
-        <DeleteConfirmPopup
-          label={harciKepzDisplayName(data, deleteKepzTarget)}
-          buttonText="Képzettség törlése"
-          onConfirm={() => { setKépzettségek(prev => prev.filter(kp => képzKulcs(kp) !== deleteKepzTarget)); onClose('deleteKepzTarget'); }}
-          onClose={() => onClose('deleteKepzTarget')}
-        />
-      )}
-
-      {kepzSzintTarget && (
-        <HarciKepzettsegSzintPopup data={data} kulcs={kepzSzintTarget} képzettségek={képzettségek} setKépzettségek={setKépzettségek}
-          onDone={() => onClose('kepzSzintTarget')} />
-      )}
-    </>
-  );
-}
-
-// --- Becenév popup (kontrollált szöveg-input, max 15 karakter) ---
-function BecenévPopup({ kezdő, onMent, onMégse }: {
-  kezdő: string;
-  onMent: (név: string) => void;
-  onMégse: () => void;
-}) {
-  const [szöveg, setSzöveg] = useState(kezdő);
-  return (
-    <TextInputPopup
-      label="Fegyver beceneve (max 15):"
-      value={szöveg}
-      maxLength={15}
-      onChange={setSzöveg}
-      onConfirm={() => onMent(szöveg)}
-      onCancel={onMégse}
-    />
-  );
 }

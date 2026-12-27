@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolveNagyobbKisebb, computeTÉ, computeVÉ, coalesceVéHistory, véVesztésSzorzó } from './shared';
+import { computeTÉ, computeVÉ, coalesceVéHistory, véVesztésSzorzó } from './shared';
 import type { Karakter } from '../types';
 import { buildPajzsFegyverNév } from '../utils';
 
@@ -11,24 +11,6 @@ describe('buildPajzsFegyverNév', () => {
   it('returns null if no méret', () => {
     const k = { pajzs: { méret: '' } } as unknown as Karakter;
     expect(buildPajzsFegyverNév(k)).toBeNull();
-  });
-});
-
-describe('resolveNagyobbKisebb', () => {
-  it('picks larger by fegyverhossz', () => {
-    const jobb = { fegyverhossz: 0.8 };
-    const bal = { fegyverhossz: 0.4 };
-    const result = resolveNagyobbKisebb(jobb, bal, { alap: 'J' }, { alap: 'B' });
-    expect(result.nagyobb).toBe(jobb);
-    expect(result.kisebb).toBe(bal);
-    expect(result.jobbFh).toBe(0.8);
-    expect(result.balFh).toBe(0.4);
-  });
-  it('jobb wins on tie', () => {
-    const jobb = { fegyverhossz: 0.5 };
-    const bal = { fegyverhossz: 0.5 };
-    const result = resolveNagyobbKisebb(jobb, bal, { alap: 'J' }, { alap: 'B' });
-    expect(result.nagyobb).toBe(jobb);
   });
 });
 

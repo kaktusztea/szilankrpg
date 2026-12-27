@@ -61,7 +61,7 @@ export function AktivStatuszok({ data, karakter, session, setSession, pushUndo, 
           const maxFok = def?.fokok.length ?? 1;
           const fokDef = def?.fokok.find(f => f.fok === p.fok);
           const alcím = fokDef && !alcímCsakFok(fokDef) ? fokDef.alcím : undefined;
-          const locked = p.id === 'sérült';   // az ÉP-rubrikák vezérlik (useSérültStátusz)
+          const locked = def?.automatikus === 'sérülés';   // az ÉP-rubrikák vezérlik (useSérültStátusz)
           const perElem = státuszPerElem.find(s => s.név === st);
           const clickable = !locked && maxFok > 1;
           return (

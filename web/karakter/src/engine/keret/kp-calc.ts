@@ -1,8 +1,7 @@
 import type { GameData } from '../data-loader';
-import { EGYEDI_FORTÉLY_ID, HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID, képzettségSzint } from '../azonosito';
+import { EGYEDI_FORTÉLY_ID, HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID } from '../azonosito';
 import type { Karakter } from '../types';
-import { evaluate, buildContext, buildArrayContext } from '../reactive';
-import { harcmodorÖsszeg as calcHarcmodorÖsszeg } from '../utils';
+import { evaluate, buildContext, type ArrayContext } from '../reactive';
 
 export interface KpDetails {
   maradékKp: number;
@@ -19,37 +18,50 @@ export interface KpDetails {
   primerKeret: number;
 }
 
+type KpSor = Record<string, number>;
+
+/** Fortély id → KP per fok: 0 = free (own quota, KM adja), negative = the fortély GIVES KP. */
+function fortélyKpPerFok(data: GameData): Map<string, number> {
+  const árak = new Map(data.fortelySummaries.map(d => [d.id, d.ingyenes_perszint > 0 ? 0 : d.kp_perfok]));
+  árak.set(EGYEDI_FORTÉLY_ID, data.konstansok.kp.egyedi_fortély_perfok);
+  return árak;
+}
+
+/** The array inputs of the KP rules (rules.json `kp_*`, `primer_*`). Kiérdemelt (KM-given) fortélyok never count. */
+function kpTömbök(data: GameData, k: Karakter): ArrayContext {
+  const perFok = fortélyKpPerFok(data);
+  const árazott = k.fortélyok.filter(f => !f.kiérdemelt).map(f => ({ id: f.id, kp: f.fok * (perFok.get(f.id) ?? 0) }));
+
+  // Szabad fortélyok (the custom one too): the first TSz pieces are free.
+  const szabad = new Set([...data.fortelySummaries.filter(d => d.csoport === 'szabad').map(d => d.id), EGYEDI_FORTÉLY_ID]);
+  let ingyenesMaradt = k.tsz;
+  const fizetett: KpSor[] = [];
+  for (const f of árazott) {
+    if (f.kp <= 0) continue;
+    if (szabad.has(f.id) && ingyenesMaradt > 0) { ingyenesMaradt--; continue; }
+    fizetett.push({ kp: f.kp });
+  }
+
+  // The harcmodorok (közel + táv) are always primer.
+  const primerKépzettségek = new Set([...data.kepzettsegDefs.filter(d => d.primer).map(d => d.id), HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID]);
+  const primerFortélyok = new Set(data.primerFortelyok);
+
+  return new Map<string, KpSor[]>([
+    ['kp_tábla', data.kepzettsegKp],
+    ['képzettségek', k.képzettségek.map(({ szint }) => ({ szint }))],
+    ['primer_képzettségek', k.képzettségek.filter(kp => primerKépzettségek.has(kp.id)).map(({ szint }) => ({ szint }))],
+    ['fortélyok', fizetett],
+    ['primer_fortélyok', árazott.filter(f => primerFortélyok.has(f.id) && f.kp > 0).map(({ kp }) => ({ kp }))],
+    ['kp_bónusz_fortélyok', árazott.filter(f => f.kp < 0).map(({ kp }) => ({ bónusz_kp: -kp }))],
+  ]);
+}
+
 /** Compute all KP breakdown values from karakter + gameData. */
 export function calcKpDetails(data: GameData, karakter: Karakter): KpDetails {
-  const { tulajdonságok, képzettségek, fortélyok } = karakter;
-  const tsz = karakter.tsz;
-
-  const harcmodorÖsszeg = calcHarcmodorÖsszeg(karakter,
-    [...new Set(Object.values(data.konstansok.fegyver_kategória_harcmodor) as string[])]);
-  const alakzatharcSzint = képzettségSzint(karakter.képzettségek, 'alakzatharc');
-
-  const ctx = buildContext(tulajdonságok, tsz, data.konstansok, {
+  const ctx = buildContext(karakter.tulajdonságok, karakter.tsz, data.konstansok, {
     HM_TÉ: karakter.HM_TÉ, HM_VÉ: karakter.HM_VÉ, CM: karakter.CM,
-    harcmodor_összeg: harcmodorÖsszeg, alakzatharc_szint: alakzatharcSzint,
-    páncél_van: 0, páncél_végtagvédettség: 0,
-    páncél_sisak: 0, páncél_idea: 0, páncél_rongálódás: 0, merevvért_fok: 0,
   });
-
-  const fortelyKpMap = new Map(data.fortelySummaries.map(d => [d.id, d.ingyenes_perszint > 0 ? 0 : d.kp_perfok]));
-  const harciFortelyNevek = new Set(data.fortelySummaries.filter(d => d.csoport === 'harci').map(d => d.id));
-
-  // Primer képzettség-id-k (a karakter képzettség `id`-je szerint). A harcmodorok (közel + táv) mindig primerek.
-  const primerKepNevek = new Set([...data.kepzettsegDefs.filter(d => d.primer).map(d => d.id), HARCMODOR_ID, TÁVOLSÁGI_HARCMODOR_ID]);
-
-  const arrays = buildArrayContext(képzettségek, fortélyok, data.kepzettsegKp, fortelyKpMap, harciFortelyNevek, {
-    tsz,
-    primerKepNevek,
-    primerFortNevek: new Set(data.primerFortelyok),
-    // The egyedi (custom) fortély is a szabad fortély too: it uses the same free quota (as the Fortélyok UI).
-    szabadFortelyNevek: new Set([...data.fortelySummaries.filter(d => d.csoport === 'szabad').map(d => d.id), EGYEDI_FORTÉLY_ID]),
-  });
-
-  const computed = evaluate(data.rules, ctx, arrays);
+  const computed = evaluate(data.rules, ctx, kpTömbök(data, karakter));
 
   return {
     maradékKp: computed.get('maradék_kp') ?? 0,

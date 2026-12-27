@@ -1,13 +1,13 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import type { GameData } from '../engine/data-loader';
-import { keretHibaSzöveg, keretHibák } from '../engine/keret/szabalyhuseg';
-import { autoHarc, type AutoEredmény, type Irányító, type Kérdés, type Válasz } from './auto';
+import { autoHarc, harcÖsszegzés, type AutoEredmény, type Irányító, type Kérdés, type Válasz } from './auto';
 import { végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 import { SimHiba } from './kocka';
-import { monteCarlo, tisztaVilág } from './montecarlo';
-import { KOMBÓ_SZABÁLYOK, kombóKeresés, type KombóSzabály } from './kombo';
-import { jelenet, keretJelentés } from './strategia';
+import { kezdőForgatókönyv, monteCarlo, tisztaVilág } from './montecarlo';
+import { kombóKeresés, kombóSzabály } from './kombo';
+import { ESZKÖZÖK, MONTE_MAX } from './mcp-eszkozok';
+import { jelenet, keretFigyelmeztetések, keretJelentés } from './strategia';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
 
 /**
@@ -26,52 +26,16 @@ interface Munkamenet {
   harc?: Generator<Kérdés, AutoEredmény, Válasz>;
 }
 
-/** Upper bound for `monte` in one call (an MCP client times out on long calls; 6 a 6 ellen ~1 s / harc). */
-const MONTE_MAX = 500;
+/** An optional number argument. */
+const szám = (x: unknown): number | undefined => (x === undefined ? undefined : Number(x));
 
-const szöveg = (s: { type: 'string'; description: string }) => s;
-const ESZKÖZÖK = [
-  { name: 'betolt', description: 'Forgatókönyv vagy csapatfájl betöltése új munkamenetbe. Vissza: munkamenet id, jelenet, keret-figyelmeztetések.',
-    inputSchema: { type: 'object', required: ['fajl'], properties: {
-      fajl: szöveg({ type: 'string', description: 'forgatókönyv.json vagy *.csapat.json útvonala (relatív: a repó gyökeréhez képest; abszolút is lehet)' }),
-      tiszta: { type: 'boolean', description: 'sebek, helyzetek, taktikák, státuszok nélkül indul (mint a CLI --tiszta)' } } } },
-  { name: 'lepes', description: 'Egy lépés végrehajtása a munkamenetben (lépés-formátum: sim_spec.md / sim_agent_manual.md 5.). Hibás lépésnél hibaüzenet, az állapot nem változik.',
-    inputSchema: { type: 'object', required: ['munkamenet', 'lepes'], properties: {
-      munkamenet: szöveg({ type: 'string', description: 'a betolt által adott id' }), lepes: { type: 'object', description: 'egy lépés JSON-ja, pl. {"lépés":"támadás","ki":"a","cél":"b"}' } } } },
-  { name: 'nezet', description: 'A munkamenet tömör jelenete (kör, ki következik, harcosonként a döntéshez kellő adatok).',
-    inputSchema: { type: 'object', required: ['munkamenet'], properties: { munkamenet: szöveg({ type: 'string', description: 'munkamenet id' }) } } },
-  { name: 'allapot', description: 'A teljes világ, vagy egy harcos karakter JSON-ja (a webappba betölthető).',
-    inputSchema: { type: 'object', required: ['munkamenet'], properties: {
-      munkamenet: szöveg({ type: 'string', description: 'munkamenet id' }), harcos: szöveg({ type: 'string', description: 'opcionális harcos id' }) } } },
-  { name: 'naplo_mentes', description: 'A munkamenet naplója fájlba (visszajátszható: replay).',
-    inputSchema: { type: 'object', required: ['munkamenet', 'fajl'], properties: {
-      munkamenet: szöveg({ type: 'string', description: 'munkamenet id' }), fajl: szöveg({ type: 'string', description: 'cél útvonal' }) } } },
-  { name: 'harc_indit', description: 'Automatikus harc a munkamenet állapotából. irányítás: harcos id → taktikai_ai (alap) / egyszeru / kulso. A kulso harcosokról kérdés jön (fajta: kör / támadás / ellenMp, jelenettel) - válasz: harc_valasz. Vége: eredmény.',
-    inputSchema: { type: 'object', required: ['munkamenet'], properties: {
-      munkamenet: szöveg({ type: 'string', description: 'munkamenet id' }),
-      iranyitas: { type: 'object', description: '{ "<harcos id>": "taktikai_ai" | "egyszeru" | "kulso" }' },
-      max_kor: { type: 'integer', description: 'alap 40' }, haldoklas_kor: { type: 'integer', description: 'haldoklás-próba N körönként (0: a végén)' } } } },
-  { name: 'harc_valasz', description: 'Válasz a harc kérdésére: kör → { lépések?: [...], távharc?: true }; támadás → egy lépés (a kérdezett harcosé); ellenMp → szám. Rossz válasznál ugyanaz a kérdés jön, hibával.',
-    inputSchema: { type: 'object', required: ['munkamenet', 'valasz'], properties: {
-      munkamenet: szöveg({ type: 'string', description: 'munkamenet id' }), valasz: { description: 'objektum, lépés vagy szám (l. fent)' } } } },
-  { name: 'monte', description: `Monte Carlo: N automatikus harc (taktikai_ai / egyszeru) egymást követő seedekkel, statisztika (győzelem, körök, oldalak, harcosok, döntések). n ≤ ${MONTE_MAX}; többet seed_tol-lal részletekben.`,
-    inputSchema: { type: 'object', required: ['fajl'], properties: {
-      fajl: szöveg({ type: 'string', description: 'forgatókönyv útvonala' }), n: { type: 'integer', description: 'alap 100' }, seed_tol: { type: 'integer', description: 'alap 1' },
-      tiszta: { type: 'boolean', description: 'tiszta lappal indul' }, iranyitas: { type: 'object', description: '{ "<id>": "taktikai_ai" | "egyszeru" }' },
-      max_kor: { type: 'integer', description: 'alap 40' }, haldoklas_kor: { type: 'integer', description: 'alap 0' } } } },
-  { name: 'kombo', description: 'Taktika-kombókereső: a `ki` harcos minden szabályos kombója (közelharc, max 4 taktika, körönként újra bejelentve) n egyszeru párharcot vív, majd a legjobb `top` körmérkőzést (csak 1 v 1, tükrözött karakter). szabaly: mai (mai kombólisták) / negy_kerdes (javaslat) / szabad (csak megkötések, ±VÉ). Lassú: kombónként n harc (~15 ms / harc).',
-    inputSchema: { type: 'object', required: ['fajl', 'ki'], properties: {
-      fajl: szöveg({ type: 'string', description: 'forgatókönyv útvonala' }), ki: { type: 'string', description: 'harcos id' },
-      szabaly: { type: 'string', enum: ['mai', 'negy_kerdes', 'szabad'], description: 'alap mai' }, n: { type: 'integer', description: `alap 100, max ${MONTE_MAX}` },
-      top: { type: 'integer', description: 'körmérkőzés mérete, alap 8 (0: nincs)' }, n_donto: { type: 'integer', description: `páronként, alap 200, max ${MONTE_MAX}` },
-      tiszta: { type: 'boolean', description: 'tiszta lappal indul' }, max_kor: { type: 'integer', description: 'alap 40' } } } },
-  { name: 'ellenoriz', description: 'Karakteralkotási keretek (KP, tulajdonság pont, képzettség szint, CM, HM, faj-határ) és fő harcértékek tagonként - csapatfájlhoz vagy forgatókönyvhöz.',
-    inputSchema: { type: 'object', required: ['fajl'], properties: { fajl: szöveg({ type: 'string', description: 'csapatfájl vagy forgatókönyv útvonala' }) } } },
-  { name: 'replay', description: 'Egy napló visszajátszása a mai szabályokkal: rendben, vagy az eltérések.',
-    inputSchema: { type: 'object', required: ['fajl', 'naplo'], properties: {
-      fajl: szöveg({ type: 'string', description: 'forgatókönyv útvonala' }), naplo: szöveg({ type: 'string', description: 'napló útvonala' }),
-      tiszta: { type: 'boolean', description: 'ha a munkamenet tiszta lappal indult' } } } },
-];
+function egész(x: unknown, alap: number, min: number, név: string, megjegyzés = ''): number {
+  const v = szám(x) ?? alap;
+  if (!Number.isInteger(v) || v < min || v > MONTE_MAX) throw new SimHiba(`${név}: ${min}..${MONTE_MAX}${megjegyzés}`);
+  return v;
+}
+
+const futásOpciók = (a: Json) => ({ maxKör: szám(a.max_kor), haldoklásKör: szám(a.haldoklas_kor) });
 
 export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
   const munkamenetek = new Map<string, Munkamenet>();
@@ -94,14 +58,13 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
     }
     return x as Record<string, Irányító>;
   };
-  const figyelmeztetések = (v: Világ) => v.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${keretHibaSzöveg(x)}`));
+  const kezdő = (a: Json) => kezdőForgatókönyv(út(a.fajl), data, !!a.tiszta);
   const harcLépés = (m: Munkamenet, r: IteratorResult<Kérdés, AutoEredmény>) => {
     if (!r.done) return { kérdés: r.value };
     m.harc = undefined;
     m.világ = r.value.világ;
     m.napló = [...m.napló, ...r.value.napló];
-    return { eredmény: { győztes: r.value.győztes, kör: r.value.kör, lépések: r.value.napló.length,
-      harcosok: jelenet(m.világ, data).harcosok.map(h => ({ id: h.id, oldal: h.oldal, halott: h.halott, harcképtelen: h.harcképtelen, ÉP: h.ÉP })) } };
+    return { eredmény: harcÖsszegzés(r.value, data) };
   };
 
   const eszközök: Record<string, (a: Json) => unknown> = {
@@ -110,7 +73,7 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
       const világ = a.tiszta ? tisztaVilág(betöltött, data) : betöltött;
       const id = `m${következőId++}`;
       munkamenetek.set(id, { világ, napló: [] });
-      return { munkamenet: id, figyelmeztetések: figyelmeztetések(betöltött), jelenet: jelenet(világ, data) };
+      return { munkamenet: id, figyelmeztetések: keretFigyelmeztetések(betöltött, data), jelenet: jelenet(világ, data) };
     },
     lepes: a => {
       const m = mm(a);
@@ -130,12 +93,8 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
     harc_indit: a => {
       const m = mm(a);
       if (m.harc) throw new SimHiba('már fut egy harc ebben a munkamenetben: harc_valasz');
-      const it = autoHarc(m.világ, data, {
-        irányítás: irányítás(a.iranyitas, true, m.világ), kezdőN: m.napló.length,
-        maxKör: a.max_kor === undefined ? undefined : Number(a.max_kor), haldoklásKör: a.haldoklas_kor === undefined ? undefined : Number(a.haldoklas_kor),
-      });
-      m.harc = it;
-      return harcLépés(m, it.next());
+      m.harc = autoHarc(m.világ, data, { irányítás: irányítás(a.iranyitas, true, m.világ), kezdőN: m.napló.length, ...futásOpciók(a) });
+      return harcLépés(m, m.harc.next());
     },
     harc_valasz: a => {
       const m = mm(a);
@@ -143,32 +102,22 @@ export function mcpKezelő(data: GameData, alapKönyvtár = process.cwd()) {
       return harcLépés(m, m.harc.next(a.valasz as Válasz));
     },
     monte: a => {
-      const n = a.n === undefined ? 100 : Number(a.n);
-      if (!Number.isInteger(n) || n < 1 || n > MONTE_MAX) throw new SimHiba(`n: 1..${MONTE_MAX} (többet seed_tol-lal részletekben)`);
-      const betöltött = forgatókönyvFájl(út(a.fajl), data);
-      const kezdő = a.tiszta ? tisztaVilág(betöltött, data) : betöltött;
-      return monteCarlo(kezdő, data, { n, seedTól: a.seed_tol === undefined ? undefined : Number(a.seed_tol), irányítás: irányítás(a.iranyitas, false, kezdő),
-        maxKör: a.max_kor === undefined ? undefined : Number(a.max_kor), haldoklásKör: a.haldoklas_kor === undefined ? undefined : Number(a.haldoklas_kor) });
+      const n = egész(a.n, 100, 1, 'n', ' (többet seed_tol-lal részletekben)');
+      const világ = kezdő(a);
+      return monteCarlo(világ, data, { n, seedTól: szám(a.seed_tol), irányítás: irányítás(a.iranyitas, false, világ), ...futásOpciók(a) });
     },
     kombo: a => {
-      const betöltött = forgatókönyvFájl(út(a.fajl), data);
-      const kezdő = a.tiszta ? tisztaVilág(betöltött, data) : betöltött;
+      const világ = kezdő(a);
       const ki = String(a.ki);
-      harcos(kezdő, ki);
-      const szabály = (a.szabaly ?? 'mai') as KombóSzabály;
-      if (!KOMBÓ_SZABÁLYOK.includes(szabály)) throw new SimHiba(`szabaly: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
-      const egész = (x: unknown, alap: number, min: number, név: string) => {
-        const v = x === undefined ? alap : Number(x);
-        if (!Number.isInteger(v) || v < min || v > MONTE_MAX) throw new SimHiba(`${név}: ${min}..${MONTE_MAX}`);
-        return v;
-      };
-      return kombóKeresés(kezdő, data, { ki, szabály, n: egész(a.n, 100, 1, 'n'), top: egész(a.top, 8, 0, 'top'), nDöntő: egész(a.n_donto, 200, 1, 'n_donto'),
-        maxKör: a.max_kor === undefined ? undefined : Number(a.max_kor) });
+      harcos(világ, ki);
+      return kombóKeresés(világ, data, {
+        ki, szabály: kombóSzabály(a.szabaly, 'szabaly'), maxKör: szám(a.max_kor),
+        n: egész(a.n, 100, 1, 'n'), top: egész(a.top, 8, 0, 'top'), nDöntő: egész(a.n_donto, 200, 1, 'n_donto'),
+      });
     },
     ellenoriz: a => keretJelentés(forgatókönyvFájl(út(a.fajl), data), data),
     replay: a => {
-      const betöltött = forgatókönyvFájl(út(a.fajl), data);
-      const eltérések = visszajátszik(a.tiszta ? tisztaVilág(betöltött, data) : betöltött, JSON.parse(readFileSync(út(a.naplo), 'utf-8')) as NaplóBejegyzés[], data);
+      const eltérések = visszajátszik(kezdő(a), JSON.parse(readFileSync(út(a.naplo), 'utf-8')) as NaplóBejegyzés[], data);
       return { rendben: eltérések.length === 0, eltérések };
     },
   };

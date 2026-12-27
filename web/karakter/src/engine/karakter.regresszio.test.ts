@@ -4,9 +4,8 @@
  * implementációval rögzítve. Az id-re váltás (F1-F4) csak a hivatkozási réteget érinti → a snapshot nem változhat.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../__tests__/load-gamedata';
+import { mindenFortély } from '../__tests__/karakter-variansok';
 import { calcHarcComputed } from './harc/harc-computed';
 import { calcKpDetails } from './keret/kp-calc';
 import { calcPrimerKp } from '../components/tulajdonsagok/primerKpCalc';
@@ -17,15 +16,13 @@ import { fortélyNév, képzettségNév, képzKulcs } from './azonosito';
 import { fortélyDef } from './lookup';
 
 const data = loadGameDataSync();
-const karakterJson = (f: string): Karakter =>
-  JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter', f), 'utf-8'));
 
 function számított(k: Karakter) {
   const hc = calcHarcComputed(data, k, k.session);
   const fajF = data.fajFortélyok[k.hátterek.faj] ?? {};
   return {
     kp: calcKpDetails(data, k),
-    primerKp: calcPrimerKp(data, k, k.képzettségek),
+    primerKp: calcPrimerKp(data, k),
     harc: {
       ké: hc.ké, ép: hc.épValue, mp: hc.manöverPont, ma: hc.manőverAlap, sfé: [hc.sfé_fizikai, hc.sfé_energia],
       mgt: hc.páncélMGT, merevvért: hc.merevvértBüntetés, pajzsVÉ: hc.pajzsVÉ, maxVéCsökk: hc.maxVéCsökk,
@@ -45,23 +42,13 @@ function számított(k: Karakter) {
   };
 }
 
-/** A teszt karakter minden fortéllyal (az adott fok-indexen): széles lefedés a követelményekre és próba-bónuszokra. */
-function mindenFortély(alap: Karakter, fokIndex: number): Karakter {
-  const fortélyok = data.fortelySummaries.flatMap(fd => {
-    const fokok = fd.fokok.map(f => f.fok).filter(f => f >= 1);
-    const fok = fokok[Math.min(fokIndex, fokok.length - 1)];
-    return fok ? [{ id: fd.id, fok, elem: '' }] : [];
-  });
-  return { ...alap, fortélyok } as Karakter;
-}
-
 describe('karakter számított értékei - id-átállás regressziós snapshot', () => {
-  for (const f of ['test_karakter2.json', 'test_karakter3.json']) {
-    it(f, () => expect(számított(karakterJson(f))).toMatchSnapshot());
+  for (const szám of [2, 3] as const) {
+    it(`test_karakter${szám}.json`, () => expect(számított(loadTestKarakter(szám))).toMatchSnapshot());
   }
   for (const i of [0, 9]) {
     it(`minden fortély, fok-index ${i}`, () => {
-      const { kp, követelményHiány, próbaBónusz } = számított(mindenFortély(karakterJson('test_karakter2.json'), i));
+      const { kp, követelményHiány, próbaBónusz } = számított(mindenFortély(data, loadTestKarakter(2), i));
       expect({ kp, követelményHiány, próbaBónusz }).toMatchSnapshot();
     });
   }

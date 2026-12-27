@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { sémaVerzióHiba } from '../engine/validate';
-import { upsertSlotEntry, readSlots, isUidTaken, loadSlotKarakter, removeSlotData } from './slot-utils';
+import {
+  azonosNevűSlot, isSlotFull, isUidTaken, loadSlotKarakter, readSlots, removeSlotData, slotNevek, upsertSlotEntry, type SlotEntry,
+} from './slot-utils';
+import { MAX_KARAKTER_DB } from '../ui-constants';
 import type { Karakter } from '../engine/types';
 import { installLocalStorage } from '../__tests__/localstorage-stub';
 
@@ -81,5 +84,36 @@ describe('removeSlotData', () => {
     localStorage.setItem('szilank_active', 'b');
     removeSlotData('a');
     expect(localStorage.getItem('szilank_active')).toBe('b');
+  });
+});
+
+describe('slotNevek', () => {
+  const slot = (uid: string, név = '', becenév = ''): SlotEntry => ({ uid, név, becenév, tsz: 1, mentés_dátum: '' });
+
+  it('név, ennek híján becenév; egyetlen névtelen sorszám nélkül', () => {
+    const nevek = slotNevek([slot('a', 'Kovács', 'Kova'), slot('b', '', 'Kova'), slot('c')]);
+    expect([...nevek.values()]).toEqual(['Kovács', 'Kova', 'Névtelen']);
+  });
+
+  it('több névtelen: a legrégebbi (utolsó) az 1-es', () => {
+    const nevek = slotNevek([slot('új'), slot('a', 'Kovács'), slot('régi')]);
+    expect(nevek.get('régi')).toBe('Névtelen 1');
+    expect(nevek.get('új')).toBe('Névtelen 2');
+  });
+});
+
+describe('isSlotFull, azonosNevűSlot', () => {
+  beforeEach(() => installLocalStorage());
+  it('a tár a megengedett darabszámnál telik meg', () => {
+    for (let i = 1; i < MAX_KARAKTER_DB; i++) upsertSlotEntry(kar(`u${i}`, 'X'));
+    expect(isSlotFull()).toBe(false);
+    upsertSlotEntry(kar('utolsó', 'X'));
+    expect(isSlotFull()).toBe(true);
+  });
+  it('importnál csak az azonos nevű ÉS szintű tárolt karakter számít', () => {
+    upsertSlotEntry(kar('a', 'Aldo'));
+    expect(azonosNevűSlot(kar('b', 'Aldo'))?.uid).toBe('a');
+    expect(azonosNevűSlot({ ...kar('b', 'Aldo'), tsz: 4 })).toBeUndefined();
+    expect(azonosNevűSlot(kar('b', 'Béla'))).toBeUndefined();
   });
 });

@@ -67,8 +67,6 @@
   font-size: 18px;
   text-align: left;
 }
-.he-add-disabled { opacity: 0.4; cursor: not-allowed; }
-
 
 /* --- Hint bar → common.css (.he-hint) --- */
 
@@ -111,7 +109,7 @@
   background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer;
   text-decoration: underline dotted; text-underline-offset: 3px;
 }
-.he-stat-figyel, .he-stat-figyel b { color: #c9934f; }  /* faded --warning orange (same as the TÉ box VÉ history) */
+.he-stat-figyel, .he-stat-figyel b { color: var(--warning-soft); }  /* faded --warning orange (same as the TÉ box VÉ history) */
 .he-stat-figyel b { font-weight: normal; }
 .he-stat-bontas.he-stat-figyel { text-decoration: none; }  /* tappable Rongálódás: no link underline */  /* Rongálódás: colour is enough, no bold */
 .he-fegyver-card + .he-add-select, .he-fegyver-card .he-add-select { margin-top: 6px; }

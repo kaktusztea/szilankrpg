@@ -1,3 +1,4 @@
+import type { HarciDobás } from '../proba/ProbaHub';
 import type { Karakter } from '../../engine/types';
 import type { SessionProps } from '../session-props';
 
@@ -6,6 +7,6 @@ export interface HarcBaseProps extends SessionProps {
   onNavigate?: (tabId: string) => void;
   gameMode?: boolean;
   /** A ProbaHub 🗡️ chipje: ha 'támadó', a Harc fül mountkor megnyitja a Támadó dobás popupot (majd consume). */
-  pendingDobás?: 'támadó' | 'manőver' | 'ké' | null;
+  pendingDobás?: Exclude<HarciDobás, 'célzó'> | null;
   onPendingDobásConsumed?: () => void;
 }

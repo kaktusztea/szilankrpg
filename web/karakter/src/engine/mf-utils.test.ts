@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { findMfFok, findMfFokByName, getMfBónusz } from './mf-utils';
+import { findMfFok, findMfFokByName, getMfBónusz, mfKövetelményHiány } from './mf-utils';
+import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { validKarakter } from '../__tests__/karakter-fixture';
 import type { Karakter } from './types';
 import type { FegyverAlap } from './data-types';
 
@@ -56,5 +58,15 @@ describe('getMfBónusz', () => {
   });
   it('returns zeros for unknown fok', () => {
     expect(getMfBónusz(konstansok, 0)).toEqual({ TÉ: 0, VÉ: 0, SP: 0 });
+  });
+});
+
+describe('mfKövetelményHiány: ismeretlen fegyvernél bármelyik harcmodor elég', () => {
+  const data = loadGameDataSync();
+  const k = (szint: number) => validKarakter({ képzettségek: [{ id: 'harcmodor', elem: 'rombolás', szint }] });
+  it('a fok szerinti szint kell', () => {
+    expect(mfKövetelményHiány(data, k(8), 2, undefined)).toBeNull();
+    expect(mfKövetelményHiány(data, k(7), 2, undefined)).toBe('⚠ Közelharc / Kardvívás / Rombolás / Lándzsavívás / Ostorharc ≥ 8');
+    expect(mfKövetelményHiány(data, k(0), 0, undefined)).toBeNull();
   });
 });

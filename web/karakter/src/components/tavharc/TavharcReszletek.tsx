@@ -1,5 +1,6 @@
 import type { Karakter, PushUndo } from '../../engine/types';
 import type { CÉBontás } from '../../engine/tavharc/tavharc-calc';
+import { előjeles } from '../../engine/utils';
 
 interface Props {
   bontás: CÉBontás;
@@ -17,6 +18,11 @@ export function TavharcReszletek({ bontás, extraCÉ, gameMode, karakter, setKar
   const { fegyverCÉ, osztó, mfCÉ, idea, fortélyCÉ, harcmodorCÉ, harcmodorNév, harcmodorSzint, önuralom, cé, céAlap, isMágikus, mágikusTulajdonságCÉ } = bontás;
   const CM = karakter.CM;
 
+  function állítCM(új: number) {
+    pushUndo(`CM: ${CM} → ${új}`, [{ field: 'CM', prev: CM }], új);
+    setKarakter(prev => (prev ? { ...prev, CM: új } : prev));
+  }
+
   return (
     <div className="th-reszletek">
       {/* Collapsed by default (native <details>): the summary row stays visible, tap to expand */}
@@ -26,8 +32,8 @@ export function TavharcReszletek({ bontás, extraCÉ, gameMode, karakter, setKar
         <div>Fegyver Osztó: {osztó}</div>
         <div>MF CÉ bónusz: {mfCÉ}</div>
         <div>Idea CÉ bónusz: {idea}</div>
-        {fortélyCÉ !== 0 && <div>Helyzet/Fortély CÉ: {fortélyCÉ > 0 ? '+' : ''}{fortélyCÉ}</div>}
-        {extraCÉ !== 0 && <div>Fegyver-extra CÉ: {extraCÉ > 0 ? '+' : ''}{extraCÉ}</div>}
+        {fortélyCÉ !== 0 && <div>Helyzet/Fortély CÉ: {előjeles(fortélyCÉ)}</div>}
+        {extraCÉ !== 0 && <div>Fegyver-extra CÉ: {előjeles(extraCÉ)}</div>}
         <div>Harcmodor CÉ bónusz: {harcmodorCÉ} ({harcmodorNév} szint:{harcmodorSzint})</div>
         {isMágikus
           ? <div>TSz + Gyo + Int: {mágikusTulajdonságCÉ}</div>
@@ -40,9 +46,9 @@ export function TavharcReszletek({ bontás, extraCÉ, gameMode, karakter, setKar
         <div className="th-cm-box">
           <span className="th-cm-label">CM</span>
           <div className="th-cm-controls">
-            <button className="fort-fok-btn th-cm-btn-size" onClick={() => { pushUndo(`CM: ${CM} → ${CM - 1}`, [{ field: 'CM', prev: CM }], Math.max(0, CM - 1)); setKarakter(prev => prev ? { ...prev, CM: Math.max(0, prev.CM - 1) } : prev); }}>−</button>
+            <button className="fort-fok-btn th-cm-btn-size" disabled={CM <= 0} onClick={() => állítCM(CM - 1)}>−</button>
             <strong className="th-cm-value">{CM}</strong>
-            <button className="fort-fok-btn th-cm-btn-size" onClick={() => { pushUndo(`CM: ${CM} → ${CM + 1}`, [{ field: 'CM', prev: CM }], CM + 1); setKarakter(prev => prev ? { ...prev, CM: Math.min(prev.CM + 1, maxCM) } : prev); }}>+</button>
+            <button className="fort-fok-btn th-cm-btn-size" disabled={CM >= maxCM} onClick={() => állítCM(CM + 1)}>+</button>
           </div>
           <span className="th-cm-max">max: {maxCM}</span>
         </div>

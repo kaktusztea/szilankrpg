@@ -1,110 +1,79 @@
-import type { Kepzettseg } from '../../engine/types';
-import { képzKulcs } from '../../engine/azonosito';
-import type { Fortely } from '../../engine/types';
-import type { FortelySummary } from '../../engine/data-loader';
-import type { KonstansokRaw } from '../../engine/data-types';
-import type { PopupState, TradícióOpció } from './types';
+import type { GameData } from '../../engine/data-loader';
+import type { Karakter } from '../../engine/types';
+import { képzettségNév, képzettségSzint, fortélyNév } from '../../engine/azonosito';
+import { fortélyDef } from '../../engine/lookup';
+import { tartomány } from '../../engine/utils';
+import { FokPickerPopup } from '../common/FokPickerPopup';
 import { FortélyFelvétel } from '../common/FortelyFelvetel';
-import {
-  SzintPickerPopup,
-  TextPromptPopup,
-  TradícióPickerPopup,
-  AltípusPickerPopup,
-  FokPickerPopup,
-} from './popups';
-import { MagiaAkarataPopup } from './popups/MagiaAkarataPopup';
 import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
+import type { MisztikusActions } from './useMisztikusPopups';
+import { MagiaAkarataPopup } from './popups/MagiaAkarataPopup';
+import { SzintPickerPopup, TextPromptPopup, TradícióPickerPopup, AltípusPickerPopup } from './popups';
 
 interface Props {
-  state: PopupState;
-  képzettségek: Kepzettseg[];
-  fortélyok: Fortely[];
-  tradícióOpciók: TradícióOpció[];
-  misztFortDefs: FortelySummary[];
-  önuralom: number;
-  aurahangolás: number;
-  aura: KonstansokRaw['aura'];
-  /** Képzettség-kulcs → megjelenített név (felirat). */
-  képzNév: (kulcs: string) => string;
-  actions: {
-    closeDelete: () => void;
-    closeSzint: () => void;
-    setPromptValue: (v: string) => void;
-    closePrompt: () => void;
-    closeTradíció: () => void;
-    openAltípus: (név: string) => void;
-    closeAltípus: () => void;
-    closeFelvétel: () => void;
-    closeFok: () => void;
-    closeDeleteFort: () => void;
-    closeMágiaAkarata: () => void;
-  };
-  onConfirmDelete: () => void;
-  onSzintPick: (szint: number) => void;
-  onPromptConfirm: () => void;
-  onPickTradíció: (név: string) => void;
-  onConfirmAltípus: (tradíció: string, altípus: string) => void;
-  onFelvételDone: (result: Fortely) => void;
-  onFokPick: (fok: number) => void;
-  onConfirmDeleteFort: () => void;
+  data: GameData;
+  karakter: Karakter;
+  actions: MisztikusActions;
 }
 
-export function MisztikusPopups({ state, képzettségek, fortélyok, tradícióOpciók, misztFortDefs, önuralom, aurahangolás, aura, képzNév, actions, ...h }: Props) {
-  const { deleteTarget, szintTarget, promptTarget, promptValue, tradícióPicker, tradícióAltípusPicker, felvételDef, misztFokTarget, deleteFortIdx } = state;
+export function MisztikusPopups({ data, karakter, actions }: Props) {
+  const { popup, setPopup, zár } = actions;
+  const { képzettségek, fortélyok } = karakter;
 
-  // Derived values for fok/delete popups
-  const fokFortély = misztFokTarget !== null ? fortélyok[misztFokTarget] : null;
-  const fokDef = fokFortély ? misztFortDefs.find(d => d.id === fokFortély.id) : null;
-  const delFortSlot = deleteFortIdx !== null ? fortélyok[deleteFortIdx] : null;
-  const delFortLabel = delFortSlot ? `${misztFortDefs.find(d => d.id === delFortSlot.id)?.név ?? delFortSlot.id}${delFortSlot.elem ? ` - ${delFortSlot.elem}` : ''}` : '';
-
-  return (
-    <>
-      {deleteTarget && (
-        <DeleteConfirmPopup label={képzNév(deleteTarget)} buttonText="Képzettség törlése" onConfirm={h.onConfirmDelete} onClose={actions.closeDelete} />
-      )}
-
-      {szintTarget && (
-        <SzintPickerPopup target={képzNév(szintTarget)}
-          currentSzint={képzettségek.find(k => képzKulcs(k) === szintTarget)?.szint ?? 0}
-          onPick={h.onSzintPick} onClose={actions.closeSzint} />
-      )}
-
-      {promptTarget && (
-        <TextPromptPopup target={képzNév(promptTarget)} value={promptValue}
-          onChange={actions.setPromptValue} onConfirm={h.onPromptConfirm} onClose={actions.closePrompt} />
-      )}
-
-      {tradícióPicker && (
-        <TradícióPickerPopup opciók={tradícióOpciók}
-          onPick={h.onPickTradíció} onPickAltípus={actions.openAltípus} onClose={actions.closeTradíció} />
-      )}
-
-      {tradícióAltípusPicker && (
-        <AltípusPickerPopup tradícióNév={tradícióAltípusPicker} opciók={tradícióOpciók}
-          onPick={h.onConfirmAltípus} onClose={actions.closeAltípus} />
-      )}
-
-      {felvételDef && (
-        <FortélyFelvétel def={felvételDef} kiérdemeltOpció={felvételDef.kiérdemelhető && !!felvételDef.többszörös_típus}
-          felvettSpecElemek={fortélyok.filter(f => f.id === felvételDef.id).map(f => f.elem)}
-          onDone={h.onFelvételDone} onCancel={actions.closeFelvétel} />
-      )}
-
-      {misztFokTarget !== null && fokFortély && (
-        <FokPickerPopup név={fokDef?.név ?? fokFortély.id} maxfok={fokDef?.maxfok ?? 3}
-          currentFok={fokFortély.fok} onPick={h.onFokPick} onClose={actions.closeFok} />
-      )}
-
-      {deleteFortIdx !== null && (
-        <DeleteConfirmPopup label={delFortLabel} buttonText="Fortély törlése"
+  switch (popup?.fajta) {
+    case 'szint':
+      return (
+        <SzintPickerPopup kulcs={popup.kulcs} név={képzettségNév(popup.kulcs, data)}
+          currentSzint={képzettségSzint(képzettségek, popup.kulcs)} maxSzint={data.konstansok.arányok.képzettség_max_szint}
+          onPick={szint => actions.szintVálasztva(popup.kulcs, szint)} onClose={zár} />
+      );
+    case 'törlés':
+      return (
+        <DeleteConfirmPopup label={képzettségNév(popup.kulcs, data)} buttonText="Képzettség törlése"
+          onConfirm={() => actions.képzettségTörlése(popup.kulcs)} onClose={zár} />
+      );
+    case 'név':
+      return (
+        <TextPromptPopup target={képzettségNév(popup.id, data)}
+          onConfirm={név => actions.képzettségFelvétele(`${popup.id}/${név}`)} onClose={zár} />
+      );
+    case 'tradíció':
+      return (
+        <TradícióPickerPopup opciók={data.tradiciok}
+          onPick={actions.tradícióVálasztva} onPickAltípus={tradíció => setPopup({ fajta: 'altípus', tradíció })} onClose={zár} />
+      );
+    case 'altípus':
+      return (
+        <AltípusPickerPopup tradícióNév={popup.tradíció} opciók={data.tradiciok}
+          onPick={actions.tradícióVálasztva} onClose={() => setPopup({ fajta: 'tradíció' })} />
+      );
+    case 'fortélyFelvétel':
+      return (
+        <FortélyFelvétel def={popup.def} felvettElemek={fortélyok.filter(f => f.id === popup.def.id).map(f => f.elem)}
+          onDone={actions.fortélyHozzáadva} onCancel={zár} />
+      );
+    case 'fortélyFok': {
+      const { id, fok } = fortélyok[popup.idx];
+      return (
+        <FokPickerPopup label={`${fortélyNév(id, data)} - fok:`} values={tartomány(1, fortélyDef(data, id)?.maxfok ?? 1)} current={fok}
+          szín="fortely" onSelect={új => actions.fokVálasztva(popup.idx, új)} onClose={zár} />
+      );
+    }
+    case 'fortélyTörlés': {
+      const { id, elem } = fortélyok[popup.idx];
+      const név = fortélyNév(id, data);
+      return (
+        <DeleteConfirmPopup label={elem ? `${név} - ${elem}` : név} buttonText="Fortély törlése"
           leírás="Minden foka törlődik. A visszavonás listából visszahozható."
-          onConfirm={h.onConfirmDeleteFort} onClose={actions.closeDeleteFort} />
-      )}
-
-      {state.mágiaAkarata && (
-        <MagiaAkarataPopup önuralom={önuralom} aurahangolás={aurahangolás} aura={aura} onClose={actions.closeMágiaAkarata} />
-      )}
-    </>
-  );
+          onConfirm={() => actions.fortélyTörlése(popup.idx)} onClose={zár} />
+      );
+    }
+    case 'mágiaAkarata':
+      return (
+        <MagiaAkarataPopup önuralom={karakter.tulajdonságok.önuralom} aurahangolás={képzettségSzint(képzettségek, 'arkánum_aurahangolás')}
+          aura={data.konstansok.aura} onClose={zár} />
+      );
+    default:
+      return null;
+  }
 }

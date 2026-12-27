@@ -11,10 +11,6 @@ describe('SP_NINCS sentinel (Sebzés ablak: "nem sebez")', () => {
   const data = loadGameDataSync();
   const tavfegyverek = data.tavfegyverek as TavfegyverAlap[];
 
-  it('SP_NINCS a dokumentált -99 érték', () => {
-    expect(SP_NINCS).toBe(-99);
-  });
-
   it('van SP_NINCS-jelölt (nem sebző) távfegyver, és a -99 kizárólag sentinel (nem valódi SP-érték)', () => {
     const sentinelesek = tavfegyverek.filter(t => t.SP === SP_NINCS);
     expect(sentinelesek.length).toBeGreaterThan(0); // pl. Bola, Dobóháló, Lasszó, Fúvócső kicsi

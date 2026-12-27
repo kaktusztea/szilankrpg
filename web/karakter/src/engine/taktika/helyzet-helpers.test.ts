@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { fegyverviszonyBeállít, helyzetFelvéve, státuszFogásSzinkron, lekerülők, lekerülőkLe, sessionFegyverviszony } from './helyzet-helpers';
+import {
+  fegyverviszonyBeállít, getHelyzetInfoText, getTiltásWarnings, helyzetFelvéve, isHelyzetAvailable, lekerülők, lekerülőkLe,
+  sessionFegyverviszony, státuszFogásSzinkron,
+} from './helyzet-helpers';
+import { helyzetDef } from '../lookup';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 import type { Session } from '../types';
 
@@ -64,5 +68,34 @@ describe('lekerülők (yaml `lekerül`: off after an action of the owner)', () =
     expect(lekerülők(s, d, 'támadás').státuszok).toEqual(['eszmélet (1)']);
     const csakStátusz = { ...s, aktív_helyzetek: ['Magasabbról'] };
     expect(lekerülőkLe(csakStátusz, d, 'manőver')).toBe(csakStátusz);
+  });
+});
+
+describe('helyzetválasztó', () => {
+  const data = loadGameDataSync();
+  const k = data.testKarakter;
+  const elérhető = (név: string, ...aktív_helyzetek: string[]) => isHelyzetAvailable(helyzetDef(data, név)!, { ...k.session, aktív_helyzetek }, data);
+
+  it('nem választható: rejtett, már aktív, vagy egy aktív helyzet kizárja', () => {
+    expect(elérhető('Lovas harc')).toBe(true);
+    expect(elérhető('Pusztakezes harc')).toBe(false);
+    expect(elérhető('Lovas harc', 'Lovas harc')).toBe(false);
+    expect(elérhető('Lovas harc', 'Belharci helyzet')).toBe(false);
+    expect(elérhető('Lovas harc', 'Meglepetés')).toBe(true);
+  });
+  it('figyelmeztetés: Belharcban a nem belharcos fegyver tiltott, a Tőr nem; csak a saját helyzete sorában', () => {
+    const session = { ...k.session, aktív_helyzetek: ['Belharci helyzet', 'Meglepetés'] };
+    const figyelmeztetés = (helyzet: string, alap: string) =>
+      getTiltásWarnings(helyzet, { ...k, fegyverek: [{ ...k.fegyverek[0], alap }] }, { ...session, aktív_fegyver: k.fegyverek[0].id, fegyverfogás: 'egyfegyveres' }, data);
+    expect(figyelmeztetés('Belharci helyzet', 'Alabárd')).toEqual(['⚠ Belharcos fegyver extra kell', '⚠ Közelharc harcmodor kötelező']);
+    expect(figyelmeztetés('Belharci helyzet', 'Tőr')).toEqual([]);
+    expect(figyelmeztetés('Meglepetés', 'Alabárd')).toEqual([]);
+  });
+  it('infó: a helyzet szövege, utána a fortély nélküli alapeset', () => {
+    const def = helyzetDef(data, 'Lovas harc')!;
+    const szöveg = getHelyzetInfoText('Lovas harc', data);
+    expect(szöveg.startsWith(def.infó ?? '')).toBe(true);
+    expect(szöveg).toContain('Alapeset: ');
+    expect(getHelyzetInfoText('nincs ilyen', data)).toBe('');
   });
 });

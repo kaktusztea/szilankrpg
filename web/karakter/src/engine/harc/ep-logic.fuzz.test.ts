@@ -5,71 +5,28 @@ import type { SebTípus } from './ep-logic';
 
 const sebTípus = fc.constantFrom<SebTípus>('S', 'V', 'Z', 'FP');
 
-describe('applySeb fuzz', () => {
-  it('never exceeds total rubrika count', () => {
-    fc.assert(fc.property(
-      fc.integer({ min: 1, max: 40 }),
-      sebTípus,
-      fc.integer({ min: 1, max: 20 }),
-      (size, típus, érték) => {
-        const rubrikák = buildRubrikák([], size);
-        const result = applySeb(rubrikák, típus, érték);
-        expect(result).toHaveLength(size);
-        const filled = result.filter(r => r.típus !== '').length;
-        expect(filled).toBeLessThanOrEqual(size);
-      }
-    ), { numRuns: 200 });
+const kitöltve = (rubrikák: ReturnType<typeof buildRubrikák>) => rubrikák.filter(r => r.típus !== '').length;
+
+describe('applySeb / applyGyógy fuzz', () => {
+  it('an empty table takes exactly the wound, up to its size', () => {
+    fc.assert(fc.property(fc.integer({ min: 1, max: 40 }), sebTípus, fc.integer({ min: 1, max: 60 }), (size, típus, érték) => {
+      const result = applySeb(buildRubrikák([], size), típus, érték);
+      expect(result).toHaveLength(size);
+      expect(kitöltve(result)).toBe(Math.min(érték, size));
+    }), { numRuns: 200 });
   });
 
-  it('filled count increases or stays same', () => {
+  it('healing takes off exactly the healed boxes of its kind and leaves no gap', () => {
     fc.assert(fc.property(
-      fc.integer({ min: 3, max: 20 }),
-      sebTípus,
-      fc.integer({ min: 1, max: 5 }),
-      (size, típus, érték) => {
-        const rubrikák = buildRubrikák([], size);
-        const before = rubrikák.filter(r => r.típus !== '').length;
-        const result = applySeb(rubrikák, típus, érték);
-        const after = result.filter(r => r.típus !== '').length;
-        expect(after).toBeGreaterThanOrEqual(before);
-      }
-    ), { numRuns: 100 });
-  });
-});
-
-describe('applyGyógy fuzz', () => {
-  it('never produces negative filled count', () => {
-    fc.assert(fc.property(
-      fc.integer({ min: 3, max: 20 }),
-      fc.integer({ min: 1, max: 10 }),
-      fc.constantFrom<'FP' | 'ÉP'>('FP', 'ÉP'),
-      fc.integer({ min: 1, max: 20 }),
-      (size, sebCount, típusSzűrő, gyógyÉrték) => {
-        let rubrikák = buildRubrikák([], size);
-        // Apply some damage first
-        rubrikák = applySeb(rubrikák, típusSzűrő === 'FP' ? 'FP' : 'S', Math.min(sebCount, size));
-        const result = applyGyógy(rubrikák, típusSzűrő, gyógyÉrték);
-        expect(result).toHaveLength(size);
-        expect(result.filter(r => r.típus !== '').length).toBeGreaterThanOrEqual(0);
-      }
-    ), { numRuns: 200 });
-  });
-
-  it('healed count does not exceed original damage count', () => {
-    fc.assert(fc.property(
-      fc.integer({ min: 5, max: 20 }),
-      fc.integer({ min: 1, max: 5 }),
-      fc.integer({ min: 1, max: 10 }),
-      (size, sebCount, gyógyÉrték) => {
-        let rubrikák = buildRubrikák([], size);
-        rubrikák = applySeb(rubrikák, 'S', sebCount);
-        const damageBefore = rubrikák.filter(r => r.típus !== '').length;
-        const result = applyGyógy(rubrikák, 'ÉP', gyógyÉrték);
-        const damageAfter = result.filter(r => r.típus !== '').length;
-        const healed = damageBefore - damageAfter;
-        expect(healed).toBeLessThanOrEqual(Math.min(gyógyÉrték, damageBefore));
-      }
-    ), { numRuns: 100 });
+      fc.integer({ min: 3, max: 20 }), fc.integer({ min: 1, max: 25 }), fc.constantFrom<'FP' | 'ÉP'>('FP', 'ÉP'), fc.integer({ min: 1, max: 25 }),
+      (size, seb, kör, gyógy) => {
+        const sebzett = applySeb(buildRubrikák([], size), kör === 'FP' ? 'FP' : 'S', Math.min(seb, size));
+        const result = applyGyógy(sebzett, kör, gyógy);
+        const marad = Math.max(0, Math.min(seb, size) - gyógy);
+        expect(result.map(r => r.típus !== '')).toEqual(result.map((_, i) => i < marad));
+        // The other kind of healing changes nothing.
+        expect(kitöltve(applyGyógy(sebzett, kör === 'FP' ? 'ÉP' : 'FP', gyógy))).toBe(kitöltve(sebzett));
+      }), { numRuns: 200 });
   });
 });
 

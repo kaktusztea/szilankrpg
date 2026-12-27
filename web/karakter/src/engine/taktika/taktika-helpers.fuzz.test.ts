@@ -3,24 +3,17 @@ import fc from 'fast-check';
 import { interpolateFokDef } from '../utils';
 
 describe('interpolateFokDef fuzz', () => {
-  it('interpolated values scale linearly', () => {
+  it('a missing fok scales linearly from the last defined one', () => {
     fc.assert(fc.property(
       fc.integer({ min: 1, max: 5 }),
       fc.integer({ min: -20, max: -1 }),
       fc.integer({ min: 1, max: 20 }),
-      fc.integer({ min: 3, max: 10 }),
-      (baseFok, téPerFok, véPerFok, targetFok) => {
+      fc.integer({ min: 1, max: 10 }),
+      (baseFok, téPerFok, véPerFok, lépés) => {
         const fokok = [{ fok: baseFok, TÉ: téPerFok * baseFok, VÉ: véPerFok * baseFok }];
-        if (targetFok === baseFok) return; // skip trivial case
-        const result = interpolateFokDef(fokok, targetFok, true);
-        if (result) {
-          expect(result.fok).toBe(targetFok);
-          // Should scale from last entry
-          const expectedTÉ = Math.round((téPerFok * baseFok / baseFok) * targetFok);
-          const expectedVÉ = Math.round((véPerFok * baseFok / baseFok) * targetFok);
-          expect(result.TÉ).toBe(expectedTÉ);
-          expect(result.VÉ).toBe(expectedVÉ);
-        }
+        const fok = baseFok + lépés;
+        expect(interpolateFokDef(fokok, fok, true)).toEqual({ fok, TÉ: téPerFok * fok, VÉ: véPerFok * fok });
+        expect(interpolateFokDef(fokok, fok, false)).toBeUndefined();
       }
     ), { numRuns: 100 });
   });

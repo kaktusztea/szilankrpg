@@ -25,6 +25,12 @@ const data = {
 
 const karakter = {
   HM_TÉ: 1, HM_VÉ: 2, CM: 1,
+  képzettségek: [
+    { id: 'harcmodor', elem: 'kardvívás', szint: 3 },   // harcmodor → 6
+    { id: 'alkímia', elem: '', szint: 2 },     // misztikus → 3
+    { id: 'úszás', elem: '', szint: 1 },       // világi (primer) → 1
+    { id: 'kufárkodás', elem: '', szint: 2 },  // not primer → excluded
+  ],
   fortélyok: [
     { id: 'támadó_fokozás', fok: 3, elem: '' },
     { id: 'meditáció', fok: 2, elem: '' },
@@ -32,15 +38,8 @@ const karakter = {
   ],
 } as unknown as Karakter;
 
-const képzettségek = [
-  { id: 'harcmodor', elem: 'kardvívás', szint: 3 },   // harcmodor → 6
-  { id: 'alkímia', elem: '', szint: 2 },     // misztikus → 3
-  { id: 'úszás', elem: '', szint: 1 },       // világi (primer) → 1
-  { id: 'kufárkodás', elem: '', szint: 2 },  // not primer → excluded
-];
-
 describe('calcPrimerKp', () => {
-  const r = calcPrimerKp(data, karakter, képzettségek);
+  const r = calcPrimerKp(data, karakter);
 
   it('computes HM/CM cost', () => {
     expect(r.kp_hm_cm).toBe((1 + 2) * 2 + 1 * 3); // 9

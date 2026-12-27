@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { lookupFegyver, lookupTávfegyver, taktikaDef, helyzetDef, helyzetDefId, státuszDef, fortélyDef, képzettségDef, eseményDef } from './lookup';
+import {
+  automatikusStátuszId, eseményDef, fegyverHarcmodorElem, fortélyDef, harcmodorBónusz, helyzetAktív, helyzetDef, helyzetDefId, képzettségDef,
+  lookupFegyver, lookupTávfegyver, nyelvFortély, státuszDef, taktikaDef,
+} from './lookup';
+import { loadGameDataSync } from '../__tests__/load-gamedata';
 import type { GameData, FegyverAlap, TavfegyverAlap } from './data-types';
 
 const fegyverek = [{ név: 'Kard, hosszú' }, { név: 'Puszta kéz' }, { név: 'KARD, HOSSZÚ', extra: 'second' }] as unknown as FegyverAlap[];
@@ -77,4 +81,21 @@ describe('data tables: lookup keys are unique', () => {
       expect(duplikáltKulcsok(rows, key, ci)).toEqual([]);
     });
   }
+});
+
+describe('questions answered from the data', () => {
+  const data = loadGameDataSync();
+  it('the harcmodor of a weapon category; an unknown one is közelharc', () => {
+    expect(['kardvívó', 'romboló', 'pajzs', 'nincs ilyen'].map(k => fegyverHarcmodorElem(data, k))).toEqual(['kardvívás', 'rombolás', 'közelharc', 'közelharc']);
+  });
+  it('harcmodorBónusz: a level outside the table gives nothing', () => {
+    expect(harcmodorBónusz(data, 99)).toEqual({ szint: 99, TÉ: 0, VÉ: 0, CÉ: 0 });
+    expect(harcmodorBónusz(data, 8).TÉ).toBeGreaterThan(0);
+  });
+  it('the automatic státuszok, the language fortély, an active helyzet by id', () => {
+    expect([automatikusStátuszId(data, 'sérülés'), automatikusStátuszId(data, 'akadály')]).toEqual(['sérült', 'fizikai']);
+    expect(['nyelvismeret', 'kultúrkör', 'nincs_ilyen'].map(id => nyelvFortély(data, id))).toEqual([true, false, false]);
+    const session = { aktív_helyzetek: ['Lovas harc'] };
+    expect(['lovas_harc', 'meglepetés', 'nincs_ilyen'].map(id => helyzetAktív(session, data, id))).toEqual([true, false, false]);
+  });
 });

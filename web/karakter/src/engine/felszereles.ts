@@ -161,7 +161,7 @@ interface AkadályÁllapot {
  * - 1. állapot: hajlékony FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY közepes pajzs VAGY `akadály: 1` fegyver
  * - 2. állapot: merev FÉM páncél (>= páncél_lefedettség_min lefedettség) VAGY nagy pajzs VAGY `akadály: 2` fegyver
  *
- * ponytail: a "viselve" eldöntését a felszerelésSorok `számít` flagje adja (egy
+ * A "viselve" eldöntését a felszerelésSorok `számít` flagje adja (egy
  * igazságforrás a Felszerelés accordionnal) - csak a viselt forrás számít az állapotba. A nem-fém
  * páncél (bőr/posztó) és a kis pajzs soha nem vált ki Akadályt.
  */
@@ -173,8 +173,9 @@ export function akadályÁllapot(karakter: Karakter, data: GameData): AkadályÁ
   const páncélSor = sorok.find(s => s.típus === 'páncél');
   if (páncélSor) {
     const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
+    const fémÁllapot = struktúra?.merev ? ak.fém_páncél_merev : ak.fém_páncél_hajlékony;
     // Akadályt csak FÉM páncél vált ki (bőr/posztó nem).
-    const állapot = !struktúra?.fém ? 0 : struktúra.merev ? ak.fém_páncél_merev : ak.fém_páncél_hajlékony;
+    const állapot = struktúra?.fém ? fémÁllapot : 0;
     források.push({ név: páncélSor.név, típus: 'páncél', kulcs: páncélSor.kulcs, külső: páncélSor.külső, állapot, viselve: páncélSor.számít });
   }
 

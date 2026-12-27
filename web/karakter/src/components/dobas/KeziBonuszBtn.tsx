@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { PopupOverlay } from '../PopupOverlay';
 import { SkalaSav, SkalaSavFelirat } from './SkalaSav';
 import './dobas.css';
+import { előjelSzerint, előjeles, tartomány } from '../../engine/utils';
 
 /** Kompakt (ritka) skála értékei: hármas lépések, középen a 0. */
 const KOMPAKT: number[] = [-9, -6, -3, 0, 3, 6, 9];
@@ -11,26 +12,18 @@ export function kompaktTartalmazza(v: number): boolean {
   return v === 0 || KOMPAKT.includes(v);
 }
 /** Részletes nézet: két sáv, bónusz +1…+10 és levonás -1…-10 (a 0 = Nullázás gomb). */
-const RÉSZLETES_BÓNUSZ: number[] = Array.from({ length: 10 }, (_, i) => i + 1);
-const RÉSZLETES_LEVONÁS: number[] = Array.from({ length: 10 }, (_, i) => -(i + 1));
+const RÉSZLETES_BÓNUSZ: number[] = tartomány(1, 10);
+const RÉSZLETES_LEVONÁS: number[] = RÉSZLETES_BÓNUSZ.map(n => -n);
 
 /**
- * Általános kézi (eseti) módosító chip - a Sebzés popup „Statikus bónuszok" kézi grid-jének
- * mintájára, de önálló, újrahasznosítható (Támadó / Célzó / Manőver Végrehajtás dobás).
- * Egy infóban olvasott szituációs bónuszt (pl. „+5 TÉ") lehet beütni, ami a dobás
- * végeredményéhez adódik. A `0` nullázza; a kompakt skála ▾ nyílra a teljes -10…+10 bomlik ki (két sáv).
+ * Általános kézi (eseti) módosító gomb a dobás-ablakokban: egy infóban olvasott szituációs bónuszt (pl. „+5 TÉ") lehet
+ * beütni, ami a dobás végeredményéhez adódik. Felirata 0-nál „+ Bónusz", egyébként „Bónusz +3".
+ * A kompakt skála ▾ nyílra a teljes -10…+10 bomlik ki (két sáv).
  */
-export function KeziBonuszBtn({ bónusz, onChange, label = 'Statikus bónuszok', kapszula = false }: {
-  bónusz: number;
-  onChange: (v: number) => void;
-  label?: string;
-  /** Pill variant for the Támadó / Célzó modifier row: "+ Bónusz" at 0, "Bónusz +3" otherwise. */
-  kapszula?: boolean;
-}) {
+export function KeziBonuszBtn({ bónusz, onChange }: { bónusz: number; onChange: (v: number) => void }) {
   const [open, setOpen] = useState(false);
   // Ha a jelenlegi érték nincs a kompakt grid-ben, a picker rögtön a részletes nézetben nyílik.
   const [részletes, setRészletes] = useState(false);
-  const colorClass = bónusz > 0 ? 'sebzes-stat-pos' : bónusz < 0 ? 'sebzes-stat-neg' : '';
 
   function nyit() {
     setRészletes(!kompaktTartalmazza(bónusz));
@@ -43,19 +36,13 @@ export function KeziBonuszBtn({ bónusz, onChange, label = 'Statikus bónuszok',
 
   return (
     <>
-      {kapszula ? (
-        <button type="button" className={`dobas-kapszula${bónusz === 0 ? '' : ` ${colorClass}`}`} onClick={nyit}>
-          {bónusz === 0 ? '+ Bónusz' : `Bónusz ${bónusz > 0 ? '+' : ''}${bónusz}`}
-        </button>
-      ) : (
-        <button className={`sebzes-stat-btn kezi-bonusz-btn ${colorClass}${bónusz === 0 ? ' kezi-bonusz-btn-nulla' : ''}`} onClick={nyit}>
-          {label}: {bónusz > 0 ? '+' : ''}{bónusz}
-        </button>
-      )}
+      <button type="button" className={`dobas-kapszula ${előjelSzerint(bónusz, 'sebzes-stat-pos', 'sebzes-stat-neg')}`} onClick={nyit}>
+        {bónusz === 0 ? '+ Bónusz' : `Bónusz ${előjeles(bónusz)}`}
+      </button>
       {open && (
         <PopupOverlay onClose={() => setOpen(false)}>
           <div className="sebzes-stat-popup">
-            <label className="harc-popup-label kezi-bonusz-cim">{label}</label>
+            <label className="harc-popup-label kezi-bonusz-cim">Statikus bónuszok</label>
             {részletes ? (
               <>
                 <div className="skala-sav-cim"><span className="sebzes-stat-manual-label">Bónusz</span></div>
@@ -66,14 +53,12 @@ export function KeziBonuszBtn({ bónusz, onChange, label = 'Statikus bónuszok',
               </>
             ) : (
               <>
-                <SkalaSav értékek={KOMPAKT} érték={bónusz} onSelect={választ} előjeles />
+                <SkalaSav értékek={KOMPAKT} érték={bónusz} onSelect={választ} előjellel />
                 <SkalaSavFelirat />
+                <button type="button" className="kezi-bonusz-kibont" onClick={() => setRészletes(true)} aria-label="Részletes nézet">
+                  <Ikon név="lenyit" />
+                </button>
               </>
-            )}
-            {!részletes && (
-              <button type="button" className="kezi-bonusz-kibont" onClick={() => setRészletes(true)} aria-label="Részletes nézet">
-                <Ikon név="lenyit" />
-              </button>
             )}
           </div>
         </PopupOverlay>

@@ -11,7 +11,7 @@
 #   feltétel[] : előfeltételek - a manoverek.yaml `követelmények` STRUKTÚRÁJA:
 #       {típus, név | id, érték?}   (ÉS-kapcsolat)
 #       típus: fortély | képzettség (érték=fok/szint≥) | státusz | harci_helyzet | taktika | cél_páncél
-#            | cél_felszereles | aktor | forgatás | ellenfél_fegyver_sebzésjelleg | narratív (KM)
+#            | cél_felszereles | támadó_k20 (érték = legalább ennyi) | aktor | forgatás | ellenfél_fegyver_sebzésjelleg | narratív (KM)
 #   állapot    : az extra OLDALISÁGA (rekord-szintű, kötelező): aktív (én alkalmazom) | passzív (ellenem/a fegyverem ELLEN).
 #                A régi `manőver_állapot` FELTÉTELT váltotta ki (dedup, 2026-10-26); a webapp Manőver dobás Mód-jával egyezik.
 #   hatás[]    : a fortély `módosítók` STRINGES formátuma: {cél, mód, érték, feltétel?}
@@ -231,7 +231,7 @@ extrak:
       Támadó dobás k20 eredménye 11-20, a cél Pajzs-VÉ-je véglegesen -1 (javíttatni kell).
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
-      - {típus: narratív, név: "Támadó dobás k20: 11-20"}   # dobás-gate (sim: csapás automatikus; webapp: kézi)
+      - {típus: támadó_k20, név: "Támadó dobás k20: 11-20", érték: 11}   # legalább ennyi (sim: csapás automatikus; webapp: kézi)
     hatás:
       # A CÉLPONT pajzsára hat (nem a fegyver gazdájáéra): sim harc.ts csapás → cél pajzs.vé_levonás.
       - {cél: pajzs-VÉ, mód: flat, érték: -1}

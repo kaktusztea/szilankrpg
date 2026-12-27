@@ -6,6 +6,7 @@ import { lekerülők, lekerülőkLe } from '../../engine/taktika/helyzet-helpers
 import { státuszDef } from '../../engine/lookup';
 import { parseStátusz, státuszCímke } from '../../engine/statusz';
 import './dobas.css';
+import './manover-dobas.css';
 
 interface Props {
   akció: LekerülőAkció;

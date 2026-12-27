@@ -1,0 +1,6 @@
+---
+# Schema: nyelvek.yaml
+
+nyelvek:
+  - név: ""                    # kötelező, string (egyedi)
+    kategória: ""              # kötelező, string (nyelvcsalád)

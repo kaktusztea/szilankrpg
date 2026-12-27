@@ -1,8 +1,8 @@
 import type { GameData } from '../data-loader';
 import type { TaktikaEntry } from '../data-types';
 import type { Karakter } from '../types';
-import { interpolateFokDef } from '../utils';
-import { fortélyFok } from '../azonosito';
+import { előjeles, interpolateFokDef } from '../utils';
+import { HARCMODOR_ID, fortélyFok } from '../azonosito';
 import { helyzetDef, taktikaDef } from '../lookup';
 
 /** Harci terület szűrő a taktika / helyzet pickerekhez: a dobó popup csak a saját területét mutatja. */
@@ -23,38 +23,25 @@ export function aktívTerületen(
   };
 }
 
-/** Taktika engedélyezett-e: l. taktika-megkotes.ts (isTaktikaAllowed). */
+/** The shown numbers of a fok / módosító row (not its fok and hatások). */
+const számMezők = (sor: object): [string, number][] =>
+  Object.entries(sor).filter((x): x is [string, number] => x[0] !== 'fok' && x[0] !== 'hatások' && typeof x[1] === 'number' && x[1] !== 0);
 
 /** Taktika módosítók szöveges kijelzése */
 export function getTaktikaMods(t: { név: string; fok?: number }, data: GameData): string[] {
   const def = taktikaDef(data, t.név);
   if (!def) return [];
-  const mods: string[] = [];
-  if (def.fokozatos && def.fokok && t.fok != null) {
-    const fokDef = interpolateFokDef(def.fokok, t.fok, !!def.fortély_bővítés || !!def.skálázható);
-    if (fokDef) {
-      for (const [k, v] of Object.entries(fokDef)) {
-        if (k !== 'fok' && k !== 'hatások' && typeof v === 'number' && v !== 0) mods.push(`${k}:${v > 0 ? '+' : ''}${v}`);
-      }
-    }
-  } else if (def.módosítók) {
-    for (const [k, v] of Object.entries(def.módosítók)) {
-      if (typeof v === 'number' && v !== 0) mods.push(`${k}:${v > 0 ? '+' : ''}${v}`);
-    }
-  }
-  return mods;
+  const sor = def.fokozatos && def.fokok && t.fok != null
+    ? interpolateFokDef(def.fokok, t.fok, !!def.fortély_bővítés || !!def.skálázható)
+    : def.módosítók;
+  return számMezők(sor ?? {}).map(([k, v]) => `${k}:${előjeles(v)}`);
 }
 
 type TaktikaFokDef = NonNullable<TaktikaEntry['fokok']>[number];
 
 /** Numeric fields of the last defined fok, per fok (linear extrapolation base). */
-function fokonkéntiLépés(utolsó: TaktikaFokDef): Record<string, number> {
-  const perFok: Record<string, number> = {};
-  for (const [k, v] of Object.entries(utolsó)) {
-    if (k !== 'fok' && k !== 'hatások' && typeof v === 'number') perFok[k] = v / utolsó.fok;
-  }
-  return perFok;
-}
+const fokonkéntiLépés = (utolsó: TaktikaFokDef): Record<string, number> =>
+  Object.fromEntries(számMezők(utolsó).map(([k, v]) => [k, v / utolsó.fok]));
 
 function extrapoláltFok(perFok: Record<string, number>, fok: number): TaktikaFokDef {
   const entry: Record<string, unknown> = { fok };
@@ -62,52 +49,24 @@ function extrapoláltFok(perFok: Record<string, number>, fok: number): TaktikaFo
   return entry as TaktikaFokDef;
 }
 
+/** The highest fok a `skálázható` taktika may have at the character's best Harcmodor level (md/065_02 "Skálázható taktikák"); 0: no limit row applies. */
+function skálázottMaxFok(karakter: Karakter, data: GameData): number {
+  const szint = Math.max(0, ...karakter.képzettségek.filter(k => k.id === HARCMODOR_ID).map(k => k.szint));
+  return data.konstansok.skálázható_taktika_max_fok?.filter(sor => szint >= sor.szint).at(-1)?.max_fok ?? 0;
+}
+
 /** Get taktika fokok including fortély bővítés extra fokok and harcmodor-level scaling. */
 export function getExtraFokok(def: Pick<TaktikaEntry, 'fokok' | 'fortély_bővítés' | 'skálázható' | 'fokválasztás'>, karakter: Karakter, data?: GameData): TaktikaFokDef[] {
   if (!def.fokok?.length) return [];
-  const alapFokok = def.fokok;
-  let fokok = [...alapFokok];
+  const utolsó = def.fokok[def.fokok.length - 1];
+  const lépés = fokonkéntiLépés(utolsó);
+  let maxFok = utolsó.fok;
+  if (def.fortély_bővítés) maxFok += fortélyFok(karakter.fortélyok, def.fortély_bővítés.fortély) * def.fortély_bővítés.extra_fokok_per_fok;
+  if (def.skálázható && data) maxFok = skálázottMaxFok(karakter, data) || maxFok;
 
-  // Fortély-based expansion (e.g. Támadás erőből)
-  if (def.fortély_bővítés) {
-    const fb = def.fortély_bővítés;
-    const fbFok = fortélyFok(karakter.fortélyok, fb.fortély);
-    const extraCount = fbFok * fb.extra_fokok_per_fok;
-    const utolsó = alapFokok[alapFokok.length - 1];
-    const perFok = fokonkéntiLépés(utolsó);
-    for (let i = 1; i <= extraCount; i++) fokok.push(extrapoláltFok(perFok, utolsó.fok + i));
-  }
-
-  // Harcmodor-level scaling for skálázható taktikák (absolute max fok cap)
-  if (def.skálázható && data) {
-    const entries = data.konstansok.skálázható_taktika_max_fok;
-    if (entries) {
-      // The character's highest Harcmodor level, whatever weapon is in hand (md/065_02 "Skálázható taktikák")
-      const harcmodorSzint = Math.max(0, ...karakter.képzettségek.filter(k => k.id === 'harcmodor').map(k => k.szint));
-
-      // Find highest applicable absolute max_fok
-      let maxFok = 0;
-      for (const entry of entries) {
-        if (harcmodorSzint >= entry.szint) maxFok = entry.max_fok;
-      }
-
-      // Extend fokok up to maxFok (if above current max), and truncate fortély extras if over cap
-      if (maxFok > 0) {
-        const currentMax = fokok[fokok.length - 1].fok;
-        if (currentMax < maxFok) {
-          // Extend with interpolated fokok
-          const perFok = fokonkéntiLépés(alapFokok[alapFokok.length - 1]);
-          while (fokok[fokok.length - 1].fok < maxFok) fokok.push(extrapoláltFok(perFok, fokok[fokok.length - 1].fok + 1));
-        } else if (currentMax > maxFok) {
-          // Truncate: cap at maxFok
-          fokok = fokok.filter(f => f.fok <= maxFok);
-        }
-      }
-    }
-  }
-
-  if (def.fokválasztás === 'alap_max' && fokok.length > 2) fokok = [fokok[0], fokok[fokok.length - 1]];
-  return fokok;
+  const fokok = def.fokok.filter(f => f.fok <= maxFok);
+  for (let fok = utolsó.fok + 1; fok <= maxFok; fok++) fokok.push(extrapoláltFok(lépés, fok));
+  return def.fokválasztás === 'alap_max' && fokok.length > 2 ? [fokok[0], fokok[fokok.length - 1]] : fokok;
 }
 
 /** The VÉ shift of one tactic at the given fok (fokozatos: fok interpolation, else `módosítók`). */
@@ -117,8 +76,4 @@ export function taktikaVÉ(def: TaktikaEntry, fok: number | undefined): number {
 }
 
 /** Format fok modifier values as display string. */
-export function formatFokMods(f: Record<string, unknown>): string {
-  return Object.entries(f)
-    .filter(([k, v]) => k !== 'fok' && k !== 'hatások' && typeof v === 'number' && v !== 0)
-    .map(([k, v]) => `${k}: ${(v as number) > 0 ? '+' : ''}${v}`).join(', ');
-}
+export const formatFokMods = (f: Record<string, unknown>): string => számMezők(f).map(([k, v]) => `${k}: ${előjeles(v)}`).join(', ');

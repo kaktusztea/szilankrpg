@@ -1,0 +1,140 @@
+/* Harc fül: fegyver-sáv és fegyvertábla */
+
+/* --- Fegyver szekció (fegyver/fogás/páncél blokk) --- */
+.harc-fegyver-section {
+  margin-bottom: 12px;
+}
+
+.harc-fegyver-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+/* Fegyverviszony box: label + blinking info lightbulb (a weapon extra forces the viszony) */
+.fv-label-sor { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.fv-info-btn {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  cursor: pointer;
+  color: var(--warning);
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  animation: fv-info-glow 1.6s ease-in-out infinite;
+}
+@keyframes fv-info-glow {
+  0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 0 transparent); }
+  50%      { opacity: 1; filter: drop-shadow(0 0 4px var(--warning)); }
+}
+@media (prefers-reduced-motion: reduce) { .fv-info-btn { animation: none; } }
+
+/* --- Fegyver tábla --- */
+.harc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.harc-table th, .harc-table td {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.harc-table th { background: var(--primary); font-size: 17px; }
+.harc-table th.te-col { color: var(--color-taktika); }
+.harc-table th.ve-col { color: var(--warning); }
+.harc-table td:first-child { text-align: left; }
+.harc-table td:not(:first-child) { font-family: monospace; }
+
+/* --- VÉ villanás a táblában --- */
+.ve-flash-down { animation: ve-pulse-down 1s ease-out; }
+.ve-flash-up { animation: ve-pulse-up 1s ease-out; }
+
+@keyframes ve-pulse-down {
+  0% { background: var(--warning); color: #000; }
+  100% { background: transparent; color: inherit; }
+}
+
+@keyframes ve-pulse-up {
+  0% { background: var(--success); color: #000; }
+  100% { background: transparent; color: inherit; }
+}
+
+/* --- Speciális jelölések --- */
+.harc-belharc-label { color: var(--error-soft); }
+.harc-tam-clickable { cursor: pointer; }
+.harc-row-dimmed { opacity: 0.4; }
+.ph-bonus { color: var(--color-positive); }
+.sp-bonus-pos { color: var(--success); }
+.sp-bonus-neg { color: var(--error); }
+.harc-fegyver-active-row { border: 2px solid var(--color-taktika); }
+
+.harc-fegyver-nev-clickable {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+
+/* Kétkezes harc fortély-követelmény figyelmeztetés a fegyver-szekció alatt */
+.harc-ketkezes-warning { margin-top: 6px; padding: 6px 10px; border: 1px solid var(--warning); border-radius: 6px; color: var(--warning); font-size: 13px; }
+
+/* Kept at the end of the file: overrides the base .harc-table rules above.
+   Weapon setup summary (game mode, mobile only) + short damage type / name second line (mobile only) */
+.harc-fegyver-osszegzo, .harc-jelleg-rovid { display: none; }
+@media (max-width: 480px) {
+  .harc-fegyver-osszegzo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+  }
+  .harc-fegyver-osszegzo-szoveg { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .harc-fegyver-osszegzo-fegyver { font-size: 18px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .harc-fegyver-osszegzo-reszlet { font-size: 13px; color: var(--text-dim); }
+  /* Chevron in a round badge; rotates up when expanded */
+  .harc-fegyver-osszegzo-nyil {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-input);
+    color: var(--text);
+    transition: transform 0.15s ease-out;
+  }
+  .harc-fegyver-osszegzo-nyil.nyitva { transform: rotate(180deg); }
+  .harc-fegyver-section.osszecsukva .harc-fegyver-row { display: none; }
+  /* Two lines (narrow toggle | wide field): four field buttons in one line clip their labels on phones.
+     The wide basis leaves no room for a third item, so each toggle starts a new line. */
+  .harc-fegyver-row:has(.aktiv-field-toggle) > .aktiv-field-btn { flex: 1 1 calc(100% - 120px); }
+  .harc-fegyver-row:has(.aktiv-field-toggle) > .aktiv-field-toggle { flex: 0 0 110px; }  /* same specificity as above, wins by order */
+
+  /* Weapon table: horizontal separators only, quiet header, tinted active row */
+  .harc-table th, .harc-table td { border: none; border-bottom: 1px solid var(--border-light); }
+  .harc-table th { background: none; font-size: 14px; color: var(--text-dim); border-bottom-color: var(--border); }
+  .harc-table td { vertical-align: top; }
+  .harc-table .harc-fegyver-active-row { border: none; }
+  .harc-table .harc-fegyver-active-row td { background: rgba(144, 202, 249, 0.08); }
+  .harc-table .harc-fegyver-active-row td:first-child { box-shadow: inset 3px 0 0 var(--color-taktika); }
+  .harc-table .harc-fegyver-nev-clickable { text-decoration: none; }
+  .harc-nev-masod { display: block; font-size: 13px; color: var(--text-dim); }
+  .harc-jelleg-teljes { display: none; }
+  .harc-jelleg-rovid { display: block; font-size: 12px; color: var(--text-dim); }
+}

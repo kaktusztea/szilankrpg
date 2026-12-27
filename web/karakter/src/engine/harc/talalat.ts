@@ -68,11 +68,19 @@ export function sebTípus(jelleg: string | undefined): SebTípus {
  */
 export function beszorítvaFegyverviszony(hossz: Fegyverviszony, támadó: boolean, védő: boolean): Fegyverviszony {
   if (támadó && védő) return 'fegyverazonosság';
-  return támadó ? 'fegyverhátrány' : védő ? 'fegyverelőny' : hossz;
+  if (támadó) return 'fegyverhátrány';
+  return védő ? 'fegyverelőny' : hossz;
 }
 
 /** Fegyverviszony a két fegyverhosszból (a támadó szemszögéből), harcszimulacio.spec §5.2. */
 export function fegyverviszony(támadóHossz: number, védőHossz: number, küszöb: number): Fegyverviszony {
   const d = támadóHossz - védőHossz;
-  return d >= küszöb ? 'fegyverelőny' : d <= -küszöb ? 'fegyverhátrány' : 'fegyverazonosság';
+  if (d >= küszöb) return 'fegyverelőny';
+  return d <= -küszöb ? 'fegyverhátrány' : 'fegyverazonosság';
+}
+
+/** The same relation from the other side. */
+export function ellenFegyverviszony(viszony: Fegyverviszony): Fegyverviszony {
+  if (viszony === 'fegyverazonosság') return viszony;
+  return viszony === 'fegyverelőny' ? 'fegyverhátrány' : 'fegyverelőny';
 }

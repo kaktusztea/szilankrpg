@@ -32,8 +32,8 @@ import pathlib  # noqa: E402
 with open(pathlib.Path(bal.DATA_DIR).parent / "konstansok.yaml", encoding="utf-8") as _fh:
     import yaml as _yaml  # noqa: E402
     _FO_K = _yaml.safe_load(_fh)
-sys.path.append(str(pathlib.Path(bal.DATA_DIR).parents[1] / "gen"))
-from common import hu_sort_key  # noqa: E402  (data/gen/common.py)
+sys.path.append(str(pathlib.Path(bal.DATA_DIR).parents[1]))
+from gen.common import hu_sort_key  # noqa: E402  (data/gen/common.py)
 
 _AR_OSZTALY = _FO_K["fegyver_ár_szorzó_osztály"]
 _AR_HOSSZ = _FO_K["fegyver_ár_szorzó_hossz"]

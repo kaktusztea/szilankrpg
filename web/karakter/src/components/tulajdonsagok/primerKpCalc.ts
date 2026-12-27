@@ -21,11 +21,7 @@ interface PrimerKpData {
   misztfortDetails: KpDetail[];
 }
 
-export function calcPrimerKp(
-  data: GameData,
-  karakter: Karakter,
-  képzettségek: Kepzettseg[]
-): PrimerKpData {
+export function calcPrimerKp(data: GameData, karakter: Karakter): PrimerKpData {
   const konstansok = data.konstansok;
   const kpTábla = data.kepzettsegKp;
   // The KP table is cumulative (KP igény of the level itself), same as the rules.json sum_lookup.
@@ -41,7 +37,7 @@ export function calcPrimerKp(
   const misztikusDetails: KpDetail[] = [];
   const világiDetails: KpDetail[] = [];
 
-  for (const kp of képzettségek) {
+  for (const kp of karakter.képzettségek) {
     if (kp.szint <= 0) continue;
     const cost = kpCost(kp.szint);
     if (isHarcmodorId(kp.id) || defOf(kp.id)?.csoport === 'harci') {

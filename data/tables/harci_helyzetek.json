@@ -27,6 +27,7 @@
     ],
     "hatások": [],
     "id": "belharci_helyzet",
+    "pajzs_max_méret": "kis",
     "csoport": "semleges",
     "rejtett": false,
     "tiltja_taktikákat": false,
@@ -877,6 +878,12 @@
       }
     ],
     "id": "meglepetés",
+    "manőver_könnyítés": {
+      "kihagyott_fázisok": [
+        "M"
+      ],
+      "infó": "nincs Megakasztás (a Végrehajtás dobásra Előny+1)"
+    },
     "csoport": "pozitív",
     "rejtett": false,
     "tiltja_taktikákat": false,
@@ -949,6 +956,13 @@
       "harci_szekér"
     ],
     "id": "orvtámadás",
+    "manőver_könnyítés": {
+      "kihagyott_fázisok": [
+        "M",
+        "V"
+      ],
+      "infó": "nincs Megakasztás és támadó dobás (a találat automatikus, sebzés a fegyvertáblán)"
+    },
     "csoport": "pozitív",
     "rejtett": false,
     "feltétel_kulcs": "harci_helyzet:orvtámadás"

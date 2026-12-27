@@ -1,38 +1,26 @@
 import { balFegyver, jobbFegyver } from './fegyver-id';
-import type { Karakter, Session } from './types';
-import type { KonstansokRaw, GameData, FegyverAlap } from './data-types';
+import type { FegyverPeldany, Karakter, Session } from './types';
+import type { KonstansokRaw, GameData, FegyverAlap, FegyverMod } from './data-types';
 import { ideaDelta } from './utils';
 import { HARCMODOR_ID, harcmodorNév, képzettségSzint, fortélyFok } from './azonosito';
-import { lookupFegyver, fortélyDef } from './lookup';
-import { findMfFokByName } from './mf-utils';
-import { egykézzelForgatva } from './harc/fegyver-helpers';
-import type { FegyverResultMód } from './harc/types';
+import { lookupFegyver, fortélyDef, fegyverHarcmodorElem } from './lookup';
+import { findMfFokByName, getMfBónusz } from './mf-utils';
+import { egykézzelForgatva, elsődlegesMód } from './harc/fegyver-helpers';
+import { erőbónusz, fegyverHarcmodor } from './harc/fegyver-calc';
+import type { FegyverResultMód, KétkezesFegyverResult, KétkezesRész } from './harc/types';
+
+type FegyverPéldány = Pick<FegyverPeldany, 'alap' | 'idea' | 'név'>;
 
 interface KétkezesInput {
-  jobbFp: { alap: string; idea: number; név?: string };
-  balFp: { alap: string; idea: number; név?: string };
-  fegyverek: FegyverAlap[];
+  jobbFp: FegyverPéldány;
+  balFp: FegyverPéldány;
   karakter: Karakter;
-  konstansok: Pick<KonstansokRaw,
-    'kétkezes_harc_max_össz_fegyverhossz' | 'kétkezes_harc_max_fegyverhossz' | 'kétkezes_harc_harckeret_levonás_osztó' | 'kétkezes_harc_bónuszok'
-    | 'mesterfegyver_bónuszok' | 'fegyver_kategória_harcmodor' | 'harcérték_alap'>;
-  harcmodorBonusz: { szint: number; TÉ: number; VÉ: number }[];
-  fortelyMods: Record<string, number>;
-  /** Idea szint→hatás tábla a példány-Idea delta számításához (Modell 2). */
-  fegyverIdeaTabla: GameData['fegyverIdeaTabla'];
-  páncélMGT?: number;
-  merevvértBüntetés?: number;
+  data: Pick<GameData, 'fegyverek' | 'konstansok' | 'harcmodorBonusz' | 'fegyverIdeaTabla'>;
+  fortélyMods: Record<string, number>;
+  páncélMGT: number;
+  merevvértBüntetés: number;
   /** Fegyverenkénti alapérték-csere (cél → érték, pl. Belharc: TÉ/VÉ 0 a túl hosszú fegyverre) - §42.3/§42.4. */
   alapOverride?: (fDef: FegyverAlap) => Map<string, number>;
-}
-
-interface KétkezesResult extends FegyverResultMód {
-  fegyver_név: string;
-  /** Display name from the instance nicknames ("Hajnalpenge + Tőr"); the key `fegyver_név` stays def-based. */
-  becenév?: string;
-  fegyverhossz: number;
-  sumFegyverhossz: number;
-  módok: FegyverResultMód[];
 }
 
 /** Kétkezes fegyverhossz-korlát (§26.4): egyik fegyver sem nagyobb a per-fegyver maxnál, és az összeg sem a max-nál. */
@@ -44,104 +32,112 @@ export function kétkezesHosszMegfelel(
     && jobbFh + balFh <= k.kétkezes_harc_max_össz_fegyverhossz;
 }
 
-export function calcKétkezesHarc(input: KétkezesInput): KétkezesResult | null {
-  const { jobbFp, balFp, fegyverek, karakter: k, konstansok, harcmodorBonusz, fortelyMods } = input;
-  const jobbAlap = lookupFegyver(fegyverek, jobbFp.alap);
-  const balAlap = lookupFegyver(fegyverek, balFp.alap);
-  if (!jobbAlap || !balAlap) return null;
-  const jobbDef = egykézzelForgatva(jobbAlap), balDef = egykézzelForgatva(balAlap);
+/** [nagyobb, kisebb] by weapon length; equal lengths: the stronger (jobb) hand's comes first. */
+function nagyobbElöl<T>(jobb: T, bal: T, hossz: (t: T) => number): [T, T] {
+  return hossz(jobb) >= hossz(bal) ? [jobb, bal] : [bal, jobb];
+}
 
-  const jobbFh = jobbDef.fegyverhossz;
-  const balFh = balDef.fegyverhossz;
-  const sumFh = jobbFh + balFh;
-  // Over the length limit the pair is still allowed, but the weapons' own TÉ/VÉ count as 0 (md/065_05)
-  const túlHosszú = !kétkezesHosszMegfelel(jobbFh, balFh, konstansok);
+/** One hand of the pair: the weapon as held in one hand and the mode that counts. */
+interface Kéz { példány: FegyverPéldány; def: FegyverAlap; mód: FegyverMod }
 
-  const khFok = fortélyFok(k.fortélyok, 'kétkezes_harc');
-  const nagyobb = jobbFh >= balFh ? jobbDef : balDef;
-  const kisebb = jobbFh >= balFh ? balDef : jobbDef;
-  const nagyobbFp = jobbFh >= balFh ? jobbFp : balFp;
-  const kisebbFp = jobbFh >= balFh ? balFp : jobbFp;
+function kézbenTartott(példány: FegyverPéldány, fegyverek: FegyverAlap[]): Kéz | null {
+  const alapDef = lookupFegyver(fegyverek, példány.alap);
+  if (!alapDef) return null;
+  const def = egykézzelForgatva(alapDef);
+  return { példány, def, mód: elsődlegesMód(def) };
+}
 
-  const nagyobbElsődleges = nagyobb.módok.find(m => m.sebzéstípus === 'elsődleges') ?? nagyobb.módok[0];
-  const kisebbElsődleges = kisebb.módok.find(m => m.sebzéstípus === 'elsődleges') ?? kisebb.módok[0];
-  const jobbElsődleges = jobbFh >= balFh ? nagyobbElsődleges : kisebbElsődleges;
-
-  // Harcmodor: nagyobb fegyveré
-  const harcmodorNév = konstansok.fegyver_kategória_harcmodor[nagyobb.kategória] ?? 'közelharc';
-  const harcmodorSzint = képzettségSzint(k.képzettségek, `harcmodor/${harcmodorNév}`);
-  const hb = harcmodorBonusz.find(b => b.szint === harcmodorSzint);
-
-  // MF
-  const mfNagyobb = findMfFokByName(k, nagyobb.név, nagyobbFp.alap);
-  const mfKisebb = findMfFokByName(k, kisebb.név, kisebbFp.alap);
-
-  const khBónusz = konstansok.kétkezes_harc_bónuszok;
-  const khFokEntry = khBónusz?.find(b => b.fok === khFok);
-  // Harckeret: only the untrained (0. fok) bonus comes from here, the fok ones are fortély módosítók
-  const khFokBónusz = {
-    harckeret: khFok === 0 ? (khFokEntry?.harckeret ?? 0) : 0,
-    mindkét_fegyver_értékei: khFokEntry?.mindkét_fegyver_értékei ?? false, mf: khFokEntry?.mf ?? 'nincs',
+/** A weapon's share of the pair's TÉ / VÉ: 0 where the length limit or the Kétkezes harc fok leaves it out. */
+function kétkezesRész(kéz: Kéz, input: KétkezesInput, számít: { fegyver: boolean; mf: boolean }): KétkezesRész {
+  const { data, karakter } = input;
+  const override = input.alapOverride?.(kéz.def);
+  const idea = ideaDelta(kéz.példány.idea, kéz.def.idea_default, data.fegyverIdeaTabla);
+  const mf = getMfBónusz(data.konstansok, findMfFokByName(karakter, kéz.def.név, kéz.példány.alap));
+  return {
+    név: kéz.def.név,
+    TÉ: számít.fegyver ? override?.get('TÉ') ?? kéz.mód.TÉ : 0,
+    VÉ: számít.fegyver ? override?.get('VÉ') ?? kéz.mód.VÉ : 0,
+    idea_TÉ: számít.fegyver ? idea.TÉ : 0,
+    idea_VÉ: számít.fegyver ? idea.VÉ : 0,
+    mf_TÉ: számít.mf ? mf.TÉ : 0,
+    mf_VÉ: számít.mf ? mf.VÉ : 0,
+    mf_SP: számít.mf ? mf.SP : 0,
   };
+}
 
-  // MF bónuszok
-  let mfTÉ = 0, mfVÉ = 0, mfSP = 0;
-  if (khFokBónusz.mf === 'mindkettő') {
-    const mfN = konstansok.mesterfegyver_bónuszok.find(b => b.fok === mfNagyobb) ?? { TÉ: 0, VÉ: 0, SP: 0 };
-    const mfK = konstansok.mesterfegyver_bónuszok.find(b => b.fok === mfKisebb) ?? { TÉ: 0, VÉ: 0, SP: 0 };
-    mfTÉ = mfN.TÉ + mfK.TÉ; mfVÉ = mfN.VÉ + mfK.VÉ; mfSP = mfN.SP + mfK.SP;
-  } else if (khFokBónusz.mf === 'nagyobb') {
-    const mfN = konstansok.mesterfegyver_bónuszok.find(b => b.fok === mfNagyobb) ?? { TÉ: 0, VÉ: 0, SP: 0 };
-    mfTÉ = mfN.TÉ; mfVÉ = mfN.VÉ; mfSP = mfN.SP;
-  }
+/** "Hajnalpenge + Tőr" when either weapon has a nickname; undefined = the def names do. */
+function közösBecenév(nagyobb: Kéz, kisebb: Kéz): string | undefined {
+  if (!nagyobb.példány.név && !kisebb.példány.név) return undefined;
+  return `${nagyobb.példány.név || nagyobb.def.név} + ${kisebb.példány.név || kisebb.def.név}`;
+}
 
-  // Harcértékek
-  const ovrN = input.alapOverride?.(nagyobb), ovrK = input.alapOverride?.(kisebb);
-  const alapTÉ = túlHosszú ? 0 : (ovrN?.get('TÉ') ?? nagyobbElsődleges.TÉ) + (khFokBónusz.mindkét_fegyver_értékei ? (ovrK?.get('TÉ') ?? kisebbElsődleges.TÉ) : 0);
-  const alapVÉ = túlHosszú ? 0 : (ovrN?.get('VÉ') ?? nagyobbElsődleges.VÉ) + (khFokBónusz.mindkét_fegyver_értékei ? (ovrK?.get('VÉ') ?? kisebbElsődleges.VÉ) : 0);
+/**
+ * Kétkezes harc (md/065_05): the longer weapon gives the harcmodor, the Sebesség and the TÉ / VÉ; the shorter one adds
+ * its own by the Kétkezes harc fok. Only the stronger (jobb) hand's weapon deals the damage.
+ */
+export function calcKétkezesHarc(input: KétkezesInput): KétkezesFegyverResult | null {
+  const { karakter: k, data, fortélyMods } = input;
+  const { konstansok } = data;
+  const jobb = kézbenTartott(input.jobbFp, data.fegyverek);
+  const bal = kézbenTartott(input.balFp, data.fegyverek);
+  if (!jobb || !bal) return null;
+  const [nagyobbKéz, kisebbKéz] = nagyobbElöl(jobb, bal, kéz => kéz.def.fegyverhossz);
 
-  // Példány-Idea delta (Modell 2): CSAK a beszámító fegyver Ideája hat. A nagyobb TÉ/VÉ mindig
-  // számít; a kisebbé csak `mindkét_fegyver_értékei` mellett; az SP-t kizárólag a jobb kéz sebzi.
-  const tábla = input.fegyverIdeaTabla;
-  const nagyobbIdea = ideaDelta(nagyobbFp.idea, nagyobb.idea_default, tábla);
-  const kisebbIdea = ideaDelta(kisebbFp.idea, kisebb.idea_default, tábla);
-  const jobbIdea = ideaDelta(jobbFp.idea, jobbDef.idea_default, tábla);
-  const ideaTÉ = túlHosszú ? 0 : nagyobbIdea.TÉ + (khFokBónusz.mindkét_fegyver_értékei ? kisebbIdea.TÉ : 0);
-  const ideaVÉ = túlHosszú ? 0 : nagyobbIdea.VÉ + (khFokBónusz.mindkét_fegyver_értékei ? kisebbIdea.VÉ : 0);
-  const ideaSP = jobbIdea.SP;
+  const fok = fortélyFok(k.fortélyok, 'kétkezes_harc');
+  const fokBónusz = konstansok.kétkezes_harc_bónuszok.find(b => b.fok === fok);
+  // Over the length limit the pair is still allowed, but the weapons' own TÉ/VÉ count as 0 (md/065_05)
+  const hosszMegfelel = kétkezesHosszMegfelel(jobb.def.fegyverhossz, bal.def.fegyverhossz, konstansok);
+  const nagyobb = kétkezesRész(nagyobbKéz, input, {
+    fegyver: hosszMegfelel,
+    mf: fokBónusz?.mf === 'nagyobb' || fokBónusz?.mf === 'mindkettő',
+  });
+  const kisebb = kétkezesRész(kisebbKéz, input, {
+    fegyver: hosszMegfelel && !!fokBónusz?.mindkét_fegyver_értékei,
+    mf: fokBónusz?.mf === 'mindkettő',
+  });
+  const összeg = (mező: Exclude<keyof KétkezesRész, 'név'>): number => nagyobb[mező] + kisebb[mező];
 
-  const TÉ = konstansok.harcérték_alap.TÉ + k.tulajdonságok.erő + k.tulajdonságok.ügyesség + k.tulajdonságok.gyorsaság
-    + k.HM_TÉ + (hb?.TÉ ?? 0) + alapTÉ + mfTÉ + fortelyMods['TÉ'] + ideaTÉ - (input.merevvértBüntetés ?? 0);
-  const VÉ = konstansok.harcérték_alap.VÉ + k.tulajdonságok.gyorsaság + k.tulajdonságok.ügyesség
-    + k.HM_VÉ + (hb?.VÉ ?? 0) + alapVÉ + mfVÉ + fortelyMods['VÉ'] + ideaVÉ;
+  const harcmodor = fegyverHarcmodor(nagyobbKéz.def.kategória, k, data);
+  const { erő, ügyesség, gyorsaság } = k.tulajdonságok;
+  const TÉ = konstansok.harcérték_alap.TÉ + erő + ügyesség + gyorsaság + k.HM_TÉ + harcmodor.TÉ
+    + összeg('TÉ') + összeg('mf_TÉ') + összeg('idea_TÉ') + fortélyMods['TÉ'] - input.merevvértBüntetés;
+  const VÉ = konstansok.harcérték_alap.VÉ + gyorsaság + ügyesség + k.HM_VÉ + harcmodor.VÉ
+    + összeg('VÉ') + összeg('mf_VÉ') + összeg('idea_VÉ') + fortélyMods['VÉ'];
 
-  // SP: jobb kéz sebez (elsődleges módja)
-  // Erőbónusz × (1 + fortély erőbónusz-arány), pl. Taktikafókusz: Roham "erőbónusz duplázódik" (§8, §16)
-  const erőbónusz = Math.floor(Math.min(k.tulajdonságok.erő, jobbElsődleges.Erőlimit) * (1 + (fortelyMods['SP_erőbónusz_arány'] ?? 0)));
-  const SP = jobbElsődleges.SP + erőbónusz + mfSP + fortelyMods['SP'] + ideaSP;
+  const sebzőMód = jobb.mód;
+  const sp_erőbónusz = erőbónusz(k, sebzőMód.Erőlimit, fortélyMods);
+  const idea_SP = ideaDelta(jobb.példány.idea, jobb.def.idea_default, data.fegyverIdeaTabla).SP;
+  const SP = sebzőMód.SP + sp_erőbónusz + összeg('mf_SP') + fortélyMods['SP'] + idea_SP;
 
-  // Harckeret
-  const fhLevonás = Math.floor(sumFh / konstansok.kétkezes_harc_harckeret_levonás_osztó);
-  const mgt = input.páncélMGT ?? 0;
-  const hk = Math.max(0, harcmodorSzint + k.tulajdonságok.gyorsaság + fortelyMods['harckeret'] + khFokBónusz.harckeret - mgt - fhLevonás);
-  const sebesség = nagyobbElsődleges.Sebesség ?? 6;
-  const támadások = 1 + Math.floor(hk / sebesség);
+  const sumFegyverhossz = jobb.def.fegyverhossz + bal.def.fegyverhossz;
+  const hk_fegyverhossz = -Math.floor(sumFegyverhossz / konstansok.kétkezes_harc_harckeret_levonás_osztó);
+  // Only the untrained (0. fok) harckeret comes from the table, the fok ones are fortély módosítók
+  const hk_képzetlen = fok === 0 ? fokBónusz?.harckeret ?? 0 : 0;
+  const harckeret = Math.max(0, harcmodor.szint + gyorsaság + fortélyMods['harckeret'] + hk_képzetlen - input.páncélMGT + hk_fegyverhossz);
+  const sebesség = nagyobbKéz.mód.Sebesség ?? konstansok.alap_sebesség;
 
-  const módEredmény: FegyverResultMód = {
-    aktor: jobbElsődleges.aktor, jelleg: jobbElsődleges.jelleg, sebzéstípus: 'elsődleges', Forgatás: jobbElsődleges.Forgatás,
-    TÉ, VÉ, SP, Átütés: jobbElsődleges.Átütés, támadások, harckeret: hk, sebesség,
-    alap_TÉ: alapTÉ, alap_VÉ: alapVÉ, mf_TÉ: mfTÉ, mf_VÉ: mfVÉ, sp_erőbónusz: erőbónusz, sp_mf: mfSP,
-    hk_harcmodor: harcmodorSzint, hk_gyorsaság: k.tulajdonságok.gyorsaság,
-    hk_mgt: mgt, hk_fortély: fortelyMods['harckeret'] ?? 0,
+  const mód: FegyverResultMód = {
+    aktor: sebzőMód.aktor, jelleg: sebzőMód.jelleg, sebzéstípus: 'elsődleges', Forgatás: sebzőMód.Forgatás,
+    TÉ, VÉ, SP, Átütés: sebzőMód.Átütés,
+    támadások: 1 + Math.floor(harckeret / sebesség), harckeret, sebesség,
+    alap_TÉ: összeg('TÉ'), alap_VÉ: összeg('VÉ'), alap_SP: sebzőMód.SP,
+    harcmodor: harcmodor.elem, harcmodor_TÉ: harcmodor.TÉ, harcmodor_VÉ: harcmodor.VÉ,
+    mf_TÉ: összeg('mf_TÉ'), mf_VÉ: összeg('mf_VÉ'),
+    idea_TÉ: összeg('idea_TÉ'), idea_VÉ: összeg('idea_VÉ'), idea_SP,
+    // No járulék effect here: a kétkezes pair never holds a weapon long enough for Beszorítva (ketkezes.test invariant).
+    járulék_TÉ: 0, járulék_VÉ: 0,
+    erőlimit: sebzőMód.Erőlimit, sp_erőbónusz, sp_mf: összeg('mf_SP'),
+    hk_harcmodor: harcmodor.szint, hk_gyorsaság: gyorsaság, hk_mgt: input.páncélMGT, hk_fortély: fortélyMods['harckeret'] ?? 0,
   };
 
   return {
+    ...mód,
     fegyver_név: `${nagyobb.név} + ${kisebb.név}`,
-    ...(nagyobbFp.név || kisebbFp.név ? { becenév: `${nagyobbFp.név || nagyobb.név} + ${kisebbFp.név || kisebb.név}` } : {}),
-    ...módEredmény,
-    fegyverhossz: Math.max(jobbFh, balFh),
-    sumFegyverhossz: sumFh,
-    módok: [módEredmény],
+    becenév: közösBecenév(nagyobbKéz, kisebbKéz),
+    fegyverhossz: nagyobbKéz.def.fegyverhossz,
+    sumFegyverhossz,
+    módok: [mód],
+    nagyobb, kisebb, hk_képzetlen, hk_fegyverhossz,
   };
 }
 
@@ -162,12 +158,13 @@ export function kétkezesKövetelményHiány(
   const jobb = lookupFegyver(data.fegyverek, jobbFegyver(k, session)?.alap ?? '');
   const bal = lookupFegyver(data.fegyverek, balFegyver(k, session)?.alap ?? '');
   if (!kövek.length || !jobb || !bal) return [];
-  const [nagyobb, kisebb] = jobb.fegyverhossz >= bal.fegyverhossz ? [jobb, bal] : [bal, jobb];
+  const [nagyobb, kisebb] = nagyobbElöl(jobb, bal, f => f.fegyverhossz);
+  const párKomponens: Record<string, FegyverAlap> = { 'felszerelés:nagyobb_fegyver': nagyobb, 'felszerelés:kisebb_fegyver': kisebb };
   const hiány: string[] = [];
   for (const kv of kövek) {
-    const f = kv.alcél === 'felszerelés:nagyobb_fegyver' ? nagyobb : kv.alcél === 'felszerelés:kisebb_fegyver' ? kisebb : null;
+    const f = párKomponens[kv.alcél!];
     if (!f) continue;
-    const elem = data.konstansok.fegyver_kategória_harcmodor[f.kategória] ?? 'közelharc';
+    const elem = fegyverHarcmodorElem(data, f.kategória);
     const szint = képzettségSzint(k.képzettségek, `${HARCMODOR_ID}/${elem}`);
     if (szint < Number(kv.érték)) hiány.push(`${f.név}: ${harcmodorNév(elem, data)} ${szint} < ${kv.érték}`);
   }

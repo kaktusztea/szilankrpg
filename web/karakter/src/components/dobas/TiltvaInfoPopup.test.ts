@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { mondatokraTörve } from './TiltvaInfoPopup';
+import { harcképtelenSzöveg, mondatokraTörve } from './TiltvaInfoPopup';
+import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 describe('mondatokraTörve', () => {
   it('a "Nem támad, hátrál. VÉ csökk ellenfélnek: 1+k20P." szöveg 2 mondatra törik', () => {
@@ -19,5 +20,23 @@ describe('mondatokraTörve', () => {
 
   it('záró pont nélküli utolsó mondat is pontot kap', () => {
     expect(mondatokraTörve('Első. Második')).toEqual(['Első.', 'Második.']);
+  });
+});
+
+describe('harcképtelenSzöveg', () => {
+  const data = loadGameDataSync();
+  /** Any státusz fok that forbids this. */
+  const tiltó = (cél: string, nem = '') => {
+    for (const s of data.statuszok) {
+      const fok = s.fokok.find(f => f.hatások.some(h => h.mód === 'letilt' && h.cél === cél) && !f.hatások.some(h => h.mód === 'letilt' && h.cél === nem));
+      if (fok) return `${s.id} (${fok.fok})`;
+    }
+    throw new Error(cél);
+  };
+  it('nem mond ellent a mozgást és a KÉ dobást tiltó státusznak', () => {
+    const szöveg = (...aktív_státuszok: string[]) => harcképtelenSzöveg({ aktív_státuszok }, data);
+    expect(szöveg()).toBe('Tudsz mozogni, menni, de harcolni nem. Ellened minden támadás automatikus Sebzés. KÉ dobás engedélyezett.');
+    expect(szöveg(tiltó('mozgás', 'ké_dobás'))).toMatch(/^Helyet változtatni és harcolni sem tudsz\. .*KÉ dobás engedélyezett\.$/);
+    expect(szöveg(tiltó('ké_dobás'))).toMatch(/KÉ dobás: automatikus kudarc\.$/);
   });
 });

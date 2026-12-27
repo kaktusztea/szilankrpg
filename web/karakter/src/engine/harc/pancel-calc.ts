@@ -1,18 +1,17 @@
 import { balFegyver, jobbFegyver } from '../fegyver-id';
-import type { Kepzettseg } from '../types';
-import type { Karakter, Session } from '../types';
+import type { Karakter, Kepzettseg, Session } from '../types';
 import type { GameData } from '../data-loader';
-import type { KonstansokRaw } from '../data-types';
+import type { ExtraHatás, FegyverAlap, KonstansokRaw } from '../data-types';
+import type { FogásResult } from './types';
 import { fortélyFok } from '../azonosito';
-import { isHárító } from './fegyver-helpers';
-import { elsődlegesMód } from './fegyver-calc';
-import { helyzetDefId, lookupFegyver, fortélyDef } from '../lookup';
+import { elsődlegesMód, isHárító } from './fegyver-helpers';
+import { helyzetDef, helyzetDefId, lookupFegyver, fortélyDef } from '../lookup';
 import { buildPajzsFegyverNév } from '../utils';
 import { alkalmazEffektek } from '../extrak-effekt';
-import { használatHiány } from './manover-dobas-calc';
+import { használatHiány } from './manover';
 import { evaluate, buildContext } from '../reactive';
 import { páncélStringKontextus, páncélSzámInputok } from './shared';
-import { findMfFokByName } from '../mf-utils';
+import { findMfFokByName, getMfBónusz } from '../mf-utils';
 
 /** The armour's own values (Harcértékek fül; no session: worn or not does not matter here). */
 export function calcPancelValues(k: Karakter, data: GameData): { sfé_fizikai: number; sfé_energia: number; mgt: number; ár: number } {
@@ -64,11 +63,13 @@ export function pajzsBénítás(data: GameData, extraId: string | undefined): { 
   return vé?.érték != null && helyzet ? { levonás: Math.abs(vé.érték), helyzet } : null;
 }
 
-/** Belharcban a pajzs legfeljebb "kis" pajzsként számít (testközelben a nagy pajzs használhatatlan). */
-export function számítóPajzsméret(méret: string, belharcban: boolean, data: GameData): string {
-  const méretek = ['kis', 'közepes', 'nagy'];
-  const max = data.konstansok.belharc_pajzs_max_méret;
-  return belharcban && méretek.indexOf(méret) > méretek.indexOf(max) ? max : méret;
+const PAJZS_MÉRETEK = ['kis', 'közepes', 'nagy'];
+
+/** The size the shield counts as: an active helyzet may cap it (`pajzs_max_méret`, Belharc: kis). */
+export function számítóPajzsméret(méret: string, session: Pick<Session, 'aktív_helyzetek'>, data: GameData): string {
+  const felsőHatárok = session.aktív_helyzetek.flatMap(név => helyzetDef(data, név)?.pajzs_max_méret ?? []);
+  const indexek = [méret, ...felsőHatárok].map(m => PAJZS_MÉRETEK.indexOf(m));
+  return PAJZS_MÉRETEK[Math.min(...indexek)] ?? méret;
 }
 
 /**
@@ -76,64 +77,56 @@ export function számítóPajzsméret(méret: string, belharcban: boolean, data:
  * - rongálás - beakadt fegyver, majd a hiányzó használati követelmények (fokonként TÉ -3, fok nélkül VÉ fele ↓).
  */
 export function pajzsVédelem(k: Karakter, session: Session, data: GameData): { VÉ: number; TÉ: number } {
-  const méret = számítóPajzsméret(k.pajzs.méret, session.aktív_helyzetek.includes('Belharci helyzet'), data);
+  const méret = számítóPajzsméret(k.pajzs.méret, session, data);
   const def = lookupFegyver(data.fegyverek, buildPajzsFegyverNév({ ...k, pajzs: { ...k.pajzs, méret } }) ?? '');
   if (!def) return { VÉ: 0, TÉ: 0 };
   const fok = fortélyFok(k.fortélyok, 'pajzshasználat');
   const bónusz = (fortélyDef(data, 'pajzshasználat')?.fokok.find(f => f.fok === fok)?.módosítók ?? [])
     .filter(m => m.cél === 'VÉ' && m.alcél === 'felszerelés:pajzs').reduce((s, m) => s + m.érték, 0);
   const levonás = (k.pajzs.vé_levonás ?? 0) + (pajzsBénítás(data, session.pajzs_bénítás)?.levonás ?? 0);
-  const hatások = használatHiány(def, k, data, session).flatMap(h => (h.hiány === 'tiltás' ? [] : h.hiány));
   return {
-    VÉ: Math.max(0, alkalmazEffektek(elsődlegesMód(def).VÉ + bónusz - levonás, hatások.filter(h => h.cél === 'VÉ'))),
-    TÉ: alkalmazEffektek(0, hatások.filter(h => h.cél === 'TÉ')),
+    VÉ: Math.max(0, alkalmazEffektek(elsődlegesMód(def).VÉ + bónusz - levonás, használatiLevonások(def, k, session, data, 'VÉ'))),
+    TÉ: alkalmazEffektek(0, használatiLevonások(def, k, session, data, 'TÉ')),
   };
 }
 
-/** Pajzs és Hárítófegyver VÉ + Fogás összesítő */
-export function calcFogas(k: Karakter, session: Session, data: GameData, _fortelyMods: Record<string, number>): {
-  pajzsVÉ: number;
-  fogásResult: { név: string; VÉ_bónusz: number; TÉ_büntetés: number } | null;
-} {
-  const { konstansok } = data;
+/** A hiányzó használati követelmények számszerű hatásai egy harcértékre (a tiltásokat a fegyvertábla jelzi). */
+function használatiLevonások(def: FegyverAlap, k: Karakter, session: Session, data: GameData, cél: 'TÉ' | 'VÉ'): ExtraHatás[] {
+  return használatHiány(def, k, data, session)
+    .flatMap(h => (h.hiány === 'tiltás' ? [] : h.hiány))
+    .filter(h => h.cél === cél);
+}
 
-  const hasPajzs = session.fegyverfogás === 'fegyver_pajzs';
-  const { VÉ: pajzsVÉ, TÉ: pajzsTÉBüntetés } = hasPajzs ? pajzsVédelem(k, session, data) : { VÉ: 0, TÉ: 0 };
+/** A hárítófegyver VÉ-je (Mesterfegyverrel, a hiányzó használati követelményekkel) a gyengébb kézben; 0 = nincs ilyen. */
+function hárítóVédelem(k: Karakter, session: Session, data: GameData): { név: string; VÉ: number } {
+  const fp = balFegyver(k, session);
+  const def = lookupFegyver(data.fegyverek, fp?.alap ?? '');
+  if (!fp || !def || !isHárító(def)) return { név: '', VÉ: 0 };
+  const mf = getMfBónusz(data.konstansok, findMfFokByName(k, def.név, fp.alap));
+  return {
+    név: fp.név || fp.alap,  // instance nickname for display
+    VÉ: alkalmazEffektek(elsődlegesMód(def).VÉ + mf.VÉ, használatiLevonások(def, k, session, data, 'VÉ')),
+  };
+}
 
-  let hárítóVÉ = 0;
-  let hárítóNév = '';
+/** Pajzs / hárítófegyver a másik kézben: a pajzs VÉ-je és a fogás összesítője (null = nincs hatása). */
+export function calcFogás(k: Karakter, session: Session, data: GameData): { pajzsVÉ: number; fogásResult: FogásResult | null } {
+  const jobbFp = jobbFegyver(k, session);
+  const jobbNév = jobbFp?.név || jobbFp?.alap || 'Fegyver';
+  if (session.fegyverfogás === 'fegyver_pajzs') {
+    const pajzs = pajzsVédelem(k, session, data);
+    const hat = pajzs.VÉ > 0 || pajzs.TÉ < 0;  // the TÉ penalty stays even if the shield VÉ is 0
+    return { pajzsVÉ: pajzs.VÉ, fogásResult: hat ? { név: `${jobbNév} + Pajzs`, VÉ_bónusz: pajzs.VÉ, TÉ_büntetés: pajzs.TÉ } : null };
+  }
   if (session.fegyverfogás === 'fegyver_hárító') {
-    const hFp = balFegyver(k, session);
-    if (hFp) {
-      const hDef = lookupFegyver(data.fegyverek, hFp.alap);
-      if (isHárító(hDef)) {
-        hárítóVÉ = elsődlegesMód(hDef!).VÉ;
-        hárítóNév = hFp.név || hFp.alap;  // instance nickname for display
-        const hMfFok = findMfFokByName(k, hDef!.név, hFp.alap);
-        if (hMfFok) {
-          const hMf = konstansok.mesterfegyver_bónuszok.find(b => b.fok === hMfFok);
-          if (hMf) hárítóVÉ += hMf.VÉ;
-        }
-        const hatások = használatHiány(hDef!, k, data, session).flatMap(h => (h.hiány === 'tiltás' ? [] : h.hiány));
-        hárítóVÉ = alkalmazEffektek(hárítóVÉ, hatások.filter(h => h.cél === 'VÉ'));
-      }
-    }
+    const hárító = hárítóVédelem(k, session, data);
+    return { pajzsVÉ: 0, fogásResult: hárító.VÉ > 0 ? { név: `${jobbNév} + ${hárító.név}`, VÉ_bónusz: hárító.VÉ, TÉ_büntetés: 0 } : null };
   }
-
-  let fogásResult: { név: string; VÉ_bónusz: number; TÉ_büntetés: number } | null = null;
-  if (pajzsVÉ > 0 || pajzsTÉBüntetés < 0) {  // the TÉ penalty stays even if the shield VÉ is 0
-    const jobbFp = jobbFegyver(k, session);
-    fogásResult = { név: (jobbFp?.név || jobbFp?.alap || 'Fegyver') + ' + Pajzs', VÉ_bónusz: pajzsVÉ, TÉ_büntetés: pajzsTÉBüntetés };
-  } else if (session.fegyverfogás === 'fegyver_hárító' && hárítóVÉ > 0) {
-    const jobbFp = jobbFegyver(k, session);
-    fogásResult = { név: (jobbFp?.név || jobbFp?.alap || 'Fegyver') + ' + ' + hárítóNév, VÉ_bónusz: hárítóVÉ, TÉ_büntetés: 0 };
-  }
-
-  return { pajzsVÉ, fogásResult };
+  return { pajzsVÉ: 0, fogásResult: null };
 }
 
 /** Fájdalomtűrés enyhítés lookup */
-export function calcFtEnyhites(képzettségek: Kepzettseg[], ftTable: { szint: number; enyhítés: number }[]): number {
+export function calcFtEnyhítés(képzettségek: Kepzettseg[], ftTable: { szint: number; enyhítés: number }[]): number {
   const ftSzint = képzettségek.find(kp => kp.id === 'fájdalomtűrés')?.szint ?? 0;
   let enyhítés = 0;
   for (const row of ftTable) {

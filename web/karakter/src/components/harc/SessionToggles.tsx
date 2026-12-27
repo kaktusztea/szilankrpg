@@ -1,105 +1,55 @@
-import { balFegyver, jobbFegyver } from '../../engine/fegyver-id';
 import { useEffect } from 'react';
-import { képzettségSzint } from '../../engine/azonosito';
-import type { HarcBaseProps } from './types';
-import { getFegyverhossz } from '../../engine/harc/fegyver-helpers';
-import { fortélyToggleAktív } from '../../engine/utils';
 import { státuszLetiltottFortélyok } from '../../engine/effekt';
+import { kapcsolóAkadályok } from '../../engine/harc/kapcsolo-fortely';
+import { fortélyToggleAktív } from '../../engine/utils';
+import { kapcsolóRövidNév } from './fegyver-osszegzes';
+import type { HarcBaseProps } from './types';
 
 interface Props extends Pick<HarcBaseProps, 'data' | 'karakter' | 'session' | 'setSession'> {
   páncélMGT: number;
   showHint: (msg: string) => void;
 }
 
+/** Igen / Nem toggles of the `session_toggle` fortélyok (session key = fortély id). */
 export function SessionToggles({ data, karakter, session, setSession, páncélMGT, showHint }: Props) {
-  const toggleForts = data.fortelySummaries.filter(d => d.session_toggle);
-
-  // Harci akrobatika: a fortély AKTUÁLIS fokának követelményeiből (fok-függő: fok 3 lazább páncél/MGT).
-  const harciAkroDef = toggleForts.find(d => d.id === 'harci_akrobatika');
-  const harciAkroFok = karakter.fortélyok.find(f => f.id === 'harci_akrobatika' && f.fok > 0);
-  const harciAkroFokDef = harciAkroFok && harciAkroDef?.fokok.find(fd => fd.fok === harciAkroFok.fok);
-  const harciAkroKövek = harciAkroFokDef?.követelmények ?? [];
-
-  const kov = (típus: string) => harciAkroKövek.find(k => k.típus === típus);
-
-  // Akrobatika képzettség
-  const akroKépz = harciAkroKövek.find(k => k.típus === 'képzettség' && (Array.isArray(k.név) ? k.név.includes('akrobatika') : k.név === 'akrobatika'));
-  const akroSzint = képzettségSzint(karakter.képzettségek, 'akrobatika');
-  const akroKépzHiba = !!(akroKépz && akroSzint < Number(akroKépz.érték));
-
-  // Páncél hajlékonyság (nem_fém | nem_merev) — a struktúra fém/merev flagjéből (l. konstansok.páncél_struktúrák).
-  const páncélStruktúra = (data.konstansok.páncél_struktúrák as { struktúra: string; fém: boolean; merev: boolean }[])
-    .find(s => s.struktúra === karakter.páncél.alap);
-  const hajlKöv = kov('páncél_hajlékonyság');
-  const hajlÉrték = hajlKöv ? String(hajlKöv.érték) : undefined;
-  const hajlOk = !hajlÉrték || !páncélStruktúra
-    ? true
-    : hajlÉrték === 'nem_merev' ? !páncélStruktúra.merev
-    : hajlÉrték === 'nem_fém' ? !páncélStruktúra.fém
-    : true;
-  const páncélHajlHiba = !!(session.aktív_páncél && !hajlOk);
-
-  // Max effektív MGT (a páncélMGT már Erő-korrigált, l. rules.json páncél_MGT formula).
-  const mgtKöv = kov('max_effektív_mgt');
-  const mgtHiba = !!(session.aktív_páncél && mgtKöv && páncélMGT > Number(mgtKöv.érték));
-
-  // Max össz fegyverméret (jobb + bal kéz fegyverhosszának összege).
-  const jobbFh = getFegyverhossz(data, jobbFegyver(karakter, session)?.alap ?? '');
-  const balFh = getFegyverhossz(data, balFegyver(karakter, session)?.alap ?? '');
-  const összFh = jobbFh + balFh;
-  const fhKöv = kov('max_össz_fegyverméret');
-  const fhHiba = !!(fhKöv && összFh > Number(fhKöv.érték));
-
-  const harciAkroDisabled = akroKépzHiba || páncélHajlHiba || mgtHiba || fhHiba;
-
   // Státusz által letiltott kapcsolós fortély (md/081 „Fortély hatás letiltása: X", pl. Fizikai (3) → Harci akrobatika)
   const státuszLetiltott = státuszLetiltottFortélyok(session, data);
-  const letiltottKulcs = toggleForts.filter(tf => státuszLetiltott.has(tf.id)).map(tf => tf.id).join(',');
 
-  // Force OFF when disabled
+  const kapcsolók = data.fortelySummaries.filter(d => d.session_toggle).map(fortély => {
+    const letiltó = státuszLetiltott.get(fortély.id);
+    const akadályok = letiltó
+      ? [`${letiltó}: Fortély hatás letiltása`]
+      : kapcsolóAkadályok(fortély, { karakter, session, data, páncélMGT });
+    const megvan = karakter.fortélyok.some(f => f.id === fortély.id && f.fok > 0);
+    return {
+      id: fortély.id,
+      név: fortély.név,
+      aktív: fortélyToggleAktív(session, fortély.id),
+      // A letiltott / nem teljesülő kapcsoló is kattintható: a tiltás okát hint-ben mutatja.
+      okok: megvan ? akadályok : [`${fortély.név} fortély hiányzik`],
+      kikapcsol: akadályok.length > 0,
+    };
+  });
+
+  // Force OFF when it cannot be used
+  const kikapcsolandó = kapcsolók.filter(k => k.aktív && k.kikapcsol).map(k => k.id).join(',');
   useEffect(() => {
-    if (harciAkroDisabled && session.harci_akrobatika) {
-      setSession(s => ({ ...s, harci_akrobatika: false }));
-    }
-  }, [harciAkroDisabled, session.harci_akrobatika, setSession]);
-  useEffect(() => {
-    if (!letiltottKulcs) return;
-    const ki = letiltottKulcs.split(',').filter(id => fortélyToggleAktív(session, id));
-    if (ki.length) setSession(s => ({ ...s, ...Object.fromEntries(ki.map(id => [id, false])) }));
-  }, [letiltottKulcs, session, setSession]);
+    if (!kikapcsolandó) return;
+    const ki = Object.fromEntries(kikapcsolandó.split(',').map(id => [id, false]));
+    setSession(s => ({ ...s, ...ki }));
+  }, [kikapcsolandó, setSession]);
 
   return (
     <>
-      {toggleForts.map(tf => {
-        const has = karakter.fortélyok.some(f => f.id === tf.id && f.fok > 0);
-        const sessionKey = tf.id;   // session-kulcs = fortély-id (pl. harci_akrobatika)
-        const active = fortélyToggleAktív(session, sessionKey);
-        const letiltó = státuszLetiltott.get(tf.id);
-        const feltételDisabled = (sessionKey === 'harci_akrobatika' && harciAkroDisabled) || !!letiltó;
-        const disabled = !has || feltételDisabled;
+      {kapcsolók.map(({ id, név, aktív, okok }) => {
+        const tiltott = okok.length > 0;
+        const be = aktív && !tiltott;
         return (
-          // disabled-nál is kattintható (aria-disabled): a tiltás okát hint-ben mutatja
-          <button type="button" key={tf.név} className={`aktiv-field-btn aktiv-field-toggle ${active && !disabled ? 'on' : ''} ${disabled ? 'disabled' : ''}`}
-            aria-pressed={active && !disabled} aria-disabled={disabled || undefined}
-            onClick={() => {
-              if (disabled) {
-                if (has && letiltó) {
-                  showHint(`${letiltó}: Fortély hatás letiltása`);
-                } else if (sessionKey === 'harci_akrobatika') {
-                  const lines: string[] = [];
-                  if (!has) lines.push('Harci akrobatika fortély hiányzik');
-                  if (páncélHajlHiba) lines.push(hajlÉrték === 'nem_merev' ? 'Páncél: nem-merev (Hajlékony) vért' : 'Páncél: posztó / fegyverkabát / bőr');
-                  if (mgtHiba) lines.push(`max effektív MGT: ${mgtKöv!.érték}`);
-                  if (fhHiba) lines.push(`max össz fegyverméret: ${fhKöv!.érték} (most ${összFh})`);
-                  if (akroKépzHiba) lines.push(`Akrobatika képzettség: >=${akroKépz!.érték}`);
-                  if (lines.length > 0) showHint(lines.join('\n'));
-                }
-                return;
-              }
-              if (has) setSession(s => ({ ...s, [sessionKey]: !active }));
-            }}>
-            <span className="aktiv-field-label">{tf.név.length > 14 ? tf.név.replace('Harci ', 'H. ') : tf.név}</span>
-            <strong>{active && !disabled ? 'Igen' : 'Nem'}</strong>
+          <button type="button" key={id} className={`aktiv-field-btn aktiv-field-toggle ${be ? 'on' : ''} ${tiltott ? 'disabled' : ''}`}
+            aria-pressed={be} aria-disabled={tiltott || undefined}
+            onClick={() => (tiltott ? showHint(okok.join('\n')) : setSession(s => ({ ...s, [id]: !aktív })))}>
+            <span className="aktiv-field-label">{kapcsolóRövidNév(név)}</span>
+            <strong>{be ? 'Igen' : 'Nem'}</strong>
           </button>
         );
       })}

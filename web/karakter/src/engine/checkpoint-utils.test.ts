@@ -2,42 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { createSnapshot, createCheckpoint, restoreFromCheckpoint, restoreTruncate, restoreAppend, deleteCheckpoint, autoCheckpointName } from './checkpoint-utils';
 import type { Karakter, Checkpoint } from './types';
 import { DEFAULT_SESSION } from './types';
+import { MAX_CHECKPOINTS, MAX_CHECKPOINT_NÉV } from '../ui-constants';
+import { validKarakter } from '../__tests__/karakter-fixture';
 
-/** Minimal valid karakter for testing. */
-function makeKarakter(overrides: Partial<Karakter> = {}): Karakter {
-  return {
-    uid: 'uid-123',
-    schema_version: 2,
-    név: 'Teszt',
-    becenév: 'T',
-    jk: true,
-    játékos: '',
-    mentés_dátum: '2026-01-01 12:00',
-    tsz: 3,
-    leírás: '',
-    kor: 25,
-    anyanyelv: 'Közös',
-    vallás: '',
-    tulajdonságok: { erő: 1, edzettség: 2, ügyesség: 0, gyorsaság: 0, intelligencia: 0, emlékezet: 0, önuralom: 0, érzékenység: 0 },
-    HM_TÉ: 5,
-    HM_VÉ: 10,
-    CM: 0,
-    képzettségek: [{ id: 'harcmodor', elem: 'kardvívás', szint: 3 }],
-    fortélyok: [],
-    hátterek: { faj: 'Ember', leíró: [], karma: [] },
-    fegyverek: [],
-    távfegyverek: [],
-    páncél: { alap: '', név: '', fémalapanyag: '', idea: 0, kidolgozottság: 'átlagos', sisak: false, végtagvédettség: 0, méret_illeszkedés: 'passzol', rongálódás: 0 },
-    pajzs: { méret: '' },
-    felszerelés: { tárgyak: [] },
-    előtörténet: { származás_helye: '', szociális_érzék: '', külső: '', előtörténet: '' },
-    jegyzetek: '',
-    napló: [],
-    checkpoints: [],
-    session: { ...DEFAULT_SESSION },
-    ...overrides,
-  };
-}
+const makeKarakter = (overrides: Partial<Karakter> = {}): Karakter => validKarakter({
+  uid: 'uid-123', tsz: 3, mentés_dátum: '2026-01-01 12:00', képzettségek: [{ id: 'harcmodor', elem: 'kardvívás', szint: 3 }], ...overrides,
+});
 
 function makeCp(id: string, név: string, snapshot: Partial<Karakter>, dátum = '2026-01-01T00:00:00.000Z'): Checkpoint {
   return { id, név, dátum, snapshot };
@@ -90,20 +60,20 @@ describe('createCheckpoint', () => {
     expect(cps[1].név).toBe('régi');
   });
 
-  it('truncates name to 20 characters', () => {
+  it('truncates the name to MAX_CHECKPOINT_NÉV', () => {
     const k = makeKarakter();
     const cps = createCheckpoint(k, 'Ez egy nagyon hosszú checkpoint név ami túl hosszú');
-    expect(cps[0].név).toHaveLength(20);
+    expect(cps[0].név).toHaveLength(MAX_CHECKPOINT_NÉV);
   });
 
   it('respects MAX_CHECKPOINTS limit', () => {
-    const existing = Array.from({ length: 20 }, (_, i) => makeCp(`id${i}`, `cp${i}`, { név: `cp${i}` }));
+    const existing = Array.from({ length: MAX_CHECKPOINTS }, (_, i) => makeCp(`id${i}`, `cp${i}`, { név: `cp${i}` }));
     const k = makeKarakter({ checkpoints: existing });
     const cps = createCheckpoint(k, 'overflow');
-    expect(cps).toHaveLength(20);
+    expect(cps).toHaveLength(MAX_CHECKPOINTS);
     expect(cps[0].név).toBe('overflow');
     // Last one got dropped
-    expect(cps[19].név).toBe('cp18');
+    expect(cps.at(-1)?.név).toBe(`cp${MAX_CHECKPOINTS - 2}`);
   });
 });
 
@@ -124,7 +94,7 @@ describe('restoreFromCheckpoint', () => {
     const k = makeKarakter({ checkpoints: [cp] });
     const restored = restoreFromCheckpoint(k, 'cp1', [cp]);
     expect(restored.uid).toBe('uid-123');
-    expect(restored.schema_version).toBe(2);
+    expect(restored.schema_version).toBe(k.schema_version);
     expect(restored.mentés_dátum).toBe('2026-01-01 12:00');
   });
 
@@ -172,7 +142,7 @@ describe('restoreAppend', () => {
 
     const restored = restoreAppend(k, 'cp1');
     // New checkpoint prepended + original remains
-    expect(restored.checkpoints.length).toBeGreaterThanOrEqual(2);
+    expect(restored.checkpoints).toHaveLength(2);
     expect(restored.checkpoints[0].név).toBe('← v1');
     expect(restored.checkpoints[0].id).not.toBe('cp1'); // new id
     // State from cp1 snapshot applied
@@ -180,12 +150,11 @@ describe('restoreAppend', () => {
     expect(restored.tsz).toBe(3);
   });
 
-  it('new checkpoint name is truncated to 20 chars', () => {
-    const cp = makeCp('cp1', '12345678901234567890', { név: 'X' }); // 20 char name
+  it('new checkpoint name is truncated to MAX_CHECKPOINT_NÉV', () => {
+    const cp = makeCp('cp1', 'x'.repeat(MAX_CHECKPOINT_NÉV), { név: 'X' });
     const k = makeKarakter({ checkpoints: [cp] });
     const restored = restoreAppend(k, 'cp1');
-    // "← " (2 chars) + 20 chars = 22, truncated to 20
-    expect(restored.checkpoints[0].név.length).toBeLessThanOrEqual(20);
+    expect(restored.checkpoints[0].név).toBe(`← ${'x'.repeat(MAX_CHECKPOINT_NÉV - 2)}`);
   });
 
   it('returns unchanged if checkpoint not found', () => {
@@ -197,8 +166,7 @@ describe('restoreAppend', () => {
 describe('deleteCheckpoint', () => {
   it('removes checkpoint by id', () => {
     const cps = [makeCp('a', 'A', {}), makeCp('b', 'B', {}), makeCp('c', 'C', {})];
-    expect(deleteCheckpoint(cps, 'b')).toHaveLength(2);
-    expect(deleteCheckpoint(cps, 'b').find(c => c.id === 'b')).toBeUndefined();
+    expect(deleteCheckpoint(cps, 'b').map(c => c.id)).toEqual(['a', 'c']);
   });
 
   it('returns unchanged array if id not found', () => {

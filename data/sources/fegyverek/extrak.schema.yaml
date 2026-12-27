@@ -7,7 +7,7 @@
 csoport_enum: [felkészítés, harci_helyzet, tulajdonság]
 
 # állapot - az extra OLDALISÁGA (rekord-szintű, 2026-10-26): aktív (én alkalmazom) | passzív (ellenem/a fegyverem ELLEN irányul).
-# A korábbi `manőver_állapot` FELTÉTELT váltotta ki (dedup) - a webapp Manőver dobás Mód-jával (manover-dobas-calc) egyezik.
+# A korábbi `manőver_állapot` FELTÉTELT váltotta ki (dedup) - a webapp Manőver dobás Mód-jával (engine/harc/manover) egyezik.
 allapot_enum: [aktív, passzív]
 
 # előjel - az extra ÉRTÉKELÉSE a fegyver tulajdonosára nézve (md 068_01_03 szekciói): pozitív (előny) | negatív (hátrány, a fegyver ára / ellensúlya) | semleges (nem egyértelmű).
@@ -27,6 +27,7 @@ feltetel_tipus_enum:
   - cél_páncél
   - cella               # távharc: a célpont legfeljebb az `érték`. Cellában van (md/072_01)
   - cél_felszereles
+  - támadó_k20          # a Támadó dobás k20 eredménye legalább az `érték`
   - aktor
   - forgatás
   - ellenfél_fegyver_sebzésjelleg

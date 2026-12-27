@@ -135,6 +135,11 @@ function érték(r: PróbaEredmény): number {
   return r.siker ? Infinity : -Infinity;
 }
 
+function nagyobbik(próbázó: number, ellenfél: number): 'próbázó' | 'ellenfél' | null {
+  if (próbázó === ellenfél) return null;
+  return próbázó > ellenfél ? 'próbázó' : 'ellenfél';
+}
+
 /** Opposed rolls (`darab` rounds, odd). Tie: `győztes: null` - the effect is a tie too, the KM may order a new ellenpróba (md/030_06_01 "Döntetlen ellenpróba"). */
 function összevet(a: PróbaLépés, b: PróbaLépés, darab: number | undefined, futtatPróba: FuttatPróba) {
   const db = darab ?? 1;
@@ -142,11 +147,9 @@ function összevet(a: PróbaLépés, b: PróbaLépés, darab: number | undefined
   const körök = Array.from({ length: db }, () => {
     const próbázó = futtatPróba(a);
     const ellenfél = futtatPróba(b);
-    const d = érték(próbázó) - érték(ellenfél);
-    return { próbázó, ellenfél, győztes: d > 0 ? 'próbázó' : d < 0 ? 'ellenfél' : null };
+    return { próbázó, ellenfél, győztes: nagyobbik(érték(próbázó), érték(ellenfél)) };
   });
   if (db === 1) return körök[0];
   const nyert = (x: string) => körök.filter(k => k.győztes === x).length;
-  const d = nyert('próbázó') - nyert('ellenfél');
-  return { körök, győztes: d > 0 ? 'próbázó' : d < 0 ? 'ellenfél' : null };
+  return { körök, győztes: nagyobbik(nyert('próbázó'), nyert('ellenfél')) };
 }

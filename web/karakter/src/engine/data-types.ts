@@ -117,7 +117,7 @@ export interface TradicioEntry {
 // --- Nyelv ---
 export interface NyelvEntry {
   név: string;
-  csoport: string;
+  kategória: string;
 }
 
 export interface TaktikaMegkötés {
@@ -143,6 +143,10 @@ export interface TaktikaEntry {
   támadódobás?: 'vé_csökkentés' | 'nincs';
   /** `első_csere`: a taktika az első oda-vissza csapás után lejár (Roham; headless sim). */
   lejárat?: 'első_csere';
+  /** The user gives up the Kezdeményezés: acts after the rest (Kiváró; headless sim). */
+  átengedi_ké?: boolean;
+  /** The modifiers hold only for the round's 1st attack, and only without a wound since the kezdeményezés (Kiváró; headless sim). */
+  érvényesség?: 'első_támadás_seb_nélkül';
   megkötések?: TaktikaMegkötés[];
   kombó_mód: string;
   kombó_lista: string[];
@@ -154,6 +158,8 @@ export interface TaktikaEntry {
 }
 
 export type LekerülőAkció = 'támadás' | 'manőver';
+
+export type ManőverFázis = 'M' | 'V' | 'E';
 
 export interface HarciHelyzetEntry {
   név: string;
@@ -169,6 +175,10 @@ export interface HarciHelyzetEntry {
   /** The other hand is busy (reins): a másfélkezes weapon counts with its one-hand modes. */
   egy_kéz?: boolean;
   kizár_helyzetek?: string[];
+  /** While active, a shield counts as at most this big (Belharc: kis). */
+  pajzs_max_méret?: string;
+  /** The user's manőver skips these phases, and the victim has no ellen-MP (Meglepetés, Orvtámadás, md/066_03). */
+  manőver_könnyítés?: { kihagyott_fázisok: ManőverFázis[]; infó: string };
   /** Helyzet ids whose `hatások` do not apply while this one is active (Vakharc → Láthatatlan). */
   nullázza_helyzetek?: string[];
   hatások?: StatuszHatas[];
@@ -261,6 +271,8 @@ export interface StatuszEntry {
   szabad_szöveg?: number;
   /** Goes off after this action of its owner (webapp: button, sim: automatic). */
   lekerül?: LekerülőAkció[];
+  /** What keeps its fok current: `sérülés` = the ÉP rubrikák (no manual edit), `akadály` = the gear load. */
+  automatikus?: 'sérülés' | 'akadály';
   fokok: StatuszFok[];
 }
 
@@ -330,7 +342,7 @@ export interface KonstansokRaw {
   harcérték_alap: { KÉ: number; TÉ: number; VÉ: number; CÉ: number };
   ép: { alap: number; edzettség_szorzó: number };
   sebesülés_küszöb_arány: { S1: number; S2: number; S3: number };
-  kp: { perszint: number; szekunder_perszint: number; hm: number; cm: number };
+  kp: { perszint: number; szekunder_perszint: number; hm: number; cm: number; egyedi_fortély_perfok: number };
   arányok: { min_tsz: number; max_tsz: number; képzettség_nemprimer_max_szint_plusz: number; képzettség_max_szint: number; tulajdonság_pont_alap: number; tulajdonság_pont_tsz_bónusz: number; max_cm_perszint: number };
   tulajdonság_pontok: Record<string, number>;
   felszerelés: {
@@ -350,11 +362,12 @@ export interface KonstansokRaw {
   páncél_csatolt_tag_mgt: { hajlékonyvért_nem_fém: Record<string, number>; hajlékonyvért_fém: Record<string, number>; merevvért_fém: Record<string, number> };
   mesterfegyver_bónuszok: { fok: number; TÉ: number; VÉ: number; CÉ: number; SP: number }[];
   merevvértviselet_bónuszok: { fok: number; TÉ_büntetés_csökkentés: number }[];
-  belharc_pajzs_max_méret: string;
   harcmodorok: { közelharci: string[]; távolsági: string[] };
   fegyver_kategória_harcmodor: Record<string, string>;
   fegyver_idea_plusz_minusz: number;
   több_támadás_TÉ_levonás: number;
+  /** Sebesség of a weapon without one (Garott). */
+  alap_sebesség: number;
   kétkezes_harc_max_össz_fegyverhossz: number;
   kétkezes_harc_max_fegyverhossz: number;
   kétkezes_harc_bónuszok: {
@@ -364,7 +377,7 @@ export interface KonstansokRaw {
   fegyverfogás_opciók: { id: string; név: string }[];
   sebesülés_kategória_levonás: { szint: string; módosítók: { cél: string; mód: string; érték: number }[] }[];
   fájdalomtűrés_enyhítés: { szint: number; enyhítés: number }[];
-  lövéskitérés: Record<string, { max_táv: number; célszám: number }[]>;
+  lövéskitérés: Record<string, { név: string; rövid: string; sávok: { max_táv: number; célszám: number }[] }>;
   sebesülés_kategóriák_száma: number;
   páncél_csatolt_tag_ár_osztó: number;
   hm_aszimmetria_osztó: number;
@@ -382,6 +395,9 @@ export interface KonstansokRaw {
     túldobás_SP: number;
     győzelmi_vé_visszanyerés: number;
     plusz_támadás_vé_csökkenés: number;
+    /** Attack k20 → Előny on the Sebzésdobás: the first row with k20 >= `min` (descending). */
+    sebzés_előny_k20: { min: number; előny: number }[];
+    másodlagos_sebzés_eh: number;
     s4_próba: { képzettség: string; tulajdonság: string; nehézség: number; kudarc_státusz: string };
     haldoklás_próba: { tulajdonság: string; nehézség: number };
     elpusztíthatatlan_min_seb: number;
@@ -391,6 +407,16 @@ export interface KonstansokRaw {
   skálázható_taktika_max_fok: { szint: number; max_fok: number }[];
   max_manőver_per_kör: number;
   nyílpuska_alap_támadás: string;
+  távharc: {
+    páros_hajítás_eh: number;
+    területlövés: {
+      alap_célszám: number; távolság_osztó: number; képzettség_osztó: number; túldobás_lépcső: number;
+      pajzs_célszám: { kicsi: number; közepes: number; nagy: number };
+    };
+  };
+  páncél_max_rongálódás: number;
+  páncél_max_végtagvédettség: number;
+  pajzs_max_vé_levonás: number;
   közös_nyelv: string;
   fortély_csoport_sorrend: { id: string; label: string }[];
   nyelv_fok_nevek: Record<number, string>;
@@ -409,6 +435,8 @@ export interface KonstansokRaw {
     tsz_önuralom_szorzó: number;
     aurakiterjesztés_levonás: { táv: string; szellemkéz: number; zóna: number }[];
     auraerősítés_tábla: { komplexitás: number; bónusz: number }[];
+    összhang: { varázsló: { érték: number; leírás: string }[]; áldozat: { érték: number; leírás: string }[] };
+    képzettség_bónusz: { szint: number; bónusz: number }[];
   };
   manőver: { max_mp_támadó: number; max_mp_védő: number; alap_hm_osztó: number; pont_szorzó: number; belharc_fok_szorzó: number; végrehajtás_TÉ_standard: number; végrehajtás_kocka: number; ellenpróba_kocka: number; ellenpróba_normál_hiány_eh: number; sikertelen_manőver_vé_csökkentés: number; sentinel_nem_kísérelhető: number; sentinel_immunis: number; globális_módosítók: ModositoTabla[]; nem_belharcos_módosítók: ModositoTabla[] };
   rögzített_taktikák: string[];
@@ -540,6 +568,8 @@ export interface TavharcSzorzoEntry {
   id: number;
   leírás: string;
   szorzó: number;
+  /** The row a failed Lövéskitérés sets (md/073). */
+  sikertelen_kitérés?: boolean;
 }
 
 export interface TavharcSzorzok {
@@ -553,6 +583,9 @@ export interface TavharcSzorzok {
 // ============================================================
 // Távfegyver (alaptípus, tavfegyverek_v2.json)
 // ============================================================
+
+/** Próba-enyhítés sentinel: ekkora (vagy nagyobb) enyhítés teljes immunitás. L. `PróbaEnyhítés.érték`. */
+export const PRÓBA_IMMUNITÁS_KÜSZÖB = 999;
 
 /** SP sentinel: a fegyver nem sebez (nincs / speciális sebzés). L. TavfegyverAlap.SP. */
 export const SP_NINCS = -99;
@@ -609,9 +642,9 @@ export interface SzituációDef {
   megjegyzés?: string;
 }
 
-/** manoverek.yaml `gépi_hatás`: harci helyzet on / off, a fixed ÉP wound, weapon damage as on a hit, the target's next attack lost, death. */
+/** manoverek.yaml `gépi_hatás`: harci helyzet on / off, a fixed ÉP wound, weapon damage as on a hit, the target's next attack lost, death, out of melee. */
 export interface ManoverGépiHatás {
-  típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'sebzés' | 'támadás_vesztés' | 'halál';
+  típus: 'helyzet_be' | 'helyzet_ki' | 'seb' | 'sebzés' | 'támadás_vesztés' | 'halál' | 'közelharcból_ki';
   kire: 'alkalmazó' | 'cél';
   /** Harci helyzet name / ÉP (`seb`) / ÉP bonus on top of the weapon damage (`sebzés`). */
   érték?: string | number;

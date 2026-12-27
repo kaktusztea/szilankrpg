@@ -1,10 +1,10 @@
 import { harcértékVáltozásCímke } from './undo-cimke';
 import { Ikon } from '../common/Ikon';
 import type { Kepzettseg, PushUndo } from '../../engine/types';
-import { képzKulcs, fortélyFok } from '../../engine/azonosito';
+import { fortélyFok } from '../../engine/azonosito';
 import type { GameData } from '../../engine/data-loader';
 import type { Karakter } from '../../engine/types';
-import { usePopupState, useKarakterMutators } from './hooks';
+import { usePopupState } from './hooks';
 import './HarcertekekScreen.css';
 import { useHint } from '../../hooks/useHint';
 import { HmSection } from './HarcertekekHmSection';
@@ -35,12 +35,9 @@ export function HarcertekekScreen({ data, karakter, setKarakter, pushUndo, képz
     setKarakter(updater);
   };
 
-  const popup = usePopupState((név) => {
-    const kp = képzettségek.find(k => képzKulcs(k) === név);
-    if (kp && kp.szint === 0) setKépzettségek(prev => prev.filter(k => képzKulcs(k) !== név));
-  });
+  const módosít = (változás: (k: Karakter) => Karakter) => undoSetKarakter(prev => prev && változás(prev));
 
-  const mutators = useKarakterMutators(data, undoSetKarakter);
+  const { popup, nyit, zár } = usePopupState();
 
   const merevvertFok = fortélyFok(karakter.fortélyok, 'merevvértviselet');
   const pajzsFok = fortélyFok(karakter.fortélyok, 'pajzshasználat');
@@ -53,38 +50,21 @@ export function HarcertekekScreen({ data, karakter, setKarakter, pushUndo, képz
 
       <HarciKepzettsegekSection
         data={data} karakter={karakter} képzettségek={képzettségek} setKépzettségek={setKépzettségek}
-        gameMode={gameMode} onDeleteKepz={popup.setDeleteKepzTarget} onKepzSzint={popup.setKepzSzintTarget}
+        gameMode={gameMode} onDeleteKepz={kulcs => nyit({ tárgy: 'képzettség', kulcs, mező: 'törlés' })}
+        onKepzSzint={kulcs => nyit({ tárgy: 'képzettség', kulcs, mező: 'szint' })}
       />
 
-      <FegyverekSection
-        data={data} karakter={karakter} setKarakter={undoSetKarakter} gameMode={gameMode}
-        onIdeaTarget={idx => popup.setIdeaTarget({ type: 'fegyver', idx })}
-        onMfTarget={popup.setMfTarget} onAnyagTarget={popup.setAnyagTarget} onBecenévTarget={popup.setBecenévTarget} onDeleteTarget={popup.setDeleteTarget}
-        onMenüből={popup.nyitMenüből}
-      />
+      <FegyverekSection data={data} karakter={karakter} setKarakter={undoSetKarakter} gameMode={gameMode} onPopup={nyit} />
 
-      <PancelSection
-        data={data} karakter={karakter} setKarakter={undoSetKarakter}
-        merevvertFok={merevvertFok}
-        onPopup={popup.setPancelPopup}
-        onIdeaTarget={() => popup.setIdeaTarget({ type: 'páncél', idx: 0 })}
-        onMenüből={popup.nyitMenüből}
-        showHint={showHint}
-      />
+      <PancelSection data={data} karakter={karakter} módosít={módosít} merevvertFok={merevvertFok} showHint={showHint}
+        onPopup={(mező, vissza) => nyit({ tárgy: 'páncél', mező }, vissza)} />
 
-      <PajzsSection
-        data={data} karakter={karakter} pajzsFok={pajzsFok}
-        onPajzsPopup={popup.setPajzsPopup}
-      />
+      <PajzsSection data={data} karakter={karakter} pajzsFok={pajzsFok} onPopup={mező => nyit({ tárgy: 'pajzs', mező })} />
 
-      <Popups
-        data={data} karakter={karakter} képzettségek={képzettségek} state={popup.state}
-        onClose={popup.close} onDismiss={popup.dismiss}
-        updateFegyver={mutators.updateFegyver} updatePancel={mutators.updatePancel}
-        setMfFok={mutators.setMfFok} setMerevvertFok={mutators.setMerevvertFok}
-        setPajzsFok={mutators.setPajzsFok} updatePajzs={mutators.updatePajzs} setPajzsBénítás={mutators.setPajzsBénítás}
-        removeFegyver={mutators.removeFegyver} setKépzettségek={setKépzettségek}
-      />
+      {popup && (
+        <Popups popup={popup} data={data} karakter={karakter} módosít={módosít} onClose={zár}
+          képzettségek={képzettségek} setKépzettségek={setKépzettségek} />
+      )}
 
       {hint && <div className={`he-hint${hintType === 'info' ? ' he-hint-info' : ''}`}>{hint}</div>}
     </div>

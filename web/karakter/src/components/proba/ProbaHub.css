@@ -1,0 +1,178 @@
+/* Lebegő próba-hub FAB (Játék mód). Az alsó tab-ikon (max 18px) kétszerese: 36px. */
+.proba-fab {
+  position: fixed;
+  /* Desktopon a középre igazított 600px-es konténeren KÍVÜL, a jobb oldali sávban (8px-re a kerettől),
+     hogy ne takarja a tartalmat. A fab 64px széles → a keret-szél (50% - 300px) mínusz a fab + gap.
+     Ha a sáv túl keskeny (kis desktop / mobil), a 16px a nagyobb → viewport jobb széle mellett marad. */
+  right: max(16px, calc(50% - 300px - 72px));
+  bottom: 84px; /* a tab-bar fölé */
+  z-index: 900;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--color-taktika);
+  background: var(--input-bg);
+  color: inherit;
+  font-size: 36px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.5;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.15s;
+}
+.proba-fab:hover,
+.proba-fab:active {
+  opacity: 0.85;
+}
+
+/* Próba-hub popup: fejlécek + chip-grid (3 oszlop). */
+.proba-hub-popup {
+  position: relative;
+  max-width: min(460px, 94vw);
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+/* --- Mobil (bottom-sheet): a kocka ablak teteje alapból a képernyő közepén van (könnyen elérhető
+   hüvelykujjal), és felfelé legyintve a tetőig úszik. A natív overlay-görgetést használjuk: a popup fölé
+   egy 50vh térköz (margin-top) kerül, ez gördül ki felfelé. A popup nem görget saját maga - egyetlen
+   görgethető elem az overlay (spacer + teljes popup), így nincs nested-scroll ütközés; hosszú tartalomnál
+   a felúszás után a tartalom alja az overlay-görgetéssel érhető el. Desktopon (min-width: 600px) marad a
+   középre igazítás. --- */
+@media (max-width: 599px) {
+  .kep-prompt-overlay.proba-hub-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    touch-action: auto; /* a .kep-prompt-overlay `none`-ját felülírva engedjük az ujj-görgetést */
+    -webkit-overflow-scrolling: touch;
+  }
+  .proba-hub-overlay .proba-hub-popup {
+    margin-top: 50vh;          /* a teteje a viewport közepén indul */
+    margin-bottom: 10vh;       /* alul levegő, a tab-bar ne ragadjon rá */
+    max-height: none;          /* egyetlen görgető elem az overlay (nincs nested scroll ütközés) */
+    overflow: visible;
+  }
+}
+/* A közös kep-proba-close-btn a popup sarkához igazodik (itt nincs header-konténer). */
+.proba-hub-close-btn {
+  top: 8px;
+  left: auto;
+  right: 8px;
+  transform: none;
+}
+.proba-hub-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 6px;
+  font-size: 15px;
+  text-align: left;
+  width: 100%;
+}
+/* Az első header az X gomb mellett kezdődik (a gomb az első gyerek). */
+.proba-hub-close-btn + .proba-hub-header {
+  margin-top: 0;
+  padding-right: 28px;
+}
+.proba-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.proba-hub-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* Fill top-to-bottom, then the next column (row count comes from the item count, set inline) */
+.proba-hub-grid-oszlopos {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--proba-hub-sorok, 1), auto);
+}
+/* Manőver / KÉ / TÉ / CÉ egy sorban (a ritkán használt Manőver van legmesszebb a hüvelykujjtól), mind a 4 chip azonos szélességű. A Manőver kisebb fontja
+   (proba-hub-chip-manover) biztosítja, hogy a hosszabb felirat a negyed-szélességbe is beférjen. */
+.proba-hub-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+/* Harci dobás chipek (KÉ / 🗡️ / 🏹): nagyobb felirat, arany hover-keret.
+   Dupla-class specificitás, mert a base .proba-hub-chip (14px) a CSS-ben később van. */
+.proba-hub-chip.proba-hub-chip-harc {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 6px;
+}
+/* A „Manőver" felirat hosszabb a 2-betűs KÉ/TÉ/CÉ-nél: kisebb font, hogy keskeny viewporton se törjön. */
+.proba-hub-chip.proba-hub-chip-manover {
+  font-size: 14px;
+}
+/* Harci dobás chip hover: bordó keret. Dupla-class, mert a base .proba-hub-chip:hover később van. */
+@media (hover: hover) {
+  .proba-hub-chip.proba-hub-chip-harc:hover {
+    border-color: var(--color-harc-dobas);
+    /* +1px inner ring = 2px visual border without changing the chip size (no layout shift on hover) */
+    box-shadow: inset 0 0 0 1px var(--color-harc-dobas);
+  }
+}
+.proba-hub-chip {
+  padding: 8px 6px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: inherit;
+  font-size: 14px;   /* Tulajdonság / Képzettség chipek (a harci chip saját 18px-e felülírja) */
+  cursor: pointer;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .proba-hub-chip:hover {
+    border-color: var(--accent);
+  }
+}
+/* Tulajdonságpróba chip hover: fehér keret. */
+@media (hover: hover) {
+  .proba-hub-chip-tul:hover {
+    border-color: #fff;
+  }
+}
+/* Képzettségpróba chip hover: képzettség-kék keret. */
+@media (hover: hover) {
+  .proba-hub-chip-kep:hover {
+    border-color: var(--color-kepzettseg);
+  }
+}
+/* NJK mode: a skill the NJK has not taken (untrained roll) - dimmed, italic */
+.proba-hub-chip-nincs { color: var(--text-dim); font-style: italic; border-style: dashed; }
+.proba-hub-chip-kepzetlen {
+  border-color: rgba(220, 80, 80, 0.5);
+  background: rgba(200, 60, 60, 0.12);
+  color: var(--color-hatrany);
+}
+/* Képzetlenül a képzettség-szekcióban van → hover szintén képzettség-kék (nem piros). */
+@media (hover: hover) {
+  .proba-hub-chip-kepzetlen:hover {
+    border-color: var(--color-kepzettseg);
+  }
+}
+.kep-proba-kepzetlen-jel {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* Képzetlen próba típus-kapcsoló (fizikai/szellemi; a +3 célszámot vezérli). */
+.kep-proba-fizikai-toggle {
+  width: 100%;
+  margin: 2px 0 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}

@@ -8,6 +8,20 @@ export function harcmodorÖsszeg(karakter: Karakter, elemek: string[]): number {
   return elemek.reduce((s, e) => s + képzettségSzint(karakter.képzettségek, `${HARCMODOR_ID}/${e}`), 0);
 }
 
+/** Egész számok `tól`-tól `ig`-ig, mindkét véget beleértve. */
+export function tartomány(tól: number, ig: number): number[] {
+  return Array.from({ length: Math.max(0, ig - tól + 1) }, (_, i) => tól + i);
+}
+
+/** Signed number: "+2", "-1", "0". */
+export const előjeles = (x: number): string => (x > 0 ? `+${x}` : `${x}`);
+
+/** `pozitív` or `negatív` by the sign of `x` (e.g. a colour class), `nulla` at 0. */
+export function előjelSzerint(x: number, pozitív: string, negatív: string, nulla = ''): string {
+  if (x === 0) return nulla;
+  return x > 0 ? pozitív : negatív;
+}
+
 /** Érték szorítása [min, max] tartományba. */
 export function clamp(x: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, x));
@@ -98,4 +112,10 @@ export function buildPajzsFegyverNév(karakter: Karakter): string | null {
 /** Bekapcsolt-e a session_toggle fortély (pl. Harci akrobatika): a `session.<fortély id>` boolean mező. */
 export function fortélyToggleAktív(session: Session, id: string): boolean {
   return id in session && session[id as SessionBoolKulcs] === true;
+}
+
+/** "2026-01-31 08:05", local time. */
+export function dátumIdő(d: Date): string {
+  const két = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${két(d.getMonth() + 1)}-${két(d.getDate())} ${két(d.getHours())}:${két(d.getMinutes())}`;
 }

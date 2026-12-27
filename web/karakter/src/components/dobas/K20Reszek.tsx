@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Ikon } from '../common/Ikon';
 import { kockaBontás, előnyHátrányLabel, type ProbaDobás } from '../../engine/dice';
 import type { DobásMegjegyzés } from '../../engine/harc/combat-roll-info';
+import { előjeles } from '../../engine/utils';
 
 // Shared building blocks of the k20 roll popups (KÉ, Támadó, Célzó, Sebzés, Manőver).
 
@@ -68,6 +69,6 @@ export function BontasNyil({ nyitva, onVált, label }: { nyitva: boolean; onVál
 
 /** Breakdown text of a k20 roll: `TÉ (12) +2 + k20 [3, 15] → 15 · Előny+1` (the E/H label only if `szint` is given and not 0). */
 export function k20BontásSzöveg(címke: string, e: K20Eredmény, szint?: number): string {
-  return `${címke} (${e.alap})${e.kézi !== 0 ? ` ${e.kézi > 0 ? '+' : ''}${e.kézi}` : ''} + k20${kockaBontás(e.dobás)}`
+  return `${címke} (${e.alap})${e.kézi !== 0 ? ` ${előjeles(e.kézi)}` : ''} + k20${kockaBontás(e.dobás)}`
     + (szint ? ` · ${előnyHátrányLabel(szint)}` : '');
 }

@@ -1,9 +1,10 @@
 import { Ikon } from '../common/Ikon';
 import { fmtCode } from '../formatters';
+import type { FortélySor } from './aktiv-calc';
 
 interface Props {
   cím: string;
-  fortélyEmlékeztetők: { név: string; fok: number; hatás: string }[];
+  fortélyEmlékeztetők: FortélySor[];
   alapesetek: { fortély_név: string; hatástext: string[] }[];
 }
 

@@ -1,9 +1,9 @@
-/* components/dobas/ - a közös dobas komponensek stílusai (refaktor 7. fázis: a HarcScreen.css-ből). */
+/* components/dobas/ - a közös dobás-ablakok és részeik stílusai (a manőver-ablaké: manover-dobas.css) */
 
 .ve-csokkentes-szorzo-info {
   margin-top: 8px;
   font-size: 12px;
-  color: var(--success, #6ab04c);
+  color: var(--success);
   text-align: center;
 }
 
@@ -33,26 +33,12 @@
 .ve-csokkentes-fv-btn.kijelolt { border-color: var(--color-taktika); box-shadow: 0 0 0 1px var(--color-taktika) inset; }
 
 /* --- Sebzés bónusz section --- */
-/* --- Statikus bónusz gomb + popup --- */
-.sebzes-stat-btn {
-  width: 100%;
-  padding: 10px;
-  margin-top: 4px;
-  border: 1px solid var(--border-input);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-}
 .sebzes-stat-pos { color: var(--success); }
 .sebzes-stat-neg { color: var(--error); }
 
 /* Tompított színek (a teljes gomb már nem piros / zöld, csak a szám). */
-.pancel-valaszto-delta-neg { color: #e57373; }
-.pancel-valaszto-delta-pos { color: #81c784; }
+.pancel-valaszto-delta-neg { color: var(--error-light); }
+.pancel-valaszto-delta-pos { color: var(--color-elony); }
 
 .sebzes-stat-popup {
   display: flex;
@@ -89,8 +75,8 @@
   font-family: monospace; font-size: 13px; cursor: pointer;
 }
 .skala-sav button:first-child { border-left: none; }
-.skala-sav .skala-pos { color: #81c784; }
-.skala-sav .skala-neg { color: #e57373; }
+.skala-sav .skala-pos { color: var(--color-elony); }
+.skala-sav .skala-neg { color: var(--error-light); }
 .skala-sav .skala-nulla { color: var(--text-dim); flex: 1.2; }
 .skala-sav .active { color: var(--text); font-weight: bold; }
 .skala-sav .skala-pos.active { background: rgba(76, 175, 80, 0.28); }
@@ -110,8 +96,6 @@
 /* Kézi bónusz gomb (Támadó / Célzó / Manőver Végrehajtás) */
 .kezi-bonusz-cim { text-align: center; }
 /* Kézi bónusz chip gomb: picit kisebb felirat; 0 értéknél nem félkövér. */
-.kezi-bonusz-btn { font-size: 13px; }
-.kezi-bonusz-btn-nulla { font-weight: 400; }
 .kezi-bonusz-kibont {
   align-self: center;
   width: 48px;
@@ -132,33 +116,10 @@
   border: 1px solid var(--border-input);
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted, #9e9e9e);
+  color: var(--text-muted);
   font-size: 14px;
   text-align: center;
 }
-
-/* Taktika / Harci helyzet kapcsoló chipek a Támadó dobás popupban (az Előny/Hátrány picker felett).
-   Ugyanazt a picker-ablakot nyitják, mint az Aktív fül. A label counter = aktív elemek száma. */
-.tamado-aktiv-chips {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-  width: 100%;
-}
-.tamado-aktiv-chip {
-  flex: 1;
-  padding: 8px 8px;
-  border: 1px solid var(--border-input);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  white-space: nowrap;
-}
-
 
 /* --- „Extrák" gomb + popup (§42 fegyver-extrák info) --- */
 .extrak-btn {
@@ -239,7 +200,7 @@
 
 .sebzes-atutes-result {
   font-size: 13px;
-  color: var(--warning, #ffa726);
+  color: var(--warning);
   font-weight: 600;
   margin-top: 4px;
 }
@@ -249,7 +210,7 @@
   /* second result line under the 48px SP: same monospace look, half the size (the units of the SP line are 24px) */
   font-size: 23px;
   font-family: monospace;
-  color: #e08a8a;
+  color: var(--color-hatrany);
   font-weight: bold;
   margin-top: 6px;
   text-align: center;
@@ -294,113 +255,10 @@
 
 .manual-dice-grid {
   display: grid;
-  grid-template-columns: repeat(7, 36px);  /* default; the component sets the fitted column count inline */
+  grid-template-columns: repeat(var(--oszlopok), 36px);  /* --oszlopok: fitted column count from ManualDicePicker */
   gap: 6px;
   justify-content: center;
 }
-
-/* Manőver dobás popup */
-.manover-dobas-popup { padding: 12px 16px; min-width: 280px; max-width: 360px; }
-.manover-dobas-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; gap: 8px; }
-.manover-dobas-title { font-size: 18px; font-weight: bold; flex: 1; min-width: 0; }
-.manover-dobas-mod-label { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
-.manover-dobas-ve-chip { font-size: 13px; color: var(--text); white-space: nowrap; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); }
-.manover-dobas-te-bonus { font-size: 11px; color: var(--text-dim); }
-.manover-ellenem { justify-content: flex-start; margin-bottom: 8px; }
-.manover-ellenem .dobas-kapszula { height: 24px; font-size: 12px; font-weight: normal; }
-.manover-konnyites-chip { font-size: 12px; color: #e0b84a; background: rgba(224, 184, 74, 0.12); border: 1px solid rgba(224, 184, 74, 0.4); border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; }
-.manover-szit-pos { color: var(--success); }
-.manover-szit-neg { color: var(--error); }
-
-/* Figyelemfelhívó felvillanás a popup megnyitásakor (egyszeri, mount-kor fut le). */
-.manover-szit-btn-flash { animation: manover-szit-flash 0.5s ease-in-out 1; }
-
-.manover-dobas-fazisok { display: flex; flex-direction: column; gap: 10px; }
-.manover-fazis { padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.03); }
-.manover-fazis-aktiv { background: rgba(255,255,255,0.07); border: 1px solid var(--border); border-left: 3px solid #6b9bd1; }
-.manover-fazis-done { opacity: 0.6; }
-.manover-fazis-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; margin-bottom: 4px; color: #f5f5f0; }
-.manover-fazis-ertek-kesz { margin-left: auto; font-size: 14px; font-weight: normal; color: var(--text-dim); white-space: nowrap; }
-.manover-fazis-ok { color: var(--success); }
-.manover-fazis-fail { color: var(--error); }
-
-.manover-fazis-info { margin: 6px 0; }
-.manover-fazis-desc { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
-.manover-fazis-ertek { font-size: 14px; margin: 2px 0; }
-.manover-te-center { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.manover-te-chip { flex-shrink: 0; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 13px; font-weight: normal; white-space: nowrap; cursor: pointer; }
-.manover-te-chip:hover { background: rgba(255,255,255,0.06); }
-.manover-te-info { color: var(--text-dim); font-size: 12px; margin-left: 2px; }
-.manover-te-body { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
-.manover-te-row { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
-.manover-te-src { color: var(--text-dim); }
-.manover-te-val { font-variant-numeric: tabular-nums; }
-.manover-te-sum { border-top: 1px solid var(--border); padding-top: 8px; font-size: 15px; text-align: right; }
-.manover-te-none { font-size: 13px; color: var(--text-dim); line-height: 1.4; }
-.manover-celszam-ertek { font-weight: bold; color: var(--error); }
-
-/* Ellenpróba: one-line duel (roll vs target), then the modifier pills, then the roll button */
-.manover-ep-parbaj { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px; margin: 10px 0 10px; font-size: 20px; font-weight: 600; }
-.manover-ep-op { color: var(--text-dim); font-weight: normal; }
-.manover-ep-ma { font-size: 14px; font-weight: normal; }
-.manover-ep-hatrany { font-size: 12px; margin-left: 4px; }
-.manover-kapszulak { margin-bottom: 16px; }
-.manover-kapszulak .dobas-kapszula { font-weight: normal; }
-.manover-fazis-label-kozep { justify-content: center; }
-.manover-ep-vs-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 15px; }
-.manover-ep-side { }
-.manover-ep-vs { font-size: 12px; color: var(--text-dim); }
-
-.manover-fazis-chips { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
-.manover-chip { padding: 6px 16px; border-radius: 16px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; }
-.manover-chip-igen { border-color: var(--success); color: var(--success); }
-.manover-chip-igen:hover { background: rgba(76, 175, 80, 0.15); }
-.manover-chip-nem { border-color: var(--error); color: var(--error); }
-.manover-chip-nem:hover { background: rgba(244, 67, 54, 0.15); }
-.manover-chip-normal { border-color: #d4a017; color: #e0b84a; }
-.manover-chip-normal:hover { background: rgba(212, 160, 23, 0.15); }
-.manover-chip:disabled { opacity: 0.35; cursor: not-allowed; }
-.manover-chip:disabled:hover { background: transparent; }
-
-.manover-kov-lepes { padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.03); margin-bottom: 10px; }
-.manover-kov-lista { display: flex; flex-direction: column; gap: 3px; margin: 6px 0; }
-.manover-kov-sor { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
-.manover-kov-erosseg { font-size: 11px; }
-.manover-kov-cimke { flex: 1; }
-.manover-kov-auto-fail { font-size: 13px; color: var(--error); margin-top: 6px; }
-.manover-kov-info { color: #fff; font-weight: bold; }
-/* Collapsed requirements step: whole header row toggles the list */
-.manover-kov-fejlec { display: flex; align-items: center; gap: 4px; width: 100%; padding: 0; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.manover-kov-fejlec .manover-fazis-label { margin-bottom: 0; }
-.manover-kov-nyil { font-size: 18px; margin-left: 0; }
-.manover-kov-eredmeny { margin-left: auto; }
-.manover-kov-normal { color: #e0b84a; }
-.manover-hatrany2 { color: #e0b84a; font-weight: bold; }
-.manover-fazis-magyarazat { font-size: 12px; color: #8fb3d9; line-height: 1.4; margin-bottom: 6px; }
-
-.manover-dobas-veg { margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 15px; font-weight: 600; text-align: center; }
-.manover-veg-sikeres { background: rgba(76, 175, 80, 0.12); color: var(--success); }
-.manover-veg-sikertelen { background: rgba(244, 67, 54, 0.1); color: var(--error); }
-.manover-veg-buntetve { background: rgba(212, 160, 23, 0.14); color: #e0b84a; }
-/* Végeredmény-sávba ágyazott VÉ-csökkentés gomb (rontott V): a sáv alján, középen, kerettel. */
-.manover-ve-csokk-btn { display: block; margin: 10px auto 2px; padding: 6px 16px; border-radius: 16px; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.manover-ve-csokk-btn:hover { background: rgba(244, 67, 54, 0.12); }
-.manover-ve-csokk-hint { font-weight: 400; opacity: 0.85; }
-/* Pulzáló figyelemfelhívás (mint a Sebzés „Ellenfél páncél" választó) - a rontott V utáni teendő. */
-.manover-ve-csokk-pulse { animation: manover-ve-csokk-pulzal 1.2s ease-in-out infinite; }
-.manover-dobas-hatas { font-size: 12px; font-weight: normal; color: var(--text-dim); margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-.manover-dobas-hatas-mondat { overflow-wrap: anywhere; white-space: normal; line-height: 1.4; }
-
-/* Manőver dobás: a kockadobás eredménye (tap → törlés/újradobás) */
-.manover-dobas-eredmeny {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  margin: 4px auto 0; padding: 4px 12px;  /* 4px top = 14px gap above, matching the 14px below (fázis-info 6px + chips 8px) */
-  background: none; border: 1px solid var(--border); border-radius: 8px;
-  color: inherit;
-}
-/* The number itself is the re-roll tap target (the chevron beside it toggles the breakdown) */
-.manover-dobas-cel { font-size: 15px; margin-top: -4px; }
-.manover-dobas-szam { background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 
 /* =============================================
    Támadó / Célzó dobás - képlet-központú elrendezés (2026-11)
@@ -423,12 +281,9 @@
 .dobas-keplet-op { color: var(--text-dim); font-weight: normal; }
 .dobas-keplet-kezi.sebzes-stat-pos { color: var(--success); }
 .dobas-keplet-kezi.sebzes-stat-neg { color: var(--error); }
-.dobas-keplet-ve { color: var(--warning); }  /* same size as the CÉ value */
 .dobas-keplet-al { font-size: 12px; color: var(--text-dim); text-align: center; }
-/* Modifier pills + E/H box share one column: the wider of the two sets the width (no wrapping) */
-.dobas-oszlop { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; max-width: 100%; }
 /* Sebzés popup: fixed width, so nothing inside resizes with the Előny/Hátrány label or its source lines */
-/* (.tamado-dobas-popup prefix: beats that rule's own width: 100%, which comes later in HarcScreen.css) */
+/* (.tamado-dobas-popup prefix: beats that rule's own width: 100%, which comes later) */
 .tamado-dobas-popup.sebzes-popup-fix { width: min(300px, 84vw); }
 /* Előny/Hátrány box: thin border around the stepper + its sources; the stepper fills the box */
 .elony-blokk { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--border-light); border-radius: 10px; }
@@ -438,8 +293,8 @@
 .elony-lepteto-pm { width: 44px; background: var(--input-bg); border: none; color: var(--text-soft); font-size: 20px; cursor: pointer; }
 .elony-lepteto-pm:disabled { opacity: 0.3; cursor: default; }
 .elony-lepteto-ertek { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: bold; color: var(--text-soft); }
-.elony-lepteto-ertek.elony { color: #81c784; background: rgba(76, 175, 80, 0.12); }
-.elony-lepteto-ertek.hatrany { color: #e08a8a; background: rgba(199, 106, 106, 0.12); }
+.elony-lepteto-ertek.elony { color: var(--color-elony); background: var(--bg-siker); }
+.elony-lepteto-ertek.hatrany { color: var(--color-hatrany); background: var(--bg-talalat); }
 /* Sebzés: frameless E/H block (label + stepper + sources); the stepper value is text-coloured only (less green) */
 .elony-blokk-nyitott { width: 100%; display: flex; flex-direction: column; gap: 4px; }
 .elony-blokk-nyitott .elony-lepteto-ertek.elony, .elony-blokk-nyitott .elony-lepteto-ertek.hatrany { background: none; }
@@ -447,8 +302,8 @@
 /* Sources under the stepper */
 .forras-lista { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: var(--text-dim); text-align: center; }
 .forras-badge { font-weight: bold; }
-.forras-badge.előny, .forras-badge.enyhít { color: #81c784; }
-.forras-badge.hátrány { color: #e08a8a; }
+.forras-badge.előny, .forras-badge.enyhít { color: var(--color-elony); }
+.forras-badge.hátrány { color: var(--color-hatrany); }
 /* Situational státusz rows: toggle, off = dimmed + dashed */
 /* width: 0 + min-width: 100% - the long situational rows wrap instead of widening the popup */
 .forras-szit { margin-top: 4px; width: 0; min-width: 100%; }
@@ -490,29 +345,18 @@
   display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px;
   border: 1px solid var(--border-input); background: var(--input-bg); color: var(--text); font-size: 14px; cursor: pointer; text-align: left;
 }
-.pancel-bestia-sor.active { background: rgba(144, 202, 249, 0.22); border-color: transparent; font-weight: bold; }
+.pancel-bestia-sor.active { background: var(--bg-taktika-aktiv); border-color: transparent; font-weight: bold; }
 .pancel-bestia-pelda { color: var(--text-dim); font-weight: normal; }
 .pancel-sav-valassz { color: var(--warning); text-transform: none; }
 .pancel-sav-gombok { display: flex; border: 1px solid var(--border-input); border-radius: 6px; overflow: hidden; }
 /* Not chosen yet: faded red frame (same tone as the Talált button) */
-.pancel-sav-kell .pancel-sav-gombok { border-color: #c76a6a; }
+.pancel-sav-kell .pancel-sav-gombok { border-color: var(--color-talalat); }
 .pancel-sav-gombok button {
   flex: 1; padding: 7px 0; background: none; border: none; border-left: 1px solid var(--border-input);
   color: var(--text-soft); font-size: 12px; cursor: pointer;
 }
 .pancel-sav-gombok button:first-child { border-left: none; }
-.pancel-sav-gombok button.active { background: #3a3f58; color: var(--text); font-weight: bold; }  /* stronger: the only mandatory choice */
-/* Támadó dobás result: Talált / Nem talált pair */
-.talalat-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-.talalat-gomb {
-  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px;
-  border-radius: 8px; cursor: pointer; font: inherit;
-  border: 1px solid var(--border-input); background: var(--input-bg); color: var(--text);
-}
-.talalat-gomb b { font-size: 16px; }
-.talalat-gomb span { font-size: 11px; color: var(--text-dim); }
-.talalat-gomb.talalt { border-color: #c76a6a; background: rgba(199, 106, 106, 0.12); }
-.talalat-gomb.talalt b { color: #e08a8a; }
+.pancel-sav-gombok button.active { background: var(--bg-skala-aktiv); color: var(--text); font-weight: bold; }  /* stronger: the only mandatory choice */
 /* Sebzés popup roll button: light blue (same as the TÉ value in the Harc fül header) instead of red */
 .tamado-sebzes-btn.sebzes-dobas-btn {
   color: var(--color-taktika);
@@ -531,10 +375,6 @@
 
 /* Override button in the block-info popups (TiltvaInfoPopup, KÉ automatikus kudarc): secondary look */
 .tiltva-felulbiral-btn { background: transparent; border: 1px solid var(--border-input); color: var(--text-soft); }
-
-/* Manőver: outside-click confirm buttons (Folytatás / Megszakítás) */
-.manover-megszakitas-gombok { display: flex; gap: 8px; justify-content: center; }
-.manover-megszakitas-gombok .he-field-btn { height: 36px; }
 /* Lekerül gomb (yaml `lekerül`): kettős villanás megjelenéskor. */
 .lekerul-gomb { animation: lekerul-villan 1.2s ease-in-out 2; }
 .lekerul-gomb:disabled { opacity: 0.6; cursor: default; animation: none; }
@@ -545,3 +385,334 @@
 @media (prefers-reduced-motion: reduce) {
   .lekerul-gomb { animation: none; }
 }
+
+/* Szituációs módosítók popup */
+.kep-proba-szit-popup {
+  max-width: min(420px, 92vw);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.kep-proba-szit-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kep-proba-szit-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.kep-proba-szit-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.kep-proba-szit-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kep-proba-szit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.kep-proba-szit-item:active { opacity: 0.7; }
+.kep-proba-szit-item-active {
+  border-color: var(--text-muted);
+  background: rgba(136, 136, 136, 0.12);
+}
+.kep-proba-szit-item-active.kep-proba-szit-pos {
+  border-color: var(--success);
+  background: rgba(80, 200, 120, 0.12);
+}
+.kep-proba-szit-item-active.kep-proba-szit-neg {
+  border-color: var(--danger);
+  background: rgba(230, 80, 80, 0.12);
+}
+.kep-proba-szit-val {
+  font-family: monospace;
+  font-weight: 700;
+  min-width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.kep-proba-szit-desc {
+  opacity: 0.85;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kep-proba-szit-pos .kep-proba-szit-val { color: var(--success); }
+.kep-proba-szit-neg .kep-proba-szit-val { color: var(--danger); }
+span.kep-proba-szit-pos { color: var(--success); font-weight: 700; }
+span.kep-proba-szit-neg { color: var(--danger); font-weight: 700; }
+.kep-proba-szit-old { color: var(--text-muted); font-weight: 400; }
+.kep-proba-szit-arrow { color: var(--text-muted); margin: 0 3px; font-size: 11px; }
+.kep-proba-szit-new { color: var(--success); font-weight: 700; }
+.kep-proba-szit-enyhitett .kep-proba-szit-desc { color: var(--text-light); }
+.kep-proba-szit-sum-footer {
+  margin-top: 10px;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --- KÉ dobás popup --- */
+.ke-dobas-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 32px;
+}
+
+.ke-dobas-header {
+  font-size: var(--ablakcim-meret);
+  font-weight: bold;
+  color: var(--text);
+  text-align: center;
+}
+
+.sebzes-reset-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 1;  /* above the positioned .dobas-fejlec header row, which otherwise swallows the taps */
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: var(--text);
+  opacity: 0.8;
+  padding: 0;
+  line-height: 1;
+}
+
+.ke-dobas-result {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--text);
+  font-family: monospace;
+}
+
+.ke-dobas-detail {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.ke-dobas-result-vs-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ke-dobas-result-vs {
+  font-size: 16px;
+  color: var(--text-dim);
+}
+
+.ke-dobas-result-cel {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--text-dim);
+  font-family: monospace;
+}
+
+.ke-dobas-siker {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--success);
+}
+
+.ke-dobas-sikertelen {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--error);
+}
+
+/* --- Támadó dobás popup --- */
+.tamado-dobas-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  min-width: 240px;
+  /* A popup a (kep-prompt) wrapper teljes szélességét töltse ki, ne a leghosszabb belső
+     szöveghez nőjön - a wrapper max-width-je (lásd .tamado-dobas-wrapper) korlátoz, a hosszú
+     megjegyzés-szövegek azon belül tördelnek. */
+  width: 100%;
+  box-sizing: border-box;
+  max-width: min(420px, 92vw);
+  position: relative;
+}
+
+.tamado-dobas-btn {
+  padding: 12px 32px;
+  border: 1px solid var(--success);
+  border-radius: 6px;
+  background: var(--bg-siker);
+  color: var(--success);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 4px;
+}
+/* Disabled (e.g. a próba with no target picked yet): faded, not clickable */
+.tamado-dobas-btn:disabled { opacity: 0.4; cursor: default; }
+
+.tamado-sebzes-btn {
+  padding: 12px 32px;
+  border: 1px solid var(--color-talalat);
+  border-radius: 6px;
+  background: var(--bg-talalat);
+  color: var(--color-hatrany);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.tamado-sebzes-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tamado-sebzes-btn-hint {
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--color-taktika);
+}
+
+.tamado-ve-csokkentes-btn {
+  padding: 10px 32px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+@keyframes extrak-pulzal {
+  0%, 100% { border-color: var(--border-input); box-shadow: none; }
+  50% { border-color: var(--warning); box-shadow: 0 0 6px 1px rgba(255, 179, 0, 0.45); }
+}
+.extrak-badge-aktív { background: var(--bg-siker-eros); color: var(--success); }
+.extrak-badge-inaktív { background: rgba(120, 120, 120, 0.2); color: var(--text-dim); }
+.extrak-badge-km { background: rgba(255, 179, 0, 0.18); color: var(--warning); }
+
+/* A Támadó dobás popup wrapper (kep-prompt) max-szélessége: a hosszú megjegyzés-szöveg ne
+   feszítse a wrappert korlátlanul (a .kep-prompt alap nem ad max-width-et). */
+.tamado-dobas-wrapper {
+  max-width: min(420px, 92vw);
+}
+
+/* --- Dobás info (active effects, informational) --- */
+.dobas-info-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dobas-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  /* A sor töltse ki a listát, hogy a hosszú szöveg a boxon belül tördeljön (ne feszítse a popupot). */
+  width: 100%;
+  min-width: 0;
+}
+
+.dobas-info-badge {
+  font-weight: bold;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.dobas-info-badge.előny {
+  color: var(--success);
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.dobas-info-badge.hátrány {
+  color: var(--warning);
+  background: rgba(255, 152, 0, 0.1);
+}
+
+.dobas-info-badge.enyhít {
+  color: var(--color-taktika);
+  background: rgba(144, 202, 249, 0.1);
+}
+
+.dobas-info-badge.sp {
+  color: var(--color-fortely);
+  background: rgba(206, 147, 216, 0.1);
+}
+
+.dobas-info-badge.note {
+  color: var(--warning);
+}
+
+.dobas-notes .dobas-info-source {
+  color: var(--warning);
+  font-size: 12px;
+}
+
+.dobas-info-source {
+  color: var(--text-dim);
+  font-size: 11px;
+  white-space: pre-line;
+  /* Flex-gyerekként engedje a tördelést, ne feszítse a popupot a szöveg hosszáig. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --- Dobás button row (button + manual dice icon) --- */
+.dobas-btn-row {
+  display: flex;
+  align-items: stretch;  /* every button in the row (Dobás, kézi dobás) has the same height */
+  gap: 12px;
+  margin-top: 4px;
+  width: 100%;
+}
+/* The row already has the top margin; the roll buttons' own margin would offset them from the kézi button */
+.dobas-btn-row > .tamado-dobas-btn, .dobas-btn-row > .tamado-sebzes-btn { margin-top: 0; }
+.dobas-btn-row > .manual-dice-kez { height: auto; width: 48px; }
+.dobas-btn-row > button:first-child,
+.dobas-btn-row > .tamado-dobas-btn,
+.dobas-btn-row > .tamado-sebzes-btn {
+  flex: 1;
+}
+
+/* --- Popup helpers --- */
+.harc-popup-label { display: block; font-size: var(--ablakcim-meret); font-weight: bold; text-align: center; }
+.harc-popup-text { font-size: 15px; color: var(--text); }
+.harc-popup-col { font-size: 15px; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+.harc-popup-detail { font-size: 13px; color: var(--text-dim); padding-left: 4px; }

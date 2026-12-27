@@ -1,7 +1,7 @@
 import type { Fortely } from '../types';
 import type { KiterjesztesEntry } from '../data-loader';
 import type { ModositoTabla, ModositoSor, PróbaEnyhítés, PróbaKonstansok } from '../data-types';
-import { PRÓBA_IMMUNITÁS_KÜSZÖB } from '../../ui-constants';
+import { PRÓBA_IMMUNITÁS_KÜSZÖB } from '../data-types';
 import { helyettesítésSzint } from './proba-common';
 
 /**
@@ -120,23 +120,21 @@ function enyhítettSor(próbaEnyhítések: PróbaEnyhítés[], kategória: strin
   return enyhítettSorRészletes(próbaEnyhítések, kategória, sor).érték;
 }
 
+/** The rows picked in the módosító tables: the one of a single table, every switched-on one of a multi table. */
+export function kiválasztottSorok(
+  táblák: ModositoTabla[], szitMods: Record<string, number>, multiMods: Record<string, boolean[]>,
+): { kategória: string; sor: ModositoSor }[] {
+  return táblák.flatMap(({ mód, kategória, sorok }) => sorok
+    .filter((_, i) => (mód === 'multi' ? multiMods[kategória]?.[i] : szitMods[kategória] === i))
+    .map(sor => ({ kategória, sor })));
+}
+
 /** A kiválasztott szituációs módosítók összege (single + multi táblák). */
 export function calcSzitModÖsszeg(
-  módosítóTáblák: ModositoTabla[],
-  szitMods: Record<string, number>,
-  multiMods: Record<string, boolean[]>,
-  próbaEnyhítések: PróbaEnyhítés[],
+  módosítóTáblák: ModositoTabla[], szitMods: Record<string, number>, multiMods: Record<string, boolean[]>, próbaEnyhítések: PróbaEnyhítés[],
 ): number {
-  return módosítóTáblák.reduce((sum, t) => {
-    if (t.mód === 'multi') {
-      const flags = multiMods[t.kategória];
-      if (!flags) return sum;
-      return sum + t.sorok.reduce((s, sor, i) => s + (flags[i] ? enyhítettSor(próbaEnyhítések, t.kategória, sor) : 0), 0);
-    }
-    const idx = szitMods[t.kategória];
-    if (idx == null || idx < 0) return sum;
-    return sum + enyhítettSor(próbaEnyhítések, t.kategória, t.sorok[idx]);
-  }, 0);
+  return kiválasztottSorok(módosítóTáblák, szitMods, multiMods)
+    .reduce((összeg, { kategória, sor }) => összeg + enyhítettSor(próbaEnyhítések, kategória, sor), 0);
 }
 
 /**

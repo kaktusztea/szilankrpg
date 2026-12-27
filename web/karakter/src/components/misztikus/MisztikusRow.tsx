@@ -1,42 +1,37 @@
 import { Ikon } from '../common/Ikon';
 import type { KepzettsegDef, KiterjesztesEntry } from '../../engine/data-loader';
-import type { Tulajdonsagok } from '../../engine/types';
-import { KÉPZETTSÉG_SZINT_MAGAS } from '../../ui-constants';
+import { képzettségSzintOsztály } from '../formatters';
 import { KepzettsegDetails } from '../KepzettsegDetails';
 
 interface MisztikusRowProps {
+  /** Full name; of the "Csoport: név" form only the name is shown (the section title says the rest). */
   név: string;
   szint: number;
   maxSzint: number;
-  canDelete?: boolean;
-  warning?: boolean;
+  warning: boolean;
   gameMode: boolean;
-  infoOpen?: boolean;
+  infoOpen: boolean;
   def?: KepzettsegDef;
-  kit?: KiterjesztesEntry[];
+  kit: KiterjesztesEntry[];
   fortélyFokok: Record<string, number>;
-  tulajdonságok: Tulajdonsagok;
   onEdit: () => void;
+  /** Missing = the row cannot be deleted. */
   onDelete?: () => void;
-  onInfoToggle?: () => void;
+  onInfoToggle: () => void;
 }
 
-export function MisztikusRow({ név, szint, maxSzint, canDelete = true, warning = false, gameMode, infoOpen, def, kit, fortélyFokok, tulajdonságok: _tulajdonságok, onEdit, onDelete, onInfoToggle }: MisztikusRowProps) {
-  const displayName = név.includes(':') ? név.split(':')[1].trim() : név;
-  const szintClass = `kep-szint${szint > maxSzint ? ' kep-over' : szint >= KÉPZETTSÉG_SZINT_MAGAS ? ' kep-szint-high' : ''}`;
-
+export function MisztikusRow({ név, szint, maxSzint, warning, gameMode, infoOpen, def, kit, fortélyFokok, onEdit, onDelete, onInfoToggle }: MisztikusRowProps) {
+  const rövidNév = név.includes(':') ? név.split(':')[1].trim() : név;
   return (
-    <div className="kep-row-wrapper">
-      <div className="item-row miszt-row" onClick={() => gameMode ? onInfoToggle?.() : onEdit()}>
-        <span className={`miszt-row-name${warning ? ' miszt-row-warn' : ''}`}>{displayName}</span>
-        {canDelete && !gameMode && (
-          <button className="item-delete" onClick={e => { e.stopPropagation(); onDelete?.(); }}><Ikon név="bezár" /></button>
+    <div className="item-wrapper">
+      <div className="item-row miszt-row" onClick={gameMode ? onInfoToggle : onEdit}>
+        <span className={`miszt-row-name${warning ? ' miszt-row-warn' : ''}`}>{rövidNév}</span>
+        {onDelete && !gameMode && (
+          <button className="item-delete" onClick={e => { e.stopPropagation(); onDelete(); }}><Ikon név="bezár" /></button>
         )}
-        <strong className={szintClass}>{szint}</strong>
+        <strong className={képzettségSzintOsztály(szint, szint > maxSzint)}>{szint}</strong>
       </div>
-      {gameMode && infoOpen && def && (
-        <KepzettsegDetails def={def} kit={kit || []} fortélyFokok={fortélyFokok} />
-      )}
+      {gameMode && infoOpen && def && <KepzettsegDetails def={def} kit={kit} fortélyFokok={fortélyFokok} />}
     </div>
   );
 }

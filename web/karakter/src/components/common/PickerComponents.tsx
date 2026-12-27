@@ -1,16 +1,20 @@
 import './common.css';
+import { előjeles, előjelSzerint, tartomány } from '../../engine/utils';
 /** Radios row - compact numbered buttons (MF fok, végtagvédettség, rongálódás, stb.) */
-export function FokRadios({ values, current, onSelect, szín }: {
+export function FokRadios({ values, current, onSelect, szín, feliratok }: {
   values: number[];
   current: number;
   onSelect: (v: number) => void;
   /** Selected chip color: fortély purple for fortély fok pickers (default: green). */
   szín?: 'fortely';
+  /** Words instead of the numbers (e.g. language levels): wider buttons. */
+  feliratok?: Record<number, string>;
 }) {
+  const osztály = `fort-fok-btn${szín ? ` szin-${szín}` : ''}${feliratok ? ' fort-fok-btn-wide' : ''}`;
   return (
     <div className="fort-fok-radios">
       {values.map(n => (
-        <button key={n} className={`fort-fok-btn${szín ? ` szin-${szín}` : ''}${current === n ? ' active' : ''}`} onClick={() => onSelect(n)}>{n}</button>
+        <button key={n} className={`${osztály}${current === n ? ' active' : ''}`} onClick={() => onSelect(n)}>{feliratok?.[n] ?? n}</button>
       ))}
     </div>
   );
@@ -49,15 +53,15 @@ export function IdeaSkala({ minIdea, maxIdea, current, onSelect, onKész, előn�
   onKész: () => void;
   előnézet?: IdeaElőnézet[];
 }) {
-  const értékek = Array.from({ length: maxIdea - minIdea + 1 }, (_, i) => minIdea + i);
+  const osztály = (n: number) => `idea-skala-cella ${előjelSzerint(n, 'poz', 'neg', 'nulla')}${current === n ? ' active' : ''}`;
   return (
     <div className="idea-skala">
       <div className="idea-skala-sor">
-        {értékek.map(n => (
+        {tartomány(minIdea, maxIdea).map(n => (
           <button key={n} type="button" aria-pressed={current === n}
-            className={`idea-skala-cella${n < 0 ? ' neg' : n > 0 ? ' poz' : ' nulla'}${current === n ? ' active' : ''}`}
+            className={osztály(n)}
             onClick={() => (n === current ? onKész() : onSelect(n))}>
-            {n > 0 ? `+${n}` : n}
+            {előjeles(n)}
           </button>
         ))}
       </div>
@@ -68,7 +72,7 @@ export function IdeaSkala({ minIdea, maxIdea, current, onSelect, onKész, előn�
               <span className="idea-elonezet-cimke">{e.címke}</span>
               <span className="idea-elonezet-ertek">
                 {e.érték}
-                {e.változás ? <span className={e.változás > 0 ? 'idea-poz' : 'idea-neg'}> {e.változás > 0 ? '+' : ''}{e.változás}</span> : null}
+                {e.változás ? <span className={e.változás > 0 ? 'idea-poz' : 'idea-neg'}> {előjeles(e.változás)}</span> : null}
               </span>
             </div>
           ))}
@@ -90,7 +94,7 @@ export function SzintGrid({ current, maxSzint, onSelect, label }: {
     <>
       <label>{label}</label>
       <div className="kep-szint-grid">
-        {Array.from({ length: maxSzint }, (_, i) => i + 1).map(n => (
+        {tartomány(1, maxSzint).map(n => (
           <button key={n} className={`fort-fok-btn szin-kepzettseg${current === n ? ' active' : ''}`} onClick={() => onSelect(n)}>{n}</button>
         ))}
       </div>

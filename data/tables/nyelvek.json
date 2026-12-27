@@ -1,39 +1,150 @@
 [
-    { "név": "Közös (pyarroni)", "csoport": "Godoni" },
-    { "név": "Syburri", "csoport": "Godoni" },
-    { "név": "Shadoni/Gorviki", "csoport": "Godoni" },
-    { "név": "Aszisz", "csoport": "Általános" },
-    { "név": "Emrelin", "csoport": "Általános" },
-    { "név": "Erv", "csoport": "Általános" },
-    { "név": "Dwoon", "csoport": "Általános" },
-    { "név": "Dzsadal", "csoport": "Általános" },
-    { "név": "Dzsad/Dzsenn", "csoport": "Általános" },
-    { "név": "Dzsad - Fayumi", "csoport": "Általános" },
-    { "név": "Dzsad - Gredh", "csoport": "Általános" },
-    { "név": "Sinemosi", "csoport": "Általános" },
-    { "név": "Tiadlani", "csoport": "Általános" },
-    { "név": "Dolamin", "csoport": "Általános" },
-    { "név": "Enoszukei", "csoport": "Általános" },
-    { "név": "Ilanori", "csoport": "Általános" },
-    { "név": "Lupár", "csoport": "Általános" },
-    { "név": "Dakh", "csoport": "Általános" },
-    { "név": "Kráni/Khors", "csoport": "Általános" },
-    { "név": "Niarei", "csoport": "Általános" },
-    { "név": "Yanna'an", "csoport": "Általános" },
-    { "név": "Eme-Chran", "csoport": "Crantai" },
-    { "név": "Anagmar", "csoport": "Crantai" },
-    { "név": "Amund", "csoport": "Faj" },
-    { "név": "Aquir", "csoport": "Faj" },
-    { "név": "Csaska", "csoport": "Faj" },
-    { "név": "Elf", "csoport": "Faj" },
-    { "név": "Gnóm", "csoport": "Faj" },
-    { "név": "Ork", "csoport": "Faj" },
-    { "név": "Törpe - Híl", "csoport": "Faj" },
-    { "név": "Törpe - Vanír", "csoport": "Faj" },
-    { "név": "Snil", "csoport": "Faj" },
-    { "név": "Ókyr", "csoport": "Kyr" },
-    { "név": "Godorai", "csoport": "Kyr" },
-    { "név": "Ryeki", "csoport": "Kyr" },
-    { "név": "Toroni", "csoport": "Kyr" },
-    { "név": "Köztoroni", "csoport": "Kyr" }
+  {
+    "név": "Közös (pyarroni)",
+    "kategória": "Godoni"
+  },
+  {
+    "név": "Syburri",
+    "kategória": "Godoni"
+  },
+  {
+    "név": "Shadoni/Gorviki",
+    "kategória": "Godoni"
+  },
+  {
+    "név": "Aszisz",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Emrelin",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Erv",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dwoon",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dzsadal",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dzsad/Dzsenn",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dzsad - Fayumi",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dzsad - Gredh",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Sinemosi",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Tiadlani",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dolamin",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Enoszukei",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Ilanori",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Lupár",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Dakh",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Kráni/Khors",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Niarei",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Yanna'an",
+    "kategória": "Általános"
+  },
+  {
+    "név": "Eme-Chran",
+    "kategória": "Crantai"
+  },
+  {
+    "név": "Anagmar",
+    "kategória": "Crantai"
+  },
+  {
+    "név": "Amund",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Aquir",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Csaska",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Elf",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Gnóm",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Ork",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Törpe - Híl",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Törpe - Vanír",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Snil",
+    "kategória": "Faj"
+  },
+  {
+    "név": "Ókyr",
+    "kategória": "Kyr"
+  },
+  {
+    "név": "Godorai",
+    "kategória": "Kyr"
+  },
+  {
+    "név": "Ryeki",
+    "kategória": "Kyr"
+  },
+  {
+    "név": "Toroni",
+    "kategória": "Kyr"
+  },
+  {
+    "név": "Köztoroni",
+    "kategória": "Kyr"
+  }
 ]

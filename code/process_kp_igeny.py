@@ -5,10 +5,10 @@ Simplified processor for the KP table in the markdown file.
 
 - Finds the section between START_TAG and END_TAG.
 - If a fenced code block exists (```), uses its inner content; otherwise uses the whole section.
-- Parses lines like: "1.szint:   6 KP   (+6KP)" and emits JSON to the output file.
+- Parses lines like: "1.szint:   3 KP   (+3KP)" and emits [{szint, kp}] JSON to the output file.
 
 Usage:
-    python code/process_kp_igeny2.py [input_md] [output_json]
+    python code/process_kp_igeny.py [input_md] [output_json]
 """
 from pathlib import Path
 import re
@@ -21,7 +21,7 @@ DEFAULT_OUTPUT = Path("data/tables/kepzettseg_kp.json")
 START_TAG = "<!-- tag: md_codeblock_kepzettsegkp_start -->"
 END_TAG = "<!-- tag: md_codeblock_kepzettsegkp_end -->"
 
-LINE_RE = re.compile(r"^\s*(\d+)\.szint:\s*(\d+)\s*KP\s*\(\s*(\+?\d+KP)\s*\)", re.I)
+LINE_RE = re.compile(r"^\s*(\d+)\.szint:\s*(\d+)\s*KP\s*\(\s*\+?\d+KP\s*\)", re.I)
 
 def main(argv):
     in_path = Path(argv[1]) if len(argv) > 1 else DEFAULT_INPUT
@@ -53,15 +53,10 @@ def main(argv):
         m = LINE_RE.match(line)
         if not m:
             continue
-        level, kp, diff = m.group(1), m.group(2), m.group(3)
-        entries.append({
-            "Képzettség Szint": level,
-            "KP igény": kp,
-            "Diff": diff
-        })
+        entries.append({"szint": int(m.group(1)), "kp": int(m.group(2))})
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(entries, ensure_ascii=False, indent=4), encoding="utf-8")
+    out_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if not entries:
         print("WARN: No KP lines parsed. Section found but no matching lines.", file=sys.stderr)

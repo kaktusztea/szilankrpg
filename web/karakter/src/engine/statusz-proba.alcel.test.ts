@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
-import { calcStátuszPróbaEH, próbaÉrzékek } from './statusz-proba';
+import { calcStátuszPróbaEH, calcStátuszTulajdonságPróbaEH, próbaÉrzékek } from './statusz-proba';
 import { státuszDef } from './lookup';
 
 /** Alcél "képzettség:<id>" (§42.4, 2026-10-17 óta id): a státusz-hatás csak a megnevezett képzettség próbájára hat. */
@@ -43,4 +43,14 @@ describe('statusz-proba - alcél prefix-alak', () => {
     expect(próbaÉrzékek(['érzékvesztés: Hallás (1)'], data.statuszok, data.esemenyek, 'észlelés', 'világi', 'intelligencia').érintett).toEqual([]);
     expect(próbaÉrzékek(['érzékvesztés: Hallás (1)'], data.statuszok, data.esemenyek, null, '', 'érzékenység').érintett).toEqual(['Hallás']);
   });
+});
+
+/** md/010_11 defines it, no státusz uses it now: checked with a made-up one. */
+it('nem-harci próba: minden Képzettségpróba a harciakon kívül, Tulajdonságpróba nem', () => {
+  const data = loadGameDataSync();
+  const teszt = { ...státuszDef(data, 'félelem')!, id: 'teszt', fokok: [{ fok: 1, alcím: '', hatások: [{ mód: 'hátrány', érték: -1, cél: 'nem_harci_próba' }] }] };
+  const defs = [...data.statuszok, teszt] as typeof data.statuszok;
+  const szint = (kulcs: string, csoport: string) => calcStátuszPróbaEH(['teszt (1)'], defs, data.esemenyek, kulcs, csoport).szint;
+  expect([szint('lexikum', 'tudományos'), szint('harcmodor/kardvívás', 'harci')]).toEqual([-1, 0]);
+  expect(calcStátuszTulajdonságPróbaEH(['teszt (1)'], defs, data.esemenyek, 'erő').szint).toBe(0);
 });

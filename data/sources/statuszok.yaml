@@ -353,6 +353,7 @@ státuszok:
     - hatás: pszi_elvesztése
 - id: fizikai
   név: Fizikai
+  automatikus: akadály
   kategória: fizikai
   többszörös: false
   alkategóriák: []
@@ -638,6 +639,7 @@ státuszok:
       cél: szellemi_próba
 - id: sérült
   név: Sérült
+  automatikus: sérülés
   kategória: fizikai
   többszörös: false
   alkategóriák: []

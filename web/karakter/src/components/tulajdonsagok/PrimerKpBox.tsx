@@ -1,4 +1,3 @@
-import type { Kepzettseg } from '../../engine/types';
 import { useMemo } from 'react';
 import type { GameData } from '../../engine/data-loader';
 import type { Karakter } from '../../engine/types';
@@ -7,14 +6,10 @@ import { calcPrimerKp, type KpDetail } from './primerKpCalc';
 interface Props {
   data: GameData;
   karakter: Karakter;
-  képzettségek: Kepzettseg[];
 }
 
-export function PrimerKpBox({ data, karakter, képzettségek }: Props) {
-  const kpData = useMemo(
-    () => calcPrimerKp(data, karakter, képzettségek),
-    [data, karakter, képzettségek]
-  );
+export function PrimerKpBox({ data, karakter }: Props) {
+  const kpData = useMemo(() => calcPrimerKp(data, karakter), [data, karakter]);
 
   const pct = (v: number) => kpData.total > 0 ? Math.round(v / kpData.total * 100) : 0;
 

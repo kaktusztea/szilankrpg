@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc/harc-computed';
 import type { Karakter, Session } from './types';
 import { gyűjtStátuszEffektek } from './effekt';
@@ -11,7 +9,7 @@ import { getMinFegyverhosszWarning } from './taktika/helyzet-helpers';
 /** Helyzet-hatások saját oldali alkalmazása (§42 4a) - valós adat, teszt-karakter. */
 describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bővítésbe', () => {
   const data = loadGameDataSync();
-  const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const k = loadTestKarakter(2);
   const hc = (helyzetek: string[]) => {
     const session = { ...k.session, aktív_helyzetek: helyzetek } as Session;
     return calcHarcComputed(data, { ...k, session }, session);
@@ -72,7 +70,7 @@ describe('helyzet-effektek: VÉ a harcértékbe, vé_csökkentés a popup-bőví
 describe('státusz-effektek (§42 4b-2)', () => {
   const data = loadGameDataSync();
   // teszt3: a Meneth 2 támadás/kör (a korlát-teszt így nem teljesülhet üresen)
-  const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter/test_karakter3.json'), 'utf-8'));
+  const k = loadTestKarakter(3);
   const hc = (státuszok: string[]) => {
     const session = { ...k.session, aktív_státuszok: státuszok, aktív_helyzetek: [] } as Session;
     return calcHarcComputed(data, { ...k, session }, session);
@@ -100,7 +98,7 @@ describe('státusz-effektek (§42 4b-2)', () => {
 
 describe('fortély-módosítók soronként (§42 4b-3)', () => {
   const data = loadGameDataSync();
-  const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const k = loadTestKarakter(2);
   // fegyverek: Kard, lovag (hossz 3, Kardvívás), Tőr (hossz 1, Közelharc); pajzs: közepes
   const sorok = (fortély: string, fok: number, session: Partial<Session>) => {
     const s = { ...k.session, fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '', aktív_taktikák: [], aktív_státuszok: [], aktív_helyzetek: [], ...session } as Session;

@@ -1,225 +1,191 @@
-import { balFegyver, jobbFegyver } from '../fegyver-id';
-import type { Karakter, Session } from '../types';
+import type { Karakter } from '../types';
 import type { GameData } from '../data-loader';
-import { evaluate, buildContext, filterFegyverRules, type Rule } from '../reactive';
-import { ideaDelta } from '../utils';
-import { képzettségSzint } from '../azonosito';
-import { findMfFok } from '../mf-utils';
-import { calcKétkezesHarc } from '../ketkezes';
-import { tiltásokFegyverre, fegyverOverrideÉrtékek } from '../effekt';
-import { alkalmazEffektek } from '../extrak-effekt';
 import type { ExtraHatás, FegyverAlap, FegyverMod } from '../data-types';
 import type { FegyverResult, FegyverResultMód } from './types';
-import { lookupFegyver } from '../lookup';
-import { isPusztaKéz } from './fegyver-helpers';
-import { páncélSzámInputok } from './shared';
+import { evaluate, buildContext, filterFegyverRules, type Rule } from '../reactive';
+import { ideaDelta } from '../utils';
+import { HARCMODOR_ID, képzettségSzint } from '../azonosito';
+import { findMfFok, getMfBónusz } from '../mf-utils';
+import { alkalmazEffektek } from '../extrak-effekt';
+import { harcmodorBónusz, lookupFegyver, fegyverHarcmodorElem } from '../lookup';
+import { elsődlegesMód, isPusztaKéz } from './fegyver-helpers';
+
+type TéVéSp = { TÉ: number; VÉ: number; SP: number };
+const NULLA: TéVéSp = { TÉ: 0, VÉ: 0, SP: 0 };
 
 /** Cached filtered fegyver rules (keyed by rules array reference). */
-const _fegyverRulesCache = new WeakMap<Rule[], Rule[]>();
+const fegyverRulesCache = new WeakMap<Rule[], Rule[]>();
 function getFegyverRules(allRules: Rule[]): Rule[] {
-  let cached = _fegyverRulesCache.get(allRules);
+  let cached = fegyverRulesCache.get(allRules);
   if (!cached) {
     cached = filterFegyverRules(allRules);
-    _fegyverRulesCache.set(allRules, cached);
+    fegyverRulesCache.set(allRules, cached);
   }
   return cached;
 }
 
-/**
- * SP override fortély-alapú felülírás (Természetes fegyver → Puszta kéz sebzése, l.
- * `md/fortelyok.harci/termeszetes_fegyver.md`). Ad-hoc speciális eset, mert a generátor `ököl` aktora a
- * bázisértéket adja, ezt a fortély módosítja tovább. Elsőbbsége van a helyzet/extra alap-override-dal szemben
- * (Belharc: SP 0, de Természetes fegyverrel 1 - 2026-10-16 döntés).
- */
-function calcSpOverride(fegyverNév: string, karakter: Karakter): number | null {
-  if (!isPusztaKéz(fegyverNév)) return null;
-  if (!karakter.fortélyok.some(kf => kf.id === 'természetes_fegyver')) return null;
-  return 1;
+/** One line of the weapon table: a weapon of the character, the bare hand or the shield used as a weapon. */
+export interface FegyverSor {
+  név: string;
+  /** Példány-becenév (fp.név): csak megjelenítés, a lookup / egyeztetés marad `név`. */
+  becenév?: string;
+  fDef: FegyverAlap;
+  mfFok: number;
+  /** Példány-Idea eltérése az idea_default-tól (Modell 2, §16); a fegyver-adat a default-ot már tartalmazza. */
+  ideaHatás: TéVéSp;
 }
 
-/** Fegyver sorok felépítése (karakter fegyverek + puszta kéz + pajzs) */
-export function buildFegyverRows(k: Karakter, data: GameData, pajzsFegyverNév: string | null): { név: string; becenév?: string; fDef: FegyverAlap; mfFok: number; ideaHatás: { TÉ: number; VÉ: number; SP: number } }[] {
-  const NULLA = { TÉ: 0, VÉ: 0, SP: 0 };
-  const rows: { név: string; becenév?: string; fDef: FegyverAlap; mfFok: number; ideaHatás: { TÉ: number; VÉ: number; SP: number } }[] = [];
-  const pusztaKez = lookupFegyver(data.fegyverek, 'puszta kéz');
-  if (pusztaKez) rows.push({ név: pusztaKez.név, fDef: pusztaKez, mfFok: 0, ideaHatás: NULLA });
+/** Fegyver sorok felépítése (puszta kéz + karakter fegyverek + pajzs) */
+export function buildFegyverRows(k: Karakter, data: GameData, pajzsFegyverNév: string | null): FegyverSor[] {
+  const rows: FegyverSor[] = [];
+  const pusztaKéz = lookupFegyver(data.fegyverek, 'puszta kéz');
+  if (pusztaKéz) rows.push({ név: pusztaKéz.név, fDef: pusztaKéz, mfFok: 0, ideaHatás: NULLA });
   for (const fp of k.fegyverek) {
     const fDef = lookupFegyver(data.fegyverek, fp.alap);
     if (!fDef) continue;
-    // Mesterfegyver fok: kis/nagybetű-FÜGGETLEN egyeztetés (findMfFok → toLowerCase), hogy a karakter
-    // `alap` és a fortély `spec_elem` eltérő betűzése se veszítse el a bónuszt.
-    const mfFok = findMfFok(k, data.fegyverek, fp.alap);
-    // Példány-Idea delta a idea_default-hoz képest (Modell 2, §16); a v2 harcérték a default-ot már tartalmazza.
-    const ideaHatás = ideaDelta(fp.idea, fDef.idea_default, data.fegyverIdeaTabla);
-    // Példány-becenév (fp.név): a megjelenítésben felülírja a fegyver-def nevét (lookup/egyeztetés marad fDef.név).
-    rows.push({ név: fDef.név, becenév: fp.név || undefined, fDef, mfFok, ideaHatás });
+    rows.push({
+      név: fDef.név,
+      becenév: fp.név || undefined,
+      fDef,
+      mfFok: findMfFok(k, data.fegyverek, fp.alap),
+      ideaHatás: ideaDelta(fp.idea, fDef.idea_default, data.fegyverIdeaTabla),
+    });
   }
-  if (pajzsFegyverNév) {
-    const pajzsDef = lookupFegyver(data.fegyverek, pajzsFegyverNév);
-    if (pajzsDef) rows.push({ név: pajzsDef.név, fDef: pajzsDef, mfFok: 0, ideaHatás: NULLA });
-  }
+  const pajzs = pajzsFegyverNév ? lookupFegyver(data.fegyverek, pajzsFegyverNév) : undefined;
+  if (pajzs) rows.push({ név: pajzs.név, fDef: pajzs, mfFok: 0, ideaHatás: NULLA });
   return rows;
 }
 
-/** Az elsődleges sebzéstípusú mód (a táblázat/harcérték-fejléc ezt mutatja alapból). */
-export function elsődlegesMód(fDef: FegyverAlap): FegyverMod {
-  return fDef.módok.find(m => m.sebzéstípus === 'elsődleges') ?? fDef.módok[0];
-}
-
-/** Egy mód TÉ/VÉ/SP/harckeret kiszámítása reactive engine-nel, a megosztott baseCtx-en. */
-function calcModResult(
-  mód: FegyverMod, fDef: FegyverAlap, k: Karakter, data: GameData,
-  baseCtx: Map<string, number>, fegyverRules: Rule[], mfFok: number,
-  alapOvr?: Map<string, number>,
-): FegyverResultMód {
-  const { konstansok, harcmodorBonusz } = data;
-  const harcmodorNév = konstansok.fegyver_kategória_harcmodor[fDef.kategória] ?? 'közelharc';
-  const harcmodorSzint = képzettségSzint(k.képzettségek, `harcmodor/${harcmodorNév}`);
-  const hb = harcmodorBonusz.find(b => b.szint === harcmodorSzint);
-  const mf = konstansok.mesterfegyver_bónuszok.find(b => b.fok === mfFok) ?? { TÉ: 0, VÉ: 0, SP: 0 };
-
-  // §42.3 bázis-csere (helyzet / extra, alcél felszerelés:fegyver), a fortély SP-override utána felülírhatja.
-  const alapTÉ = alapOvr?.get('TÉ') ?? mód.TÉ;
-  const alapVÉ = alapOvr?.get('VÉ') ?? mód.VÉ;
-  let alapSP = alapOvr?.get('SP') ?? mód.SP;
-  const spOvr = calcSpOverride(fDef.név, k);
-  if (spOvr !== null) alapSP = spOvr;
-
-  const fCtx = new Map(baseCtx);
-  fCtx.set('fegyver_harcmodor_TÉ', hb?.TÉ ?? 0);
-  fCtx.set('fegyver_harcmodor_VÉ', hb?.VÉ ?? 0);
-  fCtx.set('fegyver_harcmodor_szint', harcmodorSzint);
-  fCtx.set('fegyver_mód_TÉ', alapTÉ);
-  fCtx.set('fegyver_mód_VÉ', alapVÉ);
-  fCtx.set('fegyver_mód_SP', alapSP);
-  fCtx.set('fegyver_erőbónusz_limit', mód.Erőlimit);
-  fCtx.set('fegyver_sebesség', mód.Sebesség ?? 6);
-  fCtx.set('fegyver_mf_TÉ', mf.TÉ);
-  fCtx.set('fegyver_mf_VÉ', mf.VÉ);
-  fCtx.set('fegyver_mf_SP', mf.SP);
-
-  const fComp = evaluate(fegyverRules, fCtx);
-  return {
-    aktor: mód.aktor, jelleg: mód.jelleg, sebzéstípus: mód.sebzéstípus, Forgatás: mód.Forgatás,
-    TÉ: fComp.get('fegyver_TÉ') ?? 0, VÉ: fComp.get('fegyver_VÉ') ?? 0, SP: fComp.get('fegyver_SP') ?? 0,
-    Átütés: mód.Átütés,
-    támadások: fComp.get('fegyver_támadások') ?? 1, harckeret: fComp.get('fegyver_harckeret') ?? 0,
-    sebesség: mód.Sebesség ?? 6, alap_TÉ: alapTÉ, alap_VÉ: alapVÉ,
-    mf_TÉ: mf.TÉ, mf_VÉ: mf.VÉ,
-    // A rules.json fegyver_SP erőbónusz-tagja (ugyanazokból a ctx-értékekből) - csak a bontás-felirathoz.
-    sp_erőbónusz: Math.floor(Math.min(fCtx.get('tulajdonságok.erő') ?? 0, mód.Erőlimit) * (1 + (fCtx.get('fegyver_fortély_SP_erőbónusz_arány') ?? 0))),
-    sp_mf: mf.SP,
-    hk_harcmodor: harcmodorSzint,
-    hk_gyorsaság: fCtx.get('tulajdonságok.gyorsaság') ?? 0,
-    hk_mgt: fCtx.get('páncél_MGT') ?? 0,
-    hk_fortély: 0,  // pótolva a hívó oldalon (harckeret fortély-mod nem mód-specifikus)
-  };
-}
-
-/** Fegyver harcértékek kiszámítása reactive engine-nel - minden módra (Aktoronként). */
-export function calcFegyverResults(
-  fegyverRows: { fDef: FegyverAlap; mfFok: number; ideaHatás?: { TÉ: number; VÉ: number; SP: number }; becenév?: string }[],
-  k: Karakter, data: GameData,
-  fortelyMods: Record<string, number>,
-  merevvértFok: number,
-  harcmodorÖsszeg: number,
-  lookupArrays: Map<string, Record<string, number | string>[]>,
-  stringCtx: Map<string, string>,
-  precomputedPáncélMGT?: number,
-  precomputedMerevvértBüntetés?: number,
-  /** Fegyverenkénti alapérték-csere (helyzet fegyver_override + extrák, §42.3/§42.4) - pl. fegyverOverrideÉrtékek. */
-  alapOverride?: (fDef: FegyverAlap) => Map<string, number>,
-  /** Fegyverenkénti fortély-módosítók (a sor saját fegyver-feltételeivel); hiányában a globális `fortelyMods`. */
-  fortélyModsSorra?: (fDef: FegyverAlap) => Record<string, number>,
-  /** Fegyverenkénti fegyver-járulék (alap+MF+Idea) szorzó/override hatások célonként (Beszorítva, §065_03_03). */
-  járulékHatásSorra?: (fDef: FegyverAlap) => Map<string, ExtraHatás[]>,
-): FegyverResult[] {
-  const { konstansok } = data;
-  const fegyverRules = getFegyverRules(data.rules);
-
-  const baseCtx = buildContext(k.tulajdonságok, k.tsz, konstansok, {
-    HM_TÉ: k.HM_TÉ, HM_VÉ: k.HM_VÉ,
-    merevvért_fok: merevvértFok,
-    ...páncélSzámInputok(k.páncél),
-    fegyver_fortély_TÉ: fortelyMods['TÉ'], fegyver_fortély_VÉ: fortelyMods['VÉ'], fegyver_fortély_SP: fortelyMods['SP'],
-    fegyver_fortély_SP_erőbónusz_arány: fortelyMods['SP_erőbónusz_arány'] ?? 0,
-    fegyver_fortély_harckeret: fortelyMods['harckeret'],
-    harcmodor_összeg: harcmodorÖsszeg, alakzatharc_szint: 0,
-  });
-
-  if (precomputedPáncélMGT !== undefined) {
-    baseCtx.set('páncél_MGT', precomputedPáncélMGT);
-    baseCtx.set('merevvért_TÉ_büntetés', precomputedMerevvértBüntetés ?? 0);
-  } else {
-    const fullComp = evaluate(data.rules, new Map(baseCtx), lookupArrays, stringCtx);
-    baseCtx.set('páncél_MGT', fullComp.get('páncél_MGT') ?? 0);
-    baseCtx.set('merevvért_TÉ_büntetés', fullComp.get('merevvért_TÉ_büntetés') ?? 0);
-  }
-
-  return fegyverRows.map(({ fDef, mfFok, ideaHatás, becenév }) => {
-    const ovr = alapOverride?.(fDef);
-    const fm = fortélyModsSorra?.(fDef) ?? fortelyMods;
-    const sorCtx = new Map(baseCtx);
-    sorCtx.set('fegyver_fortély_TÉ', fm['TÉ'] ?? 0); sorCtx.set('fegyver_fortély_VÉ', fm['VÉ'] ?? 0); sorCtx.set('fegyver_fortély_SP', fm['SP'] ?? 0);
-    sorCtx.set('fegyver_fortély_SP_erőbónusz_arány', fm['SP_erőbónusz_arány'] ?? 0);
-    sorCtx.set('fegyver_fortély_harckeret', fm['harckeret'] ?? 0);
-    const módok = fDef.módok.map(m => calcModResult(m, fDef, k, data, sorCtx, fegyverRules, mfFok, ovr));
-    const ih = ideaHatás ?? { TÉ: 0, VÉ: 0, SP: 0 };
-    const járulék = járulékHatásSorra?.(fDef);
-    for (const m of módok) {
-      m.hk_fortély = fm['harckeret'] ?? 0;
-      // Példány-Idea delta (Modell 2): a idea_default-tól való eltérés TÉ/VÉ/SP-hatása. Default példány → 0.
-      m.TÉ += ih.TÉ; m.VÉ += ih.VÉ; m.SP += ih.SP;
-      // Fegyver-járulék post-szorzó (Beszorítva, md/065_03_03): a fegyver TÁRGY-járuléka (alap hossz-járulék
-      // + Mesterfegyver + Idea) feleződik/nullázódik; a karakter-rész (bázis + tulajdonság + HM + harcmodor-szint
-      // + harci fortélyok) érintetlen. FLOOR (§42.3). A járulékot kivonjuk, módosítjuk, visszaadjuk.
-      if (járulék?.size) {
-        for (const [cél, mező, ideaTag] of [['TÉ', 'mf_TÉ', ih.TÉ], ['VÉ', 'mf_VÉ', ih.VÉ]] as const) {
-          const hatások = járulék.get(cél);
-          if (!hatások?.length) continue;
-          const rész = (cél === 'TÉ' ? m.alap_TÉ : m.alap_VÉ) + (m[mező] as number) + ideaTag;
-          m[cél] = m[cél] - rész + alkalmazEffektek(rész, hatások);
-        }
-      }
-    }
-    const elsődleges = módok.find(m => m.sebzéstípus === 'elsődleges') ?? módok[0];
-    return { fegyver_név: fDef.név, becenév, fegyverhossz: fDef.fegyverhossz, módok, ...elsődleges, fortély: fm };
-  });
+/** The harcmodor a weapon category uses, the character's level in it and the level's TÉ / VÉ bonus. */
+export function fegyverHarcmodor(kategória: string, k: Karakter, data: Pick<GameData, 'harcmodorBonusz'> & { konstansok: Pick<GameData['konstansok'], 'fegyver_kategória_harcmodor'> }) {
+  const elem = fegyverHarcmodorElem(data, kategória);
+  const szint = képzettségSzint(k.képzettségek, `${HARCMODOR_ID}/${elem}`);
+  const { TÉ, VÉ } = harcmodorBónusz(data, szint);
+  return { elem, szint, TÉ, VÉ };
 }
 
 /**
- * Fegyversoronkénti aktív tiltások jelölése (§42.4; pl. Belharc: túl hosszú / nem Közelharc) - a fegyvertábla ⚠
- * jelzéséhez. Az ÉRTÉKEK alapérték-cseréje a calcFegyverResults `alapOverride`-jában történik (fegyverOverrideÉrtékek).
+ * The weapon's own values: a helyzet / extra may swap them (§42.3, `alapOverride`). The SP swap of the Természetes
+ * fegyver fortély (bare hand) comes last, so it wins (Belharc: SP 0, with Természetes fegyver 1 - 2026-10-16 decision).
  */
-export function jelölFegyverTiltások(
-  results: FegyverResult[], session: Session, data: GameData, aktívFeltételek: Set<string>,
-) {
-  for (const r of results) {
-    const fDef = lookupFegyver(data.fegyverek, r.fegyver_név);
-    r.tiltások = fDef ? tiltásokFegyverre(fDef, session, data, aktívFeltételek).map(t => t.id) : [];
-  }
+function alapÉrtékek(mód: FegyverMod, fDef: FegyverAlap, k: Karakter, override: Map<string, number> | undefined): TéVéSp {
+  const természetesFegyver = isPusztaKéz(fDef.név) && k.fortélyok.some(kf => kf.id === 'természetes_fegyver');
+  return {
+    TÉ: override?.get('TÉ') ?? mód.TÉ,
+    VÉ: override?.get('VÉ') ?? mód.VÉ,
+    SP: természetesFegyver ? 1 : override?.get('SP') ?? mód.SP,
+  };
 }
 
-/** Kétkezes harc + override */
-export function calcKetkezes(
-  k: Karakter, session: Session, data: GameData,
-  fortelyMods: Record<string, number>,
-  aktívFeltételek: Set<string>,
-  páncélMGT?: number,
-  merevvértBüntetés?: number,
-): (FegyverResult & { sumFegyverhossz: number }) | null {
-  if (session.fegyverfogás !== 'kétkezes') return null;
-  const jobbFp = jobbFegyver(k, session);
-  const balFp = balFegyver(k, session);
-  if (!jobbFp || !balFp) return null;
-  const result = calcKétkezesHarc({
-    jobbFp, balFp, fegyverek: data.fegyverek, karakter: k,
-    konstansok: data.konstansok, harcmodorBonusz: data.harcmodorBonusz, fortelyMods,
-    fegyverIdeaTabla: data.fegyverIdeaTabla,
-    páncélMGT, merevvértBüntetés,
-    // Kezenkénti override (pl. Belharc): mindkét fegyver a SAJÁT hossza / extrái szerint (§42.4).
-    alapOverride: fDef => fegyverOverrideÉrtékek(fDef, session, data, aktívFeltételek),
+/** Everything of a weapon row that is the same for all of its modes. */
+interface SorKontextus {
+  sor: FegyverSor;
+  karakter: Karakter;
+  data: GameData;
+  /** Character + armour + the row's fortély values, as rules.json inputs. */
+  ctx: Map<string, number>;
+  fortélyMods: Record<string, number>;
+  alapOverride: Map<string, number> | undefined;
+  járulékHatások: Map<string, ExtraHatás[]> | undefined;
+}
+
+/** Egy mód harcértékei a rules.json fegyver-szabályaival + a példány-Idea és a fegyver-járulék hatása. */
+function calcMódResult(mód: FegyverMod, c: SorKontextus): FegyverResultMód {
+  const { data, karakter: k, sor: { fDef, mfFok, ideaHatás: idea } } = c;
+  const harcmodor = fegyverHarcmodor(fDef.kategória, k, data);
+  const mf = getMfBónusz(data.konstansok, mfFok);
+  const alap = alapÉrtékek(mód, fDef, k, c.alapOverride);
+  const sebesség = mód.Sebesség ?? data.konstansok.alap_sebesség;
+
+  const ctx = new Map(c.ctx);
+  ctx.set('fegyver_harcmodor_TÉ', harcmodor.TÉ);
+  ctx.set('fegyver_harcmodor_VÉ', harcmodor.VÉ);
+  ctx.set('fegyver_harcmodor_szint', harcmodor.szint);
+  ctx.set('fegyver_mód_TÉ', alap.TÉ);
+  ctx.set('fegyver_mód_VÉ', alap.VÉ);
+  ctx.set('fegyver_mód_SP', alap.SP);
+  ctx.set('fegyver_erőbónusz_limit', mód.Erőlimit);
+  ctx.set('fegyver_sebesség', sebesség);
+  ctx.set('fegyver_mf_TÉ', mf.TÉ);
+  ctx.set('fegyver_mf_VÉ', mf.VÉ);
+  ctx.set('fegyver_mf_SP', mf.SP);
+  const számolt = evaluate(getFegyverRules(data.rules), ctx);
+
+  // Beszorítva (md/065_03_03): the weapon's part (own value + Mesterfegyver + Idea) is halved / dropped,
+  // the character's part stays.
+  const járulékVáltozás = (cél: 'TÉ' | 'VÉ'): number => {
+    const hatások = c.járulékHatások?.get(cél);
+    if (!hatások?.length) return 0;
+    const rész = alap[cél] + mf[cél] + idea[cél];
+    return alkalmazEffektek(rész, hatások) - rész;
+  };
+  const járulék_TÉ = járulékVáltozás('TÉ');
+  const járulék_VÉ = járulékVáltozás('VÉ');
+
+  return {
+    aktor: mód.aktor, jelleg: mód.jelleg, sebzéstípus: mód.sebzéstípus, Forgatás: mód.Forgatás,
+    TÉ: (számolt.get('fegyver_TÉ') ?? 0) + idea.TÉ + járulék_TÉ,
+    VÉ: (számolt.get('fegyver_VÉ') ?? 0) + idea.VÉ + járulék_VÉ,
+    SP: (számolt.get('fegyver_SP') ?? 0) + idea.SP,
+    Átütés: mód.Átütés,
+    támadások: számolt.get('fegyver_támadások') ?? 1,
+    harckeret: számolt.get('fegyver_harckeret') ?? 0,
+    sebesség,
+    alap_TÉ: alap.TÉ, alap_VÉ: alap.VÉ, alap_SP: alap.SP,
+    harcmodor: harcmodor.elem, harcmodor_TÉ: harcmodor.TÉ, harcmodor_VÉ: harcmodor.VÉ,
+    mf_TÉ: mf.TÉ, mf_VÉ: mf.VÉ,
+    idea_TÉ: idea.TÉ, idea_VÉ: idea.VÉ, idea_SP: idea.SP,
+    járulék_TÉ, járulék_VÉ,
+    erőlimit: mód.Erőlimit,
+    sp_erőbónusz: erőbónusz(k, mód.Erőlimit, c.fortélyMods),
+    sp_mf: mf.SP,
+    hk_harcmodor: harcmodor.szint,
+    hk_gyorsaság: k.tulajdonságok.gyorsaság,
+    hk_mgt: ctx.get('páncél_MGT') ?? 0,
+    hk_fortély: c.fortélyMods['harckeret'] ?? 0,
+  };
+}
+
+/** Erőbónusz = min(Erő, Erőlimit) × (1 + fortély-arány), rounded down (the rules.json fegyver_SP term; §8, §16). */
+export function erőbónusz(k: Karakter, erőlimit: number, fortélyMods: Record<string, number>): number {
+  return Math.floor(Math.min(k.tulajdonságok.erő, erőlimit) * (1 + (fortélyMods['SP_erőbónusz_arány'] ?? 0)));
+}
+
+export interface FegyverResultsInput {
+  sorok: FegyverSor[];
+  karakter: Karakter;
+  data: GameData;
+  /** Páncél MGT and Merevvért TÉ penalty in effect (0 without armour). */
+  páncélMGT: number;
+  merevvértBüntetés: number;
+  /** Fortély-módosítók a sor saját fegyver-feltételeivel. */
+  fortélyMods: (fDef: FegyverAlap) => Record<string, number>;
+  /** Alapérték-csere (helyzet fegyver_override + extrák, §42.3/§42.4) - pl. fegyverOverrideÉrtékek. */
+  alapOverride?: (fDef: FegyverAlap) => Map<string, number>;
+  /** A fegyver-járulék (alap + MF + Idea) szorzó / override hatásai célonként (Beszorítva, md/065_03_03). */
+  járulékHatások?: (fDef: FegyverAlap) => Map<string, ExtraHatás[]>;
+}
+
+/** Fegyver harcértékek kiszámítása reactive engine-nel - minden módra (Aktoronként). */
+export function calcFegyverResults(input: FegyverResultsInput): FegyverResult[] {
+  const { karakter: k, data } = input;
+  const alapCtx = buildContext(k.tulajdonságok, k.tsz, data.konstansok, {
+    HM_TÉ: k.HM_TÉ, HM_VÉ: k.HM_VÉ,
+    páncél_MGT: input.páncélMGT, merevvért_TÉ_büntetés: input.merevvértBüntetés,
   });
-  if (!result) return null;
-  return result;
+
+  return input.sorok.map(sor => {
+    const { fDef } = sor;
+    const fortélyMods = input.fortélyMods(fDef);
+    const ctx = new Map(alapCtx);
+    for (const cél of ['TÉ', 'VÉ', 'SP', 'SP_erőbónusz_arány', 'harckeret']) ctx.set(`fegyver_fortély_${cél}`, fortélyMods[cél] ?? 0);
+    const sorKontextus: SorKontextus = {
+      sor, karakter: k, data, ctx, fortélyMods,
+      alapOverride: input.alapOverride?.(fDef),
+      járulékHatások: input.járulékHatások?.(fDef),
+    };
+    const módok = fDef.módok.map(m => calcMódResult(m, sorKontextus));
+    const elsődleges = módok[fDef.módok.indexOf(elsődlegesMód(fDef))];
+    return { fegyver_név: fDef.név, becenév: sor.becenév, fegyverhossz: fDef.fegyverhossz, módok, ...elsődleges, fortély: fortélyMods };
+  });
 }

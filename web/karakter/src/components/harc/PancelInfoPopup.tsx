@@ -1,7 +1,9 @@
 import { PopupOverlay } from '../PopupOverlay';
+import type { KonstansokRaw } from '../../engine/data-types';
 import type { Karakter, PancelPeldany } from '../../engine/types';
 
 interface Props {
+  konstansok: Pick<KonstansokRaw, 'páncél_max_rongálódás' | 'páncél_max_végtagvédettség'>;
   karakter: Karakter;
   sfé_fizikai: number;
   sfé_energia: number;
@@ -15,7 +17,7 @@ interface Props {
  * Páncél info overlay: all armor stats at a glance.
  * Rongálódás and Végtagvédettség are editable (tap cycles value).
  */
-export function PancelInfoPopup({ karakter, sfé_fizikai, sfé_energia, mgt, lefedettség, setKarakter, onClose }: Props) {
+export function PancelInfoPopup({ konstansok, karakter, sfé_fizikai, sfé_energia, mgt, lefedettség, setKarakter, onClose }: Props) {
   const p = karakter.páncél;
   const hasAlap = !!p.alap;
 
@@ -51,27 +53,8 @@ export function PancelInfoPopup({ karakter, sfé_fizikai, sfé_energia, mgt, lef
           <InfoRow label="Idea" value={String(p.idea)} />
 
           {/* Editable fields */}
-          <div className="pancel-info-row pancel-info-editable">
-            <span className="pancel-info-label">Rongálódás</span>
-            <div className="pancel-info-stepper">
-              <button className="pancel-step-btn" disabled={p.rongálódás <= 0}
-                onClick={() => updatePancel({ rongálódás: p.rongálódás - 1 })}>−</button>
-              <span className="pancel-step-value">{p.rongálódás}</span>
-              <button className="pancel-step-btn" disabled={p.rongálódás >= 5}
-                onClick={() => updatePancel({ rongálódás: p.rongálódás + 1 })}>+</button>
-            </div>
-          </div>
-
-          <div className="pancel-info-row pancel-info-editable">
-            <span className="pancel-info-label">Végtagvédettség</span>
-            <div className="pancel-info-stepper">
-              <button className="pancel-step-btn" disabled={p.végtagvédettség <= 0}
-                onClick={() => updatePancel({ végtagvédettség: p.végtagvédettség - 1 })}>−</button>
-              <span className="pancel-step-value">{p.végtagvédettség}</span>
-              <button className="pancel-step-btn" disabled={p.végtagvédettség >= 4}
-                onClick={() => updatePancel({ végtagvédettség: p.végtagvédettség + 1 })}>+</button>
-            </div>
-          </div>
+          <LéptetőSor label="Rongálódás" érték={p.rongálódás} max={konstansok.páncél_max_rongálódás} onChange={rongálódás => updatePancel({ rongálódás })} />
+          <LéptetőSor label="Végtagvédettség" érték={p.végtagvédettség} max={konstansok.páncél_max_végtagvédettség} onChange={végtagvédettség => updatePancel({ végtagvédettség })} />
         </div>
       </div>
     </PopupOverlay>
@@ -83,6 +66,20 @@ function InfoRow({ label, value, highlight }: { label: string; value: string; hi
     <div className="pancel-info-row">
       <span className="pancel-info-label">{label}</span>
       <span className={`pancel-info-value${highlight ? ' pancel-info-highlight' : ''}`}>{value}</span>
+    </div>
+  );
+}
+
+/** Editable row: − value + between 0 and `max`. */
+function LéptetőSor({ label, érték, max, onChange }: { label: string; érték: number; max: number; onChange: (v: number) => void }) {
+  return (
+    <div className="pancel-info-row pancel-info-editable">
+      <span className="pancel-info-label">{label}</span>
+      <div className="pancel-info-stepper">
+        <button className="pancel-step-btn" disabled={érték <= 0} onClick={() => onChange(érték - 1)}>−</button>
+        <span className="pancel-step-value">{érték}</span>
+        <button className="pancel-step-btn" disabled={érték >= max} onClick={() => onChange(érték + 1)}>+</button>
+      </div>
     </div>
   );
 }

@@ -1,29 +1,29 @@
 import type { SectionContext } from './types';
-import type { KiterjesztesEntry } from '../../engine/data-loader';
 import { MisztikusRow } from './MisztikusRow';
 
-/** Renders a MisztikusRow with shared context props injected */
-export function SectionRow({ ctx, név, szint, canDelete = true, warning = false, onEdit, onDelete }: {
+/** Row of a képzettség with everything it needs taken from the shared context. */
+export function SectionRow({ ctx, kulcs, szint, canDelete = true, warning = false }: {
   ctx: SectionContext;
-  név: string;
+  kulcs: string;
   szint: number;
   canDelete?: boolean;
   warning?: boolean;
-  onEdit: () => void;
-  onDelete?: () => void;
 }) {
-  const infoKey = `kep-${név}`;
+  const infoKey = `kep-${kulcs}`;
   return (
     <MisztikusRow
-      név={ctx.név(név)} szint={szint} maxSzint={ctx.maxSzint} canDelete={canDelete}
-      warning={warning} gameMode={ctx.gameMode}
+      név={ctx.név(kulcs)}
+      szint={szint}
+      maxSzint={ctx.maxSzint}
+      warning={warning}
+      gameMode={ctx.gameMode}
       infoOpen={ctx.infoTarget === infoKey}
-      onInfoToggle={() => ctx.onInfoToggle(infoKey)}
-      def={ctx.findDef(név)}
-      kit={ctx.kiterjesztesek[név] as KiterjesztesEntry[] | undefined}
+      def={ctx.findDef(kulcs)}
+      kit={ctx.kiterjesztesek[kulcs] ?? []}
       fortélyFokok={ctx.fortélyFokok}
-      tulajdonságok={ctx.tulajdonságok}
-      onEdit={onEdit} onDelete={onDelete}
+      onInfoToggle={() => ctx.onInfoToggle(infoKey)}
+      onEdit={() => ctx.onEdit(kulcs)}
+      onDelete={canDelete ? () => ctx.onDelete(kulcs) : undefined}
     />
   );
 }

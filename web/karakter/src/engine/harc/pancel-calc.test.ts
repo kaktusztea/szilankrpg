@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { calcFtEnyhites, calcFogas, pajzsBénítás } from './pancel-calc';
+import { calcFtEnyhítés, calcFogás, calcPancelValues, pajzsBénítás, számítóPajzsméret } from './pancel-calc';
+import { validKarakter } from '../../__tests__/karakter-fixture';
 import type { Karakter, Session } from '../types';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
@@ -9,30 +10,30 @@ const ftTable = [
   { szint: 5, enyhítés: 3 },
 ];
 
-describe('calcFtEnyhites', () => {
+describe('calcFtEnyhítés', () => {
   it('returns 0 when the character has no Fájdalomtűrés', () => {
-    expect(calcFtEnyhites([], ftTable)).toBe(0);
+    expect(calcFtEnyhítés([], ftTable)).toBe(0);
   });
 
   it('returns 0 when below the first threshold', () => {
     // ftTable starts at szint 1; szint 0 → nothing applies
-    expect(calcFtEnyhites([{ id: 'fájdalomtűrés', elem: '', szint: 0 }], ftTable)).toBe(0);
+    expect(calcFtEnyhítés([{ id: 'fájdalomtűrés', elem: '', szint: 0 }], ftTable)).toBe(0);
   });
 
   it('picks the highest row whose szint <= the character szint', () => {
-    expect(calcFtEnyhites([{ id: 'fájdalomtűrés', elem: '', szint: 4 }], ftTable)).toBe(2);
+    expect(calcFtEnyhítés([{ id: 'fájdalomtűrés', elem: '', szint: 4 }], ftTable)).toBe(2);
   });
 
   it('applies the top row at or above the last threshold', () => {
-    expect(calcFtEnyhites([{ id: 'fájdalomtűrés', elem: '', szint: 9 }], ftTable)).toBe(3);
+    expect(calcFtEnyhítés([{ id: 'fájdalomtűrés', elem: '', szint: 9 }], ftTable)).toBe(3);
   });
 
   it('ignores unrelated képzettségek', () => {
-    expect(calcFtEnyhites([{ id: 'úszás', elem: '', szint: 9 }], ftTable)).toBe(0);
+    expect(calcFtEnyhítés([{ id: 'úszás', elem: '', szint: 9 }], ftTable)).toBe(0);
   });
 });
 
-describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), valós adat', () => {
+describe('calcFogás - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), valós adat', () => {
   const data = loadGameDataSync();
   const session = {
     fegyverfogás: 'fegyver_pajzs', aktív_fegyver: 'puszta_kéz',
@@ -43,7 +44,7 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
     fortélyok: fok ? [{ id: 'pajzshasználat', fok, elem: '' }] : [], képzettségek: [], fegyverek: [], tulajdonságok: { erő: 0 }, pajzs: { méret, vé_levonás },
   }) as unknown as Karakter;
   const véTé = (k: Karakter, s = session) => {
-    const { pajzsVÉ, fogásResult } = calcFogas(k, s, data, {});
+    const { pajzsVÉ, fogásResult } = calcFogás(k, s, data, {});
     return [pajzsVÉ, fogásResult?.TÉ_büntetés];
   };
   const fokok = (méret: string, s = session) => [0, 1, 2, 3].map(f => véTé(kar(méret, f), s));
@@ -72,7 +73,7 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
   });
 
   it('hárítófegyver VÉ-je (+ Mesterfegyver) csak a fortéllyal jár', () => {
-    const ve = (...fortélyok: object[]) => calcFogas(
+    const ve = (...fortélyok: object[]) => calcFogás(
       { ...kar('', 0), fortélyok, fegyverek: [{ id: 'f0', alap: 'Hárító: Köpeny' }] } as unknown as Karakter,
       { ...session, fegyverfogás: 'fegyver_hárító', aktív_fegyver_bal: 'f0' }, data, {}).fogásResult?.VÉ_bónusz;
     const mf = { id: 'mesterfegyver', elem: 'Hárító: Köpeny', fok: 1 }, h = { id: 'hárítófegyver_használat', elem: '', fok: 1 };
@@ -85,5 +86,33 @@ describe('calcFogas - pajzs (md/064_02_10, fortelyok.harci/pajzshasznalat.md), v
   it('pajzsBénítás: levonás és helyzet név az adatból', () => {
     expect(pajzsBénítás(data, 'pajzsbénító_kisebb')).toEqual({ levonás: 3, helyzet: 'Blokkolt - közepesen' });
     expect(pajzsBénítás(data, undefined)).toBeNull();
+  });
+});
+
+describe('számítóPajzsméret (harci_helyzetek.yaml pajzs_max_méret)', () => {
+  const méret = (m: string, helyzetek: string[]) => számítóPajzsméret(m, { aktív_helyzetek: helyzetek }, loadGameDataSync());
+  it('Belharcban minden pajzs legfeljebb Kis Pajzs', () => {
+    expect(['kis', 'közepes', 'nagy'].map(m => méret(m, ['Belharci helyzet']))).toEqual(['kis', 'kis', 'kis']);
+  });
+  it('más helyzetben a saját mérete számít; pajzs nélkül nincs méret', () => {
+    expect(['kis', 'közepes', 'nagy'].map(m => méret(m, ['Fegyverelőny']))).toEqual(['kis', 'közepes', 'nagy']);
+    expect(méret('', ['Belharci helyzet'])).toBe('');
+  });
+});
+
+describe('calcPancelValues (Harcértékek fül)', () => {
+  const data = loadGameDataSync();
+  const alap = { alap: 'posztó', név: '', fémalapanyag: 'acél', idea: 0, kidolgozottság: 'átlagos', sisak: false, végtagvédettség: 0, méret_illeszkedés: 'passzol', rongálódás: 0 };
+  const értékek = (patch: object) => calcPancelValues(validKarakter({ páncél: { ...alap, ...patch } as unknown as Karakter['páncél'] }), data);
+  const struktúra = (név: string) => data.konstansok.páncél_struktúrák.find(s => s.struktúra === név)!;
+
+  it('nincs páncél: minden 0', () => expect(értékek({ alap: '' })).toEqual({ sfé_fizikai: 0, sfé_energia: 0, mgt: 0, ár: 0 }));
+  it('a struktúra alapértékei; a rongálódás az SFÉ-t csökkenti', () => {
+    for (const név of ['posztó', 'bőr']) {
+      const { sfé_fizikai, sfé_energia } = struktúra(név);
+      expect(értékek({ alap: név })).toMatchObject({ sfé_fizikai, sfé_energia });
+    }
+    expect(értékek({ alap: 'bőr', rongálódás: 2 }).sfé_fizikai).toBe(struktúra('bőr').sfé_fizikai - 2);
+    expect(értékek({ alap: 'lemez' }).ár).toBeGreaterThan(értékek({ alap: 'bőr' }).ár);
   });
 });

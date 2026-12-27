@@ -1,10 +1,10 @@
 import type { GameData } from '../engine/data-loader';
 import type { AktívTaktika } from '../engine/types';
 import { harcos, type Világ } from './vilag';
-import { monteCarlo } from './montecarlo';
+import { taktikaDef } from '../engine/lookup';
+import { kerek, monteCarlo } from './montecarlo';
 import { kombók, kombóNév, type KombóSzabály } from './kombo';
 import { ÁLLAPOTOK, stratégiaÁllapotokból, type Stratégia } from './szabaly-strategia';
-export { ÁLLAPOTOK, stratégiaÁllapotokból };
 
 /**
  * Strategy search over a scenario set (szituációs tesztelés): the `ki` harcos (in every scenario) plays a state-dependent
@@ -25,8 +25,6 @@ export interface KeresésOpció {
   maxKör?: number;
 }
 
-const kerek = (x: number) => Math.round(x * 1000) / 1000;
-
 export function stratégiaKeresés(data: GameData, o: KeresésOpció) {
   const szabad = o.szabály !== 'mai';
   const oldal = (v: Világ) => harcos(v, o.ki).oldal;
@@ -39,7 +37,7 @@ export function stratégiaKeresés(data: GameData, o: KeresésOpció) {
   const pontszám = (p: AktívTaktika[][], n: number) => átlag(helyzetenként({ stratégia: stratégiaÁllapotokból(p) }, n));
 
   // 1. Candidates: every combo as a fixed strategy (Tettetés is informative in the sim: left out).
-  const minden = kombók(harcos(o.helyzetek[0].világ, o.ki).karakter, data, o.szabály).filter(c => !c.some(t => t.név === 'Tettetés'));
+  const minden = kombók(harcos(o.helyzetek[0].világ, o.ki).karakter, data, o.szabály).filter(c => !c.some(t => taktikaDef(data, t.név)?.id === 'tettetés'));
   const nElő = Math.max(1, Math.ceil(o.n / 2));
   const előszűrés = minden.map(c => ({ c, p: pontszám(ÁLLAPOTOK.map(() => c), nElő) })).sort((a, b) => b.p - a.p);
   const jelöltek = előszűrés.slice(0, o.jelölt).map(x => x.c);

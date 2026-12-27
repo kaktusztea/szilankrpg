@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { GameData } from '../engine/data-loader';
 import { PopupOverlay } from './PopupOverlay';
 import { buildFegyverGroups } from './fegyver-groups';
+import './SpecPicker.css';
 
 // --- Source types ---
 
@@ -50,7 +51,7 @@ export function SpecPicker({ source, onSelect, onCancel }: SpecPickerProps) {
       <PopupOverlay onClose={onCancel} className="kep-prompt spec-picker">
         {source.groups.map(g => (
           <div key={g.label} className="spec-picker-csoport">
-            <div className="spec-picker-csoport-label">{g.label}</div>
+            <div className="spec-picker-label">{g.label}</div>
             {g.items.map(it => (
               <button key={it.value} className="spec-picker-btn" onClick={() => onSelect(it.value)}><PickerItemLabel it={it} /></button>
             ))}
@@ -106,9 +107,9 @@ export function buildFortelyPickerSource(
   if (def.többszörös_típus === 'nyelv') {
     const byGroup = new Map<string, PickerItem[]>();
     for (const n of data.nyelvek.filter(l => !usedSubs.has(l.név))) {
-      const arr = byGroup.get(n.csoport) || [];
+      const arr = byGroup.get(n.kategória) || [];
       arr.push({ value: n.név, label: n.név });
-      byGroup.set(n.csoport, arr);
+      byGroup.set(n.kategória, arr);
     }
     return { type: 'grouped', label: def.név, groups: [...byGroup.entries()].map(([label, items]) => ({ label, items })) };
   }

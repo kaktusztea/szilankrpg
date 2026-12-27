@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import type { OverlayState } from '../components/AppOverlays';
+import type { OverlayState } from './overlay-state';
 import { TOAST_DURATION_MS } from '../ui-constants';
-import { nestedEscapeActive } from './useEscapeClose';
+import { nestedEscapeActive } from './escape-verem';
 
 const INITIAL_OVERLAYS: OverlayState = {
   showSzilánkPicker: false, showSlotList: false,
   slotDeleteTarget: null, saveFile: null,
-  loadError: '', showFullscreenHint: false, showNewConfirm: false, showTestConfirm: false,
+  loadError: '', figyelmeztetés: '', showFullscreenHint: false, showNewConfirm: false, showTestConfirm: false,
   showUndo: false, undoSelected: null, overlayScreen: false,
   sharePopup: null, toast: null, importConfirm: null, slotLimit: null,
   backupRestore: null,
@@ -24,7 +24,7 @@ export function useOverlays() {
   }, []);
 
   const anyOverlayOpen = overlays.showNewConfirm || overlays.showTestConfirm || overlays.showSlotList || overlays.showUndo
-    || !!overlays.loadError || !!overlays.overlayScreen
+    || !!overlays.loadError || !!overlays.figyelmeztetés || !!overlays.overlayScreen
     || overlays.showFullscreenHint || overlays.showSzilánkPicker || !!overlays.sharePopup
     || !!overlays.slotDeleteTarget || !!overlays.saveFile
     || !!overlays.backupRestore;
@@ -73,5 +73,5 @@ export function useOverlays() {
     return () => document.removeEventListener('click', handler);
   }, [closeTopmost]);
 
-  return { overlays, setOverlay, setOverlays, anyOverlayOpen, INITIAL_OVERLAYS };
+  return { overlays, setOverlay };
 }

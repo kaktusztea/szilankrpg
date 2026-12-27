@@ -1,6 +1,5 @@
-import type { Kepzettseg } from '../../engine/types';
 import type { GameData, KepzettsegDef, KiterjesztesEntry, FortelySummary } from '../../engine/data-loader';
-import type { Karakter, Fortely, Tulajdonsagok } from '../../engine/types';
+import type { Karakter, Fortely, Kepzettseg } from '../../engine/types';
 
 export interface MisztikusScreenProps {
   data: GameData;
@@ -12,37 +11,33 @@ export interface MisztikusScreenProps {
   gameMode: boolean;
 }
 
-/** Shared context for all Misztikus section components */
+/** Shared context for all Misztikus section components. A `kulcs` is a képzettség key (e.g. "tradíció/Vulgármágia"). */
 export interface SectionContext {
   maxSzint: number;
   gameMode: boolean;
   infoTarget: string | null;
   onInfoToggle: (key: string) => void;
-  /** A misztikus modulban a „név" paraméterek képzettség hivatkozási KULCSok (pl. "tradíció/Vulgármágia"). */
   findDef: (kulcs: string) => KepzettsegDef | undefined;
   /** Kulcs → teljes megjelenített név ("Tradíció: Vulgármágia", "Arkánum: Asztrálmágia"). */
   név: (kulcs: string) => string;
   kiterjesztesek: Record<string, KiterjesztesEntry[]>;
   fortélyFokok: Record<string, number>;
-  tulajdonságok: Tulajdonsagok;
+  /** Opens the level picker / the delete confirmation of a képzettség. */
+  onEdit: (kulcs: string) => void;
+  onDelete: (kulcs: string) => void;
 }
 
-/** Popup state managed by useMisztikusPopups hook */
-export interface PopupState {
-  deleteTarget: string | null;
-  szintTarget: string | null;
-  promptTarget: string | null;
-  promptValue: string;
-  tradícióPicker: boolean;
-  tradícióAltípusPicker: string | null;
-  felvételDef: FortelySummary | null;
-  misztFokTarget: number | null;
-  deleteFortIdx: number | null;
-  mágiaAkarata: boolean;
-}
+/** The open popup of the Misztikus tab. */
+export type MisztikusPopup =
+  | { fajta: 'szint'; kulcs: string }
+  | { fajta: 'törlés'; kulcs: string }
+  /** Free-text element of a new képzettség. */
+  | { fajta: 'név'; id: string }
+  | { fajta: 'tradíció' }
+  | { fajta: 'altípus'; tradíció: string }
+  | { fajta: 'fortélyFelvétel'; def: FortelySummary }
+  | { fajta: 'fortélyFok'; idx: number }
+  | { fajta: 'fortélyTörlés'; idx: number }
+  | { fajta: 'mágiaAkarata' };
 
-export interface TradícióOpció {
-  név: string;
-  típus: string;
-  altípusok: { név: string; leírás?: string; pantheon?: string }[];
-}
+export type TradícióOpció = GameData['tradiciok'][number];

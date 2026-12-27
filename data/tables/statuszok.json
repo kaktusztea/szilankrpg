@@ -1234,6 +1234,7 @@
   {
     "id": "fizikai",
     "név": "Fizikai",
+    "automatikus": "akadály",
     "kategória": "fizikai",
     "többszörös": false,
     "alkategóriák": [],
@@ -1875,6 +1876,7 @@
   {
     "id": "sérült",
     "név": "Sérült",
+    "automatikus": "sérülés",
     "kategória": "fizikai",
     "többszörös": false,
     "alkategóriák": [],

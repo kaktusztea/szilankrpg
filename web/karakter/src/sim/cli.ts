@@ -31,28 +31,55 @@ import { fileURLToPath } from 'url';
 import { createInterface } from 'readline';
 import type { GameData } from '../engine/data-loader';
 import { loadGameDataSync } from './load-gamedata';
-import { autoHarc, type Irányító, type Válasz } from './auto';
-import { jelenet, keretJelentés } from './strategia';
-import { monteCarlo, tisztaVilág } from './montecarlo';
-import { KOMBÓ_SZABÁLYOK, kombóKeresés, type KombóSzabály } from './kombo';
+import { autoHarc, harcÖsszegzés, type Irányító, type Válasz } from './auto';
+import { jelenet, keretFigyelmeztetések, keretJelentés } from './strategia';
+import { kezdőForgatókönyv, monteCarlo } from './montecarlo';
+import { kombóKeresés, kombóSzabály } from './kombo';
 import { stratégiaEllenőrzés, type Stratégia } from './szabaly-strategia';
 import { stratégiaKeresés } from './strategia-kereses';
+import { argumentumok, nemNegatívEgész, számOpció, type Opciók } from './cli-argumentumok';
 import { SimHiba } from './kocka';
 import { forgatókönyvFájl, harcos, type Világ } from './vilag';
-import { keretHibaSzöveg, keretHibák } from '../engine/keret/szabalyhuseg';
 import { futtat, végrehajt, visszajátszik, type Lépés, type NaplóBejegyzés } from './feloldas';
 
-const olvasJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
-const ki = (x: unknown) => process.stdout.write(JSON.stringify(x, null, 2) + '\n');
+// ---------------------------------------------------------------- arguments
 
-function opció(args: string[], név: string): string | undefined {
-  const i = args.indexOf(név);
-  if (i < 0) return undefined;
-  const v = args[i + 1];
-  if (v === undefined) throw new SimHiba(`${név}: érték hiányzik`);
-  args.splice(i, 2);
-  return v;
+/** One command's call: the loaded data, the options and the positional files. */
+interface Hívás {
+  data: GameData;
+  o: Opciók;
+  tiszta: boolean;
+  fájl: string;
+  másik?: string;
 }
+
+const futásOpciók = (o: Hívás['o']) => ({ maxKör: számOpció(o['--max-kor']), haldoklásKör: számOpció(o['--haldoklas-kor']) });
+
+function kiKell(o: Hívás['o']): string {
+  if (!o['--ki']) throw new SimHiba('--ki <harcos id> kell');
+  return o['--ki'];
+}
+
+/** `--strategia a=x,b=y` as pairs; every id must be a harcos of the scene. */
+function stratégiaPárok(o: Hívás['o'], világ: Világ): [id: string, érték: string, eredeti: string][] {
+  return (o['--strategia'] ?? '').split(',').filter(Boolean).map(x => {
+    const [id, érték] = x.split('=');
+    harcos(világ, id);
+    return [id, érték, x];
+  });
+}
+
+// ---------------------------------------------------------------- input / output
+
+const olvasJson = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
+const olvasNapló = (p: string | undefined) => (p ? olvasJson(p) as NaplóBejegyzés[] : []);
+const ír = (x: unknown) => process.stdout.write(JSON.stringify(x, null, 2) + '\n');
+const írSor = (x: unknown) => process.stdout.write(JSON.stringify(x) + '\n');
+const összefoglaló = (sorok: string[]) => process.stderr.write(sorok.join('\n') + '\n');
+const százalék = (x: number, tizedes = 1) => `${(x * 100).toFixed(tizedes)}%`;
+const naplótÍr = (o: Hívás['o'], napló: NaplóBejegyzés[]) => {
+  if (o['--naplo']) writeFileSync(o['--naplo'], JSON.stringify(napló, null, 2) + '\n');
+};
 
 /** Fast-forward a world through a journal (its dice forced). Throws if the current rules disagree. */
 function előreteker(világ: Világ, napló: NaplóBejegyzés[], data: GameData): Világ {
@@ -60,173 +87,195 @@ function előreteker(világ: Világ, napló: NaplóBejegyzés[], data: GameData)
   return világ;
 }
 
-async function main(argv: string[]): Promise<number> {
-  const args = [...argv];
-  const dataRoot = opció(args, '--data') ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../data');
-  const naplóÚt = opció(args, '--naplo');
-  const lépésN = opció(args, '--lepes');
-  const harcosId = opció(args, '--harcos');
-  const stratégia = opció(args, '--strategia');
-  const maxKör = opció(args, '--max-kor');
-  const haldoklásKör = opció(args, '--haldoklas-kor');
-  const n = opció(args, '--n');
-  const seedTól = opció(args, '--seed-tol');
-  const naplóSeed = opció(args, '--naplo-seed');
-  const kiId = opció(args, '--ki');
-  const szabály = opció(args, '--szabaly');
-  const top = opció(args, '--top');
-  const nDöntő = opció(args, '--n-donto');
-  const jelölt = opció(args, '--jelolt');
-  const nVégső = opció(args, '--n-vegso');
-  const kapcsoló = (név: string) => { const i = args.indexOf(név); if (i >= 0) args.splice(i, 1); return i >= 0; };
-  const tiszta = kapcsoló('--tiszta');
-  const szigorú = kapcsoló('--szigoru');
-  const [parancs, fkÚt, másik] = args;
-  if (!parancs || !fkÚt) throw new SimHiba('használat: run | step | replay | allapot <forgatókönyv.json> ... (l. cli.ts fejléc)');
-  const data = loadGameDataSync(dataRoot);
-  if (parancs === 'strategia-kereses') {
-    // fkÚt: a folder of *.forgatokonyv.json (the helyzetkészlet) or one file.
-    const fájlok = statSync(fkÚt).isDirectory()
-      ? readdirSync(fkÚt).filter(f => f.endsWith('.forgatokonyv.json')).sort().map(f => resolve(fkÚt, f)) : [fkÚt];
-    if (!kiId) throw new SimHiba('--ki <harcos id> kell');
-    const sz = (szabály ?? 'mai') as KombóSzabály;
-    if (!KOMBÓ_SZABÁLYOK.includes(sz)) throw new SimHiba(`--szabaly: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
-    const helyzetek = fájlok.map(f => ({ név: f.split('/').pop()!.replace('.forgatokonyv.json', ''), világ: forgatókönyvFájl(f, data) }));
-    for (const h of helyzetek) harcos(h.világ, kiId);
-    const e = stratégiaKeresés(data, { helyzetek, ki: kiId, szabály: sz, n: n ? Number(n) : 40, jelölt: jelölt ? Number(jelölt) : 15,
-      nVégső: nVégső ? Number(nVégső) : 300, maxKör: maxKör ? Number(maxKör) : undefined });
-    process.stderr.write(`${sz}: ${e.kombóSzám} kombó, stratégia:\n${Object.entries(e.stratégia).map(([á, k]) => `  ${á}: ${k}`).join('\n')}\n`
-      + e.helyzetek.map(h => `  ${h.helyzet}: nincs ${(h.nincs * 100).toFixed(0)}%, taktikai_ai ${(h.taktikai_ai * 100).toFixed(0)}%, stratégia ${(h.stratégia * 100).toFixed(0)}%`).join('\n')
-      + `\n  átlag: nincs ${(e.átlag.nincs * 100).toFixed(1)}%, taktikai_ai ${(e.átlag.taktikai_ai * 100).toFixed(1)}%, stratégia ${(e.átlag.stratégia * 100).toFixed(1)}%\n`);
-    ki(e);
-    return 0;
-  }
-  const betöltött = forgatókönyvFájl(fkÚt, data);
-  const kezdő = tiszta ? tisztaVilág(betöltött, data) : betöltött;
-  if (parancs !== 'ellenoriz') {
-    const hibák = betöltött.harcosok.flatMap(h => keretHibák(data, h.karakter).map(x => `${h.id}: ${keretHibaSzöveg(x)}`));
-    if (hibák.length && szigorú) throw new SimHiba(`keret-túllépés (--szigoru): ${hibák.join('; ')}`);
-    if (hibák.length) process.stderr.write(`figyelmeztetés - keret-túllépés (részletek: ellenoriz):\n  ${hibák.join('\n  ')}\n`);
-  }
+const kezdő = (h: Hívás) => kezdőForgatókönyv(h.fájl, h.data, h.tiszta);
 
-  switch (parancs) {
-    case 'run': {
-      if (!másik) throw new SimHiba('run: lépések.json kell');
-      const lépések = olvasJson(másik) as Lépés[];
-      if (!Array.isArray(lépések)) throw new SimHiba('lépések.json: tömb kell');
-      const { napló } = futtat(kezdő, lépések, data);
-      if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
-      ki(napló);
-      return 0;
+// ---------------------------------------------------------------- commands: (call) → exit code
+
+function run(h: Hívás): number {
+  if (!h.másik) throw new SimHiba('run: lépések.json kell');
+  const lépések = olvasJson(h.másik) as Lépés[];
+  if (!Array.isArray(lépések)) throw new SimHiba('lépések.json: tömb kell');
+  const { napló } = futtat(kezdő(h), lépések, h.data);
+  naplótÍr(h.o, napló);
+  ír(napló);
+  return 0;
+}
+
+async function step(h: Hívás): Promise<number> {
+  const út = h.o['--naplo'];
+  const napló = olvasNapló(út && existsSync(út) ? út : undefined);
+  let világ = előreteker(kezdő(h), napló, h.data);
+  for await (const sor of createInterface({ input: process.stdin })) {
+    if (!sor.trim()) continue;
+    try {
+      const r = végrehajt(világ, JSON.parse(sor) as Lépés, napló.length, h.data);
+      világ = r.világ;
+      napló.push(r.bejegyzés);
+      naplótÍr(h.o, napló);
+      írSor(r.bejegyzés);
+    } catch (e) {
+      if (!(e instanceof SimHiba) && !(e instanceof SyntaxError)) throw e;
+      írSor({ hiba: e.message });
     }
-    case 'step': {
-      const napló: NaplóBejegyzés[] = naplóÚt && existsSync(naplóÚt) ? olvasJson(naplóÚt) as NaplóBejegyzés[] : [];
-      let világ = előreteker(kezdő, napló, data);
-      for await (const sor of createInterface({ input: process.stdin })) {
-        if (!sor.trim()) continue;
-        try {
-          const r = végrehajt(világ, JSON.parse(sor) as Lépés, napló.length, data);
-          világ = r.világ;
-          napló.push(r.bejegyzés);
-          if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
-          process.stdout.write(JSON.stringify(r.bejegyzés) + '\n');
-        } catch (e) {
-          if (!(e instanceof SimHiba) && !(e instanceof SyntaxError)) throw e;
-          process.stdout.write(JSON.stringify({ hiba: e.message }) + '\n');
-        }
-      }
-      return 0;
-    }
-    case 'replay': {
-      if (!másik) throw new SimHiba('replay: napló.json kell');
-      const eltérések = visszajátszik(kezdő, olvasJson(másik) as NaplóBejegyzés[], data);
-      ki({ rendben: eltérések.length === 0, eltérések });
-      return eltérések.length === 0 ? 0 : 1;
-    }
-    case 'allapot': {
-      const napló = másik ? olvasJson(másik) as NaplóBejegyzés[] : [];
-      const világ = előreteker(kezdő, lépésN === undefined ? napló : napló.slice(0, Number(lépésN)), data);
-      ki(harcosId ? harcos(világ, harcosId).karakter : világ);
-      return 0;
-    }
-    case 'auto': {
-      const irányítás = Object.fromEntries((stratégia ?? '').split(',').filter(Boolean).map(x => {
-        const [id, s] = x.split('=');
-        if (s !== 'taktikai_ai' && s !== 'egyszeru' && s !== 'kulso') throw new SimHiba(`--strategia ${x}: taktikai_ai / egyszeru / kulso`);
-        harcos(kezdő, id);
-        return [id, s as Irányító];
-      }));
-      const it = autoHarc(kezdő, data, { irányítás, maxKör: maxKör ? Number(maxKör) : undefined, haldoklásKör: haldoklásKör ? Number(haldoklásKör) : undefined });
-      let r = it.next();
-      const sorok = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
-      while (!r.done) {
-        process.stdout.write(JSON.stringify({ kérdés: r.value }) + '\n');
-        const sor = await sorok.next();
-        if (sor.done) throw new SimHiba('auto: a külső irányító nem válaszolt (stdin vége)');
-        let válasz: Válasz;
-        try { válasz = JSON.parse(sor.value) as Válasz; } catch { válasz = null as unknown as Válasz; }
-        r = it.next(válasz);
-      }
-      const { világ, napló, győztes, kör } = r.value;
-      if (naplóÚt) writeFileSync(naplóÚt, JSON.stringify(napló, null, 2) + '\n');
-      process.stdout.write(JSON.stringify({ eredmény: { győztes, kör, lépések: napló.length, harcosok: jelenet(világ, data).harcosok.map(h => ({ id: h.id, oldal: h.oldal, halott: h.halott, harcképtelen: h.harcképtelen, ÉP: h.ÉP })) } }) + '\n');
-      return 0;
-    }
-    case 'monte': {
-      if (naplóSeed !== undefined && !naplóÚt) throw new SimHiba('--naplo-seed mellé --naplo kell');
-      const darab = n ? Number(n) : 1000;
-      if (!Number.isInteger(darab) || darab < 1) throw new SimHiba('--n: pozitív egész');
-      // id=fajl.json: a state-dependent strategy (sim/szabaly-strategia.ts), the harcos is egyszeru otherwise.
-      const stratégiák: Record<string, Stratégia> = {};
-      const irányítás = Object.fromEntries((stratégia ?? '').split(',').filter(Boolean).map(x => {
-        const [id, st] = x.split('=');
-        harcos(kezdő, id);
-        if (st?.endsWith('.json')) { stratégiák[id] = stratégiaEllenőrzés(JSON.parse(readFileSync(st, 'utf-8'))); return [id, 'egyszeru' as Irányító]; }
-        if (st !== 'taktikai_ai' && st !== 'egyszeru') throw new SimHiba(`--strategia ${x}: taktikai_ai / egyszeru / <stratégia>.json`);
-        return [id, st as Irányító];
-      }));
-      const eredmény = monteCarlo(kezdő, data, {
-        irányítás, stratégia: stratégiák, n: darab, seedTól: seedTól ? Number(seedTól) : undefined,
-        maxKör: maxKör ? Number(maxKör) : undefined, haldoklásKör: haldoklásKör ? Number(haldoklásKör) : undefined,
-        futásonként: (seed, r) => { if (naplóÚt && String(seed) === naplóSeed) writeFileSync(naplóÚt, JSON.stringify(r.napló, null, 2) + '\n'); },
-      });
-      const sor = (x: Record<string, number>) => Object.entries(x).map(([k, v]) => `${k} ${(v * 100).toFixed(1)}%`).join(', ');
-      process.stderr.write(`${eredmény.n} harc - győzelem: ${sor(eredmény.győzelem)}; kör: átlag ${eredmény.körök.átlag}, medián ${eredmény.körök.medián}\n`
-        + Object.entries(eredmény.oldalak).map(([o, s]) => `  oldal ${o} (${s.létszám} fő): talpon átl. ${s.átlagTalpon}, kiesett átl. ${s.átlagKiesett}, átl. ÉP ${(s.átlagÉpArány * 100).toFixed(0)}%`).join('\n') + '\n'
-        + Object.entries(eredmény.harcosok).map(([id, h]) => `  ${id} (oldal ${h.oldal}): túlélt ${(h.túlélt * 100).toFixed(1)}%, halott ${(h.halott * 100).toFixed(1)}%, átl. ÉP ${(h.átlagÉpArány * 100).toFixed(0)}%`).join('\n') + '\n');
-      ki(eredmény);
-      return 0;
-    }
-    case 'kombo': {
-      if (!kiId) throw new SimHiba('--ki <harcos id> kell');
-      harcos(kezdő, kiId);
-      const sz = (szabály ?? 'mai') as KombóSzabály;
-      if (!KOMBÓ_SZABÁLYOK.includes(sz)) throw new SimHiba(`--szabaly: ${KOMBÓ_SZABÁLYOK.join(' / ')}`);
-      const szám = (x: string | undefined, alap: number, név: string) => {
-        const v = x === undefined ? alap : Number(x);
-        if (!Number.isInteger(v) || v < 0) throw new SimHiba(`${név}: nem negatív egész`);
-        return v;
-      };
-      const eredmény = kombóKeresés(kezdő, data, { ki: kiId, szabály: sz, n: szám(n, 100, '--n') || 1, top: szám(top, 8, '--top'),
-        nDöntő: szám(nDöntő, 200, '--n-donto') || 1, maxKör: maxKör ? Number(maxKör) : undefined, seedTól: seedTól ? Number(seedTól) : undefined });
-      process.stderr.write(`${eredmény.kombóSzám} kombó (${sz}), legjobb 10:\n`
-        + eredmény.szűrés.slice(0, 10).map(s => `  ${(s.győzelem * 100).toFixed(1)}% ±${(s.hibahatár * 100).toFixed(1)}  ${s.kombó}`).join('\n') + '\n'
-        + (eredmény.döntő ? `körmérkőzés:\n${eredmény.döntő.rangsor.map(r => `  ${(r.átlagGyőzelem * 100).toFixed(1)}%  ${r.kombó}`).join('\n')}\n` : ''));
-      ki(eredmény);
-      return 0;
-    }
-    case 'nezet': {
-      const napló = másik ? olvasJson(másik) as NaplóBejegyzés[] : [];
-      ki(jelenet(előreteker(kezdő, napló, data), data));
-      return 0;
-    }
-    case 'ellenoriz': {
-      const jelentés = keretJelentés(kezdő, data);
-      ki(jelentés);
-      return jelentés.some(h => h.hibák.length) ? 1 : 0;
-    }
-    default: throw new SimHiba(`ismeretlen parancs: "${parancs}"`);
   }
+  return 0;
+}
+
+function replay(h: Hívás): number {
+  if (!h.másik) throw new SimHiba('replay: napló.json kell');
+  const eltérések = visszajátszik(kezdő(h), olvasNapló(h.másik), h.data);
+  const rendben = eltérések.length === 0;
+  ír({ rendben, eltérések });
+  return rendben ? 0 : 1;
+}
+
+function allapot(h: Hívás): number {
+  const lépésN = h.o['--lepes'];
+  const napló = olvasNapló(h.másik);
+  const világ = előreteker(kezdő(h), lépésN === undefined ? napló : napló.slice(0, Number(lépésN)), h.data);
+  const id = h.o['--harcos'];
+  ír(id ? harcos(világ, id).karakter : világ);
+  return 0;
+}
+
+function nezet(h: Hívás): number {
+  ír(jelenet(előreteker(kezdő(h), olvasNapló(h.másik), h.data), h.data));
+  return 0;
+}
+
+function ellenoriz(h: Hívás): number {
+  const jelentés = keretJelentés(kezdő(h), h.data);
+  ír(jelentés);
+  return jelentés.some(x => x.hibák.length) ? 1 : 0;
+}
+
+/** An unparsable answer counts as a wrong one: the same question comes again. */
+function válaszSor(sor: string): Válasz {
+  try { return JSON.parse(sor) as Válasz; } catch { return null as unknown as Válasz; }
+}
+
+async function auto(h: Hívás): Promise<number> {
+  const világ = kezdő(h);
+  const irányítás = Object.fromEntries(stratégiaPárok(h.o, világ).map(([id, s, eredeti]) => {
+    if (s !== 'taktikai_ai' && s !== 'egyszeru' && s !== 'kulso') throw new SimHiba(`--strategia ${eredeti}: taktikai_ai / egyszeru / kulso`);
+    return [id, s as Irányító];
+  }));
+  const harc = autoHarc(világ, h.data, { irányítás, ...futásOpciók(h.o) });
+  const sorok = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
+  let r = harc.next();
+  while (!r.done) {
+    írSor({ kérdés: r.value });
+    const sor = await sorok.next();
+    if (sor.done) throw new SimHiba('auto: a külső irányító nem válaszolt (stdin vége)');
+    r = harc.next(válaszSor(sor.value));
+  }
+  naplótÍr(h.o, r.value.napló);
+  írSor({ eredmény: harcÖsszegzés(r.value, h.data) });
+  return 0;
+}
+
+function monte(h: Hívás): number {
+  const naplóSeed = h.o['--naplo-seed'];
+  if (naplóSeed !== undefined && !h.o['--naplo']) throw new SimHiba('--naplo-seed mellé --naplo kell');
+  const n = számOpció(h.o['--n']) ?? 1000;
+  if (!Number.isInteger(n) || n < 1) throw new SimHiba('--n: pozitív egész');
+  const világ = kezdő(h);
+  // id=fajl.json: a state-dependent strategy (sim/szabaly-strategia.ts), the harcos is egyszeru otherwise.
+  const stratégia: Record<string, Stratégia> = {};
+  const irányítás: Record<string, Irányító> = {};
+  for (const [id, s, eredeti] of stratégiaPárok(h.o, világ)) {
+    if (s?.endsWith('.json')) {
+      stratégia[id] = stratégiaEllenőrzés(olvasJson(s));
+      irányítás[id] = 'egyszeru';
+    } else if (s === 'taktikai_ai' || s === 'egyszeru') {
+      irányítás[id] = s;
+    } else {
+      throw new SimHiba(`--strategia ${eredeti}: taktikai_ai / egyszeru / <stratégia>.json`);
+    }
+  }
+  const eredmény = monteCarlo(világ, h.data, {
+    irányítás, stratégia, n, seedTól: számOpció(h.o['--seed-tol']), ...futásOpciók(h.o),
+    futásonként: (seed, r) => { if (String(seed) === naplóSeed) naplótÍr(h.o, r.napló); },
+  });
+  const győzelem = Object.entries(eredmény.győzelem).map(([k, v]) => `${k} ${százalék(v)}`).join(', ');
+  összefoglaló([
+    `${eredmény.n} harc - győzelem: ${győzelem}; kör: átlag ${eredmény.körök.átlag}, medián ${eredmény.körök.medián}`,
+    ...Object.entries(eredmény.oldalak).map(([oldal, s]) =>
+      `  oldal ${oldal} (${s.létszám} fő): talpon átl. ${s.átlagTalpon}, kiesett átl. ${s.átlagKiesett}, átl. ÉP ${százalék(s.átlagÉpArány, 0)}`),
+    ...Object.entries(eredmény.harcosok).map(([id, s]) =>
+      `  ${id} (oldal ${s.oldal}): túlélt ${százalék(s.túlélt)}, halott ${százalék(s.halott)}, átl. ÉP ${százalék(s.átlagÉpArány, 0)}`),
+  ]);
+  ír(eredmény);
+  return 0;
+}
+
+function kombo(h: Hívás): number {
+  const világ = kezdő(h);
+  const ki = kiKell(h.o);
+  harcos(világ, ki);
+  const szabály = kombóSzabály(h.o['--szabaly'], '--szabaly');
+  const eredmény = kombóKeresés(világ, h.data, {
+    ki, szabály, maxKör: számOpció(h.o['--max-kor']), seedTól: számOpció(h.o['--seed-tol']),
+    n: nemNegatívEgész(h.o, '--n', 100) || 1, top: nemNegatívEgész(h.o, '--top', 8), nDöntő: nemNegatívEgész(h.o, '--n-donto', 200) || 1,
+  });
+  összefoglaló([
+    `${eredmény.kombóSzám} kombó (${szabály}), legjobb 10:`,
+    ...eredmény.szűrés.slice(0, 10).map(s => `  ${százalék(s.győzelem)} ±${(s.hibahatár * 100).toFixed(1)}  ${s.kombó}`),
+    ...(eredmény.döntő ? ['körmérkőzés:', ...eredmény.döntő.rangsor.map(r => `  ${százalék(r.átlagGyőzelem)}  ${r.kombó}`)] : []),
+  ]);
+  ír(eredmény);
+  return 0;
+}
+
+const FORGATÓKÖNYV_VÉG = '.forgatokonyv.json';
+
+/** `fájl`: a folder of *.forgatokonyv.json (the helyzetkészlet) or one file. */
+function strategiaKereses(h: Hívás): number {
+  const fájlok = statSync(h.fájl).isDirectory()
+    ? readdirSync(h.fájl).filter(f => f.endsWith(FORGATÓKÖNYV_VÉG)).sort().map(f => resolve(h.fájl, f))
+    : [h.fájl];
+  const ki = kiKell(h.o);
+  const szabály = kombóSzabály(h.o['--szabaly'], '--szabaly');
+  const helyzetek = fájlok.map(f => ({ név: f.split('/').pop()!.replace(FORGATÓKÖNYV_VÉG, ''), világ: forgatókönyvFájl(f, h.data) }));
+  for (const x of helyzetek) harcos(x.világ, ki);
+  const e = stratégiaKeresés(h.data, {
+    helyzetek, ki, szabály, n: számOpció(h.o['--n']) ?? 40, jelölt: számOpció(h.o['--jelolt']) ?? 15,
+    nVégső: számOpció(h.o['--n-vegso']) ?? 300, maxKör: számOpció(h.o['--max-kor']),
+  });
+  const hármas = (x: { nincs: number; taktikai_ai: number; stratégia: number }, tizedes: number) =>
+    `nincs ${százalék(x.nincs, tizedes)}, taktikai_ai ${százalék(x.taktikai_ai, tizedes)}, stratégia ${százalék(x.stratégia, tizedes)}`;
+  összefoglaló([
+    `${szabály}: ${e.kombóSzám} kombó, stratégia:`,
+    ...Object.entries(e.stratégia).map(([állapot, kombó]) => `  ${állapot}: ${kombó}`),
+    ...e.helyzetek.map(x => `  ${x.helyzet}: ${hármas(x, 0)}`),
+    `  átlag: ${hármas(e.átlag, 1)}`,
+  ]);
+  ír(e);
+  return 0;
+}
+
+const PARANCSOK: Record<string, (h: Hívás) => number | Promise<number>> = {
+  run, step, replay, allapot, nezet, ellenoriz, auto, monte, kombo, 'strategia-kereses': strategiaKereses,
+};
+/** These report the creation limits themselves, or work on a prepared scenario set. */
+const KERET_ELLENŐRZÉS_NÉLKÜL = ['ellenoriz', 'strategia-kereses'];
+
+function keretEllenőrzés(h: Hívás, szigorú: boolean) {
+  const hibák = keretFigyelmeztetések(forgatókönyvFájl(h.fájl, h.data), h.data);
+  if (!hibák.length) return;
+  if (szigorú) throw new SimHiba(`keret-túllépés (--szigoru): ${hibák.join('; ')}`);
+  összefoglaló(['figyelmeztetés - keret-túllépés (részletek: ellenoriz):', ...hibák.map(x => `  ${x}`)]);
+}
+
+async function main(argv: string[]): Promise<number> {
+  const { helyek: [parancs, fájl, másik], érték: o, kapcsoló } = argumentumok(argv);
+  if (!parancs || !fájl) throw new SimHiba('használat: run | step | replay | allapot <forgatókönyv.json> ... (l. cli.ts fejléc)');
+  const futtató = PARANCSOK[parancs];
+  if (!futtató) throw new SimHiba(`ismeretlen parancs: "${parancs}"`);
+  const data = loadGameDataSync(o['--data'] ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../data'));
+  const hívás: Hívás = { data, o, tiszta: kapcsoló.has('--tiszta'), fájl, másik };
+  if (!KERET_ELLENŐRZÉS_NÉLKÜL.includes(parancs)) keretEllenőrzés(hívás, kapcsoló.has('--szigoru'));
+  return futtató(hívás);
 }
 
 main(process.argv.slice(2)).then(code => { process.exitCode = code; }, (e: unknown) => {

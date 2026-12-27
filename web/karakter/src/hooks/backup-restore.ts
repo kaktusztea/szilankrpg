@@ -1,12 +1,7 @@
-import type { Karakter, UndoEntry } from '../engine/types';
+import type { BetöltöttKarakter } from '../engine/file-ops';
 import { MAX_KARAKTER_DB, MAX_NJK_DB } from '../ui-constants';
 import { readSlots, writeSlots, type SlotEntry } from './slot-utils';
 import { njkCount } from './njk-slots';
-
-export interface BackupItem {
-  karakter: Karakter;
-  undo: UndoEntry[];
-}
 
 /**
  * Restores selected characters from a backup into localStorage slots.
@@ -16,12 +11,12 @@ export interface BackupItem {
  * are silently skipped. Returns the last successfully restored item so the
  * caller can activate it, or null if nothing was restored.
  */
-export function restoreBackup(selected: BackupItem[]): BackupItem | null {
+export function restoreBackup(selected: BetöltöttKarakter[]): BetöltöttKarakter | null {
   const slots = readSlots();
   const maxNew = MAX_KARAKTER_DB - slots.length;
   let newInserted = 0;
   let njkStored = njkCount(slots);
-  let last: BackupItem | null = null;
+  let last: BetöltöttKarakter | null = null;
 
   for (const item of selected) {
     const { karakter: k, undo } = item;

@@ -1,4 +1,4 @@
-/* components/picker/ - a közös picker komponensek stílusai (refaktor 7. fázis: a HarcScreen.css-ből). */
+/* components/picker/ - a közös választó-listák stílusai */
 /* A letiltott taktika tiltás-oka (toggle-picker): halk warning-árnyalat, a halvány soron is kivehető. */
 .aktiv-picker-item-tiltas { font-size: 11px; color: var(--warning); font-style: italic; }
 .aktiv-extra-fok-dot { color: var(--color-kepzettseg); margin-left: 6px; }
@@ -8,3 +8,99 @@
 /* ListaPicker: name + optional stats on one line (stats right-aligned, muted, monospace) */
 .lista-picker-sor { display: flex; align-items: baseline; gap: 8px; }
 .lista-picker-info { margin-left: auto; flex-shrink: 0; font-size: 12px; font-family: monospace; color: var(--text-soft); white-space: nowrap; }
+
+/* --- Fortély picker overlay --- */
+.fort-picker-popup {
+  max-width: 380px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-input);
+  border-radius: 8px;
+}
+
+.fort-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-weight: bold;
+}
+
+.fort-picker-list {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fort-picker-item-wrap {
+  background: var(--input-bg);
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fort-picker-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.fort-picker-item-top:active { background: var(--primary); }
+
+.fort-picker-item-name { font-weight: bold; font-size: 15px; color: var(--text); flex: 1; }
+.fort-picker-item-maxfok { font-weight: normal; color: var(--text-dim); font-size: 13px; }
+.fort-picker-item-suffix { color: var(--color-ingyenes); font-size: 13px; margin-left: 6px; }
+
+/* Info dot (accordion trigger) */
+.fort-picker-dot {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+.fort-picker-dot:active { background: var(--primary); }
+.fort-picker-dot-active { transform: rotate(180deg); background: var(--primary); }
+
+/* Expand all toggle (header) */
+.fort-picker-expand-all {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+  border-radius: 50%;
+  margin-left: auto;
+  transition: transform 0.15s ease;
+}
+
+/* Accordion details panel */
+.fort-picker-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.aktiv-picker-item-disabled-inline { opacity: 0.4; pointer-events: none; }
+/* Aktív (bekapcsolt) picker-elem: ízléses, de jól látható - success keret + halk tintázott háttér. */
+.aktiv-picker-item-active-accent {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, var(--input-bg));
+  box-shadow: inset 3px 0 0 var(--success);
+}
+.aktiv-picker-item-active-accent .aktiv-picker-item-name { color: var(--success); }

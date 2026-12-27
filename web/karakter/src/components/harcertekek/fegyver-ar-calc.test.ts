@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { fegyverÁr } from './fegyver-ar-calc';
+import { fegyverÁr, fegyverKártyaÉrtékek, isFémFegyver, típusNév } from './fegyver-ar-calc';
+import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { elsődlegesMód } from '../../engine/harc/fegyver-helpers';
+import { lookupFegyver } from '../../engine/lookup';
+import type { FegyverPeldany } from '../../engine/types';
 
 // A md/068_01_05 alapanyag + idea szorzó-táblái (a chip ezeket teszi az ár_alap-ra).
 const K = {
@@ -36,5 +40,31 @@ describe('fegyverÁr', () => {
 
   it('ismeretlen anyag/idea → semleges 1 szorzó (elavult localStorage érték)', () => {
     expect(fegyverÁr(1, 'ismeretlen', 42, K)).toBe(1);
+  });
+});
+
+describe('fegyverKártyaÉrtékek', () => {
+  const data = loadGameDataSync();
+  const kártya = (alap: string, patch: object = {}) => {
+    const def = lookupFegyver(data.fegyverek, alap)!;
+    return { mód: elsődlegesMód(def), értékek: fegyverKártyaÉrtékek(data.testKarakter, { id: 'x', alap, név: '', anyag: 'acél', idea: def.idea_default, ...patch }, def, data) };
+  };
+  it('az elsődleges mód + a Mesterfegyver bónusza (lovagkard: 2. fok)', () => {
+    const { mód, értékek } = kártya('Kard, lovag');
+    expect(értékek).toMatchObject({ TÉ: mód.TÉ + 2, VÉ: mód.VÉ + 2, SP: mód.SP + 2, Sebesség: mód.Sebesség, ideaHatás: { TÉ: 0, VÉ: 0, SP: 0 }, ár: 1 });
+    expect(kártya('Kard, hosszú').értékek.TÉ).toBe(kártya('Kard, hosszú').mód.TÉ);
+  });
+  it('az Idea a harcértékre és az árra is hat', () => {
+    const { mód, értékek } = kártya('Kard, lovag', { idea: 1 });
+    expect(értékek.TÉ).toBe(mód.TÉ + 2 + értékek.ideaHatás.TÉ);
+    expect(értékek.ár).toBeGreaterThan(1);
+  });
+  it('nem fém fegyver: a példány anyaga nem számít az árba', () => {
+    expect(isFémFegyver('fa', data.konstansok)).toBe(false);
+    expect(kártya('Vívóbot', { anyag: 'mithrill' }).értékek.ár).toBe(kártya('Vívóbot').értékek.ár);
+    expect(kártya('Kard, lovag', { anyag: 'mithrill' }).értékek.ár).toBe(100);
+  });
+  it('típusNév: a másfélkezes jelölés nélkül', () => {
+    expect(['Kard (1K)', 'Kard 1K', 'Kard, lovag'].map(alap => típusNév({ alap } as FegyverPeldany))).toEqual(['Kard', 'Kard', 'Kard, lovag']);
   });
 });

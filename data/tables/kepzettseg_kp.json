@@ -1,77 +1,62 @@
 [
-    {
-        "Képzettség Szint": "1",
-        "KP igény": "3",
-        "Diff": "+3KP"
-    },
-    {
-        "Képzettség Szint": "2",
-        "KP igény": "4",
-        "Diff": "+1KP"
-    },
-    {
-        "Képzettség Szint": "3",
-        "KP igény": "6",
-        "Diff": "+2KP"
-    },
-    {
-        "Képzettség Szint": "4",
-        "KP igény": "9",
-        "Diff": "+3KP"
-    },
-    {
-        "Képzettség Szint": "5",
-        "KP igény": "13",
-        "Diff": "+4KP"
-    },
-    {
-        "Képzettség Szint": "6",
-        "KP igény": "18",
-        "Diff": "+5KP"
-    },
-    {
-        "Képzettség Szint": "7",
-        "KP igény": "24",
-        "Diff": "+6KP"
-    },
-    {
-        "Képzettség Szint": "8",
-        "KP igény": "31",
-        "Diff": "+7KP"
-    },
-    {
-        "Képzettség Szint": "9",
-        "KP igény": "39",
-        "Diff": "+8KP"
-    },
-    {
-        "Képzettség Szint": "10",
-        "KP igény": "48",
-        "Diff": "+9KP"
-    },
-    {
-        "Képzettség Szint": "11",
-        "KP igény": "58",
-        "Diff": "+10KP"
-    },
-    {
-        "Képzettség Szint": "12",
-        "KP igény": "69",
-        "Diff": "+11KP"
-    },
-    {
-        "Képzettség Szint": "13",
-        "KP igény": "81",
-        "Diff": "+12KP"
-    },
-    {
-        "Képzettség Szint": "14",
-        "KP igény": "94",
-        "Diff": "+13KP"
-    },
-    {
-        "Képzettség Szint": "15",
-        "KP igény": "108",
-        "Diff": "+14KP"
-    }
+  {
+    "szint": 1,
+    "kp": 3
+  },
+  {
+    "szint": 2,
+    "kp": 4
+  },
+  {
+    "szint": 3,
+    "kp": 6
+  },
+  {
+    "szint": 4,
+    "kp": 9
+  },
+  {
+    "szint": 5,
+    "kp": 13
+  },
+  {
+    "szint": 6,
+    "kp": 18
+  },
+  {
+    "szint": 7,
+    "kp": 24
+  },
+  {
+    "szint": 8,
+    "kp": 31
+  },
+  {
+    "szint": 9,
+    "kp": 39
+  },
+  {
+    "szint": 10,
+    "kp": 48
+  },
+  {
+    "szint": 11,
+    "kp": 58
+  },
+  {
+    "szint": 12,
+    "kp": 69
+  },
+  {
+    "szint": 13,
+    "kp": 81
+  },
+  {
+    "szint": 14,
+    "kp": 94
+  },
+  {
+    "szint": 15,
+    "kp": 108
+  }
 ]

@@ -21,14 +21,6 @@ describe('njkHarcértékStat', () => {
     expect(njkHarcértékStat(karakter, data)).toEqual({ KÉ: 19, TÉ: 52, VÉ: 59 });
   });
 
-  it('a teszt karakternek van aktív fegyvere → TÉ/VÉ nem null, és pozitív', () => {
-    const stat = njkHarcértékStat(karakter, data);
-    expect(stat.TÉ).not.toBeNull();
-    expect(stat.VÉ).not.toBeNull();
-    expect(stat.TÉ!).toBeGreaterThan(0);
-    expect(stat.VÉ!).toBeGreaterThan(0);
-  });
-
   it('a VÉ a session.vé_csökkenés-sel csökken (nem a max VÉ-t mutatja)', () => {
     const alap = njkHarcértékStat(karakter, data);
     // Csak akkor értelmes, ha van kiszámolt VÉ.

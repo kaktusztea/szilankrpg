@@ -75,7 +75,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #c94646;
+  background: var(--color-tullepes);
   border: 1px solid var(--input-bg);
   pointer-events: none;
 }
@@ -289,6 +289,7 @@
 }
 
 /* KM betű-picker grid (A–Z színes karikák) */
+.km-jel-betű { color: var(--jel-szín); }
 .km-jel-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -451,7 +452,7 @@
   text-align: center;
   padding: 4px 12px;
   background: var(--surface);
-  color: #81c784;  /* quiet: green text only; the red .kp-section-neg stays loud */
+  color: var(--color-elony);  /* quiet: green text only; the red .kp-section-neg stays loud */
 }
 .kp-section-ok + .kp-section-ok { border-left: 1px solid var(--border); }
 
@@ -459,7 +460,7 @@
   flex: 1;
   text-align: center;
   padding: 4px 12px;
-  background: #c62828;
+  background: var(--bg-hiba);
   color: #fff;
 }
 

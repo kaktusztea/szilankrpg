@@ -1,0 +1,301 @@
+/* Harc fül: fejléc-dobozok (KÉ, TÉ, SFÉ, VÉ), Manőver sor */
+
+/* --- Header box grid --- */
+.harc-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Desktop: Row 1 = KÉ TÉ SFÉ VÉcsökk, Row 2 = bottom (Manőver + MP spanning all) */
+.ke-box       { grid-column: 1; grid-row: 1; }
+.te-box       { grid-column: 2; grid-row: 1; }
+.sfe-box      { grid-column: 3; grid-row: 1; }
+.ve-csokk-box { grid-column: 4; grid-row: 1; }
+.harc-header-bottom { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 480px) {
+  .harc-header {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  /* Row 1: KÉ + SFÉ (compact tiles), Row 2: TÉ, Row 3: VÉ (full width), Row 4: bottom */
+  .ke-box       { grid-column: 1; grid-row: 1; }
+  .sfe-box      { grid-column: 2; grid-row: 1; }
+  .te-box       { grid-column: 1 / -1; grid-row: 2; }
+  .ve-csokk-box { grid-column: 1 / -1; grid-row: 3; }
+  .harc-header-bottom { grid-column: 1 / -1; grid-row: 4; }
+  /* Bottom row aligns with the 2-col grid above (higher specificity: base flex rule comes later) */
+  .harc-header .harc-header-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .harc-header-bottom .mp-box { justify-content: center; }
+
+  /* .harc-header prefix: the base box rules come later in the file */
+  .harc-header .ke-box .label, .harc-header .te-box .label,
+  .harc-header .sfe-box .label, .harc-header .ve-csokk-box .label { font-size: 20px; }
+  /* KÉ / TÉ / VÉ value: one size on mobile */
+  .harc-header .ke-box .value, .harc-header .te-box .value, .harc-header .ve-csokk-box .value { font-size: 32px; line-height: 1.1; }
+
+  /* SFÉ tile: name left, values right, coverage bar below (full width) */
+  .harc-header .sfe-box {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: 6px;
+    row-gap: 4px;
+    padding: 8px 10px;
+  }
+  /* KÉ tile: name, value, roll history on the right (plain text: chips do not fit a half-width tile) */
+  .harc-header .ke-box { flex-direction: row; align-items: center; gap: 6px; padding: 8px 10px; }
+  .harc-header .ke-box .ke-history {
+    margin: 0 0 0 auto;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .harc-header .ke-box .ke-history-item { font-size: 13px; }
+  /* align-self: the base .sfe-box rule forces align-items: center !important */
+  .harc-header .sfe-box > * { align-self: baseline; }
+  .harc-header .sfe-lefedettseg { grid-column: 1 / -1; justify-self: stretch; align-self: center; margin-top: 0; }
+  .harc-header .sfe-values { margin-top: 0; gap: 10px; }
+  .harc-header .sfe-ertek strong { font-size: 24px; }
+  .harc-header .sfe-ikon { width: 17px; height: 17px; }
+
+  /* TÉ row: name, value, roll history mini table on the right */
+  .harc-header .te-box { flex-direction: row; align-items: center; gap: 8px; padding: 8px 10px; }
+  .harc-header .te-history { margin: 0 0 0 auto; }
+
+  /* VÉ row: name, value, reduction badge (= reset), then the small adjust buttons on the right (wraps below on very narrow screens) */
+  .harc-header .ve-csokk-box { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; }
+  .harc-header /* Harcképtelen (md/081): every attack against you hits automatically */
+.ve-harckeptelen { font-size: 11px; color: var(--warning); text-align: center; white-space: nowrap; }
+.ve-csokk-badge { height: 36px; padding: 0 8px; font-size: 16px; }
+  .harc-header .ve-btns { margin: 0 0 0 auto; gap: 4px; }
+  .harc-header .ve-btns button { min-width: 38px; height: 36px; padding: 0 4px; font-size: 15px; border-radius: 4px; }
+}
+
+.ke-box, .te-box, .sfe-box, .ve-csokk-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ke-box, .te-box, .sfe-box { cursor: pointer; }
+.harc-doboz-nem-dobhato { cursor: default; }
+
+.sfe-box { align-items: center !important; justify-content: flex-start; }
+
+.ke-box .label, .te-box .label, .sfe-box .label, .ve-csokk-box .label { font-size: 16px; font-weight: bold; color: var(--text); text-transform: uppercase; }
+.ke-box .value, .te-box .value { font-size: 28px; font-weight: bold; color: var(--text); }
+.te-box .value { color: var(--color-taktika); }
+.ve-csokk-box .value { font-size: 28px; font-weight: bold; color: var(--warning); }
+.ve-csokk-box { position: relative; }
+.ve-csokk-box-disabled > * { pointer-events: none; }
+.ve-value-row { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+/* Reduction badge (tap → VÉ history popup, same as the value) */
+.ve-csokk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 152, 0, 0.5);
+  border-radius: 4px;
+  background: rgba(255, 152, 0, 0.1);
+  color: var(--warning);
+  font-size: 17px;
+  font-weight: bold;
+  font-family: monospace;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* --- Header bottom row (Manőver + MP) --- */
+.harc-header-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.harc-header-bottom .harc-manover-btn {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;  /* same as the MA / MP labels next to it */
+}
+
+.harc-header-bottom .mp-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.harc-header-bottom .mp-box .label {
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+/* MA: statikus érték - halványabb, nem kattintható */
+.harc-header-bottom .mp-box .ma-label {
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.harc-header-bottom .mp-box .ma-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-dim);
+  font-family: monospace;
+}
+
+.harc-header-bottom .mp-box .mp-box-sep {
+  color: var(--color-taktika);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* MA tap-zóna: infó popup (képlet-bontás) */
+.harc-header-bottom .mp-box .ma-tap,
+/* MP tap-zóna: a picker CSAK az elválasztótól jobbra nyílik */
+.harc-header-bottom .mp-box .mp-tap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.harc-header-bottom .mp-box .mp-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--color-taktika);
+  font-family: monospace;
+}
+
+/* --- MP picker popup --- */
+.mp-picker-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+}
+
+.mp-picker-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.mp-picker-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sfe-values { display: flex; flex-direction: row; align-items: center; gap: 14px; margin-top: 4px; }
+.sfe-ertek { display: inline-flex; align-items: center; gap: 4px; }
+.sfe-ertek strong { font-size: 28px; font-family: monospace; font-weight: bold; color: var(--text); line-height: 1.1; }
+.sfe-ikon { width: 19px; height: 19px; color: var(--text-muted); flex-shrink: 0; }
+.sfe-ikon-energia { color: var(--color-taktika); }
+/* Armor coverage bar + % */
+.sfe-lefedettseg { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+.sfe-sav { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.sfe-sav-fill { width: var(--lefedettség); height: 100%; background: var(--text-muted); border-radius: 2px; }
+
+/* --- VÉ gombok --- */
+.ve-btns { display: flex; gap: 4px; margin-top: 4px; }
+
+.ve-btns button {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border-input);
+  border-radius: 3px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: monospace;
+}
+
+.ve-btns button:disabled { opacity: 0.3; cursor: default; }
+
+/* --- KÉ dobás history (box aljára) --- */
+.ke-history {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ke-history-item {
+  font-size: 12px;
+  font-family: monospace;
+}
+
+/* Newest roll is on the right (last child) and the brightest */
+.ke-history-item:nth-last-child(1) { color: var(--text-light); }
+.ke-history-item:nth-last-child(2) { color: var(--text-muted); }
+.ke-history-item:nth-last-child(3) { color: var(--border-input); }
+
+/* TÉ roll history mini table: label column + one column per roll (newest on the right, older ones fade) */
+.te-history {
+  display: grid;
+  grid-template-columns: auto repeat(var(--oszlopok), auto);
+  column-gap: 12px;
+  align-items: baseline;
+  justify-items: end;
+  margin-top: 4px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--text-light);
+}
+.te-history > * { grid-column: var(--oszlop); grid-row: var(--sor); }
+.te-history-fej { justify-self: start; font-size: 11px; color: var(--text-muted); }
+.te-history-te { font-size: 15px; font-weight: bold; }
+.te-history-oszlop-0.te-history-te { color: var(--text); }
+.te-history-oszlop-1 { opacity: 0.7; }
+.te-history-oszlop-2 { opacity: 0.45; }
+.te-history-ve { color: var(--warning-soft); }  /* faded VÉ orange (--warning #ff9800) */
+/* Separator sits in the column gap left of its roll column (half of column-gap, + 1px line) */
+.te-history > .te-history-vonal { grid-row: 1 / span var(--sorok); }
+.te-history-vonal { justify-self: start; align-self: stretch; width: 1px; margin-left: -6.5px; background: var(--border); }
+/* Manőver trigger button (game mode, above weapon table) */
+.harc-manover-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--color-taktika);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.harc-manover-btn:hover { background: var(--primary); }
+.harc-manover-btn-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.harc-manover-btn-disabled:hover { background: var(--surface); }

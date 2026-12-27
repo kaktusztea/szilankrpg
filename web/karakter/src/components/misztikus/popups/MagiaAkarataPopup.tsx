@@ -11,31 +11,25 @@ interface Props {
   onClose: () => void;
 }
 
+const FÜLEK = ['Aurakiterjesztés', 'Auraerősítés', 'Összhang', 'Képzettség+'] as const;
+
+/** Mágia akarata segédtáblák (md/103_04) - csak megjelenítés, a számok a `konstansok.aura`-ból jönnek. */
 export function MagiaAkarataPopup({ önuralom, aurahangolás, aura, onClose }: Props) {
-  const [tab, setTab] = useState<0 | 1 | 2 | 3>(0);
+  const [fül, setFül] = useState<typeof FÜLEK[number]>('Aurakiterjesztés');
 
   return (
     <OverlayPortal dismissible onClose={onClose}>
       <div className="kep-prompt miszt-magia-popup" onClick={e => e.stopPropagation()}>
         <div className="miszt-magia-tabs">
-          <button className={`miszt-magia-tab${tab === 0 ? ' active' : ''}`} onClick={() => setTab(0)}>
-            Aurakiterjesztés
-          </button>
-          <button className={`miszt-magia-tab${tab === 1 ? ' active' : ''}`} onClick={() => setTab(1)}>
-            Auraerősítés
-          </button>
-          <button className={`miszt-magia-tab${tab === 2 ? ' active' : ''}`} onClick={() => setTab(2)}>
-            Összhang
-          </button>
-          <button className={`miszt-magia-tab${tab === 3 ? ' active' : ''}`} onClick={() => setTab(3)}>
-            Képzettség+
-          </button>
+          {FÜLEK.map(f => (
+            <button key={f} className={`miszt-magia-tab${fül === f ? ' active' : ''}`} onClick={() => setFül(f)}>{f}</button>
+          ))}
         </div>
 
-        {tab === 0 && <AurakiterjesztesTab rows={aura.aurakiterjesztés_levonás} />}
-        {tab === 1 && <AuraerosítesTab önuralom={önuralom} aurahangolás={aurahangolás} rows={aura.auraerősítés_tábla} />}
-        {tab === 2 && <OsszehangTab />}
-        {tab === 3 && <KepzettsegPlusTab />}
+        {fül === 'Aurakiterjesztés' && <AurakiterjesztesTab rows={aura.aurakiterjesztés_levonás} />}
+        {fül === 'Auraerősítés' && <AuraerosítesTab önuralom={önuralom} aurahangolás={aurahangolás} rows={aura.auraerősítés_tábla} />}
+        {fül === 'Összhang' && <OsszhangTab összhang={aura.összhang} />}
+        {fül === 'Képzettség+' && <KepzettsegPlusTab rows={aura.képzettség_bónusz} />}
       </div>
     </OverlayPortal>
   );
@@ -89,46 +83,21 @@ function AuraerosítesTab({ önuralom, aurahangolás, rows }: { önuralom: numbe
   );
 }
 
-function OsszehangTab() {
-  const varázslóRows: { érték: number; leírás: string }[] = [
-    { érték: -2, leírás: 'Erős koncentrálás másra' },
-    { érték: -1, leírás: 'Koncentrálás másra' },
-  ];
-
-  const áldozatRows: { érték: number; leírás: string }[] = [
-    { érték: -2, leírás: 'Papi védő áldás II. (adott arkánum ellen)' },
-    { érték: -2, leírás: 'Isteni kegy' },
-    { érték: -1, leírás: 'Friss szerelmes érzelmét elorozni - nehezebb (Asztrálmágia ellen)' },
-    { érték: -1, leírás: 'Áldozat kiégett érzelmileg (Asztrálmágia ellen)' },
-    { érték: -1, leírás: 'Harci láz (Asztrál/Mentálmágia ellen)' },
-    { érték: -1, leírás: 'Papi védő áldás I. (adott arkánum ellen)' },
-    { érték: -1, leírás: 'Védőszellem' },
-    { érték: +1, leírás: 'Frissen összetört szívű fiatal ficsúrt asztrálmágiával elbájolni - könnyebb' },
-    { érték: +2, leírás: 'Áldozat érzelmi sokkban' },
-  ];
-
+function OsszhangTab({ összhang }: { összhang: Aura['összhang'] }) {
   return (
     <div className="miszt-osszh">
       <p className="miszt-magia-formula">Előny-Hátrány skálán eltolás (k10)</p>
 
       <h4 className="miszt-osszh-title">Varázsló állapota</h4>
-      <ModositoTabla sorok={varázslóRows} />
+      <ModositoTabla sorok={összhang.varázsló} />
 
       <h4 className="miszt-osszh-title">Áldozat állapota</h4>
-      <ModositoTabla sorok={áldozatRows} />
+      <ModositoTabla sorok={összhang.áldozat} />
     </div>
   );
 }
 
-function KepzettsegPlusTab() {
-  const rows: { szint: number; bónusz: number }[] = [
-    { szint: 3, bónusz: 1 },
-    { szint: 6, bónusz: 2 },
-    { szint: 9, bónusz: 3 },
-    { szint: 12, bónusz: 4 },
-    { szint: 15, bónusz: 5 },
-  ];
-
+function KepzettsegPlusTab({ rows }: { rows: Aura['képzettség_bónusz'] }) {
   return (
     <div className="miszt-osszh">
       <h4 className="miszt-osszh-title">Támadó oldal</h4>

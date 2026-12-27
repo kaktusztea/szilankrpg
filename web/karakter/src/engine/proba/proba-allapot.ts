@@ -5,10 +5,9 @@ import type { DobásHatás } from '../harc/combat-roll-info';
 import { clampEHSzint, rollDie, rollElőnyHátrányDie, type Kocka, type ProbaDobás } from '../dice';
 import { képzettségSzint, findDef } from '../azonosito';
 import { felszerelésHátrány, felszerelésMax, felszerelésTerhelés, fizikaiTulajdonság } from '../felszereles';
-import { buildFortélyFokok } from './kepzettseg-proba-calc';
 import { fortélyBónuszokKépzettségenként, fortélyBónuszokTulajdonságonként, próbaEnyhítésekKépzettségenként } from './proba-forrasok';
 import { calcStátuszPróbaEH, calcStátuszTulajdonságPróbaEH, próbaÉrzékek, szituációsSzint } from '../statusz-proba';
-import { calcMultiKiterjesztésMod, calcSzitModÖsszeg, calcEffSzint, effektívFortélyFokok } from './kepzettseg-proba-calc';
+import { buildFortélyFokok, calcMultiKiterjesztésMod, calcSzitModÖsszeg, calcEffSzint, effektívFortélyFokok } from './kepzettseg-proba-calc';
 import {
   probaLehetetlen, probaBiztosSiker, képzetlenCélszám, státuszEHForrások, felszerelésEHForrás,
   összetettCélszámok, összetettEredmény, eredményFelirat, type ÖsszetettEredmény,
@@ -71,6 +70,44 @@ export interface KépzettségPróbaVálasztás {
   módosító?: number;
 }
 
+/** What the státusz / felszerelés Előny-Hátrány of both próba kinds needs from the context and the choices. */
+type EHKontextus = Pick<TulajdonságPróbaKontextus, 'aktívStátuszok' | 'statuszDefs' | 'esemenyek' | 'felszEH'>;
+type EHVálasztás = Pick<TulajdonságPróbaVálasztás, 'ehKézi' | 'érzék' | 'szitBe'>;
+
+/** The sense used and the Előny / Hátrány level: the sources' sum, unless set by hand. */
+function próbaEH(c: EHKontextus, v: EHVálasztás, próba: { képzettség?: { kulcs: string; csoport: string }; tulajdonság?: string }) {
+  const { képzettség, tulajdonság } = próba;
+  const érzékek = próbaÉrzékek(c.aktívStátuszok, c.statuszDefs, c.esemenyek, képzettség?.kulcs ?? null, képzettség?.csoport ?? '', tulajdonság);
+  const érzék = v.érzék === null ? érzékek.érintett[0] : v.érzék;
+  const státuszEH = képzettség
+    ? calcStátuszPróbaEH(c.aktívStátuszok, c.statuszDefs, c.esemenyek, képzettség.kulcs, képzettség.csoport, érzék, tulajdonság)
+    : calcStátuszTulajdonságPróbaEH(c.aktívStátuszok, c.statuszDefs, c.esemenyek, tulajdonság ?? '', érzék);
+  const ehForrásSzint = clampEHSzint(státuszEH.szint + szituációsSzint(státuszEH.szituációs, v.szitBe) + c.felszEH);
+  return { érzékek, érzék, státuszEH, ehForrásSzint, ehSzint: v.ehKézi ?? ehForrásSzint };
+}
+
+const FELSZERELÉS_KUDARC = 'Automatikus kudarc (felszerelés túlterhelés)';
+
+/** Why the Képzettségpróba cannot be rolled; precedence = the popup's message order. */
+function képzettségTiltásOk(státuszEH: ReturnType<typeof calcStátuszPróbaEH>, felszNemHarcol: boolean, erősKiterjesztésHiány: boolean): string | null {
+  if (státuszEH.tiltott) return státuszEH.források[0] || 'Automatikus kudarc';
+  if (felszNemHarcol) return FELSZERELÉS_KUDARC;
+  return erősKiterjesztésHiány ? 'Nem dobhatsz' : null;
+}
+
+/** md/010_03_06: below -2 Felszerelés, or a státusz `letilt` → automatic failure, no roll. */
+function tulajdonságTiltásOk(státuszTiltott: boolean, felszNemHarcol: boolean): string | null {
+  if (felszNemHarcol) return FELSZERELÉS_KUDARC;
+  return státuszTiltott ? 'Automatikus kudarc (státusz)' : null;
+}
+
+/** What happens with the próba: refused, decided without a roll, or rolled. */
+export function próbaKimenet(á: { tiltásOk: string | null; lehetetlen: boolean; biztosSiker: boolean }): 'tiltott' | 'lehetetlen' | 'biztos_siker' | 'dobás' {
+  if (á.tiltásOk) return 'tiltott';
+  if (á.lehetetlen) return 'lehetetlen';
+  return á.biztosSiker ? 'biztos_siker' : 'dobás';
+}
+
 /** The roll-independent state of a Képzettségpróba. */
 export function képzettségPróbaÁllapot(c: KépzettségPróbaKontextus, v: KépzettségPróbaVálasztás) {
   const p = c.próba.képzettség;
@@ -81,16 +118,9 @@ export function képzettségPróbaÁllapot(c: KépzettségPróbaKontextus, v: K�
   const kit = calcMultiKiterjesztésMod(v.kiterjesztések.map(i => c.kiterjesztesek[i]), effFortélyFokok,
     { hiány: p.kiterjesztés_hiány ?? 0, fokbónusz: p.kiterjesztés_fokbónusz ?? 0 });
   // Státuszok: the fizikai / szellemi / érzék próba-kategória depends on the chosen Tulajdonság (md/010_11).
-  const tul = v.tulajdonság ?? undefined;
-  const érzékek = próbaÉrzékek(c.aktívStátuszok, c.statuszDefs, c.esemenyek, c.képzettségKulcs, c.képzettségCsoport, tul);
-  const érzék = v.érzék === null ? érzékek.érintett[0] : v.érzék;
-  const státuszEH = calcStátuszPróbaEH(c.aktívStátuszok, c.statuszDefs, c.esemenyek, c.képzettségKulcs, c.képzettségCsoport, érzék, tul);
-  const ehForrásSzint = clampEHSzint(státuszEH.szint + szituációsSzint(státuszEH.szituációs, v.szitBe) + c.felszEH);
-  const ehSzint = v.ehKézi ?? ehForrásSzint;
-  // Precedence of the reason = the popup's message order.
-  const tiltásOk = státuszEH.tiltott ? (státuszEH.források[0] || 'Automatikus kudarc')
-    : c.felszNemHarcol ? 'Automatikus kudarc (felszerelés túlterhelés)'
-      : kit.tiltott ? 'Nem dobhatsz' : null;
+  const eh = próbaEH(c, v, { képzettség: { kulcs: c.képzettségKulcs, csoport: c.képzettségCsoport }, tulajdonság: v.tulajdonság ?? undefined });
+  const { státuszEH } = eh;
+  const tiltásOk = képzettségTiltásOk(státuszEH, c.felszNemHarcol, kit.tiltott);
   const ehForrások: DobásHatás[] = [...státuszEHForrások(státuszEH.források), ...felszerelésEHForrás(c.felszEH)];
 
   const ismeretlen = v.nehézség === -1;
@@ -108,7 +138,7 @@ export function képzettségPróbaÁllapot(c: KépzettségPróbaKontextus, v: K�
   const biztosSiker = kész && vanCélszám && !lehetetlen && probaBiztosSiker(bázis, effNehézség ?? 0);
 
   return {
-    szitModÖsszeg, effFortélyFokok, kit, érzékek, érzék, státuszEH, ehForrásSzint, ehSzint, tiltásOk, ehForrások,
+    ...eh, szitModÖsszeg, effFortélyFokok, kit, tiltásOk, ehForrások,
     ismeretlen, képzetlenBüntetés, effNehézség, kész, effSzint, bázis, vanCélszám, lehetetlen, biztosSiker,
     /** Max Vállalás: the constant, but at most the skill level. */
     maxVállalás: Math.min(c.próba.vállalás.max, c.szint),
@@ -147,25 +177,20 @@ export function tulajdonságPróbaÁllapot(c: TulajdonságPróbaKontextus, v: Tu
   const p = c.próba.tulajdonság;
   const bónusz = c.fortélyBónuszok.reduce((s, b, i) => s + (v.bónuszBe[i] ? b.érték : 0), 0);
   const bázis = c.érték + bónusz + (v.módosító ?? 0);
-  const érzékek = próbaÉrzékek(c.aktívStátuszok, c.statuszDefs, c.esemenyek, null, '', c.tulajdonságNév);
-  const érzék = v.érzék === null ? érzékek.érintett[0] : v.érzék;
-  const státuszEH = calcStátuszTulajdonságPróbaEH(c.aktívStátuszok, c.statuszDefs, c.esemenyek, c.tulajdonságNév, érzék);
-  const ehForrásSzint = clampEHSzint(c.felszEH + státuszEH.szint + szituációsSzint(státuszEH.szituációs, v.szitBe));
-  const ehSzint = v.ehKézi ?? ehForrásSzint;
+  const eh = próbaEH(c, v, { tulajdonság: c.tulajdonságNév });
+  const { státuszEH } = eh;
   const ehForrások: DobásHatás[] = [...(c.felszNemHarcol ? [] : felszerelésEHForrás(c.felszEH)), ...státuszEHForrások(státuszEH.források)];
-  // md/010_03_06: below -2 Felszerelés, or a státusz `letilt` → automatic failure, no roll.
-  const tiltásOk = c.felszNemHarcol ? 'Automatikus kudarc (felszerelés túlterhelés)'
-    : státuszEH.tiltott ? 'Automatikus kudarc (státusz)' : null;
+  const tiltásOk = tulajdonságTiltásOk(státuszEH.tiltott, c.felszNemHarcol);
   const ismeretlen = v.nehézség === -1;
   const kész = v.ellenpróba || v.nehézség !== null;
   const vanCélszám = !v.ellenpróba && !ismeretlen && v.nehézség !== null;
   const lehetetlen = vanCélszám && probaLehetetlen(bázis, p.kocka, v.nehézség!);
   const biztosSiker = vanCélszám && !lehetetlen && probaBiztosSiker(bázis, v.nehézség!);
-  return { bónusz, bázis, érzékek, érzék, státuszEH, ehForrásSzint, ehSzint, ehForrások, tiltásOk, ismeretlen, kész, vanCélszám, lehetetlen, biztosSiker };
+  return { ...eh, bónusz, bázis, ehForrások, tiltásOk, ismeretlen, kész, vanCélszám, lehetetlen, biztosSiker };
 }
 
 /** A skill's situational modifier tables: its own (yaml `helyzetfüggő_módosítók`) + the fortély bonuses as one multi table. */
-export function próbaMódosítóTáblák(def: KepzettsegDef, fortélyBónuszok: { érték: number; leírás: string }[] | undefined): ModositoTabla[] {
+function próbaMódosítóTáblák(def: KepzettsegDef, fortélyBónuszok: { érték: number; leírás: string }[] | undefined): ModositoTabla[] {
   return [...(def.helyzetfüggő_módosítók || []),
     ...(fortélyBónuszok?.length ? [{ kategória: 'Fortélyok', mód: 'multi' as const, sorok: fortélyBónuszok }] : [])];
 }
@@ -264,10 +289,13 @@ export function próbaDobás(d: PróbaDobásParam, kocka: Kocka = rollDie): Pró
   const összeg = d.bázis + dobások[0].eredmény;
   const vanCél = !d.csakÖsszeg && d.célszám !== null;
   const k6 = d.vállalás > 0 ? vállalásDobás(d.vállalásKocka, kocka) : null;
+  let siker: boolean | null = null;
+  if (összetett && !d.csakÖsszeg) siker = összetett.összSiker;
+  else if (!összetett && vanCél) siker = összeg >= d.célszám!;
   return {
     dobás: dobások[0],
     összeg,
-    siker: összetett ? (d.csakÖsszeg ? null : összetett.összSiker) : vanCél ? összeg >= d.célszám! : null,
+    siker,
     felirat: összetett || !vanCél ? null : eredményFelirat(összeg, d.célszám!, d.kiemeltKülönbség),
     összetett,
     vállalás: k6 === null ? null : { k6, kritikusHiba: k6 <= d.vállalás },

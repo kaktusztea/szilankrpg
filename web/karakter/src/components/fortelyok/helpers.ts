@@ -1,12 +1,24 @@
 import type { FortelySummary, GameData } from '../../engine/data-loader';
 import { fortélyNév, EGYEDI_FORTÉLY_ID } from '../../engine/azonosito';
-
-import type { Fortely } from '../../engine/types';
+import { fegyverFelvéve } from '../../engine/fegyver-id';
+import type { Fortely, Karakter } from '../../engine/types';
 import type { KonstansokRaw } from '../../engine/data-types';
-import { fortélyDef } from '../../engine/lookup';
+import { fortélyDef, nyelvFortély } from '../../engine/lookup';
 import { ingyenesFortélyDb } from '../../engine/keret/szabalyhuseg';
 
 export { ingyenesFortélyDb };
+
+/** KP a negatively priced fortély gives back; 0 for the others and for one given by the KM. */
+export function ajándékKp(f: Fortely, def: FortelySummary | undefined): number {
+  if (!def || def.kp_perfok >= 0 || f.kiérdemelt) return 0;
+  return -def.kp_perfok * f.fok;
+}
+
+/** The character together with the given weapon: added in its default material when missing. */
+export function fegyverPótolva(k: Karakter, alap: string, data: Pick<GameData, 'konstansok'>): Karakter {
+  if (!alap || k.fegyverek.some(f => f.alap.toLowerCase() === alap.toLowerCase())) return k;
+  return fegyverFelvéve(k, { alap, név: '', anyag: data.konstansok.fegyver_anyagok[0] ?? '', idea: 0 });
+}
 
 export function displayName(f: Fortely, data: Pick<GameData, 'fortelySummaries'>): string {
   const név = fortélyNév(f, data);
@@ -34,18 +46,12 @@ export function getFortelyokForCsoport(
   return items;
 }
 
-/** KP cost of the next non-kiérdemelt ("Felvett") szabad fortély: 0 while within the free quota (tsz), else the def's kp_perfok. */
-export function calcSzabadFelvettKp(
-  id: string,
-  fortélyok: Fortely[],
-  fortelySummaries: FortelySummary[],
-  tsz: number
-): number {
-  const def = fortélyDef({ fortelySummaries }, id);
-  const kpPerFok = def?.kp_perfok ?? 6;
-  const szabadIdk = new Set(fortelySummaries.filter(d => d.csoport === 'szabad').map(d => d.id));
-  const nonKierdemelt = fortélyok.filter(f => (szabadIdk.has(f.id) || f.id === EGYEDI_FORTÉLY_ID) && !f.kiérdemelt).length;
-  return nonKierdemelt < tsz ? 0 : kpPerFok;
+/** KP cost of the next non-kiérdemelt ("Felvett") szabad fortély: 0 while within the free quota (tsz), else its price per fok. */
+export function calcSzabadFelvettKp(id: string, fortélyok: Fortely[], data: Pick<GameData, 'fortelySummaries' | 'konstansok'>, tsz: number): number {
+  const szabadIdk = new Set([...data.fortelySummaries.filter(d => d.csoport === 'szabad').map(d => d.id), EGYEDI_FORTÉLY_ID]);
+  const felvett = fortélyok.filter(f => szabadIdk.has(f.id) && !f.kiérdemelt).length;
+  if (felvett < tsz) return 0;
+  return id === EGYEDI_FORTÉLY_ID ? data.konstansok.kp.egyedi_fortély_perfok : fortélyDef(data, id)?.kp_perfok ?? 0;
 }
 
 /** Warning for adding one more non-kiérdemelt Kultúrkör / Helyismeret (ingyenes_perszint) over its free quota, else undefined. */
@@ -67,14 +73,14 @@ export function calcNyelvPontKeret(nyelvtanulásSzint: number, np: KonstansokRaw
 }
 
 /** A Nyelvismeret-példányok által elhasznált nyelv-pont (kiérdemeltnél az 1. fok ingyenes). */
-export function nyelvPontHasznált(fortélyok: Fortely[]): number {
-  return fortélyok.filter(f => f.id === 'nyelvismeret')
+export function nyelvPontHasznált(fortélyok: Fortely[], data: Pick<GameData, 'fortelySummaries'>): number {
+  return fortélyok.filter(f => nyelvFortély(data, f.id))
     .reduce((s, f) => s + (f.kiérdemelt ? Math.max(0, f.fok - 1) : f.fok), 0);
 }
 
-export function calcNyelvTúllépés(slotok: Fortely[], nyelvPontKeret: number): { túllépés: number; overSet: Set<Fortely> } {
-  const nyelvismeretSlotok = slotok.filter(s => s.id === 'nyelvismeret');
-  const összFok = nyelvPontHasznált(slotok);
+export function calcNyelvTúllépés(slotok: Fortely[], nyelvPontKeret: number, data: Pick<GameData, 'fortelySummaries'>): { túllépés: number; overSet: Set<Fortely> } {
+  const nyelvismeretSlotok = slotok.filter(s => nyelvFortély(data, s.id));
+  const összFok = nyelvPontHasznált(slotok, data);
   const túllépés = Math.max(0, összFok - nyelvPontKeret);
 
   let maradékTúl = túllépés;

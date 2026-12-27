@@ -1,8 +1,15 @@
 import type { ReactNode } from 'react';
+import { KÉPZETTSÉG_SZINT_MAGAS } from '../ui-constants';
 
 /** Ár-szorzó megjelenítés: max 1 tizedes, egész ha egész (pl. 5, 0.5, 13). */
 export function árFormátum(ár: number): string {
   return String(Math.round(ár * 10) / 10);
+}
+
+/** CSS classes of a képzettség level: a high one is highlighted, one over the limit is an error. */
+export function képzettségSzintOsztály(szint: number, overLimit: boolean): string {
+  if (overLimit) return 'kep-szint item-over';
+  return szint >= KÉPZETTSÉG_SZINT_MAGAS ? 'kep-szint kep-szint-high' : 'kep-szint';
 }
 
 export function fmtCode(text: string): ReactNode[] {

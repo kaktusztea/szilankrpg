@@ -17,6 +17,7 @@ harci_helyzetek:
   - text: "Pajzsok belharcban minden pajzs TÉ/VÉ értéke Kis Pajzsnak számít."
   hatások: []
   id: "belharci_helyzet"
+  pajzs_max_méret: "kis"   # testközelben a nagy pajzs használhatatlan: minden pajzs legfeljebb Kis Pajzsnak számít
   csoport: "semleges"
   rejtett: false
   tiltja_taktikákat: false
@@ -447,6 +448,7 @@ harci_helyzetek:
     cél: "vé_csökkentés"
     megjegyzés: "VÉ csökkentés bónusz +2"
   id: "meglepetés"
+  manőver_könnyítés: { kihagyott_fázisok: ["M"], infó: "nincs Megakasztás (a Végrehajtás dobásra Előny+1)" }
   csoport: "pozitív"
   rejtett: false
   tiltja_taktikákat: false
@@ -476,6 +478,7 @@ harci_helyzetek:
   lekerül: ["támadás", "manőver"]
   kizár_helyzetek: ["hátulról", "meglepetés", "lovas_harc", "léglovas_harc", "harci_szekér"]
   id: "orvtámadás"
+  manőver_könnyítés: { kihagyott_fázisok: ["M", "V"], infó: "nincs Megakasztás és támadó dobás (a találat automatikus, sebzés a fegyvertáblán)" }
   csoport: "pozitív"
   rejtett: false
 - név: "Fegyverelőny"

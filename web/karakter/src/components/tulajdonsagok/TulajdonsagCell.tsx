@@ -1,50 +1,35 @@
 import { useState } from 'react';
-import { GridPickerPopup } from './popups';
-import { TulajdonsagProbaPopup } from './TulajdonsagProbaPopup';
-import type { EsemenyEntry, PróbaKonstansok, StatuszEntry } from '../../engine/data-types';
+import type { GameData } from '../../engine/data-loader';
+import type { Karakter, Tulajdonsagok } from '../../engine/types';
+import { tartomány } from '../../engine/utils';
+import { ProbaDispatcher } from '../proba/ProbaDispatcher';
+import { GridPickerPopup } from '../common/GridPickerPopup';
 
 interface Props {
-  név: string;
-  érték: number;
+  data: GameData;
+  karakter: Karakter;
+  név: keyof Tulajdonsagok;
   gameMode: boolean;
   onChange: (v: number) => void;
-  fajMin?: number;
-  fajMax?: number;
-  /** Felszerelés-túlterhelés Hátrány (ha ez Fizikai tulajdonság), különben 0. */
-  felszEH?: number;
-  fortélyBónuszok?: { érték: number; leírás: string }[];
-  felszNemHarcol?: boolean;
-  próba: PróbaKonstansok;
-  /** konstansok.tulajdonság_érték - a szerkesztő grid értékei. */
-  tartomány: { min: number; max: number };
-  /** Státuszok a Tulajdonságpróbához (session.aktív_státuszok + GameData.statuszok / esemenyek). */
-  aktívStátuszok?: string[];
-  statuszDefs?: StatuszEntry[];
-  esemenyek?: EsemenyEntry[];
 }
 
-export function TulajdonsagCell({ név, érték, gameMode, onChange, fajMin, fajMax, felszEH = 0, felszNemHarcol = false, fortélyBónuszok, próba, tartomány, aktívStátuszok, statuszDefs, esemenyek }: Props) {
+export function TulajdonsagCell({ data, karakter, név, gameMode, onChange }: Props) {
   const [editing, setEditing] = useState(false);
   const [showProba, setShowProba] = useState(false);
 
   const label = név.charAt(0).toUpperCase() + név.slice(1);
+  const érték = karakter.tulajdonságok[név];
+  const [fajMin, fajMax] = data.fajKeretek[karakter.hátterek.faj]?.[név] ?? [];
+  const { min, max } = data.konstansok.tulajdonság_érték;
   const overLimit = fajMax !== undefined && érték > fajMax;
   const underLimit = fajMin !== undefined && érték < fajMin;
   const hasWarning = overLimit || underLimit;
-
-  function handleClick() {
-    if (gameMode) {
-      setShowProba(true);
-    } else {
-      setEditing(true);
-    }
-  }
 
   return (
     <>
       <div
         className={`tul-cell${!gameMode ? ' editable' : ' tul-cell-game'}${hasWarning ? ' tul-warn' : ''}`}
-        onClick={handleClick}
+        onClick={() => (gameMode ? setShowProba(true) : setEditing(true))}
       >
         <span className="tul-label">{label}:</span>
         <span className={`tul-value${hasWarning ? ' tul-value-warn' : ''}`}>{érték}</span>
@@ -55,7 +40,7 @@ export function TulajdonsagCell({ név, érték, gameMode, onChange, fajMin, faj
       {editing && (
         <GridPickerPopup
           label={label}
-          values={Array.from({ length: tartomány.max - tartomány.min + 1 }, (_, i) => tartomány.min + i)}
+          values={tartomány(min, max)}
           current={érték}
           onSelect={v => { onChange(v); setEditing(false); }}
           onCancel={() => setEditing(false)}
@@ -64,18 +49,7 @@ export function TulajdonsagCell({ név, érték, gameMode, onChange, fajMin, faj
         />
       )}
       {showProba && (
-        <TulajdonsagProbaPopup
-          tulajdonságNév={név}
-          érték={érték}
-          felszEH={felszEH}
-          fortélyBónuszok={fortélyBónuszok}
-          felszNemHarcol={felszNemHarcol}
-          próba={próba}
-          aktívStátuszok={aktívStátuszok}
-          statuszDefs={statuszDefs}
-          esemenyek={esemenyek}
-          onClose={() => setShowProba(false)}
-        />
+        <ProbaDispatcher cél={{ típus: 'tulajdonság', kulcs: név }} data={data} karakter={karakter} onClose={() => setShowProba(false)} />
       )}
     </>
   );

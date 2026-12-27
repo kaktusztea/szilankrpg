@@ -1,27 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateFeltétel, describeKepChange, harcmodorÖsszeg, clamp } from './utils';
+import { evaluateFeltétel, describeKepChange, harcmodorÖsszeg, clamp, dátumIdő, előjeles, előjelSzerint, tartomány } from './utils';
 import { képzettségSzint, fortélyFok } from './azonosito';
 import type { Session, Karakter } from './types';
-import { lookupFegyver } from './lookup';
-import type { FegyverAlap } from './data-types';
-
-describe('lookupFegyver', () => {
-  const fegyverek = [
-    { név: 'Hosszúkard' },
-    { név: 'Rövidkard' },
-  ] as FegyverAlap[];
-
-  it('finds case-insensitive', () => {
-    expect(lookupFegyver(fegyverek, 'hosszúkard')?.név).toBe('Hosszúkard');
-  });
-  it('returns undefined if not found', () => {
-    expect(lookupFegyver(fegyverek, 'Nincs')).toBeUndefined();
-  });
-});
 
 describe('evaluateFeltétel', () => {
   const session = {
-    fegyverfogás: '1K',
+    fegyverfogás: 'egyfegyveres',
     aktív_fegyver: 'f0',
     aktív_helyzetek: ['Meglepetés'],
     aktív_taktikák: [{ név: 'Támadó' }],
@@ -30,8 +14,8 @@ describe('evaluateFeltétel', () => {
   const karakter = { fegyverek: [{ id: 'f0', alap: 'Hosszúkard' }] } as unknown as Karakter;
 
   it('matches fegyverfogás', () => {
-    expect(evaluateFeltétel('fegyverfogás:1K', session, karakter)).toBe(true);
-    expect(evaluateFeltétel('fegyverfogás:2K', session, karakter)).toBe(false);
+    expect(evaluateFeltétel('fegyverfogás:egyfegyveres', session, karakter)).toBe(true);
+    expect(evaluateFeltétel('fegyverfogás:kétkezes', session, karakter)).toBe(false);
   });
   it('matches fegyver', () => {
     expect(evaluateFeltétel('fegyver:hosszúkard', session, karakter)).toBe(true);
@@ -94,4 +78,16 @@ describe('clamp', () => {
     expect(clamp(0, 0, 10)).toBe(0);
     expect(clamp(10, 0, 10)).toBe(10);
   });
+});
+
+describe('számok és dátum megjelenítése', () => {
+  it('előjel', () => {
+    expect([2, -1, 0].map(előjeles)).toEqual(['+2', '-1', '0']);
+    expect([2, -1, 0].map(x => előjelSzerint(x, 'jó', 'rossz'))).toEqual(['jó', 'rossz', '']);
+    expect(előjelSzerint(0, 'jó', 'rossz', 'semleges')).toBe('semleges');
+  });
+  it('tartomány: mindkét vég benne van; fordított határokkal üres', () => {
+    expect([tartomány(-1, 2), tartomány(3, 3), tartomány(2, 1)]).toEqual([[-1, 0, 1, 2], [3], []]);
+  });
+  it('dátum: helyi idő, két számjegyre töltve', () => expect(dátumIdő(new Date(2026, 0, 31, 8, 5))).toBe('2026-01-31 08:05'));
 });

@@ -1,94 +1,122 @@
-import type { Kepzettseg } from '../../engine/types';
-import { fortélyNév, képzettségNév, képzKulcs } from '../../engine/azonosito';
 import { useState } from 'react';
-import type { FortelySummary } from '../../engine/data-loader';
 import type { GameData } from '../../engine/data-loader';
-import type { Fortely } from '../../engine/types';
-import type { SzabadTypePicker } from './types';
-import { displayName } from './helpers';
+import type { Fortely, Kepzettseg } from '../../engine/types';
+import { képzettségNév, képzKulcs } from '../../engine/azonosito';
+import { fortélyDef, nyelvFortély } from '../../engine/lookup';
+import { tartomány } from '../../engine/utils';
+import { MAX_EGYEDI_FORTELY_NÉV } from '../../ui-constants';
+import { FokPickerPopup } from '../common/FokPickerPopup';
+import { DeleteConfirmPopup } from '../DeleteConfirmPopup';
 import { PopupOverlay } from '../PopupOverlay';
 import { SpecPicker, buildFortelyPickerSource } from '../SpecPicker';
-import { MAX_EGYEDI_FORTELY_NÉV } from '../../ui-constants';
+import type { FortélyJelölt } from './types';
+import type { useFortelyActions } from './useFortelyActions';
+import { calcSzabadFelvettKp, displayName, ingyenesKeretFigyelmeztetés } from './helpers';
 
-// --- Fok picker (for new fortély) ---
-export function FokPickerPopup({ slot, maxfok, nyelvFokLabels, data, onSelect, onCancel }: {
-  slot: Fortely;
+interface Props {
+  actions: ReturnType<typeof useFortelyActions>;
   data: GameData;
-  maxfok: number;
-  nyelvFokLabels: Record<number, string>;
-  onSelect: (fok: number) => void;
-  onCancel: () => void;
-}) {
-  const isNyelv = slot.id === 'nyelvismeret';
-  const label = isNyelv ? displayName(slot, data) : `${fortélyNév(slot, data)} - fok:`;
+  fortélyok: Fortely[];
+  képzettségek: Kepzettseg[];
+  tsz: number;
+}
+
+export function FortelyPopups({ actions, data, fortélyok, képzettségek, tsz }: Props) {
+  const { popup } = actions;
+  const onClose = () => actions.setPopup(null);
+
+  switch (popup?.fajta) {
+    case 'elem': {
+      const { def } = popup;
+      const felvett = new Set(fortélyok.filter(f => f.id === def.id).map(f => f.elem));
+      return <SpecPicker source={buildFortelyPickerSource(def, felvett, data)} onSelect={elem => actions.elemVálasztva(def, elem)} onCancel={onClose} />;
+    }
+    case 'egyedi':
+      return <EgyediFortelyPopup data={data} képzettségek={képzettségek} onConfirm={actions.egyediMegadva} onCancel={onClose} />;
+    case 'kiérdemelt':
+      return (
+        <KiérdemeltPopup
+          név={displayName({ ...popup.jelölt, fok: 1 }, data)}
+          felvettKp={calcSzabadFelvettKp(popup.jelölt.id, fortélyok, data, tsz)}
+          figyelmeztetés={ingyenesKeretFigyelmeztetés(popup.jelölt.id, fortélyok, data.fortelySummaries, tsz)}
+          onVálaszt={kiérdemelt => actions.kiérdemeltVálasztva(popup.jelölt, kiérdemelt)}
+          onCancel={onClose}
+        />
+      );
+    case 'fok':
+      return <ÚjFokPopup data={data} jelölt={popup.jelölt} onSelect={fok => actions.fokVálasztva(popup.jelölt, fok)} onClose={onClose} />;
+    case 'törlés':
+      return (
+        <DeleteConfirmPopup
+          label={displayName(fortélyok[popup.idx], data)}
+          buttonText="Fortély törlése"
+          leírás="Minden foka törlődik. A visszavonás listából visszahozható."
+          onConfirm={() => actions.töröl(popup.idx)}
+          onClose={onClose}
+        />
+      );
+    default:
+      return null;
+  }
+}
+
+function ÚjFokPopup({ data, jelölt, onSelect, onClose }: { data: GameData; jelölt: FortélyJelölt; onSelect: (fok: number) => void; onClose: () => void }) {
+  const név = displayName({ ...jelölt, fok: 0 }, data);
+  const nyelv = nyelvFortély(data, jelölt.id);
   return (
-    <PopupOverlay onClose={onCancel}>
-      <label>{label}</label>
-      <div className="fort-fok-radios">
-        {Array.from({ length: maxfok }, (_, i) => i + 1).map(f => (
-          <button key={f}
-            className={`fort-fok-btn szin-fortely ${slot.fok === f ? 'active' : ''}${isNyelv ? ' fort-fok-btn-wide' : ''}`}
-            onClick={() => onSelect(f)}>
-            {isNyelv ? nyelvFokLabels[f] ?? f : f}
-          </button>
-        ))}
-      </div>
-    </PopupOverlay>
+    <FokPickerPopup
+      label={nyelv ? név : `${név} - fok:`}
+      középre={nyelv}
+      values={tartomány(1, fortélyDef(data, jelölt.id)?.maxfok ?? 1)}
+      current={0}
+      szín="fortely"
+      feliratok={nyelv ? data.konstansok.nyelv_fok_nevek : undefined}
+      onSelect={onSelect}
+      onClose={onClose}
+    />
   );
 }
 
-// --- Multi picker (lista / fegyver / nyelv / freetext) ---
-export function MultiPicker({ def, fortélyok, data, onSelect, onCancel }: {
-  def: FortelySummary;
-  fortélyok: Fortely[];
-  data: GameData;
-  onSelect: (subName: string) => void;
-  onCancel: () => void;
-}) {
-  const usedSubs = new Set(fortélyok.filter(f => f.id === def.id).map(f => f.elem));
-  const source = buildFortelyPickerSource(def, usedSubs, data);
-  return <SpecPicker source={source} onSelect={onSelect} onCancel={onCancel} />;
-}
-
-// --- Szabad type picker (Felvett / Kiérdemelt) ---
-export function SzabadTypePickerPopup({ picker, felvettKp, figyelmeztetés, data, onFelvett, onKiérdemelt, onCancel }: {
-  picker: SzabadTypePicker;
-  data: GameData;
+/** Bought for KP ("Felvett") or given by the KM ("Kiérdemelt")? */
+function KiérdemeltPopup({ név, felvettKp, figyelmeztetés, onVálaszt, onCancel }: {
+  név: string;
   felvettKp: number;
+  /** The free quota is used up. */
   figyelmeztetés?: string;
-  onFelvett: () => void;
-  onKiérdemelt: () => void;
+  onVálaszt: (kiérdemelt: boolean) => void;
   onCancel: () => void;
 }) {
-  const label = displayName({ ...picker, fok: 1 }, data);
   return (
     <PopupOverlay onClose={onCancel} className="kep-prompt kep-prompt-align-center kep-prompt-gap-12">
-      <label className="kep-prompt-label-bold">{label}</label>
+      <label className="kep-prompt-label-bold">{név}</label>
       {figyelmeztetés && <div className="info-panel info-panel-error overlay-desc-pre">⚠ {figyelmeztetés}</div>}
       <div className="kep-prompt-flex-btns">
-        <button className="he-field-btn kep-prompt-btn-lg" onClick={onFelvett}>{figyelmeztetés ? 'Felvett (kereten felül)' : `Felvett (${felvettKp} KP)`}</button>
-        <button className="he-field-btn kep-prompt-btn-lg" onClick={onKiérdemelt}>⭐ Kiérdemelt</button>
+        <button className="he-field-btn kep-prompt-btn-lg" onClick={() => onVálaszt(false)}>
+          {figyelmeztetés ? 'Felvett (kereten felül)' : `Felvett (${felvettKp} KP)`}
+        </button>
+        <button className="he-field-btn kep-prompt-btn-lg" onClick={() => onVálaszt(true)}>⭐ Kiérdemelt</button>
       </div>
     </PopupOverlay>
   );
 }
 
-// --- Egyedi fortély név + kiterjesztés picker ---
-export function EgyediFortelyPopup({ képzettségek, data, onConfirm, onCancel }: {
+/** Name and extended képzettségek of a fortély that is not in the rulebook. */
+function EgyediFortelyPopup({ képzettségek, data, onConfirm, onCancel }: {
   képzettségek: Kepzettseg[];
   data: GameData;
   onConfirm: (név: string, kiterjeszti: string[]) => void;
   onCancel: () => void;
 }) {
   const [név, setNév] = useState('');
-  const [kiterjeszti, setKiterjeszti] = useState<Set<string>>(new Set());
-
-  function toggleKép(kn: string) {
-    setKiterjeszti(prev => { const n = new Set(prev); if (n.has(kn)) n.delete(kn); else n.add(kn); return n; });
-  }
-
+  const [kiterjeszti, setKiterjeszti] = useState<string[]>([]);
   const trimmed = név.trim();
-  const valid = trimmed.length > 0 && trimmed.length <= MAX_EGYEDI_FORTELY_NÉV;
+  const választható = képzettségek
+    .map(k => ({ kulcs: képzKulcs(k), felirat: képzettségNév(k, data) }))
+    .sort((a, b) => a.felirat.localeCompare(b.felirat, 'hu'));
+
+  function átvált(kulcs: string) {
+    setKiterjeszti(prev => (prev.includes(kulcs) ? prev.filter(k => k !== kulcs) : [...prev, kulcs]));
+  }
 
   return (
     <PopupOverlay onClose={onCancel} className="kep-prompt kep-prompt-align-center kep-prompt-gap-12">
@@ -102,20 +130,18 @@ export function EgyediFortelyPopup({ képzettségek, data, onConfirm, onCancel }
         onChange={e => setNév(e.target.value)}
         autoFocus
       />
-      {képzettségek.length > 0 && (
+      {választható.length > 0 && (
         <div className="egyedi-kit-section">
           <label className="egyedi-kit-label">Kiterjeszti (opcionális):</label>
           <div className="egyedi-kit-list">
-            {[...képzettségek].sort((a, b) => képzettségNév(a, data).localeCompare(képzettségNév(b, data), 'hu')).map(k => (
-              <button key={képzKulcs(k)}
-                className={`egyedi-kit-btn${kiterjeszti.has(képzKulcs(k)) ? ' active' : ''}`}
-                onClick={() => toggleKép(képzKulcs(k))}>{képzettségNév(k, data)}</button>
+            {választható.map(({ kulcs, felirat }) => (
+              <button key={kulcs} className={`egyedi-kit-btn${kiterjeszti.includes(kulcs) ? ' active' : ''}`} onClick={() => átvált(kulcs)}>{felirat}</button>
             ))}
           </div>
         </div>
       )}
-      <button className="he-field-btn kep-prompt-btn-lg" disabled={!valid}
-        onClick={() => onConfirm(trimmed, [...kiterjeszti])}>OK</button>
+      <button className="he-field-btn kep-prompt-btn-lg" disabled={trimmed.length === 0 || trimmed.length > MAX_EGYEDI_FORTELY_NÉV}
+        onClick={() => onConfirm(trimmed, kiterjeszti)}>OK</button>
     </PopupOverlay>
   );
 }

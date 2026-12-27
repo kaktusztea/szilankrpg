@@ -1,14 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import type { Karakter } from '../types';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { getAlkalmatlanInfo, távharcSession } from './tavharc-calc';
 import { collectCéDobásInfo, netElőnySzint } from '../harc/combat-roll-info';
 import { calcAkrobatikaÉrték, lövéskitérésEsély } from './loveskiteres-calc';
 
 const data = loadGameDataSync();
-const alapK: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+const alapK = loadTestKarakter(2);
 
 describe('lövéskitérésEsély', () => {
   it('k10 1..10: need = célszám - bázis', () => {

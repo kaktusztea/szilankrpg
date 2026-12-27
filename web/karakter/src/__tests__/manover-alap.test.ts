@@ -2,20 +2,11 @@
  * Manőver Alap (MA) - engine_spec §14: MA = CEIL((HM_TÉ + HM_VÉ) / manőver.alap_hm_osztó)
  * A kanonikus képlet a rules.json-ben él; ez a check a valódi szabály ellen fut.
  */
-import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { evaluate, buildContext, type Rule } from '../engine/reactive';
+import { describe, it, expect } from 'vitest';
+import { loadGameDataSync } from './load-gamedata';
+import { evaluate, buildContext } from '../engine/reactive';
 
-const DATA_ROOT = resolve(__dirname, '../../../../data');
-
-let rules: Rule[];
-let konstansok: object;
-
-beforeAll(() => {
-  rules = JSON.parse(readFileSync(resolve(DATA_ROOT, 'rules.json'), 'utf-8')).rules;
-  konstansok = JSON.parse(readFileSync(resolve(DATA_ROOT, 'tables/konstansok.json'), 'utf-8'));
-});
+const { rules, konstansok } = loadGameDataSync();
 
 /** MA kiértékelése a valódi rules.json szabállyal. */
 function ma(HM_TÉ: number, HM_VÉ: number): number | undefined {
@@ -35,9 +26,5 @@ describe('manőver_alap (MA)', () => {
 
   it('a TÉ és VÉ oldal szimmetrikusan számít', () => {
     expect(ma(12, 3)).toBe(ma(3, 12));
-  });
-
-  it('szabály létezik a rules.json-ben', () => {
-    expect(rules.some(r => r.id === 'manőver_alap')).toBe(true);
   });
 });

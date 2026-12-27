@@ -1,93 +1,86 @@
 import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
-import { képzKulcs } from '../../engine/azonosito';
-import { próbaMódosítóTáblák } from '../../engine/proba/proba-allapot';
-import type { KepzettsegRowProps } from './types';
+import type { GameData } from '../../engine/data-loader';
+import type { Karakter } from '../../engine/types';
+import { képzKulcs, képzettségTeljesNév, findDef } from '../../engine/azonosito';
+import { tartomány } from '../../engine/utils';
 import { KepzettsegDetails } from '../KepzettsegDetails';
-import { GridPickerPopup } from './popups';
-import { MdLink } from '../MdLink';
-import { KepzettsegProbaPopup } from './KepzettsegProbaPopup';
-import { DELETE_BTN_TAP_ZONE_PX, SZINT_VALUES, KÉPZETTSÉG_SZINT_MAGAS } from '../../ui-constants';
+import { ProbaDispatcher } from '../proba/ProbaDispatcher';
+import { GridPickerPopup } from '../common/GridPickerPopup';
+import { TételSor } from '../TetelSor';
+import { képzettségSzintOsztály } from '../formatters';
+
+interface Props {
+  data: GameData;
+  karakter: Karakter;
+  /** A sor képzettsége: index a `karakter.képzettségek`-ben. */
+  idx: number;
+  gameMode: boolean;
+  /** Felvett fortélyok foka (id → fok) a részletek színezéséhez. */
+  fortélyFokok: Record<string, number>;
+  /** A szint a TSz-hez tartozó max fölött van. */
+  overLimit: boolean;
+  warning: boolean;
+  infoOpen: boolean;
+  onInfoToggle: () => void;
+  onSzintChange: (szint: number) => void;
+  onRemove: () => void;
+  onToggleNegál: (képzettségKulcs: string, fortélyId: string) => void;
+}
+
+/** A szint megjelenése: 0 kiemelt hibaként, a többi a közös szabály szerint. */
+function szintOsztály(szint: number, overLimit: boolean): string {
+  return `${képzettségSzintOsztály(szint, overLimit)}${szint === 0 ? ' kep-szint-zero' : ''}`;
+}
 
 export function KepzettsegRow({
-  slot, gameMode, onSzintChange, onRemove,
-  kiterjesztesek, infoOpen, onInfoToggle,
-  displayName, findDef, overLimit, warning, fortélyFokok, többszörösNevek, negáltKulcsok, onToggleNegál, tulajdonságok, képzettségek, aktívStátuszok, statuszDefs, esemenyek, próbaEnyhítések, fortélyBónuszok, kepzettsegDefs, felszEH = 0, felszNemHarcol = false, próba, tulajdonságSorrend
-}: KepzettsegRowProps) {
+  data, karakter, idx, gameMode, fortélyFokok, overLimit, warning, infoOpen,
+  onInfoToggle, onSzintChange, onRemove, onToggleNegál,
+}: Props) {
   const [szintEditing, setSzintEditing] = useState(false);
   const [showProba, setShowProba] = useState(false);
 
-  function handleTap(e: React.MouseEvent<HTMLDivElement>) {
-    if (gameMode) { onInfoToggle(); return; }
-    const delBtn = e.currentTarget.querySelector('.item-delete') as HTMLElement | null;
-    if (delBtn) {
-      const btnRect = delBtn.getBoundingClientRect();
-      if (e.clientX >= btnRect.left - DELETE_BTN_TAP_ZONE_PX) return;
-    }
-    setSzintEditing(true);
-  }
-
+  const slot = karakter.képzettségek[idx];
   const kulcs = képzKulcs(slot);
-  const def = findDef(kulcs);
-  const kit = kiterjesztesek[kulcs] || [];
+  const név = képzettségTeljesNév(kulcs, data);
+  const def = findDef(kulcs, data.kepzettsegDefs);
+  const infoLátszik = gameMode && infoOpen;
 
   return (
-    <div className="kep-row-wrapper">
-      <div className="item-row" data-kep={kulcs} onClick={handleTap}>
-        <span className={`kep-név${overLimit || warning ? ' kep-over' : ''}`}>{displayName}</span>
-        {gameMode && infoOpen && (
+    <div className="item-wrapper">
+      <TételSor
+        gameMode={gameMode}
+        dataKep={képzKulcs(slot)}
+        név={név}
+        névHiba={overLimit || warning}
+        akciók={infoLátszik && (
           <span className="kep-header-actions" onClick={e => e.stopPropagation()}>
-            <button className="kocka-chip kep-proba-dice-btn" title="Képzettségpróba dobás" aria-label="Képzettségpróba dobás" onClick={() => setShowProba(true)}><Ikon név="kocka" méret={15} />k{próba.képzettség.kocka}</button>
+            <button className="kocka-chip kep-proba-dice-btn" title="Képzettségpróba dobás" aria-label="Képzettségpróba dobás" onClick={() => setShowProba(true)}>
+              <Ikon név="kocka" méret={15} />k{data.konstansok.próba.képzettség.kocka}
+            </button>
           </span>
         )}
-        <span className="kep-right">
-          {def?.md_fájl && <span className="md-link-wrap" onClick={e => e.stopPropagation()}><MdLink mdFájl={def.md_fájl} /></span>}
-          {!gameMode && (
-            <button className="item-delete" onClick={e => { e.stopPropagation(); onRemove(); }}><Ikon név="bezár" /></button>
-          )}
-          <span className={`kep-szint${slot.szint === 0 ? ' kep-szint-zero' : slot.szint >= KÉPZETTSÉG_SZINT_MAGAS ? ' kep-szint-high' : ''}${overLimit ? ' kep-over' : ''}`}>
-            {slot.szint}
-          </span>
-        </span>
-      </div>
+        mdFájl={def?.md_fájl}
+        érték={<span className={szintOsztály(slot.szint, overLimit)}>{slot.szint}</span>}
+        onInfo={onInfoToggle}
+        onSzerkeszt={() => setSzintEditing(true)}
+        onRemove={onRemove}
+      />
 
-      {gameMode && infoOpen && def && (
-        <KepzettsegDetails def={def} kit={kit} fortélyFokok={fortélyFokok} elem={slot.elem} />
+      {infoLátszik && def && (
+        <KepzettsegDetails def={def} kit={data.kiterjesztesek[kulcs] || []} fortélyFokok={fortélyFokok} elem={slot.elem} />
       )}
 
       {showProba && def && (
-        <KepzettsegProbaPopup
-          képzettségNév={displayName}
-          képzettségKulcs={kulcs}
-          kepzettsegDefs={kepzettsegDefs}
-          képzettségCsoport={def.csoport}
-          szint={slot.szint}
-          tulajdonságok={tulajdonságok}
-          kiterjesztesek={kit}
-          fortélyFokok={fortélyFokok}
-          többszörösNevek={többszörösNevek}
-          negáltKulcsok={negáltKulcsok}
-          onToggleNegál={onToggleNegál}
-          képzettségek={képzettségek}
-          aktívStátuszok={aktívStátuszok}
-          statuszDefs={statuszDefs}
-          esemenyek={esemenyek}
-          módosítóTáblák={próbaMódosítóTáblák(def, fortélyBónuszok)}
-          próbaEnyhítések={próbaEnyhítések}
-          dobásKomment={def.dobás_komment || []}
-          felszEH={felszEH}
-          felszNemHarcol={felszNemHarcol}
-          próba={próba}
-          tulajdonságSorrend={tulajdonságSorrend}
-          onClose={() => setShowProba(false)}
-        />
+        <ProbaDispatcher cél={{ típus: 'képzettség', idx }} data={data} karakter={karakter}
+          onToggleNegál={onToggleNegál} onClose={() => setShowProba(false)} />
       )}
 
       {szintEditing && (
         <GridPickerPopup
-          label={`${displayName} - szint:`}
+          label={`${név} - szint:`}
           szín="kepzettseg"
-          values={SZINT_VALUES}
+          values={tartomány(1, data.konstansok.arányok.képzettség_max_szint)}
           current={slot.szint}
           onSelect={n => { onSzintChange(n); setSzintEditing(false); }}
           onCancel={() => setSzintEditing(false)}

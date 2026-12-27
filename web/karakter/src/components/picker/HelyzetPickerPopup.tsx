@@ -13,17 +13,15 @@ interface Props extends SessionProps {
   terület?: HarcTerület;
 }
 
-/**
- * Harci helyzet választó/kapcsoló ablak (toggle): aktív helyzetek ✔-pal (kikapcsolhatóan), a felvehetők
- * engedélyezve, a kizártak (másik aktív helyzet kizár_helyzetek-je / rejtett) halványan letiltva. A
- * session.aktív_helyzetek az EGYETLEN állapot - az Aktív fül és a Támadó dobás popup ugyanazt kapcsolja.
- * ponytail: egy ablak, két belépési pont. A felvétel session-logikája: engine `helyzetFelvéve`.
- */
 export const FV_SORREND: Fegyverviszony[] = ['fegyverelőny', 'fegyverazonosság', 'fegyverhátrány'];
 /** Pale tint of the picker row (előny green, hátrány red). */
 export const FV_CLS: Record<Fegyverviszony, string> = { fegyverelőny: ' fv-elony', fegyverazonosság: ' fv-azonos', fegyverhátrány: ' fv-hatrany' };
 export const FV_NÉV: Record<Fegyverviszony, string> = { fegyverhátrány: 'Fegyverhátrány', fegyverazonosság: 'Fegyverazonosság', fegyverelőny: 'Fegyverelőny' };
 
+/**
+ * Combat situation toggle window: active ones carry a check mark (tap = off), the excluded ones (kizár_helyzetek / hidden) are dimmed.
+ * session.aktív_helyzetek is the only state, so the Aktív tab and the Támadó dobás popup switch the same thing.
+ */
 export function HelyzetPickerPopup({ data, session, setSession, pushUndo, onClose, terület }: Props) {
   function addHelyzet(név: string) {
     pushUndo(`Helyzet: ${név}`, [{ field: 'session', prev: session }]);

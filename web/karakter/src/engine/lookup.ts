@@ -31,6 +31,14 @@ export const lookupTávfegyver = (tavfegyverek: readonly TavfegyverAlap[], név:
 type D<K extends keyof GameData> = Pick<GameData, K>;
 type Elem<K extends keyof GameData> = GameData[K] extends readonly (infer E)[] ? E : never;
 
+/** A harcmodor-szint TÉ / VÉ / CÉ bónusza (közelharci és távolsági harcmodorra ugyanaz a tábla). */
+export const harcmodorBónusz = (data: D<'harcmodorBonusz'>, szint: number): Elem<'harcmodorBonusz'> =>
+  data.harcmodorBonusz.find(b => b.szint === szint) ?? { szint, TÉ: 0, VÉ: 0, CÉ: 0 };
+
+/** The melee harcmodor (elem) of a weapon category. */
+export const fegyverHarcmodorElem = (data: { konstansok: Pick<GameData['konstansok'], 'fegyver_kategória_harcmodor'> }, kategória: string): string =>
+  data.konstansok.fegyver_kategória_harcmodor[kategória] ?? 'közelharc';
+
 export const taktikaDef = (data: D<'taktikak'>, név: string): Elem<'taktikak'> | undefined =>
   indexBy(data.taktikak, 'név', t => kis(t.név)).get(kis(név));
 export const helyzetDef = (data: D<'harciHelyzetek'>, név: string): Elem<'harciHelyzetek'> | undefined =>
@@ -46,3 +54,16 @@ export const képzettségDef = (data: D<'kepzettsegDefs'>, id: string): Elem<'ke
   indexBy(data.kepzettsegDefs, 'id', k => k.id).get(id);
 export const eseményDef = (data: D<'esemenyek'>, id: string): Elem<'esemenyek'> | undefined =>
   indexBy(data.esemenyek, 'id', e => e.id).get(id);
+
+/** Is this helyzet (by id) active? The session stores names. */
+export const helyzetAktív = (session: { aktív_helyzetek: string[] }, data: D<'harciHelyzetek'>, id: string): boolean => {
+  const név = helyzetDefId(data, id)?.név;
+  return név !== undefined && session.aktív_helyzetek.includes(név);
+};
+
+/** The státusz the app keeps current from this source (`statuszok.yaml` `automatikus`; the build guarantees exactly one). */
+export const automatikusStátuszId = (data: D<'statuszok'>, forrás: 'sérülés' | 'akadály'): string =>
+  data.statuszok.find(s => s.automatikus === forrás)!.id;
+
+/** Language-type fortély (Nyelvismeret): bought from nyelv-pont, its fok is a language level. */
+export const nyelvFortély = (data: D<'fortelySummaries'>, id: string): boolean => fortélyDef(data, id)?.többszörös_típus === 'nyelv';

@@ -11,17 +11,8 @@ export interface TavharcProps extends SessionProps {
   onPendingDobásConsumed?: () => void;
 }
 
-export interface VirtuálisFegyver {
-  /** `session.aktív_távfegyver` value */
-  id: string;
-  alap: string;
-  locked: boolean;
-}
-
-/** Popup állapotok (TavharcScreen state csomagolás) */
-export interface TavharcPopupState {
-  mfTarget: number | null;
-  deleteTarget: number | null;
-  ideaPopup: number | null;
-  távolságPopup: boolean;
-}
+/** Popups of the fül, one at a time; `idx` = index in karakter.távfegyverek, `kulcs` = harcmodor reference key. */
+export type TavharcPopup =
+  | { típus: 'mesterfegyver' | 'fegyver_törlése' | 'idea'; idx: number }
+  | { típus: 'harcmodor_szint' | 'harcmodor_törlése'; kulcs: string }
+  | { típus: 'távolság' | 'célzó' };

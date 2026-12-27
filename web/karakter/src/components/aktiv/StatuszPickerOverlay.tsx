@@ -40,9 +40,12 @@ export function StatuszPickerOverlay({ data, session, onPick, onClose, onNarrat�
   const képzettségNév = (id: string) => képzettségDef(data, id)?.név;
   const fokDef = fokVálasztó ? státuszDef(data, fokVálasztó.id) : undefined;
   const szövegDef = szövegVálasztó ? státuszDef(data, szövegVálasztó) : undefined;
-  const cím = fokVálasztó && fokDef
-    ? `${fokDef.név}${fokVálasztó.alkategória ? `: ${alkategóriaCímke(fokDef, fokVálasztó.alkategória)}` : ''} - fok választó`
-    : szövegDef ? szövegDef.név : 'Státusz választó';
+
+  function cím(): string {
+    if (!fokVálasztó || !fokDef) return szövegDef?.név ?? 'Státusz választó';
+    const alkategória = fokVálasztó.alkategória ? `: ${alkategóriaCímke(fokDef, fokVálasztó.alkategória)}` : '';
+    return `${fokDef.név}${alkategória} - fok választó`;
+  }
 
   const kiválaszt = (def: StatuszEntry, alkategória?: string) => {
     if (def.fokok.length === 1) onPick(státuszKulcs({ id: def.id, alkategória, fok: def.fokok[0].fok }));
@@ -51,7 +54,7 @@ export function StatuszPickerOverlay({ data, session, onPick, onClose, onNarrat�
   const szövegOk = () => { const t = szöveg.trim(); if (t && szövegDef) kiválaszt(szövegDef, t); };
 
   return (
-    <PickerOverlay title={cím} onClose={onClose}>
+    <PickerOverlay title={cím()} onClose={onClose}>
       {!fokVálasztó && !alkVálasztó && !szövegVálasztó && ['fizikai', 'szellemi', 'mágikus'].map(kat => {
         const items = data.statuszok
           .filter(s => s.kategória === kat && státuszFelvehető(s, session.aktív_státuszok))
@@ -61,7 +64,7 @@ export function StatuszPickerOverlay({ data, session, onPick, onClose, onNarrat�
           <div key={kat}>
             <div className="aktiv-picker-category">{kat.charAt(0).toUpperCase() + kat.slice(1)}</div>
             {items.map(s => {
-              const isAuto = s.id === 'sérült';   // az ÉP-rubrikák vezérlik (useSérültStátusz)
+              const isAuto = s.automatikus === 'sérülés';   // az ÉP-rubrikák vezérlik (useSérültStátusz)
               return (
                 <button type="button" key={s.id} className={`aktiv-picker-item${isAuto ? ' aktiv-picker-disabled' : ''}`} disabled={isAuto} onClick={() => {
                   if (isAuto) return;

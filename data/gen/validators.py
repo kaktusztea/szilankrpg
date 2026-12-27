@@ -1,7 +1,9 @@
-import re
 """Referenciális és tartalmi validátorok az Aktív fül adataihoz (taktikák, helyzetek, hatások)."""
+
 import os
-from .common import hibak_kilep
+import re
+
+from .common import SOURCES_DIR, forras_fajlok, hibak_kilep, load_yaml
 
 # A tiltás-feltételek fegyverenként kiértékelt forrásai (web: engine/effekt.ts → tiltásokFegyverre).
 TILTAS_FORRASOK = {'fegyver.fegyverhossz', 'fegyver.harcmodor', 'fegyver.forgatás'}
@@ -32,13 +34,8 @@ def proba_alcel_hibak(cel, alcel, ctx, refs):
 
 
 def proba_alcel_refs(sources_dir, statuszok):
-    import glob, os, yaml
-    kepz = set()
-    for f in glob.glob(os.path.join(sources_dir, 'kepzettsegek', '**', '*.yaml'), recursive=True):
-        with open(f, encoding='utf-8') as fh:
-            kepz.add(yaml.safe_load(fh)['id'])
-    with open(os.path.join(sources_dir, '..', 'schemas', 'karakter.yaml'), encoding='utf-8') as fh:
-        tul = set(yaml.safe_load(fh)['tulajdonságok'])
+    kepz = {d['id'] for d in forras_fajlok(sources_dir, 'kepzettsegek')}
+    tul = set(load_yaml(os.path.join(sources_dir, '..', 'schemas', 'karakter.yaml'))['tulajdonságok'])
     erz = {a for s in statuszok for a in (s.get('alkategóriák') or [])}
     fort = {f['id'] for f in fortely_lista(sources_dir)}
     return {'képzettség': kepz, 'tulajdonság': tul, 'érzék': erz, 'fortély': fort, 'felszerelés': {'pajzs'}}
@@ -46,24 +43,13 @@ def proba_alcel_refs(sources_dir, statuszok):
 
 def kepzettseg_nevek(sources_dir):
     """A képzettség-forrásfájlok {id: név} párjai, id szerint rendezve (sources/kepzettsegek/**/*.yaml)."""
-    import glob, os, yaml
-    ki = {}
-    for f in glob.glob(os.path.join(sources_dir, 'kepzettsegek', '**', '*.yaml'), recursive=True):
-        with open(f, encoding='utf-8') as fh:
-            d = yaml.safe_load(fh)
-        if isinstance(d, dict) and d.get('id'): ki[d['id']] = d.get('név', d['id'])
+    ki = {d['id']: d.get('név', d['id']) for d in forras_fajlok(sources_dir, 'kepzettsegek') if d.get('id')}
     return dict(sorted(ki.items()))
 
 
 def fortely_lista(sources_dir):
     """A fortély-forrásfájlok {id, név} párjai (sources/fortelyok/**/*.yaml)."""
-    import glob, os, yaml
-    ki = []
-    for f in sorted(glob.glob(os.path.join(sources_dir, 'fortelyok', '**', '*.yaml'), recursive=True)):
-        with open(f, encoding='utf-8') as fh:
-            d = yaml.safe_load(fh)
-        if isinstance(d, dict) and d.get('id'): ki.append({'id': d['id'], 'név': d.get('név', d['id'])})
-    return ki
+    return [{'id': d['id'], 'név': d.get('név', d['id'])} for d in forras_fajlok(sources_dir, 'fortelyok') if d.get('id')]
 
 
 def validate_effekt_hivatkozasok(helyzetek, extrak, statuszok=()):
@@ -118,6 +104,9 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
             errors.append(f"{ctx}: 'támadódobás' invalid: '{t.get('támadódobás')}' (érvényes: vé_csökkentés | nincs)")
         if t.get('lejárat', 'első_csere') != 'első_csere':
             errors.append(f"{ctx}: 'lejárat' invalid: '{t.get('lejárat')}' (érvényes: első_csere)")
+        if t.get('érvényesség', 'első_támadás_seb_nélkül') != 'első_támadás_seb_nélkül':
+            errors.append(f"{ctx}: 'érvényesség' invalid: '{t.get('érvényesség')}' (érvényes: első_támadás_seb_nélkül)")
+        if not isinstance(t.get('átengedi_ké', False), bool): errors.append(f"{ctx}: 'átengedi_ké' nem boolean")
         if t.get('oldal', 'védő') != 'védő':
             errors.append(f"{ctx}: 'oldal' invalid: '{t.get('oldal')}' (érvényes: védő)")
         if not t.get('fokozatos') and not isinstance(t.get('módosítók', {}), dict): errors.append(f"{ctx}: 'módosítók' nem dict")
@@ -150,6 +139,13 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if not h.get('id'): errors.append(f"{ctx}: hiányzó 'id'")
         if not h.get('infó'): errors.append(f"{ctx}: hiányzó 'infó'")
         errors += lekerul_hibak(ctx, h)
+        if h.get('pajzs_max_méret', 'kis') not in ('kis', 'közepes', 'nagy'):
+            errors.append(f"{ctx}: 'pajzs_max_méret' invalid: '{h.get('pajzs_max_méret')}' (érvényes: kis | közepes | nagy)")
+        könnyítés = h.get('manőver_könnyítés')
+        if könnyítés is not None:
+            fázisok = könnyítés.get('kihagyott_fázisok')
+            if not fázisok or not set(fázisok) <= {'M', 'V', 'E'} or not könnyítés.get('infó') or set(könnyítés) != {'kihagyott_fázisok', 'infó'}:
+                errors.append(f"{ctx}: manőver_könnyítés {{kihagyott_fázisok: [M|V|E], infó}} kell: {könnyítés}")
         # Nevesített tiltások (§42.4): {id, leírás, feltétel[]}, a feltétel forrása fegyverenként kiértékelhető érték
         for j, t in enumerate(h.get('tiltások') or []):
             tctx = f"{ctx} tiltások[{j}]"
@@ -170,7 +166,6 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
     valid_tipus = {'általános', 'belharcos', 'lovas'}
     helyzet_nevek = {h.get('név') for h in helyzetek}
     helyzet_ids = {h.get('id') for h in helyzetek}
-    from .common import load_yaml, SOURCES_DIR
     fegyver_kategoriak = set(load_yaml(os.path.join(SOURCES_DIR, 'konstansok.yaml'))['fegyver_kategória_harcmodor'])
     for i, m in enumerate(manoverek):
         ctx = f"manőverek[{i}] ({m.get('név', '?')})"
@@ -228,7 +223,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
             elif t == 'seb':
                 if not isinstance(gh.get('érték'), int) or gh.get('seb_típus') not in ('S', 'V', 'Z', 'FP'):
                     errors.append(f"{ctx}: gépi_hatás seb: érték (egész ÉP) + seb_típus S/V/Z/FP kell: {gh}")
-            elif t not in ('sebzés', 'támadás_vesztés', 'halál'):
+            elif t not in ('sebzés', 'támadás_vesztés', 'halál', 'közelharcból_ki'):
                 errors.append(f"{ctx}: gépi_hatás ismeretlen típus: {t!r}")
     # ID egyediség
     taktika_ids = [t.get('id') for t in taktikak if t.get('id')]
@@ -288,8 +283,11 @@ def validate_statuszok(statuszok, effekt_modok, esemenyek):
     errors = []
     valid_kategoria = {'fizikai', 'szellemi', 'harci', 'mágikus'}
     valid_esemeny_ids = {e['id'] for e in esemenyek}
-    from .common import SOURCES_DIR
     alcel_refs = proba_alcel_refs(SOURCES_DIR, statuszok)
+    # Automatikus státusz: forrásonként pontosan egy (a webapp a forrás alapján keresi meg)
+    automatikus = [s['automatikus'] for s in statuszok if 'automatikus' in s]
+    if sorted(automatikus) != ['akadály', 'sérülés']:
+        errors.append(f"'automatikus': forrásonként (akadály, sérülés) pontosan egy státusz kell, kapott: {automatikus}")
     for i, s in enumerate(statuszok):
         ctx = f"státuszok[{i}] ({s.get('név', '?')})"
         if not s.get('név'): errors.append(f"{ctx}: hiányzó 'név'")

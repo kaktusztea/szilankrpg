@@ -4,13 +4,13 @@ import type { GameData } from '../engine/data-loader';
 import { validateKarakterData } from '../engine/validate';
 import { generateUid } from '../engine/file-ops';
 import { encodeKarakterUrl, decodeKarakterFromHash, extractHashFromText } from '../engine/url-share';
-import { isSlotFull, readSlots, upsertSlotEntry } from './slot-utils';
+import { azonosNevűSlot, isSlotFull, upsertSlotEntry } from './slot-utils';
 import { njkLimitBlocked } from './njk-slots';
-import type { OverlayState } from '../components/AppOverlays';
+import type { OverlayState, SetOverlay } from './overlay-state';
 
 interface Deps {
   state: OverlayState;
-  set: <K extends keyof OverlayState>(key: K, value: OverlayState[K]) => void;
+  set: SetOverlay;
   data: GameData;
   karakter: Karakter;
   isDirty: boolean;
@@ -19,7 +19,7 @@ interface Deps {
 }
 
 /**
- * Az `AppOverlays` akció-logikája (karakter létrehozás/betöltés/import/törlés, QR, teszt karakter).
+ * A `KarakterTarOverlays` akció-logikája (karakter létrehozás/betöltés/import/törlés, QR, teszt karakter).
  * Külön a renderelésről: az overlay komponens így csak a megjelenítést kapcsolja.
  */
 export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, activateKarakter, deleteSlot }: Deps) {
@@ -41,9 +41,15 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
     set('slotDeleteTarget', null);
   };
 
+  /** "Új" button: a full store cannot take one more, otherwise a confirmation comes first. */
+  const handleNewBtn = () => {
+    set('showSlotList', false);
+    if (isSlotFull()) set('slotLimit', 'total');
+    else set('showNewConfirm', true);
+  };
+
   const handleNewChar = () => {
-    const uid = generateUid();
-    activateKarakter({ ...data.emptyKarakter, uid });
+    activateKarakter({ ...data.emptyKarakter, uid: generateUid() });
     set('showNewConfirm', false);
   };
 
@@ -63,7 +69,7 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
   const handleTestBtn = () => {
     const testUid = data.testKarakter.uid;
     set('showSlotList', false);
-    if (testUid && karakter?.uid === testUid) {
+    if (testUid && karakter.uid === testUid) {
       loadTestKarakter();
       set('toast', { msg: 'Teszt karakter alapállapotba állítva', type: 'success' });
     } else if (!isDirty) {
@@ -94,7 +100,7 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
     };
 
     // Név + TSz egyezés → a user döntsön (felülírás / új példány)
-    const match = readSlots().find(sl => sl.név === k.név && sl.tsz === k.tsz);
+    const match = azonosNevűSlot(k);
     if (match) {
       set('importConfirm', { karakter: k, matchUid: match.uid });
       return;
@@ -109,7 +115,7 @@ export function useOverlayHandlers({ state: s, set, data, karakter, isDirty, act
 
   return {
     qrPopup, setQrPopup,
-    handleQrCode, handleSlotDelete, handleNewChar, handleSlotLoad,
+    handleQrCode, handleSlotDelete, handleNewBtn, handleNewChar, handleSlotLoad,
     loadTestKarakter, handleTestBtn, handleClipboardImport,
   };
 }

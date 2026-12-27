@@ -49,7 +49,7 @@ def _load_table(nev):
         return json.load(fh)
 
 
-_HM_BONUSZ = {int(r["Harcmodor Szint"]): int(r["TÉ"]) for r in _load_table("harcmodor_kepzettsegek_bonuszok.json")}
+_HM_BONUSZ = {r["szint"]: r["TÉ"] for r in _load_table("harcmodor_kepzettsegek_bonuszok.json")}
 _MF_BONUSZ = {b["fok"]: b for b in _load_table("konstansok.json")["mesterfegyver_bónuszok"]}
 _MVV_BONUSZ = {b["fok"]: b["TÉ_büntetés_csökkentés"] for b in _load_table("konstansok.json")["merevvértviselet_bónuszok"]}
 _PANCEL_MEREV = {s["struktúra"]: s["merev"] for s in _load_table("konstansok.json")["páncél_struktúrák"]}

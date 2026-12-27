@@ -38,13 +38,13 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
 ## Architektúra - 3 pillér
 
 ### 1. Reactive Engine
-- `data/rules.json` (57 deklaratív szabály) + `engine/reactive.ts` (evaluate)
+- `data/rules.json` (56 deklaratív szabály) + `engine/reactive.ts` (evaluate)
 - Minden kalkuláció ide megy, ha a formula nyelv elég kifejező
 - Maradék TS logika: Fájdalomtűrés, Kétkezes harc, Fortély módosítók, Taktika mods
 
 ### 2. Data Pipeline
 - **YAML** (`data/sources/`) → **`generate_tables.py`** (+ `data/gen/*.py` modulok) → **JSON** (`data/tables/`) → **fetchJson** (runtime)
-- Vite plugin automatikusan futtatja `buildStart`-kor
+- Vite plugin induláskor automatikusan futtatja (változatlan bemenetnél a generátor maga hagyja ki)
 - Nincs runtime YAML parse, nincs js-yaml dependency
 
 ### 3. React App
@@ -59,7 +59,7 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
 - `components/<fül>/` (`aktiv`, `harc`, `harcertekek`, `tavharc`, `tulajdonsagok`, `misztikus`, `fortelyok`, `hatterek`):
   egy fül UI-ja + a CSAK ahhoz tartozó számítás. Fül nem importál másik fület (és az `overlays/`-t sem).
 - Ami több fülön kell: logika → `engine/`; UI → `components/` gyökér, `components/common/`, `components/dobas/`
-  (dobás-popup készlet), `components/picker/` (taktika / helyzet választók). Ezek sem importálhatnak fület.
+  (dobás-popup készlet), `components/picker/` (taktika / helyzet választók), `components/proba/` (próba-popupok). Ezek sem importálhatnak fület.
 - App-keret kivétel: `App.tsx`, `TabContent.tsx`, `overlays/` (pl. `OverlayScreenOverlay`) importálhatja a fülek tartalmát.
 - Kockadobás: `components/` nem dob közvetlenül (ESLint: tilos a `rollDie`, `rollK10` / `rollK20`, `rollElőnyHátrány*` import).
   A popupok és a sim ugyanazt a nevesített dobást hívják: `engine/harc/dobasok.ts` (`kéDobás`, `támadóDobás`, `céDobás`,
@@ -67,12 +67,14 @@ Build CSAK kód/yaml változáskor kell. Spec fájlok (engine_spec, gui_spec, DE
   Így a kocka, a darabszám és a sorrend egyezik; a sim a seedelt `kocka`-t adja át.
 - `use…` előtag csak valódi React hooknak (a `react-hooks` linter a név alapján dönt).
 - Több popup / al-popup egy komponensben: EGY összetett állapot (`useState<Popup | null>`, típusonként a saját adatával),
-  nem `showX` kapcsolók halmaza (minta: `HarcScreen` `nyitott`, `ManoverDobasPopup` `alPopup`).
+  nem `showX` kapcsolók halmaza (minta: `useHarcPopup`, `TulajdonsagokPopups` `TulajdonságPopup`).
+- Többágú döntés: típusos szabálytábla (`Record<Típus, szabály>`, pl. `kapcsolo-fortely.ts`, `sim/manover.ts` `GÉPI_HATÁSOK`) vagy korai `return`,
+  nem hosszú `if`-lánc / egymásba ágyazott ternary. Popup: állapot + szabály hookba, megjelenítés kis komponensekbe (minta: `useManoverFolyamat`).
 - `react-hooks/exhaustive-deps` HIBA szinten: szándékosan szűk deps-lista csak indokolt `eslint-disable… -- <ok>`-kal.
 - GameData entitás név / id szerint: `engine/lookup.ts` (`lookupFegyver`, `taktikaDef`, `helyzetDefId`, `fortélyDef` …), NEM `.find(...)`
   és NEM kézi `toLowerCase()`-összevetés. A nevek kis/nagybetű-függetlenek, az id-k pontosak.
 - Session-szerkesztő komponens propjai: `components/session-props.ts` `SessionProps` (+ `PushUndo` / `SetSession` az `engine/types.ts`-ben),
-  nem a mezők újrafelsorolása. A k20 dobás-popupok közös részei: `components/dobas/K20Reszek.tsx`; a próba popupoké: `tulajdonsagok/ProbaReszek.tsx`.
+  nem a mezők újrafelsorolása. A k20 dobás-popupok közös részei: `components/dobas/K20Reszek.tsx`; a próba popupoké: `components/proba/ProbaReszek.tsx`.
 - **Sim szinkron (hook)**: dobás- / próba- / harc-feloldás szabálylogikája az `engine/`-be kerül, és a popup + a `sim/` is
   azt hívja (minta: `engine/proba/proba-allapot.ts`) - popupba új szabálylogikát NE írj. Ha a webapp működése változik,
   a `sim/` lépéseit és a golden naplókat (`src/sim/__golden__/`) is igazítsd; a `golden.test.ts` bukása ezt jelzi.
@@ -102,9 +104,9 @@ Konfigurálható értékek → data layer (YAML/JSON/rules.json), NE hardcoded:
 - **VÉ csökkentés / csökkenés**: `vé_csökkentés_*` = amit a támadó okoz (alap, bónusz, gombok); `vé_csökkenés_*` = amit a cél elszenved (találatnál, `session.vé_csökkenés`). Új kulcsnál ezt kövesd.
 
 ### UI konvenciók
-- CSS class (prefix: `he-`, `aktiv-`, `naplo-`, stb.) - NEM inline style
+- CSS class (prefix: `he-`, `aktiv-`, `naplo-`, stb.) - NEM inline style (ESLint hiba). Dinamikus érték: CSS-változóként, `style={{ '--név': érték }}`, a szabály a CSS-ben
 - Szín: `styles/variables.css` változó (új szín csak névvel, pl. `--color-negative`); komponens-csoport stílusa a mappája mellett
-  (`dobas/dobas.css`, `picker/picker.css`, `common/common.css`). A CSS globális: azonos specificitásnál a SORREND dönt -
+  (`dobas/dobas.css`, `picker/picker.css`, `common/common.css`, `proba/proba.css`). A CSS globális: azonos specificitásnál a SORREND dönt -
   CSS-áthelyezés előtt/után képernyőkép-összevetés (DEVSTATE „Böngészős (Playwright) tesztelés").
 - Popup: `createPortal(document.body)`, Escape bezár, mellé-katt bezár
 - Értékválasztó: kiválasztás = bezárás (nincs OK gomb)

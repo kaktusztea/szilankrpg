@@ -1,0 +1,12 @@
+---
+# Schema: tradiciok.yaml
+
+tradíciók:
+  - név: ""                    # kötelező, string (egyedi)
+    típus: ""                  # kötelező, enum: mágikus | szakrális
+    altípusok: []              # kötelező, lista (lehet üres), elemei: schemas/tradicio.yaml altípusok
+
+altípusok:
+  - név: ""                    # kötelező, string (a tradíción belül egyedi)
+    pantheon: ""               # opcionális, string (csak vallásnál)
+    leírás: ""                 # opcionális, string

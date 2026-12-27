@@ -12,8 +12,8 @@ interface Props {
   /** 'mód' = aktív/passzív választó, 'lista' = manőver lista */
   fázis: 'mód' | 'lista';
   manoverek: ManoverEntry[];
-  onMód: (mód: 'aktív' | 'passzív') => void;
-  onPick: (manőver: ManoverEntry) => void;
+  onMód?: (mód: 'aktív' | 'passzív') => void;
+  onPick?: (manőver: ManoverEntry) => void;
   onClose: () => void;
   /** Aktív módban: a nem teljesülő Erős harci helyzet követelmény leírása (→ nem választható), különben null */
   hiány?: (m: ManoverEntry) => string | null;
@@ -27,11 +27,11 @@ export function ManoverPicker({ fázis, manoverek, onMód, onPick, onClose, hiá
   if (fázis === 'mód') {
     return (
       <PickerOverlay title="Manőver mód" onClose={onClose}>
-        <button type="button" className="aktiv-picker-item manover-mod-btn" onClick={() => onMód('aktív')}>
+        <button type="button" className="aktiv-picker-item manover-mod-btn" onClick={() => onMód?.('aktív')}>
           <span className="aktiv-picker-item-name"><Ikon név="manőver" /> Aktív</span>
           <span className="aktiv-picker-item-details">Én hajtom végre a manővert</span>
         </button>
-        <button type="button" className="aktiv-picker-item manover-mod-btn" onClick={() => onMód('passzív')}>
+        <button type="button" className="aktiv-picker-item manover-mod-btn" onClick={() => onMód?.('passzív')}>
           <span className="aktiv-picker-item-name"><Ikon név="pajzs" /> Passzív</span>
           <span className="aktiv-picker-item-details">Ellenem hajtják végre</span>
         </button>
@@ -51,7 +51,7 @@ export function ManoverPicker({ fázis, manoverek, onMód, onPick, onClose, hiá
               const ok = hiány?.(m);
               return (
                 <button type="button" key={m.név} disabled={!!ok}
-                  className={`aktiv-picker-item${ok ? ' aktiv-picker-item-disabled-inline' : ''}`} onClick={() => onPick(m)}>
+                  className={`aktiv-picker-item${ok ? ' aktiv-picker-item-disabled-inline' : ''}`} onClick={() => onPick?.(m)}>
                   <span className="aktiv-picker-item-name">{m.név}</span>
                   <span className="aktiv-picker-item-details">{ok ? `Hiányzó követelmény: ${ok}` : `Nehézség: ${m.nehézség} • Fázisok: ${m.fázisok}`}</span>
                   <span className="aktiv-picker-item-hatas">{m.hatás.aktív.join(' ')}</span>

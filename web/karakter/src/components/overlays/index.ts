@@ -11,5 +11,6 @@ export { OverlayScreenOverlay } from './OverlayScreenOverlay';
 export { SharePopupOverlay } from './SharePopupOverlay';
 export { ToastOverlay } from './ToastOverlay';
 export { ImportConfirmOverlay } from './ImportConfirmOverlay';
-export { SlotLimitOverlay, type SlotLimitKind } from './SlotLimitOverlay';
+export { SlotLimitOverlay } from './SlotLimitOverlay';
 export { BackupRestoreOverlay } from './BackupRestoreOverlay';
+export { QrCodePopup } from './QrCodePopup';

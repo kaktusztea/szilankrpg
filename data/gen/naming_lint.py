@@ -67,7 +67,7 @@ def lint(dirs):
         for f in sorted(glob.glob(os.path.join(d, "**", "*.yaml"), recursive=True)):
             try:
                 with open(f, encoding="utf-8") as fh:
-                    data = yaml.safe_load(fh)
+                    data = yaml.load(fh, Loader=getattr(yaml, 'CSafeLoader', yaml.SafeLoader))   # önállóan is fut: nincs csomag-import
             except Exception:
                 continue   # a séma/parse hibát a saját validátorok jelzik
             _walk(data, os.path.relpath(f), errors, os.path.basename(f) in NAME_KEYED_FILES, True)

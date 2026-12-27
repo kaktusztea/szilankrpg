@@ -1,30 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { pickerOpcióDef } from './KepzettsegPickerOverlay';
-import { getAvailableNames } from './helpers';
+import { bontOpció, buildDefsByGroup, getAvailableNames } from './helpers';
 import { TRADÍCIÓ_ID } from '../../engine/azonosito';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
-const data = loadGameDataSync();
-const defs = data.kepzettsegDefs;
+const defs = loadGameDataSync().kepzettsegDefs;
 
-describe('pickerOpcióDef (Új képzettség picker: per-row details)', () => {
-  it('resolves the four id-based option shapes', () => {
-    const egyszeru = defs.find(d => d.többszörös.length === 0 && d.id !== TRADÍCIÓ_ID)!;
-    expect(pickerOpcióDef(egyszeru.id, defs)?.id).toBe(egyszeru.id);
-    const tobbszoros = defs.find(d => d.többszörös.length > 0 && d.többszörös[0] !== '*')!;
-    expect(pickerOpcióDef(`${tobbszoros.id}/valami`, defs)?.id).toBe(tobbszoros.id);
-    const prompt = defs.find(d => d.többszörös[0] === '*');
-    if (prompt) expect(pickerOpcióDef(`__prompt:${prompt.id}`, defs)?.id).toBe(prompt.id);
-    expect(pickerOpcióDef('__tradicio', defs)?.id).toBe(TRADÍCIÓ_ID);
+describe('bontOpció (Új képzettség picker: which képzettség an option stands for)', () => {
+  it('the four option shapes', () => {
+    expect(bontOpció('úszás')).toEqual({ id: 'úszás', alnévKell: false });
+    expect(bontOpció('harcmodor/kardvívás')).toEqual({ id: 'harcmodor', alnévKell: false });
+    expect(bontOpció('__prompt:művészet')).toEqual({ id: 'művészet', alnévKell: true });
+    expect(bontOpció('__tradicio')).toEqual({ id: TRADÍCIÓ_ID, alnévKell: false });
   });
 
   it('every option offered by getAvailableNames has a def (guards against a silent id/name mismatch)', () => {
-    const byGroup = new Map<string, typeof defs>();
-    for (const d of defs) byGroup.set(d.csoport, [...(byGroup.get(d.csoport) ?? []), d]);
-    for (const csoport of byGroup.keys()) {
-      for (const opt of getAvailableNames(csoport, [], byGroup)) {
-        expect(pickerOpcióDef(opt.value, defs), opt.value).toBeDefined();
-      }
+    const byGroup = buildDefsByGroup(defs);
+    const opciók = [...byGroup.keys()].flatMap(csoport => getAvailableNames(csoport, [], byGroup));
+    expect(opciók.length).toBeGreaterThan(defs.length / 2);
+    for (const { value } of opciók) {
+      expect(defs.some(d => d.id === bontOpció(value).id), value).toBe(true);
     }
   });
 });

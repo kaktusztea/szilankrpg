@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
-import { loadGameDataSync } from '../__tests__/load-gamedata';
+import { loadGameDataSync, loadTestKarakter } from '../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc/harc-computed';
 import { státuszLetiltottFortélyok } from './effekt';
 import type { Karakter, Session } from './types';
@@ -9,7 +7,7 @@ import type { Karakter, Session } from './types';
 /** md/081 „Fortély hatás letiltása: X": a státusz a fortély minden hatását letiltja (fizikai (3) → Harci akrobatika). */
 describe('Fortély hatás letiltása (státusz → fortély)', () => {
   const data = loadGameDataSync();
-  const k: Karakter = JSON.parse(readFileSync(resolve(__dirname, '../../../../data/karakter/test_karakter2.json'), 'utf-8'));
+  const k = loadTestKarakter(2);
   const fortélyTÉVÉ = (státuszok: string[]) => {
     const s = { ...k.session, harci_akrobatika: true, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: státuszok } as Session;
     const kar = { ...k, session: s, fortélyok: [...k.fortélyok.filter(f => f.id !== 'harci_akrobatika'), { id: 'harci_akrobatika', fok: 2, elem: '' }] } as Karakter;

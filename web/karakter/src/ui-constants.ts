@@ -1,15 +1,14 @@
 /** UI layout constants (not game-rule values - those live in konstansok.yaml) */
+import { tartomány } from './engine/utils';
 
 export const MAX_FORTÉLY_FOK = 3;
 /** Fortély-fok választó értékei (0 = nincs). */
-export const FORTÉLY_FOK_VALUES = Array.from({ length: MAX_FORTÉLY_FOK + 1 }, (_, i) => i);
-// ponytail: a konstansok.arányok.képzettség_max_szint (=15) UI-oldali másolata. A picker
-// grid modul-szintű konstanst vár, a data layer async töltődik → nem köthető be triviálisan.
-// Ceiling: ha a yaml értéke változik, ezt kézzel kell követni. Upgrade: data-driven grid.
-export const MAX_KÉPZETTSÉG_SZINT = 15;
+export const FORTÉLY_FOK_VALUES = tartomány(0, MAX_FORTÉLY_FOK);
 /** Ettől a szinttől a képzettség-szám kiemelt színű (kep-szint-high). */
 export const KÉPZETTSÉG_SZINT_MAGAS = 9;
-export const SZINT_VALUES = Array.from({ length: MAX_KÉPZETTSÉG_SZINT }, (_, i) => i + 1);
+/** Seb dialógus: ennyi érték látszik rögtön, a többi a "több" gombbal. */
+export const SEB_ALAP_MAX = 15;
+export const SEB_BŐVÍTETT_MAX = 40;
 export const MAX_KARAKTER_DB = 16;
 export const MAX_NÉV = 40;
 export const MAX_BECENÉV = 12;
@@ -42,7 +41,8 @@ export const MAX_CHECKPOINTS = 20;
 export const MAX_CHECKPOINT_NÉV = 20;
 export const MAX_FREETEXT_NÉV = 30;
 export const MAX_ELOTORTENET_MEZŐ = 200;
+export const MAX_ELOTORTENET = 5000;
+export const MAX_SZÁRMAZÁS = 40;
 export const EGYEDI_FORTELY_SENTINEL = '__egyedi__';
 export const MAX_EGYEDI_FORTELY_NÉV = 20;
 export const DELETE_BTN_TAP_ZONE_PX = 25;
-export const PRÓBA_IMMUNITÁS_KÜSZÖB = 999;

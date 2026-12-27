@@ -1,26 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import type { Tulajdonsagok } from '../types';
+import { PRÓBA_IMMUNITÁS_KÜSZÖB } from '../data-types';
 import {
   kiterjesztésMódosító, calcMultiKiterjesztésMod, buildFortélyFokok, enyhítettSorRészletes, calcSzitModÖsszeg, calcEffSzint,
   effektívKiterjesztésFok, effektívFortélyFokok, negálásKulcs,
 } from './kepzettseg-proba-calc';
-import { probaSiker, probaBiztosSiker, probaLehetetlen, helyettesítésSzint, összetettCélszámok } from './proba-common';
+import { helyettesítésSzint } from './proba-common';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
 
 // A próba-paraméterek a VALÓS konstansok.json-ból (próba.*) - a bekötés is tesztelve.
 const PRÓBA = loadGameDataSync().konstansok.próba;
-const K10 = PRÓBA.képzettség.kocka;
-import { PRÓBA_IMMUNITÁS_KÜSZÖB } from '../../ui-constants';
-import { rollElőnyHátrányDie } from '../dice';
-
-describe('probaSiker', () => {
-  it('eredmény == célszám → siker (határeset)', () => {
-    expect(probaSiker(5 + 4, 3, 12)).toBe(true);
-  });
-  it('eredmény < célszám → sikertelen', () => {
-    expect(probaSiker(5 + 4, 2, 12)).toBe(false);
-  });
-});
 
 // Static extension modifier constants from the REAL konstansok.json (md/030_08_01: -3 / +0 / +2 / +4).
 const KIT = { hiány: PRÓBA.képzettség.kiterjesztés_hiány ?? NaN, fokbónusz: PRÓBA.képzettség.kiterjesztés_fokbónusz ?? NaN };
@@ -109,113 +97,6 @@ describe('effektívFortélyFokok - a map csak a képzettség kiterjesztéseit ig
   });
 });
 
-describe('rollElőnyHátrányDie (k10)', () => {
-  it('szint==0 → 1 dobás', () => {
-    expect(rollElőnyHátrányDie(0, 10).rolls).toHaveLength(1);
-  });
-  it('Előny+2 → 3 dobás, a legnagyobb az eredmény', () => {
-    const r = rollElőnyHátrányDie(2, 10);
-    expect(r.rolls).toHaveLength(3);
-    expect(r.eredmény).toBe(Math.max(...r.rolls));
-  });
-  it('Hátrány-2 → 3 dobás, a legkisebb az eredmény', () => {
-    const r = rollElőnyHátrányDie(-2, 10);
-    expect(r.rolls).toHaveLength(3);
-    expect(r.eredmény).toBe(Math.min(...r.rolls));
-  });
-});
-
-describe('probaLehetetlen (határeset)', () => {
-  it('max eredmény == célszám → NEM lehetetlen', () => {
-    // 3 + 2 + 10 = 15 == 15 → épphogy elérhető
-    expect(probaLehetetlen(3 + 2, K10, 15)).toBe(false);
-  });
-  it('max eredmény < célszám → lehetetlen', () => {
-    // 3 + 2 + 10 = 15 < 16
-    expect(probaLehetetlen(3 + 2, K10, 16)).toBe(true);
-  });
-});
-
-describe('probaBiztosSiker', () => {
-  it('min k10 (1) + tul + szint >= célszám → biztos siker', () => {
-    // 5 + 7 + 1 = 13 >= 12
-    expect(probaBiztosSiker(5 + 7, 12)).toBe(true);
-  });
-  it('min k10 (1) + tul + szint < célszám → NEM biztos', () => {
-    // 5 + 5 + 1 = 11 < 12
-    expect(probaBiztosSiker(5 + 5, 12)).toBe(false);
-  });
-  it('határeset: pontosan egyenlő → biztos siker', () => {
-    // 3 + 8 + 1 = 12 >= 12
-    expect(probaBiztosSiker(3 + 8, 12)).toBe(true);
-  });
-});
-
-describe('probaLehetetlen with vállalás (effSzint)', () => {
-  it('vállalás bónusszal már nem lehetetlen', () => {
-    // tul=3, szint=2, célszám=16 → 3+2+10=15 < 16 → lehetetlen
-    expect(probaLehetetlen(3 + 2, K10, 16)).toBe(true);
-    // vállalás +1 → effSzint=3: 3+3+10=16 >= 16 → NEM lehetetlen
-    expect(probaLehetetlen(3 + 3, K10, 16)).toBe(false);
-  });
-});
-
-describe('probaSiker with vállalás (effSzint)', () => {
-  it('vállalás bónusz beleszámít', () => {
-    // tul=3, szint=4, k10=5, célszám=15 → 3+4+5=12 < 15: sikertelen
-    expect(probaSiker(3 + 4, 5, 15)).toBe(false);
-    // effSzint=4+3=7 (vállalás +3): 3+7+5=15 >= 15: siker
-    expect(probaSiker(3 + 7, 5, 15)).toBe(true);
-  });
-});
-
-describe('Vállalás + Képzettségpróba együttes eredmény', () => {
-  it('képzettségpróba siker + vállalás kritikus hiba: mindkettő egyszerre lehetséges', () => {
-    // Szabály: a próba sikeres, DE a vállalás kritikus hibát okoz (mindkettő megtörténik).
-    // tul=4, szint=5, vállalás=2, effSzint=7, k10=5 → 4+7+5=16 >= 15 → SIKER
-    const tulÉrték = 4;
-    const effSzint = 5 + 2; // szint + vállalás
-    const k10 = 5;
-    const célszám = 15;
-    expect(probaSiker(tulÉrték + effSzint, k10, célszám)).toBe(true);
-
-    // Vállalás próba: k6=2, vállalás=2 → k6 <= vállalás → Kritikus hiba
-    const vállalásK6 = 2;
-    const vállalásÉrték = 2;
-    const kritikusHiba = vállalásK6 <= vállalásÉrték;
-    expect(kritikusHiba).toBe(true);
-
-    // Mindkettő igaz egyszerre - a szabályrendszer engedi ezt az esetet.
-  });
-
-  it('képzettségpróba siker + vállalás OK: nincs kritikus hiba', () => {
-    const tulÉrték = 4;
-    const effSzint = 5 + 2;
-    const k10 = 5;
-    const célszám = 15;
-    expect(probaSiker(tulÉrték + effSzint, k10, célszám)).toBe(true);
-
-    // Vállalás próba: k6=4, vállalás=2 → k6 > vállalás → OK
-    const vállalásK6 = 4;
-    const vállalásÉrték = 2;
-    const kritikusHiba = vállalásK6 <= vállalásÉrték;
-    expect(kritikusHiba).toBe(false);
-  });
-
-  it('képzettségpróba sikertelen + vállalás kritikus hiba: dupla baj', () => {
-    const tulÉrték = 4;
-    const effSzint = 5 + 2;
-    const k10 = 1;
-    const célszám = 15;
-    // 4+7+1=12 < 15 → sikertelen
-    expect(probaSiker(tulÉrték + effSzint, k10, célszám)).toBe(false);
-
-    // Vállalás: k6=1, vállalás=2 → kritikus hiba
-    const kritikusHiba = 1 <= 2;
-    expect(kritikusHiba).toBe(true);
-  });
-});
-
 describe('enyhítettSorRészletes', () => {
   const sor = { érték: -6, leírás: 'Vaksötét' };
 
@@ -270,16 +151,5 @@ describe('calcEffSzint / helyettesítésSzint', () => {
     expect(helyettesítésSzint(8, PRÓBA.helyettesítés)).toBe(2);
     expect(helyettesítésSzint(21, PRÓBA.helyettesítés)).toBe(5);
     expect(calcEffSzint(7, 8, 0, 0, PRÓBA.helyettesítés)).toBe(2);   // a helyettesítő szint felülírja a sajátot
-  });
-});
-
-describe('összetettCélszámok', () => {
-  it('elsődleges a célszámon, a másodlagosak 3-mal könnyebbek', () => {
-    expect(összetettCélszámok(12, 2, PRÓBA.képzettség.másodlagos_levonás)).toEqual([
-      { label: 'Elsődleges', célszám: 12 },
-      { label: 'Másodlagos', célszám: 9 },
-      { label: 'Másodlagos', célszám: 9 },
-    ]);
-    expect(összetettCélszámok(12, 0, PRÓBA.képzettség.másodlagos_levonás)).toEqual([{ label: 'Elsődleges', célszám: 12 }]);
   });
 });

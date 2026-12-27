@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { Karakter, Session } from '../engine/types';
 import type { GameData } from '../engine/data-loader';
-import { fegyverhátrányosExtra } from '../engine/effekt';
+import { fegyverhátrányosExtra } from '../engine/fegyver-effekt';
 import { fegyverviszonyBeállít, sessionFegyverviszony } from '../engine/taktika/helyzet-helpers';
 
 /**

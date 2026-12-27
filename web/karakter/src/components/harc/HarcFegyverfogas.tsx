@@ -1,8 +1,7 @@
-import { jobbFegyver } from '../../engine/fegyver-id';
 import type { HarcBaseProps } from './types';
 import type { Session } from '../../engine/types';
 import { PickerOverlay } from '../picker/PickerOverlay';
-import { kétkezesLehetséges, isHárító } from '../../engine/harc/fegyver-helpers';
+import { fogásElérhető, isHárító, isPusztaKéz } from '../../engine/harc/fegyver-helpers';
 import { lookupFegyver, helyzetDef } from '../../engine/lookup';
 import { státuszCsakEgyfegyveres } from '../../engine/effekt';
 
@@ -11,56 +10,41 @@ interface Props extends Pick<HarcBaseProps, 'data' | 'karakter' | 'session'> {
   onClose: () => void;
 }
 
-export function HarcFegyverfogas({ data, karakter, session, onSelect, onClose }: Props) {
-  const jobbFp = jobbFegyver(karakter, session);
-  const jobbDef = jobbFp ? lookupFegyver(data.fegyverek, jobbFp.alap) : null;
-  const kétkezesFegyver = jobbDef?.módok.some(m => m.Forgatás === 'kétkezes') ?? false;
+type Kontextus = Pick<Props, 'data' | 'karakter' | 'session'>;
 
-  function isDisabled(id: string): boolean {
-    if (kétkezesFegyver && id !== 'egyfegyveres') return true;
-    if (id !== 'egyfegyveres' && státuszCsakEgyfegyveres(session, data)) return true;
-    if (id === 'fegyver_pajzs' && !karakter.pajzs?.méret) return true;
-    if (id === 'fegyver_pajzs' && karakter.pajzs?.hely) return true;
-    if (id === 'fegyver_hárító') {
-      const hasHáritó = karakter.fegyverek.some(fp => !fp.hely && isHárító(lookupFegyver(data.fegyverek, fp.alap)));
-      const hasFortély = karakter.fortélyok.some(f => f.id === 'hárítófegyver_használat' && f.fok > 0);
-      if (!hasHáritó || !hasFortély) return true;
-    }
-    if (id === 'kétkezes') {
-      if (!kétkezesLehetséges(data, karakter, session.aktív_fegyver)) return true;
-    }
-    for (const ah of session.aktív_helyzetek) {
-      const ahDef = helyzetDef(data, ah);
-      if (ahDef?.tiltott_fegyverfogások?.includes(id)) return true;
-    }
-    return false;
-  }
+/** The grip cannot be chosen: the equipment, a státusz (one usable hand) or an active harci helyzet forbids it. */
+function fogásTiltott(id: string, { data, karakter, session }: Kontextus): boolean {
+  return !fogásElérhető(id, data, karakter, session.aktív_fegyver)
+    || (id !== 'egyfegyveres' && státuszCsakEgyfegyveres(session, data))
+    || session.aktív_helyzetek.some(h => helyzetDef(data, h)?.tiltott_fegyverfogások?.includes(id));
+}
 
-  function buildPatch(id: string): Partial<Session> {
-    const patch: Partial<Session> = { fegyverfogás: id as Session['fegyverfogás'] };
-    if (id !== 'kétkezes') patch.aktív_fegyver_bal = '';
-    else if (!session.aktív_fegyver_bal) {
-      const cand = karakter.fegyverek
-        .filter(fp => !fp.hely)
-        .map(fp => ({ id: fp.id, alap: fp.alap, fh: lookupFegyver(data.fegyverek, fp.alap)?.fegyverhossz ?? 99 }))
-        .filter(e => e.alap.toLowerCase() !== 'puszta kéz' && !isHárító(lookupFegyver(data.fegyverek, e.alap)))
-        .sort((a, b) => a.fh - b.fh);
-      // Lehetőleg másik fegyver a gyengébb kézbe; ha nincs, ugyanaz (pl. 2 db tőr).
-      const pick = cand.find(e => e.id !== session.aktív_fegyver) ?? cand[0];
-      if (pick) patch.aktív_fegyver_bal = pick.id;
-    }
-    return patch;
-  }
+/** The shortest weapon for the weaker hand. Lehetőleg másik fegyver; ha nincs, ugyanaz (pl. 2 db tőr). */
+function balFegyverJavaslat({ data, karakter, session }: Kontextus): string | undefined {
+  const hossz = (alap: string) => lookupFegyver(data.fegyverek, alap)?.fegyverhossz ?? Infinity;
+  const jelöltek = karakter.fegyverek
+    .filter(f => !f.hely && !isPusztaKéz(f.alap) && !isHárító(lookupFegyver(data.fegyverek, f.alap)))
+    .sort((a, b) => hossz(a.alap) - hossz(b.alap));
+  return (jelöltek.find(f => f.id !== session.aktív_fegyver) ?? jelöltek[0])?.id;
+}
 
+function fogásVáltás(id: string, k: Kontextus): Partial<Session> {
+  const fegyverfogás = id as Session['fegyverfogás'];
+  if (id !== 'kétkezes') return { fegyverfogás, aktív_fegyver_bal: '' };
+  const bal = k.session.aktív_fegyver_bal || balFegyverJavaslat(k);
+  return bal ? { fegyverfogás, aktív_fegyver_bal: bal } : { fegyverfogás };
+}
+
+export function HarcFegyverfogas({ onSelect, onClose, ...k }: Props) {
   return (
     <PickerOverlay title="Fegyverfogás" onClose={onClose}>
-      {(data.konstansok.fegyverfogás_opciók as { id: string; név: string }[]).map(opt => {
-        const disabled = isDisabled(opt.id);
-        const active = session.fegyverfogás === opt.id;
+      {k.data.konstansok.fegyverfogás_opciók.map(opt => {
+        const disabled = fogásTiltott(opt.id, k);
+        const active = k.session.fegyverfogás === opt.id;
         return (
           <button type="button" key={opt.id} disabled={disabled} aria-pressed={active}
             className={`aktiv-picker-item${disabled ? ' aktiv-picker-item-disabled-inline' : ''}${active ? ' aktiv-picker-item-active-accent' : ''}`}
-            onClick={() => { if (!disabled) onSelect(buildPatch(opt.id)); }}>
+            onClick={() => onSelect(fogásVáltás(opt.id, k))}>
             <span className="aktiv-picker-item-name">{opt.név}</span>
             {disabled && opt.id === 'fegyver_hárító' && <span className="aktiv-hint-disabled">Vegyél fel legalább 1 hárítófegyvert és a Hárítófegyver használat fortélyt.</span>}
           </button>
