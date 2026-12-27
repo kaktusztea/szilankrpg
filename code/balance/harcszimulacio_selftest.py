@@ -8,7 +8,7 @@ from statistics import mean
 DATA = Path(__file__).resolve().parents[2] / 'data'
 K = json.load(open(f'{DATA}/tables/konstansok.json'))
 FEGY = {f['név']: f for f in json.load(open(f'{DATA}/tables/fegyverek_v2.json'))}
-HB = {int(r['Harcmodor Szint']): int(r['TÉ']) for r in
+HB = {r['szint']: r['TÉ'] for r in
       json.load(open(f'{DATA}/tables/harcmodor_kepzettsegek_bonuszok.json'))}
 KAR = json.load(open(f'{DATA}/karakter/test_karakter2.json'))
 

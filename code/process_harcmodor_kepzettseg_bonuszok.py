@@ -9,12 +9,11 @@ It finds the text between these markers in the markdown file:
 Parses lines like:
   0. szint:  TÉ/VÉ/CÉ:-9
 
-and writes a JSON array to:
-  data/tables/harcmodor_kepzettseg_bonuszok.json
+and writes a [{szint, TÉ, VÉ, CÉ}] JSON array to:
+  data/tables/harcmodor_kepzettsegek_bonuszok.json
 
 Usage:
-  ./tools/extract_harcmodor_bonuszok.py
-  ./tools/extract_harcmodor_bonuszok.py path/to/input.md path/to/output.json
+  python code/process_harcmodor_kepzettseg_bonuszok.py [input_md] [output_json]
 """
 from __future__ import annotations
 import json
@@ -26,7 +25,7 @@ START = "<!-- tag: md_codeblock_harcmodor_kepzettseg_bonuszok_start -->"
 END = "<!-- tag: md_codeblock_harcmodor_kepzettseg_bonuszok_end -->"
 
 DEFAULT_IN = Path("md/062_02_harcmodor_kepzettsegek_es_bonuszaik.md")
-DEFAULT_OUT = Path("data/tables/harcmodor_kepzettseg_bonuszok.json")
+DEFAULT_OUT = Path("data/tables/harcmodor_kepzettsegek_bonuszok.json")
 
 # permissive pattern: capture level (digits) and last integer in the line (with optional +/-)
 LINE_RE = re.compile(r"(?P<level>\d+).*?(?P<value>[+-]?\d+)\s*$")
@@ -70,17 +69,11 @@ def main(argv: list[str] | None = None) -> int:
         if not m:
             # skip unrecognized lines
             continue
-        level = m.group("level")
-        value = m.group("value")
-        rows.append({
-            "Harcmodor Szint": level,
-            "TÉ": value,
-            "VÉ": value,
-            "CÉ": value
-        })
+        value = int(m.group("value"))
+        rows.append({"szint": int(m.group("level")), "TÉ": value, "VÉ": value, "CÉ": value})
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(rows, ensure_ascii=False, indent=4), encoding="utf-8")
+    out_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {len(rows)} rows to {out_path}")
     return 0
 
