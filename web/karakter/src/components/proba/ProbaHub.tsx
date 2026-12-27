@@ -1,11 +1,10 @@
-import { Ikon } from './common/Ikon';
+import { Ikon } from '../common/Ikon';
 import { useState, useEffect, useMemo } from 'react';
-import type { Karakter } from '../engine/types';
-import type { GameData } from '../engine/data-loader';
-import { képzKulcs } from '../engine/azonosito';
-import { PopupOverlay } from './PopupOverlay';
+import type { Karakter } from '../../engine/types';
+import type { GameData } from '../../engine/data-loader';
+import { képzKulcs, képzettségTeljesNév } from '../../engine/azonosito';
+import { PopupOverlay } from '../PopupOverlay';
 import { ProbaDispatcher, type ProbaCél } from './ProbaDispatcher';
-import { getDisplayName } from './tulajdonsagok/helpers';
 import './ProbaHub.css';
 
 /** Die-type label next to a section header (same look as the Képzettség row roll button). */
@@ -13,13 +12,16 @@ function KockaChip({ kocka }: { kocka: number }) {
   return <span className="kocka-chip"><Ikon név="kocka" méret={15} />k{kocka}</span>;
 }
 
+/** Combat roll started from the hub: its popup opens on the Harc / Távharc tab. */
+export type HarciDobás = 'támadó' | 'célzó' | 'manőver' | 'ké';
+
 interface Props {
   data: GameData;
   karakter: Karakter;
   /** Csak Játék módban (és nem verzió-nézetben) látszik a FAB. */
   aktív: boolean;
   /** TÉ / Manőver / KÉ chip: switch to the target tab + open the roll popup there; CÉ: switch tab + flash the CÉ-SP-VÉ box (resolved by App). */
-  onHarciDobás: (cél: 'támadó' | 'célzó' | 'manőver' | 'ké') => void;
+  onHarciDobás: (cél: HarciDobás) => void;
 }
 
 /**
@@ -43,16 +45,10 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
     return () => mo.disconnect();
   }, [aktív]);
 
-  // The próba context itself is built by the dispatcher (engine/proba/proba-allapot.ts - shared with the headless sim).
-  const többszörösNevek = useMemo(
-    () => new Set(data.fortelySummaries.filter(d => d.többszörös_típus !== '').map(d => d.id)),
-    [data.fortelySummaries],
-  );
-
   // Skill chips: the taken skills; for an NJK (GM mode) also every rollable skill not taken (untrained roll).
   const képzettségChipek = useMemo(() => {
     const ki: { kulcs: string; név: string; cél: ProbaCél }[] = karakter.képzettségek.map((kp, idx) => ({
-      kulcs: képzKulcs(kp) + '#' + idx, név: getDisplayName(képzKulcs(kp), data.kepzettsegDefs), cél: { típus: 'képzettség', idx },
+      kulcs: képzKulcs(kp) + '#' + idx, név: képzettségTeljesNév(képzKulcs(kp), data), cél: { típus: 'képzettség', idx },
     }));
     if (!karakter.jk) {
       const felvett = new Set(karakter.képzettségek.map(kp => kp.id));
@@ -62,7 +58,7 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
       }
     }
     return ki.sort((a, b) => a.név.localeCompare(b.név, 'hu'));
-  }, [karakter.képzettségek, karakter.jk, data.kepzettsegDefs]);
+  }, [karakter.képzettségek, karakter.jk, data]);
 
   if (!aktív) return null;
 
@@ -97,7 +93,7 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
           <h3 className="proba-hub-header">Tulajdonságpróba <KockaChip kocka={data.konstansok.próba.tulajdonság.kocka} /></h3>
           {/* Column-major (3 columns), same item order: down the first column, then the next one */}
           <div className="proba-hub-grid proba-hub-grid-oszlopos"
-            style={{ '--proba-hub-sorok': Math.ceil(tulajdonságok.length / 3) } as React.CSSProperties}>
+            style={{ '--proba-hub-sorok': Math.ceil(tulajdonságok.length / 3) }}>
             {tulajdonságok.map(t => (
               <button key={t} className="proba-hub-chip proba-hub-chip-tul" onClick={() => setCél({ típus: 'tulajdonság', kulcs: t })}>
                 {t.charAt(0).toUpperCase() + t.slice(1)}
@@ -108,7 +104,7 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
           <h3 className="proba-hub-header">Képzettségpróba <KockaChip kocka={data.konstansok.próba.képzettség.kocka} /></h3>
           {/* Column-major order: the ABC list runs down the left column, then continues at the top of the right one */}
           <div className="proba-hub-grid proba-hub-grid-2 proba-hub-grid-oszlopos"
-            style={{ '--proba-hub-sorok': Math.ceil((képzettségChipek.length + 1) / 2) } as React.CSSProperties}>
+            style={{ '--proba-hub-sorok': Math.ceil((képzettségChipek.length + 1) / 2) }}>
             <button className="proba-hub-chip proba-hub-chip-kepzetlen" onClick={() => setCél({ típus: 'képzetlen' })}>
               Képzetlenül
             </button>
@@ -129,7 +125,6 @@ export function ProbaHub({ data, karakter, aktív, onHarciDobás }: Props) {
           cél={cél}
           data={data}
           karakter={karakter}
-          többszörösNevek={többszörösNevek}
           onClose={() => { setCél(null); setHubNyitva(false); }}
         />
       )}

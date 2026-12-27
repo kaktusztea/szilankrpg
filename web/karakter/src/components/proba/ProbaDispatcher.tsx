@@ -1,12 +1,11 @@
-import type { Karakter } from '../engine/types';
-import type { GameData } from '../engine/data-loader';
-import { képzKulcs, findDef } from '../engine/azonosito';
-import { képzettségPróbaKontextus, tulajdonságPróbaKontextus } from '../engine/proba/proba-allapot';
-import { TulajdonsagProbaPopup } from './tulajdonsagok/TulajdonsagProbaPopup';
-import { KepzettsegProbaPopup } from './tulajdonsagok/KepzettsegProbaPopup';
-import { getDisplayName } from './tulajdonsagok/helpers';
+import type { Karakter } from '../../engine/types';
+import type { GameData } from '../../engine/data-loader';
+import { képzKulcs, képzettségTeljesNév, findDef } from '../../engine/azonosito';
+import { képzettségPróbaKontextus, tulajdonságPróbaKontextus } from '../../engine/proba/proba-allapot';
+import { TulajdonsagProbaPopup } from './TulajdonsagProbaPopup';
+import { KepzettsegProbaPopup } from './KepzettsegProbaPopup';
 
-/** Próba-hub cél: melyik próbát indítja a dispatcher. */
+/** Melyik próbát indítja a dispatcher (Próba-hub, Tulajdonságok fül). */
 export type ProbaCél =
   | { típus: 'tulajdonság'; kulcs: string }
   | { típus: 'képzettség'; idx: number }
@@ -18,7 +17,8 @@ interface Props {
   cél: ProbaCél;
   data: GameData;
   karakter: Karakter;
-  többszörösNevek: ReadonlySet<string>;
+  /** Kiterjesztő fortély kézi felülbírálása (Tulajdonságok fül); hiányában (hub) nem szerkeszthető. */
+  onToggleNegál?: (képzettségKulcs: string, fortélyId: string) => void;
   onClose: () => void;
 }
 
@@ -26,16 +26,17 @@ interface Props {
  * A közös képzettségpróba-popup bekötése egy adott képzettség-kulcsra (felvett / képzetlen / '' = általános képzetlen).
  * The context is the same builder the headless sim uses (engine/proba/proba-allapot.ts).
  */
-function képzettségPopup(kulcs: string, szint: number, képzetlen: boolean, { data, karakter, többszörösNevek, onClose }: Props) {
+function képzettségPopup(kulcs: string, szint: number, képzetlen: boolean, { data, karakter, onToggleNegál, onClose }: Props) {
   const ctx = képzettségPróbaKontextus(karakter, data, kulcs, szint, képzetlen);
   if (!ctx) return null;
   return (
     <KepzettsegProbaPopup
       {...ctx}
-      képzettségNév={kulcs === '' ? 'Képzetlen próba' : getDisplayName(kulcs, data.kepzettsegDefs)}
+      képzettségNév={kulcs === '' ? 'Képzetlen próba' : képzettségTeljesNév(kulcs, data)}
       kepzettsegDefs={data.kepzettsegDefs}
-      többszörösNevek={többszörösNevek}
-      onToggleNegál={() => { /* a hubból nem szerkesztjük a negálást */ }}
+      // Only a multi-instance fortély's extension can be overridden by hand.
+      többszörösNevek={new Set(data.fortelySummaries.filter(d => d.többszörös_típus !== '').map(d => d.id))}
+      onToggleNegál={fortélyId => onToggleNegál?.(kulcs, fortélyId)}
       dobásKomment={findDef(kulcs, data.kepzettsegDefs)?.dobás_komment || []}
       tulajdonságSorrend={data.konstansok.tulajdonság_sorrend}
       onClose={onClose}

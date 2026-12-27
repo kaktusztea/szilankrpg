@@ -10,8 +10,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  border: 2px solid var(--color-taktika, #90caf9);
-  background: var(--input-bg, #1c2333);
+  border: 2px solid var(--color-taktika);
+  background: var(--input-bg);
   color: inherit;
   font-size: 36px;
   line-height: 1;
@@ -118,9 +118,9 @@
 }
 .proba-hub-chip {
   padding: 8px 6px;
-  border: 1px solid var(--border-input, #3a4258);
+  border: 1px solid var(--border-input);
   border-radius: 6px;
-  background: var(--input-bg, #1c2333);
+  background: var(--input-bg);
   color: inherit;
   font-size: 14px;   /* Tulajdonság / Képzettség chipek (a harci chip saját 18px-e felülírja) */
   cursor: pointer;
@@ -131,7 +131,7 @@
 }
 @media (hover: hover) {
   .proba-hub-chip:hover {
-    border-color: var(--accent, #c8a24a);
+    border-color: var(--accent);
   }
 }
 /* Tulajdonságpróba chip hover: fehér keret. */
@@ -151,7 +151,7 @@
 .proba-hub-chip-kepzetlen {
   border-color: rgba(220, 80, 80, 0.5);
   background: rgba(200, 60, 60, 0.12);
-  color: #e08a8a;
+  color: var(--color-hatrany);
 }
 /* Képzetlenül a képzettség-szekcióban van → hover szintén képzettség-kék (nem piros). */
 @media (hover: hover) {
@@ -169,9 +169,9 @@
   width: 100%;
   margin: 2px 0 6px;
   padding: 6px 8px;
-  border: 1px solid var(--border-input, #3a4258);
+  border: 1px solid var(--border-input);
   border-radius: 6px;
-  background: var(--input-bg, #1c2333);
+  background: var(--input-bg);
   color: inherit;
   font-size: 12px;
   cursor: pointer;

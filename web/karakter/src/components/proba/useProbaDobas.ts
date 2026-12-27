@@ -18,6 +18,8 @@ interface Opciók {
   onReset?: () => void;
 }
 
+export type PróbaDobásÁllapot = ReturnType<typeof useProbaDobas>;
+
 /** Próba dobás-állapot: automatikus és kézi dobás, sima vagy összetett (1 elsődleges + N másodlagos). */
 export function useProbaDobas({ bázis, ehSzint, kocka, nehézség, összetettDb, másodlagosLevonás, onDobott, onReset }: Opciók) {
   const [dobás, setDobás] = useState<ProbaDobás | null>(null);
@@ -56,11 +58,4 @@ export function useProbaDobas({ bázis, ehSzint, kocka, nehézség, összetettDb
     kéziFelirat: összetettKéziFelirat(összetettDb, kézi.length),
     reset, váltás, dob, kéziDobás,
   };
-}
-
-/** On/off set of the situational (`szituációs`) E/H rows - all off by default. */
-export function useKapcsolóHalmaz() {
-  const [be, setBe] = useState<ReadonlySet<string>>(new Set());
-  const vált = (k: string) => setBe(b => { const n = new Set(b); if (!n.delete(k)) n.add(k); return n; });
-  return [be, vált] as const;
 }
