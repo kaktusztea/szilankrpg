@@ -4,7 +4,7 @@ Kiválóan érzed ellenfeleid elhelyezkedését, nehezebben tudnak körbezárni.
 
 ### 1. fok
 
-🔒 **Követelmény**: Sikeres **Észlelés** próba **minden kör elején**
+🔒 **Követelmény**: Sikeres "**Észlelés + Érzékenység**" képzettségpróba **minden kör elején**
 
 ```
 Észlelés próba Célszám

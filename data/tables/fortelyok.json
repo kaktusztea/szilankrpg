@@ -4403,7 +4403,7 @@
           "Nem kapják meg a Hátulról támadás módosítóit."
         ],
         "követelmény": [
-          "Sikeres Észlelés próba minden kör elején: Célszám 10 + (plusz támadók száma x 2)."
+          "Sikeres Észlelés + Érzékenység képzettségpróba minden kör elején: Célszám 10 + (plusz támadók száma x 2)."
         ],
         "követelmények": [],
         "módosítók": [],
