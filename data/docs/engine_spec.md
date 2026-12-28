@@ -4428,10 +4428,10 @@ Megjegyzés: a `calcFortelyMods` / `calcTaktikaMods` / `értékCélra` minden nu
 ### 42.8 Fegyver-extrák státusza (Extrák gomb)
 
 Adat: `extrak.yaml` → `fegyver_extrak.json` (extránként: `feltétel[]`, `hatás[]`, opcionális `állapot`: aktív | passzív).
-A numerikus hatás a §42.3 precedenciával számít be; ez a rész az extra **állapotát** dönti el (megjelenítés, KM-jelzés).
+A numerikus hatás a §42.3 precedenciával számít be; ez a rész az extra **állapotát** dönti el (megjelenítés).
 
 ```
-feltétel(f, kontextus) → true | false | km:
+feltétel(f, kontextus) → true | false | km (a webapp nem tudja eldönteni):
   harci_helyzet / taktika   → `harci_helyzet:<id>` / `taktika:<id>` az aktív feltétel-kulcsok között
   fortély                    → a fortély (`név`) foka ≥ `érték` (default 1); mesterfegyver: az ADOTT fegyverre felvett fok, fegyver-kontextus nélkül km
   státusz                    → a státusz aktív
@@ -4443,24 +4443,46 @@ feltétel(f, kontextus) → true | false | km:
   minden más (narratív, ellenfél_fegyver_sebzésjelleg, ...) → km
 
 státusz(extra):
-  HA manőver-kontextusban vagyunk ÉS extra.állapot meg van adva ÉS != a manőver módja → inaktív
-  HA minden hatás `szöveges`                       → km
+  HA manőver-extra ÉS manőver-kontextusban vagyunk ÉS extra.állapot meg van adva ÉS != a manőver módja → inaktív
+  HA minden hatás `szöveges`                       → emlékeztető (a webapp nem számolja)
   HA nincs feltétel                                → aktív
-  ÉS-kapcsolat: van false → inaktív; különben van km → km; különben aktív
-manőver-ablakban csak azok az extrák látszanak, amelyeknek van `feltétel: manőver:<az aktív manőver>` hatása
+  ÉS-kapcsolat: van false → inaktív; nincs km → aktív; minden km-es feltétel `cél_páncél` → páncéltól_függ; különben feltételes
+manőver-extra = van hatása, és MINDEN hatásának al-feltétele `manőver:<id>` (sima támadásban nem számít; adat-mező nem kell hozzá)
+dobás-ablakokban (Támadó, Célzó, Sebzés): a manőver-extra nem látszik
+manőver-ablakban csak ezek látszanak:
+  - amelyeknek van `feltétel: manőver:<az aktív manőver>` hatása
+  - a sebző fegyver `cél_pajzs` hatású extrái, ha a manőverben én támadok (saját Végrehajtás, ill. az ellenfél manővere elleni
+    Megakasztás), vagyis ahol az "Ellenfél pajzsa" sáv is látszik
 ```
 
-A lista forrása a **kézben lévő tárgyak** (`kézbenLévőTárgyak`: a sebző / jobb kéz fegyver, a bal kéz fegyvere
-kétkezes harcban vagy fegyver+hárító fogásnál, és a használt pajzs - ugyanaz, amit a manőver-sorok auto-matchje
-(`extraHordozóNév`) néz):
+A lista forrása ablakonként:
 
 ```
-kézbenLévőExtrák(sebző, támadóAblak):
-  tárgyak = [sebző] + (kézben lévő tárgyak \ sebző)
+Támadó dobás, Sebzés:  csak a ténylegesen sebző fegyver extrái (kétkezes harcban az ügyesebb kézé, Gyengébb kéznél a másiké)
+Célzó dobás, Sebzése:  az aktív távfegyver extrái
+Manőver ablak:         kézbenLévőExtrák(sebző) - a bal kéz és a pajzs extrája is számíthat:
+  tárgyak = [sebző] + (kézben lévő tárgyak \ sebző)      // `kézbenLévőTárgyak`, ugyanaz, amit az `extraHordozóNév` néz
   extránként egy tétel (id szerint egyedi); forrás = az összes hordozó tárgy neve
   forrás csak akkor jelenik meg, ha legalább két tárgy ad extrát
-  támadóAblak: a NEM sebző tárgyról csak a passzív, manőver_* vagy tiltás:* célú extrák
-               (a sebzésre / támadásra ható aktív extrája nem erre a támadásra hat); a Manőver ablak a teljes listát kapja
+sorrend: a nem teljesülők (inaktív, nem kézzel kikapcsolva) alul, összecsukva; azon belül előjel szerint (pozitív, semleges, negatív)
+```
+
+**Kézi kapcsolás** (`kapcsoltExtrák`: extra-id → be / ki; csak a webapp dobás-ablakaiban, a sim nem használja):
+
+```
+kapcsolható(extra) = van szám értékű, alcél nélküli TÉ / SP / CÉ hatása, amelynek az al-feltétele teljesül
+                     (`cél_pajzs:<méret>`: csak kiválasztott pajzsnál)
+állapot = kézi érték, ha van; különben státusz(extra)       // a kézi érték a felső szintű feltételeket írja felül, a hatás al-feltételét nem
+kapcsolás: új = nem az állapot; ha új == amit a feltétel ad → a kézi érték törlődik, különben kézi = új
+élettartam: egy támadás (Támadó / Célzó dobás + a Sebzése), az ablak bezárásával törlődik
+minden ablakban csak az oda számító extra kapcsolható: Támadó dobás = TÉ, Célzó dobás = CÉ, Sebzés = SP hatású (`kapcsolhatóCélok`)
+```
+
+**Bónusz forrással** (`extraBónuszok(extrák, kontextus, cél: TÉ | SP | CÉ)`, a dobás-ablakok Bónusz listája):
+
+```
+extránként: érték = Σ az extra most teljesülő, `cél`-ra ható (alcél nélküli) flat hatása; csak ha != 0 → { forrás: extra.név, érték }
+összbónusz = Σ érték        // csak additív hatásra igaz; a TÉ / SP / CÉ extra ma mind `flat` (teszt őrzi)
 ```
 
 **TÉ bónusz a cél pajzsa szerint** (`célPajzsTé`; al-feltétel: `cél_pajzs:kis | közepes | nagy`; Láncos: pajzs részleges megkerülése, Pajzs megkerülése):
@@ -4470,13 +4492,13 @@ célPajzs = nincs, ha a cél nem használ pajzsot, VAGY a támadó helyzete leti
 célPajzs = legfeljebb az aktív helyzetek `pajzs_max_méret`-e (Belharci helyzet: kis)
 támadás TÉ (Támadó dobás, Végrehajtás, Megakasztás) += Σ a célPajzs méretére szóló TÉ hatás
 forrás: webapp = "Ellenfél pajzsa" sáv a Támadó dobás és a Manőver ablakban (alap: nincs); sim = a cél használt pajzsa
-ha a fegyvernek nincs `cél_pajzs` hatása: célPajzs ismeretlen (pl. a Pajzsrongáló km marad)
+ha a fegyvernek nincs `cél_pajzs` hatása: célPajzs ismeretlen (pl. a Pajzsrongáló `feltételes` marad)
 ```
 
 A Támadó dobás TÉ bónusza és a Sebzés SP-hatása csak a sebző fegyver extráiból számol.
 Az extra `táp` mezője (balansz-súly, SUM) csak tervezői adat, a futásidejű kiértékelés nem használja.
 
-Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül`; a lista:
+Implementáció: `engine/extrak-info-calc.ts → extrakInfoTételek / extraFeltételTeljesül / extraKapcsol`; a lista (Manőver ablak):
 `engine/harc/manover/targyak.ts → kézbenLévőExtrák`; a numerikus alkalmazás:
 `engine/extrak-effekt.ts`, `engine/effekt.ts`.
 

@@ -5,7 +5,8 @@ import type { Karakter, Session } from '../types';
 import { buildAktívFeltételek } from '../feltetelek';
 import { getMfFok } from './mesterfegyver-calc';
 import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
-import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
+import { extraBónuszok } from '../extrak-effekt';
+import { bónuszÖsszeg, type StatikusBónusz } from '../harc/combat-roll-info';
 import type { ExtraKontextus } from '../extrak-info-calc';
 import { harcmodorBónusz, helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
 import { harcmodorSzűri } from '../taktika/taktika-megkotes';
@@ -141,8 +142,12 @@ export function calcCÉ(p: { céAlap: number; önuralom: number; CM: number; har
 }
 
 /** CÉ from the weapon's extras that hold for this shot (e.g. target in Cella 1). Distance-bound, so not part of calcCÉBontás. */
-export function calcExtraCÉ(def: TavfegyverAlap | undefined, data: GameData, ctx: ExtraKontextus): number {
-  return alkalmazEffektek(0, aktívHatásokCélra(def?.extrák?.map(id => ({ id })), data.fegyverExtrák, ctx, 'CÉ'));
+export const calcExtraCÉ = (def: TavfegyverAlap | undefined, data: GameData, ctx: ExtraKontextus): number =>
+  bónuszÖsszeg(extraCÉBónuszok(def, data, ctx));
+
+/** Ugyanez extránként, forrással (Célzó dobás Bónusz listája). */
+export function extraCÉBónuszok(def: TavfegyverAlap | undefined, data: GameData, ctx: ExtraKontextus): StatikusBónusz[] {
+  return extraBónuszok(def?.extrák?.map(id => ({ id })), data.fegyverExtrák, ctx, 'CÉ');
 }
 
 /** Mágikus vs normál CÉ input - kategória alapján adaptálja az értékeket */

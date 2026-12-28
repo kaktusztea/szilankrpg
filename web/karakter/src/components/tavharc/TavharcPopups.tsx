@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from 'react';
 import { fortélyFokkal, képzKulcs } from '../../engine/azonosito';
 import type { GameData } from '../../engine/data-loader';
 import { harciKepzDisplayName } from '../../engine/harc/harcertekek-helpers';
@@ -67,7 +68,7 @@ interface Props extends TavharcProps {
   értékek: AktívTávfegyverÉrtékek;
   vé: number;
   távolság: number;
-  setTávolság: (v: number) => void;
+  setTávolság: Dispatch<SetStateAction<number>>;
 }
 
 /** The open popup of the Távharc fül. */

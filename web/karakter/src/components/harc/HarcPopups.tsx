@@ -77,9 +77,6 @@ function TamadoPopup({ popup, fejléc, onTámadás, ...props }: Props) {
       data={data} karakter={karakter} session={session} setSession={setSession} pushUndo={props.pushUndo}
       té={aktívTÉ} sp={aktívSP ?? 0} átütés={sebző?.Átütés ?? 0} módok={sebző?.módok} fegyverNév={sebző?.fegyver_név}
       fegyverExtrák={sebzőDef?.extrák}
-      // Extrák gomb: a sebző fegyver mellett a bal kéz (hárító) és a használt pajzs extrái is, forrással;
-      // a másik tárgy sebzésre ható aktív extrái kimaradnak (a Manőver ablak a teljes listát kapja).
-      extrakInfoLista={kézbenLévőExtrák(sebzőDef, karakter, session, data, true)}
       extraKontextus={hc.extraKontextus}
       dobásInfo={collectDobásInfo(session, karakter, data, sebzőDef, hc.feltételTeljesül)}
       véCsökkentésSzorzó={popup.taktika.véCsökkentésSzorzó}

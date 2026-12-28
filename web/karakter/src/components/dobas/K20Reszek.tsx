@@ -1,21 +1,21 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Ikon } from '../common/Ikon';
 import { kockaBontás, előnyHátrányLabel, type ProbaDobás } from '../../engine/dice';
-import type { DobásMegjegyzés } from '../../engine/harc/combat-roll-info';
+import type { DobásMegjegyzés, StatikusBónusz } from '../../engine/harc/combat-roll-info';
 import { előjeles } from '../../engine/utils';
 
 // Shared building blocks of the k20 roll popups (KÉ, Támadó, Célzó, Sebzés, Manőver).
 
-/** A finished k20 roll: base value + hand bonus + the dice. */
+/** A finished k20 roll: base value + bonus (hand + Fegyver-extrák) + the dice. */
 export interface K20Eredmény {
   alap: number;
-  kézi: number;
+  bónusz: number;
   dobás: ProbaDobás;
   eredmény: number;
 }
 
-export const k20Eredmény = (alap: number, kézi: number, dobás: ProbaDobás): K20Eredmény =>
-  ({ alap, kézi, dobás, eredmény: alap + kézi + dobás.eredmény });
+export const k20Eredmény = (alap: number, bónusz: number, dobás: ProbaDobás): K20Eredmény =>
+  ({ alap, bónusz, dobás, eredmény: alap + bónusz + dobás.eredmény });
 
 /** A manually entered die value as a roll (ManualDicePicker). */
 export const kéziDobás = (érték: number): ProbaDobás => ({ rolls: [érték], eredmény: érték });
@@ -47,12 +47,28 @@ export function MegjegyzesLista({ lista }: { lista: readonly DobásMegjegyzés[]
   );
 }
 
-/** Formula line before the roll: `alap (± hand bonus) + k20`, `children` after it (e.g. `vs VÉ`). */
-export function DobasKeplet({ alap, kézi, children }: { alap: number; kézi: number; children?: ReactNode }) {
+/** Automatic bonuses with their source (popup of the Bónusz buttons). */
+export function BonuszLista({ cím, bónuszok }: { cím: string; bónuszok: readonly StatikusBónusz[] }) {
+  return (
+    <div className="sebzes-stat-list">
+      <span className="sebzes-stat-manual-label">{cím}:</span>
+      {bónuszok.length === 0 && <span className="sebzes-stat-source">-</span>}
+      {bónuszok.map((b, i) => (
+        <div key={i} className="sebzes-stat-item">
+          <span className={b.érték > 0 ? 'sebzes-stat-pos' : 'sebzes-stat-neg'}>{előjeles(b.érték)}</span>
+          <span className="sebzes-stat-source">{b.forrás}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Formula line before the roll: `alap (± bonus) + k20`, `children` after it (e.g. `vs VÉ`). */
+export function DobasKeplet({ alap, bónusz, children }: { alap: number; bónusz: number; children?: ReactNode }) {
   return (
     <div className="dobas-keplet">
       {alap}
-      {kézi !== 0 && <><span className="dobas-keplet-op"> {kézi > 0 ? '+' : '−'} </span><span className={`dobas-keplet-kezi ${kézi > 0 ? 'sebzes-stat-pos' : 'sebzes-stat-neg'}`}>{Math.abs(kézi)}</span></>}
+      {bónusz !== 0 && <><span className="dobas-keplet-op"> {bónusz > 0 ? '+' : '−'} </span><span className={`dobas-keplet-kezi ${bónusz > 0 ? 'sebzes-stat-pos' : 'sebzes-stat-neg'}`}>{Math.abs(bónusz)}</span></>}
       <span className="dobas-keplet-op"> + </span>k20
       {children}
     </div>
@@ -69,6 +85,6 @@ export function BontasNyil({ nyitva, onVált, label }: { nyitva: boolean; onVál
 
 /** Breakdown text of a k20 roll: `TÉ (12) +2 + k20 [3, 15] → 15 · Előny+1` (the E/H label only if `szint` is given and not 0). */
 export function k20BontásSzöveg(címke: string, e: K20Eredmény, szint?: number): string {
-  return `${címke} (${e.alap})${e.kézi !== 0 ? ` ${előjeles(e.kézi)}` : ''} + k20${kockaBontás(e.dobás)}`
+  return `${címke} (${e.alap})${e.bónusz !== 0 ? ` ${előjeles(e.bónusz)}` : ''} + k20${kockaBontás(e.dobás)}`
     + (szint ? ` · ${előnyHátrányLabel(szint)}` : '');
 }

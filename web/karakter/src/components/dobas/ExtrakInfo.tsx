@@ -2,19 +2,21 @@ import { Ikon } from '../common/Ikon';
 import { useState } from 'react';
 import { PopupOverlay } from '../PopupOverlay';
 import type { FegyverExtraDef } from '../../engine/data-types';
-import { extrakInfoTételek, type ExtraKontextus, type ExtraStátusz } from '../../engine/extrak-info-calc';
+import { extraKapcsol, extrakInfoTételek, type DobásCél, type ExtraInfoTétel, type ExtraKontextus, type ExtraStátusz, type KapcsoltExtrák } from '../../engine/extrak-info-calc';
 import './dobas.css';
 
 const STÁTUSZ_LABEL: Record<ExtraStátusz, string> = {
   aktív: 'aktív',
   inaktív: 'inaktív',
-  km: 'KM dönt',
+  páncéltól_függ: 'páncéltól függ',
+  feltételes: 'feltételes',
+  emlékeztető: 'emlékeztető',
 };
 
 /**
  * A hatás-szöveg sor-szín osztálya: AKTÍV tétel esetén az EGÉSZ sor zöld (bónusz) / piros (büntetés)
  * a módosító előjele szerint - a (B) szabály (csak ha az extra a saját oldaladra él). Vegyes előjel
- * vagy nincs +/- módosító (csak ×/override): semleges. Inaktív/KM: semleges.
+ * vagy nincs +/- módosító (csak ×/override): semleges. Nem aktív: semleges.
  */
 function hatásSorSzínOsztály(szöveg: string, aktív: boolean): string {
   if (!aktív) return '';
@@ -25,16 +27,48 @@ function hatásSorSzínOsztály(szöveg: string, aktív: boolean): string {
   return '';
 }
 
+/** One extra. `összecsukott` (its feltétel does not hold): only the header, opened by its name. */
+function ExtraTétel({ t, onKapcsol }: { t: ExtraInfoTétel; onKapcsol?: () => void }) {
+  const [nyitva, setNyitva] = useState(false);
+  const név = `${t.név}${t.forrás ? ` (${t.forrás})` : ''}`;
+  const felirat = `${STÁTUSZ_LABEL[t.státusz]}${t.kézi ? ' (kézi)' : ''}`;
+  const jelvény = `extrak-badge extrak-badge-${t.státusz}`;
+  return (
+    <div className={`extrak-tetel extrak-${t.előjel} extrak-${t.státusz}`}>
+      <div className="extrak-tetel-fej">
+        {t.összecsukott ? (
+          <button type="button" className="extrak-tetel-nev extrak-lenyito" aria-expanded={nyitva} onClick={() => setNyitva(v => !v)}>
+            <Ikon név={nyitva ? 'lenyit' : 'jobbra'} />{név}
+          </button>
+        ) : <span className="extrak-tetel-nev">{név}</span>}
+        {onKapcsol ? (
+          <button type="button" aria-pressed={t.státusz === 'aktív'} aria-label={`${t.név}: ${felirat}`}
+            title={t.kézi ? 'Kézzel átkapcsolva' : 'Ki-be kapcsolás erre a támadásra'}
+            className={`${jelvény} extrak-kapcsolo`} onClick={onKapcsol}>{felirat}</button>
+        ) : <span className={jelvény}>{felirat}</span>}
+      </div>
+      {(!t.összecsukott || nyitva) && <>
+        {t.hatásSzöveg && <div className={`extrak-tetel-hatas${hatásSorSzínOsztály(t.hatásSzöveg, t.státusz === 'aktív')}`}>{t.hatásSzöveg}</div>}
+        {t.leírás && <div className="extrak-tetel-leiras">{t.leírás}</div>}
+      </>}
+    </div>
+  );
+}
+
 /**
  * „Extrák" gomb + popup a dobás-ablakokban (engine_spec §42, 2. fázis megjelenítő szelete).
- * A fegyver `fegyver_extrak.json`-beli extráit listázza, státusz-jelzéssel (aktív/inaktív/KM).
+ * A fegyver `fegyver_extrak.json`-beli extráit listázza, státusz-jelzéssel (`STÁTUSZ_LABEL`); a csak manőverben számító extra csak a Manőver ablakban látszik.
  * Ha van legalább egy AKTÍV extra, a gomb pulzál (figyelemfelhívás). Nincs extra → nem renderel.
  */
-export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver = false, ikon = false }: {
+export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, onKapcsol, cél, csakManőver = false, ikon = false }: {
   fegyverExtrák?: { id: string; forrás?: string }[];
   extraDefs?: Record<string, FegyverExtraDef>;
   kontextus: ExtraKontextus;
-  /** Manőver ablak: csak az épp választott manőverre ható extrák (a többi dobásnál a teljes lista). */
+  /** Switching by hand (the caller puts the result into `kontextus.kapcsoltExtrák`); without it the list is read-only. */
+  onKapcsol?: (kapcsolt: KapcsoltExtrák) => void;
+  /** The roll of this popup: only the extrák that count in it can be switched here. */
+  cél?: DobásCél;
+  /** Manőver ablak: csak az épp választott manőverre ható extrák + a cél pajzsa szerint TÉ-t adó (a többi dobásnál: minden, ami nem manőver-extra). */
   csakManőver?: boolean;
   /** Icon variant (Támadó / Célzó header): a pulsing sword button with a green dot when any extra is active. */
   ikon?: boolean;
@@ -68,14 +102,8 @@ export function ExtrakInfo({ fegyverExtrák, extraDefs, kontextus, csakManőver 
             <div className="ke-dobas-header">Fegyver extrák</div>
             <div className="extrak-lista">
               {tételek.map(t => (
-                <div key={t.id} className={`extrak-tetel extrak-${t.státusz}`}>
-                  <div className="extrak-tetel-fej">
-                    <span className="extrak-tetel-nev">{t.név}{t.forrás && ` (${t.forrás})`}</span>
-                    <span className={`extrak-badge extrak-badge-${t.státusz}`}>{STÁTUSZ_LABEL[t.státusz]}</span>
-                  </div>
-                  {t.hatásSzöveg && <div className={`extrak-tetel-hatas${hatásSorSzínOsztály(t.hatásSzöveg, t.státusz === 'aktív')}`}>{t.hatásSzöveg}</div>}
-                  {t.leírás && <div className="extrak-tetel-leiras">{t.leírás}</div>}
-                </div>
+                <ExtraTétel key={t.id} t={t}
+                  onKapcsol={onKapcsol && cél && t.kapcsolhatóCélok.includes(cél) ? () => onKapcsol(extraKapcsol(extraDefs![t.id], kontextus)) : undefined} />
               ))}
             </div>
           </div>

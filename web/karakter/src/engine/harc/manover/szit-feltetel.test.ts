@@ -97,7 +97,7 @@ describe('szitFeltételTeljesül', () => {
     ]);
   });
 
-  it('kézbenLévőExtrák: közös extra mindkét hordozóval; extra nélküli 2. tárgy → nincs forrás; Támadó ablakban a másik kéz SP-extrája kimarad', () => {
+  it('kézbenLévőExtrák: közös extra mindkét hordozóval; extra nélküli 2. tárgy → nincs forrás', () => {
     const mód = { aktor: 'x', jelleg: 'vágó-íves', sebzéstípus: 'elsődleges', TÉ: 0, VÉ: 0, SP: 0, Átütés: 0, Sebesség: 5, Forgatás: 'egykezes', Erőlimit: 99, FP: false };
     const f = (név: string, ids: string[]) => ({ név, kategória: 'közelharci', fegyverhossz: 1, akadály: 0, övön_hordható: true, ár: null, extrák: ids.map(id => ({ id, név: id })), módok: [mód] });
     const data = { ...makeData(),
@@ -117,9 +117,8 @@ describe('szitFeltételTeljesül', () => {
     ]);
     // second item has no extras → no forrás
     expect(kézbenLévőExtrák(tőr, k, bal(2, { fegyverfogás: 'fegyver_hárító' }), data)).toEqual([{ id: 'belharcos_fegyver' }]);
-    // two-weapon fighting: the off-hand SP extra is shown in the Manőver list, not in the Támadó one
+    // two-weapon fighting: the off-hand extra is in the list too
     expect(kézbenLévőExtrák(tőr, k, bal(3, { fegyverfogás: 'kétkezes' }), data).map(e => e.id)).toEqual(['belharcos_fegyver', 'panceltalant_jobban_sebez']);
-    expect(kézbenLévőExtrák(tőr, k, bal(3, { fegyverfogás: 'kétkezes' }), data, true)).toEqual([{ id: 'belharcos_fegyver' }]);
   });
 
   it('fegyver_kategória: az aktív fegyver kategóriája', () => {

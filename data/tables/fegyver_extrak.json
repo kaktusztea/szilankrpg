@@ -542,7 +542,7 @@
     "állapot": "aktív",
     "előjel": "negatív",
     "táp": -6,
-    "leírás": "Köz- és önveszélyes: a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól függő küszöb (Mf nélkül 1-10, Mf:1.fok 1-2, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen). Részletek: md/068_06.\n",
+    "leírás": "Köz- és önveszélyes: a támadó k20 EGYBEN esélydobás - Mesterfegyver-foktól függő küszöb (Mf nélkül 1-10, Mf:1.fok 1-2, Mf:2-3.fok nincs) alá/rá dobva magadat sebzed (rendes sebzés önmagad ellen).\n",
     "hatás": [
       {
         "cél": "önsebzés",
@@ -696,7 +696,7 @@
     "állapot": "aktív",
     "előjel": "negatív",
     "táp": -1,
-    "leírás": "Nem alkalmas lefegyverzésre: a Lefegyverzés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető).",
+    "leírás": "Nem alkalmas lefegyverzésre: a Lefegyverzés manőver nem kísérelhető meg.",
     "hatás": [
       {
         "cél": "manőver_ellenpróba",
@@ -753,7 +753,7 @@
     "állapot": "aktív",
     "előjel": "negatív",
     "táp": -1,
-    "leírás": "Nem alkalmas fegyvertörésre: a Fegyvertörés manőver nem kísérelhető meg (konstansok.yaml → manőver.sentinel_nem_kísérelhető).",
+    "leírás": "Nem alkalmas fegyvertörésre: a Fegyvertörés manőver nem kísérelhető meg.",
     "hatás": [
       {
         "cél": "manőver_ellenpróba",

@@ -16,7 +16,7 @@ import { támadóMód, sebzésAlapElőny } from '../../engine/harc/tamadas-allap
 import { ExtrakInfo } from '../dobas/ExtrakInfo';
 import { useCélPajzs } from '../dobas/CelPajzsSav';
 import { KeziBonuszBtn } from '../dobas/KeziBonuszBtn';
-import type { ExtraKontextus } from '../../engine/extrak-info-calc';
+import type { ExtraKontextus, KapcsoltExtrák } from '../../engine/extrak-info-calc';
 import { taktikaDef } from '../../engine/lookup';
 import type { FegyverResultMód } from '../../engine/harc/types';
 import { TaktikaHelyzetChipek } from '../dobas/TaktikaHelyzetChipek';
@@ -34,10 +34,8 @@ interface Props extends SessionProps {
   módok?: FegyverResultMód[];
   /** Az aktív fegyver neve (a Mesterfegyver bontás-feliratához). */
   fegyverNév?: string;
-  /** Az aktív fegyver extráinak listája (`cél_páncél` SP-hatás kiértékeléséhez). */
+  /** A sebző fegyver extrái: az Extrák gomb listája, a TÉ- és SP-hatások. */
   fegyverExtrák?: { id: string }[];
-  /** Az „Extrák" gomb listája: a kézben lévő összes tárgy (bal kéz, pajzs) extrái forrással; hiányában fegyverExtrák. */
-  extrakInfoLista?: { id: string; forrás?: string }[];
   /** Harci kontextus az „Extrák" gomb auto-státuszához (aktív/inaktív/KM). */
   extraKontextus?: ExtraKontextus;
   /** Collected active effects on TÉ/Sebzés rolls */
@@ -131,7 +129,7 @@ function TiltottDobas({ taktika, ok, onBezár }: { taktika: string; ok: string; 
  *  Phase 1: Előny/Hátrány picker + active effects info + Dobás button
  *  Phase 2: Result display + Sebzés button → opens SebzesPopup
  */
-export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegyverExtrák, extrakInfoLista, extraKontextus, dobásInfo, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés, data, karakter, session, setSession, pushUndo, onClose }: Props) {
+export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegyverExtrák, extraKontextus, dobásInfo, véCsökkentésSzorzó, véCsökkentésSzorzóForrás, helyzetVéCsökkentés, data, karakter, session, setSession, pushUndo, onClose }: Props) {
   const többMódú = (módok?.length ?? 0) > 1;
   // Egyszerre legfeljebb egy al-popup (a popup korai return-nel vált rájuk).
   const [alPopup, setAlPopup] = useState<'mód' | 'sebzés' | 'véCsökkentés' | 'taktika' | 'helyzet' | null>(null);
@@ -139,6 +137,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
   const [téResult, setTéResult] = useState<K20Eredmény | null>(null);
   const [kéziBónusz, setKéziBónusz] = useState(0);
   const [bontásNyitva, setBontásNyitva] = useState(false);
+  const [kapcsoltExtrák, setKapcsoltExtrák] = useState<KapcsoltExtrák>({});
 
   const téHatásSzint = netElőnySzint(dobásInfo.téHatások);
   const [szint, setSzint] = useEHSzint(téHatásSzint, !!téResult);
@@ -154,8 +153,8 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
   // Az aktuálisan választott mód aktorára igazított extra-kontextus (az `aktor`-feltételes extrák -
   // pl. `pontos` - mód-váltásra reagáljanak). A forgatás a base kontextusból (elsődleges mód) jön,
   // a cél_páncél-t a Sebzés popup adja.
-  const { kontextus: aktívExtraKontextus, bónusz: pajzsBónusz, sáv: pajzsSáv } = useCélPajzs(session, data, fegyverExtrák,
-    extraKontextus && { ...extraKontextus, aktorNév: aktívMód?.aktor ?? extraKontextus.aktorNév });
+  const { kontextus: aktívExtraKontextus, bónusz: pajzsBónusz, bónuszok: extraBónuszok, sáv: pajzsSáv } = useCélPajzs(session, data, fegyverExtrák,
+    extraKontextus && { ...extraKontextus, aktorNév: aktívMód?.aktor ?? extraKontextus.aktorNév, kapcsoltExtrák });
   const aktívTé = módTé + pajzsBónusz;
 
   const k20Érték = téResult?.dobás.eredmény ?? 0;
@@ -171,7 +170,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
 
   function rögzít(dobás: ProbaDobás) {
     setBontásNyitva(false);
-    setTéResult(k20Eredmény(aktívTé, kéziBónusz, dobás));
+    setTéResult(k20Eredmény(módTé, pajzsBónusz + kéziBónusz, dobás));
   }
 
   if (alPopup === 'sebzés') {
@@ -182,6 +181,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
         sebzéstípus={aktívSebzéstípus}
         defaultElőny={sebzésElőny}
         téK20={k20Érték}
+        dobásNév="Támadó dobás"
         sebzésHatások={dobásInfo.sebzésHatások}
         spBónuszok={[...fegyverSpBónuszok(aktívMód ?? elsődleges, fegyverNév), ...dobásInfo.spBónuszok]}
         megjegyzések={dobásInfo.sebzésMegjegyzések}
@@ -190,6 +190,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
         jelleg={aktívMód?.jelleg}
         fegyverExtrák={fegyverExtrák}
         extraKontextus={aktívExtraKontextus}
+        onExtraKapcsol={setKapcsoltExtrák}
         // Only a resolved damage step is recorded; closing before the roll abandons the flow (no history entry).
         onClose={(spEredmény, találat) => onClose(téResult && találat ? { té: téResult.eredmény, sp: spEredmény, vé_csökkentés: data.konstansok.vé_csökkenés_találatnál } : null)}
         onEscape={() => setAlPopup(null)}
@@ -235,7 +236,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
       <div className="tamado-dobas-popup">
         <DobasFejlec cím="Támadó dobás" onReset={téResult ? () => setTéResult(null) : undefined}>
           {!téResult && aktívExtraKontextus && (
-            <ExtrakInfo fegyverExtrák={extrakInfoLista ?? fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={aktívExtraKontextus} ikon />
+            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={aktívExtraKontextus} onKapcsol={setKapcsoltExtrák} cél="TÉ" ikon />
           )}
         </DobasFejlec>
 
@@ -246,14 +247,14 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
         ) : (
           <>
             {!tiltóTaktika && <MegjegyzesLista lista={dobásInfo.téMegjegyzések} />}
-            <DobasKeplet alap={aktívTé} kézi={kéziBónusz} />
+            <DobasKeplet alap={módTé} bónusz={pajzsBónusz + kéziBónusz} />
             {többMódú && <ModGomb mód={aktívMód} sebzéstípus={aktívSebzéstípus} onClick={() => setAlPopup('mód')} />}
             {!tiltóTaktika && pajzsSáv}
             {/* Modifier pills above the E/H box (stepper + its sources); both share one column */}
             <div className="dobas-oszlop">
               <TaktikaHelyzetChipek taktikaDb={aktívDb.taktika} helyzetDb={aktívDb.helyzet}
                 onTaktika={() => setAlPopup('taktika')} onHelyzet={() => setAlPopup('helyzet')}>
-                {!tiltóTaktika && <KeziBonuszBtn bónusz={kéziBónusz} onChange={setKéziBónusz} />}
+                {!tiltóTaktika && <KeziBonuszBtn bónusz={kéziBónusz} extrák={extraBónuszok} onChange={setKéziBónusz} />}
               </TaktikaHelyzetChipek>
               <EhBlokk hatások={dobásInfo.téHatások} szint={szint} alapSzint={téHatásSzint} setSzint={setSzint} />
             </div>

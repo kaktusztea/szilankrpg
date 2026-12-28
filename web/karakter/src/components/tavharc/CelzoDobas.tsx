@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { collectCéDobásInfo, collectDobásInfo, harcképtelenForrások, netElőnySzint, távjellegMátrixKulcs } from '../../engine/harc/combat-roll-info';
+import type { KapcsoltExtrák } from '../../engine/extrak-info-calc';
+import { extraCÉBónuszok } from '../../engine/tavharc/tavharc-calc';
 import type { AktívTávfegyverÉrtékek } from '../../engine/tavharc/tavfegyver-ertekek';
 import { harcképtelenSzöveg, TiltvaInfoPopup } from '../dobas/TiltvaInfoPopup';
 import type { SessionProps } from '../session-props';
@@ -14,7 +16,9 @@ interface Props extends SessionProps {
 /** Célzó dobás of the active ranged weapon; Harcképtelen (md/081): an info popup instead, which the GM can overrule for this roll. */
 export function CelzoDobas({ értékek, vé, onClose, ...sp }: Props) {
   const { data, karakter, session } = sp;
-  const { def, cé, távSP, távSession, extraKontextus } = értékek;
+  const { def, bontás, távSP, távSession } = értékek;
+  const [kapcsoltExtrák, setKapcsoltExtrák] = useState<KapcsoltExtrák>({});
+  const extraKontextus = { ...értékek.extraKontextus, kapcsoltExtrák };
   const harcképtelen = useMemo(() => harcképtelenForrások(session, karakter, data), [session, karakter, data]);
   const [felülbírálva, setFelülbírálva] = useState(false);
 
@@ -31,12 +35,13 @@ export function CelzoDobas({ értékek, vé, onClose, ...sp }: Props) {
   const { céHatások, céMegjegyzések } = collectCéDobásInfo(távSession, karakter, data);
   const { sebzésHatások } = collectDobásInfo(távSession, karakter, data);
   return (
-    <CélzóDobasPopup {...sp} cé={cé} vé={vé}
+    <CélzóDobasPopup {...sp} cé={bontás.cé} céBónuszok={extraCÉBónuszok(def, data, extraKontextus)} vé={vé}
       // SP_NINCS (-99) változatlanul átmegy: a SebzesPopup maga ismeri fel → "nem sebez".
       sp={távSP.sp} spBónuszok={távSP.bónuszok} átütés={def?.Átütés ?? 0}
       céHatások={céHatások} céMegjegyzések={céMegjegyzések} sebzésHatások={sebzésHatások} defaultSzint={netElőnySzint(céHatások)}
       // Ellenfél-páncél választó (mint a közelharci Sebzésnél): a sebzésjelleg betűje (S/V/Z) → a mátrix kulcsa; `spec` → nincs mátrix.
       jelleg={def && távjellegMátrixKulcs(def.sebzésjelleg)}
-      fegyverExtrák={(def?.extrák ?? []).map(id => ({ id }))} extraKontextus={extraKontextus} onClose={onClose} />
+      fegyverExtrák={(def?.extrák ?? []).map(id => ({ id }))} extraKontextus={extraKontextus}
+      onExtraKapcsol={setKapcsoltExtrák} onClose={onClose} />
   );
 }

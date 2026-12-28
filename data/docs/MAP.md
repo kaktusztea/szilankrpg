@@ -88,7 +88,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `harc/harcertekek-helpers.ts` | Harcértékek segédek (közelharci/távharci név-listák, MF fok, display-nevek) |
 | `harc/manover/` | Manőver szabálylogika (engine_spec §47) - a popup és a `sim/manover.ts` közös magja; kívülről az `index.ts`-en át |
 | `harc/manover/tipusok.ts` | `Mód` (aktív / passzív), `FázisEredmény`, `ManőverDef` |
-| `harc/manover/targyak.ts` | A kézben lévő tárgyak: `aktívFegyverInfo`, `extraHordozóNév` (az auto-match hordozója), `kézbenLévőExtrák` (az Extrák popup listája forrással; Támadó ablakban a nem sebző tárgy sebzésre ható aktív extrái kimaradnak, §42.8) |
+| `harc/manover/targyak.ts` | A kézben lévő tárgyak: `aktívFegyverInfo`, `extraHordozóNév` (az auto-match hordozója), `kézbenLévőExtrák` (a Manőver ablak Extrák listája forrással, §42.8) |
 | `harc/manover/fazis.ts` | Fázisok: `parseFázisok`, `könnyítettFázisok` (a helyzet `manőver_könnyítés` mezője szerint: Meglepetés - nincs M, Orvtámadás - csak E; aktív módban a session-helyzetből, passzívban a popup „Ellenem" kapcsolójából), `fázisCselekvő`, `fázisSikeres` / `manőverFázisSikeres` (`ellenpróba_bünteti` E-ágával), `manőverVégeredmény`, feliratok (`getFázisFelirat`, `fejlécChip`) |
 | `harc/manover/kovetelmeny.ts` | Követelmények: `követelményTeljesül`, `követelményÁllapot` (a 0. lépés egyszeri kiértékelése: soronkénti teljesülés, gépi hiányok, kezdő döntés - gépi Erős hiány → `erős`, mind zöld → `mind`), `helyzetKövetelményHiány`, `használatHiány` (fegyver használati követelménye) |
 | `harc/manover/helyzetfuggo.ts` | Helyzetfüggő módosító táblák: `szitFeltételTeljesül` / `szitModKezdőÁllapot` (a sorok `feltétel`-ének auto-matchje, kézi felülírás marad), `szitTáblákMódszerint` (aktív / passzív / KM körülmény-tábla), `szitModÁllapot` (összeg + két sentinel: `99` nem kísérelhető meg / `-99` immunis). A `manoverek.yaml` `extra_ref` sorai build-időben oldódnak fel az extrák `manőver_ellenpróba` hatásából, l. `data/gen/aktiv_ful.py` (§42) |
@@ -139,8 +139,8 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `felszereles.ts` | Felszerelés keret/terhelés/Hátrány (§15/§33.1): `felszerelésMax`, `felszerelésTerhelés`, `felszerelésSorok`, `felszerelésHátrány`, `fizikaiTulajdonság` - a fegyver pont VAGY-VAGY `max(hossz,súly)`; karakter-frissítő: `helyBeállítva` (Felszerelés + Akadály szekció közös) |
 | `lookup.ts` | GameData entitás-keresők (tömbönként egyszer épített, `WeakMap`-ben tárolt index): `lookupFegyver`, `lookupTávfegyver`, `taktikaDef`, `helyzetDef` (név, kis/nagybetű-független), `helyzetDefId`, `státuszDef`, `fortélyDef`, `képzettségDef`, `eseményDef` (id, pontos; egy tömbön több index is lehet); ismeretlen → `undefined`; adatteszt: kulcs-egyediség a táblákban |
 | `utils.ts` | evaluateFeltétel, describeKepChange, `interpolateFokDef` (taktika fok-extrapoláció), `ideaDelta` (§16 Idea-delta), `buildPajzsFegyverNév` |
-| `extrak-info-calc.ts` | Fegyver-extrák (fegyver_extrak.json) futásidejű állapot-kiértékelése (engine_spec §42.8) (aktív/inaktív/KM) az "Extrák" gombhoz (§42 info-szelet, pure fn). Aktív-jelzés: harci_helyzet/taktika/fortély/státusz/aktor/forgatás/cél_páncél/cél_felszereles/cella feltételek + aktív manőverhez kapcsolt hatás-al-feltétel ("manőver:<id>") |
-| `extrak-effekt.ts` | Egységes effekt-precedencia (§42.3: override (bázis-csere)→additív→szorzó→max_limit, FLOOR) pure motor + aktívHatásokCélra (csak teljesült feltételű hatások). Bekötve: Támadó dobás TÉ (`célPajzsTé`), Sebzés popup SP-delta, távharc CÉ (`cella` feltétel), sim SFÉ (`találatSFÉ`) |
+| `extrak-info-calc.ts` | Fegyver-extrák (fegyver_extrak.json) futásidejű állapot-kiértékelése (engine_spec §42.8) (aktív / inaktív / páncéltól függ / feltételes / emlékeztető) az "Extrák" gombhoz (§42 info-szelet, pure fn). Aktív-jelzés: harci_helyzet/taktika/fortély/státusz/aktor/forgatás/cél_páncél/cél_felszereles/cella feltételek + aktív manőverhez kapcsolt hatás-al-feltétel ("manőver:<id>"). Kézi kapcsolás: `extraKapcsol`, `kapcsoltExtrák` |
+| `extrak-effekt.ts` | Egységes effekt-precedencia (§42.3: override (bázis-csere)→additív→szorzó→max_limit, FLOOR) pure motor + aktívHatásokCélra (csak teljesült feltételű hatások) + extraBónuszok (a TÉ / SP / CÉ bónusz extránként, forrással). Bekötve: Támadó dobás TÉ (`célPajzsTé`), Sebzés popup SP-delta, távharc CÉ (`cella` feltétel), sim SFÉ (`találatSFÉ`) |
 
 ### Headless sim (`sim/`) - spec: `sim_spec.md`
 
@@ -397,13 +397,13 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
   dobas.css                A dobás-popupok stílusai (Támadó / Sebzés / Célzó / VÉ csökkentés)
   manover-dobas.css        A Manőver popup stílusai
   DobasReszek.tsx          A k20 popupok kerete: fejléc, E/H blokk, Dobás gombok
-  K20Reszek.tsx            k20 dobás-popupok közös részei (KÉ / Támadó / Célzó / Sebzés / Manőver): `K20Eredmény`, `useEHSzint`, `MegjegyzesLista`, `DobasKeplet`, `BontasNyil`, `k20BontásSzöveg`, `kéziDobás`
+  K20Reszek.tsx            k20 dobás-popupok közös részei (KÉ / Támadó / Célzó / Sebzés / Manőver): `K20Eredmény`, `useEHSzint`, `MegjegyzesLista`, `DobasKeplet`, `BonuszLista`, `BontasNyil`, `k20BontásSzöveg`, `kéziDobás`
   ElonyLepteto.tsx         Előny/Hátrány léptető (− érték +) - Támadó / Célzó dobás, Manőver Végrehajtás
   ForrasLista.tsx          E/H források listája a léptető alatt (badge: Előny/Hátrány/Enyhít) + kézi felülírás jelzés (vissza a forrásokra)
-  ExtrakInfo.tsx           "Extrák" gomb (kard „+" jellel; fejléc-ikonként mindig, szöveges gombként aktív extránál pulzál) + popup: extrák listája státusz-jelzéssel (Támadó + Manőver popupban a kézben lévő tárgyaké, forrással; Sebzés popupban a sebző fegyveré)
+  ExtrakInfo.tsx           "Extrák" gomb (kard „+" jellel; fejléc-ikonként mindig, szöveges gombként aktív extránál pulzál) + popup: extrák listája előjel szerint színezve, státusz-jelzéssel, az inaktívak alul összecsukva, az ablak dobásába számítók kapcsolhatók (Támadó, Sebzés, Célzó: a sebző fegyveré; Manőver: a kézben lévő tárgyaké, forrással, kapcsoló nélkül)
   CelPajzsSav.tsx          `useCélPajzs`: „Ellenfél pajzsa” sáv + pajzs elleni TÉ bónusz (Támadó dobás, Manőver Végrehajtás / Megakasztás)
-  KeziBonuszBtn.tsx        Kézi „Statikus bónuszok" gomb + popup (Támadó / CÉ / Manőver dobás)
-  SpBonuszBtn.tsx          Kézi SP bónusz gomb + skála (Sebzés)
+  KeziBonuszBtn.tsx        „Statikus bónuszok" gomb + popup: fegyver-extrák bónusza forrással + kézi (KÉ / Támadó / CÉ / Manőver dobás)
+  SpBonuszBtn.tsx          SP bónusz gomb: automatikus lista (fegyver-extrákkal) + kézi skála (Sebzés)
   EllenfelPancelSav.tsx    Ellenfél páncélosztálya (Sebzés popup)
   SzitPicker.tsx           Helyzetfüggő módosító táblák választója (Manőver + próba popup)
   LekerulGomb.tsx          Támadás / manőver után lekerülő helyzetek és státuszok levétele egy gombbal

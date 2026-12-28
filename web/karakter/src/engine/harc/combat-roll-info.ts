@@ -38,15 +38,18 @@ export interface DobásMegjegyzés {
   szöveg: string;
 }
 
-export interface SpBónusz {
+/** One automatic number bonus with its source, for the list behind the Bónusz button. */
+export interface StatikusBónusz {
   forrás: string;
   érték: number;
 }
 
+export const bónuszÖsszeg = (bónuszok: readonly StatikusBónusz[]): number => bónuszok.reduce((s, b) => s + b.érték, 0);
+
 export interface DobásInfo {
   téHatások: DobásHatás[];
   sebzésHatások: DobásHatás[];
-  spBónuszok: SpBónusz[];
+  spBónuszok: StatikusBónusz[];
   téMegjegyzések: DobásMegjegyzés[];
   sebzésMegjegyzések: DobásMegjegyzés[];
   /** Sebzésdobást tiltó (`letilt sebzésdobás`) források feliratai, pl. Érintő taktika - nem üres → a találat nem sebez. */
@@ -106,7 +109,7 @@ function collectSessionHatások(
   const letiltók = [...new Set(effektek.filter(e => célFilter.has(e.cél) && e.mód === 'letilt')
     .map(e => (e.hatásNév ? `${forrásCímke(e)}: ${e.hatásNév}` : forrásCímke(e))))];
   // SP-bónusz: taktika mindig (a hívó dönt), fortély csak sebzésdobás-szűrőnél (mint eddig).
-  const spBónuszok: SpBónusz[] = effektek
+  const spBónuszok: StatikusBónusz[] = effektek
     .filter(e => e.cél === 'SP' && e.mód === 'flat' && typeof e.érték === 'number'
       && (e.forrás.típus === 'taktika' || célFilter.has('sebzésdobás')) && e.forrás.típus !== 'helyzet' && e.forrás.típus !== 'státusz')
     .map(e => ({ forrás: forrásCímke(e), érték: e.érték! }));
@@ -156,8 +159,8 @@ export function collectDobásInfo(
  * A fegyver-mód SP-jében lévő Erőbónusz + Mesterfegyver tag a Sebzés popup bontásához (a mód saját, fegyver-calc
  * által számolt értékeiből - mód-függő Erőlimit). Nulla tag kimarad.
  */
-export function fegyverSpBónuszok(mód: { sp_erőbónusz?: number; sp_mf?: number } | undefined, fegyverNév?: string): SpBónusz[] {
-  const ki: SpBónusz[] = [];
+export function fegyverSpBónuszok(mód: { sp_erőbónusz?: number; sp_mf?: number } | undefined, fegyverNév?: string): StatikusBónusz[] {
+  const ki: StatikusBónusz[] = [];
   if (mód?.sp_erőbónusz) ki.push({ forrás: 'Erőbónusz', érték: mód.sp_erőbónusz });
   if (mód?.sp_mf) ki.push({ forrás: fegyverNév ? `Mesterfegyver - ${fegyverNév}` : 'Mesterfegyver', érték: mód.sp_mf });
   return ki;

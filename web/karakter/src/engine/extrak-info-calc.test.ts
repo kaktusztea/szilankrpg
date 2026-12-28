@@ -48,11 +48,11 @@ function ctx(over: Partial<ExtraKontextus> = {}): ExtraKontextus {
 }
 
 describe('extrakInfoTételek - fegyver-extrák állapota', () => {
-  it('cél_páncél extra: választott páncélosztály nélkül KM, azzal aktív/inaktív', () => {
+  it('cél_páncél extra: választott páncélosztály nélkül páncéltól függ, azzal aktív/inaktív', () => {
     const extrák = [{ id: 'panceltalant_jobban_sebez' }, { id: 'sfe_duplazodik' }];
 
     const nincsPáncél = extrakInfoTételek(extrák, defs, ctx());
-    expect(nincsPáncél.map(t => t.státusz)).toEqual(['km', 'km']);
+    expect(nincsPáncél.map(t => t.státusz)).toEqual(['páncéltól_függ', 'páncéltól_függ']);
 
     const vérttelen = extrakInfoTételek(extrák, defs, ctx({ célPáncélKategória: 'vérttelen' }));
     expect(vérttelen.find(t => t.id === 'panceltalant_jobban_sebez')!.státusz).toBe('aktív');
@@ -67,40 +67,24 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
     expect([1, 2, undefined].map(cella => extraFeltételTeljesül(f, ctx({ cella })))).toEqual([true, false, undefined]);
   });
 
-  it('tisztán szöveges hatású extra mindig KM-döntés', () => {
+  it('tisztán szöveges hatású extra mindig emlékeztető', () => {
     const t = extrakInfoTételek([{ id: 'beakadas_kockazat' }], defs, ctx())[0];
-    expect(t.státusz).toBe('km');
+    expect(t.státusz).toBe('emlékeztető');
   });
 
-  it('illő aktor/forgatás, nincs manőver-mód → aktív (az állapot nem szűr)', () => {
-    // pengehegy aktor + egykezes forgatás teljesül; manőverÁllapot nincs → az állapot-oldaliság nem szűr.
-    const t = extrakInfoTételek([{ id: 'pontos' }], defs, ctx({
-      aktorNév: 'pengehegy-tőr', forgatás: 'egykezes',
-    }))[0];
-    expect(t.státusz).toBe('aktív');
-  });
+  describe('manőver-extra (minden hatása egy manőverhez kötött)', () => {
+    const manőverben = (over: Partial<ExtraKontextus>) => extrakInfoTételek([{ id: 'pontos' }], defs,
+      ctx({ aktorNév: 'pengehegy-tőr', forgatás: 'egykezes', aktívManőver: 'precíz_támadás', ...over }), true)[0].státusz;
 
-  it('több feltétel: egy hamis ÉS-tag (rossz aktor) → inaktív', () => {
-    const t = extrakInfoTételek([{ id: 'pontos' }], defs, ctx({
-      aktorNév: 'vágóél-íves-rövid', forgatás: 'egykezes',
-    }))[0];
-    expect(t.státusz).toBe('inaktív');
-  });
+    it('a dobás-ablakokban nem látszik, akkor sem, ha a feltétele teljesül', () => {
+      expect(extrakInfoTételek([{ id: 'pontos' }], defs, ctx({ aktorNév: 'pengehegy-tőr', forgatás: 'egykezes' }))).toEqual([]);
+    });
 
-  it('állapot-oldaliság: aktív extra + aktív manőver-mód → aktív', () => {
-    // pontos állapota 'aktív'; a Manőver ablak aktív módjában rá/általa hat.
-    const t = extrakInfoTételek([{ id: 'pontos' }], defs, ctx({
-      aktorNév: 'pengehegy-tőr', forgatás: 'egykezes', manőverÁllapot: 'aktív',
-    }))[0];
-    expect(t.státusz).toBe('aktív');
-  });
-
-  it('állapot-oldaliság: aktív extra + passzív manőver-mód → inaktív', () => {
-    // pontos állapota 'aktív', de a Manőver ablak passzív módjában (ellenem) nem releváns.
-    const t = extrakInfoTételek([{ id: 'pontos' }], defs, ctx({
-      aktorNév: 'pengehegy-tőr', forgatás: 'egykezes', manőverÁllapot: 'passzív',
-    }))[0];
-    expect(t.státusz).toBe('inaktív');
+    it('a Manőver ablakban a feltétele és az oldalisága dönt', () => {
+      expect(manőverben({ manőverÁllapot: 'aktív' })).toBe('aktív');
+      expect(manőverben({ manőverÁllapot: 'passzív' })).toBe('inaktív'); // állapota 'aktív': ellenem nem számít
+      expect(manőverben({ manőverÁllapot: 'aktív', aktorNév: 'vágóél-íves-rövid' })).toBe('inaktív');
+    });
   });
 
   it('aktív harci taktika → a taktika-feltételes extra aktív', () => {
@@ -124,9 +108,9 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
   });
 
   it('manőver-hatás: a felirat előtagja megnevezi a manővert', () => {
-    // pontos: hatás-al-feltétel "manőver:precíz_támadás" → "Precíz támadás: manőver_ellenpróba +2"
-    const t = extrakInfoTételek([{ id: 'pontos' }], defs, ctx());
-    expect(t[0].hatásSzöveg).toBe('Precíz támadás: manőver_ellenpróba +2');
+    // pontos: hatás-al-feltétel "manőver:precíz_támadás" → "Precíz támadás: Ellenpróba +2"
+    const t = extrakInfoTételek([{ id: 'pontos' }], defs, ctx({ aktívManőver: 'precíz_támadás' }), true);
+    expect(t[0].hatásSzöveg).toBe('Precíz támadás: Ellenpróba +2');
   });
 
   it('alcélos hatás: a felirat a komponenst nevezi meg (nem a teljes VÉ-t)', () => {
@@ -148,8 +132,8 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
 
   it('a „nem kísérelhető meg" sentinel nem bónuszként jelenik meg', () => {
     const d = { a: { id: 'a', név: 'A', leírás: '', hatás: [{ cél: 'manőver_ellenpróba', mód: 'flat', érték: 99, feltétel: 'manőver:lefegyverzés' }] } } as unknown as Record<string, FegyverExtraDef>;
-    expect(extrakInfoTételek([{ id: 'a' }], d, ctx({ sentinelNemKísérelhető: 99 }))[0].hatásSzöveg).toBe('Lefegyverzés: nem kísérelhető meg');
-    expect(extrakInfoTételek([{ id: 'a' }], d, ctx())[0].hatásSzöveg).toBe('Lefegyverzés: manőver_ellenpróba +99');
+    expect(extrakInfoTételek([{ id: 'a' }], d, ctx({ aktívManőver: 'lefegyverzés', sentinelNemKísérelhető: 99 }), true)[0].hatásSzöveg).toBe('Lefegyverzés: nem kísérelhető meg');
+    expect(extrakInfoTételek([{ id: 'a' }], d, ctx({ aktívManőver: 'lefegyverzés' }), true)[0].hatásSzöveg).toBe('Lefegyverzés: Ellenpróba +99');
   });
 
   it('nincs extra / nincs def → üres', () => {
@@ -170,9 +154,17 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
       expect(t).toEqual([]);
     });
 
-    it('csakManőver=false (default): a teljes lista marad', () => {
+    it('a cél pajzsa szerint TÉ-t adó extra is marad: a választott pajzs dönt, az oldaliság nem', () => {
+      const d = { p: { id: 'p', név: 'P', leírás: '', állapot: 'aktív', feltétel: [{ típus: 'cél_felszereles', érték: 'pajzs' }],
+        hatás: [{ cél: 'TÉ', mód: 'flat', érték: 4, feltétel: 'cél_pajzs:nagy' }] } } as unknown as Record<string, FegyverExtraDef>;
+      const st = (célPajzs: 'nincs' | 'nagy') => extrakInfoTételek([{ id: 'p' }], d,
+        ctx({ aktívManőver: 'áttörés', manőverÁllapot: 'passzív', célPajzs }), true).map(t => t.státusz);
+      expect([st('nincs'), st('nagy')]).toEqual([['inaktív'], ['aktív']]);
+    });
+
+    it('csakManőver=false (default): a manőver-extra esik ki', () => {
       const t = extrakInfoTételek(vegyes, defs, ctx({ aktívManőver: 'precíz_támadás' }));
-      expect(t.map(x => x.id)).toEqual(['pontos', 'kopjas_roham', 'panceltalant_jobban_sebez']);
+      expect(t.map(x => x.id)).toEqual(['panceltalant_jobban_sebez', 'kopjas_roham']); // a nem teljesülő (kopjas_roham) alul
     });
   });
 
@@ -212,7 +204,7 @@ describe('hatás-feliratok módonként', () => {
     [{ cél: 'támadások', mód: 'max_limit', érték: 1 }, 'támadások ≤ 1'],
     [{ cél: 'támadások', mód: 'min_limit', érték: 2 }, 'támadások ≥ 2'],
     [{ cél: 'manőver', mód: 'letilt' }, 'manőver: letilt'],
-    [{ cél: 'beakadás', mód: 'szöveges' }, 'beakadás (KM)'],
+    [{ cél: 'beakadás', mód: 'szöveges' }, 'beakadás'],
     [{ cél: 'VÉ', alcél: 'más', mód: 'flat', érték: 1 }, 'VÉ (más) +1'],
     [{ cél: 'TÉ', mód: 'flat', érték: 2, feltétel: 'cél_pajzs:nagy' }, 'TÉ +2 (Nagy Pajzs)'],
   ])('%o → %s', (hatás, felirat) => {

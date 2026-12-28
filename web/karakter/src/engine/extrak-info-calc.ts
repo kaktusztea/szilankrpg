@@ -10,26 +10,41 @@
  *  - KIÉRTÉKELHETŐ a jelen contextből: harci_helyzet, taktika, fortély, státusz, aktor, forgatás,
  *    cél_páncél (ha a hívó megadta a választott páncélosztályt), cella (távharc, ha a hívó megadta),
  *    cél_felszereles (ha a hívó megadta a cél pajzsát).
- *  - KM-DÖNTÉSES / narratív: narratív, manőver_állapot,
- *    ellenfél_fegyver_sebzésjelleg + minden `szöveges` mód → a KM/játékos dönt, nem auto.
+ *  - A webapp nem tudhatja: narratív, ellenfél_fegyver_sebzésjelleg → `feltételes`; a tisztán `szöveges` hatású extra → `emlékeztető`.
  */
 
 import type { ExtraFeltétel, ExtraHatás, FegyverExtraDef } from './data-types';
 
-export type ExtraStátusz = 'aktív' | 'inaktív' | 'km';
+/**
+ * `páncéltól_függ`: decided once the target's armour is chosen (Sebzés popup); `feltételes`: depends on something the webapp
+ * does not know; `emlékeztető`: a text rule the webapp does not calculate.
+ */
+export type ExtraStátusz = 'aktív' | 'inaktív' | 'páncéltól_függ' | 'feltételes' | 'emlékeztető';
 
-interface ExtraInfoTétel {
+/** The rolls the dobás popups add the extrák to (célPajzsTé, calcExtraCÉ, páncélSpDelta). */
+export type DobásCél = 'TÉ' | 'CÉ' | 'SP';
+
+export interface ExtraInfoTétel {
   id: string;
   név: string;
   leírás: string;
   státusz: ExtraStátusz;
   /** Ember-olvasható hatás-összefoglaló (pl. "SP +3", "VÉ:0", "SFÉ ×2", "manőver: letilt"). */
   hatásSzöveg: string;
+  előjel: FegyverExtraDef['előjel'];
+  /** A dobások, amelyekbe most számít: kézzel csak az adott dobás ablakában kapcsolható. */
+  kapcsolhatóCélok: DobásCél[];
+  /** Az állapotot kézi kapcsolás adja, nem a feltétel. */
+  kézi: boolean;
+  /** Nem teljesül a feltétele: a lista alján, összecsukva áll (a kézzel kikapcsolt a helyén marad). */
+  összecsukott: boolean;
   /** A hordozó tárgy neve, ha több tárgy van kézben (pl. "Hárító: Alkarvédő"). */
   forrás?: string;
 }
 
 export type CélPajzs = 'nincs' | 'kis' | 'közepes' | 'nagy';
+
+export type KapcsoltExtrák = Readonly<Record<string, boolean>>;
 
 /** A jelen harci kontextus, amiből az auto-kiértékelhető feltételek eldőlnek. */
 export interface ExtraKontextus {
@@ -57,6 +72,8 @@ export interface ExtraKontextus {
   aktívManőver?: string;
   /** A Manőver ablak módja (aktív = én hajtom végre, passzív = ellenem irányul) - a `manőver_állapot` feltételhez. */
   manőverÁllapot?: 'aktív' | 'passzív';
+  /** Manual on / off per extra id, for one attack; stronger than the extra's top-level feltétel. */
+  kapcsoltExtrák?: KapcsoltExtrák;
   /** `konstansok.manőver.sentinel_nem_kísérelhető`: ilyen értékű manőver-hatás nem bónusz, hanem „nem kísérelhető meg" jelző. */
   sentinelNemKísérelhető?: number;
 }
@@ -109,21 +126,22 @@ export function állapotIllik(def: FegyverExtraDef, ctx: ExtraKontextus): boolea
   return def.állapot === ctx.manőverÁllapot;
 }
 
-/** Egyetlen feltétel kiértékelése státuszként (aktív/inaktív/KM). */
-function feltételStátusz(f: ExtraFeltétel, ctx: ExtraKontextus): ExtraStátusz {
-  const teljesül = extraFeltételTeljesül(f, ctx);
-  if (teljesül === undefined) return 'km';
-  return teljesül ? 'aktív' : 'inaktív';
-}
-
 /** Több feltétel (ÉS-kapcsolat) aggregált státusza. */
 function feltételekStátusz(feltételek: ExtraFeltétel[] | undefined, ctx: ExtraKontextus): ExtraStátusz {
   if (!feltételek?.length) return 'aktív'; // feltétel nélküli extra = mindig érvényes
-  const részek = feltételek.map(f => feltételStátusz(f, ctx));
-  if (részek.some(r => r === 'inaktív')) return 'inaktív'; // egy hamis ÉS-tag → az egész inaktív
-  if (részek.some(r => r === 'km')) return 'km';           // nincs hamis, de van bizonytalan → KM
-  return 'aktív';
+  if (feltételek.some(f => extraFeltételTeljesül(f, ctx) === false)) return 'inaktív'; // egy hamis ÉS-tag → az egész inaktív
+  const eldöntetlen = feltételek.filter(f => extraFeltételTeljesül(f, ctx) === undefined);
+  if (!eldöntetlen.length) return 'aktív';
+  return eldöntetlen.every(f => f.típus === 'cél_páncél') ? 'páncéltól_függ' : 'feltételes';
 }
+
+/** Every hatás of the extra belongs to a manőver: it does nothing in a plain attack. */
+const manőverExtra = (def: FegyverExtraDef): boolean =>
+  !!def.hatás?.length && def.hatás.every(h => h.feltétel?.startsWith('manőver:'));
+
+/** The extra gives TÉ by the target's shield (Láncos, Pajzs megkerülése): counts in every attack, the Végrehajtás and the Megakasztás too. */
+export const célPajzsExtra = (def: FegyverExtraDef | undefined): boolean =>
+  !!def?.hatás?.some(h => h.feltétel?.startsWith('cél_pajzs:'));
 
 /** Van-e a hatások közt az aktív manőverre illeszkedő `feltétel: "manőver:<id>"` al-feltétel? */
 function manőverreIllik(def: FegyverExtraDef, aktívManőver: string | undefined): boolean {
@@ -143,7 +161,7 @@ function hatásSzöveg(h: ExtraHatás, sentinel?: number): string {
     ? ` (ha az ellenfél: ${h.feltétel.split(':')[1].replace(/_/g, ' ')})` : '';
   const pajzs = h.feltétel?.startsWith('cél_pajzs:') ? ` (${olvashatóId(h.feltétel.split(':')[1])} Pajzs)` : '';
   // Manőver al-feltétel: a felirat ELŐTAGként megnevezi, MELYIK manőverre szól a hatás
-  // (pl. "Precíz támadás: manőver_ellenpróba +2") - különben csak a leírásból derülne ki.
+  // (pl. "Precíz támadás: Ellenpróba +2") - különben csak a leírásból derülne ki.
   const manőver = h.feltétel?.startsWith('manőver:')
     ? `${olvashatóId(h.feltétel.split(':')[1])}: ` : '';
   const alap = h.mód === 'flat' && sentinel != null && h.érték === sentinel ? 'nem kísérelhető meg' : hatásAlapSzöveg(h);
@@ -156,8 +174,10 @@ function olvashatóId(id: string): string {
   return szöveg.charAt(0).toUpperCase() + szöveg.slice(1);
 }
 
+const CÉL_FELIRAT: Record<string, string> = { manőver_ellenpróba: 'Ellenpróba', manőver_követelmény: 'Követelmény' };
+
 function célSzöveg({ cél, alcél }: ExtraHatás): string {
-  if (!alcél) return cél;
+  if (!alcél) return CÉL_FELIRAT[cél] ?? cél;
   const előtag = ALCÉL_ELŐTAG[alcél];
   return előtag ? `${előtag}${cél}` : `${cél} (${alcél})`;
 }
@@ -173,7 +193,7 @@ function hatásAlapSzöveg(h: ExtraHatás): string {
     case 'max_limit': return `${cél} ≤ ${h.érték}`;
     case 'min_limit': return `${cél} ≥ ${h.érték}`;
     case 'letilt': return `${cél}: letilt`;
-    case 'szöveges': return `${cél} (KM)`;
+    case 'szöveges': return cél;
     default: return `${cél} ${h.mód}`;
   }
 }
@@ -185,16 +205,37 @@ function hatásokSzöveg(hatások: ExtraHatás[] | undefined, sentinel?: number)
 }
 
 function extraStátusz(def: FegyverExtraDef, ctx: ExtraKontextus): ExtraStátusz {
-  // Oldaliság: ha a Manőver ablak módja NEM egyezik az extra állapotával → inaktív (nem rá/általa hat).
-  if (állapotIllik(def, ctx) === false) return 'inaktív';
-  // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat_nagy) → mindig KM-döntés.
-  if (def.hatás?.length && def.hatás.every(h => h.mód === 'szöveges')) return 'km';
+  // Oldaliság: ha a Manőver ablak módja NEM egyezik a manőver-extra állapotával → inaktív (nem rá/általa hat).
+  // A cél pajzsa szerinti TÉ-extra nem ilyen: az elszenvedő Megakasztásában is számít.
+  if (manőverExtra(def) && állapotIllik(def, ctx) === false) return 'inaktív';
+  // Tisztán `szöveges` hatású extra (pl. beakadas_kockazat, onsebzes_kockazat_nagy) → mindig emlékeztető.
+  if (def.hatás?.length && def.hatás.every(h => h.mód === 'szöveges')) return 'emlékeztető';
   return feltételekStátusz(def.feltétel, ctx);
 }
 
+/** Al-feltétel of a hatás the context can decide: the active manőver or the target's shield. */
+export const hatásAlFeltételIllik = (h: ExtraHatás, ctx: ExtraKontextus): boolean =>
+  !h.feltétel || h.feltétel === `manőver:${ctx.aktívManőver ?? ''}` || h.feltétel === `cél_pajzs:${ctx.célPajzs ?? ''}`;
+
+const DOBÁS_CÉLOK: DobásCél[] = ['TÉ', 'CÉ', 'SP'];
+
+/** The rolls whose number switching the extra changes now (a cél_pajzs hatás only once the shield is chosen). */
+const kapcsolhatóCélok = (def: FegyverExtraDef, ctx: ExtraKontextus): DobásCél[] => DOBÁS_CÉLOK.filter(cél =>
+  def.hatás?.some(h => h.cél === cél && !h.alcél && typeof h.érték === 'number' && hatásAlFeltételIllik(h, ctx)));
+
+/** Flip an extra by hand; when that equals what its feltétel gives, the manual setting is dropped (it follows the feltétel again). */
+export function extraKapcsol(def: FegyverExtraDef, ctx: ExtraKontextus): KapcsoltExtrák {
+  const { [def.id]: kézi, ...többi } = ctx.kapcsoltExtrák ?? {};
+  const auto = extraStátusz(def, ctx) === 'aktív';
+  const új = !(kézi ?? auto);
+  return új === auto ? többi : { ...többi, [def.id]: új };
+}
+
+const ELŐJEL_SORREND = ['pozitív', 'semleges', 'negatív'];
+
 /**
- * Az aktív fegyver extráit info-tételekké alakítja, státusz-jelzéssel (aktív/inaktív/KM).
- * Pure - a megjelenítő komponens csak rendereli az eredményt.
+ * Az aktív fegyver extráit info-tételekké alakítja, státusz-jelzéssel.
+ * Sorrend: a nem teljesülők alul; azon belül előjel szerint (pozitív, semleges, negatív). Pure - a megjelenítő komponens csak rendereli az eredményt.
  */
 export function extrakInfoTételek(
   fegyverExtrák: { id: string; forrás?: string }[] | undefined,
@@ -211,17 +252,25 @@ export function extrakInfoTételek(
     // teljesültnek vehető, az extra a manőver alatt aktív.
     const manőverReleváns = manőverreIllik(def, ctx.aktívManőver);
     // Manőver ablak: CSAK az épp választott manőverre ható extrák (a `hatás.feltétel: "manőver:<id>"`
-    // al-feltétel alapján). A többi dobás-ablak (Támadó/Sebzés/Célzó) a teljes listát mutatja.
-    if (csakManőver && !manőverReleváns) continue;
-    const státusz = extraStátusz(def, ctx);
+    // al-feltétel alapján) + a cél pajzsa szerint TÉ-t adó (a hívó csak akkor adja át, ha a manőverben én támadok vele).
+    // A többi dobás-ablakban (Támadó/Sebzés/Célzó) a manőver-extrák nem látszanak: ott nincs hatásuk.
+    if (csakManőver ? !manőverReleváns && !célPajzsExtra(def) : manőverExtra(def)) continue;
+    const célok = kapcsolhatóCélok(def, ctx);
+    const kézi = célok.length ? ctx.kapcsoltExtrák?.[id] : undefined;
+    const státusz = kézi === undefined ? extraStátusz(def, ctx) : kézi ? 'aktív' : 'inaktív';
     ki.push({
       id: def.id,
       név: def.név,
       leírás: (def.leírás ?? '').trim(),
       státusz,
+      előjel: def.előjel,
+      kapcsolhatóCélok: célok,
+      kézi: kézi !== undefined,
+      összecsukott: státusz === 'inaktív' && kézi === undefined,
       hatásSzöveg: hatásokSzöveg(def.hatás, ctx.sentinelNemKísérelhető),
       ...(forrás ? { forrás } : {}),
     });
   }
-  return ki;
+  return ki.sort((a, b) => Number(a.összecsukott) - Number(b.összecsukott)
+    || ELŐJEL_SORREND.indexOf(a.előjel) - ELŐJEL_SORREND.indexOf(b.előjel));
 }

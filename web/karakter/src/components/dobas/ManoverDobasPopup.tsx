@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
-import type { ExtraKontextus } from '../../engine/extrak-info-calc';
+import { célPajzsExtra, type ExtraKontextus } from '../../engine/extrak-info-calc';
 import type { DobásHatás } from '../../engine/harc/combat-roll-info';
 import type { Mód, ManőverDef } from '../../engine/harc/manover';
 import { PopupOverlay } from '../PopupOverlay';
@@ -98,11 +98,15 @@ export function ManoverDobasPopup({
   manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ: alapTÉ, aktívVÉ, téHatások = [], ellenpróbaHatások = [],
   fegyverExtrák, sebzőExtrák, extraKontextus, onTéDobás, harcképtelen = false, onClose,
 }: Props) {
-  const { bónusz: pajzsBónusz, sáv: pajzsSáv } = useCélPajzs(session, data, sebzőExtrák, extraKontextus);
+  const { bónusz: pajzsBónusz, bónuszok: extraBónuszok, kontextus: pajzsKontextus, sáv: pajzsSáv } = useCélPajzs(session, data, sebzőExtrák, extraKontextus, mód === 'passzív');
   const aktívTÉ = alapTÉ != null ? alapTÉ + pajzsBónusz : null;
   const m = useManőverFolyamat({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ, téHatások, ellenpróbaHatások, harcképtelen });
   const { mp, követelmény, szit, végeredmény } = m;
   const folyamatban = végeredmény === 'folyamatban';
+  // The TÉ-by-shield extra is listed only where the "Ellenfél pajzsa" bar shows: own Végrehajtás, or the passive side's Megakasztás.
+  const énTámadok = mód === 'aktív' ? m.fázisok.includes('V') : m.fázisok.includes('M') && manőver.fázis_cselekvő?.M !== 'én';
+  const listaExtrák = fegyverExtrák?.filter(({ id }) =>
+    !célPajzsExtra(data.fegyverExtrák[id]) || (énTámadok && !!sebzőExtrák?.some(e => e.id === id)));
 
   // A popupon belül egyszerre legfeljebb egy al-popup nyitott.
   const [alPopup, setAlPopup] = useState<'té' | 'szit' | 'ellenem' | 'megszakítás' | null>(null);
@@ -123,8 +127,8 @@ export function ManoverDobasPopup({
 
           {/* A mód és a manőver a kontextusban: a manőver_állapot-feltételes extrák így helyes státuszt kapnak. */}
           {extraKontextus && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák}
-              kontextus={{ ...extraKontextus, manőverÁllapot: mód, aktívManőver: manőver.id }} csakManőver />
+            <ExtrakInfo fegyverExtrák={listaExtrák} extraDefs={data.fegyverExtrák}
+              kontextus={{ ...(pajzsKontextus ?? extraKontextus), manőverÁllapot: mód, aktívManőver: manőver.id }} csakManőver />
           )}
 
           <Könnyítések m={m} onEllenem={() => setAlPopup('ellenem')} />
@@ -139,7 +143,7 @@ export function ManoverDobasPopup({
               döntés={követelmény.döntés} setDöntés={követelmény.setDöntés} kész={követelmény.kész} />
           )}
 
-          <ManoverFazisok m={m} aktívVÉ={aktívVÉ} pajzsSáv={pajzsSáv} onSzit={() => setAlPopup('szit')} onTé={() => setAlPopup('té')} />
+          <ManoverFazisok m={m} aktívVÉ={aktívVÉ} pajzsSáv={pajzsSáv} extraBónuszok={extraBónuszok} onSzit={() => setAlPopup('szit')} onTé={() => setAlPopup('té')} />
 
           {végeredmény !== 'folyamatban' && (
             <ManoverVegeredmeny végeredmény={végeredmény} mód={mód} manőver={manőver} büntetve={m.büntetve}

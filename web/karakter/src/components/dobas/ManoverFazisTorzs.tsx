@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ManőverFázis } from '../../engine/data-types';
+import type { StatikusBónusz } from '../../engine/harc/combat-roll-info';
 import { EhBlokk } from './DobasReszek';
 import { ForrasLista } from './ForrasLista';
 import { KeziBonuszBtn } from './KeziBonuszBtn';
@@ -14,6 +15,8 @@ interface Props {
   aktívVÉ: number | null;
   /** "Ellenfél pajzsa" bar (TÉ bonus of the weapon against a shield); null when the weapon has none. */
   pajzsSáv: ReactNode;
+  /** TÉ of the fegyver-extrák, already in the TÉ: listed behind the Bónusz button. */
+  extraBónuszok: readonly StatikusBónusz[];
   onSzit: () => void;
 }
 
@@ -33,7 +36,7 @@ function Megakasztás({ m, aktívVÉ, pajzsSáv }: Props) {
   return <FázisLeírás leírás="Megakasztás támadás" címke="TÉ" érték={m.aktívTÉ}>{pajzsSáv}</FázisLeírás>;
 }
 
-function Végrehajtás({ m, aktívVÉ, pajzsSáv }: Props) {
+function Végrehajtás({ m, aktívVÉ, pajzsSáv, extraBónuszok }: Props) {
   if (!m.aktív) return <FázisLeírás leírás={`Ellenfél támad TÉ+${m.manőver.végrehajtás_té_módosító}-gyel`} címke="VÉ" érték={aktívVÉ} />;
   const { téHatásSzint, téSzint, setTéSzint, téKézi, setTéKézi, vDobás, setVDobás } = m.dobások;
   return (
@@ -42,7 +45,7 @@ function Végrehajtás({ m, aktívVÉ, pajzsSáv }: Props) {
       {/* Same E/H block as the Támadó dobás: stepper + its sources (with "back to computed") */}
       {m.téVégső != null && !vDobás && <>
         <EhBlokk className="elony-blokk manover-elony-blokk" hatások={m.téHatások} szint={téSzint} alapSzint={téHatásSzint} setSzint={setTéSzint} />
-        <KeziBonuszBtn bónusz={téKézi} onChange={setTéKézi} />
+        <KeziBonuszBtn bónusz={téKézi} extrák={extraBónuszok} onChange={setTéKézi} />
       </>}
       {m.téVégső != null && (
         <ManoverDobasSor alap={m.téVégső} alapLabel="TÉ" kocka={m.mk.végrehajtás_kocka} szint={téSzint} dobás={vDobás} setDobás={setVDobás} />

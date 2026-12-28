@@ -3,11 +3,12 @@ import type { FegyverExtraDef, Páncélosztály, SebzésjellegPáncélMátrix } 
 import type { GameData } from '../data-loader';
 import type { CélPajzs, ExtraKontextus } from '../extrak-info-calc';
 import type { FegyverResultMód } from './types';
-import { aktívHatásokCélra, alkalmazEffektek } from '../extrak-effekt';
+import { aktívHatásokCélra, alkalmazEffektek, extraBónuszok } from '../extrak-effekt';
+import { célPajzsExtra } from '../extrak-info-calc';
 import { helyzetLetilt } from '../effekt';
 import { számítóPajzsméret } from './pancel-calc';
 import { aktuálisSFÉ } from './talalat';
-import { célPáncélKategória, sebzésElőnyK20ból, sebzésPáncélDelta } from './combat-roll-info';
+import { bónuszÖsszeg, célPáncélKategória, sebzésElőnyK20ból, sebzésPáncélDelta } from './combat-roll-info';
 
 /**
  * A Támadó dobás és a Sebzésdobás összerakó számítása - a `TamadoDobasPopup` / `SebzesPopup` és a headless sim
@@ -39,13 +40,14 @@ export function támadóMód(módok: FegyverResultMód[] | undefined, módIndex:
 export function célPajzsTé(
   pajzs: CélPajzs, célSession: Pick<Session, 'aktív_helyzetek'>, támadó: Session, data: GameData, fegyverExtrák: { id: string }[] | undefined, extraKontextus: ExtraKontextus,
 ) {
-  if (!fegyverExtrák?.some(e => data.fegyverExtrák[e.id]?.hatás?.some(h => h.feltétel?.startsWith('cél_pajzs:')))) {
-    return { kontextus: extraKontextus, bónusz: 0, választható: false };
+  if (!fegyverExtrák?.some(e => célPajzsExtra(data.fegyverExtrák[e.id]))) {
+    return { kontextus: extraKontextus, bónuszok: [], bónusz: 0, választható: false };
   }
   const választható = !helyzetLetilt(támadó, data, 'ellenfél_pajzs_vé') && !helyzetLetilt(támadó, data, 'ellenfél_fegyveres_vé');
   const célPajzs = pajzs === 'nincs' || !választható ? 'nincs' : számítóPajzsméret(pajzs, célSession, data) as CélPajzs;
   const kontextus: ExtraKontextus = { ...extraKontextus, célPajzs };
-  return { kontextus, bónusz: alkalmazEffektek(0, aktívHatásokCélra(fegyverExtrák, data.fegyverExtrák, kontextus, 'TÉ')), választható };
+  const bónuszok = extraBónuszok(fegyverExtrák, data.fegyverExtrák, kontextus, 'TÉ');
+  return { kontextus, bónuszok, bónusz: bónuszÖsszeg(bónuszok), választható };
 }
 
 /** A Sebzésdobás alap Előnye a Támadó dobásból: a k20 sávja + a másodlagos sebzéstípus Hátránya. */
@@ -66,8 +68,9 @@ export function páncélSpDelta(
     célPáncélKategória: páncél ? célPáncélKategória(páncél) : undefined,
   };
   const mátrixDelta = páncél && páncélMátrix ? sebzésPáncélDelta(páncélMátrix, jelleg, páncél) : 0;
-  const extraDelta = alkalmazEffektek(0, kontextus ? aktívHatásokCélra(fegyverExtrák, extraDefs, kontextus, 'SP') : []);
-  return { kontextus, mátrixDelta, extraDelta, delta: mátrixDelta + extraDelta };
+  const extrák = kontextus ? extraBónuszok(fegyverExtrák, extraDefs, kontextus, 'SP') : [];
+  const extraDelta = bónuszÖsszeg(extrák);
+  return { kontextus, mátrixDelta, extrák, extraDelta, delta: mátrixDelta + extraDelta };
 }
 
 /** A cél SFÉ-je egy találatra: előbb a fegyver-extrák (pl. „SFÉ dupla ellene"), aztán az Átütés. Páncélfüggő extrához a `páncélSpDelta` kontextusa kell. */

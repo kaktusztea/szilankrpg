@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import type { SpBónusz } from '../../engine/harc/combat-roll-info';
+import { bónuszÖsszeg, type StatikusBónusz } from '../../engine/harc/combat-roll-info';
 import { előjeles, előjelSzerint, tartomány } from '../../engine/utils';
 import { PopupOverlay } from '../PopupOverlay';
+import { BonuszLista } from './K20Reszek';
 import { SkalaSav, SkalaSavFelirat } from './SkalaSav';
 import './dobas.css';
 
@@ -10,18 +11,16 @@ const KÉZI_SP_SKÁLA: number[] = tartomány(-6, 6);
 
 const színOsztály = (érték: number) => előjelSzerint(érték, 'sebzes-stat-pos', 'sebzes-stat-neg');
 
-export const spBónuszÖsszeg = (spBónuszok: SpBónusz[]): number => spBónuszok.reduce((s, b) => s + b.érték, 0);
-
 /** Pill of the static SP bonuses: "+ Bónusz" at 0, else "Bónusz +N" (automatic + hand bonuses together); opens their list. */
 export function SpBonuszBtn({ bónusz, spBónuszok, onSelect }: {
   /** Hand bonus. */
   bónusz: number;
   /** Automatic bonuses. */
-  spBónuszok: SpBónusz[];
+  spBónuszok: StatikusBónusz[];
   onSelect: (érték: number) => void;
 }) {
   const [nyitva, setNyitva] = useState(false);
-  const összeg = spBónuszÖsszeg(spBónuszok) + bónusz;
+  const összeg = bónuszÖsszeg(spBónuszok) + bónusz;
 
   return (
     <>
@@ -32,16 +31,7 @@ export function SpBonuszBtn({ bónusz, spBónuszok, onSelect }: {
         <PopupOverlay onClose={() => setNyitva(false)}>
           <div className="sebzes-stat-popup">
             <label className="harc-popup-label">Statikus SP bónuszok</label>
-            <div className="sebzes-stat-list">
-              <span className="sebzes-stat-manual-label">Automatikus bónuszok:</span>
-              {spBónuszok.length === 0 && <span className="sebzes-stat-source">-</span>}
-              {spBónuszok.map((b, i) => (
-                <div key={i} className="sebzes-stat-item">
-                  <span className={b.érték > 0 ? 'sebzes-stat-pos' : 'sebzes-stat-neg'}>{előjeles(b.érték)}</span>
-                  <span className="sebzes-stat-source">{b.forrás}</span>
-                </div>
-              ))}
-            </div>
+            <BonuszLista cím="Automatikus bónuszok" bónuszok={spBónuszok} />
             <div className="sebzes-stat-manual">
               <div className="skala-sav-cim">
                 <span className="sebzes-stat-manual-label">Kézi bónusz:</span>

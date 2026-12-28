@@ -79,7 +79,7 @@ export function KeDobasPopup({ data, karakter, session, setSession, pushUndo, on
     return (
       <>
         <MegjegyzesLista lista={megjegyzések} />
-        <DobasKeplet alap={alap} kézi={kéziBónusz} />
+        <DobasKeplet alap={alap} bónusz={kéziBónusz} />
         <div className="dobas-oszlop">
           <div className="dobas-kapszulak">
             <button type="button" className="dobas-kapszula" onClick={() => setAlPopup('helyzet')}>

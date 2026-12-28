@@ -11,8 +11,9 @@
  */
 
 import type { ExtraFeltétel, ExtraHatás, FegyverExtraDef } from './data-types';
-import type { ExtraKontextus } from './extrak-info-calc';
-import { extraFeltételTeljesül, állapotIllik } from './extrak-info-calc';
+import type { DobásCél, ExtraKontextus } from './extrak-info-calc';
+import type { StatikusBónusz } from './harc/combat-roll-info';
+import { extraFeltételTeljesül, hatásAlFeltételIllik, állapotIllik } from './extrak-info-calc';
 
 /** Egy célra ható effektek a §42.3 precedencia szerint alkalmazva a bázisértékre. */
 export function alkalmazEffektek(bázis: number, hatások: ExtraHatás[]): number {
@@ -70,15 +71,29 @@ export function aktívHatásokCélra(
     // Oldaliság: ha a Manőver ablak módja NEM egyezik az extra állapotával → nem rá/általa hat, kihagyjuk.
     if (állapotIllik(def, ctx) === false) continue;
     // A top-level feltételeknek maradéktalanul teljesülniük kell (KM/inaktív → nem alkalmazzuk).
-    if (!feltételekBiztosanTeljesülnek(def.feltétel, ctx)) continue;
+    // Kézi kapcsolás (dobás-ablak) erősebb a feltételnél.
+    if (!(ctx.kapcsoltExtrák?.[id] ?? feltételekBiztosanTeljesülnek(def.feltétel, ctx))) continue;
     for (const h of def.hatás) {
       if (!célIllik(h, cél, alcél)) continue;
       // Hatás-al-feltétel: az aktív manőverre ("manőver:<id>") vagy a cél pajzsára ("cél_pajzs:<méret>") illik-e.
-      if (h.feltétel && h.feltétel !== `manőver:${ctx.aktívManőver ?? ''}` && h.feltétel !== `cél_pajzs:${ctx.célPajzs ?? ''}`) continue;
+      if (!hatásAlFeltételIllik(h, ctx)) continue;
       ki.push(h);
     }
   }
   return ki;
+}
+
+/**
+ * A `cél`-ra most számító extrák egyenként, névvel és értékkel (a dobás-ablakok Bónusz listája; az összegük a teljes bónusz).
+ * shortcut: extránként számol, ezért csak additív (flat) hatásra igaz; a dobásba számító TÉ / SP / CÉ extra ma mind ilyen (teszt őrzi).
+ */
+export function extraBónuszok(
+  fegyverExtrák: { id: string }[] | undefined, extraDefs: Record<string, FegyverExtraDef> | undefined, ctx: ExtraKontextus, cél: DobásCél,
+): StatikusBónusz[] {
+  return (fegyverExtrák ?? []).flatMap(extra => {
+    const érték = alkalmazEffektek(0, aktívHatásokCélra([extra], extraDefs, ctx, cél));
+    return érték === 0 ? [] : [{ forrás: extraDefs![extra.id].név, érték }];
+  });
 }
 
 /** Hatás cél + alcél pontos egyezése (alcél nélküli lekérés csak alcél nélküli hatást kap). */

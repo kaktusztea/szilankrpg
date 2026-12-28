@@ -165,7 +165,12 @@
   background: var(--input-bg);
   min-width: 0;           /* engedi a flex-gyerekek zsugorodását, hogy a szöveg tördelhessen */
 }
-.extrak-tetel.extrak-inaktív { opacity: 0.55; }
+/* Background by `előjel`: faded green / grey / faded red. Opaque: a transparent tint turns blue on the popup surface. */
+.extrak-pozitív { background: #234a33; }
+.extrak-semleges { background: #3b3d47; }
+.extrak-negatív { background: #52292f; }
+/* Not on the whole box: the switch of an inactive extra must look usable. */
+.extrak-inaktív > :not(.extrak-tetel-fej), .extrak-inaktív .extrak-tetel-nev { opacity: 0.55; }
 .extrak-tetel-fej {
   display: flex;
   justify-content: space-between;
@@ -186,16 +191,26 @@
 .extrak-tetel-leiras {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--text-dim);
+  color: var(--text-soft);
   white-space: pre-wrap;
   overflow-wrap: anywhere;   /* hosszú szó/összefüggő szöveg is tördelődik */
 }
 .extrak-badge {
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 7px;
+  font-family: inherit;
+  line-height: 1.4;
+  padding: 1px 7px;
+  border: 1px solid transparent;
   border-radius: 10px;
   white-space: nowrap;
+}
+/* The switch looks like the plain badge, only its outline shows; the tap area is bigger than the pill. */
+.extrak-kapcsolo { position: relative; border-color: currentColor; cursor: pointer; }
+.extrak-kapcsolo::after { content: ''; position: absolute; inset: -10px -6px; }
+.extrak-lenyito {
+  display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; padding: 0; border: none; background: none;
+  color: inherit; font-family: inherit; font-size: inherit; text-align: left; cursor: pointer;
 }
 
 .sebzes-atutes-result {
@@ -268,12 +283,12 @@
 .extrak-ikon-btn {
   position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
   display: inline-flex; padding: 6px; background: none; border: none; cursor: pointer;
-  color: var(--text-soft); font-size: 20px; line-height: 1;
+  color: var(--text-soft); font-size: 26px; line-height: 1;
   animation: fv-info-glow 2.4s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) { .extrak-ikon-btn { animation: none; } }
 .extrak-ikon-pont {
-  position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px; border-radius: 50%;
+  position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; border-radius: 50%;
   background: var(--success); border: 1px solid var(--surface);
 }
 /* Formula: "25 + k20" (Célzó: "18 + k20 vs 25") */
@@ -321,7 +336,7 @@
 /* Modifier pills: Taktika / Harci helyzet / Bónusz */
 .dobas-kapszulak { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
 .dobas-kapszula {
-  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px;
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px;  /* 8px: Taktika + Harci helyzet + "Bónusz +16" fit in one row on a phone */
   border: 1px solid var(--border-input); border-radius: 14px; background: var(--input-bg);
   color: var(--text); font-size: 13px; font-weight: bold; cursor: pointer;
 }
@@ -616,9 +631,9 @@ span.kep-proba-szit-neg { color: var(--danger); font-weight: 700; }
   0%, 100% { border-color: var(--border-input); box-shadow: none; }
   50% { border-color: var(--warning); box-shadow: 0 0 6px 1px rgba(255, 179, 0, 0.45); }
 }
-.extrak-badge-aktív { background: var(--bg-siker-eros); color: var(--success); }
-.extrak-badge-inaktív { background: rgba(120, 120, 120, 0.2); color: var(--text-dim); }
-.extrak-badge-km { background: rgba(255, 179, 0, 0.18); color: var(--warning); }
+.extrak-badge { background: rgba(0, 0, 0, 0.4); color: var(--warning); }  /* dark: readable on all three box colours */
+.extrak-badge-aktív { color: var(--success); }
+.extrak-badge-inaktív { color: var(--text-dim); }
 
 /* A Támadó dobás popup wrapper (kep-prompt) max-szélessége: a hosszú megjegyzés-szöveg ne
    feszítse a wrappert korlátlanul (a .kep-prompt alap nem ad max-width-et). */
