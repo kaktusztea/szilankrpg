@@ -5,13 +5,13 @@ Kapcsolódik: [Lovas Harc](../067_01_lovas_harc_szabalyai.md) fejezet
 ## `1.` Sebesülés fennmaradni → Képzettségpróba: Lovaglás + Önuralom
 
 ```
-Seb       Nehézség
-ÉP: 6-10      9
-ÉP: 11-15    12
-ÉP: 15+      15
+Nehézség = seb nagysága (ÉP)
+
+→ Legalább:   10 ÉP seb
+→ Legfeljebb: 18 Nehézség
 ```
 
-Ha sebet kap a lovas, akkor **Lovaglás** képzettségpróbát kell dobnia, hogy lássuk, leesik-e.\
+Ha a lovas egyszerre legalább `10 ÉP` sebet kap, akkor **Lovaglás** képzettségpróbát kell dobnia, hogy lássuk, leesik-e.\
 Ha sikertelen, leesik. Ekkor jön a lenti esés (Akrobatika) próba.
 
 <br />

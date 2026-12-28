@@ -3458,9 +3458,7 @@ A webapp nem kalkulálja automatikusan - informatív szövegként a "Lovas harc"
 
 ```
 Sebesüléskor leesés veszélye:
-  6-10 ÉP seb → Lovaglás próba: 9
-  11-15 ÉP seb → Lovaglás próba: 12
-  15+ ÉP seb → Lovaglás próba: 15
+  seb >= 10 ÉP → Lovaglás próba: Nehézség = MIN(seb ÉP, 18)
 
 Leesés → Akrobatika próba:
   Áll/Lassú: Nehézség 9, SP: k20+4

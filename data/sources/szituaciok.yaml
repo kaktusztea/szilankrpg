@@ -61,11 +61,7 @@ szituációk:
         név: "Sebesülés után fennmaradni"
         képzettség: "lovaglás"
         tulajdonság: ["önuralom"]
-        nehézség:   # a kapott seb (ÉP)
-          - { érték: 9, feltétel: "6-10 ÉP" }
-          - { érték: 12, feltétel: "11-15 ÉP" }
-          - { érték: 15, feltétel: "15+ ÉP" }
-        megjegyzés: "Sikertelen: leesik, jön a leesés ág."
+        megjegyzés: "Csak legalább 10 ÉP sebnél. Nehézség: a seb nagysága (ÉP), legfeljebb 18. Sikertelen: leesik, jön a leesés ág."
       - id: "leesés"
         név: "Leestél hátasról"
         képzettség: "akrobatika"
