@@ -662,51 +662,30 @@ manőverek:
       mód: "single"
       sorok:
         - { extra_ref: "manover_tereles_alkalmas" }
-- név: "Véreztetés (1)"
+- név: "Véreztetés"
   típus: "általános"
   nehézség: 10
   fázisok: "V,E"
   hatás:
     aktív:
-      - "Ha sebzésed átment az esetleges páncélon: ellenfeled Vérző (1) közepesen státuszba kerül."
-      - "Nincs fegyver sebzés: a Vérző (1) Hatása minden körben érvényesül (már ebben is), amíg el nem állítják a vérzést."
-      - "Ha Vérző (1) ellenfélre (akár újra) alkalmazod: Vérző (2) erősen státuszba kerül (Újrapróbálkozás: Célszám +2)."
+      - "Ha sebzésed átment az esetleges páncélon: ellenfeled a bejelentett mérték szerint Vérző (1) közepesen vagy Vérző (2) erősen státuszba kerül."
+      - "Nincs fegyver sebzés: a Vérző Hatása minden körben érvényesül (már ebben is), amíg el nem állítják a vérzést."
+      - "Ha Vérző (1) ellenfélre (akár újra) alkalmazod: mindkét mértéknél Vérző (2) erősen státuszba kerül (Újrapróbálkozás: -2 az Ellenpróba dobásra)."
       - "Ha Vérző (2) ellenfélre alkalmazod: csak sima Sebzés dobás, más hatás nincs (Vérzést okozó csapdánál is: sima k20 Sebzés)."
     passzív:
-      - "Ha ellenfeled sebzése átment az esetleges páncélodon: Vérző (1) közepesen státuszba kerülsz."
-      - "Nincs fegyver sebzés: a Vérző (1) Hatása minden körben érvényesül (már ebben is), amíg el nem állítják a vérzést."
-      - "Ha már Vérző (1) státuszban vagy (akár újra): Vérző (2) erősen státuszba kerülsz."
+      - "Ha ellenfeled sebzése átment az esetleges páncélodon: a bejelentett mérték szerint Vérző (1) közepesen vagy Vérző (2) erősen státuszba kerülsz."
+      - "Nincs fegyver sebzés: a Vérző Hatása minden körben érvényesül (már ebben is), amíg el nem állítják a vérzést."
+      - "Ha már Vérző (1) státuszban vagy (akár újra): mindkét mértéknél Vérző (2) erősen státuszba kerülsz."
       - "Ha már Vérző (2) státuszban vagy: csak sima Sebzés dobás ér, más hatás nincs (Vérzést okozó csapdánál is: sima k20 Sebzés)."
-  id: "véreztetés_1"
+  id: "véreztetés"
   követelmények:
     - { erősség: "erős", típus: "fortély", név: "élettan", érték: 1 }
   helyzetfüggő_módosítók:
-    - kategória: "Fegyver sebzés típus"
+    - kategória: "Vérzés mértéke"
       mód: "single"
       sorok:
-        - { érték: -2, leírás: "Szúró", feltétel: "fegyver_sebzésjelleg:szúró" }
-        - { érték: 0, leírás: "Vágás egyenes penge", feltétel: "fegyver_sebzésjelleg:vágó-egyenes" }
-        - { érték: 2, leírás: "Vágás íves penge", feltétel: "fegyver_sebzésjelleg:vágó-íves" }
-        - { érték: 99, leírás: "Zúzó fegyver: nem alkalmas véreztetésre", feltétel: "fegyver_sebzésjelleg:zúzó" }
-- név: "Véreztetés (2)"
-  típus: "általános"
-  nehézség: 12
-  fázisok: "V,E"
-  hatás:
-    aktív:
-      - "Ha sebzésed átment az esetleges páncélon: ellenfeled Vérző (2) erősen státuszba kerül."
-      - "Nincs fegyver sebzés: a Vérző (2) Hatása minden körben érvényesül (már ebben is), amíg el nem állítják a vérzést."
-      - "Ha Vérző (1) ellenfélre alkalmazod: Vérző (2) erősen státuszba kerül, nincs más extra (Újrapróbálkozás: Célszám +2)."
-      - "Ha Vérző (2) ellenfélre alkalmazod: csak sima Sebzés dobás, más hatás nincs (Vérzést okozó csapdánál is: sima k20 Sebzés)."
-    passzív:
-      - "Ha ellenfeled sebzése átment az esetleges páncélodon: Vérző (2) erősen státuszba kerülsz."
-      - "Nincs fegyver sebzés: a Vérző (2) Hatása minden körben érvényesül (már ebben is), amíg el nem állítják a vérzést."
-      - "Ha már Vérző (1) státuszban vagy: Vérző (2) erősen státuszba kerülsz, nincs más extra."
-      - "Ha már Vérző (2) státuszban vagy: csak sima Sebzés dobás ér, más hatás nincs (Vérzést okozó csapdánál is: sima k20 Sebzés)."
-  id: "véreztetés_2"
-  követelmények:
-    - { erősség: "erős", típus: "fortély", név: "élettan", érték: 1 }
-  helyzetfüggő_módosítók:
+        - { érték: 0, leírás: "Közepes: Vérző (1)" }
+        - { érték: -2, leírás: "Erős: Vérző (2)" }
     - kategória: "Fegyver sebzés típus"
       mód: "single"
       sorok:

@@ -26,8 +26,7 @@
   - [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
   - [Távoltartás](#távoltartás)
   - [Terelés](#terelés)
-  - [Véreztetés (1)](#véreztetés-1)
-  - [Véreztetés (2)](#véreztetés-2)
+  - [Véreztetés](#véreztetés)
 
 ---
 
@@ -610,12 +609,15 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 ---
 
-### Véreztetés (1)
+### Véreztetés
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟥 Erős követelmény: [Élettan](fortelyok.altalanos/elettan.md) fortély
 - Helyzetfüggő módosítók:
+  - Vérzés mértéke (dobás előtt kell bejelenteni):
+    - `0`: Közepes → [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
+    - `-2`: Erős → [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
   - Fegyver sebzés típus:
     - `-2`: Szúró
     - `+0`: Vágás egyenes penge
@@ -623,29 +625,10 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
     - `99`: Zúzó fegyver → a Manőver nem kísérelhető meg
 - **Hatás**:
   - HA Sebzésed átment az esetleges páncélon
-    - Státusz: [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
+    - Státusz: a bejelentett mérték szerint Vérző (1) vagy Vérző (2)
     - Nincs fegyver sebzés
-    - Vérző(1) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
-- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
-- Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
-
-### Véreztetés (2)
-
-- Nehézség: `12`
-- Fázisok: `Végrehajtás, Ellenpróba`
-- 🟥 Erős követelmény: [Élettan](fortelyok.altalanos/elettan.md) fortély
-- Helyzetfüggő módosítók:
-  - Fegyver sebzés típus:
-    - `-2`: Szúró
-    - `+0`: Vágás egyenes penge
-    - `+2`: Vágás íves penge
-    - `99`: Zúzó fegyver → a Manőver nem kísérelhető meg
-- **Hatás**:
-  - HA Sebzésed átment az esetleges páncélon
-    - Státusz: [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
-    - Nincs fegyver sebzés
-    - Vérző(2) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
-- Speciális: Ha egy Vérző (1) Státuszú ellenfélre alkalmazod, simán átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba, nincs más extra. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
+    - A Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
+- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, mindkét mértéknél átkerül Vérző (2) Státuszba. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
 - Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
 
 ---
