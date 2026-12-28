@@ -100,7 +100,7 @@ export function CélzóDobasPopup({ cé, céBónuszok, vé, sp, spBónuszok, át
       <div className="tamado-dobas-popup">
         <DobasFejlec cím="Célzó dobás" onReset={result ? () => setResult(null) : undefined}>
           {!result && extraKontextus && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={extraKontextus} onKapcsol={onExtraKapcsol} cél="CÉ" ikon />
+            <ExtrakInfo fegyverExtrák={fegyverExtrák} data={data} kontextus={extraKontextus} onKapcsol={onExtraKapcsol} cél="CÉ" ikon />
           )}
         </DobasFejlec>
 

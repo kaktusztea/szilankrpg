@@ -79,7 +79,7 @@ describe('kézzel kapcsolt extrák', () => {
     const mind = extrakInfoTételek(Object.keys(data.fegyverExtrák).map(id => ({ id })), data.fegyverExtrák, alap);
     const csoportok = mind.map(t => `${t.összecsukott ? 'alul' : 'felül'}:${t.előjel}`).filter((c, i, l) => c !== l[i - 1]);
     expect(csoportok).toEqual(['felül:pozitív', 'felül:semleges', 'felül:negatív', 'alul:pozitív', 'alul:semleges', 'alul:negatív']);
-    expect(mind.every(t => t.összecsukott === (t.státusz === 'inaktív'))).toBe(true);
+    expect(mind.every(t => t.összecsukott === ['inaktív', 'fortély_kell'].includes(t.státusz))).toBe(true);
     expect(mind.filter(t => data.fegyverExtrák[t.id].hatás?.every(h => h.feltétel?.startsWith('manőver:')))).toEqual([]);
   });
 });

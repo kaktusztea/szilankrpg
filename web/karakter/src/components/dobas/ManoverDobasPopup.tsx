@@ -127,7 +127,7 @@ export function ManoverDobasPopup({
 
           {/* A mód és a manőver a kontextusban: a manőver_állapot-feltételes extrák így helyes státuszt kapnak. */}
           {extraKontextus && (
-            <ExtrakInfo fegyverExtrák={listaExtrák} extraDefs={data.fegyverExtrák}
+            <ExtrakInfo fegyverExtrák={listaExtrák} data={data}
               kontextus={{ ...(pajzsKontextus ?? extraKontextus), manőverÁllapot: mód, aktívManőver: manőver.id }} csakManőver />
           )}
 

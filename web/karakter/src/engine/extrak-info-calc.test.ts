@@ -85,6 +85,16 @@ describe('extrakInfoTételek - fegyver-extrák állapota', () => {
       expect(manőverben({ manőverÁllapot: 'passzív' })).toBe('inaktív'); // állapota 'aktív': ellenem nem számít
       expect(manőverben({ manőverÁllapot: 'aktív', aktorNév: 'vágóél-íves-rövid' })).toBe('inaktív');
     });
+
+    it('csak a fortély hiányzik: fortély_kell; ha más feltétel sem teljesül: inaktív', () => {
+      const fortélyos = { pontos: { ...defs.pontos, feltétel: [{ típus: 'forgatás', érték: 'egykezes' }, { típus: 'fortély', név: 'szike' }] } };
+      const st = (forgatás: string, fok: number) => {
+        const t = extrakInfoTételek([{ id: 'pontos' }], fortélyos,
+          ctx({ forgatás, fortélyFokok: new Map([['szike', fok]]), manőverÁllapot: 'aktív', aktívManőver: 'precíz_támadás' }), true)[0];
+        return [t.státusz, t.összecsukott, t.hiányzóFortélyok];
+      };
+      expect([st('egykezes', 1), st('egykezes', 0), st('kétkezes', 0)]).toEqual([['aktív', false, []], ['fortély_kell', true, ['szike']], ['inaktív', true, []]]);
+    });
   });
 
   it('aktív harci taktika → a taktika-feltételes extra aktív', () => {

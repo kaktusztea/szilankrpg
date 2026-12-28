@@ -170,7 +170,7 @@
 .extrak-semleges { background: #3b3d47; }
 .extrak-negatív { background: #52292f; }
 /* Not on the whole box: the switch of an inactive extra must look usable. */
-.extrak-inaktív > :not(.extrak-tetel-fej), .extrak-inaktív .extrak-tetel-nev { opacity: 0.55; }
+:is(.extrak-inaktív, .extrak-fortély_kell) > :not(.extrak-tetel-fej), :is(.extrak-inaktív, .extrak-fortély_kell) .extrak-tetel-nev { opacity: 0.55; }
 .extrak-tetel-fej {
   display: flex;
   justify-content: space-between;
@@ -205,9 +205,10 @@
   border-radius: 10px;
   white-space: nowrap;
 }
-/* The switch looks like the plain badge, only its outline shows; the tap area is bigger than the pill. */
+/* A badge that can be tapped (switch, `fortély kell`) looks like the plain one, only its outline shows; the tap area is bigger than the pill. */
 .extrak-kapcsolo { position: relative; border-color: currentColor; cursor: pointer; }
 .extrak-kapcsolo::after { content: ''; position: absolute; inset: -10px -6px; }
+.kep-prompt.extrak-fortely-popup { min-width: 0; max-width: 80vw; padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--color-fortely); }
 .extrak-lenyito {
   display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; padding: 0; border: none; background: none;
   color: inherit; font-family: inherit; font-size: inherit; text-align: left; cursor: pointer;

@@ -131,7 +131,7 @@ function SebzesDobas(props: Props) {
       <div className="tamado-dobas-popup sebzes-popup-fix">
         <DobasFejlec cím="Sebzés" onReset={eredmény ? () => setEredmény(null) : undefined}>
           {!eredmény && kontextus && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={kontextus} onKapcsol={onExtraKapcsol} cél="SP" ikon />
+            <ExtrakInfo fegyverExtrák={fegyverExtrák} data={data} kontextus={kontextus} onKapcsol={onExtraKapcsol} cél="SP" ikon />
           )}
         </DobasFejlec>
 

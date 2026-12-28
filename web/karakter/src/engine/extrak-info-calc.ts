@@ -17,9 +17,9 @@ import type { ExtraFeltétel, ExtraHatás, FegyverExtraDef } from './data-types'
 
 /**
  * `páncéltól_függ`: decided once the target's armour is chosen (Sebzés popup); `feltételes`: depends on something the webapp
- * does not know; `emlékeztető`: a text rule the webapp does not calculate.
+ * does not know; `emlékeztető`: a text rule the webapp does not calculate; `fortély_kell`: only a missing fortély keeps it off.
  */
-export type ExtraStátusz = 'aktív' | 'inaktív' | 'páncéltól_függ' | 'feltételes' | 'emlékeztető';
+export type ExtraStátusz = 'aktív' | 'inaktív' | 'fortély_kell' | 'páncéltól_függ' | 'feltételes' | 'emlékeztető';
 
 /** The rolls the dobás popups add the extrák to (célPajzsTé, calcExtraCÉ, páncélSpDelta). */
 export type DobásCél = 'TÉ' | 'CÉ' | 'SP';
@@ -38,6 +38,8 @@ export interface ExtraInfoTétel {
   kézi: boolean;
   /** Nem teljesül a feltétele: a lista alján, összecsukva áll (a kézzel kikapcsolt a helyén marad). */
   összecsukott: boolean;
+  /** `fortély_kell`: the ids of the missing fortélyok. */
+  hiányzóFortélyok: string[];
   /** A hordozó tárgy neve, ha több tárgy van kézben (pl. "Hárító: Alkarvédő"). */
   forrás?: string;
 }
@@ -129,7 +131,8 @@ export function állapotIllik(def: FegyverExtraDef, ctx: ExtraKontextus): boolea
 /** Több feltétel (ÉS-kapcsolat) aggregált státusza. */
 function feltételekStátusz(feltételek: ExtraFeltétel[] | undefined, ctx: ExtraKontextus): ExtraStátusz {
   if (!feltételek?.length) return 'aktív'; // feltétel nélküli extra = mindig érvényes
-  if (feltételek.some(f => extraFeltételTeljesül(f, ctx) === false)) return 'inaktív'; // egy hamis ÉS-tag → az egész inaktív
+  const hamis = feltételek.filter(f => extraFeltételTeljesül(f, ctx) === false); // egy hamis ÉS-tag → az egész nem él
+  if (hamis.length) return hamis.every(f => f.típus === 'fortély') ? 'fortély_kell' : 'inaktív';
   const eldöntetlen = feltételek.filter(f => extraFeltételTeljesül(f, ctx) === undefined);
   if (!eldöntetlen.length) return 'aktív';
   return eldöntetlen.every(f => f.típus === 'cél_páncél') ? 'páncéltól_függ' : 'feltételes';
@@ -266,7 +269,9 @@ export function extrakInfoTételek(
       előjel: def.előjel,
       kapcsolhatóCélok: célok,
       kézi: kézi !== undefined,
-      összecsukott: státusz === 'inaktív' && kézi === undefined,
+      összecsukott: (státusz === 'inaktív' || státusz === 'fortély_kell') && kézi === undefined,
+      hiányzóFortélyok: státusz !== 'fortély_kell' ? []
+        : def.feltétel!.filter(f => extraFeltételTeljesül(f, ctx) === false).map(f => String(f.név ?? f.id)),
       hatásSzöveg: hatásokSzöveg(def.hatás, ctx.sentinelNemKísérelhető),
       ...(forrás ? { forrás } : {}),
     });

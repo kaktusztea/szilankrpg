@@ -4446,7 +4446,7 @@ státusz(extra):
   HA manőver-extra ÉS manőver-kontextusban vagyunk ÉS extra.állapot meg van adva ÉS != a manőver módja → inaktív
   HA minden hatás `szöveges`                       → emlékeztető (a webapp nem számolja)
   HA nincs feltétel                                → aktív
-  ÉS-kapcsolat: van false → inaktív; nincs km → aktív; minden km-es feltétel `cél_páncél` → páncéltól_függ; különben feltételes
+  ÉS-kapcsolat: van false → inaktív (ha minden false-os feltétel `fortély` → fortély_kell); nincs km → aktív; minden km-es feltétel `cél_páncél` → páncéltól_függ; különben feltételes
 manőver-extra = van hatása, és MINDEN hatásának al-feltétele `manőver:<id>` (sima támadásban nem számít; adat-mező nem kell hozzá)
 dobás-ablakokban (Támadó, Célzó, Sebzés): a manőver-extra nem látszik
 manőver-ablakban csak ezek látszanak:
@@ -4464,7 +4464,7 @@ Manőver ablak:         kézbenLévőExtrák(sebző) - a bal kéz és a pajzs ex
   tárgyak = [sebző] + (kézben lévő tárgyak \ sebző)      // `kézbenLévőTárgyak`, ugyanaz, amit az `extraHordozóNév` néz
   extránként egy tétel (id szerint egyedi); forrás = az összes hordozó tárgy neve
   forrás csak akkor jelenik meg, ha legalább két tárgy ad extrát
-sorrend: a nem teljesülők (inaktív, nem kézzel kikapcsolva) alul, összecsukva; azon belül előjel szerint (pozitív, semleges, negatív)
+sorrend: a nem teljesülők (inaktív / fortély_kell, nem kézzel kikapcsolva) alul, összecsukva; azon belül előjel szerint (pozitív, semleges, negatív)
 ```
 
 **Kézi kapcsolás** (`kapcsoltExtrák`: extra-id → be / ki; csak a webapp dobás-ablakaiban, a sim nem használja):

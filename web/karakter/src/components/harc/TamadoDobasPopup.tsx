@@ -236,7 +236,7 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
       <div className="tamado-dobas-popup">
         <DobasFejlec cím="Támadó dobás" onReset={téResult ? () => setTéResult(null) : undefined}>
           {!téResult && aktívExtraKontextus && (
-            <ExtrakInfo fegyverExtrák={fegyverExtrák} extraDefs={data.fegyverExtrák} kontextus={aktívExtraKontextus} onKapcsol={setKapcsoltExtrák} cél="TÉ" ikon />
+            <ExtrakInfo fegyverExtrák={fegyverExtrák} data={data} kontextus={aktívExtraKontextus} onKapcsol={setKapcsoltExtrák} cél="TÉ" ikon />
           )}
         </DobasFejlec>
 
