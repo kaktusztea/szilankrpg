@@ -189,7 +189,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - csak azokra támadhatsz így, akik mind közvetlenül ellened harcolnak
 - egyik ellenfeled sem lehet [Fegyverelőnyben](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) veled szemben
 
-❌ VÉ csökkentést az így végrehajtott támadás **NEM** okoz.
+🔆 VÉ csökkentés rontás esetén: az általad kiválasztott fél kapja
 
 🔆 Körönként maximum `1x` alkalmazható
 

@@ -181,24 +181,23 @@ manőverek:
   típus: "általános"
   nehézség: 9
   fázisok: "V,E"
-  nincs_vé_csökkentés: true
   hatás:
     aktív:
       - "Köríves támadás több ellenfélre egyszerre."
       - "Külön sebzés mindegyikre."
-      - "Nem okoz VÉ csökkentést."
+      - "Sikertelen: a VÉ csökkentést az általad kiválasztott fél kapja."
     passzív:
       - "Ellenfeled köríves támadást mér több célpontra, rád is."
       - "Külön sebzés mindegyikre."
-      - "Nem okoz VÉ csökkentést."
+      - "Sikertelen: a VÉ csökkentést az ellenfeled által kiválasztott fél kapja."
   id: "forgószél"
   fázis_info:
     aktív:
       V: "Egy köríves támadás egyszerre több ellenfélre; ha talált, dobj sebzést mindegyikre külön."
-      E: "Ez a támadás NEM okoz VÉ csökkentést. Körönként max 1x."
+      E: "Sikertelen: a VÉ csökkentést az általad kiválasztott fél kapja. Körönként max 1x."
     passzív:
       V: "Ellenfeled egy köríves támadása egyszerre több célpontra, rád is; találat esetén külön sebzés jár."
-      E: "Ez a támadás NEM okoz VÉ csökkentést. Körönként max 1x."
+      E: "Sikertelen: a VÉ csökkentést az ellenfeled által kiválasztott fél kapja. Körönként max 1x."
   követelmények:
     - { erősség: "erős", típus: "egyéb", leírás: "Csak közvetlenül ellened harcolók ellen" }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyverhátrány"], nincs: true, leírás: "Egyik ellenfél sincs Fegyverelőnyben" }

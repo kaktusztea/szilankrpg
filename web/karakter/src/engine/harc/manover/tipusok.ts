@@ -12,7 +12,6 @@ export interface ManőverDef {
   fázis_info: { aktív: Record<string, string>; passzív: Record<string, string> };
   fázis_cselekvő: Record<string, 'én' | 'ellenfél'>;
   ellenpróba_bünteti: boolean;
-  nincs_vé_csökkentés?: boolean;
   /** Találó Megakasztás után az Ellenpróba ennyi túldobással még sikeres (md/066_06 Nagy siker). */
   megakasztás_túldobás?: number | null;
   típus: string;

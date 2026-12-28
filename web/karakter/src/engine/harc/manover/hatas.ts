@@ -20,10 +20,8 @@ export function eredményHatás(hatás: string[]): string[] {
 /**
  * A sikertelen manőver VÉ-csökkentése a célon (md/066_04): ha a manőver DEFINÍCIÓJÁBAN van Végrehajtás (V)
  * fázis, fix `sikertelen_manőver_vé_csökkentés` (1), egyébként 0. Nincs k20P, fegyverviszony, szorzó; bármelyik fázis buktatta.
- * Kivétel: `nincs_vé_csökkentés` (Forgószél) → 0.
  */
-export function sikertelenManőverVéCsökkentés(manőver: Pick<ManőverDef, 'fázisok' | 'nincs_vé_csökkentés'>, mk: Pick<GameData['konstansok']['manőver'], 'sikertelen_manőver_vé_csökkentés'>): number {
-  if (manőver.nincs_vé_csökkentés) return 0;
+export function sikertelenManőverVéCsökkentés(manőver: Pick<ManőverDef, 'fázisok'>, mk: Pick<GameData['konstansok']['manőver'], 'sikertelen_manőver_vé_csökkentés'>): number {
   return parseFázisok(manőver.fázisok).includes('V') ? mk.sikertelen_manőver_vé_csökkentés : 0;
 }
 
