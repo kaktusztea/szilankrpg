@@ -24,7 +24,7 @@ A fortély segítségével mikor sebet kapsz néhány `ÉP` "átalakul" `FP` pon
 
 🔆 Ne feledjük, a következő seb `ÉP` pontjai "felülírják" az `FP` pontokat! [Bővebben](../061_02_faradtsag_pont.md#valós-ép-seb-elszenvedése-fp-után).
 
-🔆 Ha a kidobott Sebesülés pont `1 ÉP` lenne, akkor az valós sebként bemegy, a fortély `3 ÉP`-től kezdve használható.
+🔆 `ÉP` sebet mindenképp bekapsz. A hatás csak `3 ÉP`-től kezdve használható.
 
 ---
 
