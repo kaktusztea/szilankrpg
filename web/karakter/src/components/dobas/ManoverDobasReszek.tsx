@@ -208,8 +208,7 @@ export function ManoverMpLepes({ mód, max, költött, kész, zárolt, onSelect,
       </div>
       <div className="kep-prompt-flex-fok">
         {tartomány(0, max).map(n => (
-          <button type="button" key={n} className={`fort-fok-btn szin-taktika${költött === n ? ' active' : ''}`} aria-pressed={költött === n}
-            onClick={() => onSelect(n)}>{n === 0 ? '0' : `+${n}`}</button>
+          <button type="button" key={n} className="fort-fok-btn" onClick={() => onSelect(n)}>{n === 0 ? '0' : `+${n}`}</button>
         ))}
       </div>
     </div>
