@@ -59,7 +59,7 @@ Nehézség: 4 (Átlagos)
 
 Ha a karakter `ÉP` értéke `0`-ra zuhan, akkor haldokolni kezd és a [Sérült - Haldoklás](082_statuszok.md#%EF%B8%8F-s%C3%A9r%C3%BClt-3-haldokl%C3%A1s) Státuszt kapja. Ha további `ÉP` sebet kap, meghal.
 
-Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
+Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal. Az első próbát nem rögtön, hanem `2` perc után kell először dobni.
 
 #### Haldokló stabilizálása
 

@@ -4568,11 +4568,9 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
    `karakterPáncélosztály`) + túldobás; `végső = MAX(0, SP - MAX(0, SFÉ - Átütés))`.
 5. A védőn: ÉP rubrikák (`applySeb`, jelleg → S/V/Z), `vé_csökkenés_találatnál` (3); haldokló (minden rubrika
    telve) vagy stabilizált karakter újabb sebtől meghal (md/061_03); automatikus Sérült státusz.
-6. S4-be lépés (és minden további seb S4-ben): `harc_feloldás.s4_próba` képzettségpróba a próba-feloldóval (§37); kudarc →
-   `kudarc_státusz` (Eszmélet (3) Ájulás).
-7. Harcképtelenné vált cél: fortély `bónusz_támadás` (Kaszabolás: max db / kör) soron kívüli támadás; több-támadás levonás
+6. Harcképtelenné vált cél: fortély `bónusz_támadás` (Kaszabolás: max db / kör) soron kívüli támadás; több-támadás levonás
    (`-3`) akkor is, ha a támadónak 1 támadása van.
-8. Sebző manőver (`gépi_hatás` `sebzés`, Precíz támadás) sikeres Ellenpróba után: ugyanez a találat-ág, Támadó dobás nélkül. A
+7. Sebző manőver (`gépi_hatás` `sebzés`, Precíz támadás) sikeres Ellenpróba után: ugyanez a találat-ág, Támadó dobás nélkül. A
    túldobás és a k20 Előny a Végrehajtás dobásából jön (a mód is a V-é); V nélkül (Orvtámadás: csak E) és harcképtelen célnál
    egyik sincs. `sfé: false` → `végső = MAX(0, SP) + érték`; `csupasz: true` → a páncél mátrix a `csupasz` oszlop (az `érték` ÉP bónusz az SFÉ után, eredmény: `épBónusz`). Sikertelen E: nincs sebzés.
 
@@ -4637,7 +4635,7 @@ regeneráció a fortéllyal; a zónák (szörny 4.) a KM-re (kézi `beállít` /
 Öngyilkos roham „1x / küzdelem” (`per_küzdelem` megkötés): a sim kezdeményezéskor számolja és érvényesíti (a webappban - nincs
 „küzdelem” fogalom - informatív marad). „Lövész nyúl a fegyveréért” (md/150): a sim `kezdeményezés` `fegyverért` mezője.
 
-Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP, 2. fokozattól nincs S4 próba), csatamágia (md/076), vérzés ütemezése
+Nem modellezett (KM / későbbi): Harci láz (fokozat-lépkedés, TÉ/SP, extra ÉP), csatamágia (md/076), vérzés ütemezése
 (KM; kézi `seb` lépéssel).
 
 ### 44.5 Fegyverviszony feloldása (pár-szinten)
@@ -4672,9 +4670,9 @@ párFegyverviszony / közrefogott`.
 
 ## §45 ÉP rubrika-könyvelés, haldoklás
 
-Forrás: md/061_03 (Sebesülés, Haldoklás), md/061_04 (S4 próba), md/fortelyok.harci/elpusztithatatlan.
+Forrás: md/061_03 (Sebesülés, Haldoklás), md/fortelyok.harci/elpusztithatatlan.
 Adat: `rules.json: ÉP`, `konstansok.yaml → sebesülés_kategóriák_száma`, `harc_feloldás.{elpusztíthatatlan_min_seb, bunyó,
-s4_próba, haldoklás_próba}`, fortély-cél `seb_fp_csere`.
+haldoklás_próba}`, fortély-cél `seb_fp_csere`.
 
 ### 45.1 Rubrika-modell
 
@@ -4738,10 +4736,6 @@ seb a célon (egy esemény), valós = a nem-FP rész (Elpusztíthatatlan csere �
   HA találatból jött: VÉ csökkenés vé_csökkenés_találatnál (§44.1)
   HA valós > 0 ÉS (voltHaldokló VAGY stabilizált) → halott
   Sérült státusz frissítése (calcSérültFok)
-  HA SP > 0 ÉS nem halott ÉS nem haldoklik ÉS seb > (kategóriák - 1) × oszlopMéret:   // S4-ben van
-    S4 próba = képzettségpróba (s4_próba: képzettség, tulajdonság, nehézség) a próba-feloldóval (§37)
-    kudarc → státusz s4_próba.kudarc_státusz (Eszmélet (3))
-    // S4-be lépéskor és minden további seb után S4-ben (md/061_04)
 
 Haldoklás-próba: Tulajdonságpróba (haldoklás_próba.tulajdonság vs .nehézség), E/H nélkül; kudarc → halott.
   A Haldoklás státusz próba-tiltása erre nem vonatkozik. Ütemezés: KM (sim: `haldoklásKör`).
@@ -4749,9 +4743,9 @@ Stabilizálás: haldokló → stabilizált (a gyógyító próbát a KM / teszte
   haldoklás-próba, de minden további valós seb megöli.
 ```
 
-Nem gépesített: Harci láz (2. fokozattól nincs S4 próba), vérzés ütemezése, a haldoklás-próba 2 percenkénti ütemezése,
+Nem gépesített: Harci láz, vérzés ütemezése, a haldoklás-próba 2 percenkénti ütemezése,
 stabilizálás (Kirurgia képzettségpróba, Nehézség 9, md/061_03).
-Implementáció: `engine/harc/ep-logic.ts`, `engine/harc/talalat.ts → sebTípus`; a sebesülés-esemény (halál, S4 próba):
+Implementáció: `engine/harc/ep-logic.ts`, `engine/harc/talalat.ts → sebTípus`; a sebesülés-esemény (halál):
 `sim/harc/seb.ts → sebAlkalmaz`, `haldoklásPróba`, `stabilizál`. Webapp: ÉP tábla (kézi seb / gyógyítás, Elpusztíthatatlan kapcsoló).
 
 ---
@@ -4921,7 +4915,7 @@ végeredmény:
   van még dobatlan fázis                            → folyamatban
   egyébként                                         → sikeres
 sikeres:
-  gépi_hatás: helyzet_be / helyzet_ki a `kire` (alkalmazó / cél) helyzetlistáján; `közelharcból_ki` (Kibontakozás): újra lehet nekifutása (Roham); `sebzés`: a §44.2 8. pont szerint
+  gépi_hatás: helyzet_be / helyzet_ki a `kire` (alkalmazó / cél) helyzetlistáján; `közelharcból_ki` (Kibontakozás): újra lehet nekifutása (Roham); `sebzés`: a §44.2 7. pont szerint
   a `hatás` többi része szöveg (KM)
 lezárás után (bármely kimenetel): MP elköltése (47.3), a `lekerül: manőver` helyzetek lekerülnek (pl. Orvtámadás)
 ```

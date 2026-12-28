@@ -188,7 +188,7 @@ function lövésTalálat(v: Világ, { l, data, k, ts, def, fegyverAlap, extraKon
   const átütés = def.Átütés ?? 0;
   const sfé = találatSFÉ(harcFejlécÉrtékek(data, c).hc.sfé_fizikai, átütés, extrák, data.fegyverExtrák, extraKontextus);
   const végsőSP = Math.max(0, sp - sfé);
-  const seb = sebAlkalmaz(v, l.cél, végsőSP, sebTípus(jelleg), data, kocka, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó: false });
+  const seb = sebAlkalmaz(v, l.cél, végsőSP, sebTípus(jelleg), data, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó: false });
   return {
     világ: seb.világ,
     eredmény: {
@@ -287,7 +287,7 @@ function területTalálat(v: Világ, id: string, íj: TavfegyverAlap, sp: number
   const dobás = sebzésDobás(0, kocka).eredmény;
   const sfé = aktuálisSFÉ(sfé_fizikai, íj.Átütés ?? 0);
   const végsőSP = Math.max(0, dobás + sp + páncélDelta - sfé);
-  const seb = sebAlkalmaz(v, id, végsőSP, sebTípus(jelleg), data, kocka, { véTalálat: true, elpusztíthatatlan, bunyó: false });
+  const seb = sebAlkalmaz(v, id, végsőSP, sebTípus(jelleg), data, { véTalálat: true, elpusztíthatatlan, bunyó: false });
   return { világ: seb.világ, eredmény: { sebzésDobás: dobás, páncélDelta, sfé, végsőSP, ...seb.eredmény, események: seb.események } };
 }
 

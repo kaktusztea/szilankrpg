@@ -73,7 +73,6 @@
       "átütés": 0,
       "végsőSP": 8,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "események": []
     },
@@ -465,7 +464,6 @@
       "átütés": 0,
       "végsőSP": 14,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "események": []
     },
@@ -763,7 +761,6 @@
               "sfé": 3,
               "végsőSP": 7,
               "véCsökkenés": 3,
-              "s4Próba": null,
               "elpusztíthatatlanFP": 1,
               "események": []
             },
@@ -773,7 +770,6 @@
               "sfé": 3,
               "végsőSP": 17,
               "véCsökkenés": 3,
-              "s4Próba": null,
               "elpusztíthatatlanFP": 1,
               "események": [
                 "b harcképtelen"

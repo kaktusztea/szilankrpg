@@ -1,6 +1,6 @@
 /**
  * Közelharci kör a sim-ben (md/063_01, md/064_02_*): kör eleje (VÉ regeneráció), kezdeményezés + támadási sor,
- * támadás (találat / VÉ csökkentés / sebzés / SFÉ / ÉP / S4 próba / Kaszabolás), haldoklás, Győzelmi szabály.
+ * támadás (találat / VÉ csökkentés / sebzés / SFÉ / ÉP / Kaszabolás), haldoklás, Győzelmi szabály.
  * Az egy-karakteres számítás mind az engine-ből (ugyanaz, amit a Harc fül mutat); itt a két fél csatolása.
  */
 export { HARC_KULCSOK } from './lepesek';

@@ -40,23 +40,6 @@ TÉ levonás enyhítése
 
 ---
 
-### `S4` kategóriás fájdalomtűrés
-
-```
-Fájdalomtűrés (K) + Edzettség (T)
-          vs
-          12
-```
-
-Ha a karakter az `S4` (halálosan sérült) kategóriába ér, egyszeri **([Fájdalomtűrés](kepzettsegek.primer/altalanos/fajdalomtures.md) + Edzettség)** képzettségpróbát kell dobnia **Nehéz** (`12`) célszám ellen.
-
-Sikertelen próba esetén a karakter elájul.\
-Siker esetén ezt a próbát a következő sebesüléskor kell csak újradobnia.
-
-🔆 A [Harci láz](kepzettsegek.primer/harci/harci_laz.md) képzettség bizonyos fokozatai felett szükségtelenné válik a fenti próba.
-
----
-
 ### ⚡ Példa Fájdalomtűrés `TÉ` módosítóira
 
 Tetves, a tolvaj Fájdalomtűrése `6.szintű`, ez `2` pontot enyhít.\

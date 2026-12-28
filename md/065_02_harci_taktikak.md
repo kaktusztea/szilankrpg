@@ -290,7 +290,7 @@ A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. 
 
 🔆 A [lények méretkülönbségéből](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) adódó `VÉ` módosító továbbra is hozzáadódik/levonódik a fenti  `1 + k20P` dobáshoz/dobásból.
 
-🔆  Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a KM csökkentheti a fenti `VÉ` bónuszt, akár `VÉ:+3`-ig is (ennyit a [Védő taktika](#védő-taktika) `3`-as fokozata ad).
+🔆 Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a Teljes Védekezés helyett a [Védő taktika](#védő-taktika) `MAX` fokozatát kell használnod.
 
 ---
 

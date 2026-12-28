@@ -1044,7 +1044,6 @@
       "átütés": 0,
       "végsőSP": 8,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "bunyó": {
         "fp": 7,
         "ép": 1
@@ -2543,18 +2542,6 @@
       {
         "kocka": 20,
         "érték": 18
-      },
-      {
-        "kocka": 10,
-        "érték": 5
-      },
-      {
-        "kocka": 10,
-        "érték": 6
-      },
-      {
-        "kocka": 10,
-        "érték": 4
       }
     ],
     "eredmény": {
@@ -2623,24 +2610,6 @@
         "épBónusz": 5,
         "végsőSP": 32,
         "véCsökkenés": 3,
-        "s4Próba": {
-          "képzettség": "fájdalomtűrés",
-          "tulajdonság": "edzettség",
-          "bázis": 10,
-          "célszám": 12,
-          "ehSzint": -2,
-          "kimenet": "dobás",
-          "dobás": {
-            "rolls": [
-              5,
-              6,
-              4
-            ],
-            "eredmény": 4
-          },
-          "összeg": 14,
-          "siker": true
-        },
         "elpusztíthatatlanFP": 1,
         "bónuszTámadás": false,
         "események": []
@@ -3773,7 +3742,6 @@
       "átütés": 0,
       "végsőSP": 22,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
       "események": []
@@ -4419,7 +4387,6 @@
       "átütés": 0,
       "végsőSP": 11,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "események": []
     },
@@ -4857,7 +4824,6 @@
       "átütés": 0,
       "végsőSP": 11,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "események": []
     },
@@ -6068,7 +6034,6 @@
       "átütés": 0,
       "végsőSP": 1,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "események": []
     },
     "változás": [
@@ -6989,7 +6954,6 @@
       "átütés": 0,
       "végsőSP": 0,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "események": []
     },
     "változás": [

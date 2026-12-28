@@ -871,17 +871,6 @@
       "átütés": 0,
       "végsőSP": 23,
       "véCsökkenés": 3,
-      "s4Próba": {
-        "képzettség": "fájdalomtűrés",
-        "tulajdonság": "edzettség",
-        "bázis": 12,
-        "célszám": 12,
-        "ehSzint": -2,
-        "kimenet": "biztos_siker",
-        "dobás": null,
-        "összeg": null,
-        "siker": true
-      },
       "elpusztíthatatlanFP": 2,
       "bónuszTámadás": false,
       "események": []
@@ -1474,7 +1463,6 @@
       "átütés": 0,
       "végsőSP": 20,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "bunyó": {
         "fp": 16,
         "ép": 4
@@ -1729,7 +1717,6 @@
       "sfé": 8,
       "végsőSP": 2,
       "véCsökkenés": 0,
-      "s4Próba": null,
       "események": []
     },
     "változás": [
@@ -1766,7 +1753,6 @@
       "sfé": 0,
       "végsőSP": 5,
       "véCsökkenés": 0,
-      "s4Próba": null,
       "események": []
     },
     "változás": [

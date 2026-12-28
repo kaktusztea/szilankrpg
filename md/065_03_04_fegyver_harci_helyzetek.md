@@ -93,7 +93,7 @@ Egy fegyvertelen harcos jelentős hátrányban van egy fegyveressel szemben, ez�
 ```
 Puszta kéz harcértékei
 
-KÉ: -3, TÉ: -3, VÉ: -3
+TÉ: -3, VÉ: -3;  SP: -5
 ```
 
 🔆 Kapcsolódik:

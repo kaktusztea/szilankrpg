@@ -326,7 +326,7 @@ function talált(v: Világ, h: CsapásHelyzet, mód: FegyverMód, d: CsapásDob�
   // Bunyó (konstansok.harc_feloldás.bunyó): FP sebzés, minden `fp_ép_arány`. FP 1 valós ÉP.
   const bunyó = data.konstansok.harc_feloldás.bunyó.fegyverek.includes(h.sebző.fegyver_név);
   const típus = bunyó ? 'FP' : sebTípus(mód.mód?.jelleg);
-  const seb = sebAlkalmaz(v, cél, sebzés.végsőSP, típus, data, kocka, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó });
+  const seb = sebAlkalmaz(v, cél, sebzés.végsőSP, típus, data, { véTalálat: true, elpusztíthatatlan: l.elpusztíthatatlan, bunyó });
   const világ = rohamCsere(seb.világ, ki, cél, data);
   const bónusszal = seb.harcképtelenné ? kaszabolás(világ, ki, fortélyCélérték(data, h.támadó, 'bónusz_támadás')) : null;
   // The tester decides on the Győzelmi szabály (md/064_02_09).

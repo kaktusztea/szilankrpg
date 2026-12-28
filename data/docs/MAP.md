@@ -168,7 +168,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `harc/kor.ts` | Kör eleje (regeneráció), kezdeményezés + a támadási sor felépítése |
 | `harc/sor.ts` | A támadási sor: ki következik, passz, kihúzás, pár-ellenőrzés |
 | `harc/csapas.ts` | Egy csapás fázisokban: a pár helyzete → Támadó dobás → VÉ csökkentés vagy sebzés (Kaszabolás, Megakasztás) |
-| `harc/seb.ts` | Seb (`sebAlkalmaz`), S4 próba, haldoklás, stabilizál, Győzelmi szabály |
+| `harc/seb.ts` | Seb (`sebAlkalmaz`), haldoklás, stabilizál, Győzelmi szabály |
 | `harc/fegyverviszony.ts` | A pár fegyverviszonya, automatikus Közrefogás |
 | `harc/taktika.ts` | Mit tesz a harc a bejelentett taktikákkal / helyzetekkel: korlát, tiltás, lejárat |
 | `harc/allapot.ts` | Egy harcos állapota (`haldoklik`, `harcképtelen`, `veszteség`) + apró világ-frissítők |

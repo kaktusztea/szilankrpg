@@ -379,7 +379,7 @@
         "feltétel": ""
       }
     ],
-    "megjegyzés": "Nem támadsz, hátrálsz. Ellenfeled VÉ csökkentése: 1+k20P.",
+    "megjegyzés": "Nem támadsz, hátrálsz. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
     "támadódobás": "nincs",
     "kombó_mód": "whitelist",
     "kombó_lista": [],

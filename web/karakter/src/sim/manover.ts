@@ -302,8 +302,8 @@ const helyzetVáltozás: GépiHatás = (v, id, h) => {
   return { világ: cserél(v, id, x => sessionCsere(x, { ...s, aktív_helyzetek: r.helyzetek })), sorok: r.változás.map(x => `${id}: ${x}`) };
 };
 
-const fixSeb: GépiHatás = (v, id, h, { data, kocka }) => {
-  const r = sebAlkalmaz(v, id, Number(h.érték), h.seb_típus ?? 'Z', data, kocka, { véTalálat: false, bunyó: false });
+const fixSeb: GépiHatás = (v, id, h, { data }) => {
+  const r = sebAlkalmaz(v, id, Number(h.érték), h.seb_típus ?? 'Z', data, { véTalálat: false, bunyó: false });
   return { világ: r.világ, sorok: [eseményekkel(`${id}: ${h.érték} ÉP seb (${h.seb_típus})`, r.események)] };
 };
 

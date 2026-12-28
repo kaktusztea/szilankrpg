@@ -1,6 +1,5 @@
 import type { GameData } from '../../engine/data-loader';
 import type { Karakter, Session } from '../../engine/types';
-import { parseStátusz } from '../../engine/statusz';
 import { harcFejlécÉrtékek } from '../harc-cache';
 import { harcképtelenForrások } from '../../engine/harc/combat-roll-info';
 import { buildRubrikák } from '../../engine/harc/ep-logic';
@@ -40,11 +39,4 @@ export function méret(k: Karakter, data: GameData): number {
 export function veszteség(v: Világ, id: string, diff: number): Világ {
   if (!v.harc || diff <= 0) return v;
   return { ...v, harc: { ...v.harc, körVeszteség: { ...v.harc.körVeszteség, [id]: (v.harc.körVeszteség[id] ?? 0) + diff } } };
-}
-
-/** Replace (or add) a státusz with the same id (e.g. "eszmélet (3)"). */
-export function státuszBe(k: Karakter, státusz: string): Karakter {
-  const id = parseStátusz(státusz)?.id;
-  const többi = k.session.aktív_státuszok.filter(s => parseStátusz(s)?.id !== id);
-  return { ...k, session: { ...k.session, aktív_státuszok: [...többi, státusz] } };
 }

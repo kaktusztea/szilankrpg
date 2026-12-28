@@ -809,10 +809,6 @@ sebzés_alkalmazása(védő, sp, típus):     # típus: S | V | Z | FP
 `Kirurgia` képzettségpróba `9` ellen. Stabilizált karaktert bármely
 további sebzés azonnal megöl.
 
-**S4 belépéskor** egyszeri `(Fájdalomtűrés + Edzettség)` képzettségpróba `Nehéz (12)`
-ellen; kudarc → elájul (`Eszmélet (3)`). Sikernél csak a következő sebesüléskor kell újra.
-`Harci láz` képzettség bizonyos fokai felett a próba szükségtelen.
-
 ---
 
 ## §7 Taktikák - gépi tábla
@@ -836,7 +832,7 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 | **Támadás erőből** 📶 | fok n: TÉ -n, SP +n | Ostorharcban ❌ | ✅ Kiváró, Plusz tám, 1 tám |
 | **Támadó** 📶 | fok 3 vagy MAX (n): TÉ +n, VÉ -2n | Orvtámadás helyzetben ❌ | ✅ Kezdeményező, Kiváró, Plusz tám, 1 tám |
 | **Védő** 📶 | fok 3 vagy MAX (n): VÉ +n, TÉ -2n | Meglepetés/Orvtámadás helyzetben ❌ | ✅ Érintő, 1 tám |
-| **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál. **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P` (a Fárasztó taktika bónuszuk megmarad) - lásd §13.9 az értelmezésről. Ha nem tud hátrálni, a KM `VÉ+3`-ig csökkentheti | ❌ minden más |
+| **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál (ha nem tud: helyette Védő `MAX`). **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P` (a Fárasztó taktika bónuszuk megmarad) - lásd §13.9 az értelmezésről. Ha nem tud hátrálni, a KM `VÉ+3`-ig csökkentheti | ❌ minden más |
 | **Visszafogott** | TÉ -10 | `Hátrány-2` a Sebzésdobásra | ✅ Kezdeményező, Kiváró, 1 tám, Tettetés |
 | **Tettetés** | - | Informatív. Találatnál dönthet úgy, hogy nem sebez, csak VÉ csökkentést okoz | ✅ Kiváró, Visszafogott, 1 tám |
 | **(Lég)Lovas roham** | TÉ +6, SP +10 | 1 oda-vissza csapás. **VÉ büntetés NINCS.** `Lovaglás` próba `12`. Csak lovas/léglovas helyzetben | ❌ minden más |
@@ -1317,7 +1313,7 @@ Ez a spec **nem** modellezi (tudatosan):
 - **Manőverek** teljes ellenpróba-rendszere → `engine_spec.md §21.4`
 - **Méreg**, betegség → `engine_spec.md §39` (terv)
 - Mozgás, távolságok, terep, nekifutás geometriája
-- Képzettség- és tulajdonságpróbák (kivéve az S4 ájulás- és haldoklás-próbát)
+- Képzettség- és tulajdonságpróbák (kivéve a haldoklás-próbát)
 - Karakteralkotás, KP, HM/CM limitek
 
 ---

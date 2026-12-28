@@ -220,18 +220,6 @@
       {
         "kocka": 20,
         "érték": 14
-      },
-      {
-        "kocka": 10,
-        "érték": 10
-      },
-      {
-        "kocka": 10,
-        "érték": 9
-      },
-      {
-        "kocka": 10,
-        "érték": 8
       }
     ],
     "eredmény": {
@@ -286,24 +274,6 @@
       "átütés": 0,
       "végsőSP": 23,
       "véCsökkenés": 3,
-      "s4Próba": {
-        "képzettség": "fájdalomtűrés",
-        "tulajdonság": "edzettség",
-        "bázis": 10,
-        "célszám": 12,
-        "ehSzint": -2,
-        "kimenet": "dobás",
-        "dobás": {
-          "rolls": [
-            10,
-            9,
-            8
-          ],
-          "eredmény": 8
-        },
-        "összeg": 18,
-        "siker": true
-      },
       "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
       "események": []
@@ -787,7 +757,6 @@
       "átütés": 0,
       "végsőSP": 23,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "bónuszTámadás": true,
       "események": [
@@ -1447,7 +1416,6 @@
       "átütés": 0,
       "végsőSP": 35,
       "véCsökkenés": 3,
-      "s4Próba": null,
       "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
       "események": [

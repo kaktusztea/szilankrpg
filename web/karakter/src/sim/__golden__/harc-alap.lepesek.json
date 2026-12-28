@@ -4,7 +4,7 @@
   { "lépés": "kör_eleje" },
   { "lépés": "kezdeményezés", "dobások": [18, 20, 5, 3] },
   { "lépés": "támadás", "ki": "a", "cél": "b", "dobások": [3, 2] },
-  { "lépés": "támadás", "ki": "b", "cél": "a", "dobások": [12, 14, 10, 9, 8] },
+  { "lépés": "támadás", "ki": "b", "cél": "a", "dobások": [12, 14] },
   { "lépés": "kör_vége" },
   { "lépés": "kör_eleje" },
   { "lépés": "kezdeményezés", "dobások": [2, 1, 19, 17] },

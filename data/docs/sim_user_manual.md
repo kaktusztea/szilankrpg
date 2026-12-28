@@ -85,7 +85,7 @@ A forgatókönyveket, csapatfájlokat és naplókat **ne a repóba** írasd, han
 | Próbák | Tulajdonságpróba, Képzettségpróba (célszámra vagy rejtett célszámra), Előny / Hátrány, kiterjesztő fortélyok, helyzetfüggő módosítók, összetett próba, Vállalás | md/030 |
 | Ellenpróba | két próba egymás ellen, összetett ellenpróba (3 / 5 / ... kör), döntetlen | md/030_06_01 |
 | Szituációk | az md/150 szituációk gépi próbái (nehézség-tábla, nevesített módosítók, ellenfél) | 33 / 47 szituációnak van gépi próbája, a harciakhoz lépés-recept |
-| Közelharc | kezdeményezés, támadási sor, TÉ / VÉ, VÉ-csökkentés, sebzés, páncél, SFÉ, ÉP, S4 próba, haldoklás, Kaszabolás, taktikák, harci helyzetek, Fegyverelőny / -hátrány, Közrefogás (csapatban automatikus) | md/063-065 |
+| Közelharc | kezdeményezés, támadási sor, TÉ / VÉ, VÉ-csökkentés, sebzés, páncél, SFÉ, ÉP, haldoklás, Kaszabolás, taktikák, harci helyzetek, Fegyverelőny / -hátrány, Közrefogás (csapatban automatikus) | md/063-065 |
 | Manőver | fázisonként (Megakasztás / Végrehajtás / Ellenpróba), követelmények, MP, helyzetfüggő módosítók, gépi hatás | md/066 |
 | Távharc | lövés (szorzók, Lövéskitérés, Célzó dobás), lövésszám, nyílpuska-újratöltés, Páros hajítás, Területlövés | md/07x |
 | Automatikus harc | körök végig, amíg egy oldal marad; minden harcost a beépített AI, egy egyszerű „mindig támad” irányító, vagy te (az agenten keresztül) irányít | |

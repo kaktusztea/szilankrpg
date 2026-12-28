@@ -78,10 +78,6 @@ Kudarc: -1 fokozattal
 - `Előny+2`-vel dobsz, de elrontod → kizökkensz és a harc során **többé nem** kerülhetsz be Harci lázba
 - `Hátrány-2`-vel dobsz (hogy lejjebb kerülj), de még így is siker → automatikusan `4. fokozat`
 
-### Hatása Fájdalomtűrés próbára
-
-A `2.fokozattól` harc közben már nem kell [S4 Fájdalomtűrés próbát](../../061_04_fajdalomtures_sebesuleskor.md#s4-kategóriás-fájdalomtűrés) dobnod.
-
 ---
 
 🔗 [Harci képzettségek](../../030_01_kepzettseglista.md) ↑

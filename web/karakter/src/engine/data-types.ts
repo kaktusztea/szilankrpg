@@ -386,7 +386,7 @@ export interface KonstansokRaw {
   vé_csökkentés_alap: { fegyverhátrány: number; fegyverazonosság: number; fegyverelőny: number };
   /** md/064_02_07: melee hit → target VÉ drops by this much (always, even if armor absorbed all SP). Not for ranged. */
   vé_csökkenés_találatnál: number;
-  /** Harc-feloldás (engine/harc/talalat.ts): túldobás SP, Győzelmi szabály, S4 / haldoklás próba. */
+  /** Harc-feloldás (engine/harc/talalat.ts): túldobás SP, Győzelmi szabály, haldoklás próba. */
   harc_feloldás: {
     fegyverviszony_küszöb: number;
     túldobás_lépcső: number;
@@ -396,7 +396,6 @@ export interface KonstansokRaw {
     /** Attack k20 → Előny on the Sebzésdobás: the first row with k20 >= `min` (descending). */
     sebzés_előny_k20: { min: number; előny: number }[];
     másodlagos_sebzés_eh: number;
-    s4_próba: { képzettség: string; tulajdonság: string; nehézség: number; kudarc_státusz: string };
     haldoklás_próba: { tulajdonság: string; nehézség: number };
     elpusztíthatatlan_min_seb: number;
     bunyó: { fegyverek: string[]; fp_ép_arány: number };

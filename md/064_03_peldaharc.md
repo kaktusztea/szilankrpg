@@ -529,19 +529,6 @@ Gustav összesen `33 ÉP`-t vesztett: `S4` kategória.
 |  2S  |  2S  |  3V  |      |
 ```
 
-#### ⚜️ `S4` Fájdalomtűrés próba
-
-[`S4` kategóriába lépéskor](061_04_fajdalomtures_sebesuleskor.md) egyszeri képzettségpróba jár, különben a karakter elájul.
-
-```
-Fájdalomtűrés (8) + Edzettség (3) + k10
-  vs  12 (Nehéz)
-
-Hátrány-2 (Sérült (2))
-```
-
-A `11`-es alap mellett a `k10` legkisebb dobása (`1`) is eléri a `12`-t, így a próba biztosan sikerül, a Hátrány nem számít. A lovag talpon marad.
-
 ```
 Lord Gustav           Tetves
 ÉP: 7 / 40  (S4)      ÉP: 18 / 32  (S2)
@@ -671,7 +658,7 @@ Tetves
 - **Több támadás**: Tetves fürgébb (`2` támadás), ezért gyorsabban koptatja ellenfele `VÉ`-jét, de minden támadása `TÉ:-3`.
 - **Páncél**: a láncing `SFÉ`-je négy találatból háromnál `10` pontot nyelt el. Egyetlen sebzés volt igazán súlyos: a páncélt megkerülő Precíz támadás.
 - **Támadó taktika**: a végső körben mindkét fél a `VÉ`-jéből fizetett a `TÉ`-ért. A kockák Gustavnak kedveztek.
-- **Fájdalomtűrés**: a lovag magas Fájdalomtűrése miatt `S4`-ben is csak `TÉ:-6` levonást kapott, és az eszméletvesztés veszélye sem fenyegette.
+- **Fájdalomtűrés**: a lovag magas Fájdalomtűrése miatt `S4`-ben is csak `TÉ:-6` levonást kapott.
 
 ---
 

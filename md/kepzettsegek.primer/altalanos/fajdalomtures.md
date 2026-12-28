@@ -60,7 +60,7 @@ A forró víz ráloccsant a kezedre. Vajon megállod-e, hogy felkiálts?
 
 #### Nehéz (12) 🎲
 
-Az `S4` egészségkategóriában jársz, egyszeri próbát dobsz ezzel a Nehézséggel. Bővebben lásd a [Sebesülés fejezetben](../../061_04_fajdalomtures_sebesuleskor.md#s4-kategóriás-fájdalomtűrés).
+Harcban a [Kínokozás](../../fortelyok.harci/kinokozas.md) fortély `1.foka` fájdalmas pontot talált rajtad. Vajon uralkodsz magadon?
 
 #### Nagyon nehéz (15) 🎲
 
