@@ -219,7 +219,7 @@ lévő fegyver id-je (vagy előbb állítsd `puszta_kéz`-re).
 ### 5.3 Szituációk (md/150) és ellenpróba
 
 ```json
-{"lépés":"szituáció","szituáció":"eses_magasbol","ki":"a","tulajdonság":"edzettség","sor":3,"módosítók":["susnya","bőrvért+"]}
+{"lépés":"szituáció","szituáció":"eses_magasbol","ki":"a","tulajdonság":"edzettség","sor":2,"módosítók":["susnya","bőrvért+"]}
 {"lépés":"szituáció","szituáció":"lopakodas_rejtozes_es_eszlelese","ki":"a","tulajdonság":"ügyesség",
  "ellenfél":{"ki":"b","módosítók":["aktív észlelés"]}}
 {"lépés":"ellenpróba","próbázó":{"lépés":"tulajdonságpróba","ki":"a","tulajdonság":"gyorsaság"},

@@ -1,6 +1,6 @@
 [
   {"lépés": "szituáció", "szituáció": "elugrani_lovaskocsi_elol", "ki": "a", "sor": 2},
-  {"lépés": "szituáció", "szituáció": "eses_magasbol", "ki": "a", "sor": 3, "tulajdonság": "edzettség", "módosítók": ["susnya", "bőrvért+"]},
+  {"lépés": "szituáció", "szituáció": "eses_magasbol", "ki": "a", "sor": 2, "tulajdonság": "edzettség", "módosítók": ["susnya", "bőrvért+"]},
   {"lépés": "szituáció", "szituáció": "koteltanc", "ki": "b", "sor": 0, "tulajdonság": "ügyesség", "módosítók": ["erős szél", "halálos magasságban"], "eh": 1},
   {"lépés": "szituáció", "szituáció": "terkep_keszitese_ertelmezes", "ki": "a", "nehézség": 12},
   {"lépés": "szituáció", "szituáció": "lopakodas_rejtozes_es_eszlelese", "ki": "a", "tulajdonság": "ügyesség", "ellenfél": {"ki": "b", "módosítók": ["aktív észlelés"]}},

@@ -150,8 +150,8 @@ describe('sim szituáció / ellenpróba', () => {
       ellenfél: { lépés: 'tulajdonságpróba', ki: 'b', tulajdonság: 'erő' }, darab: 2 })).toThrow(/páratlan/);
   });
   it('a módosító a bázisba kerül, a táblából jön a célszám', () => {
-    const alap = fut({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 5 }, [5]).bejegyzés.eredmény as Record<string, number>;
-    const kő = fut({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 5, módosítók: ['kő'] }, [5]).bejegyzés.eredmény as Record<string, number>;
+    const alap = fut({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 4 }, [5]).bejegyzés.eredmény as Record<string, number>;
+    const kő = fut({ lépés: 'szituáció', szituáció: 'eses_magasbol', ki: 'a', tulajdonság: 'ügyesség', sor: 4, módosítók: ['kő'] }, [5]).bejegyzés.eredmény as Record<string, number>;
     expect(alap.célszám).toBe(12);
     expect(kő.bázis).toBe(alap.bázis - 3);
   });

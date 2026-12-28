@@ -537,22 +537,21 @@ szituációk:
         képzettség: "akrobatika"
         tulajdonság: ["ügyesség", "edzettség"]
         nehézség:
-          - { érték: 5, feltétel: "1 m" }
           - { érték: 6, feltétel: "2 m" }
-          - { érték: 8, feltétel: "3 m" }
+          - { érték: 9, feltétel: "3 m" }
           - { érték: 9, feltétel: "4 m" }
-          - { érték: 11, feltétel: "5 m" }
+          - { érték: 12, feltétel: "5 m" }
           - { érték: 12, feltétel: "6 m" }
           - { érték: 15, feltétel: "7 m" }
-          - { érték: 16, feltétel: "8 m" }
-          - { érték: 17, feltétel: "9 m" }
+          - { érték: 15, feltétel: "8 m" }
+          - { érték: 18, feltétel: "9 m" }
           - { érték: 18, feltétel: "10 m" }
-          - { érték: 19, feltétel: "11 m" }
+          - { érték: 21, feltétel: "11 m" }
           - { érték: 21, feltétel: "12 m" }
-          - { érték: 23, feltétel: "13 m" }
-          - { érték: 25, feltétel: "14 m" }
+          - { érték: 24, feltétel: "13 m" }
+          - { érték: 24, feltétel: "14 m" }
           - { érték: 27, feltétel: "15 m" }
-          - { érték: 30, feltétel: "16 m" }
+          - { érték: 27, feltétel: "16 m" }
         módosítók:
           - { név: "kő", érték: -3, csoport: "talaj" }
           - { név: "susnya", érték: 3, csoport: "talaj" }
