@@ -876,8 +876,8 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Gyengébb kéz | negatív | Hátrány-1 té_dobás (`Kétkezesség` fortély kioltja) |
 | Vakharc - félhomályban | negatív | Hátrány-1 té_dobás (`Vakharc fejlesztése` 1.foktól kioltja); nullázza a részleges láthatatlanságot |
 | Vakharc - sötétben | negatív | Hátrány-2 té_dobás (`Vakharc fejlesztése` 1.fok: -1, 2.foktól kioltja); nullázza a láthatatlanságot |
-| Tűz ruhán - ég | negatív | Hátrány-1 té_dobás; `(-5 + k20)` SP / kör. Eloltás: 1 kör |
-| Tűz ruhán - lángol | negatív | Hátrány-2 té_dobás; `(0 + k20)` SP / kör. Harcban elolthatatlan |
+| Tűz ruhán - ég | negatív | Hátrány-1 té_dobás; `(-5 + k20)` SP / kör, SFÉ nem számít. Eloltás: 1 kör |
+| Tűz ruhán - lángol | negatív | Hátrány-2 té_dobás; `(0 + k20)` SP / kör, SFÉ nem számít. Harcban elolthatatlan |
 | Vér elvakít | negatív | Hátrány-1 té_dobás; Hátrány-1 Érzék(Látás). 1 támadás feláldozásával kitörölhető |
 | Fegyver lánccsapdában | negatív | A csapdába ejtett fegyver nem használható, amíg ki nem szabadítod. Ha elengeded: lefegyvereztek; ha tartod: Helyhez kötve |
 | Védő Érték kiterjesztése másra | semleges | Többszörös támadás elvesztése; **VÉ veszteség ×2** (`Testőr` fortély mérsékli) |

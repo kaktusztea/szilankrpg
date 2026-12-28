@@ -29,21 +29,21 @@ A zuhanás okozta sérülés függ a magasságtól, a talaj típusától, és a 
 
 ### Megégés
 
-```
-Elszenvedett SP
-
-k20
- +0: fáklya érintése / 1x
- +2: égő végtag / kör
- +5: égő felsőruházat / kör
-+10: égő teljes ruházat / kör
-```
+→ Kívülről ér a tűz: **Energia** [SFÉ](069_02_SFE.md#2-fajta-páncél-sfé-érték) véd.\
+→ Ruházat ég: nem véd semmilyen `SFÉ`.
 
 ```
-Σ SFÉ = viselt páncélrétegek száma
-
-Védővarázslatok adhatnak bónuszt.
+Fáklya érintése (1x)
+  → -5 + k20 SP
+  → Energia SFÉ véd
 ```
+
+Égő ruházat:
+
+- [Tűz ruhán - ég](065_03_03_negativ_helyzetek.md#tűz-ruhán---ég) harci helyzet
+- [Tűz ruhán - lángol](065_03_03_negativ_helyzetek.md#tűz-ruhán---lángol) harci helyzet
+
+🔆 Védővarázslatok adhatnak bónuszt.
 
 ---
 

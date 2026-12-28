@@ -563,7 +563,7 @@ harci_helyzetek:
   kizár_helyzetek: ["vakharc_1_félhomályban"]
   nullázza_helyzetek: ["láthatatlan_1_részlegesen", "láthatatlan_2_teljesen"]
 - név: "Tűz ruhán - ég"
-  infó: "Hátrány-1 Támadó dobásra, (-5+k20) SP/kör. Eloltás: 1 kör."
+  infó: "Hátrány-1 Támadó dobásra, (-5+k20) SP/kör, SFÉ nem számít. Eloltás: 1 kör."
   megjegyzések:
   - text: "Meggyulladt a ruhád egy ponton, még nem vészes, de hamar gond lehet."
   - text: "Megszűntetése (eloltás): harcban 1 kör, harcon kívül 1 kör."
@@ -580,7 +580,7 @@ harci_helyzetek:
   tiltja_taktikákat: false
   kizár_helyzetek: ["tűz_ruhán_2_lángol"]
 - név: "Tűz ruhán - lángol"
-  infó: "Hátrány-2 Támadó dobásra, (0+k20) SP/kör. Eloltás: harcban lehetetlen, kívül 2 kör + segítség."
+  infó: "Hátrány-2 Támadó dobásra, (0+k20) SP/kör, SFÉ nem számít. Eloltás: harcban lehetetlen, kívül 2 kör + segítség."
   megjegyzések:
   - text: "Lángol a ruhád, folyamatosan sebződsz, csak segítséggel olthatod el, vagy ha nagy mennyiségű víz ér."
   - text: "Megszűntetése (eloltás): harcban nem lehetséges, harcon kívül 2 kör, külső segítség szükséges."

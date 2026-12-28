@@ -301,6 +301,7 @@ Meggyulladt a ruhád egy ponton, még nem vészes, de hamar gond lehet.
 Hátrány-1 Támadó dobásra
 
 -5 + k20 SP / kör
+SFÉ nem számít
 ```
 
 #### ✖️ Megszűntetése (eloltás)
@@ -322,6 +323,7 @@ Lángol a ruhád, folyamatosan sebződsz, csak segítséggel olthatod el, vagy h
 Hátrány-2 Támadó dobásra
 
 0 + k20 SP / kör
+SFÉ nem számít
 ```
 
 #### ✖️ Megszűntetése (eloltás)
