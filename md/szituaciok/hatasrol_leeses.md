@@ -18,13 +18,15 @@ Ha sikertelen, leesik. Ekkor jön a lenti esés (Akrobatika) próba.
 
 ---
 
-## `2.` Leestél hátasról → Képzettségpróba: Akrobatika + Ügyesség
+## `2.` Leestél hátasról → Képzettségpróba: Akrobatika + Ügyesség/Edzettség
+
+Az [Esés magasból](eses_magasbol.md) szituáció szerint: a hátas mozgása határozza meg, hány méteres esésnek számít.
 
 ```
-Hátas mozgása  Nehézség
- Áll,lassú        9
- Üget            15
- Vágtázik        18
+Hátas mozgása  Magasság  Nehézség
+ Áll, lassú       4 m        9
+ Üget             8 m       15
+ Vágtázik        10 m       18
 
 Helyzetfüggő Módosítók (dobásra)
 → Talaj jellege
@@ -39,28 +41,21 @@ Helyzetfüggő Módosítók (dobásra)
 
 ### Ha **légi** hátasról zuhansz le
 
-```
-Nehézség = MAX (
-         → fenti Nehézség (2. pont) ↑
-         → "Esés magasból" szituáció Nehézsége )
-```
-
-→ Szituáció: [Esés magasból](eses_magasbol.md)\
-→ Sebződés (`SP`): [Zuhanásnál](../064_02_08_sebzodes_hatasa.md#zuhan%C3%A1s) leírtak szerint számoljuk.
-
-A **nagyobb Nehézség** érték számít a két táblázatból.
+A fenti és a valós magasság közül a **nagyobb** számít, a Nehézségnél és a Sebződésnél is.
 
 <br />
 
 ### ❌ Rontott esés → Sebződés
 
-Hátasod mozgásától függően sebződsz. **SFÉ** nyilván **nem** számít.
+A [Zuhanás](../064_02_08_sebzodes_hatasa.md#zuhan%C3%A1s) szerint sebződsz. **SFÉ** nyilván **nem** számít.
 
 ```
+k20 + magasság (m)
+
 Hátas            SP
- Áll, Lassú   k20 +0 SP
- Üget         k20 +5 SP
- Vágtázik     k20+15 SP
+ Áll, lassú   k20 + 4
+ Üget         k20 + 8
+ Vágtázik     k20 + 10
 ```
 
 <br />

@@ -69,7 +69,7 @@ szituációk:
       - id: "leesés"
         név: "Leestél hátasról"
         képzettség: "akrobatika"
-        tulajdonság: ["ügyesség"]
+        tulajdonság: ["ügyesség", "edzettség"]
         nehézség:   # a hátas mozgása
           - { érték: 9, feltétel: "áll, lassú" }
           - { érték: 15, feltétel: "üget" }
@@ -80,7 +80,7 @@ szituációk:
           - { név: "hó/széna", érték: 6, csoport: "talaj" }
           - { név: "bőrvért+", érték: -3, csoport: "páncél" }
           - { név: "merevvértek", érték: -6, csoport: "páncél" }
-        megjegyzés: "Légi hátasról: MAX(ez, Esés magasból nehézsége) - sim: a nagyobb ág / sor. Sebződés (rontott: k20+0/5/15 SP, sikeres: k20-10 SP): seb lépés."
+        megjegyzés: "Esés magasból szerint: 4 / 8 / 10 m. Légi hátasról: ez és a valós magasság közül a nagyobb - sim: a nagyobb ág / sor. Sebződés (rontott: k20 + magasság SP, sikeres: k20-10 SP): seb lépés."
 
   - id: "ki_mozdul_elsonek"
     név: "Ki mozdul elsőnek?"

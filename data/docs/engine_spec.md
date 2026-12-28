@@ -3463,9 +3463,9 @@ Sebesüléskor leesés veszélye:
   15+ ÉP seb → Lovaglás próba: 15
 
 Leesés → Akrobatika próba:
-  Áll/Lassú: Nehézség 9, SP: k20+0
-  Üget: Nehézség 15, SP: k20+5
-  Vágta: Nehézség 18, SP: k20+15
+  Áll/Lassú: Nehézség 9, SP: k20+4
+  Üget: Nehézség 15, SP: k20+8
+  Vágta: Nehézség 18, SP: k20+10
 ```
 
 ### 38.8 Idomítatlan hátas (informatív)

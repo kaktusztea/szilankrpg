@@ -141,7 +141,8 @@
         "név": "Leestél hátasról",
         "képzettség": "akrobatika",
         "tulajdonság": [
-          "ügyesség"
+          "ügyesség",
+          "edzettség"
         ],
         "nehézség": [
           {
@@ -184,7 +185,7 @@
             "csoport": "páncél"
           }
         ],
-        "megjegyzés": "Légi hátasról: MAX(ez, Esés magasból nehézsége) - sim: a nagyobb ág / sor. Sebződés (rontott: k20+0/5/15 SP, sikeres: k20-10 SP): seb lépés."
+        "megjegyzés": "Esés magasból szerint: 4 / 8 / 10 m. Légi hátasról: ez és a valós magasság közül a nagyobb - sim: a nagyobb ág / sor. Sebződés (rontott: k20 + magasság SP, sikeres: k20-10 SP): seb lépés."
       }
     ]
   },
