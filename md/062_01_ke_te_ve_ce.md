@@ -137,7 +137,7 @@ A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képess�
     Merev mellvérteknél VÉ:+3 bónusz
     (min. 70% lefedettségnél)
 + Pajzs VÉ
-    Készületlenül, Meglepetésnél
+    Hátulról támadásnál
     pajzs VÉ nem adódik hozzá.
     Képzetlen Pajzshasználat esetén
     csak értékének fele számít be.

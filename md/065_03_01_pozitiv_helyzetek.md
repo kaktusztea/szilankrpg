@@ -130,7 +130,7 @@ Csak az 1. támadásra:
 
 🔆 [Támadó taktikával](065_02_harci_taktikak.md#támadó-taktika) használható
 
-🔆 Pajzs `VÉ` csak akkor számít, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik.
+🔆 Védekező pajzs `VÉ` értéke számít - kivéve, ha "[Hátulról támadás](#hátulról-támadás)" harci helyzetben támad az ellenfél.
 
 🔆 Készületlen ellenfél = Meglepetés hatásai.
 

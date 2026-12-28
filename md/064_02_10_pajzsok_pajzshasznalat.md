@@ -52,7 +52,8 @@ A karakter ilyenkor [Puszta kéz](068_02_kozelharci_fegyverek.md) harcértékeiv
 
 ### Pajzs Harci helyzetekben
 
-Ha a karakter 🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) támadás áldozata, akkor a `pajzs VÉ` csak akkor adódik hozzá az aktuális `Védő Értékhez`, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik.
+🗡️[Hátulról támadás](065_03_01_pozitiv_helyzetek.md#hátulról-támadás) ellen a `pajzs VÉ` nem adódik hozzá az aktuális `Védő Értékhez`.\
+🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) esetén viszont a pajzs `VÉ` számít.
 
 <br />
 

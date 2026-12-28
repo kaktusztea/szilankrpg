@@ -852,7 +852,7 @@
         "text": "Ha az ellenfél nem számít az őt érő támadásra, de még képes reagálni, akkor Meglepetésről beszélünk."
       },
       {
-        "text": "Pajzs VÉ csak akkor számít, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik."
+        "text": "Védekező pajzs VÉ értéke számít - kivéve, ha Hátulról támadás harci helyzetben támad az ellenfél."
       },
       {
         "text": "Készületlen ellenfél = Meglepetés hatásai."
