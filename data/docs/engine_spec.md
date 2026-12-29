@@ -3221,7 +3221,7 @@ Erős     2              +2
 Általánosan (fok ≥ 1): `mod = (fok - 1) × kiterjesztés_fokbónusz`; Normál 0.fok: `-kiterjesztés_hiány`; Erős 0.fok esetén a próba tiltott.
 Konstansok: `konstansok.yaml → próba.képzettség.kiterjesztés_hiány: 3`, `kiterjesztés_fokbónusz: 2`.
 Több kijelölt kiterjesztés (`calcMultiKiterjesztésMod`): hiányzó Erős → tiltott; hiányzó Normál → `-3` (nem halmozódik);
-egyébként a legalacsonyabb bónusz, kivéve ha az maxfokú → a következő; mind maxfokú → a legmagasabb.
+egyébként a legmagasabb bónusz számít (nem halmozódik).
 A módosító a `bázis`-ba kerül: `bázis = tulÉrték + effSzint + kitMod` (`KepzettsegProbaPopup.tsx`).
 
 Előny/Hátrány dobás (webapp): `engine/dice.ts → rollElőnyHátrányDie(szint, 10)`:

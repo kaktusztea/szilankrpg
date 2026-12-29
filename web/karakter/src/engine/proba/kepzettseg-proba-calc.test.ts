@@ -44,14 +44,15 @@ describe('calcMultiKiterjesztésMod (md/030_08_01 "Több fortély")', () => {
   it('bármelyik Erős hiányzik → tiltott', () => {
     expect(calcMultiKiterjesztésMod([e('A', 'normál', 2), e('B', 'erős', 1)], { A: 2 }, KIT).tiltott).toBe(true);
   });
-  it('A 2.fok (max 3), B 3.fok → az alacsonyabb: +2', () => {
-    expect(calcMultiKiterjesztésMod([e('A', 'normál', 3), e('B', 'normál', 3)], { A: 2, B: 3 }, KIT).mod).toBe(2);
+  it('egyik sem hiányzik → a legmagasabb bónusz, akkor is, ha az alacsonyabb nem maxolt', () => {
+    expect(calcMultiKiterjesztésMod([e('A', 'normál', 2), e('B', 'normál', 2)], { A: 2, B: 1 }, KIT).mod).toBe(2);
+    expect(calcMultiKiterjesztésMod([e('A', 'normál', 2), e('B', 'normál', 2)], { A: 1, B: 1 }, KIT).mod).toBe(0);
   });
-  it('Horgas Apó: Nyomolvasás 2.fok + Tájtípus 1.fok (maxolt) → +2', () => {
+  it('Horgas Apó: Nyomolvasás 2.fok + Tájtípus 1.fok → +2', () => {
     expect(calcMultiKiterjesztésMod([e('Ny', 'normál', 2), e('T', 'normál', 1)], { Ny: 2, T: 1 }, KIT).mod).toBe(2);
   });
-  it('mind maxolt → a legmagasabb', () => {
-    expect(calcMultiKiterjesztésMod([e('A', 'normál', 1), e('B', 'normál', 2)], { A: 1, B: 2 }, KIT).mod).toBe(2);
+  it('több 2.fok → +2 (nem halmozódik)', () => {
+    expect(calcMultiKiterjesztésMod([e('A', 'normál', 2), e('B', 'erős', 2)], { A: 2, B: 2 }, KIT).mod).toBe(2);
   });
 });
 

@@ -76,7 +76,7 @@ export function kiterjesztésMódosító(
  * Combined static modifier of several extension fortélyok (md/030_08_01 "Speciális: Több fortély").
  * - Several missing Normál: the penalty does NOT stack.
  * - Any Erős missing (0.fok): not rollable.
- * - Bonus: the lowest one counts, unless that one is at its max level → the next higher counts.
+ * - None missing: the highest bonus counts.
  */
 export function calcMultiKiterjesztésMod(
   selectedKits: KiterjesztesEntry[],
@@ -90,12 +90,7 @@ export function calcMultiKiterjesztésMod(
   if (selectedKits.some(e => e.típus === 'erős' && fokOf(e) <= 0)) return { mod: 0, tiltott: true };
   if (selectedKits.some(e => e.típus === 'normál' && fokOf(e) <= 0)) return { mod: -k.hiány, tiltott: false };
 
-  const bónuszok = selectedKits
-    .map(e => ({ bónusz: (fokOf(e) - 1) * k.fokbónusz, maxolt: fokOf(e) >= e.maxfok }))
-    .sort((a, b) => a.bónusz - b.bónusz);
-  // The lowest counts, EXCEPT when it is maxed → the next one counts; all maxed → the highest.
-  const első = bónuszok.find(b => !b.maxolt) ?? bónuszok[bónuszok.length - 1];
-  return { mod: első.bónusz, tiltott: false };
+  return { mod: (Math.max(...selectedKits.map(fokOf)) - 1) * k.fokbónusz, tiltott: false };
 }
 
 /**

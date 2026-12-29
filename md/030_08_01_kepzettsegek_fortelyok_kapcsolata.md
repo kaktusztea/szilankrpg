@@ -80,28 +80,19 @@ Fortély foka és
 
 ### 🔆 Speciális: Több fortély terjeszt ki egy képzettséget
 
-Van, hogy egy képzettségpróba esetén nem csak egy, hanem több fortély is szükséges, mint kiterjesztés. Két esetet különböztetünk meg:
-
-#### • Több Normál kiterjesztés hiányzik
-
-A Normál kiterjesztések `-3` büntetései **NEM** additívak. Ha több (Normál kiterjesztésű) fortély kapcsolódik a képzettségpróbához és egyik sincs meg, a büntetés akkor is összesen `-3`-ban maximálódik.
+Van, hogy egy képzettségpróba esetén nem csak egy, hanem több fortély is szükséges, mint kiterjesztés. Három esetet különböztetünk meg:
 
 #### • Legalább 1 Erős kiterjesztés hiányzik
 
 Ha több fortély terjeszt ki egy képzettséget a próba során és **legalább** `1 db` olyan hiányzik, amelyik **Erős kiterjesztésben** van, akkor **az egész próba automatikusan sikertelen** - nem is lehet dobni.
 
-<br />
+#### • Több Normál kiterjesztés hiányzik
 
-### 🔆 Speciális: Több fortély bónusza
+A Normál kiterjesztések `-3` büntetései **NEM** additívak. Ha több (Normál kiterjesztésű) fortély kapcsolódik a képzettségpróbához és egyik sincs meg, a büntetés akkor is összesen `-3`-ban maximálódik.
 
-Amennyiben a fentiek szerint egy szituációban több fortély terjeszt ki egy képzettséget, akkor az esetleges bónuszok (`2.foktól kezdődően`) közül a legalacsonyabb számít. Kivéve, ha az alacsonyabb elérte a maximum fokát. Ilyenkor a magasabb bónusza az irányadó.
+#### • Több kiterjesztés van és bármelyik fortély `2` fokú
 
-Tehát ha például egy képzettséget egy szituációban a KM szerint kiterjeszt
-
-- `A` fortély - `2.fok`
-- `B` fortély - `1.fok` (de van `2.foka` is)
-
-... akkor nem jár bónusz (`+0`), mivel a `B` fortély `1.foka` (alacsonyabb) határozza meg a plusz értéket. Ha viszont a `B` fortélynak nincs `1`-nél magasabb foka (kimaxolt), akkor az `A` fortély `+2` bónusza érvényes (lásd lent a Horgas Apó példát).
+Ha nem hiányzik szükséges kiterjesztések közül egy sem, akkor jár a `+2` bónusz.
 
 <br />
 
@@ -148,7 +139,7 @@ Ez a klasszikus [Nyomok követése természetben](szituaciok/nyomok_nyomkovetes_
 
 \- JK: "Nyomolvasás: `2.fok`, Tájtípus: erdős: `1.fok`, kimaxoltam."
 
-\- KM: "Remek, mindkét kiterjesztés megvan és kapsz `+2` bónuszt, mert a Nyomolvasás/eltűntetés fortélyod nem `1.`, hanem `2.fokú`." A "Tájtípus: erdős" nem korlátozza le a Nyomolvasás/eltűntetés bónuszát, mert nincs magasabb foka, mint `1`.\
+\- KM: "Remek, mindkét kiterjesztés megvan és kapsz `+2` bónuszt, mert a Nyomolvasás/eltűntetés fortélyod `2.fokú`." A "Tájtípus: erdős" nem korlátozza le a Nyomolvasás/eltűntetés bónuszát.\
 Összetett képzettségpróba lesz, mert hosszan kell követni a nyomokat. Két próbát kell dobnod:
 
 ```
