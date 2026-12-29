@@ -2575,7 +2575,7 @@ Ha két karakternek össze kell mérnie tudását egy konkrét Tulajdonsággal k
 
 Mindkét játékos dob (NJK esetén természetesen a KM) `k6`-tal, és az eredményt hozzáadja az adott Tulajdonságának értékéhez. Aki nagyobb számot kap eredményül, az nyer.
 
-Ha az eredmények azonosak, akkor patthelyzet alakul ki, a KM belátása szerint (esetleg némi idő elteltével) új ellenpróba dobható. Ha az adott szituációban nem lehetséges patthelyzet, akkor újra kell dobni `k6`-tal (ekkor már nem kell hozzáadni a Tulajdonság értékét) és a nagyobb szám nyer.
+Azonos eredmény esetén a [Döntetlen ellenpróba](030_06_01_kepzettsegproba.md#döntetlen-ellenpróba) szabályát alkalmazzuk.
 
 <br />
 
@@ -5858,7 +5858,7 @@ A forró víz ráloccsant a kezedre. Vajon megállod-e, hogy felkiálts?
 
 #### Nehéz (12) 🎲
 
-Az `S4` egészségkategóriában jársz, egyszeri próbát dobsz ezzel a Nehézséggel. Bővebben lásd a [Sebesülés fejezetben](../../061_04_fajdalomtures_sebesuleskor.md#s4-kategóriás-fájdalomtűrés).
+Harcban a [Kínokozás](../../fortelyok.harci/kinokozas.md) fortély `1.foka` fájdalmas pontot talált rajtad. Vajon uralkodsz magadon?
 
 #### Nagyon nehéz (15) 🎲
 
@@ -8919,10 +8919,6 @@ Kudarc: -1 fokozattal
 
 - `Előny+2`-vel dobsz, de elrontod → kizökkensz és a harc során **többé nem** kerülhetsz be Harci lázba
 - `Hátrány-2`-vel dobsz (hogy lejjebb kerülj), de még így is siker → automatikusan `4. fokozat`
-
-### Hatása Fájdalomtűrés próbára
-
-A `2.fokozattól` harc közben már nem kell [S4 Fájdalomtűrés próbát](../../061_04_fajdalomtures_sebesuleskor.md#s4-kategóriás-fájdalomtűrés) dobnod.
 
 ---
 
@@ -12417,7 +12413,9 @@ Hasonló szituáció: [Mászás képzettségpróbára összetett példa](szituac
 
 ## Döntetlen ellenpróba
 
-Ha az ellenpróbában a két fél által dobott értékek egyenlően, a végeredmény döntetlen. Ekkor egyik fél sem kerekedik felül és a KM is így meséli le a szituációt. Ha szükséges, a KM új ellenpróbát rendelhet el.
+Ha az ellenpróbában a két fél által elért értékek egyenlőek, a végeredmény döntetlen. Ekkor egyik fél sem kerekedik felül és a KM is így meséli le a szituációt. Ha mindenképp kell győztes, ugyanazt az ellenpróbát ismétlitek meg.
+
+🔆 Ez a szabály a [Tulajdonság ellenpróbára](010_05_04_tulajdonsagproba.md#tulajdonság-ellenpróba) is érvényes.
 
 <br />
 
@@ -12917,28 +12915,19 @@ Fortély foka és
 
 ### 🔆 Speciális: Több fortély terjeszt ki egy képzettséget
 
-Van, hogy egy képzettségpróba esetén nem csak egy, hanem több fortély is szükséges, mint kiterjesztés. Két esetet különböztetünk meg:
-
-#### • Több Normál kiterjesztés hiányzik
-
-A Normál kiterjesztések `-3` büntetései **NEM** additívak. Ha több (Normál kiterjesztésű) fortély kapcsolódik a képzettségpróbához és egyik sincs meg, a büntetés akkor is összesen `-3`-ban maximálódik.
+Van, hogy egy képzettségpróba esetén nem csak egy, hanem több fortély is szükséges, mint kiterjesztés. Három esetet különböztetünk meg:
 
 #### • Legalább 1 Erős kiterjesztés hiányzik
 
 Ha több fortély terjeszt ki egy képzettséget a próba során és **legalább** `1 db` olyan hiányzik, amelyik **Erős kiterjesztésben** van, akkor **az egész próba automatikusan sikertelen** - nem is lehet dobni.
 
-<br />
+#### • Több Normál kiterjesztés hiányzik
 
-### 🔆 Speciális: Több fortély bónusza
+A Normál kiterjesztések `-3` büntetései **NEM** additívak. Ha több (Normál kiterjesztésű) fortély kapcsolódik a képzettségpróbához és egyik sincs meg, a büntetés akkor is összesen `-3`-ban maximálódik.
 
-Amennyiben a fentiek szerint egy szituációban több fortély terjeszt ki egy képzettséget, akkor az esetleges bónuszok (`2.foktól kezdődően`) közül a legalacsonyabb számít. Kivéve, ha az alacsonyabb elérte a maximum fokát. Ilyenkor a magasabb bónusza az irányadó.
+#### • Több kiterjesztés van és bármelyik fortély `2` fokú
 
-Tehát ha például egy képzettséget egy szituációban a KM szerint kiterjeszt
-
-- `A` fortély - `2.fok`
-- `B` fortély - `1.fok` (de van `2.foka` is)
-
-... akkor nem jár bónusz (`+0`), mivel a `B` fortély `1.foka` (alacsonyabb) határozza meg a plusz értéket. Ha viszont a `B` fortélynak nincs `1`-nél magasabb foka (kimaxolt), akkor az `A` fortély `+2` bónusza érvényes (lásd lent a Horgas Apó példát).
+Ha nem hiányzik szükséges kiterjesztések közül egy sem, akkor jár a `+2` bónusz.
 
 <br />
 
@@ -12985,7 +12974,7 @@ Ez a klasszikus [Nyomok követése természetben](szituaciok/nyomok_nyomkovetes_
 
 \- JK: "Nyomolvasás: `2.fok`, Tájtípus: erdős: `1.fok`, kimaxoltam."
 
-\- KM: "Remek, mindkét kiterjesztés megvan és kapsz `+2` bónuszt, mert a Nyomolvasás/eltűntetés fortélyod nem `1.`, hanem `2.fokú`." A "Tájtípus: erdős" nem korlátozza le a Nyomolvasás/eltűntetés bónuszát, mert nincs magasabb foka, mint `1`.\
+\- KM: "Remek, mindkét kiterjesztés megvan és kapsz `+2` bónuszt, mert a Nyomolvasás/eltűntetés fortélyod `2.fokú`." A "Tájtípus: erdős" nem korlátozza le a Nyomolvasás/eltűntetés bónuszát.\
 Összetett képzettségpróba lesz, mert hosszan kell követni a nyomokat. Két próbát kell dobnod:
 
 ```
@@ -15392,7 +15381,7 @@ A fortély segítségével mikor sebet kapsz néhány `ÉP` "átalakul" `FP` pon
 
 🔆 Ne feledjük, a következő seb `ÉP` pontjai "felülírják" az `FP` pontokat! [Bővebben](../061_02_faradtsag_pont.md#valós-ép-seb-elszenvedése-fp-után).
 
-🔆 Ha a kidobott Sebesülés pont `1 ÉP` lenne, akkor az valós sebként bemegy, a fortély `3 ÉP`-től kezdve használható.
+🔆 `ÉP` sebet mindenképp bekapsz. A hatás csak `3 ÉP`-től kezdve használható.
 
 ---
 
@@ -16050,7 +16039,7 @@ Kiválóan érzed ellenfeleid elhelyezkedését, nehezebben tudnak körbezárni.
 
 ### 1. fok
 
-🔒 **Követelmény**: Sikeres **Észlelés** próba **minden kör elején**
+🔒 **Követelmény**: Sikeres "**Észlelés + Érzékenység**" képzettségpróba **minden kör elején**
 
 ```
 Észlelés próba Célszám
@@ -21246,7 +21235,7 @@ Nehézség: 4 (Átlagos)
 
 Ha a karakter `ÉP` értéke `0`-ra zuhan, akkor haldokolni kezd és a [Sérült - Haldoklás](082_statuszok.md#%EF%B8%8F-s%C3%A9r%C3%BClt-3-haldokl%C3%A1s) Státuszt kapja. Ha további `ÉP` sebet kap, meghal.
 
-Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal.
+Ilyenkor a karakter `2` percenként `Edzettség` Tulajdonságpróbát dob `Átlagos (4)` Nehézség ellen, amíg nem stabilizálják. Ha a dobást elrontja, meghal. Az első próbát nem rögtön, hanem `2` perc után kell először dobni.
 
 #### Haldokló stabilizálása
 
@@ -21319,23 +21308,6 @@ TÉ levonás enyhítése
 14.szint: 8 TÉ enyhítés
 15.szint: 9 TÉ enyhítés
 ```
-
----
-
-### `S4` kategóriás fájdalomtűrés
-
-```
-Fájdalomtűrés (K) + Edzettség (T)
-          vs
-          12
-```
-
-Ha a karakter az `S4` (halálosan sérült) kategóriába ér, egyszeri **([Fájdalomtűrés](kepzettsegek.primer/altalanos/fajdalomtures.md) + Edzettség)** képzettségpróbát kell dobnia **Nehéz** (`12`) célszám ellen.
-
-Sikertelen próba esetén a karakter elájul.\
-Siker esetén ezt a próbát a következő sebesüléskor kell csak újradobnia.
-
-🔆 A [Harci láz](kepzettsegek.primer/harci/harci_laz.md) képzettség bizonyos fokozatai felett szükségtelenné válik a fenti próba.
 
 ---
 
@@ -21412,8 +21384,6 @@ S4: 8 FP
 
 Gustav hátrálás közben belefejel a kovácsoltvas kapuba. `8 FP` a büntetése. Ezzel az `S4` (utolsó) kategóriába kerül.\
 Büntetése `TÉ:-5` (az alap `-9` helyett).
-
-Mivel `S4` kategóriába került, azonnal jön az [automatikus Fájdalomtűrés próba](061_04_fajdalomtures_sebesuleskor.md#s4-kateg%C3%B3ri%C3%A1s-f%C3%A1jdalomt%C5%B1r%C3%A9s) `12` (Nehéz) ellen **Edzettség** Tulajdonsággal. Ha elrontja, akkor el is ájul.
 
 Ha túléli a kalandot, akkor a "szerzett" `8 FP` gyógyulása `4 óra` alatt, a valós sebek okozta `ÉP` csökkenés gyógyulása pedig a [Gyógyulás](061_06_gyogyulas.md) fejezetben meghatározott ütemben történik.
 
@@ -21599,7 +21569,7 @@ A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képess�
     Merev mellvérteknél VÉ:+3 bónusz
     (min. 70% lefedettségnél)
 + Pajzs VÉ
-    Készületlenül, Meglepetésnél
+    Hátulról támadásnál
     pajzs VÉ nem adódik hozzá.
     Képzetlen Pajzshasználat esetén
     csak értékének fele számít be.
@@ -22854,21 +22824,21 @@ A zuhanás okozta sérülés függ a magasságtól, a talaj típusától, és a 
 
 ### Megégés
 
-```
-Elszenvedett SP
-
-k20
- +0: fáklya érintése / 1x
- +2: égő végtag / kör
- +5: égő felsőruházat / kör
-+10: égő teljes ruházat / kör
-```
+→ Kívülről ér a tűz: **Energia** [SFÉ](069_02_SFE.md#2-fajta-páncél-sfé-érték) véd.\
+→ Ruházat ég: nem véd semmilyen `SFÉ`.
 
 ```
-Σ SFÉ = viselt páncélrétegek száma
-
-Védővarázslatok adhatnak bónuszt.
+Fáklya érintése (1x)
+  → -5 + k20 SP
+  → Energia SFÉ véd
 ```
+
+Égő ruházat:
+
+- [Tűz ruhán - ég](065_03_03_negativ_helyzetek.md#tűz-ruhán---ég) harci helyzet
+- [Tűz ruhán - lángol](065_03_03_negativ_helyzetek.md#tűz-ruhán---lángol) harci helyzet
+
+🔆 Védővarázslatok adhatnak bónuszt.
 
 ---
 
@@ -23033,7 +23003,8 @@ A karakter ilyenkor [Puszta kéz](068_02_kozelharci_fegyverek.md) harcértékeiv
 
 ### Pajzs Harci helyzetekben
 
-Ha a karakter 🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) támadás áldozata, akkor a `pajzs VÉ` csak akkor adódik hozzá az aktuális `Védő Értékhez`, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik.
+🗡️[Hátulról támadás](065_03_01_pozitiv_helyzetek.md#hátulról-támadás) ellen a `pajzs VÉ` nem adódik hozzá az aktuális `Védő Értékhez`.\
+🗡️[Meglepetés](065_03_01_pozitiv_helyzetek.md#meglepetés) esetén viszont a pajzs `VÉ` számít.
 
 <br />
 
@@ -23604,19 +23575,6 @@ Gustav összesen `33 ÉP`-t vesztett: `S4` kategória.
 |  2S  |  2S  |  3V  |      |
 ```
 
-#### ⚜️ `S4` Fájdalomtűrés próba
-
-[`S4` kategóriába lépéskor](061_04_fajdalomtures_sebesuleskor.md) egyszeri képzettségpróba jár, különben a karakter elájul.
-
-```
-Fájdalomtűrés (8) + Edzettség (3) + k10
-  vs  12 (Nehéz)
-
-Hátrány-2 (Sérült (2))
-```
-
-A `11`-es alap mellett a `k10` legkisebb dobása (`1`) is eléri a `12`-t, így a próba biztosan sikerül, a Hátrány nem számít. A lovag talpon marad.
-
 ```
 Lord Gustav           Tetves
 ÉP: 7 / 40  (S4)      ÉP: 18 / 32  (S2)
@@ -23746,7 +23704,7 @@ Tetves
 - **Több támadás**: Tetves fürgébb (`2` támadás), ezért gyorsabban koptatja ellenfele `VÉ`-jét, de minden támadása `TÉ:-3`.
 - **Páncél**: a láncing `SFÉ`-je négy találatból háromnál `10` pontot nyelt el. Egyetlen sebzés volt igazán súlyos: a páncélt megkerülő Precíz támadás.
 - **Támadó taktika**: a végső körben mindkét fél a `VÉ`-jéből fizetett a `TÉ`-ért. A kockák Gustavnak kedveztek.
-- **Fájdalomtűrés**: a lovag magas Fájdalomtűrése miatt `S4`-ben is csak `TÉ:-6` levonást kapott, és az eszméletvesztés veszélye sem fenyegette.
+- **Fájdalomtűrés**: a lovag magas Fájdalomtűrése miatt `S4`-ben is csak `TÉ:-6` levonást kapott.
 
 ---
 
@@ -24134,7 +24092,7 @@ A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. 
 
 🔆 A [lények méretkülönbségéből](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) adódó `VÉ` módosító továbbra is hozzáadódik/levonódik a fenti  `1 + k20P` dobáshoz/dobásból.
 
-🔆  Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a KM csökkentheti a fenti `VÉ` bónuszt, akár `VÉ:+3`-ig is (ennyit a [Védő taktika](#védő-taktika) `3`-as fokozata ad).
+🔆 Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a Teljes Védekezés helyett a [Védő taktika](#védő-taktika) `MAX` fokozatát kell használnod.
 
 ---
 
@@ -24402,7 +24360,7 @@ Csak az 1. támadásra:
 
 🔆 [Támadó taktikával](065_02_harci_taktikak.md#támadó-taktika) használható
 
-🔆 Pajzs `VÉ` csak akkor számít, ha a támadás szemből, vagy a pajzsot tartó oldalról érkezik.
+🔆 Védekező pajzs `VÉ` értéke számít - kivéve, ha "[Hátulról támadás](#hátulról-támadás)" harci helyzetben támad az ellenfél.
 
 🔆 Készületlen ellenfél = Meglepetés hatásai.
 
@@ -25008,6 +24966,7 @@ Meggyulladt a ruhád egy ponton, még nem vészes, de hamar gond lehet.
 Hátrány-1 Támadó dobásra
 
 -5 + k20 SP / kör
+SFÉ nem számít
 ```
 
 #### ✖️ Megszűntetése (eloltás)
@@ -25029,6 +24988,7 @@ Lángol a ruhád, folyamatosan sebződsz, csak segítséggel olthatod el, vagy h
 Hátrány-2 Támadó dobásra
 
 0 + k20 SP / kör
+SFÉ nem számít
 ```
 
 #### ✖️ Megszűntetése (eloltás)
@@ -25160,7 +25120,7 @@ Egy fegyvertelen harcos jelentős hátrányban van egy fegyveressel szemben, ez�
 ```
 Puszta kéz harcértékei
 
-KÉ: -3, TÉ: -3, VÉ: -3
+TÉ: -3, VÉ: -3;  SP: -5
 ```
 
 🔆 Kapcsolódik:
@@ -26117,8 +26077,7 @@ A fenti módosító akkor is megjelenhet, ha az Ellenfél az alkalmazót már l�
   - [Rávetődés hátulról - egyszerűen](#rávetődés-hátulról---egyszerűen)
   - [Távoltartás](#távoltartás)
   - [Terelés](#terelés)
-  - [Véreztetés (1)](#véreztetés-1)
-  - [Véreztetés (2)](#véreztetés-2)
+  - [Véreztetés](#véreztetés)
 
 ---
 
@@ -26280,7 +26239,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - csak azokra támadhatsz így, akik mind közvetlenül ellened harcolnak
 - egyik ellenfeled sem lehet [Fegyverelőnyben](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) veled szemben
 
-❌ VÉ csökkentést az így végrehajtott támadás **NEM** okoz.
+🔆 VÉ csökkentés rontás esetén: az általad kiválasztott fél kapja
 
 🔆 Körönként maximum `1x` alkalmazható
 
@@ -26701,12 +26660,15 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 ---
 
-### Véreztetés (1)
+### Véreztetés
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟥 Erős követelmény: [Élettan](fortelyok.altalanos/elettan.md) fortély
 - Helyzetfüggő módosítók:
+  - Vérzés mértéke (dobás előtt kell bejelenteni):
+    - `0`: Közepes → [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
+    - `-2`: Erős → [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
   - Fegyver sebzés típus:
     - `-2`: Szúró
     - `+0`: Vágás egyenes penge
@@ -26714,29 +26676,10 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
     - `99`: Zúzó fegyver → a Manőver nem kísérelhető meg
 - **Hatás**:
   - HA Sebzésed átment az esetleges páncélon
-    - Státusz: [Vérző (1)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-1-k%C3%B6zepesen)
+    - Státusz: a bejelentett mérték szerint Vérző (1) vagy Vérző (2)
     - Nincs fegyver sebzés
-    - Vérző(1) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
-- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
-- Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
-
-### Véreztetés (2)
-
-- Nehézség: `12`
-- Fázisok: `Végrehajtás, Ellenpróba`
-- 🟥 Erős követelmény: [Élettan](fortelyok.altalanos/elettan.md) fortély
-- Helyzetfüggő módosítók:
-  - Fegyver sebzés típus:
-    - `-2`: Szúró
-    - `+0`: Vágás egyenes penge
-    - `+2`: Vágás íves penge
-    - `99`: Zúzó fegyver → a Manőver nem kísérelhető meg
-- **Hatás**:
-  - HA Sebzésed átment az esetleges páncélon
-    - Státusz: [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen)
-    - Nincs fegyver sebzés
-    - Vérző(2) Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
-- Speciális: Ha egy Vérző (1) Státuszú ellenfélre alkalmazod, simán átkerül [Vérző (2)](082_statuszok.md#%EF%B8%8F-v%C3%A9rz%C5%91-2-er%C5%91sen) Státuszba, nincs más extra. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
+    - A Státusz Hatása érvényesül minden körben (ebben is) amíg el nem állítják a vérzést.
+- Speciális: Ha egy Vérző (1) Státuszú ellenfélre (akár újra) alkalmazod, mindkét mértéknél átkerül Vérző (2) Státuszba. ([Újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` az Ellenpróba dobásra)
 - Speciális: ha egy Vérző (2) Státuszú ellenfélre alkalmazod, akkor csak simán **Sebzés dobást** teszel, nem lesz semmilyen más hatása. Ez igaz **Vérző** Státuszt okozó csapdákra is, amelyek ilyenkor sima `k20` Sebzést okoznak.
 
 ---
@@ -39071,23 +39014,22 @@ Lásd: [Lopakodás szituáció](lopakodas_rejtozes_es_eszlelese.md)
 ```
 Nehézség magasság alapján
 
- 1 m: 5
  2 m: 6
- 3 m: 8
+ 3 m: 9
  4 m: 9
- 5 m: 11
+ 5 m: 12
  6 m: 12
  7 m: 15
- 8 m: 16
- 9 m: 17
+ 8 m: 15
+ 9 m: 18
 10 m: 18
-11 m: 19
+11 m: 21
 12 m: 21
 ---
-13 m: 23
-14 m: 25
+13 m: 24
+14 m: 24
 15 m: 27
-16 m: 30
+16 m: 27
 ```
 
 ### Helyzetfüggő módosítók (dobásra)
@@ -39408,26 +39350,28 @@ Kapcsolódik: [Lovas Harc](../067_01_lovas_harc_szabalyai.md) fejezet
 ## `1.` Sebesülés fennmaradni → Képzettségpróba: Lovaglás + Önuralom
 
 ```
-Seb       Nehézség
-ÉP: 6-10      9
-ÉP: 11-15    12
-ÉP: 15+      15
+Nehézség = seb nagysága (ÉP)
+
+→ Legalább:   10 ÉP seb
+→ Legfeljebb: 18 Nehézség
 ```
 
-Ha sebet kap a lovas, akkor **Lovaglás** képzettségpróbát kell dobnia, hogy lássuk, leesik-e.\
+Ha a lovas egyszerre legalább `10 ÉP` sebet kap, akkor **Lovaglás** képzettségpróbát kell dobnia, hogy lássuk, leesik-e.\
 Ha sikertelen, leesik. Ekkor jön a lenti esés (Akrobatika) próba.
 
 <br />
 
 ---
 
-## `2.` Leestél hátasról → Képzettségpróba: Akrobatika + Ügyesség
+## `2.` Leestél hátasról → Képzettségpróba: Akrobatika + Ügyesség/Edzettség
+
+Az [Esés magasból](eses_magasbol.md) szituáció szerint: a hátas mozgása határozza meg, hány méteres esésnek számít.
 
 ```
-Hátas mozgása  Nehézség
- Áll,lassú        9
- Üget            15
- Vágtázik        18
+Hátas mozgása  Magasság  Nehézség
+ Áll, lassú       4 m        9
+ Üget             8 m       15
+ Vágtázik        10 m       18
 
 Helyzetfüggő Módosítók (dobásra)
 → Talaj jellege
@@ -39442,28 +39386,21 @@ Helyzetfüggő Módosítók (dobásra)
 
 ### Ha **légi** hátasról zuhansz le
 
-```
-Nehézség = MAX (
-         → fenti Nehézség (2. pont) ↑
-         → "Esés magasból" szituáció Nehézsége )
-```
-
-→ Szituáció: [Esés magasból](eses_magasbol.md)\
-→ Sebződés (`SP`): [Zuhanásnál](../064_02_08_sebzodes_hatasa.md#zuhan%C3%A1s) leírtak szerint számoljuk.
-
-A **nagyobb Nehézség** érték számít a két táblázatból.
+A fenti és a valós magasság közül a **nagyobb** számít, a Nehézségnél és a Sebződésnél is.
 
 <br />
 
 ### ❌ Rontott esés → Sebződés
 
-Hátasod mozgásától függően sebződsz. **SFÉ** nyilván **nem** számít.
+A [Zuhanás](../064_02_08_sebzodes_hatasa.md#zuhan%C3%A1s) szerint sebződsz. **SFÉ** nyilván **nem** számít.
 
 ```
+k20 + magasság (m)
+
 Hátas            SP
- Áll, Lassú   k20 +0 SP
- Üget         k20 +5 SP
- Vágtázik     k20+15 SP
+ Áll, lassú   k20 + 4
+ Üget         k20 + 8
+ Vágtázik     k20 + 10
 ```
 
 <br />
