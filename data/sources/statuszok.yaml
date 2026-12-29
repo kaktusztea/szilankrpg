@@ -846,7 +846,7 @@ státuszok:
   - fok: 3
     alcím: Sokk
     megjegyzések:
-    - text: "Nagyjából 10-20 percig tart, KM dönt. Az aktuális harci jelenetben a karakter nem képes részt venni."
+    - text: "Az aktuális harci jelenetben a karakter nem képes részt venni."
     - text: "Kijövetel: (20 - Önuralom) perc után enyhül 2. fokra."
     - text: "Kihozni valakit: Emberismeret + Érzékenység Képzettségpróba, Célszám 12 (Nehéz) → siker enyhíti 2. fokra. Mágiával kihozva 1, 2 vagy 3 szintet enyhít."
     - text: "Példák: természetes villám lecsap melléd; szakrális mágiák mellékhatása."

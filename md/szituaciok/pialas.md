@@ -9,7 +9,7 @@ Edzettség ellenpróba
 ### Pia bírása hányás nélkül
 
 ```
-Edzettség ellenpróba
+Edzettség próba
   részegség mértékével
   emelkedő Nehézséggel
 ```

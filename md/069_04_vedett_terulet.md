@@ -29,6 +29,7 @@ A páncél `SFÉ` értéke **mindig, minden találatnál érvényesül**, amenny
 
 - Nincs fedetlen terület, a Precíz támadás manőverek nem alkalmazhatóak, az `SFÉ` mindig érvényesül.
 - A páncél résein át nem lehet beszúrni.
+- **Kivétel**: a [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) extrával rendelkező fegyverrel a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) manőver ilyenkor is alkalmazható.
 
 ---
 

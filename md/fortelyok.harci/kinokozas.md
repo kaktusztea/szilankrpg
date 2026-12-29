@@ -23,9 +23,9 @@ Sebzésed: 1 ÉP
     2.fok: 15 Célszám
 ```
 
-Rontott próba: következő körben valamelyik alábbi **Státusz** módosítóival harcol (KM dönt):
+Rontott próba: következő körben valamelyik alábbi **Státusz** módosítóival harcol (KM dönt). A Státusz foka megegyezik a fortély fokával:
 
-- [Indulat (X)](../082_statuszok.md#%EF%B8%8F-indulat-1-harag)
-- [Félelem (X)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
+- 1.fok: [Indulat (1)](../082_statuszok.md#%EF%B8%8F-indulat-1-harag) vagy [Félelem (1)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
+- 2.fok: [Indulat (2)](../082_statuszok.md#%EF%B8%8F-indulat-2-gy%C5%B1l%C3%B6let) vagy [Félelem (2)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-2-retteg%C3%A9s)
 
 ---

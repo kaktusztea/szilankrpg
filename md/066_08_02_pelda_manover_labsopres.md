@@ -21,7 +21,7 @@ Manőver Alap: 1
 ```
 
 ```
-Gáncsolás manőver
+Földrevitel manőver
 
 Nehézsége: 8
 Fázisai
@@ -51,7 +51,7 @@ Tetves dobása
 
 Célszám: 9
  + 1: Rühes Manőver Alap
- + 8: Gáncsolás nehézsége
+ + 8: Földrevitel nehézsége
 ```
 
 ```

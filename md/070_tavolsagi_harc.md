@@ -30,6 +30,8 @@ CÉ + k20   vs   távolsági VÉ
 
 🔆 Fontos: Célzó dobás esetén **nincs** ❗ `-3` levonás az egy körön belül végzett újabb támadásokra, mint sima fegyveres harcnál. Minden dobás ugyanazzal az eredeti `CÉ` értékkel történik.
 
+🔆 Magas `k20` dobás itt is Előnyt ad a Sebzésdobásra: [Támadó dobás bónusza](064_02_07_sebzes.md#támadó-dobás-bónusza-sebzésdobásra).
+
 ---
 
 ## CÉ, VÉ számítása

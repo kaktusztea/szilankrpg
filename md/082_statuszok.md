@@ -772,7 +772,7 @@ Példa: becsapó villámvarázs (ez okozhat más Státuszt is mint például az 
 
 ### ✴️ Zavar (3) Sokk
 
-Nagyjából `10-20` percig tart, KM dönt. Az aktuális harci jelenetben nem képes részt venni.
+Az aktuális harci jelenetben nem képes részt venni.
 
 ```
 Automatikus kudarc

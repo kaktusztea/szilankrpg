@@ -13,7 +13,7 @@ Testőreid egy entitásként védelmeznek személyeket, területet vagy építm�
 
 ### Alapeset
 
-Az [Észlelés](../kepzettsegek.primer/harci/alakzatharc.md) képzettséget a [csoportos szellemi képzettségpróba](../030_06_02_csoportos_kepzettsegproba.md#️-2-csoportos-szellemi-képzettségpróba) szerint használja egy testőrcsapat.
+Az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md) képzettséget a [csoportos szellemi képzettségpróba](../030_06_02_csoportos_kepzettsegproba.md#️-2-csoportos-szellemi-képzettségpróba) szerint használja egy testőrcsapat.
 
 <br />
 

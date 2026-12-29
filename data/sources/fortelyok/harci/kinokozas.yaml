@@ -33,7 +33,7 @@ fokok:
     hatástext:
       - text: "Sebzésed: 1 ÉP."
       - text: "Áldozat: Fájdalomtűrés + Önuralom próba (Célszám: 12)."
-      - text: "Rontott próba: következő körben Indulat (X) vagy Félelem (X) Státusz (KM dönt)."
+      - text: "Rontott próba: következő körben Indulat (1) vagy Félelem (1) Státusz (KM dönt)."
     módosítók: ""
   - fok: 2
     követelménytext:
@@ -43,5 +43,5 @@ fokok:
     hatástext:
       - text: "Sebzésed: 1 ÉP."
       - text: "Áldozat: Fájdalomtűrés + Önuralom próba (Célszám: 15)."
-      - text: "Rontott próba: következő körben Indulat (X) vagy Félelem (X) Státusz (KM dönt)."
+      - text: "Rontott próba: következő körben Indulat (2) vagy Félelem (2) Státusz (KM dönt)."
     módosítók: ""
