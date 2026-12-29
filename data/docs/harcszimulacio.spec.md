@@ -892,7 +892,7 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Közrefogás | Semlegesíti az ellenfél Fegyverelőnyét → Fegyverazonosság |
 | Fegyverrántás váratlanul | Kezdeményezés a fegyver mérete szerint: tőr méretű alapdobás, kard méretű Hátrány-1, csatabárd méretű Hátrány-2 (KM). `Fegyverrántás` fortély: ké_dobás Előny+1 / +2 (nettó szint clamp [-2,+2]) |
 | Fegyverrántás meglepetésből | ké_dobás Előny+1; nyert kezdeményezésnél a Meglepetés helyzet is jár |
-| Lovas harc / Léglovas harc | Fortély nélkül (**0.fok alapeset**): `TÉ -9, VÉ -9`. Fortély 1/2/3.fok: `TÉ/VÉ +3/+6/+9`. Fegyverhossz +2 kategória minden fokon, képzetlenül is (min_fegyverméret 3 követelmény, csak figyelmeztet). Kétkezes fegyver nem forgatható, másfélkezes csak egy kézzel (§3.10c). Hárítófegyver és kétkezes harc nem használható, pajzs igen |
+| Lovas harc / Léglovas harc | Fortély nélkül (**0.fok alapeset**): `TÉ -9, VÉ -9`. Fortély 1/2/3.fok: `TÉ/VÉ +3/+6/+9`. Fegyverhossz +2 kategória minden fokon, képzetlenül is (min_fegyverméret 3 követelmény, csak figyelmeztet). Kétkezes kézifegyver nem forgatható, másfélkezes csak egy kézzel (§3.10c). Hárítófegyver és kétkezes harc nem használható, pajzs igen |
 | Harci szekér | `Harci kocsihajtás`: TÉ/VÉ +8 / +12 |
 | Páros harc | `Páros harc` fortély: TÉ/VÉ +2/+4/+6, KÉ +1 |
 | Közönség előtt | `Gladiátor közönsége`: TÉ +3 |

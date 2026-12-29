@@ -42,7 +42,7 @@ A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverr
 
 Az egyik kezed a kantárt fogja, ezért:
 
-- **Kétkezes** fegyver hátasról nem forgatható.
+- **Kétkezes** kézifegyver hátasról nem forgatható. Íjra, nyílpuskára, hajítófegyverre ez nem vonatkozik, lásd: [Lövés hátasról](#lövés-hátasról).
 - **Másfélkezes** fegyver hátasról csak egy kézzel forgatható, a [Másfélkezes fegyverek egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva) szabály szerint.
 - **Hárítófegyver** és **kétkezes harc** (két fegyverrel) hátasról nem használható.
 - **Pajzs** használható, mert a karodra van szíjazva.
