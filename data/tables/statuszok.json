@@ -1628,7 +1628,7 @@
         "alcím": "Sugallat",
         "megjegyzések": [
           {
-            "text": "Önuralom Tulajdonságpróbát kell dobni, hogy a karakter ellen tud-e állni a késztetésnek."
+            "text": "Önuralom Tulajdonságpróbát kell dobni 5 (Nehéz) Nehézség ellen, hogy a karakter ellen tud-e állni a késztetésnek."
           },
           {
             "text": "Példa: Kleptománia - \"El kéne lopni valamit...\""
@@ -1642,7 +1642,7 @@
             "mód": "szöveges",
             "cél": "tulajdonságpróba",
             "alcél": "tulajdonság:önuralom",
-            "megjegyzés": "Automatikus próba - Önuralom (12)",
+            "megjegyzés": "Automatikus próba - Önuralom (5)",
             "hatás_id": "automatikus_próba",
             "hatás_név": "Automatikus Tulajdonság/Képzettségpróba: Tulajdonságpróba"
           }
@@ -1652,6 +1652,9 @@
         "fok": 2,
         "alcím": "Vágy",
         "megjegyzések": [
+          {
+            "text": "Önuralom Tulajdonságpróba, Nehézség: 5 (Nehéz)."
+          },
           {
             "text": "Példa: Alkoholizmus - 2. fok: Hátrány-1 (Alkoholista)."
           }
@@ -1671,6 +1674,9 @@
         "fok": 3,
         "alcím": "Kényszer",
         "megjegyzések": [
+          {
+            "text": "Önuralom Tulajdonságpróba, Nehézség: 5 (Nehéz)."
+          },
           {
             "text": "Példa: Alkoholizmus - 3. fok: Hátrány-2 (Masszív alkoholista)."
           }

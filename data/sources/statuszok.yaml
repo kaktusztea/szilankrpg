@@ -525,17 +525,18 @@ státuszok:
   - fok: 1
     alcím: Sugallat
     megjegyzések:
-    - text: "Önuralom Tulajdonságpróbát kell dobni, hogy a karakter ellen tud-e állni a késztetésnek."
+    - text: "Önuralom Tulajdonságpróbát kell dobni 5 (Nehéz) Nehézség ellen, hogy a karakter ellen tud-e állni a késztetésnek."
     - text: "Példa: Kleptománia - \"El kéne lopni valamit...\""
     - text: "Példa: Alkoholizmus (\"Igyak piát?\") - 1. fok: Önuralom tulajdonságpróba (Nagyivó)."
     hatások:
     - hatás: automatikus_próba
       cél: tulajdonságpróba
       alcél: "tulajdonság:önuralom"
-      megjegyzés: Önuralom (12)
+      megjegyzés: Önuralom (5)
   - fok: 2
     alcím: Vágy
     megjegyzések:
+    - text: "Önuralom Tulajdonságpróba, Nehézség: 5 (Nehéz)."
     - text: "Példa: Alkoholizmus - 2. fok: Hátrány-1 (Alkoholista)."
     hatások:
     - hatás: hátrány
@@ -545,6 +546,7 @@ státuszok:
   - fok: 3
     alcím: Kényszer
     megjegyzések:
+    - text: "Önuralom Tulajdonságpróba, Nehézség: 5 (Nehéz)."
     - text: "Példa: Alkoholizmus - 3. fok: Hátrány-2 (Masszív alkoholista)."
     hatások:
     - hatás: hátrány

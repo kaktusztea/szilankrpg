@@ -484,7 +484,7 @@ Automatikus Tulajdonságpróba
   Önuralom
 ```
 
-**Önuralom** Tulajdonságpróbát kell dobnod (`12`), hogy ellen tudsz-e állni a késztetésnek.
+**Önuralom** Tulajdonságpróbát kell dobnod `5` (Nehéz) Nehézség ellen, hogy ellen tudsz-e állni a késztetésnek.
 
 ### ✴️ Késztetés (2) Vágy
 
@@ -493,7 +493,7 @@ Hátrány-1
   Önuralom Tulajdonságpróbára
 ```
 
-**Önuralom** Tulajdonságpróbát kell dobnod `Hátrány-1` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
+**Önuralom** Tulajdonságpróbát kell dobnod `5` (Nehéz) Nehézség ellen, `Hátrány-1` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
 
 ### ✴️ Késztetés (3) Kényszer
 
@@ -501,7 +501,7 @@ Hátrány-1
 Hátrány-2 Önuralom Tulajdonságpróbára
 ```
 
-**Önuralom** Tulajdonságpróbát kell dobnod `Hátrány-2` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
+**Önuralom** Tulajdonságpróbát kell dobnod `5` (Nehéz) Nehézség ellen, `Hátrány-2` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
 
 #### ⚡ Példák
 
