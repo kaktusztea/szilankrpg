@@ -3244,13 +3244,13 @@ input:  két próba (Tulajdonság- vagy Képzettségpróba, §37.1 / §37.2), mi
   Biztos siker (dobás nélkül) → +∞   (minden dobást ver)
   tiltott / Lehetetlen       → -∞   (mindenkinek kikap)
 egy kör: győztes = a nagyobb érték; egyenlő (két ∞ is) → döntetlen (győztes: nincs)
-  döntetlen: a hatás is döntetlen; a KM indokolt esetben új ellenpróbát rendelhet el
+  döntetlen: a hatás is döntetlen; ha kell győztes, ugyanaz az ellenpróba ismétlődik
+    (Tulajdonság- és Képzettség-ellenpróbánál egyformán)
 összetett ellenpróba: darab = páratlan, 1..9 kör; győztes = aki több kört nyert (egyenlő → döntetlen)
 output: { győztes: próbázó | ellenfél | döntetlen, körönkénti próba-eredmények }
 ```
 
-Nem gépesített: döntetlen után új ellenpróba (KM), ill. Tulajdonság-ellenpróbánál, ha patt nem lehetséges, újradobás csak
-k6-tal, Tulajdonság nélkül (md/010_05_04).
+Nem gépesített: döntetlen után az ellenpróba megismétlése (KM dönt).
 
 ### 37.9 Szituáció-próbák
 

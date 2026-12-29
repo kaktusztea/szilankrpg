@@ -258,7 +258,9 @@ Hasonló szituáció: [Mászás képzettségpróbára összetett példa](szituac
 
 ## Döntetlen ellenpróba
 
-Ha az ellenpróbában a két fél által dobott értékek egyenlően, a végeredmény döntetlen. Ekkor egyik fél sem kerekedik felül és a KM is így meséli le a szituációt. Ha szükséges, a KM új ellenpróbát rendelhet el.
+Ha az ellenpróbában a két fél által elért értékek egyenlőek, a végeredmény döntetlen. Ekkor egyik fél sem kerekedik felül és a KM is így meséli le a szituációt. Ha mindenképp kell győztes, ugyanazt az ellenpróbát ismétlitek meg.
+
+🔆 Ez a szabály a [Tulajdonság ellenpróbára](010_05_04_tulajdonsagproba.md#tulajdonság-ellenpróba) is érvényes.
 
 <br />
 
