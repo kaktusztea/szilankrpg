@@ -13,7 +13,7 @@ Ez írja le a képzettség használatát.
 - [Alakzat: támadó](../../fortelyok.harci/alakzat_tamado.md) fortély
 - [Alakzat: védekező](../../fortelyok.harci/alakzat_vedekezo.md) fortély
 - [Harci iskola](../../fortelyok.szabad/harci_iskola.md) Szabad Fortély
-- [Csoportos szellemi képzettségpróba](../../030_06_02_csoportos_kepzettsegproba.md#️-2-csoportos-szellemi-képzettségpróba) szerint használja egy testőrcsapat.
+- Csapatban a **legalacsonyabb** Alakzatharc szint számít, mint a [csoportos fizikai képzettségpróbánál](../../030_06_02_csoportos_kepzettsegproba.md#️-1-csoportos-fizikai-képzettségpróba). Dobni nem kell rá.
 - [Vezető: Alakzatparancsnok](../../fortelyok.harci/vezeto_alakzatparancsnok.md) fortély: alakzat vezetése esetén bónuszt ad.
 
 ---
