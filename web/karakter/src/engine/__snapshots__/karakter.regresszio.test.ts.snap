@@ -191,7 +191,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
       ],
       "érzékenység": [
         {
-          "leírás": "Szájról olvasás (1): Érzékenység próba célszám csökkentés (szájról olvasás)",
+          "leírás": "Szájról olvasás (1): Érzékenység próba dobására (szájról olvasás)",
           "érték": 3,
         },
       ],
@@ -446,7 +446,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
       ],
       "érzékenység": [
         {
-          "leírás": "Szájról olvasás (1): Érzékenység próba célszám csökkentés (szájról olvasás)",
+          "leírás": "Szájról olvasás (1): Érzékenység próba dobására (szájról olvasás)",
           "érték": 3,
         },
       ],
@@ -1198,7 +1198,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
       ],
       "érzékenység": [
         {
-          "leírás": "Szájról olvasás (1): Érzékenység próba célszám csökkentés (szájról olvasás)",
+          "leírás": "Szájról olvasás (1): Érzékenység próba dobására (szájról olvasás)",
           "érték": 3,
         },
       ],
@@ -1588,7 +1588,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
       ],
       "érzékenység": [
         {
-          "leírás": "Szájról olvasás (1): Érzékenység próba célszám csökkentés (szájról olvasás)",
+          "leírás": "Szájról olvasás (1): Érzékenység próba dobására (szájról olvasás)",
           "érték": 3,
         },
       ],

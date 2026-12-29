@@ -81,7 +81,7 @@ Egyes komplikáltabb álcák, például "Th4rr pap" megalkotásához a KM megkö
 
 Mindenkinek - aki legalább `3.szinten` bírja ezt a képzettséget -, van egy választható archetípusa, amely egész élete során megmarad.
 
-Erre az `1 db` archetípusra mindig `-3` kedvezményt kapsz képzettségpróbád Nehézségére.
+Erre az `1 db` archetípusra mindig `+3` módosítót kapsz képzettségpróbád dobására (ez a fenti "Archetípus - Kiemelt" sor).
 
 Nem számszerűsítjük, de olyan archetípust választhatsz, amelyet jellemzően gyakran, visszatérően használsz.
 

@@ -2,14 +2,16 @@
 
 Gyakori eset, hogy városban, vagy egyéb lakott településen kell nyomokat kiszúrni, értelmezni. A nyomok *követése* városi környezetben nem értelmezhető - kivéve az olyan egyértelmű jeleket, mint például a vérnyomok, de ezeket bárki képes követni.
 
-### Általános célszám módosítók 🎲
+### Általános dobásmódosítók 🎲
 
 ```
-+3: Kapkodós, időnyomás alatt
+-3: Kapkodós, időnyomás alatt
 +0: némi idő után abba kell hagynod,
     mert feltűnne a hiányod
--3: ráérős, nincs időnyomás
++3: ráérős, nincs időnyomás
 ```
+
+Az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md) képzettség "Keresés" módosítói ilyenkor nem járnak mellé.
 
 ---
 

@@ -3264,13 +3264,12 @@ input:  szituáció, ág (egy ágnál elhagyható), oldalanként: ki, tulajdons�
         + a próba saját opciói (§37)
 ág → próba-típus: `képzettség` van → Képzettségpróba, különben Tulajdonságpróba; tulajdonság ∈ ág.tulajdonság
 módosítók: az ág `módosítók[]` listájából névvel választva; egy `csoport`-ból legfeljebb egy
-  dobás-módosító = Σ (nem `nehézségre` jelölt) + a próba saját `módosító`-ja
-  célszám-módosító = Σ (`nehézségre: true`)            // az md "célszám módosító"-ja
+  dobás-módosító = Σ (választott módosítók) + a próba saját `módosító`-ja
 HA az ágnak nincs ellenpróbája:
   nehézség = ág.nehézség[sor] (tábla: {érték, feltétel})  VAGY  a KM által adott érték (tábla nélküli ágnál)
-  célszám = nehézség.érték + célszám-módosító; a próba a §37.1 / §37.2 szerint
+  célszám = nehézség.érték; a próba a §37.1 / §37.2 szerint
 HA az ágnak ellenpróbája van (ág.ellenpróba: képzettség?, tulajdonság[], módosítók[]):
-  nincs nehézség; a másik fél ugyanígy állítja össze a próbáját (a `nehézségre` módosítók itt nem értelmezettek);
+  nincs nehézség; a másik fél ugyanígy állítja össze a próbáját;
   feloldás: §37.8 (összetett ellenpróba: darab)
 output: { szituáció, ág, nehézség | ellenpróba-módosítók, a próba / ellenpróba eredménye }
 ```

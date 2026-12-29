@@ -33,7 +33,7 @@ fokok:
         érték: 6
         típus: "képzettség"
     hatástext:
-      - text: "A Mászás képzettségpróba rontása után a megkapaszkodás Nehézség büntetése rád nem vonatkozik."
+      - text: "A Mászás képzettségpróba végzetes rontása után a mentődobás -3 módosítója rád nem vonatkozik."
     módosítók: ""
     próba_enyhítések:
       - képzettség: "mászás"

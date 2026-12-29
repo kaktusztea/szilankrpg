@@ -120,8 +120,7 @@ képzettség / fortély "Kapcsolódó szituációk" linkjeit (`kapcsolódik`).
 - `ág`: a szituáció próba-ágának id-je (egy ágnál elhagyható); `tulajdonság`: ha az ág többet kínál; `képzettség`: ha az ág
   csak az alapot adja ("harcmodor" → `harcmodor/kardvívás`), az elem.
 - `sor`: a nehézség-tábla sorindexe; tábla nélküli ágnál `nehézség` (a KM adja).
-- `módosítók`: az ág nevesített dobásmódosítói (egy `csoport`-ból egy), összegük a próba `módosító`-ja; a `nehézségre`
-  jelölésűek (az md célszám-módosítói) a nehézséghez adódnak (az eredmény `nehézség.érték`-e a tábla-érték marad).
+- `módosítók`: az ág nevesített dobásmódosítói (egy `csoport`-ból egy), összegük a próba `módosító`-ja.
 - Ellenpróbás ágnál `ellenfél: { ki, tulajdonság?, módosítók?, + próba-opciók }`, `darab`: összetett ellenpróba (páratlan, 1-9).
 - Próba-opciók (mindkét félnél): `eh`, `érzék`, `szituációs`, `összetett`, `kiterjesztések`, `helyzetfüggő`, `helyettesítés`,
   `vállalás`, `fizikai`, `fortélyBónuszok`, `módosító` - a próba-lépés ellenőrzésével.

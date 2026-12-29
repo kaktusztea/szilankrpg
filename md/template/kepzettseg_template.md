@@ -1,12 +1,31 @@
-## Képzettség neve
+## 🔵 Képzettség neve
 
-⭕ Leírás ide jön
+⭕ Leírás ide jön. Primer képzettség-e, próba / ellenpróba dobható-e. ⭕
 
 ### ⭕ Próba / Próba speciális
 
-<--- Csak akkor  kell ez a szekció, ha nem dobható --->
+<--- Csak akkor kell ez a szekció, ha nem dobható --->
 
 ⭕Nincs, csak biztos tudásból
+
+### Helyzetfüggő módosítók
+
+⭕ A módosító mindig a dobásra jár, a Nehézség fix. Jelölés: 1️⃣ egy sor választható, 🔀 több sor is. ⭕
+
+#### ⚜️ Kategória neve 1️⃣
+
+```
+-3: ⭕TODO⭕
+ 0: ⭕TODO⭕
++3: ⭕TODO⭕
+```
+
+---
+
+### Követelmény
+
+⭕ ha ez egy fortély, akkor tegyük az "Erős kiterjesztés" szekcióba.⭕
+⭕ ((ha nincs, törölni))
 
 ### Domináns Tulajdonságok
 
@@ -16,26 +35,21 @@
 
 ⭕TODO  ((fortély, más képzettség ahol ez a képzettség említve van. Ha nincs, törölni))⭕
 
-### Szituációk
-
-⭕TODO⭕ Ha van kapcsolódó szituáció, akkor itt linkelni.
-
-### Követelmény
-
-⭕ ha ez egy fortély, akkor tegyük az "Erős kiterjesztés" szekcióba.⭕
-⭕ ((ha nincs, törölni))
-
-### Normál kiterjesztés
+### 🟨 Normál kiterjesztés
 
 ⭕TODO. Ha nincs, törölni⭕
 
-### Erős kiterjesztés
+### 🟥 Erős kiterjesztés
 
-⭕TODO. Ha nincs, törölni.
+⭕TODO. Ha nincs, törölni⭕
+
+### Szituációk
+
+⭕TODO. Ha van kapcsolódó szituáció, akkor itt linkelni. Ha nincs, törölni⭕
 
 ### Bónuszok
 
-⭕TODO⭕
+⭕TODO. Ha nincs, törölni⭕
 
 <br />
 
@@ -83,10 +97,4 @@
 
 ⭕TODO⭕
 
-<br />
-
 ---
-
-### Célszám módosító körülmények
-
-- ⭕TODO⭕

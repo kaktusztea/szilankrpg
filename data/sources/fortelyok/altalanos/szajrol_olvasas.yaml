@@ -29,7 +29,7 @@ fokok:
     típus: "fortély"
   hatástext: 
   - text: "Beszéd szájról olvasása szituációban az Érzékenység Tulajdonságpróba\
-      \ Célszámára -3 módosítót kapsz."
+      \ dobására +3 módosítót kapsz."
   módosítók: 
   - cél: "tulajdonságpróba"
     érték: 3
@@ -37,5 +37,5 @@ fokok:
     forrás: ""
     arány: 0
     feltétel: ""
-    megjegyzés: "Érzékenység próba célszám csökkentés (szájról olvasás)"
+    megjegyzés: "Érzékenység próba dobására (szájról olvasás)"
     alcél: "tulajdonság:érzékenység"

@@ -52,7 +52,7 @@
       {
         "fok": 1,
         "hatás": [
-          "A Mászás képzettségpróba rontása után a megkapaszkodás Nehézség büntetése rád nem vonatkozik."
+          "A Mászás képzettségpróba végzetes rontása után a mentődobás -3 módosítója rád nem vonatkozik."
         ],
         "követelmény": [
           "Mászás - 6.szint"
@@ -1428,7 +1428,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Beszéd szájról olvasása szituációban az Érzékenység Tulajdonságpróba Célszámára -3 módosítót kapsz."
+          "Beszéd szájról olvasása szituációban az Érzékenység Tulajdonságpróba dobására +3 módosítót kapsz."
         ],
         "követelmény": [
           "Nyelvismeret - Udvari szint (az épp beszélt nyelvre). Jól látható legyen a célszemély szája."
@@ -1448,7 +1448,7 @@
             "forrás": "",
             "arány": 0,
             "feltétel": "",
-            "megjegyzés": "Érzékenység próba célszám csökkentés (szájról olvasás)",
+            "megjegyzés": "Érzékenység próba dobására (szájról olvasás)",
             "alcél": "tulajdonság:érzékenység"
           }
         ],
@@ -7722,7 +7722,7 @@
       {
         "fok": 1,
         "hatás": [
-          "Komplexitás - Mozgatás esetén -3 Nehézség könnyítés."
+          "Komplexitás - Mozgatás esetén +3 a dobásra."
         ],
         "követelmény": [],
         "követelmények": [],
@@ -7732,7 +7732,7 @@
       {
         "fok": 2,
         "hatás": [
-          "Komplexitás - Mozgatás esetén -6 Nehézség könnyítés."
+          "Komplexitás - Mozgatás esetén +6 a dobásra."
         ],
         "követelmény": [],
         "követelmények": [],

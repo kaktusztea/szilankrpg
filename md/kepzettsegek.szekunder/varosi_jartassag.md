@@ -53,11 +53,12 @@ Emlékezet, Intelligencia
 Segít a [Helyismeret](../fortelyok.kiemelt/helyismeret.md) gyorsabb megszerzésében: sikeres dobás esetén 1 hét után megkapod a Helyismeret fortélyt az adott településre.
 
 ```
-Célszám: 9 + város méret módosítója
+Nehézség: 9
 
--1: kisváros
- 0: város
-+2: nagyváros
+Dobásmódosító (város mérete)
+ +1: kisváros
+  0: város
+ -2: nagyváros
 ```
 
 <br />

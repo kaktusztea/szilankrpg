@@ -607,8 +607,8 @@ export interface TavfegyverAlap {
   megjegyzés: string;
 }
 
-/** Dobásmódosító of a szituáció (or with `nehézségre`: added to the target); at most one per `csoport`. */
-export interface SzituációMódosító { név: string; érték: number; csoport?: string; nehézségre?: boolean }
+/** Dobásmódosító of a szituáció; at most one per `csoport`. */
+export interface SzituációMódosító { név: string; érték: number; csoport?: string }
 
 /** One side's próba in a szituáció: no `képzettség` → tulajdonságpróba. */
 export interface SzituációPróbaFél {

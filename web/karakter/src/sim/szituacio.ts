@@ -75,8 +75,8 @@ export function szituáció(l: SzituációLépés, data: GameData, futtatPróba:
       if (l.sor !== undefined || l.nehézség === undefined) throw new SimHiba(`${sz.id}/${p.id}: nincs nehézség-tábla, nehézség kell (a KM adja)`);
       nehézség = { érték: l.nehézség, feltétel: null };
     }
-    const { lépés, módosítók, nehézségMód } = félLépés(l, p, `${sz.id}/${p.id}`);
-    return { ...fej, nehézség, módosítók, ...futtatPróba({ ...lépés, nehézség: nehézség.érték + nehézségMód }) };
+    const { lépés, módosítók } = félLépés(l, p, `${sz.id}/${p.id}`);
+    return { ...fej, nehézség, módosítók, ...futtatPróba({ ...lépés, nehézség: nehézség.érték }) };
   }
   if (l.sor !== undefined || l.nehézség !== undefined) throw new SimHiba(`${sz.id}/${p.id}: ellenpróba, nincs nehézség`);
   if (!l.ellenfél) throw new SimHiba(`${sz.id}/${p.id}: ellenpróba, ellenfél kell`);
@@ -97,7 +97,7 @@ export function ellenpróba(l: EllenpróbaLépés, futtatPróba: FuttatPróba) {
 }
 
 /** Szituáció side → próba step: tulajdonság choice, named modifiers summed into `módosító`. */
-function félLépés(f: SzituációFél, def: SzituációPróbaFél, ctx: string): { lépés: PróbaLépés; módosítók: SzituációMódosító[]; nehézségMód: number } {
+function félLépés(f: SzituációFél, def: SzituációPróbaFél, ctx: string): { lépés: PróbaLépés; módosítók: SzituációMódosító[] } {
   if (f.képzettség !== undefined && !(def.képzettség && f.képzettség.startsWith(`${def.képzettség}/`))) {
     throw new SimHiba(`${ctx}: képzettség csak a "${def.képzettség ?? '-'}" eleme lehet ("${def.képzettség}/<elem>")`);
   }
@@ -116,7 +116,7 @@ function félLépés(f: SzituációFél, def: SzituációPróbaFél, ctx: string
   const opciók = Object.fromEntries(Object.entries(f).filter(([k]) => !SZITUÁCIÓ_SAJÁT.includes(k)));
   const idegen = Object.keys(opciók).filter(k => !PRÓBA_OPCIÓK.includes(k));
   if (idegen.length) throw new SimHiba(`${ctx}: ismeretlen mező: ${idegen.join(', ')}`);
-  const össz = módosítók.reduce((s, m) => s + (m.nehézségre ? 0 : m.érték), 0) + ((opciók.módosító as number | undefined) ?? 0);
+  const össz = módosítók.reduce((s, m) => s + m.érték, 0) + ((opciók.módosító as number | undefined) ?? 0);
   return {
     lépés: {
       ...opciók,
@@ -125,7 +125,6 @@ function félLépés(f: SzituációFél, def: SzituációPróbaFél, ctx: string
       ...(össz ? { módosító: össz } : {}),
     },
     módosítók,
-    nehézségMód: módosítók.reduce((s, m) => s + (m.nehézségre ? m.érték : 0), 0),
   };
 }
 

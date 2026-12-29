@@ -33,13 +33,11 @@ def _szam_az_md_ben(szoveg, v, elojeles):
     return re.search(rf'(?<!\d){v}(?!\d)', szoveg)
 
 
-def _modosito_hibak(ctx, mods, md, ellen=False):
+def _modosito_hibak(ctx, mods, md):
     hibak = []
     for mo in mods or []:
-        if set(mo) - {'név', 'érték', 'csoport', 'nehézségre'} or not mo.get('név') or not isinstance(mo.get('érték'), int):
-            hibak.append(f"{ctx}: módosító {{név, érték: egész, csoport?, nehézségre?}} kell: {mo}")
-        elif mo.get('nehézségre') and ellen:
-            hibak.append(f"{ctx}: ellenpróbában nincs nehézség (nehézségre: {mo['név']})")
+        if set(mo) - {'név', 'érték', 'csoport'} or not mo.get('név') or not isinstance(mo.get('érték'), int):
+            hibak.append(f"{ctx}: módosító {{név, érték: egész, csoport?}} kell: {mo}")
         elif not _szam_az_md_ben(md, mo['érték'], True):
             hibak.append(f"{ctx}: a módosító ({mo['név']}: {mo['érték']:+d}) nem szerepel az md-ben")
     return hibak
@@ -86,7 +84,7 @@ def szituacio_hibak(src=SOURCES_DIR, md_dir=MD_DIR):
                 with open(ut, encoding='utf-8') as fh:
                     md = fh.read()
             hibak += _proba_hibak(pctx, p, md, kepz_ref_hiba)
-            hibak += _modosito_hibak(pctx, p.get('módosítók'), md, bool(p.get('ellenpróba')))
+            hibak += _modosito_hibak(pctx, p.get('módosítók'), md)
             if p.get('nehézség') and p.get('ellenpróba'):
                 hibak.append(f"{pctx}: nehézség és ellenpróba együtt nem")
             for n in p.get('nehézség') or []:
@@ -98,7 +96,7 @@ def szituacio_hibak(src=SOURCES_DIR, md_dir=MD_DIR):
             if e:
                 validate_schema('szituacio', [e], f"{pctx} ellenpróba", root_key='ellenpróba')
                 hibak += _proba_hibak(f"{pctx} ellenpróba", e, md, kepz_ref_hiba)
-                hibak += _modosito_hibak(f"{pctx} ellenpróba", e.get('módosítók'), md, True)
+                hibak += _modosito_hibak(f"{pctx} ellenpróba", e.get('módosítók'), md)
     return hibak
 
 

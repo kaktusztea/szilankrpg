@@ -1327,9 +1327,8 @@
       "módosítók": [
         {
           "név": "kapkodós, időnyomás",
-          "érték": 3,
-          "csoport": "idő",
-          "nehézségre": true
+          "érték": -3,
+          "csoport": "idő"
         }
       ],
       "próba": "képzettség",
@@ -1388,8 +1387,8 @@
       "kiterjesztőFortélyok": [
         "keresés_rejtés"
       ],
-      "bázis": 6,
-      "célszám": 15,
+      "bázis": 3,
+      "célszám": 12,
       "ellenpróba": false,
       "ehSzint": 0,
       "ehForrásSzint": 0,
@@ -1404,7 +1403,7 @@
         ],
         "eredmény": 4
       },
-      "összeg": 10,
+      "összeg": 7,
       "siker": false,
       "felirat": "Sikertelen",
       "összetett": null,

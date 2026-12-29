@@ -29,11 +29,11 @@ fokok:
     követelménytext: []
     követelmények: ""
     hatástext:
-      - text: "Komplexitás - Mozgatás esetén -3 Nehézség könnyítés."
+      - text: "Komplexitás - Mozgatás esetén +3 a dobásra."
     módosítók: ""
   - fok: 2
     követelménytext: []
     követelmények: ""
     hatástext:
-      - text: "Komplexitás - Mozgatás esetén -6 Nehézség könnyítés."
+      - text: "Komplexitás - Mozgatás esetén +6 a dobásra."
     módosítók: ""

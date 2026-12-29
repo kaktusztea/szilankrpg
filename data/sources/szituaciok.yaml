@@ -470,16 +470,16 @@ szituációk:
         képzettség: "észlelés"
         tulajdonság: ["érzékenység"]
         módosítók:
-          - { név: "kapkodós, időnyomás", érték: 3, csoport: "idő", nehézségre: true }
-          - { név: "ráérős", érték: -3, csoport: "idő", nehézségre: true }
-        megjegyzés: "Nehézség: KM. Kiterjesztés: Keresés/rejtés."
+          - { név: "kapkodós, időnyomás", érték: -3, csoport: "idő" }
+          - { név: "ráérős", érték: 3, csoport: "idő" }
+        megjegyzés: "Nehézség: KM. Kiterjesztés: Keresés/rejtés. Az Észlelés Keresés módosítói nem járnak mellé."
       - id: "értelmezés"
         név: "Nyomok értelmezése"
         képzettség: "nyomozás"
         tulajdonság: ["intelligencia"]
         módosítók:
-          - { név: "kapkodós, időnyomás", érték: 3, csoport: "idő", nehézségre: true }
-          - { név: "ráérős", érték: -3, csoport: "idő", nehézségre: true }
+          - { név: "kapkodós, időnyomás", érték: -3, csoport: "idő" }
+          - { név: "ráérős", érték: 3, csoport: "idő" }
         megjegyzés: "Nehézség: KM. Kiterjesztés (egy): Heraldika, Jogismeret, Pénzügyek, Rejtjelfejtő."
       - id: "rejtett"
         név: "Rejtett nyomok, tárgyak elrejtése / megtalálása"

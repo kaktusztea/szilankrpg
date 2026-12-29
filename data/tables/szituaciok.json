@@ -916,18 +916,16 @@
         "módosítók": [
           {
             "név": "kapkodós, időnyomás",
-            "érték": 3,
-            "csoport": "idő",
-            "nehézségre": true
+            "érték": -3,
+            "csoport": "idő"
           },
           {
             "név": "ráérős",
-            "érték": -3,
-            "csoport": "idő",
-            "nehézségre": true
+            "érték": 3,
+            "csoport": "idő"
           }
         ],
-        "megjegyzés": "Nehézség: KM. Kiterjesztés: Keresés/rejtés."
+        "megjegyzés": "Nehézség: KM. Kiterjesztés: Keresés/rejtés. Az Észlelés Keresés módosítói nem járnak mellé."
       },
       {
         "id": "értelmezés",
@@ -939,15 +937,13 @@
         "módosítók": [
           {
             "név": "kapkodós, időnyomás",
-            "érték": 3,
-            "csoport": "idő",
-            "nehézségre": true
+            "érték": -3,
+            "csoport": "idő"
           },
           {
             "név": "ráérős",
-            "érték": -3,
-            "csoport": "idő",
-            "nehézségre": true
+            "érték": 3,
+            "csoport": "idő"
           }
         ],
         "megjegyzés": "Nehézség: KM. Kiterjesztés (egy): Heraldika, Jogismeret, Pénzügyek, Rejtjelfejtő."

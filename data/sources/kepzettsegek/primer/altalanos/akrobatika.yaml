@@ -12,9 +12,9 @@ próba: "dobható"
 domináns_tulajdonságok: ["Ügyesség", "Gyorsaság"]
 mesterbónuszok:
   - szint: 9
-    leírás: "Ugrásmagasság duplázódik. Esés magasból nehézség: -3."
+    leírás: "Ugrásmagasság duplázódik. Esés magasból: +3 a dobásra."
   - szint: 12
-    leírás: "Ugrásmagasság háromszorozódik. Esés lassítása. Esés nehézség: -6."
+    leírás: "Ugrásmagasság háromszorozódik. Esés lassítása. Esés magasból: +6 a dobásra."
   - szint: 15
     leírás: "Bármilyen magasból puha érkezés. Ugrásmagasság négyszereződik."
 helyzetfüggő_módosítók:

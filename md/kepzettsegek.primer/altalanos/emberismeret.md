@@ -98,7 +98,7 @@ Bővebben lásd: [Szituációk: Befolyásolás vs Emberismeret](../../szituaciok
 
 Ilyenkor az Emberismeret egyfajta "radarként" működik, megpróbál a különböző jelek alapján következtetésekre jutni. Ez lehet tudatos, vagy tudatlan vizsgálódás, lényeg, hogy nem az alkalmazót, vagy személyiségét éri külső behatás más által (lásd Passzív próbáknál), hanem ő érzékel bizonyos jeleket.
 
-🔆 **Speciális**: a nehézséghez hozzáadódik (negatívnál levonódik) a célszemély `Önuralom` tulajdonsága!
+🔆 **Speciális**: a Célszámhoz hozzáadódik (negatívnál levonódik) a célszemély `Önuralom` tulajdonsága!
 
 🔆 **Alapeset**: egy perc beszélgetés
 

@@ -2,7 +2,7 @@
 
 **Szféra**: Anyag
 
-**Varázslás ideje**: Nyugalmi, de **Harci** is lehet, ilyenkor `+3` a Nehézségre
+**Varázslás ideje**: Nyugalmi, de **Harci** is lehet, ilyenkor `-3` a dobásra
 
 **Hatótáv**: Saját maga
 

@@ -21,8 +21,7 @@ próba:
   # Nehézség-tábla: [{érték, feltétel}]. Hiány + ellenpróba hiánya = a KM adja meg (sim: `nehézség` a lépésben).
   nehézség: []                 # opcionális
   ellenpróba: {}               # opcionális, a másik fél próbája (lásd `ellenpróba` gyökér); nehézséggel együtt nem
-  # Dobásmódosítók: [{név, érték, csoport, nehézségre}]. Egy `csoport`-ból legfeljebb egy választható (pl. Talaj jellege).
-  # `nehézségre: true`: célszám-módosító (az md "célszám módosító"-ja), a nehézséghez adódik; ellenpróbánál nem.
+  # Dobásmódosítók: [{név, érték, csoport}]. Egy `csoport`-ból legfeljebb egy választható (pl. Talaj jellege).
   módosítók: []                # opcionális
   megjegyzés: ""               # opcionális
 

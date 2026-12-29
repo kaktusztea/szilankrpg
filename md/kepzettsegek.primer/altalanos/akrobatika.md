@@ -62,11 +62,11 @@ Ez a földön végzett akrobatikázásra nem vonatkozik, csak távolságot áthi
 
 #### 🌟 `9.szint`
 
-Ugrásmagasságod duplázódik. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban számodra a Nehézségre: `-3`.
+Ugrásmagasságod duplázódik. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban `+3` módosítót kapsz a dobásra.
 
 #### 🌟 `12.szint`
 
-Ugrásmagasságod háromszorozódik. Képes vagy lassítani esésedet. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban számodra a Nehézségre: `-6`.
+Ugrásmagasságod háromszorozódik. Képes vagy lassítani esésedet. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban `+6` módosítót kapsz a dobásra.
 
 #### 🌟 `15.szint`
 

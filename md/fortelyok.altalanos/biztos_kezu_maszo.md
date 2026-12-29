@@ -6,6 +6,6 @@ Ritkán csúszik meg a kezed.
 
 🔒 [Mászás](../kepzettsegek.szekunder/maszas.md) - `6.szint`
 
-🌟 **Hatás**: A Mászás képzettségpróba végzetes rontása után a [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) kapott Nehézség büntetés (`-3`) rád nem vonatkozik.
+🌟 **Hatás**: A Mászás képzettségpróba végzetes rontása után a [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) kapott `-3` dobásmódosító rád nem vonatkozik.
 
 ---
