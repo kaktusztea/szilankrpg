@@ -547,6 +547,24 @@
           ]
         },
         {
+          "kategória": "Látás vaksötétben",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 0,
+              "leírás": "Emberi látás"
+            },
+            {
+              "érték": 3,
+              "leírás": "Infralátás 1-2. fok (ha van hőkép) / Ultralátás 1-2. fok"
+            },
+            {
+              "érték": 6,
+              "leírás": "Ultralátás 3. fok"
+            }
+          ]
+        },
+        {
           "kategória": "Fortélyok",
           "mód": "multi",
           "sorok": [
@@ -1093,6 +1111,24 @@
           ]
         },
         {
+          "kategória": "Látás vaksötétben",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 0,
+              "leírás": "Emberi látás"
+            },
+            {
+              "érték": 3,
+              "leírás": "Infralátás 1-2. fok (ha van hőkép) / Ultralátás 1-2. fok"
+            },
+            {
+              "érték": 6,
+              "leírás": "Ultralátás 3. fok"
+            }
+          ]
+        },
+        {
           "kategória": "Fortélyok",
           "mód": "multi",
           "sorok": [
@@ -1334,6 +1370,24 @@
             {
               "érték": 0,
               "leírás": "Normál körülmények"
+            }
+          ]
+        },
+        {
+          "kategória": "Látás vaksötétben",
+          "mód": "single",
+          "sorok": [
+            {
+              "érték": 0,
+              "leírás": "Emberi látás"
+            },
+            {
+              "érték": 3,
+              "leírás": "Infralátás 1-2. fok (ha van hőkép) / Ultralátás 1-2. fok"
+            },
+            {
+              "érték": 6,
+              "leírás": "Ultralátás 3. fok"
             }
           ]
         },

@@ -15,6 +15,8 @@ Az Észlelés valaminek az észrevételét takarja. Ez lehet egy villanó tőr, 
 +3: Aktív, koncentrált keresés
 ```
 
+Az "Aktív, koncentrált keresés" és a szituációk [Aktív észlelés](../../szituaciok/erzekeles_eszleles_aktiv_passziv.md#aktív-észlelés) bónusza ugyanaz a `+3`, csak egyszer jár.
+
 #### ⚜️ Zavaró körülmények 1️⃣
 
 ```
@@ -22,6 +24,35 @@ Az Észlelés valaminek az észrevételét takarja. Ez lehet egy villanó tőr, 
 -3: Enyhén zavaró
 +0: Normál körülmények
 ```
+
+#### ⚜️ Látás vaksötétben 1️⃣
+
+```
++0: Emberi látás
++3: Infralátás 1-2. fok (ha van hőkép)
+    Ultralátás 1-2. fok
++6: Ultralátás 3. fok
+```
+
+- Csak vaksötétben jár: Félhomályban és Láthatatlanság helyzetek ellen nem.
+- Ha nincs ellenpróba: csak a sötét miatti "Zavaró körülmények" levonást csökkenti, legfeljebb `0`-ig.
+
+---
+
+### Ellenpróbánál
+
+A környezet (fény, zaj, tömeg, távolság) csak az aktív félnél számít: a [lopakodónál](lopakodas_rejtozes.md#helyzetfüggő-módosítók), [tolvajnál](../../kepzettsegek.szekunder/lopas.md#helyzetfüggő-módosítók). Az észlelő csak azt kapja, ami róla szól:
+
+```
++3: Aktív észlelés
++3: Csoport figyel
++3 / +6: Látás vaksötétben
+-3 / -6: Zavaró körülmények, ha csak
+         őt zavarja (pl. beszélget,
+         mással van elfoglalva)
+```
+
+🔆 A [passzív észlelést](../../szituaciok/erzekeles_eszleles_aktiv_passziv.md#passzív-észlelés) a KM dobja, titokban.
 
 ---
 
@@ -34,6 +65,7 @@ Az Észlelés valaminek az észrevételét takarja. Ez lehet egy villanó tőr, 
 
 - Fortély: [Éber alvó](../../fortelyok.altalanos/eber_alvo.md)
 - Fortély: [Infralátás](../../fortelyok.erzekek/infralatas.md)
+- Fortély: [Ultralátás](../../fortelyok.erzekek/ultralatas.md)
 - Fortély: [Villámgyors keresés/rejtés](../../fortelyok.altalanos/villamgyors.kereses.rejtes.md)
 
 ### 🟨 Normál kiterjesztés

@@ -12,6 +12,8 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 - Mozgás: a lopakodó az észlelő látásának perifériáján halad
 - Távolság: `10-15` méter
 
+🔆 A környezet (fény, zaj, tömeg, távolság) csak a lopakodó dobását módosítja, az [Észlelését nem](eszleles.md#ellenpróbánál).
+
 ### Helyzetfüggő módosítók
 
 #### ⚜️ Láthatóság 1️⃣

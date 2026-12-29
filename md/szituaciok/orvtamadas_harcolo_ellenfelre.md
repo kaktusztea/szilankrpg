@@ -15,15 +15,16 @@ A harcoló karakter folyamatos mozgásban, forgásban van, így komplex szituác
 - Képzettség ellenpróba: Lopakodás célpont háta mögé ↓
 
 ```
-Helyzetfüggő módosítók: +0 (dobásra)
+Helyzetfüggő módosítók: +3 (dobásra)
 
- +3: hallással észlelhetetlen: hangzavar 
+ +6: hallással észlelhetetlen: hangzavar 
  +6: Lopakodó helyzete: mozgás a látótéren kívül
  -9: Távolság: Testközelbe kerülni
 ```
 
 ```
 Lopakodás/rejtőzés + Ügyesség
+  +3: Helyzetfüggő módosítók
         vs
 Észlelés + Érzékenység
   +3: Aktív Észlelés

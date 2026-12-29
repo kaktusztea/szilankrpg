@@ -237,7 +237,7 @@
             "érzékenység"
           ]
         },
-        "megjegyzés": "Az md szerint az ellenfél passzívan észlel (+0). A lopakodás módosítói a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő, pl. Távolság: testközelbe -9). Siker: Orvtámadás harci helyzet; testközelben sikertelen: Hátulról támadás. Összetett ellenpróba: KM (sim: darab)."
+        "megjegyzés": "Az md szerint az ellenfél passzívan észlel (+0, a KM dobja titokban). A lopakodás módosítói a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő, pl. Távolság: testközelbe -9). Siker: Orvtámadás harci helyzet; testközelben sikertelen: Hátulról támadás. Összetett ellenpróba: KM (sim: darab)."
       }
     ]
   },
@@ -788,7 +788,7 @@
             "érték": 3
           }
         ],
-        "megjegyzés": "Nehézség: KM. Passzív észlelés: módosító nélkül."
+        "megjegyzés": "Nehézség: KM. Passzív észlelés: módosító nélkül, a KM dobja titokban."
       },
       {
         "id": "értelmezés",
@@ -839,7 +839,8 @@
               "érték": 3
             }
           ]
-        }
+        },
+        "megjegyzés": "A környezet (fény, zaj, tömeg, távolság) csak a lopakodónál számít. Passzív észlelést a KM dob, titokban."
       }
     ]
   },

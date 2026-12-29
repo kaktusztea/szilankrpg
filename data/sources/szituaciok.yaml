@@ -116,7 +116,7 @@ szituációk:
         ellenpróba:
           képzettség: "észlelés"
           tulajdonság: ["érzékenység"]
-        megjegyzés: "Az md szerint az ellenfél passzívan észlel (+0). A lopakodás módosítói a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő, pl. Távolság: testközelbe -9). Siker: Orvtámadás harci helyzet; testközelben sikertelen: Hátulról támadás. Összetett ellenpróba: KM (sim: darab)."
+        megjegyzés: "Az md szerint az ellenfél passzívan észlel (+0, a KM dobja titokban). A lopakodás módosítói a képzettség helyzetfüggő tábláiból (sim: helyzetfüggő, pl. Távolság: testközelbe -9). Siker: Orvtámadás harci helyzet; testközelben sikertelen: Hátulról támadás. Összetett ellenpróba: KM (sim: darab)."
 
   - id: "orvtamadas_harcolo_ellenfelre"
     név: "Orvtámadás - harcoló ellenfélre"
@@ -406,7 +406,7 @@ szituációk:
         tulajdonság: ["érzékenység"]
         módosítók:
           - { név: "aktív észlelés", érték: 3 }
-        megjegyzés: "Nehézség: KM. Passzív észlelés: módosító nélkül."
+        megjegyzés: "Nehézség: KM. Passzív észlelés: módosító nélkül, a KM dobja titokban."
       - id: "értelmezés"
         név: "Az észrevett értelmezése"
         képzettség: "nyomozás"
@@ -430,6 +430,7 @@ szituációk:
           módosítók:
             - { név: "aktív észlelés", érték: 3 }
             - { név: "csoport elől bújás", érték: 3 }
+        megjegyzés: "A környezet (fény, zaj, tömeg, távolság) csak a lopakodónál számít. Passzív észlelést a KM dob, titokban."
 
   - id: "nyomok_nyomkovetes_termeszet"
     név: "Nyomok észrevétele - természetben"

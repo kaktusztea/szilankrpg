@@ -21,6 +21,8 @@ Az alábbi ismereteket nyújtja:
 +3: Zajos, zsibongó környezet
 ```
 
+🔆 A zajos környezet csak a Lopás dobását módosítja, az [Észlelését nem](../kepzettsegek.primer/altalanos/eszleles.md#ellenpróbánál).
+
 ---
 
 ### Domináns Tulajdonságok

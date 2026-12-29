@@ -14,6 +14,7 @@ Lopakodás/rejtőzés + Ügyesség
         vs
 Észlelés + Érzékenység
   +0: Passzív Észlelés
+      (KM dobja, titokban)
 ```
 
 ✅ Lopakodás sikeres → Harci helyzet: [Orvtámadás](../065_03_01_pozitiv_helyzetek.md#orvtámadás) bónuszai járnak.

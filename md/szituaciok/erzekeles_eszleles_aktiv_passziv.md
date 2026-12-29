@@ -35,6 +35,8 @@ Azaz az "észreveszem-e?" jellegű szituációk
  képzettségpróba-dobásra
 ```
 
+- A játékos kéri, és ő dob.
+
 - A karakter rákérdez, hogy érzékel-e egy konkrét dolgot
 - A karakter jelzi, hogy kifejezetten érzékeire figyel most (általánosságban)
 
@@ -46,6 +48,9 @@ Azaz az "észreveszem-e?" jellegű szituációk
 ```
 
 A karakternek feltűnik valami anélkül, hogy kifejezetten kereste volna/figyelt volna rá.
+
+- A **KM dob, titokban**, a játékos karaktere helyett is. Így a dobás kérése nem árulja el, hogy van mit észrevenni.
+- Ha a karakter nem vett észre semmit, a KM nem mond semmit.
 
 ⚡Például: a nemesúrnak álbajusza van, a madárcsicsergés természetellenes, stb.
 

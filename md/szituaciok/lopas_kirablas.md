@@ -64,6 +64,8 @@ Lopás + Ügyesség
   Nemeshölgy: +0 (passzív Észlelés)
 ```
 
+🔆 A zsúfolt piac csak Tetves dobását módosítja, az [Észlelést nem](../kepzettsegek.primer/altalanos/eszleles.md#ellenpróbánál). A [passzív észlelést](erzekeles_eszleles_aktiv_passziv.md#passzív-észlelés) a KM dobja, titokban.
+
 ---
 
 🔗 [Szituációk](../150_szituaciok.md) ↑

@@ -30,6 +30,7 @@ Emberi látás, sötétben nem látsz hőképeket.
 
 ### Egyedi jellemzők
 
+- Vaksötétben bónusz az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md#helyzetfüggő-módosítók) dobásra: `+3` (ha van hőkép)
 - Olvasásra nem alkalmas
 - A távolság "használhatóságát" továbbra is az **Észlelés** képzettség határozza meg (mennyire folynak össze a hőfoltok).
 - A látótávolságot infrában a [Fejlett látás](emberentuli_latas.md) Érzék-fortély is befolyásolja, ezért látnak az elfek a legtávolabb hőképek alapján.

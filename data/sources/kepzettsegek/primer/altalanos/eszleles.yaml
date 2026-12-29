@@ -29,4 +29,14 @@ helyzetfüggő_módosítók:
       - { érték: -6, leírás: "Nagyon zavaró" }
       - { érték: -3, leírás: "Enyhén zavaró" }
       - { érték: 0, leírás: "Normál körülmények" }
-dobás_komment: []
+  - kategória: "Látás vaksötétben"
+    mód: "single"
+    sorok:
+      - { érték: 0, leírás: "Emberi látás" }
+      - { érték: 3, leírás: "Infralátás 1-2. fok (ha van hőkép) / Ultralátás 1-2. fok" }
+      - { érték: 6, leírás: "Ultralátás 3. fok" }
+dobás_komment:
+  - line: "Ellenpróbánál a környezet (fény, zaj, tömeg, távolság) csak a lopakodónál / tolvajnál számít. Zavaró körülmények csak akkor jár, ha egyedül az észlelőt zavarja."
+  - line: "Aktív észlelés +3 és Aktív, koncentrált keresés +3: ugyanaz a bónusz, csak egyszer jár."
+  - line: "Látás vaksötétben: félhomályban és láthatatlanság ellen nem jár. Ellenpróba nélkül csak a sötét miatti levonást csökkenti, legfeljebb 0-ig."
+  - line: "Passzív észlelést a KM dob, titokban."
