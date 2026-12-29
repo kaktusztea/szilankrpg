@@ -894,7 +894,7 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Fegyverrántás meglepetésből | ké_dobás Előny+1; nyert kezdeményezésnél a Meglepetés helyzet is jár |
 | Lovas harc / Léglovas harc | Fortély nélkül (**0.fok alapeset**): `TÉ -9, VÉ -9`. Fortély 1/2/3.fok: `TÉ/VÉ +3/+6/+9`. Fegyverhossz +2 kategória minden fokon, képzetlenül is (min_fegyverméret 3 követelmény, csak figyelmeztet). Kétkezes kézifegyver nem forgatható, másfélkezes csak egy kézzel (§3.10c). Hárítófegyver és kétkezes harc nem használható, pajzs igen |
 | Harci szekér | `Harci kocsihajtás`: TÉ/VÉ +8 / +12 |
-| Páros harc | `Páros harc` fortély: TÉ/VÉ +2/+4/+6, KÉ +1 |
+| Páros harc | `Páros harc` fortély: TÉ/VÉ +2/+4/+6, KÉ +1/+2/+3 |
 | Közönség előtt | `Gladiátor közönsége`: TÉ +3 |
 | Szörnyeteg elleni harc | `Gladiátor bestiái`: VÉ +3 |
 | Pusztakezes harc | *rejtett, automatikus*: puszta kéz harcértékei `KÉ/TÉ/VÉ: -3` (már a fegyvertáblában) |
@@ -1004,7 +1004,7 @@ támadások_effektív(h):
 | Természetes páncél | SFÉ +2/+4/+6 | mindig (páncélviselettől független) |
 | Harci akrobatika | TÉ/VÉ +1/+2/+3 | össz fegyverméret ≤ 3; 1-2.fok: nem fém páncél, effektív MGT ≤ 5 · 3.fok: nem merev páncél, effektív MGT ≤ 10 |
 | Belharcos | KÉ/TÉ/VÉ +1/+2/+2 · +2/+4/+4 | belharci helyzet + Közelharc + `belharcos_fegyver` extrás fegyver |
-| Páros harc | TÉ/VÉ +2/+4/+6, KÉ +1 | `harci_helyzet: páros_harc` |
+| Páros harc | TÉ/VÉ +2/+4/+6, KÉ +1/+2/+3 | `harci_helyzet: páros_harc` |
 | Lovas / Léglovas harc | **0.fok: TÉ/VÉ -9** · 1-3.fok: +3/+6/+9 · minden fokon fegyverhossz +2 kategória | lovas/léglovas helyzet |
 | Harci kocsihajtás | TÉ/VÉ +8/+12 | harci szekér |
 | Gladiátor bestiái / közönsége | VÉ +3 / TÉ +3 | szörny elleni / közönség előtt |

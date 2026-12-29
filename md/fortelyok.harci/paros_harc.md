@@ -15,10 +15,8 @@ Mindkét személynek fel kell vennie és a másik személyt kell nevesíteni, mi
 🌟 **Hatás**:
 
 ```
+KÉ: +1
 TÉ, VÉ :+2
-
-1:1 harcban KÉ:+1
-(többnél nem jár)
 ```
 
 <br />
@@ -33,10 +31,8 @@ TÉ, VÉ :+2
 🌟 **Hatás**:
 
 ```
+KÉ: +2
 TÉ, VÉ :+4
-
-1:2 harcig KÉ:+1
-(többnél nem jár)
 ```
 
 <br />
@@ -51,10 +47,8 @@ TÉ, VÉ :+4
 🌟 **Hatás**:
 
 ```
+KÉ: +3
 TÉ, VÉ :+6
-
-1:3 harcig KÉ:+1
-(többnél nem jár)
 ```
 
 ---

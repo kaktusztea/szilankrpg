@@ -1000,7 +1000,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
   },
   "helyzet Páros harc": {
     "f": {
-      "KÉ": 7,
+      "KÉ": 8,
       "SFÉ": 4,
       "TÉ": 4,
       "VÉ": 4,
@@ -1695,7 +1695,7 @@ exports[`fortély- és taktika-módosítók regressziós snapshot > minden fort�
   },
   "helyzet Páros harc": {
     "f": {
-      "KÉ": 10,
+      "KÉ": 12,
       "SFÉ": 6,
       "TÉ": 6,
       "VÉ": 6,

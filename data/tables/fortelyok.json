@@ -5999,7 +5999,7 @@
         "fok": 1,
         "hatás": [
           "Páros harc szituációban: TÉ, VÉ: +2.",
-          "1:1 harcban KÉ:+1 (többnél nem jár)."
+          "KÉ: +1."
         ],
         "követelmény": [
           "Két jól összeszokott társ",
@@ -6050,7 +6050,7 @@
         "fok": 2,
         "hatás": [
           "Páros harc szituációban: TÉ, VÉ: +4.",
-          "1:2 harcig KÉ:+1 (többnél nem jár)."
+          "KÉ: +2."
         ],
         "követelmény": [
           "Két jól összeszokott társ"
@@ -6087,7 +6087,7 @@
           },
           {
             "cél": "KÉ",
-            "érték": 1,
+            "érték": 2,
             "mód": "flat",
             "forrás": "",
             "arány": 0,
@@ -6100,7 +6100,7 @@
         "fok": 3,
         "hatás": [
           "TÉ, VÉ: +6.",
-          "1:3 harcig KÉ:+1 (többnél nem jár)."
+          "KÉ: +3."
         ],
         "követelmény": [
           "Egypetéjű ikrek, harmonikus kapcsolat a felek között"
@@ -6137,7 +6137,7 @@
           },
           {
             "cél": "KÉ",
-            "érték": 1,
+            "érték": 3,
             "mód": "flat",
             "forrás": "",
             "arány": 0,
