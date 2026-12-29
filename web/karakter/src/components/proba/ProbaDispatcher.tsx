@@ -59,7 +59,7 @@ export function ProbaDispatcher(props: Props) {
 
   if (cél.típus === 'képzetlen_képzettség') return képzettségPopup(cél.kulcs, 0, true, props);
 
-  // Képzetlen próba: általános (képzettségtől független) - szint 0, k10 vs célszám, a +3-at a popup
+  // Képzetlen próba: általános (képzettségtől független) - szint 0, k10 vs célszám, a -3-at a popup
   // belső "Fizikai képzettség" kapcsolója vezérli (KM dönti el; §030_06_01). Nincs képzettség-választó.
   return képzettségPopup('', 0, true, props);
 }

@@ -3158,7 +3158,7 @@ Pure helperek (`engine/proba/kepzettseg-proba-calc.ts`): `probaLehetetlen(tulÉr
 ### 37.3 Próba képzetlenül
 
 ```
-Célszám emelés: +3 (ha képzettség szint = 0)
+Dobásmódosító: -3, ellenpróbánál is (ha képzettség szint = 0)
 Fizikai képzettségeknél: nincs büntetés
 ```
 

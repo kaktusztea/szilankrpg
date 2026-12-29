@@ -164,7 +164,7 @@
   opacity: 0.7;
 }
 
-/* Képzetlen próba típus-kapcsoló (fizikai/szellemi; a +3 célszámot vezérli). */
+/* Képzetlen próba típus-kapcsoló (fizikai/szellemi; a -3 dobásmódosítót vezérli). */
 .kep-proba-fizikai-toggle {
   width: 100%;
   margin: 2px 0 6px;

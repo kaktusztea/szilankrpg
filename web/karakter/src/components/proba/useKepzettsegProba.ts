@@ -45,7 +45,7 @@ export function useKépzettségPróba(props: KépzettségPróbaProps) {
   const [vállalás, setVállalás] = useState(0);
   /** Key of the substituting skill, or null. */
   const [helyettesítés, setHelyettesítés] = useState<string | null>(null);
-  // Általános képzetlen próba (nincs konkrét képzettség): a fizikai-e a próba, ez vezérli a +3-at.
+  // Általános képzetlen próba (nincs konkrét képzettség): a fizikai-e a próba, ez vezérli a -3-at.
   const [fizikaiKépzetlen, setFizikaiKépzetlen] = useState(false);
   const [kezdő] = useState(() => kezdőSzitMods(módosítóTáblák));
   const [szitMods, setSzitMods] = useState(kezdő.single);
@@ -58,7 +58,7 @@ export function useKépzettségPróba(props: KépzettségPróbaProps) {
   });
 
   const d = useProbaDobas({
-    bázis: á.bázis, ehSzint: á.ehSzint, kocka: p.kocka, nehézség: á.effNehézség, összetettDb: v.választás.összetettDb,
+    bázis: á.bázis, ehSzint: á.ehSzint, kocka: p.kocka, nehézség: v.választás.nehézség, összetettDb: v.választás.összetettDb,
     másodlagosLevonás: p.másodlagos_levonás,
     onDobott: () => { if (vállalás > 0) setVállalásK6(vállalásDobás(próba.vállalás.kocka)); },
     onReset: () => setVállalásK6(null),

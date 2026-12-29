@@ -126,8 +126,8 @@ export function KepzettsegProbaPopup(props: KépzettségPróbaProps) {
 
         {props.képzetlenFizikaiToggle && (
           <button type="button" className="kep-proba-fizikai-toggle" onClick={d.váltás(() => k.setFizikaiKépzetlen(f => !f))}
-            title={`Szellemi képzettségnél +${p.képzetlen_büntetés} célszám-büntetés jár képzetlenül (fizikainál nem)`}>
-            Típus: {k.fizikaiKépzetlen ? 'fizikai' : `szellemi (+${p.képzetlen_büntetés})`}
+            title={`Szellemi képzettségnél -${p.képzetlen_büntetés} jár a dobásra képzetlenül (fizikainál nem)`}>
+            Típus: {k.fizikaiKépzetlen ? 'fizikai' : `szellemi (-${p.képzetlen_büntetés})`}
           </button>
         )}
 
@@ -153,9 +153,9 @@ export function KepzettsegProbaPopup(props: KépzettségPróbaProps) {
 
         {!d.vanEredmény && á.tiltásOk === null && <ProbaEhBlokk v={v} d={d} á={á} />}
 
-        <ProbaDobasSzekcio d={d} á={á} választás={v.választás} nehézség={á.effNehézség} kocka={p.kocka}
+        <ProbaDobasSzekcio d={d} á={á} választás={v.választás} nehézség={v.választás.nehézség} kocka={p.kocka}
           kiemeltKülönbség={p.kiemelt_különbség} alapLabel="Alap"
-          célszámMegjegyzés={á.képzetlenBüntetés > 0 && <span className="kep-proba-kepzetlen-jel"> (képzetlen +{á.képzetlenBüntetés})</span>}>
+          bázisMegjegyzés={á.képzetlenBüntetés > 0 && <span className="kep-proba-kepzetlen-jel"> (képzetlen -{á.képzetlenBüntetés})</span>}>
           {k.vállalásK6 !== null && <VallalasEredmeny k6={k.vállalásK6} vállalás={k.vállalás} />}
         </ProbaDobasSzekcio>
       </div>

@@ -27,7 +27,7 @@ const tulajdonság = (név: string, v: Partial<TulajdonságPróbaVálasztás> = 
 
 describe('képzettségPróbaÁllapot', () => {
   it('bázis = Tulajdonság + szint + módosító; a célszám csak nyílt nehézségnél él', () => {
-    expect(képzettség('mászás')).toMatchObject({ bázis: 8, effNehézség: 12, vanCélszám: true, kész: true, lehetetlen: false, biztosSiker: false });
+    expect(képzettség('mászás')).toMatchObject({ bázis: 8, vanCélszám: true, kész: true, lehetetlen: false, biztosSiker: false });
     expect(képzettség('mászás', { módosító: -2 }).bázis).toBe(6);
     expect(képzettség('mászás', { nehézség: -1 })).toMatchObject({ ismeretlen: true, vanCélszám: false, kész: true });
     expect(képzettség('mászás', { ellenpróba: true, nehézség: null })).toMatchObject({ vanCélszám: false, kész: true });
@@ -42,10 +42,11 @@ describe('képzettségPróbaÁllapot', () => {
     expect(képzettség('mászás', { nehézség: 10 }).biztosSiker).toBe(false);
   });
 
-  it('képzetlen próba: +3 a célszámra, fizikai képzettségnél nincs (md/030_06_01)', () => {
+  it('képzetlen próba: -3 a dobásra (ellenpróbánál is), fizikai képzettségnél nincs (md/030_06_01)', () => {
     const képzetlen = { szint: 0, képzetlen: true };
-    expect(képzettség('etikett', {}, képzetlen)).toMatchObject({ képzetlenBüntetés: 3, effNehézség: 15, bázis: 3 });
-    expect(képzettség('mászás', {}, képzetlen)).toMatchObject({ képzetlenBüntetés: 0, effNehézség: 12 });
+    expect(képzettség('etikett', {}, képzetlen)).toMatchObject({ képzetlenBüntetés: 3, bázis: 0 });
+    expect(képzettség('etikett', { nehézség: null, ellenpróba: true }, képzetlen).bázis).toBe(0);
+    expect(képzettség('mászás', {}, képzetlen)).toMatchObject({ képzetlenBüntetés: 0, bázis: 3 });
     // The general untrained roll names no skill: the player tells whether it is fizikai.
     expect(képzettség('', {}, képzetlen).képzetlenBüntetés).toBe(3);
     expect(képzettség('', { fizikaiKépzetlen: true }, képzetlen).képzetlenBüntetés).toBe(0);

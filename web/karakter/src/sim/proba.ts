@@ -136,7 +136,7 @@ export function képzettségpróba(világ: Világ, l: KépzettségpróbaLépés,
     módosítóTáblák: c.módosítóTáblák.map(t => ({ kategória: t.kategória, mód: t.mód ?? 'single', sorok: t.sorok })),
     kiterjesztőFortélyok: c.kiterjesztesek.map(e => e.fortély),
     ...kimenet(á, v.ellenpróba, {
-      bázis: á.bázis, ehSzint: á.ehSzint, kocka: pk.képzettség.kocka, célszám: á.effNehézség, csakÖsszeg: v.ellenpróba || á.ismeretlen,
+      bázis: á.bázis, ehSzint: á.ehSzint, kocka: pk.képzettség.kocka, célszám: v.nehézség, csakÖsszeg: v.ellenpróba || á.ismeretlen,
       összetettDb: v.összetettDb, másodlagosLevonás: pk.képzettség.másodlagos_levonás, kiemeltKülönbség: pk.képzettség.kiemelt_különbség,
       vállalás, vállalásKocka: pk.vállalás.kocka,
     }, kocka),

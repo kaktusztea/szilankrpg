@@ -681,7 +681,7 @@
           "tájtípus_puszta",
           "tájtípus_sivatagi"
         ],
-        "bázis": 3,
+        "bázis": 0,
         "célszám": null,
         "ellenpróba": true,
         "ehSzint": 0,
@@ -697,7 +697,7 @@
           ],
           "eredmény": 2
         },
-        "összeg": 5,
+        "összeg": 2,
         "siker": null,
         "felirat": null,
         "összetett": null,
@@ -1601,7 +1601,7 @@
         "kiterjesztőFortélyok": [
           "bűvészet"
         ],
-        "bázis": 3,
+        "bázis": 0,
         "célszám": null,
         "ellenpróba": true,
         "ehSzint": 0,
@@ -1617,7 +1617,7 @@
           ],
           "eredmény": 8
         },
-        "összeg": 11,
+        "összeg": 8,
         "siker": null,
         "felirat": null,
         "összetett": null,

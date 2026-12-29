@@ -30,7 +30,7 @@ Az alkotott tárgyakat - minőségüktől függően - egy Idea-szinttel jellemz�
 
 ### 🟨 Normál kiterjesztés
 
-A fortély hiányában a kapcsolódó képzettségpróba `Hátrány-2`-vel dobható: egy hozzáértő kézműves laikusként is nekikezdhet, csak ügyetlenebbül.
+A fortély hiányában a kapcsolódó képzettségpróba `-3` módosítóval dobható: egy hozzáértő kézműves laikusként is nekikezdhet, csak ügyetlenebbül.
 
 - [Hamisítás](../fortelyok.altalanos/hamisitas.md): az adott kézműves szakma magas szintű produktumainak hamisítása és felismerése.
 - [Mechanika](../fortelyok.altalanos/mechanika.md) (Kézműves:Fegyverkovács, Kézműves:Páncélkovács): mechanikus komponensekkel bővített fegyverekhez, páncélokhoz

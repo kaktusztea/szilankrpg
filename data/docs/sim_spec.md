@@ -99,7 +99,7 @@ Közös próba-mezők (Tulajdonság- és Képzettségpróba):
 `képzettségpróba`: + `képzettség` (kulcs, `harcmodor/kardvívás`; nem felvett → képzetlen próba; `''` = általános képzetlen),
 `tulajdonság`, `kiterjesztések` (kiterjesztő fortély id-k), `helyzetfüggő` (`{ kategória: sorindex | [sorindexek] }` -
 egyválasztós / többválasztós tábla; a táblák az eredmény `módosítóTáblák` mezőjében), `helyettesítés` (felvett képzettség kulcs),
-`vállalás`, `fizikai` (általános képzetlen próbánál: fizikai, nincs +3).
+`vállalás`, `fizikai` (általános képzetlen próbánál: fizikai, nincs -3).
 
 `beállít`: `{ ki, mező, érték }` - a karakter egy LÉTEZŐ mezőjének felülírása pont-elválasztott úttal
 (`session.aktív_státuszok`, `tulajdonságok.erő`, `fortélyok`). Új mezőt nem vesz fel.

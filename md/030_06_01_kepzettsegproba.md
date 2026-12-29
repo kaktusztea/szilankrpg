@@ -166,11 +166,12 @@ A fenti kudarcnak/sikernek narratív hatása van, ezt maga a játékos mesélje 
 ## Próba képzetlenül
 
 ```
-→ +3 a próba nehézségére
+→ -3 a dobásra
+  (ellenpróbánál is)
 → Fizikai képzettségeknél nincs büntetés
 ```
 
-Ha a karakter egyáltalán nem jártas az adott képzettségben (vonatkozó értéke nulla), akkor - ha a képzettség leírásánál engedélyezett a képzetlen dobás - ugyanúgy próbát dob, mint bárki, de a **célszám `3`-mal emelkedik**. Fizikai képzettségeknél **nem jár** a fenti, célszámot emelő büntetés.
+Ha a karakter egyáltalán nem jártas az adott képzettségben (vonatkozó értéke nulla), akkor - ha a képzettség leírásánál engedélyezett a képzetlen dobás - ugyanúgy próbát dob, mint bárki, de `-3` **módosítóval**. Ez ellenpróbánál is jár. Fizikai képzettségeknél **nincs** ilyen büntetés.
 
 Ha az adott képzettséget nem lehet képzetlenül megpróbálni, akkor a KM egyszerűen megtagadja a próbát, automatikusan sikertelennek véve azt.
 

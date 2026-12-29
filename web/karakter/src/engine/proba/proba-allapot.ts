@@ -9,7 +9,7 @@ import { fortélyBónuszokKépzettségenként, fortélyBónuszokTulajdonságonk�
 import { calcStátuszPróbaEH, calcStátuszTulajdonságPróbaEH, próbaÉrzékek, szituációsSzint } from '../statusz-proba';
 import { buildFortélyFokok, calcMultiKiterjesztésMod, calcSzitModÖsszeg, calcEffSzint, effektívFortélyFokok } from './kepzettseg-proba-calc';
 import {
-  probaLehetetlen, probaBiztosSiker, képzetlenCélszám, státuszEHForrások, felszerelésEHForrás,
+  probaLehetetlen, probaBiztosSiker, státuszEHForrások, felszerelésEHForrás,
   összetettCélszámok, összetettEredmény, eredményFelirat, type ÖsszetettEredmény,
 } from './proba-common';
 
@@ -39,7 +39,7 @@ export interface KépzettségPróbaKontextus {
   próba: PróbaKonstansok;
   /** Képzetlen próba (szint 0, nem felvett képzettség). */
   képzetlen: boolean;
-  /** Általános képzetlen próba: a `fizikaiKépzetlen` választás dönti a +3-at. */
+  /** Általános képzetlen próba: a `fizikaiKépzetlen` választás dönti a -3-at. */
   képzetlenFizikaiToggle: boolean;
 }
 
@@ -124,22 +124,21 @@ export function képzettségPróbaÁllapot(c: KépzettségPróbaKontextus, v: K�
   const ehForrások: DobásHatás[] = [...státuszEHForrások(státuszEH.források), ...felszerelésEHForrás(c.felszEH)];
 
   const ismeretlen = v.nehézség === -1;
-  // Képzetlen: +büntetés on the target number, but not for a fizikai skill (§030_06_01).
+  // Képzetlen: -büntetés on the roll (ellenpróba too), but not for a fizikai skill (§030_06_01).
   const fizikaiKépzettség = c.képzetlenFizikaiToggle ? v.fizikaiKépzetlen : c.képzettségCsoport === 'fizikai';
   const képzetlenBüntetés = c.képzetlen && !fizikaiKépzettség ? (p.képzetlen_büntetés ?? 0) : 0;
-  const effNehézség = képzetlenCélszám(v.nehézség, c.képzetlen, fizikaiKépzettség, p.képzetlen_büntetés ?? 0);
   const kész = v.tulajdonság !== null && (v.ellenpróba || v.nehézség !== null);
   const tulÉrték = v.tulajdonság !== null ? c.tulajdonságok[v.tulajdonság] : 0;
   const helyettesítőSzint = v.helyettesítés ? képzettségSzint(c.képzettségek, v.helyettesítés) : null;
   const effSzint = calcEffSzint(c.szint, helyettesítőSzint, v.vállalás, szitModÖsszeg, c.próba.helyettesítés);
-  const bázis = tulÉrték + effSzint + kit.mod + (v.módosító ?? 0);
+  const bázis = tulÉrték + effSzint + kit.mod - képzetlenBüntetés + (v.módosító ?? 0);
   const vanCélszám = !v.ellenpróba && !ismeretlen && v.nehézség !== null;
-  const lehetetlen = kész && vanCélszám && probaLehetetlen(bázis, p.kocka, effNehézség ?? 0);
-  const biztosSiker = kész && vanCélszám && !lehetetlen && probaBiztosSiker(bázis, effNehézség ?? 0);
+  const lehetetlen = kész && vanCélszám && probaLehetetlen(bázis, p.kocka, v.nehézség!);
+  const biztosSiker = kész && vanCélszám && !lehetetlen && probaBiztosSiker(bázis, v.nehézség!);
 
   return {
     ...eh, szitModÖsszeg, effFortélyFokok, kit, tiltásOk, ehForrások,
-    ismeretlen, képzetlenBüntetés, effNehézség, kész, effSzint, bázis, vanCélszám, lehetetlen, biztosSiker,
+    ismeretlen, képzetlenBüntetés, kész, effSzint, bázis, vanCélszám, lehetetlen, biztosSiker,
     /** Max Vállalás: the constant, but at most the skill level. */
     maxVállalás: Math.min(c.próba.vállalás.max, c.szint),
   };
@@ -197,7 +196,7 @@ function próbaMódosítóTáblák(def: KepzettsegDef, fortélyBónuszok: { ért
 
 /**
  * Képzettségpróba context from a karakter (Próba-hub, headless sim). `kulcs` = skill key; '' = the general
- * untrained roll (no skill; the `fizikaiKépzetlen` choice decides the +3). null: unknown skill key.
+ * untrained roll (no skill; the `fizikaiKépzetlen` choice decides the -3). null: unknown skill key.
  */
 export function képzettségPróbaKontextus(
   karakter: Karakter, data: GameData, kulcs: string, szint: number, képzetlen: boolean,

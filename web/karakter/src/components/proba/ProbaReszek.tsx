@@ -268,12 +268,12 @@ export function ErzekSor({ érzékek, érzék, onVálaszt }: {
   );
 }
 
-/** Formula before the roll: `bázis+kN vs célszám` (`?` when hidden); `children` goes after the célszám (e.g. képzetlen +3). */
+/** Formula before the roll: `bázis+kN vs célszám` (`?` when hidden); `children` goes after the bázis (e.g. képzetlen -3). */
 function ProbaOsszegzo({ bázis, kocka, célszám, children }: { bázis: number; kocka: number; célszám: number | '?' | null; children?: ReactNode }) {
   return (
     <div className="kep-proba-summary">
-      <span className="kep-proba-sum-total">{bázis}+k{kocka}</span>
-      {célszám !== null && <><span className="kep-proba-vs">vs</span><span className="kep-proba-celszam">{célszám}{célszám !== '?' && children}</span></>}
+      <span className="kep-proba-sum-total">{bázis}+k{kocka}{children}</span>
+      {célszám !== null && <><span className="kep-proba-vs">vs</span><span className="kep-proba-celszam">{célszám}</span></>}
     </div>
   );
 }
@@ -285,7 +285,7 @@ function ProbaTiltva({ ok }: { ok: string }) {
 }
 
 /** The end of both próba popups: the formula with the roll buttons (or why there is no roll), then the result. */
-export function ProbaDobasSzekcio({ d, á, választás, nehézség, kocka, kiemeltKülönbség, alapLabel, célszámMegjegyzés, children }: {
+export function ProbaDobasSzekcio({ d, á, választás, nehézség, kocka, kiemeltKülönbség, alapLabel, bázisMegjegyzés, children }: {
   d: PróbaDobásÁllapot;
   á: { bázis: number; ehSzint: number; kész: boolean; vanCélszám: boolean; ismeretlen: boolean; tiltásOk: string | null; lehetetlen: boolean; biztosSiker: boolean };
   választás: PróbaVálasztásÁllapot['választás'];
@@ -295,7 +295,7 @@ export function ProbaDobasSzekcio({ d, á, választás, nehézség, kocka, kieme
   kiemeltKülönbség: number;
   /** What the base value is, for the manual dice entry. */
   alapLabel: string;
-  célszámMegjegyzés?: ReactNode;
+  bázisMegjegyzés?: ReactNode;
   /** Under the result (e.g. Vállalás). */
   children?: ReactNode;
 }) {
@@ -316,7 +316,7 @@ export function ProbaDobasSzekcio({ d, á, választás, nehézség, kocka, kieme
   const kimenet = próbaKimenet(á);
   return (
     <>
-      {á.kész && kimenet !== 'tiltott' && <ProbaOsszegzo bázis={bázis} kocka={kocka} célszám={célszám}>{célszámMegjegyzés}</ProbaOsszegzo>}
+      {á.kész && kimenet !== 'tiltott' && <ProbaOsszegzo bázis={bázis} kocka={kocka} célszám={célszám}>{bázisMegjegyzés}</ProbaOsszegzo>}
       {kimenet === 'tiltott' && <ProbaTiltva ok={á.tiltásOk!} />}
       {kimenet === 'lehetetlen' && <div className="kep-proba-tiltott">Lehetetlen</div>}
       {kimenet === 'biztos_siker' && <div className="kep-proba-biztos">Biztos siker</div>}
