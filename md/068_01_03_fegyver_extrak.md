@@ -263,13 +263,18 @@ Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:  Kisebb hajítófegyver
-             Cél Pajzs-VÉ: -3 (kihúzásig)
-             Harci helyzet: Blokkolt - közepesen
+        Cél Pajzs-VÉ: -3
+        Harci helyzet: Blokkolt - közepesen
+        Kihúzás: 1 Akció elhasználásával
+        (1. támadás utáni 'maradék' is elég,
+        ha van még támadás)
 ```
 
 Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
 
 Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Pajzsbénító - szálfegyver
 
@@ -279,13 +284,18 @@ Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:  Szálfegyver
-             Cél Pajzs-VÉ: -5 (kihúzásig)
-             Harci helyzet: Blokkolt - erősen
+        Cél Pajzs-VÉ: -5
+        Harci helyzet: Blokkolt - erősen
+        Kihúzás: 1 Akció elhasználásával
+        (1. támadás utáni 'maradék' is elég,
+        ha van még támadás)
 ```
 
 Hajított szálfegyver (dárda, pilum): a pajzsba fúródva a nyele lehúzza a pajzsot, és használhatatlanná teszi.
 
 Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Pajzs megkerülése
 
@@ -359,13 +369,16 @@ Táp:     +4
 Állapot: aktív
 Feltétel: Célzó dobás találat
 Hatás:    Harci helyzet: Blokkolt - erősen
-             (amíg a célpont egy Akcióval
-             ki nem szabadítja magát)
+          Szabadulás: 1 Akció elhasználásával
+          (1. támadás utáni 'maradék' is elég,
+          ha van még támadás)
 ```
 
 A célpontra borul, és erősen akadályozza a mozgásban. Példa: Dobóháló.
 
 Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Távharc Értékek csak készítő kezében
 
@@ -388,13 +401,16 @@ Táp:     +2
 Állapot: aktív
 Feltétel: Célzó dobás találat
 Hatás:    Harci helyzet: Blokkolt - közepesen
-             (amíg a célpont egy Akcióval
-             ki nem szabadítja magát)
+          Szabadulás: 1 Akció elhasználásával
+          (1. támadás utáni 'maradék' is elég,
+          ha van még támadás)
 ```
 
 A célpontra szorul, és akadályozza a mozgásban. Példa: Lasszó.
 
 Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Távharc Közeli célra pontos
 

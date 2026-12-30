@@ -244,7 +244,7 @@ extrak:
     táp: +2
     leírás: >
       Kisebb hajítófegyver, pajzsba dobva megakad benne és akadályozza használatát. Ha a cél pajzsot használ és a
-      Célzó dobás a pajzsot találja: Pajzs-VÉ -3 és Blokkolt - közepesen harci helyzet, a kihúzásig (az Akció elvész).
+      Célzó dobás a pajzsot találja: Pajzs-VÉ -3 és Blokkolt - közepesen harci helyzet. Kihúzás: 1 Akció elhasználásával (az 1. támadás utáni maradék is elég, ha van még támadás).
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
       - {típus: narratív, név: "Célzó dobás találat: pajzsot"}   # sim: lövés pajzsba: true
@@ -261,7 +261,7 @@ extrak:
     táp: +2
     leírás: >
       Hajított szálfegyver (dárda, pilum): a pajzsba fúródva a nyele lehúzza a pajzsot, és használhatatlanná teszi. Ha a cél pajzsot használ és a
-      Célzó dobás a pajzsot találja: Pajzs-VÉ -5 és Blokkolt - erősen harci helyzet, a kihúzásig (az Akció elvész).
+      Célzó dobás a pajzsot találja: Pajzs-VÉ -5 és Blokkolt - erősen harci helyzet. Kihúzás: 1 Akció elhasználásával (az 1. támadás utáni maradék is elég, ha van még támadás).
     feltétel:
       - {típus: cél_felszereles, érték: pajzs}
       - {típus: narratív, név: "Célzó dobás találat: pajzsot"}   # sim: lövés pajzsba: true
@@ -584,7 +584,7 @@ extrak:
     állapot: aktív
     előjel: pozitív
     táp: +4
-    leírás: "Találatkor a célpontra borul: Blokkolt - erősen harci helyzet, amíg egy Akcióval ki nem szabadítja magát."
+    leírás: "Találatkor a célpontra borul: Blokkolt - erősen harci helyzet. Szabadulás: 1 Akció elhasználásával (az 1. támadás utáni maradék is elég, ha van még támadás)."
     feltétel:
       - {típus: narratív, név: "Célzó dobás találat"}
     hatás:
@@ -596,7 +596,7 @@ extrak:
     állapot: aktív
     előjel: pozitív
     táp: +2
-    leírás: "Találatkor a célpontra szorul: Blokkolt - közepesen harci helyzet, amíg egy Akcióval ki nem szabadítja magát."
+    leírás: "Találatkor a célpontra szorul: Blokkolt - közepesen harci helyzet. Szabadulás: 1 Akció elhasználásával (az 1. támadás utáni maradék is elég, ha van még támadás)."
     feltétel:
       - {típus: narratív, név: "Célzó dobás találat"}
     hatás:

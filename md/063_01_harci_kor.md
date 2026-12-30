@@ -49,6 +49,11 @@ Tehát ha **Akció** helyett **is** mozogsz, akkor ez a maximálisan megtehető 
 2x (5 + Gyorsaság) méter
 ```
 
+### Akció elvesztése
+
+Ha egy szabály cselekedete Akciót igényel (pl. szabadulás, kihúzás), akkor csak a körből hátralévő támadásaidat veszíted el.\
+A már leadott támadásaidat nem érinti. Ha nincs már több támadásod (vagy már varázsoltál), akkor a következő kör Akcióját veszíted el.
+
 <br />
 
 ---
