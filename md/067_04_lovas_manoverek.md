@@ -16,7 +16,7 @@ Hátasoddal vadul forgolódsz, amely ki-kirúg ide-oda, borzasztó nehéz közel
 - Hatás:
   - Soron kívüli megelőző `(M)egakasztást` dobhatsz **minden** veled harcérintkezésben levő ellenfeled ellen.
   - Ha a támadás sikeres, az ellenfél elveszíti a támadást, de nem sebződik. Látható, hogy így főleg a feléd irányuló támadásokat háríthatod el.
-  - Távolsági Védő Értéked számításánál a [Szorzó - Mozgás módosítód](072_02_tavharc_ve_szorzo.md#szorzó---mozgás-módosító-célpont) **Kiszámíthatatlan** (`6x`) lesz.
+  - Távolsági Védő Értéked számításánál a [Szorzó - Mozgás módosítód](072_02_tavharc_ve_szorzo.md#szorzó---mozgás-módosító-célpont) **Kiszámíthatatlan** lesz.
 
 <br />
 

@@ -3421,7 +3421,7 @@ Három meglévő manőver bővítés + 1 placeholder kiegészítés a `manoverek
   típus: "lovas"
   nehézség: 0
   fázisok: "M"
-  hatás: "Soron kívüli Megakasztás minden harcérintkezésben lévő ellenfél ellen. Távharc VÉ: Kiszámíthatatlan (6x)."
+  hatás: "Soron kívüli Megakasztás minden harcérintkezésben lévő ellenfél ellen. Távharc VÉ: Kiszámíthatatlan mozgás."
   id: "hátas_táncoltatása"
 
 - név: "Lovas áttörés"

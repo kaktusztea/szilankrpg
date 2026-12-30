@@ -998,13 +998,13 @@ manőverek:
       - "Feltétel: Lovas végzi."
       - "Soron kívüli Megakasztás minden harcérintkezésben lévő ellenfél ellen."
       - "Sikeres Megakasztás: az ellenfél elveszíti a támadását, de nem sebződik."
-      - "Távharc VÉ: Kiszámíthatatlan (6x)."
+      - "Távharc VÉ: Kiszámíthatatlan mozgás."
       - "Feltétel: Lovas harc 2.fok."
     passzív:
       - "Feltétel: lovas ellenfeled végzi."
       - "Soron kívüli Megakasztást kapsz, ha harcérintkezésben vagy vele."
       - "Sikeres Megakasztás: elveszíted a támadásodat, de nem sebződsz."
-      - "Távharc VÉ: Kiszámíthatatlan (6x)."
+      - "Távharc VÉ: Kiszámíthatatlan mozgás."
       - "Feltétel: Lovas harc 2.fok (nála)."
   id: "hátas_táncoltatása"
   fázis_cselekvő:
