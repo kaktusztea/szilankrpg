@@ -268,7 +268,7 @@ function lövészArány(lövész: number, célpont: number, arány: GameData['ko
 function távTámadásFelhasznál(v: Világ, id: string): Világ {
   if (v.harc?.újratöltés?.[id] === v.kör - 1) throw new SimHiba(`${id} újratölt (nyílpuska, md/075): ebben a körben nem lő`);
   const sor = v.harc?.sor ?? [];
-  if (!sor.length) return v;
+  if (!sor.length && !v.harc?.sorrend.length) return v;
   const i = sor.findIndex(t => t.ki === id && t.táv);
   if (i < 0) throw new SimHiba(`${id}: nincs távharci támadása ebben a körben (kezdeményezés \`távharc\`)`);
   return { ...v, harc: { ...v.harc!, sor: sor.filter((_, j) => j !== i) } };

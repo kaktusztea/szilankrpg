@@ -311,15 +311,24 @@ describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
     expect(pajzs(k.világ).session.pajzs_bénítás).toBeUndefined();
     expect(pajzs(k.világ).session.aktív_helyzetek).not.toContain('Blokkolt - erősen');
     expect(k.világ.harc!.sor).toEqual([{ ki: 'a', index: 1 }]);
-    // md/063_01 Akció elvesztése: no attack left (or no kezdeményezés yet) → not free, waits for the next round's turn.
-    const elfogyott: Világ = { ...sorral, harc: { ...sorral.harc!, sor: [] } };
-    expect(() => végrehajt(elfogyott, { lépés: 'kihúzás', ki: 'b' } as Lépés, 0, data)).toThrow(/saját sorhelyén/);
+    // md/063_01 Akció elvesztése: no attack left → not free, waits for the next round's turn (after its kezdeményezés).
+    const kezdett = fut(r.világ, [{ lépés: 'kör_eleje' }, { lépés: 'kezdeményezés', résztvevők: ['b'] }]);
+    const elfogyott: Világ = { ...kezdett, harc: { ...kezdett.harc!, sor: [] } };
+    expect(() => végrehajt(elfogyott, { lépés: 'kihúzás', ki: 'b' } as Lépés, 0, data)).toThrow(/elfogytak/);
     const újKör = fut(elfogyott, [{ lépés: 'kör_vége' }, { lépés: 'kör_eleje' }]);
     expect(() => végrehajt(újKör, { lépés: 'kihúzás', ki: 'b' } as Lépés, 0, data)).toThrow(/saját sorhelyén/);
     const saját = fut(újKör, [{ lépés: 'kezdeményezés', résztvevők: ['b'] }, { lépés: 'kihúzás', ki: 'b' }]);
     expect(pajzs(saját).session.pajzs_bénítás).toBeUndefined();
     expect(saját.harc!.sor).toEqual([]);
-    // Outside a fight there is no Akció to pay.
+    // Neither is any other attack free once the round's attacks are gone.
+    for (const l of [{ lépés: 'támadás', ki: 'b', cél: 'a' }, { lépés: 'lövés', ki: 'b', cél: 'a', távolság: 5 },
+      { lépés: 'területlövés', lövészek: ['b'], célpontok: ['a'], fegyver: 'Rövid íj', távolság: 30 }]) {
+      expect(() => végrehajt(elfogyott, l as Lépés, 0, data)).toThrow(/elfogytak|nincs távharci támadása/);
+    }
+    // Outside a fight there is no Akció to pay, not even after a nyílpuska shot (its reload is remembered).
+    const nyíl = fut(r.világ, [{ lépés: 'beállít', ki: 'a', mező: 'távfegyverek', érték: [{ id: 'rövid_íj_1', alap: 'Nyílpuska', idea: 0 }] }, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 5 }]);
+    expect(nyíl.harc?.újratöltés).toEqual({ a: 0 });
+    expect(pajzs(fut(nyíl, [{ lépés: 'kihúzás', ki: 'b' }])).session.pajzs_bénítás).toBeUndefined();
     expect(pajzs(fut({ ...sorral, harc: undefined }, [{ lépés: 'kihúzás', ki: 'b' }])).session.pajzs_bénítás).toBeUndefined();
   });
 });

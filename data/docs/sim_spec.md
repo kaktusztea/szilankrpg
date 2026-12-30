@@ -158,7 +158,7 @@ ugyanezt a viszonyt használja (Közrefogás nélkül). A `jelenet` harcosonkén
 | `győzelmi_szabály` | `ki` | +3 VÉ vissza (a „hasonló tudású / erősebb" ellenfelet a teszter ítéli meg) |
 
 - Kezdeményezés után a `támadás` / `passz` csak a sor elején álló harcostól fogadható el; a hiba megmondja, ki következik.
-  Kezdeményezés nélkül a `támadás` szabad (egyedi támadás-teszt).
+  Kezdeményezés nélkül a `támadás` szabad (egyedi támadás-teszt); utána, ha a kör támadásai elfogytak, a következő körig nem lehet támadni.
 - Kockasorrend `támadás`-nál: TÉ (E/H-nál több kocka), Sebzésdobás.
 - A `támadás` eredménye: `kimenet` (`talált` / `nem_talált` / `fárasztás`), `té`, `téDobás`, `támadóÉrték`, `védőVÉ`,
   `fegyverviszony`, `véCsökkentés` (bontással), `sebzésDobás`, `alapSP`, `túldobásSP`, `páncélosztály`, `páncélDelta`, `sp`,

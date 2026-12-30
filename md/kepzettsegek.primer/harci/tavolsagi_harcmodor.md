@@ -9,7 +9,7 @@ Alább összesen 4 különálló ilyen harcmodor képzettség általános leír�
 - Hajítás
 - Íjászat 🤝
 - Lövészet 🤝
-- Ostromlövészet 🤝
+- Ostromlövészet
 
 <br />
 

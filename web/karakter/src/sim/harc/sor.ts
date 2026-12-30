@@ -26,7 +26,8 @@ function aktuálisSor(v: Világ, data: GameData) {
 export function sorbólKövetkező(v: Világ, ki: string, data: GameData) {
   függőManőverHiba(v);
   const { sor, kimaradt } = aktuálisSor(v, data);
-  if (v.harc?.sor.length && !sor.length) throw new SimHiba('a kör támadásai elfogytak: kör_vége / kör_eleje');
+  // `sorrend`: there was a kezdeményezés this round; without one the attacks are free (single tests).
+  if (!sor.length && (v.harc?.sor.length || v.harc?.sorrend.length)) throw new SimHiba('a kör támadásai elfogytak: kör_vége / kör_eleje');
   if (sor.length && sor[0].ki !== ki) throw new SimHiba(`most "${sor[0].ki}" következik (${sor[0].bónusz ? 'Kaszabolás bónusz' : `${sor[0].index}.`} támadás)`);
   return { tétel: sor[0] as HarcÁllapot['sor'][number] | undefined, maradék: sor.slice(1), kimaradt };
 }
@@ -49,7 +50,8 @@ export function kihúzás(v: Világ, l: KihúzásLépés, data: GameData) {
   if (!b) throw new SimHiba(`kihúzás: ${l.ki} pajzsában nincs beakadt fegyver`);
   const { tétel, maradék, kimaradt } = sorbólKövetkező(v, l.ki, data);
   // md/063_01 Akció elvesztése: no attack left this round → it costs the next round's Akció, so it waits for that turn.
-  if (v.harc && !tétel) throw new SimHiba(`kihúzás: ${l.ki} harc közben csak a saját sorhelyén húzhatja ki (kör_eleje + kezdeményezés után)`);
+  // Round 0 without a kezdeményezés is before the fight: free (a shot there already makes a `harc` for its reload).
+  if (v.harc && v.kör > 0 && !tétel) throw new SimHiba(`kihúzás: ${l.ki} harc közben csak a saját sorhelyén húzhatja ki (kör_eleje + kezdeményezés után)`);
   const elvesztett = tétel ? 1 + maradék.filter(t => t.ki === l.ki).length : 0;
   const harc = v.harc && { ...v.harc, sor: maradék.filter(t => t.ki !== l.ki) };
   const világ = cserél({ ...v, harc }, l.ki, h => sessionCsere(h, { ...s, pajzs_bénítás: undefined, aktív_helyzetek: s.aktív_helyzetek.filter(x => x !== b.helyzet) }));

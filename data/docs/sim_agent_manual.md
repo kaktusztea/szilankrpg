@@ -246,7 +246,7 @@ lévő fegyver id-je (vagy előbb állítsd `puszta_kéz`-re).
 | `kör_vége` | - (a le nem adott támadások elvesznek) |
 
 - Kezdeményezés után **sorrend van**: csak a soron következő harcos léphet (`támadás` / `passz` / `manőver` / `lövés`).
-  A hiba megmondja, ki következik. Kezdeményezés nélkül a támadás szabad (egyedi teszt).
+  A hiba megmondja, ki következik. Kezdeményezés nélkül a támadás szabad (egyedi teszt); utána, ha a kör támadásai elfogytak, `kör_vége` / `kör_eleje` jön.
 - A pár-szabályokat (Fegyverelőny / -hátrány, Közrefogás, Hátulról támadás pajzs nélkül, Orvtámadás: pusztakezes VÉ, csak az 1. támadásra, Roham lejárat, méretkülönbség)
   a sim maga alkalmazza a támadás idejére (a **Beszorítva** helyzetben lévő, Beszorítható fegyveres Fegyverhátrányban van, az ellenfele Fegyverelőnyben; ha mindkettő ilyen: Fegyverazonosság). A **Közrefogást** csapatharcban automatikusan is: akit ebben vagy az előző
   körben 2+ ellenfél támadott közelharcban, annak a Fegyverelőnye semleges. Ezt te is kihasználhatod: két rövid fegyveres
