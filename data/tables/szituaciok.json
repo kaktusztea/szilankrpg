@@ -1481,7 +1481,7 @@
             "intelligencia"
           ]
         },
-        "megjegyzés": "Kiterjesztés mindkét félnél: Hamisítás, Kultúrkör; valamelyikre: Festészet / Kalligráfia / Szobrászat."
+        "megjegyzés": "Készítő: Hamisítás (normál), Kultúrkör (erős), az érintett Festészet / Kalligráfia / Szobrászat (erős). Felismerő: Hamisítás, az érintett Festészet / Szobrászat (normál)."
       },
       {
         "id": "művészeti",
@@ -1496,7 +1496,7 @@
             "intelligencia"
           ]
         },
-        "megjegyzés": "Kiterjesztés mindkét félnél: Hamisítás (normál), Kultúrkör (erős); valamelyikre: Festészet / Kalligráfia / Szobrászat (erős)."
+        "megjegyzés": "Készítő: Hamisítás (normál), Kultúrkör (erős), az érintett Festészet / Kalligráfia / Szobrászat (erős). Felismerő: Hamisítás, Kultúrkör, az érintett Festészet / Kalligráfia / Szobrászat (normál)."
       },
       {
         "id": "szakma",

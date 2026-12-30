@@ -10,18 +10,19 @@ Képzőművészet + Érzékenység
       vs
 🔆Felismerő
 Értékbecslés + Intelligencia
-
 ```
 
 ```
-+ mindkettőre kiterjesztés:
-  Hamisítás kiterjesztés (N)
-  Kultúrkör fortély (N)
+🔆Készítő kiterjesztései
+  🟨 Hamisítás
+  🟥 Kultúrkör
+  🟥 az érintett művészeti ág:
+     Festészet / Kalligráfia / Szobrászat
 
-+ valamelyikre kiterjesztés ezekből:
-  Festészet fortély (N)
-  Kalligráfia fortély (N)
-  Szobrászat fortély (N)
+🔆Felismerő kiterjesztései
+  🟨 Hamisítás
+  🟨 az érintett művészeti ág:
+     Festészet / Szobrászat
 ```
 
 → Képzettség: [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md)\
@@ -42,14 +43,17 @@ Művészetismeret + Intelligencia
 ```
 
 ```
-+ mindkettőre kiterjesztés:
-  🟨 Hamisítás fortély
-  🟥 Kultúrkör fortély
+🔆Készítő kiterjesztései
+  🟨 Hamisítás
+  🟥 Kultúrkör
+  🟥 az érintett művészeti ág:
+     Festészet / Kalligráfia / Szobrászat
 
-+ valamelyikre kiterjesztés ezekből:
-  🟥 Festészet fortély
-  🟥 Kalligráfia fortély
-  🟥 Szobrászat fortély
+🔆Felismerő kiterjesztései
+  🟨 Hamisítás
+  🟨 Kultúrkör
+  🟨 az érintett művészeti ág:
+     Festészet / Kalligráfia / Szobrászat
 ```
 
 → Képzettség: [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md)\
