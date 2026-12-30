@@ -31,6 +31,7 @@ A méregellenállást `10` ellen (**méreg erőssége**) kell dobni, még egy ki
 ```
 → (1) Erősség:        6
 → (2) Súlyosság:      5 (Halál)
+     +2: 2 fokkal enyhébb (kábultság, részleges bénulás)
 → (3) Hatáskezdet:   +4 (Következő körben)
 → (4) Hatástartam:   +2 (harc végéig / rövid jelenet)
 → (5) Bomlási idő:    2 (10 perc a pengére locsolva)
@@ -40,11 +41,11 @@ A méregellenállást `10` ellen (**méreg erőssége**) kell dobni, még egy ki
 ```
 
 ```
-Komplexitás: 19
+Komplexitás: 21
  → Biztos tudás: Mk 7
 ```
 
-🔆 A fenti fegyverméreg erőssége az átlagosnál kicsit erősebbnek mondható, de egy magas Edzettséggel bíró áldozat jó eséllyel megússza az elsődleges hatását (halál) és "csak" lebénul, vagy erős bódulatba kerül.
+🔆 A fenti fegyverméreg erőssége az átlagosnál kicsit erősebbnek mondható, de egy magas Edzettséggel bíró áldozat jó eséllyel megússza az elsődleges hatását (halál) és "csak" részlegesen lebénul, vagy kábult lesz ([Másodlagos hatás](141_mereggenerator.md#másodlagos-hatás)).
 
 Fontos, hogy amennyiben 10 percen belül nem kerül a pengéről véráramba, akkor nagyon gyorsan elveszíti hatóerejét.
 
@@ -101,7 +102,7 @@ A vajákos a **Kimutatási idő** (`0`) és az **Elállás** (`0`) értékeivel 
 Gyenge emésztőrendszeri étel/italméreg.
 
 ```
-→ (1) Erősség:         2
+→ (1) Erősség:         3
 → (2) Súlyosság:       1 (Enyhe rosszullét, hányás)
 → (3) Hatáskezdet:    +1 (1 napon belül - lassú)
 → (4) Hatástartam:    +3 (pár óra, elhúzódó)
@@ -112,10 +113,10 @@ Gyenge emésztőrendszeri étel/italméreg.
 ```
 
 ```
-Komplexitás: 9
+Komplexitás: 10
 ```
 
-Olcsó, közönséges szer: hasi görcsöt, hasmenést okoz, de Életerőt nem fogyaszt. Sikeres Méregellenállás esetén is marad néhány óra enyhe rosszullét (ez a méreg Súlyosság-hatása, nem külön másodlagos hatás). Arra jó, hogy valakit jó időre helyhez kössön - őrszolgálatot, utazást ellehetetlenítsen. Kezdő méregkeverő is kikeveri.
+Olcsó, közönséges szer: hasi görcsöt, hasmenést okoz, de Életerőt nem fogyaszt. Arra jó, hogy valakit jó időre helyhez kössön - őrszolgálatot, utazást ellehetetlenítsen. Kezdő méregkeverő is kikeveri.
 
 <br />
 
