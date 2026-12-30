@@ -16,7 +16,11 @@ Szorzó =
 + Méret módosító  (célponté)
 + Észlelhetőség   (célponté)
 + Szél ereje
+
+(legalább 1)
 ```
+
+🔆 Ha az összeg `1` alá kerülne (pl. nagy, álldogáló célpont), a **Szorzó** értéke akkor is `1`.
 
 ---
 

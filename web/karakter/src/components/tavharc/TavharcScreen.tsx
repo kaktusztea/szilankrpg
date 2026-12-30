@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { aktívTávfegyverÉrtékek, választhatóTávfegyverek } from '../../engine/tavharc/tavfegyver-ertekek';
-import { alapSzorzók, calcSzorzóÖsszeg, calcVÉ, type SzorzóState } from '../../engine/tavharc/tavharc-calc';
+import { alapSzorzók, calcSzorzóÖsszeg, type SzorzóState } from '../../engine/tavharc/tavharc-calc';
 import { calcMaxCM } from '../../engine/harc/harcertekek-helpers';
 import { Ikon } from '../common/Ikon';
 import type { TavharcPopup, TavharcProps } from './types';
@@ -35,7 +35,7 @@ export function TavharcScreen(props: TavharcProps) {
 
   const [szorzóState, setSzorzóState] = useState(() => alapSzorzók(data.tavharcSzorzok));
   const szorzóÖsszeg = calcSzorzóÖsszeg(data.tavharcSzorzok, szorzóState);
-  const vé = calcVÉ(szorzóÖsszeg, cella);
+  const vé = szorzóÖsszeg * cella;
   const onSzorzóChange = useCallback((mező: keyof SzorzóState, id: number) => setSzorzóState(s => ({ ...s, [mező]: id })), []);
 
   return (

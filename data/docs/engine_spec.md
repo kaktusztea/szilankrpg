@@ -983,17 +983,14 @@ formula:
   // CÉ-jét igen (md/072_01).
 
   // 2. Szorzó kiszámítása (összetevők összege)
-  szorzó = célpont_mozgás.szorzó
+  szorzó = MAX(1, célpont_mozgás.szorzó
           + lövész_mozgás.szorzó
           + célpont_méret.szorzó
           + észlelhetőség.szorzó
-          + szél.szorzó
+          + szél.szorzó)              // legalább 1 (md/072_02)
 
   // 3. Célpont Védő Érték
-  if szorzó >= 1:
-    cél_VÉ = szorzó × cella
-  else:
-    cél_VÉ = cella - ABS(szorzó)    // szorzó 0 vagy negatív: kivonás (VÉ csökken)
+  cél_VÉ = szorzó × cella
 
 output: cél_VÉ
 note: Találati esély = CÉ + k20 >= cél_VÉ
@@ -4162,7 +4159,7 @@ note: A páncél inputjai (`páncél_van` … `páncél_rongálódás`, string: 
 | `hooks/njk-slots.ts` | Alap context (NJK switcher stat) | ÉP, KÉ |
 | `misztikus/MisztikusScreen.tsx` | Alap context | Aura |
 
-note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc-calc.ts (calcVÉ, calcSzorzóÖsszeg).
+note: A távharc cella / cél_VÉ NEM reactive szabály - engine/tavharc/tavharc-calc.ts (calcSzorzóÖsszeg).
 
 ### 41.9 Teljes szabálylista
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Karakter, Session } from '../types';
 import {
-  calcCÉ, calcCÉBontás, getFortélyCÉ, calcVÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
+  calcCÉ, calcCÉBontás, getFortélyCÉ, calcSzorzóÖsszeg, calcÚjratöltésEnyhítés, calcTámadásLabel,
   type SzorzóState,
 } from './tavharc-calc';
 import type { TavharcSzorzok } from '../data-types';
@@ -68,19 +68,6 @@ describe('Távharci fortélyok a szabálykönyv szerint', () => {
   });
 });
 
-describe('calcVÉ', () => {
-  it('multiplies cell by the multiplier when szorzóÖsszeg >= 1', () => {
-    expect(calcVÉ(3, 5)).toBe(15);
-    expect(calcVÉ(1, 5)).toBe(5); // boundary: exactly 1 → multiply
-  });
-
-  it('subtracts |szorzóÖsszeg| from cell when below 1', () => {
-    expect(calcVÉ(0, 5)).toBe(5);
-    expect(calcVÉ(-2, 5)).toBe(3);
-    expect(calcVÉ(0.5, 5)).toBe(4.5);
-  });
-});
-
 describe('calcSzorzóÖsszeg', () => {
   const szorzok = {
     célpont_mozgás: [{ id: 1, szorzó: 2 }],
@@ -95,9 +82,11 @@ describe('calcSzorzóÖsszeg', () => {
     expect(calcSzorzóÖsszeg(szorzok, state)).toBe(2 - 1 + 1 + 3 - 2);
   });
 
-  it('treats an unmatched id as 0', () => {
+  it('treats an unmatched id as 0; the sum is at least 1 (md/072_02)', () => {
     const state: SzorzóState = { célMozgásId: 99, lövészMozgásId: 99, méretId: 99, észlelhetőségId: 99, szélId: 99 };
-    expect(calcSzorzóÖsszeg(szorzok, state)).toBe(0);
+    expect(calcSzorzóÖsszeg(szorzok, state)).toBe(1);
+    expect(calcSzorzóÖsszeg(szorzok, { ...state, szélId: 1 })).toBe(1);
+    expect(calcSzorzóÖsszeg(szorzok, { ...state, célMozgásId: 1 })).toBe(2);
   });
 });
 

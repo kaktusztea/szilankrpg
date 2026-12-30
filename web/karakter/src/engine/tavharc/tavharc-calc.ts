@@ -213,12 +213,6 @@ export function calcTámadásLabel(params: {
   return t.újratöltés ? params.alapTámadás : `${t.szám}x`;
 }
 
-// --- VÉ ---
-
-export function calcVÉ(szorzóÖsszeg: number, cella: number): number {
-  return szorzóÖsszeg >= 1 ? szorzóÖsszeg * cella : cella - Math.abs(szorzóÖsszeg);
-}
-
 // --- Újratöltés ---
 
 const ÚJRATÖLTÉS_FELTÉTEL = 'harci_helyzet:nyílpuska_újratöltés';
@@ -233,7 +227,7 @@ export function calcÚjratöltésEnyhítés(session: Session, k: Karakter, data:
     .reduce((összeg, e) => összeg + (e.érték ?? 0), 0);
 }
 
-// --- Szorzó összeg ---
+// --- Szorzó összeg (VÉ = Szorzó × Cella) ---
 
 export interface SzorzóState {
   célMozgásId: number;
@@ -254,13 +248,14 @@ export function alapSzorzók(sz: TavharcSzorzok): SzorzóState {
   };
 }
 
+/** Sum of the chosen multipliers, at least 1 (md/072_02). */
 export function calcSzorzóÖsszeg(szorzok: TavharcSzorzok, state: SzorzóState): number {
   const get = (list: TavharcSzorzoEntry[], id: number) => list.find(e => e.id === id)?.szorzó ?? 0;
-  return get(szorzok.célpont_mozgás, state.célMozgásId)
+  return Math.max(1, get(szorzok.célpont_mozgás, state.célMozgásId)
     + get(szorzok.lövész_mozgás, state.lövészMozgásId)
     + get(szorzok.célpont_méret, state.méretId)
     + get(szorzok.észlelhetőség, state.észlelhetőségId)
-    + get(szorzok.szél, state.szélId);
+    + get(szorzok.szél, state.szélId));
 }
 
 // --- Távharci SP (engine_spec §17.6) ---

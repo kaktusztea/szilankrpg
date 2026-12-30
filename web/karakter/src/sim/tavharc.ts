@@ -11,7 +11,7 @@ import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta, találatSFÉ } from '../engine/harc/tamadas-allapot';
 import { calcAkrobatikaÉrték } from '../engine/tavharc/loveskiteres-calc';
-import { alapSzorzók, calcCÉBontás, calcExtraCÉ, calcSzorzóÖsszeg, calcTávSP, calcVÉ, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távharcSession, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
+import { alapSzorzók, calcCÉBontás, calcExtraCÉ, calcSzorzóÖsszeg, calcTávSP, calcÚjratöltésEnyhítés, getAktívTfDef, getAlkalmatlanInfo, getFortélyCÉ, távharcSession, távTámadásokSzáma, type SzorzóState } from '../engine/tavharc/tavharc-calc';
 import { SimHiba } from './kocka';
 import { harcos, hatásSor, kitöltött, ÜRES_HARC, type Világ } from './vilag';
 import { lookupTávfegyver } from '../engine/lookup';
@@ -215,7 +215,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   if (kitérés) szorzók.célMozgásId = sz.célpont_mozgás.find(e => e.sikertelen_kitérés)?.id ?? szorzók.célMozgásId;
 
   const szorzóÖsszeg = calcSzorzóÖsszeg(sz, szorzók);
-  const vé = calcVÉ(szorzóÖsszeg, h.cella);
+  const vé = szorzóÖsszeg * h.cella;
   const céInfo = collectCéDobásInfo(h.ts, h.k, data);
   const megjegyzések = céInfo.céMegjegyzések.map(m => `${m.forrás}: ${m.szöveg}`);
   const fej = { ...alap, szorzók, szorzóÖsszeg, vé, ...kitöltött({ kitérés, megjegyzések }) };
