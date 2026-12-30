@@ -24,7 +24,7 @@ Alább összesen 4 különálló ilyen harcmodor képzettség általános leír�
 
 - [Harcmodor](harcmodor.md) képzettség
 - [Mesterfegyver](../../fortelyok.harci/mesterfegyver.md) fortély egyes fokainak követelménye
-- [Csoportos fizikai képzettségpróba](../../030_06_02_csoportos_kepzettsegproba.md#️-1-csoportos-fizikai-képzettségpróba) szerint használjuk íjász/lövész alakzatok esetén.
+- [Területlövésnél](../../077_teruletloves.md) a lövészek **átlagos** Íjászat / Lövészet szintje számít.
 
 <br />
 

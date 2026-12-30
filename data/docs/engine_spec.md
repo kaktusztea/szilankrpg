@@ -2318,7 +2318,7 @@ Forrás: md/065_04_harc_alakzatban.md
 
 - Alakzat: minimum 3 fő összehangolt csapat, max 20 fő (alakzat vs alakzat modellezéshez)
 - Alakzatharc képzettség: primer/harci, szintje beleszámít max_HM-be (már implementálva)
-- Vezető fortélyok: Alakzatparancsnok, Íjászparancsnok, Lovaskapitány, Léglovaskapitány
+- Vezető fortélyok: Alakzatparancsnok, Lovaskapitány, Léglovaskapitány
 
 ### 28.2 Támadószint és Védekezőszint
 

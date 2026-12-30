@@ -955,15 +955,22 @@
   "távharc": {
     "páros_hajítás_eh": -1,
     "területlövés": {
-      "alap_célszám": 10,
-      "távolság_osztó": 20,
-      "képzettség_osztó": 3,
-      "túldobás_lépcső": 3,
-      "pajzs_célszám": {
+      "nehézség": 10,
+      "távolság_osztó": 10,
+      "pajzs": {
         "kicsi": 3,
         "közepes": 6,
         "nagy": 9
-      }
+      },
+      "arány": {
+        "fele_alatt": 6,
+        "kevesebb": 3,
+        "több": -3,
+        "osztag": -6
+      },
+      "parancsnok_perfok": 2,
+      "találat_lépcső": 10,
+      "max_találat": 2
     }
   },
   "páncél_max_rongálódás": 5,

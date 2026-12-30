@@ -281,7 +281,7 @@ lévő fegyver id-je (vagy előbb állítsd `puszta_kéz`-re).
 ```json
 {"lépés":"kezdeményezés","távharc":["a"]}
 {"lépés":"lövés","ki":"a","cél":"b","távolság":25,"szorzók":{"célpont_mozgás":3,"szél":1},"kitérés":"íjak"}
-{"lépés":"területlövés","lövészek":["a","c"],"célpontok":["b","d"],"íj":"Rövid íj","távolság":60,"pajzs":{"b":"közepes"}}
+{"lépés":"területlövés","lövészek":["a","c"],"célpontok":["b","d"],"fegyver":"Rövid íj","távolság":60,"pajzs":{"b":"közepes"}}
 ```
 
 - A lövész aktív távfegyverével lő (`session.aktív_távfegyver`). Kezdeményezésnél a `távharc` listán szereplők a

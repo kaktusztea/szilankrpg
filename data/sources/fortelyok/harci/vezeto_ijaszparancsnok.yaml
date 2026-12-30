@@ -11,7 +11,7 @@ többszörösség:
   spec_lista: []
 csoport: "harci"
 leírások: 
-- text: "Íjász/lövész alakzat koordinálása."
+- text: "Íjászok, nyílpuskások koordinálása Területlövésnél."
 megjegyzések: 
 - text: ""
 kiterjeszti:
@@ -27,19 +27,19 @@ fokok:
   követelménytext:
     - text: "Összeszokott tagokat igényel"
   követelmények: 
-  - név: ["távolsági_harcmodor/íjászat", "távolsági_harcmodor/lövészet", "távolsági_harcmodor/ostromlövészet"]
+  - név: ["távolsági_harcmodor/íjászat", "távolsági_harcmodor/lövészet"]
     érték: 6
     típus: "képzettség"
   hatástext: 
-  - text: "+2 bónusz az Alakzatszintre."
+  - text: "Területlövésnél -2 a célpontok dobására."
   módosítók: ""
 - fok: 2
   követelménytext:
     - text: "Összeszokott tagokat igényel"
   követelmények: 
-  - név: ["távolsági_harcmodor/íjászat", "távolsági_harcmodor/lövészet", "távolsági_harcmodor/ostromlövészet"]
+  - név: ["távolsági_harcmodor/íjászat", "távolsági_harcmodor/lövészet"]
     érték: 9
     típus: "képzettség"
   hatástext: 
-  - text: "+4 bónusz az Alakzatszintre."
+  - text: "Területlövésnél -4 a célpontok dobására."
   módosítók: ""

@@ -21,7 +21,6 @@ Alakzatharchoz jelentős helyre van szükség. Épületen belül, csatornában, 
 Ha van a csoportban olyan, aki a lentiek közül valamelyikkel bír - és elvállalja a vezetést -, az bónuszt ad a lenti Támadószint, Védekezőszint számításánál:
 
 - [Vezető: Alakzatparancsnok](fortelyok.harci/vezeto_alakzatparancsnok.md)  (gyalogos alakzat esetén)
-- [Vezető: Íjászparancsnok](fortelyok.harci/vezeto_ijaszparancsnok.md)  (íjász/lövész alakzat esetén)
 - [Vezető: Lovaskapitány](fortelyok.harci/vezeto_lovaskapitany.md)  (lovas alakzat esetén)
 - [Vezető: Léglovaskapitány](fortelyok.harci/vezeto_leglovaskapitany.md)  (léglovas alakzat esetén)
 

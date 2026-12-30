@@ -15,6 +15,7 @@ import { alapSzorzók, calcCÉBontás, calcExtraCÉ, calcSzorzóÖsszeg, calcTá
 import { SimHiba } from './kocka';
 import { harcos, hatásSor, kitöltött, ÜRES_HARC, type Világ } from './vilag';
 import { lookupTávfegyver } from '../engine/lookup';
+import { fortélyFok } from '../engine/azonosito';
 import { cserél, pajzsotHasznál, párEllenőrzés, sebAlkalmaz, sessionCsere, sorbólKövetkező } from './harc';
 import { pajzsBénítás } from '../engine/harc/pancel-calc';
 
@@ -50,17 +51,17 @@ export interface LövésLépés {
 }
 
 /**
- * Területlövés (md/077): only bows, several archers on an area. Each target rolls k20 vs
- * 10 + ⌊távolság / 20⌋ - ⌊K / 3⌋ - lövészek száma + pajzs (K: the archers' average Íjászat level ↓);
- * reaching it = 1 hit, every further +3 = +1 hit. Damage per hit (KM rule 2026-12-04): the team's one chosen bow - its SP
- * + the archers' average Erőbónusz ↓ + average Mesterfegyver SP ↓ (for that bow) + k20 Sebzésdobás, páncél mátrix, SFÉ - Átütés.
+ * Területlövés (md/077): several archers or crossbowmen on an area. Each target rolls
+ * Alap + k20 + pajzs against 10; Alap = ⌊távolság / 10⌋ + arány (archers vs targets) - ⌊K⌋ - Íjászparancsnok fok × 2 (K: the
+ * shooters' average level in the weapon's harcmodor). 10+ = no hit, 0-9 = 1, below 0 = 2 hits. Damage per hit: k20 Sebzésdobás + the chosen
+ * bow's SP, páncél mátrix, SFÉ - Átütés.
  */
 export interface TerületlövésLépés {
   lépés: 'területlövés';
   lövészek: string[];
   célpontok: string[];
-  /** The team's bow (tavfegyverek name, Íjászat): its damage counts for every hit. */
-  íj: string;
+  /** The team's one weapon (tavfegyverek name, bow or nyílpuska): its damage counts for every hit. */
+  fegyver: string;
   távolság: number;
   /** Shield held toward the archers, per target. */
   pajzs?: Record<string, 'kicsi' | 'közepes' | 'nagy'>;
@@ -69,7 +70,7 @@ export interface TerületlövésLépés {
 }
 
 export const TÁVHARC_KULCSOK = {
-  területlövés: ['lépés', 'lövészek', 'célpontok', 'íj', 'távolság', 'pajzs', 'elpusztíthatatlan', 'dobások'],
+  területlövés: ['lépés', 'lövészek', 'célpontok', 'fegyver', 'távolság', 'pajzs', 'elpusztíthatatlan', 'dobások'],
   lövés: ['lépés', 'ki', 'cél', 'távolság', 'szorzók', 'kitérés', 'páros', 'pajzsba', 'eh', 'kézi', 'sebzésEh', 'sebzésKézi', 'elpusztíthatatlan', 'dobások'],
 };
 
@@ -129,13 +130,13 @@ function lövésHelyzet(v: Világ, l: LövésLépés, data: GameData): LövésHe
 }
 
 /** Reload bookkeeping (md/075): a magazine counts its shots; without the reload fortély (or after its last bolt) the next round is the reload. */
-function újratöltésKönyvelés(v: Világ, { l, k, def, data }: LövésHelyzet): Világ {
-  const lőtt = def.tár ? (v.harc?.tárLövés?.[l.ki] ?? 0) + 1 : 0;
-  const újratölt = def.tár ? lőtt === def.tár : távTámadások(k, data).újratöltés;
+function újratöltésKönyvelés(v: Világ, ki: string, k: Karakter, def: TavfegyverAlap, data: GameData): Világ {
+  const lőtt = def.tár ? (v.harc?.tárLövés?.[ki] ?? 0) + 1 : 0;
+  const újratölt = def.tár ? lőtt === def.tár : távTámadások(k, data, def).újratöltés;
   if (!def.tár && !újratölt) return v;
   const harc = { ...(v.harc ?? ÜRES_HARC) };
-  if (def.tár) harc.tárLövés = { ...harc.tárLövés, [l.ki]: lőtt % def.tár };
-  if (újratölt) harc.újratöltés = { ...harc.újratöltés, [l.ki]: v.kör };
+  if (def.tár) harc.tárLövés = { ...harc.tárLövés, [ki]: lőtt % def.tár };
+  if (újratölt) harc.újratöltés = { ...harc.újratöltés, [ki]: v.kör };
   return { ...v, harc };
 }
 
@@ -204,7 +205,7 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   if (Math.abs(l.eh ?? 0) > EH_SZINT_MAX || Math.abs(l.sebzésEh ?? 0) > EH_SZINT_MAX) throw new SimHiba('eh / sebzésEh: -2..+2');
   const { tétel, kimaradt, világ: soron } = lövésSora(v, l.ki, data);
   const h = lövésHelyzet(v, l, data);
-  const világ = újratöltésKönyvelés(soron, h);
+  const világ = újratöltésKönyvelés(soron, l.ki, h.k, h.def, data);
 
   const sz = data.tavharcSzorzok;
   const szorzók = szorzóÁllapot(sz, l.szorzók);
@@ -243,9 +244,10 @@ export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Koc
   return { világ: második.világ, eredmény: { ...fej, páros: true, lövések, kimenet: `${találat} találat` } };
 }
 
-/** The active ranged weapon's attacks per round (as the Távharc fül shows them: TavharcScreen → calcTámadásLabel). */
-export function távTámadások(k: Karakter, data: GameData): { szám: number; újratöltés: boolean } {
-  const def = getAktívTfDef(k, k.session, data, getAlkalmatlanInfo(k, data));
+/** The ranged weapon's attacks per round, the active one by default (as the Távharc fül shows them: TavharcScreen → calcTámadásLabel). */
+export function távTámadások(
+  k: Karakter, data: GameData, def = getAktívTfDef(k, k.session, data, getAlkalmatlanInfo(k, data)),
+): { szám: number; újratöltés: boolean } {
   if (!def) throw new SimHiba('nincs aktív távfegyver (session.aktív_távfegyver)');
   const bontás = calcCÉBontás(k, data, k.session, def, undefined, 0);
   if (bontás.isMágikus) return { szám: 1, újratöltés: false };
@@ -255,20 +257,16 @@ export function távTámadások(k: Karakter, data: GameData): { szám: number; �
   });
 }
 
-/** One archer's share of a Területlövés: its Íjászat level and SP bonuses with the team bow. */
-function lövészRész(k: Karakter, íj: TavfegyverAlap, data: GameData) {
-  // calcTávSP: Erőbónusz up to the bow's limit, Mesterfegyver for that bow.
-  const { bónuszok } = calcTávSP(k, data, íj, íj.név);
-  const összeg = (kell: (forrás: string) => boolean) => bónuszok.filter(b => kell(b.forrás)).reduce((s, b) => s + b.érték, 0);
-  return {
-    szint: calcCÉBontás(k, data, k.session, íj, undefined, 0).harcmodorSzint,
-    erő: összeg(f => f === 'Erőbónusz'),
-    mf: összeg(f => f.startsWith('Mesterfegyver')),
-  };
+/** Archers vs targets (md/077 „Lövészek aránya"). The book leaves „jelentősen" / „sokkal" to the KM; here: under half / at least double. */
+function lövészArány(lövész: number, célpont: number, arány: GameData['konstansok']['távharc']['területlövés']['arány']): number {
+  if (lövész < célpont) return lövész * 2 < célpont ? arány.fele_alatt : arány.kevesebb;
+  if (lövész === célpont) return 0;
+  return lövész >= célpont * 2 ? arány.osztag : arány.több;
 }
 
 /** The archer's next ranged attack slot is used up (when there is an attack queue). */
 function távTámadásFelhasznál(v: Világ, id: string): Világ {
+  if (v.harc?.újratöltés?.[id] === v.kör - 1) throw new SimHiba(`${id} újratölt (nyílpuska, md/075): ebben a körben nem lő`);
   const sor = v.harc?.sor ?? [];
   if (!sor.length) return v;
   const i = sor.findIndex(t => t.ki === id && t.táv);
@@ -276,17 +274,17 @@ function távTámadásFelhasznál(v: Világ, id: string): Világ {
   return { ...v, harc: { ...v.harc!, sor: sor.filter((_, j) => j !== i) } };
 }
 
-/** One hit of the volley: k20 + the team's SP + páncél mátrix - SFÉ (Átütés), VÉ -3. */
-function területTalálat(v: Világ, id: string, íj: TavfegyverAlap, sp: number, elpusztíthatatlan: boolean | undefined, data: GameData, kocka: Kocka) {
+/** One hit of the volley: k20 + the weapon's SP + páncél mátrix - SFÉ (Átütés), VÉ -3. */
+function területTalálat(v: Világ, id: string, fegyver: TavfegyverAlap, elpusztíthatatlan: boolean | undefined, data: GameData, kocka: Kocka) {
   const c = harcos(v, id).karakter;
   const { sfé_fizikai, extraKontextus } = harcFejlécÉrtékek(data, c).hc;
-  const jelleg = távjellegMátrixKulcs(íj.sebzésjelleg);
+  const jelleg = távjellegMátrixKulcs(fegyver.sebzésjelleg);
   const páncél = karakterPáncélosztály(c, c.session, data.sebzésjellegPáncélMátrix);
-  const extrák = íj.extrák?.map(x => ({ id: x }));
+  const extrák = fegyver.extrák?.map(x => ({ id: x }));
   const páncélDelta = jelleg ? páncélSpDelta(data.sebzésjellegPáncélMátrix, jelleg, páncél, extrák, data.fegyverExtrák, extraKontextus).delta : 0;
   const dobás = sebzésDobás(0, kocka).eredmény;
-  const sfé = aktuálisSFÉ(sfé_fizikai, íj.Átütés ?? 0);
-  const végsőSP = Math.max(0, dobás + sp + páncélDelta - sfé);
+  const sfé = aktuálisSFÉ(sfé_fizikai, fegyver.Átütés ?? 0);
+  const végsőSP = Math.max(0, dobás + fegyver.SP + páncélDelta - sfé);
   const seb = sebAlkalmaz(v, id, végsőSP, sebTípus(jelleg), data, { véTalálat: true, elpusztíthatatlan, bunyó: false });
   return { világ: seb.világ, eredmény: { sebzésDobás: dobás, páncélDelta, sfé, végsőSP, ...seb.eredmény, események: seb.események } };
 }
@@ -296,41 +294,42 @@ export function területlövés(v: Világ, l: TerületlövésLépés, data: Game
   if (!(l.távolság > 0)) throw new SimHiba('távolság: pozitív (méter)');
   const mindkettő = l.lövészek.filter(id => l.célpontok.includes(id));
   if (mindkettő.length) throw new SimHiba(`lövész nem lehet célpont is: ${mindkettő.join(', ')}`);
-  const íj = lookupTávfegyver(data.tavfegyverek, l.íj);
-  if (!íj || íj.harcmodor !== 'Íjászat') {
-    throw new SimHiba(`íj: Íjászat harcmodorú távfegyver (${data.tavfegyverek.filter(f => f.harcmodor === 'Íjászat').map(f => f.név).join(', ')})`);
+  // Lövészet without Sebesség = nyílpuska (not a fúvócső).
+  const területFegyver = (f: TavfegyverAlap) => f.harcmodor === 'Íjászat' || (f.harcmodor === 'Lövészet' && f.Sebesség < 0);
+  const fegyver = lookupTávfegyver(data.tavfegyverek, l.fegyver);
+  if (!fegyver || !területFegyver(fegyver)) {
+    throw new SimHiba(`fegyver: íj vagy nyílpuska (${data.tavfegyverek.filter(területFegyver).map(f => f.név).join(', ')})`);
   }
   let világ = v;
-  const részek = l.lövészek.map(id => {
+  const lövészKarakterek = l.lövészek.map(id => {
     const h = harcos(v, id);
     if (h.halott) throw new SimHiba(`${id} halott`);
-    világ = távTámadásFelhasznál(világ, id);
-    return lövészRész(h.karakter, íj, data);
+    világ = újratöltésKönyvelés(távTámadásFelhasznál(világ, id), id, h.karakter, fegyver, data);
+    return h.karakter;
   });
-  const átlag = (mező: 'szint' | 'erő' | 'mf') => részek.reduce((s, x) => s + x[mező], 0) / részek.length;
-  const K = átlag('szint');
-  const erőBónusz = Math.floor(átlag('erő'));
-  const mfBónusz = Math.floor(átlag('mf'));
-  const sp = íj.SP + erőBónusz + mfBónusz;
+  const K = Math.floor(lövészKarakterek.reduce((s, k) => s + calcCÉBontás(k, data, k.session, fegyver, undefined, 0).harcmodorSzint, 0) / lövészKarakterek.length);
   const terület = data.konstansok.távharc.területlövés;
   const távolságRész = Math.floor(l.távolság / terület.távolság_osztó);
-  const alapCélszám = terület.alap_célszám + távolságRész - Math.floor(K / terület.képzettség_osztó) - l.lövészek.length;
+  const arány = lövészArány(l.lövészek.length, l.célpontok.length, terület.arány);
+  const parancsnok = terület.parancsnok_perfok * Math.max(...lövészKarakterek.map(k => fortélyFok(k.fortélyok, 'vezető_íjászparancsnok')));
+  const alap = távolságRész + arány - K - parancsnok;
 
   const célpontok = l.célpontok.map(id => {
     if (harcos(v, id).halott) throw new SimHiba(`${id} halott`);
     const pajzs = l.pajzs?.[id];
-    if (pajzs !== undefined && !(pajzs in terület.pajzs_célszám)) throw new SimHiba(`pajzs.${id}: kicsi / közepes / nagy`);
-    const célszám = alapCélszám + (pajzs ? terület.pajzs_célszám[pajzs] : 0);
+    if (pajzs !== undefined && !(pajzs in terület.pajzs)) throw new SimHiba(`pajzs.${id}: kicsi / közepes / nagy`);
     const dobás = céKocka(0, kocka).eredmény;
-    const találat = dobás >= célszám ? 1 + Math.floor((dobás - célszám) / terület.túldobás_lépcső) : 0;
+    const végeredmény = dobás + alap + (pajzs ? terület.pajzs[pajzs] : 0);
+    const hiány = terület.nehézség - végeredmény;
+    const találat = hiány > 0 ? Math.min(terület.max_találat, Math.ceil(hiány / terület.találat_lépcső)) : 0;
     // Every hit wounds separately.
     const sebek = tartomány(1, találat).map(() => {
       if (harcos(világ, id).halott) return { kimaradt: 'halott' };
-      const r = területTalálat(világ, id, íj, sp, l.elpusztíthatatlan, data, kocka);
+      const r = területTalálat(világ, id, fegyver, l.elpusztíthatatlan, data, kocka);
       világ = r.világ;
       return r.eredmény;
     });
-    return { id, ...kitöltött({ pajzs }), célszám, dobás, találat, sebek };
+    return { id, ...kitöltött({ pajzs }), dobás, végeredmény, találat, sebek };
   });
-  return { világ, eredmény: { lövészek: l.lövészek, íj: íj.név, K, távolság: l.távolság, alapCélszám, sp: { íj: íj.SP, erőBónusz, mfBónusz, összesen: sp }, célpontok } };
+  return { világ, eredmény: { lövészek: l.lövészek, fegyver: fegyver.név, K, távolság: l.távolság, távolságRész, arány, parancsnok, alap, sp: fegyver.SP, célpontok } };
 }

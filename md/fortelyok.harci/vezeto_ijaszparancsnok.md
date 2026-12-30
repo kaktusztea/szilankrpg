@@ -14,20 +14,20 @@
 
 ### Alapeset
 
-Az [Íjászat, Lövészet, Ostromlövészet](../kepzettsegek.primer/harci/tavolsagi_harcmodor.md) képzettséget [csoportos fizikai képzettségpróba](../030_06_02_csoportos_kepzettsegproba.md#️-1-csoportos-fizikai-képzettségpróba) szerint használjuk íjász/lövész alakzatok esetén.
+[Területlövésnél](../077_teruletloves.md) a lövészek **átlagos** [Íjászat / Lövészet](../kepzettsegek.primer/harci/tavolsagi_harcmodor.md) szintje számít.
 
 <br />
 
 ### 1. fok
 
-A [Harc alakzatban](../065_04_harc_alakzatban.md) fejezet szerint kiszámolt **Távolsági harcmodor** értéket egy jó parancsnok képes koordinálásával megemelni.
+Egy jó parancsnok összehangolja a lövészeket, így a célpontok nehezebben ússzák meg a [Területlövést](../077_teruletloves.md).
 
 🔒 **Követelmény**:
 
-- Íjászat/Lövészet/Ostromlövészet - `6.szint`
+- Íjászat/Lövészet - `6.szint`
 - Összeszokott tagokat igényel
 
-🌟 `+2` bónusz az **Alakzatszintre**
+🌟 Területlövésnél `-2` a célpontok dobására
 
 <br />
 
@@ -35,10 +35,10 @@ A [Harc alakzatban](../065_04_harc_alakzatban.md) fejezet szerint kiszámolt **T
 
 🔒 **Követelmény**:
 
-- Íjászat/Lövészet/Ostromlövészet - `9.szint`
+- Íjászat/Lövészet - `9.szint`
 - Összeszokott tagokat igényel
 
-🌟 `+4` bónusz az **Alakzatszintre**
+🌟 Területlövésnél `-4` a célpontok dobására
 
 ---
 

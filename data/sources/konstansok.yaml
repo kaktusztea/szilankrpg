@@ -774,14 +774,17 @@ nyílpuska_alap_támadás: "1/2 kör"
 távharc:
   # md/073 "Páros, kétkezes hajítás": Hátrány-1 mindkét Célzó dobásra.
   páros_hajítás_eh: -1
-  # md/077 Területlövés: célszám = alap_célszám + ⌊távolság / távolság_osztó⌋ - ⌊K / képzettség_osztó⌋ - lövészek száma + pajzs;
-  # minden teljes `túldobás_lépcső` túldobás +1 találat.
+  # md/077 Területlövés: a célpont dob: Alap + k20 + pajzs; Alap = ⌊távolság / távolság_osztó⌋ + arány - ⌊K⌋ - parancsnok fok × parancsnok_perfok.
+  # Legalább `nehézség`: megúszta; alatta 1 találat, minden további `találat_lépcső` +1, legfeljebb `max_találat`.
   területlövés:
-    alap_célszám: 10
-    távolság_osztó: 20
-    képzettség_osztó: 3
-    túldobás_lépcső: 3
-    pajzs_célszám: { kicsi: 3, közepes: 6, nagy: 9 }
+    nehézség: 10
+    távolság_osztó: 10
+    pajzs: { kicsi: 3, közepes: 6, nagy: 9 }
+    # A könyvben „jelentősen kevesebben" / „sokkal többen" KM-döntés; a szimulátor határa: a célpontok fele alatt / legalább kétszer annyi.
+    arány: { fele_alatt: 6, kevesebb: 3, több: -3, osztag: -6 }
+    parancsnok_perfok: 2
+    találat_lépcső: 10
+    max_találat: 2
 
 # ============================================================
 # Páncél / pajzs állapot: a választók felső határa

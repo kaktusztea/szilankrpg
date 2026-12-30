@@ -407,8 +407,10 @@ export interface KonstansokRaw {
   távharc: {
     páros_hajítás_eh: number;
     területlövés: {
-      alap_célszám: number; távolság_osztó: number; képzettség_osztó: number; túldobás_lépcső: number;
-      pajzs_célszám: { kicsi: number; közepes: number; nagy: number };
+      nehézség: number; távolság_osztó: number;
+      pajzs: { kicsi: number; közepes: number; nagy: number };
+      arány: { fele_alatt: number; kevesebb: number; több: number; osztag: number };
+      parancsnok_perfok: number; találat_lépcső: number; max_találat: number;
     };
   };
   páncél_max_rongálódás: number;

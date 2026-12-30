@@ -6816,7 +6816,7 @@
     "ingyenes_perszint": 0,
     "többszörös_típus": "",
     "többszörös_lista": [],
-    "leírás": "Íjász/lövész alakzat koordinálása.",
+    "leírás": "Íjászok, nyílpuskások koordinálása Területlövésnél.",
     "kiterjeszti_normál": [
       "hadászat"
     ],
@@ -6825,7 +6825,7 @@
       {
         "fok": 1,
         "hatás": [
-          "+2 bónusz az Alakzatszintre."
+          "Területlövésnél -2 a célpontok dobására."
         ],
         "követelmény": [
           "Összeszokott tagokat igényel"
@@ -6834,8 +6834,7 @@
           {
             "név": [
               "távolsági_harcmodor/íjászat",
-              "távolsági_harcmodor/lövészet",
-              "távolsági_harcmodor/ostromlövészet"
+              "távolsági_harcmodor/lövészet"
             ],
             "érték": 6,
             "típus": "képzettség"
@@ -6847,7 +6846,7 @@
       {
         "fok": 2,
         "hatás": [
-          "+4 bónusz az Alakzatszintre."
+          "Területlövésnél -4 a célpontok dobására."
         ],
         "követelmény": [
           "Összeszokott tagokat igényel"
@@ -6856,8 +6855,7 @@
           {
             "név": [
               "távolsági_harcmodor/íjászat",
-              "távolsági_harcmodor/lövészet",
-              "távolsági_harcmodor/ostromlövészet"
+              "távolsági_harcmodor/lövészet"
             ],
             "érték": 9,
             "típus": "képzettség"

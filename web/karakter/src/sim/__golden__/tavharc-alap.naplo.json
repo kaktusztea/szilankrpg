@@ -717,63 +717,46 @@
       "pajzs": {
         "b": "közepes"
       },
-      "íj": "Rövid íj"
+      "fegyver": "Rövid íj"
     },
     "dobások": [
       {
         "kocka": 20,
-        "érték": 20
+        "érték": 2
       },
       {
         "kocka": 20,
         "érték": 6
-      },
-      {
-        "kocka": 20,
-        "érték": 16
       }
     ],
     "eredmény": {
       "lövészek": [
         "a"
       ],
-      "íj": "Rövid íj",
+      "fegyver": "Rövid íj",
       "K": 5,
       "távolság": 60,
-      "alapCélszám": 11,
-      "sp": {
-        "íj": 1,
-        "erőBónusz": 2,
-        "mfBónusz": 1,
-        "összesen": 4
-      },
+      "távolságRész": 6,
+      "arány": 0,
+      "parancsnok": 0,
+      "alap": 1,
+      "sp": 1,
       "célpontok": [
         {
           "id": "b",
           "pajzs": "közepes",
-          "célszám": 17,
-          "dobás": 20,
-          "találat": 2,
+          "dobás": 2,
+          "végeredmény": 9,
+          "találat": 1,
           "sebek": [
             {
               "sebzésDobás": 6,
               "páncélDelta": 0,
               "sfé": 3,
-              "végsőSP": 7,
+              "végsőSP": 4,
               "véCsökkenés": 3,
               "elpusztíthatatlanFP": 1,
               "események": []
-            },
-            {
-              "sebzésDobás": 16,
-              "páncélDelta": 0,
-              "sfé": 3,
-              "végsőSP": 17,
-              "véCsökkenés": 3,
-              "elpusztíthatatlanFP": 1,
-              "események": [
-                "b harcképtelen"
-              ]
             }
           ]
         }
@@ -784,7 +767,7 @@
         "harcos": "b",
         "mező": "session.vé_csökkenés",
         "előtte": 3,
-        "utána": 9
+        "utána": 6
       },
       {
         "harcos": "b",
@@ -985,94 +968,10 @@
             "sorszám": 5
           },
           {
-            "típus": "S",
-            "sorszám": 5
-          },
-          {
-            "típus": "S",
-            "sorszám": 5
-          },
-          {
-            "típus": "S",
-            "sorszám": 5
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
-          },
-          {
-            "típus": "S",
-            "sorszám": 6
+            "típus": "FP",
+            "sorszám": 3
           }
         ]
-      },
-      {
-        "harcos": "b",
-        "mező": "session.aktív_státuszok",
-        "előtte": [
-          "hangulat (1)",
-          "sérült (1)"
-        ],
-        "utána": [
-          "hangulat (1)",
-          "sérült (3)"
-        ]
-      },
-      {
-        "harcos": "b",
-        "mező": "session.auto_státuszok",
-        "előtte": {
-          "sérült": {
-            "fok": 1,
-            "alatta": 0
-          }
-        },
-        "utána": {
-          "sérült": {
-            "fok": 3,
-            "alatta": 0
-          }
-        }
       }
     ]
   },
