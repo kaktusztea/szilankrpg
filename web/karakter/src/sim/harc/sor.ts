@@ -48,6 +48,8 @@ export function kihúzás(v: Világ, l: KihúzásLépés, data: GameData) {
   const b = pajzsBénítás(data, s.pajzs_bénítás);
   if (!b) throw new SimHiba(`kihúzás: ${l.ki} pajzsában nincs beakadt fegyver`);
   const { tétel, maradék, kimaradt } = sorbólKövetkező(v, l.ki, data);
+  // md/063_01 Akció elvesztése: no attack left this round → it costs the next round's Akció, so it waits for that turn.
+  if (v.harc && !tétel) throw new SimHiba(`kihúzás: ${l.ki} harc közben csak a saját sorhelyén húzhatja ki (kör_eleje + kezdeményezés után)`);
   const elvesztett = tétel ? 1 + maradék.filter(t => t.ki === l.ki).length : 0;
   const harc = v.harc && { ...v.harc, sor: maradék.filter(t => t.ki !== l.ki) };
   const világ = cserél({ ...v, harc }, l.ki, h => sessionCsere(h, { ...s, pajzs_bénítás: undefined, aktív_helyzetek: s.aktív_helyzetek.filter(x => x !== b.helyzet) }));

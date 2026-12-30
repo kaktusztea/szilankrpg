@@ -240,7 +240,7 @@ lévő fegyver id-je (vagy előbb állítsd `puszta_kéz`-re).
 | `kezdeményezés` | `résztvevők?`, `eh?` / `kézi?` (`{id: szám}`), `távharc?` (id-k, akik ebben a körben lőnek), `fegyverért?` (`[{"lövész":"b","támadó":"a","távolság":6,"hátrány":1}]`: a lövész nyúl a fegyveréért - a támadó KÉ −távolság, a lövész KÉ dobása Hátrány-1 / -2; md/150). Öngyilkos roham: legfeljebb 1x / küzdelem - a második bejelentés a kezdeményezésnél hiba. |
 | `támadás` | `ki`, `cél`, `mód?` (fegyvermód index), `eh?`, `kézi?`, `sebzésEh?`, `sebzésKézi?`, `elpusztíthatatlan?` |
 | `passz` | `ki` |
-| `kihúzás` | `ki` (a pajzsába beakadt fegyvert húzza ki: a saját sorhelyén, a kör hátralévő támadásai elvesznek) |
+| `kihúzás` | `ki` (a pajzsába beakadt fegyvert húzza ki: a saját sorhelyén, a kör hátralévő támadásai elvesznek; ha már nincs támadása, a következő körben) |
 | `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?`, `elpusztíthatatlan?` (zuhanás, vérzés, égés...) |
 | `haldoklás_próba` / `stabilizál` / `győzelmi_szabály` | `ki` |
 | `kör_vége` | - (a le nem adott támadások elvesznek) |

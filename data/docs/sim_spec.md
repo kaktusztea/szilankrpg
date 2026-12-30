@@ -152,7 +152,7 @@ ugyanezt a viszonyt használja (Közrefogás nélkül). A `jelenet` harcosonkén
 | `támadás` | `ki`, `cél`, `mód?` (index), `eh?`, `sebzésEh?`, `kézi?`, `sebzésKézi?`, `elpusztíthatatlan?` (a célon, alap: igen), `dobások?` | TÉ dobás → a cél aktuális VÉ-je ellen; Pajzsrongáló fegyver + pajzsos cél + k20 11-20: a cél `pajzs.vé_levonás` +1 (`pajzsRongálás`); elhibázva VÉ csökkentés a célon; találatnál Sebzésdobás, SFÉ (fegyver-extra, pl. ×2; Átütés), ÉP, VÉ -3, haldoklás / halál, Kaszabolás bónusz támadás |
 | `seb` | `ki`, `érték`, `típus` (S/V/Z/FP), `sfé?` (a viselt páncél SFÉ-je levonódik), `elpusztíthatatlan?`, `dobások?` | kézi seb (vérzés, zuhanás, égés, mágia): mint a találat sebe (ÉP, haldoklás), VÉ -3 nélkül |
 | `passz` | `ki` | a soron következő támadását kihagyja (Kaszabolás bónuszt is) |
-| `kihúzás` | `ki` | Pajzsbénító (md/068_01_03): a beakadt fegyver kihúzása - `session.pajzs_bénítás` és a hozzá tartozó Blokkolt helyzet le; sor esetén csak a saját sorhelyén, és az Akció elvész (a kör hátralévő támadásai is). Eredmény: `elvesztettTámadás`, `levettHelyzet` |
+| `kihúzás` | `ki` | Pajzsbénító (md/068_01_03): a beakadt fegyver kihúzása - `session.pajzs_bénítás` és a hozzá tartozó Blokkolt helyzet le. Harcban csak a saját sorhelyén, és az Akció elvész (a kör hátralévő támadásai, md/063_01 Akció elvesztése); ha a körben már nincs támadása, hiba: a következő körben, kezdeményezés után húzhatja ki. Eredmény: `elvesztettTámadás`, `levettHelyzet` |
 | `haldoklás_próba` | `ki`, `dobások?` | Edzettség vs 4 (Átlagos); kudarc → halott |
 | `stabilizál` | `ki` | a haldokló stabilizált (a Kirurgia próbát a teszter dobja `képzettségpróba`-val) |
 | `győzelmi_szabály` | `ki` | +3 VÉ vissza (a „hasonló tudású / erősebb" ellenfelet a teszter ítéli meg) |

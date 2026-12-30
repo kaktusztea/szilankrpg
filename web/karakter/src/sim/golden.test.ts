@@ -311,6 +311,16 @@ describe('sim Pajzsrongáló / Pajzsbénító (md/068_01_03)', () => {
     expect(pajzs(k.világ).session.pajzs_bénítás).toBeUndefined();
     expect(pajzs(k.világ).session.aktív_helyzetek).not.toContain('Blokkolt - erősen');
     expect(k.világ.harc!.sor).toEqual([{ ki: 'a', index: 1 }]);
+    // md/063_01 Akció elvesztése: no attack left (or no kezdeményezés yet) → not free, waits for the next round's turn.
+    const elfogyott: Világ = { ...sorral, harc: { ...sorral.harc!, sor: [] } };
+    expect(() => végrehajt(elfogyott, { lépés: 'kihúzás', ki: 'b' } as Lépés, 0, data)).toThrow(/saját sorhelyén/);
+    const újKör = fut(elfogyott, [{ lépés: 'kör_vége' }, { lépés: 'kör_eleje' }]);
+    expect(() => végrehajt(újKör, { lépés: 'kihúzás', ki: 'b' } as Lépés, 0, data)).toThrow(/saját sorhelyén/);
+    const saját = fut(újKör, [{ lépés: 'kezdeményezés', résztvevők: ['b'] }, { lépés: 'kihúzás', ki: 'b' }]);
+    expect(pajzs(saját).session.pajzs_bénítás).toBeUndefined();
+    expect(saját.harc!.sor).toEqual([]);
+    // Outside a fight there is no Akció to pay.
+    expect(pajzs(fut({ ...sorral, harc: undefined }, [{ lépés: 'kihúzás', ki: 'b' }])).session.pajzs_bénítás).toBeUndefined();
   });
 });
 

@@ -2,6 +2,7 @@
 
 ```
 1 + Edzettség perc
+  (legalább 1 perc)
 ```
 
 → Fortély: [Úszás](../fortelyok.altalanos/uszas.md) - `1.fok` **követelmény**
