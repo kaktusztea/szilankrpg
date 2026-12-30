@@ -5369,11 +5369,11 @@ Ez a földön végzett akrobatikázásra nem vonatkozik, csak távolságot áthi
 
 #### 🌟 `9.szint`
 
-Ugrásmagasságod duplázódik. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban számodra a Nehézségre: `-3`.
+Ugrásmagasságod duplázódik. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban `+3` módosítót kapsz a dobásra.
 
 #### 🌟 `12.szint`
 
-Ugrásmagasságod háromszorozódik. Képes vagy lassítani esésedet. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban számodra a Nehézségre: `-6`.
+Ugrásmagasságod háromszorozódik. Képes vagy lassítani esésedet. Az [Esés magasból](../../szituaciok/eses_magasbol.md) szituációban `+6` módosítót kapsz a dobásra.
 
 #### 🌟 `15.szint`
 
@@ -5636,7 +5636,7 @@ Bővebben lásd: [Szituációk: Befolyásolás vs Emberismeret](../../szituaciok
 
 Ilyenkor az Emberismeret egyfajta "radarként" működik, megpróbál a különböző jelek alapján következtetésekre jutni. Ez lehet tudatos, vagy tudatlan vizsgálódás, lényeg, hogy nem az alkalmazót, vagy személyiségét éri külső behatás más által (lásd Passzív próbáknál), hanem ő érzékel bizonyos jeleket.
 
-🔆 **Speciális**: a nehézséghez hozzáadódik (negatívnál levonódik) a célszemély `Önuralom` tulajdonsága!
+🔆 **Speciális**: a Célszámhoz hozzáadódik (negatívnál levonódik) a célszemély `Önuralom` tulajdonsága!
 
 🔆 **Alapeset**: egy perc beszélgetés
 
@@ -5693,6 +5693,8 @@ Az Észlelés valaminek az észrevételét takarja. Ez lehet egy villanó tőr, 
 +3: Aktív, koncentrált keresés
 ```
 
+Az "Aktív, koncentrált keresés" és a szituációk [Aktív észlelés](../../szituaciok/erzekeles_eszleles_aktiv_passziv.md#aktív-észlelés) bónusza ugyanaz a `+3`, csak egyszer jár.
+
 #### ⚜️ Zavaró körülmények 1️⃣
 
 ```
@@ -5700,6 +5702,35 @@ Az Észlelés valaminek az észrevételét takarja. Ez lehet egy villanó tőr, 
 -3: Enyhén zavaró
 +0: Normál körülmények
 ```
+
+#### ⚜️ Látás vaksötétben 1️⃣
+
+```
++0: Emberi látás
++3: Infralátás 1-2. fok (ha van hőkép)
+    Ultralátás 1-2. fok
++6: Ultralátás 3. fok
+```
+
+- Csak vaksötétben jár: Félhomályban és Láthatatlanság helyzetek ellen nem.
+- Ha nincs ellenpróba: csak a sötét miatti "Zavaró körülmények" levonást csökkenti, legfeljebb `0`-ig.
+
+---
+
+### Ellenpróbánál
+
+A környezet (fény, zaj, tömeg, távolság) csak az aktív félnél számít: a [lopakodónál](lopakodas_rejtozes.md#helyzetfüggő-módosítók), [tolvajnál](../../kepzettsegek.szekunder/lopas.md#helyzetfüggő-módosítók). Az észlelő csak azt kapja, ami róla szól:
+
+```
++3: Aktív észlelés
++3: Csoport figyel
++3 / +6: Látás vaksötétben
+-3 / -6: Zavaró körülmények, ha csak
+         őt zavarja (pl. beszélget,
+         mással van elfoglalva)
+```
+
+🔆 A [passzív észlelést](../../szituaciok/erzekeles_eszleles_aktiv_passziv.md#passzív-észlelés) a KM dobja, titokban.
 
 ---
 
@@ -5712,6 +5743,7 @@ Az Észlelés valaminek az észrevételét takarja. Ez lehet egy villanó tőr, 
 
 - Fortély: [Éber alvó](../../fortelyok.altalanos/eber_alvo.md)
 - Fortély: [Infralátás](../../fortelyok.erzekek/infralatas.md)
+- Fortély: [Ultralátás](../../fortelyok.erzekek/ultralatas.md)
 - Fortély: [Villámgyors keresés/rejtés](../../fortelyok.altalanos/villamgyors.kereses.rejtes.md)
 
 ### 🟨 Normál kiterjesztés
@@ -6135,6 +6167,8 @@ Takarásban, zajkeltés nélkül odaosonni helyekre, átsiklani őrök között,
 - Átlagos nappali fény
 - Mozgás: a lopakodó az észlelő látásának perifériáján halad
 - Távolság: `10-15` méter
+
+🔆 A környezet (fény, zaj, tömeg, távolság) csak a lopakodó dobását módosítja, az [Észlelését nem](eszleles.md#ellenpróbánál).
 
 ### Helyzetfüggő módosítók
 
@@ -8810,7 +8844,7 @@ Ez írja le a képzettség használatát.
 - [Alakzat: támadó](../../fortelyok.harci/alakzat_tamado.md) fortély
 - [Alakzat: védekező](../../fortelyok.harci/alakzat_vedekezo.md) fortély
 - [Harci iskola](../../fortelyok.szabad/harci_iskola.md) Szabad Fortély
-- [Csoportos szellemi képzettségpróba](../../030_06_02_csoportos_kepzettsegproba.md#️-2-csoportos-szellemi-képzettségpróba) szerint használja egy testőrcsapat.
+- Csapatban a **legalacsonyabb** Alakzatharc szint számít, mint a [csoportos fizikai képzettségpróbánál](../../030_06_02_csoportos_kepzettsegproba.md#️-1-csoportos-fizikai-képzettségpróba). Dobni nem kell rá.
 - [Vezető: Alakzatparancsnok](../../fortelyok.harci/vezeto_alakzatparancsnok.md) fortély: alakzat vezetése esetén bónuszt ad.
 
 ---
@@ -9303,7 +9337,7 @@ Egyes komplikáltabb álcák, például "Th4rr pap" megalkotásához a KM megkö
 
 Mindenkinek - aki legalább `3.szinten` bírja ezt a képzettséget -, van egy választható archetípusa, amely egész élete során megmarad.
 
-Erre az `1 db` archetípusra mindig `-3` kedvezményt kapsz képzettségpróbád Nehézségére.
+Erre az `1 db` archetípusra mindig `+3` módosítót kapsz képzettségpróbád dobására (ez a fenti "Archetípus - Kiemelt" sor).
 
 Nem számszerűsítjük, de olyan archetípust választhatsz, amelyet jellemzően gyakran, visszatérően használsz.
 
@@ -10201,7 +10235,7 @@ Az alkotott tárgyakat - minőségüktől függően - egy Idea-szinttel jellemz�
 
 ### 🟨 Normál kiterjesztés
 
-A fortély hiányában a kapcsolódó képzettségpróba `Hátrány-2`-vel dobható: egy hozzáértő kézműves laikusként is nekikezdhet, csak ügyetlenebbül.
+A fortély hiányában a kapcsolódó képzettségpróba `-3` módosítóval dobható: egy hozzáértő kézműves laikusként is nekikezdhet, csak ügyetlenebbül.
 
 - [Hamisítás](../fortelyok.altalanos/hamisitas.md): az adott kézműves szakma magas szintű produktumainak hamisítása és felismerése.
 - [Mechanika](../fortelyok.altalanos/mechanika.md) (Kézműves:Fegyverkovács, Kézműves:Páncélkovács): mechanikus komponensekkel bővített fegyverekhez, páncélokhoz
@@ -10720,6 +10754,8 @@ Az alábbi ismereteket nyújtja:
 -3: Több tárgy manipulálása szinte egy időben
 +3: Zajos, zsibongó környezet
 ```
+
+🔆 A zajos környezet csak a Lopás dobását módosítja, az [Észlelését nem](../kepzettsegek.primer/altalanos/eszleles.md#ellenpróbánál).
 
 ---
 
@@ -11831,11 +11867,12 @@ Emlékezet, Intelligencia
 Segít a [Helyismeret](../fortelyok.kiemelt/helyismeret.md) gyorsabb megszerzésében: sikeres dobás esetén 1 hét után megkapod a Helyismeret fortélyt az adott településre.
 
 ```
-Célszám: 9 + város méret módosítója
+Nehézség: 9
 
--1: kisváros
- 0: város
-+2: nagyváros
+Dobásmódosító (város mérete)
+ +1: kisváros
+  0: város
+ -2: nagyváros
 ```
 
 <br />
@@ -12321,11 +12358,12 @@ A fenti kudarcnak/sikernek narratív hatása van, ezt maga a játékos mesélje 
 ## Próba képzetlenül
 
 ```
-→ +3 a próba nehézségére
+→ -3 a dobásra
+  (ellenpróbánál is)
 → Fizikai képzettségeknél nincs büntetés
 ```
 
-Ha a karakter egyáltalán nem jártas az adott képzettségben (vonatkozó értéke nulla), akkor - ha a képzettség leírásánál engedélyezett a képzetlen dobás - ugyanúgy próbát dob, mint bárki, de a **célszám `3`-mal emelkedik**. Fizikai képzettségeknél **nem jár** a fenti, célszámot emelő büntetés.
+Ha a karakter egyáltalán nem jártas az adott képzettségben (vonatkozó értéke nulla), akkor - ha a képzettség leírásánál engedélyezett a képzetlen dobás - ugyanúgy próbát dob, mint bárki, de `-3` **módosítóval**. Ez ellenpróbánál is jár. Fizikai képzettségeknél **nincs** ilyen büntetés.
 
 Ha az adott képzettséget nem lehet képzetlenül megpróbálni, akkor a KM egyszerűen megtagadja a próbát, automatikusan sikertelennek véve azt.
 
@@ -13730,7 +13768,7 @@ Ritkán csúszik meg a kezed.
 
 🔒 [Mászás](../kepzettsegek.szekunder/maszas.md) - `6.szint`
 
-🌟 **Hatás**: A Mászás képzettségpróba végzetes rontása után a [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) kapott Nehézség büntetés (`-3`) rád nem vonatkozik.
+🌟 **Hatás**: A Mászás képzettségpróba végzetes rontása után a [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) kapott `-3` dobásmódosító rád nem vonatkozik.
 
 ---
 
@@ -14555,7 +14593,7 @@ Gyorsabban és zajos ruhában is tudsz lopózni.
 - [Nyelvismeret](../fortelyok.kiemelt/nyelvismeret.md) - Udvari szint (az épp beszélt nyelvre)
 - Jól látható legyen a célszemély szája
 
-🌟 [Beszéd szájról olvasása](../szituaciok/beszed_szajrol_olvasasa.md) szituációban az **Érzékenység** Tulajdonságpróba Célszámára `-3` módosítót kapsz.
+🌟 [Beszéd szájról olvasása](../szituaciok/beszed_szajrol_olvasasa.md) szituációban az **Érzékenység** Tulajdonságpróba dobására `+3` módosítót kapsz (ez a szituációnál felsorolt fortély bónusz).
 
 ---
 
@@ -15147,9 +15185,10 @@ Emberi látás, sötétben nem látsz hőképeket.
 
 ### Egyedi jellemzők
 
+- Vaksötétben bónusz az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md#helyzetfüggő-módosítók) dobásra: `+3` (ha van hőkép)
 - Olvasásra nem alkalmas
 - A távolság "használhatóságát" továbbra is az **Észlelés** képzettség határozza meg (mennyire folynak össze a hőfoltok).
-- A látótávolságot infrában a [Fejlett látás](emberentuli_latas.md) Érzék-fortély is befolyásolja, ezért látnak az elfek a legtávolabb hőképek alapján.
+- A látótávolságot infrában a [Emberentúli látás](emberentuli_latas.md) Érzék-fortély is befolyásolja, ezért látnak az elfek a legtávolabb hőképek alapján.
 - `2.fokon` sem adnak értékelhető képet egy föld alatti kripta hideg kőfalai
 - A látható fény "elnyomja" a hőképeket, napvilágnál nem használható, szürkületkor lassan kezd "átderengeni", sötétben magától átveszi a hagyományos látás szerepét. Tehát nem "kapcsolgatható".
 - Tűz, vagy erős hőforrások közelében nem működik (mintha napba néznél)
@@ -15233,9 +15272,10 @@ Emberi látás, teljes, holdtalan sötétben gyakorlatilag vakság, nem látsz s
 
 ### Egyedi jellemzők
 
+- Vaksötétben bónusz az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md#helyzetfüggő-módosítók) dobásra: `1-2.fokon` `+3`, `3.fokon` `+6`
 - A látás fekete-fehérben történik
 - A távolság "használhatóságát" továbbra is az **Észlelés** képzettség határozza meg
-- A látótávolságot ultralátásban a [Fejlett látás](emberentuli_latas.md) Érzék-fortély is befolyásolja - ugyanúgy, mint a hagyományos látás esetében
+- A látótávolságot ultralátásban a [Emberentúli látás](emberentuli_latas.md) Érzék-fortély is befolyásolja - ugyanúgy, mint a hagyományos látás esetében
 - A látható fény "elnyomja", napvilágnál nem használható, sötétben magától átveszi a hagyományos látás szerepét. Tehát nem "kapcsolgatható".
 - Erős ködben nem működik
 
@@ -16021,10 +16061,10 @@ Sebzésed: 1 ÉP
     2.fok: 15 Célszám
 ```
 
-Rontott próba: következő körben valamelyik alábbi **Státusz** módosítóival harcol (KM dönt):
+Rontott próba: következő körben valamelyik alábbi **Státusz** módosítóival harcol (KM dönt). A Státusz foka megegyezik a fortély fokával:
 
-- [Indulat (X)](../082_statuszok.md#%EF%B8%8F-indulat-1-harag)
-- [Félelem (X)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
+- 1.fok: [Indulat (1)](../082_statuszok.md#%EF%B8%8F-indulat-1-harag) vagy [Félelem (1)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-1-szorong%C3%A1s)
+- 2.fok: [Indulat (2)](../082_statuszok.md#%EF%B8%8F-indulat-2-gy%C5%B1l%C3%B6let) vagy [Félelem (2)](../082_statuszok.md#%EF%B8%8F-f%C3%A9lelem-2-retteg%C3%A9s)
 
 ---
 
@@ -16669,10 +16709,8 @@ Mindkét személynek fel kell vennie és a másik személyt kell nevesíteni, mi
 🌟 **Hatás**:
 
 ```
+KÉ: +1
 TÉ, VÉ :+2
-
-1:1 harcban KÉ:+1
-(többnél nem jár)
 ```
 
 <br />
@@ -16687,10 +16725,8 @@ TÉ, VÉ :+2
 🌟 **Hatás**:
 
 ```
+KÉ: +2
 TÉ, VÉ :+4
-
-1:2 harcig KÉ:+1
-(többnél nem jár)
 ```
 
 <br />
@@ -16705,10 +16741,8 @@ TÉ, VÉ :+4
 🌟 **Hatás**:
 
 ```
+KÉ: +3
 TÉ, VÉ :+6
-
-1:3 harcig KÉ:+1
-(többnél nem jár)
 ```
 
 ---
@@ -17257,7 +17291,7 @@ Testőreid egy entitásként védelmeznek személyeket, területet vagy építm�
 
 ### Alapeset
 
-Az [Észlelés](../kepzettsegek.primer/harci/alakzatharc.md) képzettséget a [csoportos szellemi képzettségpróba](../030_06_02_csoportos_kepzettsegproba.md#️-2-csoportos-szellemi-képzettségpróba) szerint használja egy testőrcsapat.
+Az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md) képzettséget a [csoportos szellemi képzettségpróba](../030_06_02_csoportos_kepzettsegproba.md#️-2-csoportos-szellemi-képzettségpróba) szerint használja egy testőrcsapat.
 
 <br />
 
@@ -19116,7 +19150,7 @@ Ismered a magaslati, sarkvidéki környezetet.
 - [Alkímia](../kepzettsegek.szekunder/alkimia.md): Magaslati tájakon található szervetlen alapanyagok felkutatása
 - [Lexikum](../kepzettsegek.szekunder/lexikum.md): adott tájtípusra jellemző élővilág, földrajz ismerete
 - [Lopakodás/rejtőzés](../kepzettsegek.primer/altalanos/lopakodas_rejtozes.md): Havas, hegyi, magaslati környezetben beolvadni. "Hó a szájba, hogy ne látszódjon a leheleted!"
-- [Természetjárás](../kepzettsegek.szekunder/termeszetjaras.md): Járatos vagy dzsungel típusú környezetben. Ismered a növényeket, azok hatásait, állatokat, azok viselkedési szokásait, továbbá a tájtípusnak megfelelő időjárást, egyedi jellemzőket - a Természetjárás képzettségnek megfelelő szinten. Nyomok követése az adott tájtípusban.
+- [Természetjárás](../kepzettsegek.szekunder/termeszetjaras.md): Járatos vagy magaslati típusú környezetben. Ismered a növényeket, azok hatásait, állatokat, azok viselkedési szokásait, továbbá a tájtípusnak megfelelő időjárást, egyedi jellemzőket - a Természetjárás képzettségnek megfelelő szinten. Nyomok követése az adott tájtípusban.
 - [Vajákosság](../kepzettsegek.szekunder/vajakossag.md): Ismered a magaslati tájon növő növényeket, gyógyító, vagy ártó hatóanyagaikat.
 
 ### Kapcsolódik
@@ -22670,6 +22704,8 @@ Támadó dobás k20 kockája
    20: Előny+2 Sebzésdobásra
 ```
 
+🔆 A távharc [Célzó dobására](070_tavolsagi_harc.md#célzó-dobás) ugyanígy érvényes.
+
 ---
 
 ### Páncél SFÉ levonása SP értékéből
@@ -23748,7 +23784,7 @@ Tetves
 
 A harci konfiguráció meghatározza, hogyan használod a fegyveredet (kezeidet) a küzdelemben. A konfiguráció a harc előtt vagy közben is változtatható (fegyverváltás, pajzs eldobása, stb.), de egy adott pillanatban mindig kizárólag egy konfiguráció érvényes.
 
-A lovas/léglovas harc nem ide tartozik, az egy harcpozíció (lásd [Harc lóhátról, légi hátasról](067_00_harc_hatasrol.md)). Hátasról csak az Egyfegyveres és a Fegyver + pajzs konfiguráció használható, kétkezes fegyver pedig nem forgatható (lásd [Fegyverek hátasról](067_01_lovas_harc_szabalyai.md#fegyverek-hátasról)).
+A lovas/léglovas harc nem ide tartozik, az egy harcpozíció (lásd [Harc lóhátról, légi hátasról](067_00_harc_hatasrol.md)). Hátasról csak az Egyfegyveres és a Fegyver + pajzs konfiguráció használható, kétkezes kézifegyver pedig nem forgatható (lásd [Fegyverek hátasról](067_01_lovas_harc_szabalyai.md#fegyverek-hátasról)).
 
 ---
 
@@ -27030,7 +27066,7 @@ Manőver Alap: 1
 ```
 
 ```
-Gáncsolás manőver
+Földrevitel manőver
 
 Nehézsége: 8
 Fázisai
@@ -27060,7 +27096,7 @@ Tetves dobása
 
 Célszám: 9
  + 1: Rühes Manőver Alap
- + 8: Gáncsolás nehézsége
+ + 8: Földrevitel nehézsége
 ```
 
 ```
@@ -27145,7 +27181,7 @@ A hátas hatása miatt úgy vesszük, mintha `2` fegyverhosszal nagyobb fegyverr
 
 Az egyik kezed a kantárt fogja, ezért:
 
-- **Kétkezes** fegyver hátasról nem forgatható.
+- **Kétkezes** kézifegyver hátasról nem forgatható. Íjra, nyílpuskára, hajítófegyverre ez nem vonatkozik, lásd: [Lövés hátasról](#lövés-hátasról).
 - **Másfélkezes** fegyver hátasról csak egy kézzel forgatható, a [Másfélkezes fegyverek egy kézzel forgatva](068_01_07_masfelkezes_es_ketkezes_fegyverek_egy_kezzel.md#másfélkezes-fegyverek-egy-kézzel-forgatva) szabály szerint.
 - **Hárítófegyver** és **kétkezes harc** (két fegyverrel) hátasról nem használható.
 - **Pajzs** használható, mert a karodra van szíjazva.
@@ -28453,7 +28489,7 @@ Vágó-íves          +3    +2    0    -2    -4
 
 🔆 Vágó-egyenes: fedetlen ellen jó, fémen rossz
 
-🔆 Vágó-íves: fedetlen ellen a legjobb, fémen a legrosszabb
+🔆 Vágó-íves: fedetlen ellen a legjobb, fémen rossz
 
 🔆 [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) manőver esetén a `csupasz` oszlop számít.
 
@@ -32450,6 +32486,7 @@ A páncél `SFÉ` értéke **mindig, minden találatnál érvényesül**, amenny
 
 - Nincs fedetlen terület, a Precíz támadás manőverek nem alkalmazhatóak, az `SFÉ` mindig érvényesül.
 - A páncél résein át nem lehet beszúrni.
+- **Kivétel**: a [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) extrával rendelkező fegyverrel a [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) manőver ilyenkor is alkalmazható.
 
 ---
 
@@ -32809,6 +32846,8 @@ CÉ + k20   vs   távolsági VÉ
 ```
 
 🔆 Fontos: Célzó dobás esetén **nincs** ❗ `-3` levonás az egy körön belül végzett újabb támadásokra, mint sima fegyveres harcnál. Minden dobás ugyanazzal az eredeti `CÉ` értékkel történik.
+
+🔆 Magas `k20` dobás itt is Előnyt ad a Sebzésdobásra: [Támadó dobás bónusza](064_02_07_sebzes.md#támadó-dobás-bónusza-sebzésdobásra).
 
 ---
 
@@ -35040,7 +35079,7 @@ Automatikus Tulajdonságpróba
   Önuralom
 ```
 
-**Önuralom** Tulajdonságpróbát kell dobnod (`12`), hogy ellen tudsz-e állni a késztetésnek.
+**Önuralom** Tulajdonságpróbát kell dobnod `5` (Nehéz) Nehézség ellen, hogy ellen tudsz-e állni a késztetésnek.
 
 ### ✴️ Késztetés (2) Vágy
 
@@ -35049,7 +35088,7 @@ Hátrány-1
   Önuralom Tulajdonságpróbára
 ```
 
-**Önuralom** Tulajdonságpróbát kell dobnod `Hátrány-1` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
+**Önuralom** Tulajdonságpróbát kell dobnod `5` (Nehéz) Nehézség ellen, `Hátrány-1` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
 
 ### ✴️ Késztetés (3) Kényszer
 
@@ -35057,7 +35096,7 @@ Hátrány-1
 Hátrány-2 Önuralom Tulajdonságpróbára
 ```
 
-**Önuralom** Tulajdonságpróbát kell dobnod `Hátrány-2` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
+**Önuralom** Tulajdonságpróbát kell dobnod `5` (Nehéz) Nehézség ellen, `Hátrány-2` büntetéssel, hogy ellen tudsz-e állni a késztetésnek.
 
 #### ⚡ Példák
 
@@ -35328,7 +35367,7 @@ Példa: becsapó villámvarázs (ez okozhat más Státuszt is mint például az 
 
 ### ✴️ Zavar (3) Sokk
 
-Nagyjából `10-20` percig tart, KM dönt. Az aktuális harci jelenetben nem képes részt venni.
+Az aktuális harci jelenetben nem képes részt venni.
 
 ```
 Automatikus kudarc
@@ -38967,6 +39006,8 @@ Azaz az "észreveszem-e?" jellegű szituációk
  képzettségpróba-dobásra
 ```
 
+- A játékos kéri, és ő dob.
+
 - A karakter rákérdez, hogy érzékel-e egy konkrét dolgot
 - A karakter jelzi, hogy kifejezetten érzékeire figyel most (általánosságban)
 
@@ -38978,6 +39019,9 @@ Azaz az "észreveszem-e?" jellegű szituációk
 ```
 
 A karakternek feltűnik valami anélkül, hogy kifejezetten kereste volna/figyelt volna rá.
+
+- A **KM dob, titokban**, a játékos karaktere helyett is. Így a dobás kérése nem árulja el, hogy van mit észrevenni.
+- Ha a karakter nem vett észre semmit, a KM nem mond semmit.
 
 ⚡Például: a nemesúrnak álbajusza van, a madárcsicsergés természetellenes, stb.
 
@@ -39652,6 +39696,9 @@ Lopakodás/rejtőzés + Ügyesség/Önuralom
 Észlelés + Érzékenység  (+3 aktívnál)
 ```
 
+- A környezet (fény, zaj, tömeg, távolság) csak a lopakodó dobását módosítja, az észlelőét nem: [Észlelés ellenpróbánál](../kepzettsegek.primer/altalanos/eszleles.md#ellenpróbánál).
+- Vaksötétben az Infralátás és az Ultralátás az [Észlelés dobására ad bónuszt](../kepzettsegek.primer/altalanos/eszleles.md#helyzetfüggő-módosítók).
+
 ### ⚜️ Lopakodás és módosítói
 
 Képzettség: [Lopakodás/rejtőzés](../kepzettsegek.primer/altalanos/lopakodas_rejtozes.md)
@@ -39660,7 +39707,7 @@ Képzettség: [Lopakodás/rejtőzés](../kepzettsegek.primer/altalanos/lopakodas
 
 ### ⚜️ Passzív észlelés
 
-Ha az észlelő passzívan szemlélődik: **alap ellenpróba**.\
+Ha az észlelő passzívan szemlélődik: **alap ellenpróba**. A KM dobja, titokban.\
 → Szituáció: [Érzékelés, Passzív Észlelés](erzekeles_eszleles_aktiv_passziv.md#passz%C3%ADv-%C3%A9szlel%C3%A9s)
 
 <br />
@@ -39772,6 +39819,8 @@ Lopás + Ügyesség
   Testőr: +3 (aktív Észlelés)
   Nemeshölgy: +0 (passzív Észlelés)
 ```
+
+🔆 A zsúfolt piac csak Tetves dobását módosítja, az [Észlelést nem](../kepzettsegek.primer/altalanos/eszleles.md#ellenpróbánál). A [passzív észlelést](erzekeles_eszleles_aktiv_passziv.md#passzív-észlelés) a KM dobja, titokban.
 
 ---
 
@@ -40222,14 +40271,16 @@ Természetjárás + Intelligencia (menekülő)
 
 Gyakori eset, hogy városban, vagy egyéb lakott településen kell nyomokat kiszúrni, értelmezni. A nyomok *követése* városi környezetben nem értelmezhető - kivéve az olyan egyértelmű jeleket, mint például a vérnyomok, de ezeket bárki képes követni.
 
-### Általános célszám módosítók 🎲
+### Általános dobásmódosítók 🎲
 
 ```
-+3: Kapkodós, időnyomás alatt
+-3: Kapkodós, időnyomás alatt
 +0: némi idő után abba kell hagynod,
     mert feltűnne a hiányod
--3: ráérős, nincs időnyomás
++3: ráérős, nincs időnyomás
 ```
+
+Az [Észlelés](../kepzettsegek.primer/altalanos/eszleles.md) képzettség "Keresés" módosítói ilyenkor nem járnak mellé.
 
 ---
 
@@ -40319,15 +40370,16 @@ A harcoló karakter folyamatos mozgásban, forgásban van, így komplex szituác
 - Képzettség ellenpróba: Lopakodás célpont háta mögé ↓
 
 ```
-Helyzetfüggő módosítók: +0 (dobásra)
+Helyzetfüggő módosítók: +3 (dobásra)
 
- +3: hallással észlelhetetlen: hangzavar 
+ +6: hallással észlelhetetlen: hangzavar 
  +6: Lopakodó helyzete: mozgás a látótéren kívül
  -9: Távolság: Testközelbe kerülni
 ```
 
 ```
 Lopakodás/rejtőzés + Ügyesség
+  +3: Helyzetfüggő módosítók
         vs
 Észlelés + Érzékenység
   +3: Aktív Észlelés
@@ -40372,6 +40424,7 @@ Lopakodás/rejtőzés + Ügyesség
         vs
 Észlelés + Érzékenység
   +0: Passzív Észlelés
+      (KM dobja, titokban)
 ```
 
 ✅ Lopakodás sikeres → Harci helyzet: [Orvtámadás](../065_03_01_pozitiv_helyzetek.md#orvtámadás) bónuszai járnak.
@@ -40452,7 +40505,7 @@ Edzettség ellenpróba
 ### Pia bírása hányás nélkül
 
 ```
-Edzettség ellenpróba
+Edzettség próba
   részegség mértékével
   emelkedő Nehézséggel
 ```
