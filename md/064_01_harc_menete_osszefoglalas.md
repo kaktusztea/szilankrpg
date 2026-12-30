@@ -192,8 +192,8 @@ Lásd: [Fárasztó taktika](065_02_harci_taktikak.md#fárasztó-taktika-)
 ```
 1 kör nyugodt pihenéssel töltött idő
   → visszatér a harcban
-    elvesztett VÉ
-  → seb okozta csökkenés megmarad
+    elvesztett összes VÉ
+    (sebesüléstől elvesztettek is)
 ```
 
 ```

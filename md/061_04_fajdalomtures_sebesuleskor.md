@@ -12,6 +12,8 @@ Különbséget teszünk harcon belüli és azon kívüli fájdalomtűrés közö
 
 Ha harc közben más sebesülés kategóriába (`S`) lép a karakter, akkor statikus `TÉ` levonást kap büntetésül. Az első (`S1`) kategóriában lévő karaktert még nem sújtják negatív módosítók, sérülése – számára – olyan könnyű, ami még nem akadályozza a harcban. Az `S2`, `S3` és `S4` kategóriákba kerülve viszont már `TÉ` büntetések sújtják.
 
+🔆 A harcértékek közül a sebesülés kategóriák **csak** a `TÉ`-t csökkentik, a `VÉ`-t nem.
+
 ```
 TÉ levonás alap
 

@@ -96,6 +96,8 @@ A Támadó Érték szimbolizálja a harcos azon tulajdonságát, hogy az adott f
 + Több-támadás levonása
     Ha legalább 2 támadásod van:
     fix TÉ:-3 minden támadásra (1.-re is)
++ Sebesülés levonása
+    S2, S3, S4 kategóriában
 + Speciális
   - Fortélyokból adódó módosítók
   - Harci helyzetből adódó módosítók
@@ -143,8 +145,9 @@ A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képess�
     csak értékének fele számít be.
 + Speciális
     - Harc során bekövetkező csökkenés
-      (nem sebző találat esetén)
     - Sebesülésből adódó csökkenés
+      (találatonként -3)
+      Pihenéssel mindkettő visszatér.
     - Fortélyokból adódó módosítók
     - Harci helyzetből adódó módosítók
       (harc alulról, harc megrendülten, stb)

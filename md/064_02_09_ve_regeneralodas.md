@@ -2,6 +2,8 @@
 
 A karakternek minimum `1 kör`, zavartalan, ellazult, nyugodt, fenyegetéstől mentes testi ÉS szellemi pihenésre van szüksége, hogy visszanyerje **Védő Értékét**.
 
+🔆 Ilyenkor a harcban elvesztett **összes** `VÉ` visszatér, a találatoktól elvesztett is.
+
 Ha például üldözik és ő megbújik egy kis beugróban, akkor Védő Értéke NEM regenerálódik, mert bármikor rajtaüthetnek, nem engedhet ki, figyelme továbbra is ki van hegyezve.
 
 ---

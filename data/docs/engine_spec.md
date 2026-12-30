@@ -4544,7 +4544,7 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
 ### 44.1 VÉ könyvelés (`véVáltozás`, `véRegeneráció`)
 
 - Egy számláló: `Session.vé_csökkenés`. A találat VÉ csökkenése is ideiglenes, ugyanúgy regenerálódik és pihenéskor eltűnik,
-  mint a többi; az S2-S4 sebesülés-kategória nem okoz VÉ csökkenést (KM pontosítás, 2026-12-03 - l. DEVSTATE md-ellentmondás).
+  mint a többi; az S2-S4 sebesülés-kategória nem okoz VÉ csökkenést (md/061_04, md/064_02_09).
 - Csökkenésnél a „VÉ veszteség duplázódik" szorzó (helyzet / státusz) és a `maxVéCsökk` plafon él - ugyanaz, mint a Harc fül
   VÉ gombjánál (`useVeCsokkenes`, amely ezt hívja).
 - Regeneráció (md/064_02_09): `vé_csökkenés = MAX(0, vé_csökkenés - r)`. Forrás: fortély `vé_regeneráció` (flat) +
