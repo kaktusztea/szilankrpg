@@ -25,11 +25,11 @@ Ezeket a **dobásmódosítókat** a KM adja hozzá az áldozat dobásához fejbe
 ```
 -3: Színtelen
 -3: Szagtalan
+-2: Sűrű
 
 +3: büdös / feltűnő ízű
 
--3: Kis adag
--3: Kis adag és "Sűrű"
+-2: Kis adag
 +3: Nagy adag
 ```
 
@@ -48,11 +48,11 @@ Ezeket a **dobásmódosítókat** a KM adja hozzá az áldozat dobásához fejbe
 ```
 -1: Színtelen
 -1: Szagtalan
+-1: Sűrű
 
 +1: büdös / feltűnő ízű
 
 -1: Kis adag
--1: Kis adag és "Sűrű"
 +1: Nagy adag
 ```
 

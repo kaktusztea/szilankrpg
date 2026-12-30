@@ -3533,8 +3533,8 @@ Adag (KM dönt, Erősség el is térhet):
 
 ```
  0: Normál adag
--1: Kis adag   → Méregérzékelés próba: -1 büntetés
-+1: Nagy adag  → Méregérzékelés próba: +1 bónusz
+-1: Kis adag   → nehezebb észrevenni (Méregérzékelés), könnyebb ellenállni
++1: Nagy adag  → könnyebb észrevenni, nehezebb ellenállni
 ```
 
 ### 39.5 (2) Hatás súlyossága (1-5)
@@ -3633,7 +3633,7 @@ Lezárt állapotban (fiolában, tablettában) eddig áll el.
 | Módosító | Leírás |
 |----------|--------|
 | +3 | Plusz 1 hordozó közeg (étel/ital, légnemű, véráram): a csatornák egyenként ártalmatlanok, csak együtt, a szervezetben összeállva hatnak (bináris méreg) |
-| +2 | Sűrű: kis mennyiség is elég 1 adaghoz |
+| +2 | Sűrű: 1 teljes adag kevés anyagban is elfér, nehezebb észrevenni |
 | +3 | Színtelen |
 | +3 | Szagtalan/ízetlen (egyben értendő) |
 | -3 | Nem baj, ha büdös / feltűnő ízű (a méreg érzékszervi feltűnősége vállalt - kedvezmény) |
@@ -3674,12 +3674,13 @@ Két típusú próba dobható egymás után; ha bármelyik sikeres, a karakter k
 ```
 1. Képzettségpróba: Mérgek + Érzékenység (csak ha Mérgek >= 3.szint)
    Nehézség: 12
-   Helyzetfüggő: -3 Színtelen, -3 Szagtalan
+   Helyzetfüggő: -3 Színtelen, -3 Szagtalan, -2 Sűrű, +3 büdös / feltűnő ízű,
+                 -2 Kis adag, +3 Nagy adag
 
 2. Tulajdonságpróba: Érzékenység
    Célszám: 4 (Átlagos)
    Helyzetfüggő: 0 Normál adag, -1 Kis adag, +1 Nagy adag,
-                 -1 Sűrű, -1 Színtelen, -1 Szagtalan
+                 -1 Sűrű, -1 Színtelen, -1 Szagtalan, +1 büdös / feltűnő ízű
 ```
 
 ### 39.15 Méregazonosítás
