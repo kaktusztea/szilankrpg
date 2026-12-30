@@ -4,7 +4,7 @@
 
 ```
 → (1) Erősség:       10 (a legerősebb)
-→ (2) Súlyosság:      1 (Alvás)
+→ (2) Súlyosság:      4 (Alvás)
 → (3) Hatáskezdet:   +5 (Azonnal)
 → (4) Hatástartam:   +3 (pár óra)
 → (5) Bomlási idő:    4 (1 nap folyadékban)
@@ -14,7 +14,7 @@
 ```
 
 ```
-Komplexitás: 23
+Komplexitás: 26
  → Biztos tudás: Mk 9
 ```
 

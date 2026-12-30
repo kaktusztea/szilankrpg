@@ -3517,7 +3517,7 @@ Mérgek képzettségpróba: Intelligencia + Mérgek szint + k10 vs Komplexitás
   (Komplexitás = a próba Nehézsége)
 ```
 
-A Komplexitás szándékosan mehet a 21-es "Emberfeletti", sőt a 30-as maximum próbacélszám fölé is - az ilyen mérgek legendás vállalkozások (lásd Múló évszakok, Komplexitás 33).
+A Komplexitás szándékosan mehet a 21-es "Emberfeletti", sőt a 30-as maximum próbacélszám fölé is - az ilyen mérgek legendás vállalkozások (lásd Múló évszakok, Komplexitás 28).
 
 Minimum szükséges Mérgek szint: nincs külön képlet. A korlátot az egyes tengelyek "biztos tudás" (Mk) küszöbei adják (Hatáskezdet, Bomlási idő, Kimutatási idő) - a méreg Mk követelménye a benne szereplő legmagasabb tengely-küszöb.
 
