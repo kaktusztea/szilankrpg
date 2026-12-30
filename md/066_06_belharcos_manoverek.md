@@ -36,7 +36,7 @@
 
 Átjutva a nagyobb fegyverek fenyegetésén testközelbe lavírozod magad.
 
-- Nehézség: `9`
+- Nehézség: `8`
 - Fázisok: `Megakasztás, Ellenpróba`
 - 🟥 Erős követelmény:
   - Belharcos fegyver és **Közelharc** harcmodor használata
@@ -50,8 +50,6 @@
     - `-6`: Nagy pajzs
 
 **Hatás**: Sikeresen bekerültél belharcba, innentől a **[Belharci helyzetnél](065_03_02_semleges_helyzetek.md#belharci-helyzet)** leírt módosítók érvényesülnek.
-
-🔆 **Nagy siker**: `4`-gyel túldobott Ellenpróbánál még sebző **Megakasztás** támadást elszenvedve is bekerülsz belharci szituációba, szóval mindenképp dobjatok Ellenpróbát.
 
 🔆 Az ellenfél dönthet úgy, hogy szándékosan beenged belharcba → nincs szükség a Manőverre.
 

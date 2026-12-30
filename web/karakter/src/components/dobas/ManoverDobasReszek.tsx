@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import type { GameData } from '../../engine/data-loader';
-import type { ManőverFázis } from '../../engine/data-types';
+import type { ManoverEntry, ManőverFázis } from '../../engine/data-types';
 import { kockaBontás, type ProbaDobás } from '../../engine/dice';
 import { manőverDobás } from '../../engine/harc/dobasok';
 import {
-  type Mód, type ManőverDef, type KövetelményDöntés, type KövetelményÁllapot,
+  type Mód, type KövetelményDöntés, type KövetelményÁllapot,
   követelményJelölés, követelményCimke, getFázisFelirat, fázisCselekvő, eredményHatás,
 } from '../../engine/harc/manover';
 import { tartomány } from '../../engine/utils';
@@ -44,7 +44,7 @@ export function ManoverDobasSor({ alap, alapLabel, kocka, szint, dobás, setDob�
 
 /** 0. lépés: követelmények listája + KM döntés (Teljesül mind / Normál hiány / Erős hiány); döntés után accordion. */
 export function ManoverKovetelmenyLepes({ követelmények, állapot, döntés, setDöntés, kész, data }: {
-  követelmények: NonNullable<ManőverDef['követelmények']>;
+  követelmények: NonNullable<ManoverEntry['követelmények']>;
   data: GameData;
   /** Evaluated once by the popup (`követelményÁllapot`): per-item results, missing flags, button visibility. */
   állapot: KövetelményÁllapot;
@@ -106,7 +106,7 @@ export function ManoverKovetelmenyLepes({ követelmények, állapot, döntés, s
 }
 
 /** Button texts of a phase. ellenpróba_bünteti + E: a rontott dobás is sikeres manőver (csak büntetés) - saját feliratok. */
-function fázisFelirat(fázis: ManőverFázis, mód: Mód, manőver: ManőverDef): { siker: string; kudarc: string } {
+function fázisFelirat(fázis: ManőverFázis, mód: Mód, manőver: ManoverEntry): { siker: string; kudarc: string } {
   if (!manőver.ellenpróba_bünteti || fázis !== 'E') return getFázisFelirat(fázis, mód, fázisCselekvő(fázis, manőver.fázis_cselekvő));
   return mód === 'passzív'
     ? { siker: 'Átjutott', kudarc: 'Megcsapkodod (1x)' }
@@ -118,7 +118,7 @@ function fázisFelirat(fázis: ManőverFázis, mód: Mód, manőver: ManőverDef
  * passzívban ÉN védekezem, így a manőver-siker nekem ROSSZ (piros).
  */
 export function ManoverFazisChipek({ fázis, mód, manőver, biztosRontás, letiltva, onSiker }: {
-  fázis: ManőverFázis; mód: Mód; manőver: ManőverDef;
+  fázis: ManőverFázis; mód: Mód; manőver: ManoverEntry;
   /** 99 sentinel (aktív E fázis): a siker gomb eltűnik, a Manőver ezekkel a körülményekkel nem sikerülhet. */
   biztosRontás: boolean;
   /** A siker/kudarc gombok rejtve (aktív V/E fázisnál a Dobás megtörténtéig nincs mit elkönyvelni). */
@@ -150,7 +150,7 @@ function végeredményFelirat(sikeres: boolean, passzív: boolean, büntetve: bo
 
 /** Végeredmény-sáv (sikeres / sikertelen / büntetve) + a hatás-mondatok. */
 export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, immunisLeírás, alsóAkció, lekerülGomb }: {
-  végeredmény: 'sikeres' | 'sikertelen'; mód: Mód; manőver: ManőverDef;
+  végeredmény: 'sikeres' | 'sikertelen'; mód: Mód; manőver: ManoverEntry;
   /** Bünteti-manőver sikeres, de rontott ellenpróbával (SÁRGA átmeneti állapot). */
   büntetve: boolean;
   immunisLeírás: string | null;

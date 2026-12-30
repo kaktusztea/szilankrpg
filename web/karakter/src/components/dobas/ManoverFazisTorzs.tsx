@@ -55,12 +55,10 @@ function Végrehajtás({ m, aktívVÉ, pajzsSáv, extraBónuszok }: Props) {
 }
 
 function Ellenpróba({ m, onSzit }: Props) {
-  const { többlet, nehézség, alap, források, szint } = m.ellenpróba;
+  const { alap, források, szint } = m.ellenpróba;
+  const { nehézség } = m.manőver;
   const { szit, mk } = m;
   const kocka = mk.ellenpróba_kocka;
-  const nagySikerSor = többlet > 0 && (
-    <div className="manover-konnyites-chip">Megakasztás talált: csak legalább {többlet}-gyel túldobva sikeres (Nagy siker)</div>
-  );
   const kapszulák = <ManoverKapszulak szit={szit} onSzit={onSzit} />;
 
   if (!m.aktív) {
@@ -68,7 +66,6 @@ function Ellenpróba({ m, onSzit }: Props) {
     // fél szemszögéből értendők - pozitív = neki kedvez → az ellenfél célszáma nő (mint a költött MP).
     return (
       <div className="manover-fazis-info">
-        {nagySikerSor}
         {kapszulák}
         <div className="manover-ep-vs-row">
           <span className="manover-ep-side">Célszám: <strong className="manover-celszam-ertek">{alap + nehézség}</strong></span>
@@ -85,7 +82,6 @@ function Ellenpróba({ m, onSzit }: Props) {
   const dobható = !szit.lehetetlen && !szit.immunis;
   return (
     <div className="manover-fazis-info">
-      {nagySikerSor}
       {dobható && !eDobás && <>
         <EllenprobaParbaj alap={alap} kocka={kocka} szint={szint} célszám={nehézség} />
         {források.length > 0 && <ForrasLista hatások={források} szint={szint} alapSzint={szint} onVissza={() => {}} />}
@@ -124,10 +120,10 @@ function AktívFázis({ fázis, ...props }: Props & { fázis: ManőverFázis }) 
 }
 
 /** Rolled result shown in a closed phase header (aktív V/E only; passive mode has no own roll). */
-function lezártÉrték({ aktív, vÖsszeg, dobások: { eDobás }, ellenpróba }: ManőverFolyamat, fázis: ManőverFázis): string | null {
+function lezártÉrték({ manőver, aktív, vÖsszeg, dobások: { eDobás }, ellenpróba }: ManőverFolyamat, fázis: ManőverFázis): string | null {
   if (!aktív) return null;
   if (fázis === 'V' && vÖsszeg != null) return `${vÖsszeg}`;
-  if (fázis === 'E' && eDobás) return `${ellenpróba.alap + eDobás.eredmény} vs ${ellenpróba.nehézség}+MA`;
+  if (fázis === 'E' && eDobás) return `${ellenpróba.alap + eDobás.eredmény} vs ${manőver.nehézség}+MA`;
   return null;
 }
 
@@ -139,11 +135,9 @@ export function ManoverFazisok({ onTé, ...props }: Props & { onTé: () => void 
       {m.fázisok.map((fázis, i) => {
         const aktív = i === m.aktívFázisIdx;
         const kész = m.eredmények[i] !== 'pending';
-        // Nagy siker: a talált Megakasztás nem zárja le a manővert, de nem is siker.
-        const sikeres = m.fázisSiker(i) && !(fázis === 'M' && m.ellenpróba.többlet > 0);
         return (
           <div key={i} className={`manover-fazis${aktív ? ' manover-fazis-aktiv' : ''}${kész ? ' manover-fazis-done' : ''}`}>
-            <ManoverFazisFejlec fázis={fázis} aktív={aktív} kész={kész} sikeres={sikeres}
+            <ManoverFazisFejlec fázis={fázis} aktív={aktív} kész={kész} sikeres={m.fázisSiker(i)}
               lezártÉrték={kész ? lezártÉrték(m, fázis) : null} téVégső={m.téVégső} onTé={onTé} />
             {aktív && <AktívFázis fázis={fázis} {...props} />}
           </div>

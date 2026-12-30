@@ -120,7 +120,7 @@ def probal_manover(mid, harcos, ellenfel, mp_fok, helyzetfuggo_mod=0, mp_ellenfe
         Manőver Alap(ellenfél) + Nehézség + MP_ellenfél(≤2) (+ helyzetfüggő mód)
     A `mp_ellenfel_fok` a védekező fél opcionális "counter" MP-befektetése (max 2, a
     Nehézséget növeli) - a döntést az ő oldalán a döntési AI hozza meg, ELŐRE, a dobás előtt.
-    Visszaad: (siker: bool, mértéke: int - a túldobás, nagy siker (+4) jelzéshez)."""
+    Visszaad: (siker: bool, mértéke: int - a túldobás)."""
     alap_tamado = manover_alap(harcos.profil)
     alap_ellenfel = manover_alap(ellenfel.profil) if ellenfel is not None else 0
     k10 = random.randint(1, 10)

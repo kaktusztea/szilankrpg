@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
+import type { ManoverEntry } from '../../engine/data-types';
 import type { ProbaDobás } from '../../engine/dice';
 import { netElőnySzint, type DobásHatás } from '../../engine/harc/combat-roll-info';
 import {
-  type Mód, type FázisEredmény, type ManőverDef, type KövetelményDöntés, type KönnyítőHelyzet,
-  követelményÁllapot, ellenpróbaTöbblet, parseFázisok, könnyítettFázisok, aktívKönnyítések, aktívFegyverInfo, getBelharcFok,
+  type Mód, type FázisEredmény, type KövetelményDöntés, type KönnyítőHelyzet,
+  követelményÁllapot, parseFázisok, könnyítettFázisok, aktívKönnyítések, aktívFegyverInfo, getBelharcFok,
   gépiHelyzetVáltozás, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény,
-  ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, sikertelenManőverVéCsökkentés,
+  ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, manőverBüntetve, sikertelenManőverVéCsökkentés,
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
 } from '../../engine/harc/manover';
 
 interface Bemenet {
-  manőver: ManőverDef;
+  manőver: ManoverEntry;
   mód: Mód;
   karakter: Karakter;
   session: Session;
@@ -65,7 +66,7 @@ function useFázisok({ manőver, mód, session, data, harcképtelen }: Bemenet) 
 /** 0. lépés: követelmények (CSAK aktív módban - az alkalmazóra vonatkoznak), egyszer kiértékelve. */
 function useKövetelmények({ manőver, mód, karakter, session, data }: Bemenet) {
   const aktív = mód === 'aktív';
-  const lista = aktív ? (manőver.követelmények ?? []) : [];
+  const lista = aktív ? manőver.követelmények : [];
   const állapot = követelményÁllapot(lista, karakter, data, session, aktív ? aktívFegyverInfo(karakter, session, data) : null);
   // Gépi Erős hiány → auto-kudarc; minden gépileg teljesül → auto "mind" (nincs KM-jóváhagyás).
   const [döntés, setDöntés] = useState<KövetelményDöntés>(állapot.kezdőDöntés);
@@ -114,13 +115,12 @@ export function useManőverFolyamat(b: Bemenet) {
   // ---- phases and outcome
   const fázisSiker = (i: number) => manőverFázisSikeres(fázisok[i], eredmények[i], manőver);
   const vanLejátszottFázis = eredmények.some(lezajlott);
-  const elbukott = eredmények.some((e, i) => lezajlott(e) && !fázisSiker(i));
-  const játszható = mp.kész && követelmény.kész && követelmény.döntés !== 'erős' && !elbukott && !szit.immunis;
-  const aktívFázisIdx = játszható ? eredmények.findIndex(e => !lezajlott(e)) : -1;
-  const aktívFázis = aktívFázisIdx >= 0 ? fázisok[aktívFázisIdx] : null;
   // Immunis weapon → the manőver fails at once (a success for the passive side).
   const végeredmény = manőverVégeredmény(manőver, fázisok, eredmények,
     { immunis: szit.immunis, követelményDöntés: követelmény.döntés, vanKövetelmény: követelmény.van });
+  /** The phase to play now; -1 before the first steps are done and after the end. */
+  const aktívFázisIdx = mp.kész && követelmény.kész && végeredmény === 'folyamatban' ? eredmények.indexOf('pending') : -1;
+  const aktívFázis = aktívFázisIdx >= 0 ? fázisok[aktívFázisIdx] : null;
 
   /**
    * A gombok a MANŐVER sikere felé mutatnak. A tárolt igen/nem reprezentáció a cselekvőtől
@@ -137,19 +137,16 @@ export function useManőverFolyamat(b: Bemenet) {
   /** Final Végrehajtás TÉ (aktív mode only): base TÉ + manőver modifier + manual bonus. */
   const téVégső = aktív && aktívTÉ != null ? aktívTÉ + manőver.végrehajtás_té_módosító + dobások.téKézi : null;
   const vÖsszeg = téVégső != null && vDobás ? téVégső + vDobás.eredmény : null;
-  // Nagy siker (md/066_06): találó Megakasztás után az Ellenpróba célszáma ennyivel nő (különben 0).
-  const többlet = ellenpróbaTöbblet(manőver, fázisok, eredmények);
-  const nehézség = manőver.nehézség + többlet;
   /** Ellenpróba modifiers (MP + belharc + situational): aktív → added to my roll, passzív → to the opponent's target. */
   const módosító = manőverEllenpróbaMódosító(mp.költött, getBelharcFok(karakter), szit.összeg, manőver.típus === 'belharcos', mk);
   // Normál requirement missing: Hátrány-2, plus the own E/H sources (státusz); summed with sign, clamp [-2,+2] (md/081).
   const források = aktív ? manőverEllenpróbaForrások(követelmény.döntés, ellenpróbaHatások, mk) : [];
-  const ellenpróba = { többlet, nehézség, alap: manőverAlap + módosító, források, szint: netElőnySzint(források) };
+  const ellenpróba = { alap: manőverAlap + módosító, források, szint: netElőnySzint(források) };
 
   /** Aktív Ellenpróba roll: below the bare Nehézség the target can't be reached even with ellen MA 0 -> auto "Nem értem el". */
   function dobEllenpróba(d: ProbaDobás | null) {
     setEDobás(d);
-    if (d && ellenpróbaBiztosKudarc(ellenpróba.alap + d.eredmény, nehézség)) könyvel(false);
+    if (d && ellenpróbaBiztosKudarc(ellenpróba.alap + d.eredmény, manőver.nehézség)) könyvel(false);
   }
 
   // ---- consequences
@@ -163,7 +160,7 @@ export function useManőverFolyamat(b: Bemenet) {
   }, [végeredmény, vanLejátszottFázis, mp.költött, setSession]);
 
   // Successful manőver: the own side's harci helyzet changes of `gépi_hatás` (aktív = applier, passzív = target) by a button.
-  const helyzetVáltozás = (helyzetek: string[]) => gépiHelyzetVáltozás(manőver.gépi_hatás ?? [], oldal, helyzetek);
+  const helyzetVáltozás = (helyzetek: string[]) => gépiHelyzetVáltozás(manőver.gépi_hatás, oldal, helyzetek);
   const [helyzetAlkalmazva, setHelyzetAlkalmazva] = useState(false);
   function alkalmazHelyzet() {
     setSession(prev => ({ ...prev, aktív_helyzetek: helyzetVáltozás(prev.aktív_helyzetek).helyzetek }));
@@ -180,7 +177,7 @@ export function useManőverFolyamat(b: Bemenet) {
     /** Passzív "Ellenem" kapcsoló: a fázissor változik → a fázis-eredmények és az ellen-MP újraindul. */
     váltEllenem: (h: KönnyítőHelyzet | null) => { váltFázisok(h); mp.nulláz(); },
     // Bünteti-manőver (Átsiklás/Kibontakozás) sikeres, de rontott ellenpróbával: átment, de megcsaphatták / megcsaptad.
-    büntetve: végeredmény === 'sikeres' && manőver.ellenpróba_bünteti && fázisok.some((f, i) => f === 'E' && eredmények[i] === 'nem'),
+    büntetve: végeredmény === 'sikeres' && manőverBüntetve(manőver, fázisok, eredmények),
     // Sikertelen manőver → fix VÉ csökkentés az ELLENFÉLEN, ha a definíciójában van Végrehajtás (md/066_04).
     // CSAK aktív módban és ha legalább egy fázis lezajlott (a meg nem kísérelt manővernél nincs); csak megjelenítés.
     véCsökkentés: aktív && végeredmény === 'sikertelen' && vanLejátszottFázis ? sikertelenManőverVéCsökkentés(manőver, mk) : 0,

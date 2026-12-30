@@ -1271,7 +1271,6 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
     - Sor-feltételek (`feltétel`, `szitFeltételTeljesül` / `szitModKezdőÁllapot`): teljesülésekor a sor automatikusan bekapcsol (kézzel felülírható; sim: a `szituációs` mező). Előtagok: `fegyver_extra:<id>`, `taktika:` / `harci_helyzet:` / `fegyverfogás:<id>`, `fegyver_kategória:<kat>`, `fegyver_sebzésjelleg:<jelleg>` (az aktív fegyver elsődleges módja), `képzettség_szint:<képzKulcs>:<min>-<max>` (zárt sáv, pl. Felállás földről: Akrobatika / 3), `cél_páncél_lefedettség:<min>-<max>` (a célpont páncél lefedettsége %; csak a sim adja át (`célLefedettség`), a webapp nem ismeri az ellenfelet → kézi; pl. Precíz támadás: 50% ... 90% sorok, 100% = `99` nem kísérelhető meg). Ismeretlen előtag → nem kapcsol be. Build-gate: a `képzettség_szint` létező képzettségre, a `cél_páncél_lefedettség` 0..100 közti, min ≤ max sávra.
   - `végrehajtás_té_módosító` → a Végrehajtás fázis TÉ értékébe (`aktívTÉ + módosító`). Default 5 (`konstansok.yaml → manőver.végrehajtás_TÉ_standard`); `0` = nincs bónusz (Ellenfél elfogása, Precíz támadás (mindkettő), Csonkolás - a TÉ chip popupja külön jelzi). A Manőver popup fejléc-chipje a TÉ-t bontva mutatja: `TÉ: <nyers> (+<módosító>)`, hogy ne tűnjön ellentmondásosnak a Végrehajtás-fázis `aktívTÉ + módosító` értékével.
   - `követelmények` → a Manőver dobás popup **0. lépése** (a M/V/E fázisok előtt, CSAK aktív módban). Szabály: `md/066_04` „Manőver-követelmények: Normál és Erős" (a Képzettség-kiterjesztés mintája). Az elem nélküli `harcmodor` képzettség-követelmény az aktuálisan HASZNÁLT harcmodorra vonatkozik: az aktív (jobb kéz) fegyver kategóriájához tartozó harcmodor szintje (`AktívFegyverInfo.harcmodorSzint`); aktív fegyver nélkül manuális (KM dönt).
-  - `megakasztás_túldobás` (opcionális, pl. Belharcba kerülés: `4`, md/066_06 „Nagy siker"): a találó Megakasztás NEM zárja le a manővert (`manőverFázisSikeres` M-ág), az Ellenpróba dönt, de a célszáma `+többlet` (`ellenpróbaTöbblet`: csak ha az M talált; aktív: párbaj-sor / auto-kudarc határ / lezárt érték, passzív: a kiírt Célszám). A lezárt M fejléce ilyenkor is kudarc-ikon.
   - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`manőverMaxMP(…, könnyített)` = 0). A kihagyott fázisok és a felirat a helyzet `manőver_könnyítés` mezőjéből jönnek (harci_helyzetek.yaml). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
     - Erősség: 🟨 `normál` (hiány → Ellenpróba `Hátrány-2`, nem halmozódik; a saját státusz E/H-ja a `manőver_ellenpróba` célra - pl. Eszmélet: Bódultság `-1`, Kábultság `-2` - előjelesen hozzáadódik, clamp `[-2,+2]`, `collectManőverEllenpróbaHatások`) · 🟥 `erős` (hiány → auto-kudarc, nem dobható; dominál a Normál felett).
     - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi fegyver (aktív (jobb kéz) fegyver kell, nélküle manuális: `típus: fegyver_kategória` - `érték` a kategória; `típus: fegyver_sebzéstípus` - `érték` V/S/Z, a jelleg kezdőbetűje, alap az elsődleges mód, `bármely_mód: true` = a fegyver bármelyik módja) · gépi VAGY (`típus: vagy`, `feltételek`: legalább 2 gépi al-feltétel erősség nélkül - bármelyik teljesül → teljesül, mind hamis → hiány, különben manuális; a felirat `leírás` vagy az al-feltételek ` VAGY `-gyal; pl. Precíz támadás - pontra: Szúró mód VAGY ostorharc) · gépi harci helyzet (`típus: harci_helyzet`, `kire: alkalmazó|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
@@ -4802,7 +4801,7 @@ computeTÉ / computeVÉ`, `harc/pancel-calc.ts → calcFtEnyhítés`, `harc/tama
 ## §47 Manőver feloldás (fázis-algoritmus)
 
 Forrás: md/066_02 (MP), md/066_03 (Meglepetés / Orvtámadás), md/066_04 (fázisok, Ellenpróba), md/066_05-07, md/081.
-Adat: `manoverek.yaml` (manőverenként: `nehézség`, `fázisok`, `fázis_cselekvő`, `ellenpróba_bünteti`, `megakasztás_túldobás`,
+Adat: `manoverek.yaml` (manőverenként: `nehézség`, `fázisok`, `fázis_cselekvő`, `ellenpróba_bünteti`,
 `végrehajtás_té_módosító`, `követelmények`, `helyzetfüggő_módosítók`, `gépi_hatás`, `típus`), `konstansok.yaml → manőver`
 (`max_mp_támadó`, `max_mp_védő`, `belharc_fok_szorzó`, `végrehajtás_kocka`, `ellenpróba_kocka`, `ellenpróba_normál_hiány_eh`, `sikertelen_manőver_vé_csökkentés`,
 `sentinel_nem_kísérelhető`, `sentinel_immunis`, `globális_módosítók`, `nem_belharcos_módosítók`), `rules.json: manőver_pont`.
@@ -4884,14 +4883,12 @@ V (Végrehajtás): az alkalmazó támadása: TÉ + végrehajtás_té_módosító
 E (Ellenpróba):
     módosító(oldal) = MP + (belharcos manőver ? Belharcos fok × belharc_fok_szorzó : 0) + szitModÖsszeg(oldal)
     alap     = alkalmazó Manőver Alap + módosító(alkalmazó)
-    többlet  = (megakasztás_túldobás ÉS M cselekvője a cél ÉS az M talált) ? megakasztás_túldobás : 0   // md/066_06
-    célszám  = nehézség + többlet + cél Manőver Alap + módosító(cél)
+    célszám  = nehézség + cél Manőver Alap + módosító(cél)
     E/H      = Normál követelmény-hiány Hátrány + az alkalmazó `manőver_ellenpróba` hatásai (§42), clamp ±2
     lehetetlen (47.4) → kudarc; egyébként siker = alap + k(ellenpróba_kocka, E/H) >= célszám
 
 fázis sikeres a manőver szempontjából:
     E és ellenpróba_bünteti → bármely eredmény "sikeres" (a kudarc csak büntetést hoz: `büntetve`)
-    M és megakasztás_túldobás → bármely eredmény "sikeres" (a találat a többlettel az E-re hat)
     egyébként: cselekvő == alkalmazó → a találat / elérés a siker; cselekvő == cél → a cél hibázása a siker
 
 sikertelen manőver → VÉ csökkentés a célon (md/066_04), egyszer, a manőver végén:

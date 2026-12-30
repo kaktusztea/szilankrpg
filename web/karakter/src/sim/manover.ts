@@ -6,9 +6,9 @@ import { manőverDobás } from '../engine/harc/dobasok';
 import { harcFejlécÉrtékek } from './harc-cache';
 import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
-  aktívFegyverInfo, ellenpróbaTöbblet, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, aktívKönnyítések, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
+  aktívFegyverInfo, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, aktívKönnyítések, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
   manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP, manőverVégeredmény, parseFázisok, szitModKezdőÁllapot,
-  sikertelenManőverVéCsökkentés, szitModÁllapot, szitTáblákMódszerint,
+  manőverBüntetve, sikertelenManőverVéCsökkentés, szitModÁllapot, szitTáblákMódszerint, type KövetelményDöntés,
 } from '../engine/harc/manover';
 import { SimHiba } from './kocka';
 import { táblaVálasztás, type TáblaVálasztás } from './tabla-valasztas';
@@ -31,7 +31,7 @@ export interface ManőverLépés {
   mp?: number;
   ellenMp?: number;
   /** KM decision on requirements the machine cannot judge: all met / a Normál one missing / an Erős one missing. */
-  követelmény?: 'mind' | 'normál' | 'erős';
+  követelmény?: Exclude<KövetelményDöntés, 'pending'>;
   szituációs?: { aktív?: TáblaVálasztás; passzív?: TáblaVálasztás };
 }
 
@@ -81,12 +81,10 @@ function szitMod(táblák: ModositoTabla[], k: Karakter, data: GameData, válasz
   return szitModÁllapot(táblák, single, multi, data);
 }
 
-type KövetelményDöntés = 'mind' | 'normál' | 'erős';
-
 /** The requirement decision: what the machine can judge, the rest by the step's `követelmény` (KM). */
-function követelményDöntés(def: ManoverEntry, köv: ReturnType<typeof követelményÁllapot>, választás: ManőverLépés['követelmény']): KövetelményDöntés {
+function követelményDöntés(def: ManoverEntry, köv: ReturnType<typeof követelményÁllapot>, választás: ManőverLépés['követelmény']): NonNullable<ManőverLépés['követelmény']> {
   // No requirement at all: nothing to decide (like the popup's skipped 0. step).
-  const gépi = def.követelmények?.length ? köv.kezdőDöntés : 'mind';
+  const gépi = def.követelmények.length ? köv.kezdőDöntés : 'mind';
   if (választás !== undefined) {
     if (gépi === 'erős' && választás !== 'erős') throw new SimHiba('követelmény: egy Erős követelmény gépileg hiányzik (auto-kudarc)');
     if (köv.normálHiány && választás === 'mind') throw new SimHiba('követelmény: egy Normál követelmény gépileg hiányzik (normál / erős)');
@@ -132,7 +130,7 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
   const { tk, ck } = párFegyverviszony(v, l.ki, l.cél, data);
   const hiány = helyzetKövetelményHiány(def.követelmények, t, data, tk.session, ck.session);
   if (hiány != null) throw new SimHiba(`${l.ki}: ${def.név} nem választható - hiányzó Erős követelmény: ${hiány}`);
-  const köv = követelményÁllapot(def.követelmények ?? [], t, data, tk.session, aktívFegyverInfo(t, t.session, data), ck.session);
+  const köv = követelményÁllapot(def.követelmények, t, data, tk.session, aktívFegyverInfo(t, t.session, data), ck.session);
   const döntés = követelményDöntés(def, köv, l.követelmény);
   const { mp, ellenMp } = mpVállalás(l, t, c, könnyítések.map(h => h.név), data);
 
@@ -171,7 +169,7 @@ interface FázisKontextus { m: ManőverFolyamat; def: ManoverEntry; l: ManőverF
 interface FázisEredmény { világ: Világ; siker: boolean; részlet: Részlet; végrehajtás?: ManőverFolyamat['végrehajtás'] }
 
 /** The manőver wounds with the weapon (Precíz támadás). */
-const sebzőManőver = (def: ManoverEntry): boolean => !!def.gépi_hatás?.some(h => h.típus === 'sebzés');
+const sebzőManőver = (def: ManoverEntry): boolean => def.gépi_hatás.some(h => h.típus === 'sebzés');
 const vanSebzésMező = (l: ManőverFázisLépés): boolean => l.sebzésEh !== undefined || l.sebzésKézi !== undefined || l.elpusztíthatatlan !== undefined;
 
 /** The applier's weapon mode (V roll, or the damage without V) must meet the Erős weapon requirements (md/066_05 pontra: szúró). */
@@ -197,8 +195,7 @@ function ellenpróbaFázis(v: Világ, { m, def, l, data, kocka }: FázisKontextu
   const th = harcFejlécÉrtékek(data, t).hc;
   const ch = harcFejlécÉrtékek(data, c).hc;
   const alap = th.manőverAlap + manőverEllenpróbaMódosító(m.mp, getBelharcFok(t), m.szitMod.aktív, belharcos, mk) + (l.kézi ?? 0);
-  const többlet = ellenpróbaTöbblet(def, m.fázisok, m.eredmények);
-  const célszám = def.nehézség + többlet + ch.manőverAlap + manőverEllenpróbaMódosító(m.ellenMp, getBelharcFok(c), m.szitMod.passzív, belharcos, mk);
+  const célszám = def.nehézség + ch.manőverAlap + manőverEllenpróbaMódosító(m.ellenMp, getBelharcFok(c), m.szitMod.passzív, belharcos, mk);
   if (m.szitMod.lehetetlen) return { világ: v, siker: false, részlet: { alap, célszám, lehetetlen: true } };
 
   const források = manőverEllenpróbaForrások(m.követelményDöntés, collectManőverEllenpróbaHatások(t.session, t, data, th.feltételTeljesül), mk);
@@ -207,7 +204,7 @@ function ellenpróbaFázis(v: Világ, { m, def, l, data, kocka }: FázisKontextu
   const összeg = alap + dobás.eredmény;
   return {
     világ: v, siker: összeg >= célszám,
-    részlet: { alap, ehSzint, ehForrások: források.map(hatásSor), dobás, összeg, célszám, ...kitöltött({ többlet }) },
+    részlet: { alap, ehSzint, ehForrások: források.map(hatásSor), dobás, összeg, célszám },
   };
 }
 
@@ -269,7 +266,7 @@ export function manőverFázis(v: Világ, l: ManőverFázisLépés, data: GameDa
   }
   const sikeres = végeredmény === 'sikeres';
   const vég = manőverLezárás(r.világ, sikeres, { ...c, m: folyamat });
-  const büntetve = sikeres && !!def.ellenpróba_bünteti && m.fázisok.some((f, j) => f === 'E' && eredmények[j] === 'nem');
+  const büntetve = sikeres && manőverBüntetve(def, m.fázisok, eredmények);
   return {
     világ: vég.világ,
     eredmény: {
@@ -342,7 +339,7 @@ function gépiHatások(v: Világ, c: FázisKontextus): GépiEredmény {
   let világ = v;
   const sorok: string[] = [];
   let sebzés: Részlet | undefined;
-  for (const h of c.def.gépi_hatás ?? []) {
+  for (const h of c.def.gépi_hatás) {
     const r = GÉPI_HATÁSOK[h.típus](világ, h.kire === 'alkalmazó' ? c.m.ki : c.m.cél, h, c);
     világ = r.világ;
     sorok.push(...r.sorok);

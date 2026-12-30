@@ -1,13 +1,11 @@
 import { fortélyFok } from '../../azonosito';
 import type { Karakter, Session } from '../../types';
 import type { GameData } from '../../data-loader';
-import type { ManőverFázis } from '../../data-types';
 import { harcmodorÖsszeg } from '../../utils';
 import { evalRule } from '../../reactive';
 import type { DobásHatás } from '../combat-roll-info';
-import type { Mód, FázisEredmény, ManőverDef } from './tipusok';
+import type { Mód } from './tipusok';
 import type { KövetelményDöntés } from './kovetelmeny';
-import { fázisCselekvő } from './fazis';
 
 /**
  * Manőver Pont and the numbers of the Ellenpróba.
@@ -52,19 +50,6 @@ export function manőverEllenpróbaMódosító(
   mp: number, belharcFok: number, szitModÖsszeg: number, belharcos: boolean, mk: GameData['konstansok']['manőver'],
 ): number {
   return mp + (belharcos ? belharcFok * mk.belharc_fok_szorzó : 0) + szitModÖsszeg;
-}
-
-/**
- * Az Ellenpróba célszám-többlete (md/066_06 Nagy siker): ha a manőver `megakasztás_túldobás`-t ad és a
- * Megakasztás (ellenfél-cselekvő) TALÁLT, az Ellenpróba csak ennyi túldobással sikeres. Egyébként 0.
- */
-export function ellenpróbaTöbblet(
-  manőver: Pick<ManőverDef, 'megakasztás_túldobás' | 'fázis_cselekvő'>,
-  fázisok: ManőverFázis[], eredmények: FázisEredmény[],
-): number {
-  const i = fázisok.indexOf('M');
-  if (!manőver.megakasztás_túldobás || i < 0 || fázisCselekvő('M', manőver.fázis_cselekvő) !== 'ellenfél') return 0;
-  return eredmények[i] === 'igen' ? manőver.megakasztás_túldobás : 0;   // 'igen' = a megakasztó talált
 }
 
 /**

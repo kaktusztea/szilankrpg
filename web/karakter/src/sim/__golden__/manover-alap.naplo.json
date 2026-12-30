@@ -368,8 +368,7 @@
       "elpusztíthatatlanFP": 1,
       "bónuszTámadás": false,
       "események": [],
-      "végeredmény": "folyamatban",
-      "következő": "E"
+      "végeredmény": "sikertelen"
     },
     "változás": [
       {
@@ -645,38 +644,6 @@
     "n": 7,
     "kör": 0,
     "lépés": {
-      "lépés": "manőver_fázis"
-    },
-    "dobások": [
-      {
-        "kocka": 10,
-        "érték": 3
-      }
-    ],
-    "eredmény": {
-      "manőver": "belharcba_kerülés",
-      "fázis": "E",
-      "eredmény": "nem",
-      "alap": 3,
-      "ehSzint": 0,
-      "ehForrások": [],
-      "dobás": {
-        "rolls": [
-          3
-        ],
-        "eredmény": 3
-      },
-      "összeg": 6,
-      "célszám": 16,
-      "többlet": 4,
-      "végeredmény": "sikertelen"
-    },
-    "változás": []
-  },
-  {
-    "n": 8,
-    "kör": 0,
-    "lépés": {
       "lépés": "kör_vége"
     },
     "dobások": [],
@@ -690,7 +657,7 @@
     ]
   },
   {
-    "n": 9,
+    "n": 8,
     "kör": 1,
     "lépés": {
       "lépés": "kör_eleje"
@@ -711,7 +678,7 @@
     ]
   },
   {
-    "n": 10,
+    "n": 9,
     "kör": 1,
     "lépés": {
       "lépés": "kezdeményezés"
@@ -719,19 +686,19 @@
     "dobások": [
       {
         "kocka": 20,
-        "érték": 7
+        "érték": 5
       },
       {
         "kocka": 20,
-        "érték": 12
+        "érték": 19
       },
       {
         "kocka": 20,
-        "érték": 10
+        "érték": 1
       },
       {
         "kocka": 20,
-        "érték": 7
+        "érték": 20
       }
     ],
     "eredmény": {
@@ -743,12 +710,12 @@
           "eh": -1,
           "dobás": {
             "rolls": [
-              7,
-              12
+              5,
+              19
             ],
-            "eredmény": 7
+            "eredmény": 5
           },
-          "ké": 26
+          "ké": 24
         },
         {
           "id": "b",
@@ -757,23 +724,22 @@
           "eh": -1,
           "dobás": {
             "rolls": [
-              10,
-              7
+              1,
+              20
             ],
-            "eredmény": 7
+            "eredmény": 1
           },
-          "ké": 26
+          "ké": 20
         }
       ],
       "sorrend": [
         {
           "id": "a",
-          "ké": 26
+          "ké": 24
         },
         {
           "id": "b",
-          "ké": 26,
-          "egyidejű": true
+          "ké": 20
         }
       ],
       "sor": [
@@ -790,7 +756,7 @@
     "változás": []
   },
   {
-    "n": 11,
+    "n": 10,
     "kör": 1,
     "lépés": {
       "lépés": "manőver",
@@ -828,7 +794,7 @@
     "változás": []
   },
   {
-    "n": 12,
+    "n": 11,
     "kör": 1,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -873,7 +839,7 @@
     "változás": []
   },
   {
-    "n": 13,
+    "n": 12,
     "kör": 1,
     "lépés": {
       "lépés": "beállít",
@@ -899,7 +865,7 @@
     ]
   },
   {
-    "n": 14,
+    "n": 13,
     "kör": 1,
     "lépés": {
       "lépés": "manőver",
@@ -938,7 +904,7 @@
     "változás": []
   },
   {
-    "n": 15,
+    "n": 14,
     "kör": 1,
     "lépés": {
       "lépés": "manőver_fázis"
@@ -946,11 +912,11 @@
     "dobások": [
       {
         "kocka": 20,
-        "érték": 3
+        "érték": 1
       },
       {
         "kocka": 20,
-        "érték": 7
+        "érték": 5
       }
     ],
     "eredmény": {
@@ -985,12 +951,12 @@
       ],
       "téDobás": {
         "rolls": [
-          3,
-          7
+          1,
+          5
         ],
-        "eredmény": 7
+        "eredmény": 5
       },
-      "támadóÉrték": 58,
+      "támadóÉrték": 56,
       "védőVÉ": 59,
       "kimenet": "nem_talált",
       "végeredmény": "sikertelen",
@@ -1020,7 +986,7 @@
     ]
   },
   {
-    "n": 16,
+    "n": 15,
     "kör": 1,
     "lépés": {
       "lépés": "kör_vége"
@@ -1036,7 +1002,7 @@
     ]
   },
   {
-    "n": 17,
+    "n": 16,
     "kör": 2,
     "lépés": {
       "lépés": "kör_eleje"
@@ -1064,7 +1030,7 @@
     ]
   },
   {
-    "n": 18,
+    "n": 17,
     "kör": 2,
     "lépés": {
       "lépés": "manőver",
@@ -1103,7 +1069,7 @@
     "változás": []
   },
   {
-    "n": 19,
+    "n": 18,
     "kör": 2,
     "lépés": {
       "lépés": "manőver_fázis",
@@ -1161,7 +1127,7 @@
     "változás": []
   },
   {
-    "n": 20,
+    "n": 19,
     "kör": 2,
     "lépés": {
       "lépés": "manőver_fázis",
@@ -1215,7 +1181,7 @@
     ]
   },
   {
-    "n": 21,
+    "n": 20,
     "kör": 2,
     "lépés": {
       "lépés": "manőver",
@@ -1254,7 +1220,7 @@
     "változás": []
   },
   {
-    "n": 22,
+    "n": 21,
     "kör": 2,
     "lépés": {
       "lépés": "manőver_fázis",
@@ -1311,7 +1277,7 @@
     "változás": []
   },
   {
-    "n": 23,
+    "n": 22,
     "kör": 2,
     "lépés": {
       "lépés": "manőver_fázis",

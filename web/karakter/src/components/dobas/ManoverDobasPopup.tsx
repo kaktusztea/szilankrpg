@@ -3,7 +3,8 @@ import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { célPajzsExtra, type ExtraKontextus } from '../../engine/extrak-info-calc';
 import type { DobásHatás } from '../../engine/harc/combat-roll-info';
-import type { Mód, ManőverDef } from '../../engine/harc/manover';
+import type { ManoverEntry } from '../../engine/data-types';
+import type { Mód } from '../../engine/harc/manover';
 import { PopupOverlay } from '../PopupOverlay';
 import { useCélPajzs } from './CelPajzsSav';
 import { ExtrakInfo } from './ExtrakInfo';
@@ -17,7 +18,7 @@ import './dobas.css';
 import './manover-dobas.css';
 
 interface Props {
-  manőver: ManőverDef;
+  manőver: ManoverEntry;
   mód: Mód;
   karakter: Karakter;
   session: Session;

@@ -1,7 +1,7 @@
 import type { Session } from '../../types';
 import type { GameData } from '../../data-loader';
-import type { HarciHelyzetEntry, ManőverFázis } from '../../data-types';
-import type { Mód, FázisEredmény, ManőverDef } from './tipusok';
+import type { HarciHelyzetEntry, ManoverEntry, ManőverFázis } from '../../data-types';
+import type { Mód, FázisEredmény } from './tipusok';
 import type { KövetelményDöntés } from './kovetelmeny';
 
 /**
@@ -69,28 +69,17 @@ export function fázisCselekvő(
   return fázis === 'M' ? 'ellenfél' : 'én';
 }
 
-/**
- * Egy fázis eredménye a MANŐVER szempontjából sikeres-e.
- * A CSELEKVŐ éri-e el a célját: ha a cselekvő = én → találat/elérés (`igen`) a jó;
- * ha a cselekvő = ellenfél (megakaszt) → a hibázása (`nem`) a jó a manővernek.
- */
-export function fázisSikeres(eredmény: FázisEredmény, cselekvő: 'én' | 'ellenfél'): boolean {
-  if (eredmény === 'pending') return false;
-  return cselekvő === 'én' ? eredmény === 'igen' : eredmény === 'nem';
-}
+/** What decides a phase's success (manoverek.yaml). */
+type SikerSzabály = Pick<ManoverEntry, 'ellenpróba_bünteti' | 'fázis_cselekvő'>;
 
 /**
- * Phase success FOR THE MANŐVER: actor-based, except the Ellenpróba of an `ellenpróba_bünteti`
- * manőver, where a failed roll does not fail the manőver (it only brings a penalty).
+ * Phase success FOR THE MANŐVER: its user must succeed (`igen`), an opponent acting in it (Megakasztás) must fail (`nem`).
+ * The Ellenpróba of an `ellenpróba_bünteti` manőver never fails it (a failed roll only brings a penalty: `manőverBüntetve`).
  */
-export function manőverFázisSikeres(
-  fázis: ManőverFázis, eredmény: FázisEredmény,
-  manőver: Pick<ManőverDef, 'ellenpróba_bünteti' | 'fázis_cselekvő' | 'megakasztás_túldobás'>,
-): boolean {
-  if (manőver.ellenpróba_bünteti && fázis === 'E') return eredmény !== 'pending';
-  // Nagy siker (md/066_06): a találó Megakasztás nem zárja le a manővert - az Ellenpróba dönt (+túldobással).
-  if (manőver.megakasztás_túldobás && fázis === 'M') return eredmény !== 'pending';
-  return fázisSikeres(eredmény, fázisCselekvő(fázis, manőver.fázis_cselekvő));
+export function manőverFázisSikeres(fázis: ManőverFázis, eredmény: FázisEredmény, manőver: SikerSzabály): boolean {
+  if (eredmény === 'pending') return false;
+  if (manőver.ellenpróba_bünteti && fázis === 'E') return true;
+  return (fázisCselekvő(fázis, manőver.fázis_cselekvő) === 'én') === (eredmény === 'igen');
 }
 
 /** Fázis-feliratok a manőver dobás popuphoz. */
@@ -133,13 +122,17 @@ export type ManőverVégeredmény = 'folyamatban' | 'sikeres' | 'sikertelen';
 
 /** The manőver's outcome from the phase results (md/066_03: every needed phase succeeds). */
 export function manőverVégeredmény(
-  manőver: Pick<ManőverDef, 'ellenpróba_bünteti' | 'fázis_cselekvő' | 'megakasztás_túldobás'>,
-  fázisok: ManőverFázis[], eredmények: FázisEredmény[], o: { immunis: boolean; követelményDöntés: KövetelményDöntés; vanKövetelmény: boolean },
+  manőver: SikerSzabály, fázisok: ManőverFázis[], eredmények: FázisEredmény[],
+  o: { immunis: boolean; követelményDöntés: KövetelményDöntés; vanKövetelmény: boolean },
 ): ManőverVégeredmény {
-  const sikeres = (i: number, e: FázisEredmény) => manőverFázisSikeres(fázisok[i], e, manőver);
   if (o.immunis || o.követelményDöntés === 'erős') return 'sikertelen';
   if (o.vanKövetelmény && o.követelményDöntés === 'pending') return 'folyamatban';
-  if (eredmények.some((e, i) => e !== 'pending' && !sikeres(i, e))) return 'sikertelen';
+  if (eredmények.some((e, i) => e !== 'pending' && !manőverFázisSikeres(fázisok[i], e, manőver))) return 'sikertelen';
   if (eredmények.includes('pending')) return 'folyamatban';
   return 'sikeres';
+}
+
+/** The failed Ellenpróba of an `ellenpróba_bünteti` manőver (Átsiklás, Kibontakozás): if it succeeds, it still brings the penalty. */
+export function manőverBüntetve(manőver: SikerSzabály, fázisok: ManőverFázis[], eredmények: FázisEredmény[]): boolean {
+  return manőver.ellenpróba_bünteti && eredmények[fázisok.indexOf('E')] === 'nem';
 }

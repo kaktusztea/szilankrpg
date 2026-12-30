@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseFázisok, fázisSikeres, manőverFázisSikeres, sikertelenManőverVéCsökkentés, ellenpróbaBiztosKudarc, ellenpróbaTöbblet, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '.';
+import { parseFázisok, manőverFázisSikeres, manőverBüntetve, sikertelenManőverVéCsökkentés, ellenpróbaBiztosKudarc, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '.';
 import type { FázisEredmény } from '.';
 
 describe('parseFázisok', () => {
@@ -17,25 +17,6 @@ describe('parseFázisok', () => {
   });
   it('parses "E" → [E]', () => {
     expect(parseFázisok('E')).toEqual(['E']);
-  });
-});
-
-describe('fázisSikeres', () => {
-  it('ellenfél akaszt: "nem" (elhibázta) = manőver siker', () => {
-    expect(fázisSikeres('nem', 'ellenfél')).toBe(true);
-  });
-  it('ellenfél akaszt: "igen" (talált) = manőver kudarc', () => {
-    expect(fázisSikeres('igen', 'ellenfél')).toBe(false);
-  });
-  it('én cselekvő (Távoltartás-M / V / E): "igen" (talált/elért) = siker', () => {
-    expect(fázisSikeres('igen', 'én')).toBe(true);
-  });
-  it('én cselekvő: "nem" = kudarc', () => {
-    expect(fázisSikeres('nem', 'én')).toBe(false);
-  });
-  it('pending = mindig false', () => {
-    expect(fázisSikeres('pending', 'ellenfél')).toBe(false);
-    expect(fázisSikeres('pending', 'én')).toBe(false);
   });
 });
 
@@ -70,6 +51,16 @@ describe('manőverFázisSikeres', () => {
     expect(manőverFázisSikeres('V', 'igen', sima)).toBe(true);
     expect(manőverFázisSikeres('E', 'nem', sima)).toBe(false);
     expect(manőverFázisSikeres('M', 'nem', sima)).toBe(true);
+    expect(manőverFázisSikeres('M', 'igen', sima)).toBe(false);
+  });
+  it('fázis_cselekvő: én (Távoltartás M): igen = siker', () => {
+    const távoltartás = { ellenpróba_bünteti: false, fázis_cselekvő: { M: 'én' as const } };
+    expect(manőverFázisSikeres('M', 'igen', távoltartás)).toBe(true);
+    expect(manőverFázisSikeres('M', 'nem', távoltartás)).toBe(false);
+  });
+  it('pending: egyik cselekvőnél sem siker', () => {
+    expect(manőverFázisSikeres('M', 'pending', sima)).toBe(false);
+    expect(manőverFázisSikeres('V', 'pending', sima)).toBe(false);
   });
   it('bünteti + E: a rontott ellenpróba sem buktat, csak a pending nem siker', () => {
     expect(manőverFázisSikeres('E', 'nem', bünteti)).toBe(true);
@@ -78,26 +69,11 @@ describe('manőverFázisSikeres', () => {
   it('bünteti, de nem E fázis → cselekvő-alapú', () => {
     expect(manőverFázisSikeres('V', 'nem', bünteti)).toBe(false);
   });
-});
-
-describe('Nagy siker: megakasztás_túldobás (md/066_06 Belharcba kerülés)', () => {
-  const belharcba = { ellenpróba_bünteti: false, fázis_cselekvő: {}, megakasztás_túldobás: 4 };
-  const sima = { ellenpróba_bünteti: false, fázis_cselekvő: {} };
-  it('találó Megakasztás (igen) nem zárja le a manővert; sima manővernél igen', () => {
-    expect(manőverFázisSikeres('M', 'igen', belharcba)).toBe(true);
-    expect(manőverFázisSikeres('M', 'pending', belharcba)).toBe(false);
-    expect(manőverFázisSikeres('M', 'igen', sima)).toBe(false);
-  });
-  it('az Ellenpróba továbbra is dönt', () => {
-    expect(manőverFázisSikeres('E', 'igen', belharcba)).toBe(true);
-    expect(manőverFázisSikeres('E', 'nem', belharcba)).toBe(false);
-  });
-  it('ellenpróbaTöbblet: csak találó Megakasztás után +4', () => {
-    expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['igen', 'pending'])).toBe(4);
-    expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['nem', 'pending'])).toBe(0);
-    expect(ellenpróbaTöbblet(belharcba, ['M', 'E'], ['pending', 'pending'])).toBe(0);
-    expect(ellenpróbaTöbblet(belharcba, ['E'], ['pending'])).toBe(0);   // Meglepetés: nincs M
-    expect(ellenpróbaTöbblet(sima, ['M', 'E'], ['igen', 'pending'])).toBe(0);
+  it('manőverBüntetve: csak bünteti manőver rontott Ellenpróbája', () => {
+    expect(manőverBüntetve(bünteti, ['V', 'E'], ['igen', 'nem'])).toBe(true);
+    expect(manőverBüntetve(bünteti, ['V', 'E'], ['igen', 'igen'])).toBe(false);
+    expect(manőverBüntetve(sima, ['V', 'E'], ['igen', 'nem'])).toBe(false);
+    expect(manőverBüntetve(bünteti, ['V'], ['nem'])).toBe(false);
   });
 });
 
@@ -118,7 +94,7 @@ describe('Ellenpróba oldalak (md/066_04, 066_08_01 Lefegyverzés példa)', () =
     expect(manőverEllenpróbaForrások('mind', [], mk)).toEqual([]);
   });
   it('végeredmény: immunis / Erős hiány azonnal sikertelen, pending követelmény folyamatban', () => {
-    const m = { ellenpróba_bünteti: false, fázis_cselekvő: {}, megakasztás_túldobás: null };
+    const m = { ellenpróba_bünteti: false, fázis_cselekvő: {} };
     const o = { immunis: false, követelményDöntés: 'mind' as const, vanKövetelmény: false };
     expect(manőverVégeredmény(m, ['V', 'E'], ['igen', 'igen'], o)).toBe('sikeres');
     expect(manőverVégeredmény(m, ['V', 'E'], ['igen', 'pending'], o)).toBe('folyamatban');
