@@ -14,7 +14,7 @@
 ### Kapcsolódik
 
 - [Hamisítás](../fortelyok.altalanos/hamisitas.md) fortély: ha hamisított, vagy annak sejtett művel van dolgod. Ekkor ennek hiánya is levonást okoz.
-- [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély: Ha érintett az adott ősi kultúrkör. Ekkor ennek hiánya is levonást okoz.
+- [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély: Ha érintett az adott ősi kultúrkör. Hiányában alkotni **nem** tudsz a stílusában, felismerni csak levonással.
 - [Hamisítás és felismerése](../szituaciok/hamisitas_es_felismerese.md) szituáció
 
 ---

@@ -144,7 +144,7 @@
       "név": "Kultúrkör",
       "típus": "erős",
       "maxfok": 1,
-      "leírás": "Ha érintett az adott kultúrkör"
+      "leírás": "Ha érintett az adott kultúrkör. Ennek ismerete nélkül nem tudsz az adott kultúrkör stílusában előadni egyik művészeti ágban sem."
     },
     {
       "fortély": "nyelvismeret",
@@ -466,7 +466,7 @@
       "név": "Kultúrkör",
       "típus": "erős",
       "maxfok": 1,
-      "leírás": "Ha érintett az adott kultúrkör. Ennek ismerete nélkül nem tudsz az adott kultúrkör stílusában alkotni."
+      "leírás": "Ha érintett az adott kultúrkör. Ennek ismerete nélkül nem tudsz az adott kultúrkör stílusában alkotni egyik művészeti ágban sem."
     },
     {
       "fortély": "szobrászat",
@@ -480,7 +480,7 @@
       "név": "Ősi kultúrkör",
       "típus": "erős",
       "maxfok": 1,
-      "leírás": "Ha érintett az adott ősi kultúrkör. Ekkor enélkül érvényes a levonás mindegyik meglevő művészeti ágra."
+      "leírás": "Ha érintett az adott ősi kultúrkör. Ennek ismerete nélkül nem tudsz az adott ősi kultúrkör stílusában alkotni egyik művészeti ágban sem."
     }
   ],
   "kézművesség": [
@@ -778,7 +778,7 @@
       "név": "Ősi kultúrkör",
       "típus": "normál",
       "maxfok": 1,
-      "leírás": "Az adott, kapcsolódó Ősi Kultúrkör ismerete néha (nem mindig) szükséges, akkor is csak Történelemismeret fortéllyal együtt."
+      "leírás": "Az adott, kapcsolódó Ősi Kultúrkör ismerete néha (nem mindig) szükséges."
     }
   ],
   "lopakodás_rejtőzés": [

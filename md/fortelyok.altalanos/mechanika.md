@@ -14,6 +14,7 @@ A mechanikus szerkezetek ismerete sok esetben lehet megkövetelt tudás.
 - [Csapdaállítás](../kepzettsegek.szekunder/csapdaallitas.md): mechanikus csapdák állításához követelmény lehet a Mechanika
 - [Kézművesség](../kepzettsegek.szekunder/kezmuvesseg.md): egyes kézműves szakmák igényelhetik
 - [Kvantikum](../kepzettsegek.szekunder/kvantikum.md): "Rittyentettem egy átemelő darut, amivel könnyebb lesz az öntözés."
+- [Lexikum](../kepzettsegek.szekunder/lexikum.md): Mechanikus zárak készítése. **Nem** helyettesíti a [Zárnyitás](../kepzettsegek.szekunder/zarnyitas.md) képzettséget
 
 ### Bónuszt ad erre
 

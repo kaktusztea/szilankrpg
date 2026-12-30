@@ -28,7 +28,7 @@ Fontos: NEM tartozik a képzettség alá a kellékek használata, készítése. 
 
 ### 🟥 Erős kiterjesztés
 
-- ❗ [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Ha érintett az adott kultúrkör
+- ❗ [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Ha érintett az adott kultúrkör. Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában előadni egyik művészeti ágban sem.
 - ❗ [Nyelvismeret](../fortelyok.kiemelt/nyelvismeret.md) fortély (adott nyelv) ha érintett (Színjátszás, Irodalom, Éneklés esetén)
 - [Bűvészet](../fortelyok.szabad/buveszet.md): "Amint látják a kártya a tűz martaléka lett... hm... úgy tűnik nagyuram, kedves hitvese csipkefodrai között még megvan egyben!"
 - [Éneklés](../fortelyok.szabad/enekles.md): nézők előtt dalolsz a hallgatók örömére.

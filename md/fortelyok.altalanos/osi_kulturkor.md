@@ -22,11 +22,13 @@ Mi tartozik bele ebbe az ismeretbe? Az adott ősi kultúrkörön belül:
 - [Rejtjelfejtő](../fortelyok.szabad/rejtjelfejto.md) fortély
 - [Történelemismeret](tortenelemismeret.md) fortély
 
-### Kiterjeszti ezt
+### Kiterjeszti ezeket
 
 - [Értékbecslés](../kepzettsegek.szekunder/ertekbecsles.md): Az adott **Ősi kultúrkör** idejében készült műkincsek felismerése, értékük felmérése.
+- [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md): Ennek ismerete nélkül **nem** tudsz az adott ősi kultúrkör stílusában alkotni egyik művészeti ágban sem.
 - [Lexikum](../kepzettsegek.szekunder/lexikum.md): Az adott, kapcsolódó **Ősi kultúrkör** ismerete néha (nem mindig) szükséges.
   Gyakran párban terjeszti ki például [Építészet](epiteszet.md) ÉS **Ősi kultúrkör** fortély.
+- [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md): Ha érintett az adott ősi kultúrkör. Enélkül érvényes a levonás mindegyik művészeti ágra.
 
 ---
 

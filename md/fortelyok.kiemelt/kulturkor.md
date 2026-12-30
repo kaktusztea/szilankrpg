@@ -37,9 +37,10 @@ Mi tartozik bele ebbe az ismeretbe? Az adott kultúrkörön belül:
 
 ### Kiterjeszti ezeket
 
-- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md): enélkül érvényes a levonás mindegyik lenti művészeti ágra.
+- [Álcázás/álruha](../kepzettsegek.szekunder/alcazas_alruha.md)
+- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md): Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában előadni egyik művészeti ágban sem.
 - [Etikett](../kepzettsegek.szekunder/etikett.md): Nélküle általános etikett szabályokra és megérzéseidre támaszkodsz csak. Ha ismered az adott kultúrkört, akkor nincs levonás.
-- [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md): enélkül érvényes a levonás mindegyik alá tartozó művészeti ágra.
+- [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md): Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában alkotni egyik művészeti ágban sem.
 - [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md): enélkül érvényes a levonás mindegyik alá tartozó művészeti ágra.
 - [Lexikum](../kepzettsegek.szekunder/lexikum.md): Az adott, kapcsolódó **Kultúrkör** ismerete sokszor (nem mindig) szükséges, hiánya esetén jár a standard levonás.
 - [Városi jártasság](../kepzettsegek.szekunder/varosi_jartassag.md): Az adott kultúrkör ismerete képes pótolni a Helyismeret hiányát. Ha ez megvan, de az nem, akkor sem jár a levonás.

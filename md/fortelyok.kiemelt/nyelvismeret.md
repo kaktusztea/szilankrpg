@@ -28,8 +28,11 @@ Minden nyelvet, amit legalább **Alap** szinten beszélsz, képes vagy olvasni �
 - [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély
 - [Kultúrkör](kulturkor.md) fortély
 - [Szájról olvasás](../fortelyok.altalanos/szajrol_olvasas.md) fortély
-- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md) képzettség
-- [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md) képzettség
+
+### Kiterjeszti ezeket
+
+- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md): az adott nyelv, ha érintett (Színjátszás, Irodalom, Éneklés esetén)
+- [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md): Udvari fok (ahol szükségesnek érezzük)
 
 ---
 
