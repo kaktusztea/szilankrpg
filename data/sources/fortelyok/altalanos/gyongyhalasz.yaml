@@ -33,7 +33,7 @@ fokok:
         érték: 1
         típus: "fortély"
     hatástext:
-      - text: "1 + Edzettség perc ideig bírod a víz alatt."
+      - text: "1 + Edzettség perc (legalább 1 perc) ideig bírod a víz alatt."
     módosítók: ""
   - fok: 1
     követelménytext:
@@ -43,5 +43,5 @@ fokok:
         érték: 2
         típus: "fortély"
     hatástext:
-      - text: "1 + (2x Edzettség) perc ideig bírod a víz alatt."
+      - text: "1 + (2x Edzettség) perc (legalább 1 perc) ideig bírod a víz alatt."
     módosítók: ""

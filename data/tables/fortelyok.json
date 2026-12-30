@@ -481,7 +481,7 @@
       {
         "fok": 0,
         "hatás": [
-          "1 + Edzettség perc ideig bírod a víz alatt."
+          "1 + Edzettség perc (legalább 1 perc) ideig bírod a víz alatt."
         ],
         "követelmény": [
           "Úszás 1.fok"
@@ -499,7 +499,7 @@
       {
         "fok": 1,
         "hatás": [
-          "1 + (2x Edzettség) perc ideig bírod a víz alatt."
+          "1 + (2x Edzettség) perc (legalább 1 perc) ideig bírod a víz alatt."
         ],
         "követelmény": [
           "Úszás 2.fok"
@@ -1563,7 +1563,7 @@
         "hatás": [
           "Fizikai Státuszok nálad 1 fokkal enyhülnek.",
           "Bármilyen áldatlan körülmények között is alszol, ugyanúgy ki tudod pihenni magad.",
-          "Edzettség x 5 napig bírod élelem nélkül (víz nélkül nem)."
+          "Edzettség x 5 napig (legalább 5 napig) bírod élelem nélkül (víz nélkül nem)."
         ],
         "követelmény": [],
         "követelmények": [],
