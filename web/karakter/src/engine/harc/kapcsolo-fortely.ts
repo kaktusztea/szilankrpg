@@ -2,7 +2,8 @@ import { képzettségNév, képzettségSzint } from '../azonosito';
 import type { FortelySummary, GameData } from '../data-types';
 import { balFegyver, jobbFegyver } from '../fegyver-id';
 import type { Karakter, Session } from '../types';
-import { getFegyverhossz } from './fegyver-helpers';
+import { lookupFegyver } from '../lookup';
+import { fogásSzerint, getFegyverhossz } from './fegyver-helpers';
 
 type Követelmény = FortelySummary['fokok'][number]['követelmények'][number];
 
@@ -14,21 +15,18 @@ interface Állapot {
   páncélMGT: number;
 }
 
-const HAJLÉKONYSÁG: Record<string, { tiltó: 'fém' | 'merev'; felirat: string }> = {
-  nem_fém: { tiltó: 'fém', felirat: 'Páncél: posztó / fegyverkabát / bőr' },
-  nem_merev: { tiltó: 'merev', felirat: 'Páncél: nem-merev (Hajlékony) vért' },
-};
-
 /** Per requirement type (fortely yaml `fokok[].követelmények`): why the fortély cannot be used right now, or null. */
 const AKADÁLYOK: Record<string, (köv: Követelmény, á: Állapot) => string | null> = {
   páncél_hajlékonyság: (köv, { karakter, session, data }) => {
-    const elvárás = HAJLÉKONYSÁG[köv.érték];
-    const struktúra = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap);
-    return session.aktív_páncél && elvárás && struktúra?.[elvárás.tiltó] ? elvárás.felirat : null;
+    const merev = data.konstansok.páncél_struktúrák.find(s => s.struktúra === karakter.páncél.alap)?.merev;
+    return köv.érték === 'nem_merev' && session.aktív_páncél && merev ? 'Páncél: nem-merev (Hajlékony) vért' : null;
   },
   max_effektív_mgt: (köv, { session, páncélMGT }) =>
     (session.aktív_páncél && páncélMGT > Number(köv.érték) ? `max effektív MGT: ${köv.érték}` : null),
   max_össz_fegyverméret: (köv, { karakter, session, data }) => {
+    const jobb = lookupFegyver(data.fegyverek, jobbFegyver(karakter, session)?.alap ?? '');
+    // `kivéve` (hosszú bot, lándzsa) holds only in both hands: with a busy other hand fogásSzerint gives the one-handed form.
+    if (jobb && köv.kivéve?.includes(jobb.név) && fogásSzerint(jobb, karakter, session, data) === jobb) return null;
     const össz = [jobbFegyver(karakter, session), balFegyver(karakter, session)]
       .reduce((s, f) => s + getFegyverhossz(data, f?.alap ?? ''), 0);
     return össz > Number(köv.érték) ? `max össz fegyverméret: ${köv.érték} (most ${össz})` : null;

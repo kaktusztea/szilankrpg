@@ -3363,9 +3363,9 @@
           "TÉ:+1, VÉ:+1."
         ],
         "követelmény": [
-          "Csak posztó, fegyverkabát, bőr páncél struktúrában",
+          "Csak Hajlékonyvértben, vagy páncél nélkül",
           "Maximum MGT:5 értékű vértben (Erő módosítót is beleszámolva)",
-          "Maximum össz fegyverméret: 3"
+          "Maximum össz fegyverméret: 3 (kivéve két kézzel: Bot, hosszú és Lándzsa)"
         ],
         "követelmények": [
           {
@@ -3375,7 +3375,7 @@
           },
           {
             "típus": "páncél_hajlékonyság",
-            "érték": "nem_fém"
+            "érték": "nem_merev"
           },
           {
             "típus": "max_effektív_mgt",
@@ -3383,7 +3383,13 @@
           },
           {
             "típus": "max_össz_fegyverméret",
-            "érték": 3
+            "érték": 3,
+            "kivéve": [
+              "Bot, hosszú",
+              "Lándzsa, átlagos",
+              "Lándzsa, keskeny hegyű",
+              "Lándzsa, széles hegyű"
+            ]
           }
         ],
         "módosítók": [
@@ -3412,9 +3418,9 @@
           "TÉ:+2, VÉ:+2."
         ],
         "követelmény": [
-          "Csak posztó, fegyverkabát, bőr páncél struktúrában",
+          "Csak Hajlékonyvértben, vagy páncél nélkül",
           "Maximum MGT:5 értékű vértben (Erő módosítót is beleszámolva)",
-          "Maximum össz fegyverméret: 3"
+          "Maximum össz fegyverméret: 3 (kivéve két kézzel: Bot, hosszú és Lándzsa)"
         ],
         "követelmények": [
           {
@@ -3424,7 +3430,7 @@
           },
           {
             "típus": "páncél_hajlékonyság",
-            "érték": "nem_fém"
+            "érték": "nem_merev"
           },
           {
             "típus": "max_effektív_mgt",
@@ -3432,7 +3438,13 @@
           },
           {
             "típus": "max_össz_fegyverméret",
-            "érték": 3
+            "érték": 3,
+            "kivéve": [
+              "Bot, hosszú",
+              "Lándzsa, átlagos",
+              "Lándzsa, keskeny hegyű",
+              "Lándzsa, széles hegyű"
+            ]
           }
         ],
         "módosítók": [
@@ -3461,9 +3473,9 @@
           "TÉ:+3, VÉ:+3."
         ],
         "követelmény": [
-          "Csak Hajlékonyvértben (nem pikkely / lemez)",
+          "Csak Hajlékonyvértben, vagy páncél nélkül",
           "Maximum MGT:10 értékű vértben (Erő módosítót is beleszámolva)",
-          "Maximum össz fegyverméret: 3"
+          "Maximum össz fegyverméret: 3 (kivéve két kézzel: Bot, hosszú és Lándzsa)"
         ],
         "követelmények": [
           {
@@ -3481,7 +3493,13 @@
           },
           {
             "típus": "max_össz_fegyverméret",
-            "érték": 3
+            "érték": 3,
+            "kivéve": [
+              "Bot, hosszú",
+              "Lándzsa, átlagos",
+              "Lándzsa, keskeny hegyű",
+              "Lándzsa, széles hegyű"
+            ]
           }
         ],
         "módosítók": [

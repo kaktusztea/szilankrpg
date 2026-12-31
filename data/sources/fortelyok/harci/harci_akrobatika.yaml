@@ -15,11 +15,9 @@ leírások:
 - text: "Küzdelem közben akrobatikus elemeket - ugrásokat, vetődéseket, pörgéseket\
     \ - alkalmazol, amelyek előnyhöz juttatnak a földhözragadt kis senkik ellen..."
 megjegyzések:
-- text: "Fegyverek: A forgatott fegyverek össz fegyverhossza nem lehet nagyobb,\
-    \ mint `3` (Például 1db hosszú kard, vagy 1db rövidkard és 1db tőr), továbbá súlyuk\
-    \ is fontos tényező (KM dönt)."
-- text: "Vértek: 1-2. fok csak nem-fém hajlékony vértben (posztó / fegyverkabát / bőr),\
-    \ max effektív MGT:5; 3. fok bármely nem-merev (Hajlékony) vértben, max effektív MGT:10."
+- text: "Fegyverek: a forgatott fegyverek össz fegyverhossza legfeljebb 3 (például 1 db hosszú kard, vagy 1 db\
+    \ rövidkard és 1 db tőr). Kivéve két kézzel forgatva: Bot, hosszú és Lándzsa."
+- text: "Vértek: csak Hajlékonyvértben, vagy páncél nélkül. Max effektív MGT: 1-2. fok 5, 3. fok 10."
 - text: "**Alkalmazás**:  ha olyan a szituáció, hogy az alkalmazó nem képes, vagy\
     \ nem akarja alkalmazni harca közben ezt a stílust (pl. túl feltűnő lenne az ugrabugrálása),\
     \ akkor nem kapja meg a leírt bónuszokat."
@@ -34,19 +32,20 @@ ingyenes_perszint: 0
 fokok:
 - fok: 1
   követelménytext:
-    - text: "Csak posztó, fegyverkabát, bőr páncél struktúrában"
+    - text: "Csak Hajlékonyvértben, vagy páncél nélkül"
     - text: "Maximum MGT:5 értékű vértben (Erő módosítót is beleszámolva)"
-    - text: "Maximum össz fegyverméret: 3"
+    - text: "Maximum össz fegyverméret: 3 (kivéve két kézzel: Bot, hosszú és Lándzsa)"
   követelmények:
   - név: "akrobatika"
     érték: 6
     típus: "képzettség"
   - típus: "páncél_hajlékonyság"
-    érték: "nem_fém"
+    érték: "nem_merev"
   - típus: "max_effektív_mgt"
     érték: 5
   - típus: "max_össz_fegyverméret"
     érték: 3
+    kivéve: ["Bot, hosszú", "Lándzsa, átlagos", "Lándzsa, keskeny hegyű", "Lándzsa, széles hegyű"]
   hatástext:
   - text: "TÉ:+1, VÉ:+1."
   módosítók:
@@ -64,19 +63,20 @@ fokok:
     feltétel: ""
 - fok: 2
   követelménytext:
-    - text: "Csak posztó, fegyverkabát, bőr páncél struktúrában"
+    - text: "Csak Hajlékonyvértben, vagy páncél nélkül"
     - text: "Maximum MGT:5 értékű vértben (Erő módosítót is beleszámolva)"
-    - text: "Maximum össz fegyverméret: 3"
+    - text: "Maximum össz fegyverméret: 3 (kivéve két kézzel: Bot, hosszú és Lándzsa)"
   követelmények:
   - név: "akrobatika"
     érték: 9
     típus: "képzettség"
   - típus: "páncél_hajlékonyság"
-    érték: "nem_fém"
+    érték: "nem_merev"
   - típus: "max_effektív_mgt"
     érték: 5
   - típus: "max_össz_fegyverméret"
     érték: 3
+    kivéve: ["Bot, hosszú", "Lándzsa, átlagos", "Lándzsa, keskeny hegyű", "Lándzsa, széles hegyű"]
   hatástext:
   - text: "TÉ:+2, VÉ:+2."
   módosítók:
@@ -94,9 +94,9 @@ fokok:
     feltétel: ""
 - fok: 3
   követelménytext:
-    - text: "Csak Hajlékonyvértben (nem pikkely / lemez)"
+    - text: "Csak Hajlékonyvértben, vagy páncél nélkül"
     - text: "Maximum MGT:10 értékű vértben (Erő módosítót is beleszámolva)"
-    - text: "Maximum össz fegyverméret: 3"
+    - text: "Maximum össz fegyverméret: 3 (kivéve két kézzel: Bot, hosszú és Lándzsa)"
   követelmények:
   - név: "akrobatika"
     érték: 12
@@ -107,6 +107,7 @@ fokok:
     érték: 10
   - típus: "max_össz_fegyverméret"
     érték: 3
+    kivéve: ["Bot, hosszú", "Lándzsa, átlagos", "Lándzsa, keskeny hegyű", "Lándzsa, széles hegyű"]
   hatástext:
   - text: "TÉ:+3, VÉ:+3."
   módosítók:

@@ -1002,7 +1002,7 @@ támadások_effektív(h):
 | Merevvértviselet | MGT_TÉ_büntetés -5/-10/-15 · 3.fok: VÉ +3 | merev páncél; a VÉ +3-hoz lefedettség ≥ 70% |
 | Pajzshasználat | TÉ/VÉ/SP +1/+2/+3 a pajzsra mint fegyverre; **és** a §3.12 tábla foka | `fegyver_kategória: pajzs` |
 | Természetes páncél | SFÉ +2/+4/+6 | mindig (páncélviselettől független) |
-| Harci akrobatika | TÉ/VÉ +1/+2/+3 | össz fegyverméret ≤ 3; 1-2.fok: nem fém páncél, effektív MGT ≤ 5 · 3.fok: nem merev páncél, effektív MGT ≤ 10 |
+| Harci akrobatika | TÉ/VÉ +1/+2/+3 | össz fegyverméret ≤ 3 (kivéve két kézzel: hosszú bot, lándzsa); nem merev páncél; effektív MGT ≤ 5 / 5 / 10 |
 | Belharcos | KÉ/TÉ/VÉ +1/+2/+2 · +2/+4/+4 | belharci helyzet + Közelharc + `belharcos_fegyver` extrás fegyver |
 | Páros harc | TÉ/VÉ +2/+4/+6, KÉ +1/+2/+3 | `harci_helyzet: páros_harc` |
 | Lovas / Léglovas harc | **0.fok: TÉ/VÉ -9** · 1-3.fok: +3/+6/+9 · minden fokon fegyverhossz +2 kategória | lovas/léglovas helyzet |

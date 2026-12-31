@@ -126,6 +126,7 @@ def id_hivatkozasi_hibak():
     tablak = modosito_tablak()
     alcel_ok = {f"felszerelés:{v}" for v in load_yaml(os.path.join(src, 'fegyverek', 'extrak.schema.yaml'))['alcel_felszereles_enum']}
     fogas_ok = {o['id'] for o in load_yaml(os.path.join(src, 'konstansok.yaml'))['fegyverfogás_opciók']}
+    fegyver_nevek = {w['név'] for w in load_yaml(os.path.join(src, 'fegyverek', 'fegyverek.yaml'))}
     errors = []
     def fort(ctx, n):
         for x in (n if isinstance(n, list) else [n]):
@@ -155,6 +156,7 @@ def id_hivatkozasi_hibak():
                 cf = f"{c} fok {fok['fok']}"
                 for k in lst(fok.get('követelmények')): kov(f"{cf} követelmény", k)
                 for k in lst(fok.get('követelmények')):
+                    if (rossz := set(lst(k.get('kivéve'))) - fegyver_nevek): errors.append(f"{cf} követelmény kivéve: ismeretlen fegyver: {sorted(rossz)}")
                     if k.get('alcél') and k['alcél'] not in alcel_ok: errors.append(f"{cf} követelmény alcél: '{k['alcél']}' (érvényes: {sorted(alcel_ok)})")
                     if k.get('feltétel', '').startswith('fegyverfogás:') and k['feltétel'].split(':', 1)[1] not in fogas_ok:
                         errors.append(f"{cf} követelmény feltétel: ismeretlen fegyverfogás '{k['feltétel']}'")

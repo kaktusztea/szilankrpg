@@ -72,8 +72,11 @@ export interface FortelyFokSummary {
   követelmény: string[];
   /** `feltétel`: a követelmény csak ekkor érvényes (pl. "fegyverfogás:kétkezes"); `alcél`: melyik felszerelés-rész
    *  harcmodora ("felszerelés:nagyobb_fegyver" / "felszerelés:kisebb_fegyver"). */
-  /** `érték`: szám (szint / fok / küszöb) - kivétel a `páncél_hajlékonyság` ("nem_fém" / "nem_merev"). */
-  követelmények: { név: string | string[]; érték: number | string; típus: string; feltétel?: string; alcél?: string }[];
+  /** `érték`: szám (szint / fok / küszöb) - kivétel a `páncél_hajlékonyság` ("nem_merev"). */
+  követelmények: {
+    név: string | string[]; érték: number | string; típus: string; feltétel?: string; alcél?: string;
+    /** `max_össz_fegyverméret`: weapons (név) without the limit while held in both hands (Harci akrobatika). */ kivéve?: string[];
+  }[];
   módosítók: FortelyModosito[];
   próba_enyhítések: PróbaEnyhítés[];
 }

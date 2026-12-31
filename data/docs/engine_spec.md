@@ -1962,7 +1962,7 @@ Olvasás: `engine/utils.ts → fortélyToggleAktív(session, id)`. Build-gate (`
 minden `session_toggle: true` fortély id-je boolean mezőként szerepel a `data/schemas/karakter.yaml` session-szekciójában.
 
 Jelenlegi session_toggle fortélyok:
-- Harci akrobatika → `session.harci_akrobatika` (TÉ/VÉ flat +1/+2/+3 fokonként). A toggle a fortély AKTUÁLIS fokának fegyver v2 követelményeiből (fok-függő) tilt: `páncél_hajlékonyság` (1-2. fok: nem_fém, 3. fok: nem_merev), `max_effektív_mgt` (1-2. fok: 5, 3. fok: 10, Erő-korrigált MGT-n), `max_össz_fegyverméret` (3). Hiányzó feltétel → hint (SessionToggles.tsx). Lásd §25.
+- Harci akrobatika → `session.harci_akrobatika` (TÉ/VÉ flat +1/+2/+3 fokonként). A toggle a fortély AKTUÁLIS fokának fegyver v2 követelményeiből (fok-függő) tilt: `páncél_hajlékonyság` (nem_merev), `max_effektív_mgt` (1-2. fok: 5, 3. fok: 10, Erő-korrigált MGT-n), `max_össz_fegyverméret` (3). Hiányzó feltétel → hint (SessionToggles.tsx). Lásd §25.
 
 ### Feltétel kiértékelés implementáció (engine/feltetel-eval.ts)
 
@@ -2021,9 +2021,9 @@ Faj Tulajdonság-keret build-gate (`data/gen/fajok.py → keret_hibak`): a `fajo
 
 Fegyver v2 követelmény-típusok (session-függő, harc-fül kontextus - nem a FortelyokScreen felvételi gate-je):
 - `min_fegyverméret` - az aktív fegyver fegyverhossza ≥ érték; `feltétel` mezővel harci helyzethez kötve (pl. `harci_helyzet:lovas_harc`). Webapp: **warning-only** (getMinFegyverhosszWarning), NEM blokkol - a KM/játékos döntése.
-- `max_össz_fegyverméret` - a forgatott fegyverek össz fegyverhossza (jobb+bal) ≤ érték.
+- `max_össz_fegyverméret` - a forgatott fegyverek össz fegyverhossza (jobb+bal) ≤ érték. Opcionális `kivéve`: fegyvernevek, amelyek két kézzel forgatva mentesülnek (`fogásSzerint`; Harci akrobatika: hosszú bot, lándzsák; build-gate: létező fegyver).
 - `max_effektív_mgt` - az Erő-korrigált páncél MGT ≤ érték.
-- `páncél_hajlékonyság` - a viselt páncél struktúra-kategóriája: `nem_fém` (posztó/fegyverkabát/bőr) vagy `nem_merev` (bármely Hajlékony, azaz nem pikkely/lemez).
+- `páncél_hajlékonyság` - `nem_merev`: a viselt páncél Hajlékonyvért (nem pikkely / lemez), vagy nincs páncél.
   Ezért a követelmény `érték` típusa `number | string` (`data-types.ts`); a számos típusok összehasonlítása `Number(érték)`.
   A `max_össz_fegyverméret` / `max_effektív_mgt` / `páncél_hajlékonyság` a Harci akrobatika session-toggle-nél **tiltó**: a fortély AKTUÁLIS fokának követelményeiből (fok-függő) letiltja a togglet, a hiányzó feltételeket hint-ben kiírja (SessionToggles.tsx).
 
