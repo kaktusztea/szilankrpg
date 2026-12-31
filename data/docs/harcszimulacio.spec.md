@@ -821,7 +821,7 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 
 | Taktika | Módosítók | Extra mechanika | Kombó |
 |---|---|---|---|
-| **1 támadás** | TÉ +3 | Csak ha ≥2 támadás van; ekkor a `-3` több-támadás levonás nem érvényesül | ❌ Roham, Ö.roham, Plusz tám, Teljes Véd, Fárasztás, (Lég)Lovas roham |
+| **1 támadás** | TÉ +3 | Csak ha ≥2 támadás van; ekkor a `-3` több-támadás levonás nem érvényesül | ❌ Roham, Ö.roham, Plusz tám, Teljes Véd, Fárasztás. (Lég)Lovas roham / galopp mellett kötelező |
 | **Érintő** | TÉ +3 | **Sebzés = 0** | ✅ Védő, Kezdeményező, 1 tám, Plusz tám |
 | **Fárasztás** | - | Nincs támadódobás, nincs sebzés. `VÉ csökk = 3 (+1 fortély) (+1 fegyverelőny)`. Fegyverhátrányban ❌ | ❌ minden más |
 | **Kezdeményező** | KÉ +3, VÉ -3 | - | ✅ Támadó, Érintő, Visszafogott, 1 tám |
@@ -835,8 +835,8 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 | **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál (ha nem tud: helyette Védő `MAX`). **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P` (a Fárasztó taktika bónuszuk megmarad) - lásd §13.9 az értelmezésről. Ha nem tud hátrálni, a KM `VÉ+3`-ig csökkentheti | ❌ minden más |
 | **Visszafogott** | TÉ -10 | `Hátrány-2` a Sebzésdobásra | ✅ Kezdeményező, Kiváró, 1 tám, Tettetés |
 | **Tettetés** | - | Informatív. Találatnál dönthet úgy, hogy nem sebez, csak VÉ csökkentést okoz | ✅ Kiváró, Visszafogott, 1 tám |
-| **(Lég)Lovas roham** | TÉ +6, SP +10 | 1 oda-vissza csapás. **VÉ büntetés NINCS.** `Lovaglás` próba `12`. Csak lovas/léglovas helyzetben | ❌ minden más |
-| **(Lég)Lovas támadás galoppból** | TÉ +3, SP +5 | 1 oda-vissza csapás. VÉ büntetés NINCS. `Lovaglás` próba `9`. Csak lovas/léglovas helyzetben | ✅ 1 tám |
+| **(Lég)Lovas roham** | TÉ +6, SP +10 | 1 oda-vissza csapás. **VÉ büntetés NINCS.** Csak lovas/léglovas helyzetben, Lovas / Léglovas harc fortéllyal (próba nincs) | ✅ 1 tám (≥2 támadásnál kötelező) |
+| **(Lég)Lovas támadás galoppból** | TÉ +3, SP +5 | 1 oda-vissza csapás. VÉ büntetés NINCS. Csak lovas/léglovas helyzetben, Lovas / Léglovas harc fortéllyal (próba nincs) | ✅ 1 tám (≥2 támadásnál kötelező) |
 
 Távharci taktikák (a közelharci szimulációban nem használatosak):
 `Kitartott célzás` CÉ+3 · `Lövéskitérés` (Akrobatika próba) · `Páros kétkezes hajítás` (2 dobás Hátrány-1)

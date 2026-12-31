@@ -26,7 +26,8 @@ interface Props {
   data: GameData;
   /** Manőver Alap - kanonikus érték a reactive engine-ből (rules.json: manőver_alap). */
   manőverAlap: number;
-  /** Aktív fegyver TÉ - ugyanaz, mint a Támadó dobásé (fegyver, MF, fortély, taktika, helyzet, státusz). */
+  /** Aktív fegyver TÉ - ugyanaz, mint a Támadó dobásé (fegyver, MF, fortély, taktika, helyzet, státusz); passzív módban a Megakasztásé
+   *  (`megakasztásTÉ`: több-támadás levonás nélkül). */
   aktívTÉ: number | null;
   /** Aktív fegyver VÉ - ugyanaz, mint a Harc fülé (fegyver/pajzs, taktika, helyzet, VÉ-csökkenés). */
   aktívVÉ: number | null;

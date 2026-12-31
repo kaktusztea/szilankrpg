@@ -12,7 +12,7 @@ A fortély bónuszai
 nem járnak
 ```
 
-Hiába van **Lovaglás/Léglovaglás** képzettséged magas szinten, a [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély nélkül képzetlen vagy a lovas harcban. Ilyen - képzetlen - helyzetben a fenti `TÉ/VÉ` büntetések járnak, és a fortély egyetlen bónusza sem jár. A Fegyverméretre adott `+2` viszont igen, mert az a hátas előnye, nem a képzettségedé.
+Hiába van **Lovaglás/Léglovaglás** képzettséged magas szinten, a [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély nélkül képzetlen vagy a lovas harcban. Ilyen - képzetlen - helyzetben a fenti `TÉ/VÉ` büntetések járnak, és a fortély egyetlen bónusza sem jár. [Lovas roham és galopp taktikát](067_03_lovas_harci_taktikak.md) sem használhatsz. A Fegyverméretre adott `+2` viszont igen, mert az a hátas előnye, nem a képzettségedé.
 
 ---
 

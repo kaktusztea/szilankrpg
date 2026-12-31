@@ -7,7 +7,7 @@ import { buildRubrikák } from './ep-logic';
 import { computeTÉ, computeVÉ } from './shared';
 import { aktívJobbFegyverNév, resolveAktívFegyverContext } from './aktiv-fegyver-ctx';
 import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, értékCélra } from '../effekt';
-import { lookupFegyver } from '../lookup';
+import { lookupFegyver, taktikaDef } from '../lookup';
 
 /**
  * A Harc fül fejléc-harcértékei (KÉ, aktív fegyver TÉ / VÉ) - EGY számítás: a Harc fül és az NJK switcher
@@ -25,6 +25,9 @@ export function harcFejlécÉrtékek(data: GameData, karakter: Karakter, session
   const ctx = resolveAktívFegyverContext(hc, karakter, session, data);
   const többTámTÉ = data.konstansok.több_támadás_TÉ_levonás;
   const aktívTÉ = ctx ? computeTÉ(ctx.result.TÉ, téLevonás, hc.taktikaMods['TÉ'], ctx.téExtra, ctx.result.támadások, többTámTÉ) : null;
+  // md/066_04: the multi-attack penalty does not apply to a Megakasztás - taken back out, unless the 1 támadás taktika has cancelled it.
+  const levonva = (ctx?.result.támadások ?? 0) > 1 && !session.aktív_taktikák.some(t => taktikaDef(data, t.név)?.id === '1_támadás');
+  const megakasztásTÉ = aktívTÉ != null && levonva ? aktívTÉ - többTámTÉ : aktívTÉ;
   const aktívVÉ = ctx ? computeVÉ(ctx.result.VÉ, ctx.veBónusz, hc.taktikaMods['VÉ'] + hc.helyzetMods.VÉ, session.vé_csökkenés) : null;
   // md/065_05: in kétkezes harc the dominant hand's weapon deals the damage - unless attacking with the weaker hand
   // (Gyengébb kéz helyzet: `letilt ügyesebb_kéz_sebzés`): then the left hand's weapon (SP, Átütés, módok).
@@ -35,7 +38,7 @@ export function harcFejlécÉrtékek(data: GameData, karakter: Karakter, session
   const sebzőDef = sebző && lookupFegyver(data.fegyverek, sebző === hc.kétkezesResult ? aktívJobbFegyverNév(karakter, session, data) : sebző.fegyver_név);
   // result.SP excludes tactic SP (the weapon table adds it separately); the roll needs it included.
   const aktívSP = sebző ? sebző.SP + hc.taktikaMods['SP'] : null;
-  return { hc, ké: hc.ké, téLevonás, ctx, aktívTÉ, aktívVÉ, aktívSP, sebző, sebzőDef };
+  return { hc, ké: hc.ké, téLevonás, ctx, aktívTÉ, megakasztásTÉ, aktívVÉ, aktívSP, sebző, sebzőDef };
 }
 
 /** A karakter fortély-módosítóinak összege egy célra (pl. `seb_fp_csere`, `vé_regeneráció`), az aktuális harci kontextusban. */

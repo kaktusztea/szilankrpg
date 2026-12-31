@@ -5,7 +5,7 @@ import { isTaktikaAllowed, véTúllép } from '../engine/taktika/taktika-megkote
 import { getExtraFokok } from '../engine/taktika/taktika-helpers';
 import type { AktívTaktika } from '../engine/types';
 import { taktikaDef } from '../engine/lookup';
-import { kötelezőTaktikaKényszer, kötelezőTaktikák } from '../engine/taktika/kotelezo-taktika';
+import { kötelezőTaktikaKényszer, kötelezőTaktikák, kötelezőTaktikaSzinkron } from '../engine/taktika/kotelezo-taktika';
 
 export function useTaktikaInvalidation(
   karakter: Karakter | null,
@@ -15,10 +15,10 @@ export function useTaktikaInvalidation(
   const session = karakter?.session;
   useEffect(() => {
     if (!karakter || !data) return;
-    // A státusz által kötelező taktikák (a kötelező fokon) mindig bent vannak és nem esnek ki: a státusz erősebb, mint a
+    // A kötelező taktikák (státusz vagy társ-taktika miatt, a kötelező fokon) bent vannak és nem esnek ki: a státusz erősebb, mint a
     // megkötés; helyettük az ütköző (kombó) többi taktika esik ki.
     const session = kötelezőTaktikaKényszer(karakter.session, karakter, data);
-    const kötelező = new Set(kötelezőTaktikák(session.aktív_státuszok, karakter, data).map(t => t.név));
+    const kötelező = new Set(kötelezőTaktikák(session, karakter, data).map(t => t.név));
     let changed = session !== karakter.session;
     let újTaktikák: AktívTaktika[] = session.aktív_taktikák.flatMap(at => {
       if (kötelező.has(at.név)) return [at];
@@ -41,7 +41,9 @@ export function useTaktikaInvalidation(
       újTaktikák = újTaktikák.filter((_, j) => j !== i);
       changed = true;
     }
-    if (changed) setKarakter(prev => prev ? { ...prev, session: { ...prev.session, aktív_taktikák: újTaktikák } } : prev);
+    // A dropped taktika takes its compulsory társ with it.
+    const kész = changed ? kötelezőTaktikaSzinkron(session, { ...session, aktív_taktikák: újTaktikák }, karakter, data).aktív_taktikák : null;
+    if (kész) setKarakter(prev => prev ? { ...prev, session: { ...prev.session, aktív_taktikák: kész } } : prev);
     // Fegyver/fegyverfogás/helyzet váltás is érvénytelenít (nem csak a fortélyok), ezért ezek is dep-ek.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only on the inputs that can invalidate a tactic; full karakter dep would re-run on every edit
   }, [

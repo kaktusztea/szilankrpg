@@ -8,7 +8,7 @@ import type { FortélySor, TaktikaHatásPerElem } from './aktiv-calc';
 import { isTaktikaAllowed } from '../../engine/taktika/taktika-megkotes';
 import { getTaktikaMods } from '../../engine/taktika/taktika-helpers';
 import { taktikaDef } from '../../engine/lookup';
-import { kötelezőTaktikaOka } from '../../engine/taktika/kotelezo-taktika';
+import { kötelezőTaktikaOka, kötelezőTaktikaSzinkron } from '../../engine/taktika/kotelezo-taktika';
 import { KotottFortelySorok } from './KotottFortelySorok';
 
 interface Props {
@@ -27,7 +27,7 @@ export function AktivTaktikak({ data, karakter, session, setSession, pushUndo, t
 
   function removeTaktika(idx: number) {
     pushUndo(`Taktika−: ${session.aktív_taktikák[idx]?.név}`, [{ field: 'session', prev: session }]);
-    setSession(s => ({ ...s, aktív_taktikák: s.aktív_taktikák.filter((_, i) => i !== idx) }));
+    setSession(s => kötelezőTaktikaSzinkron(s, { ...s, aktív_taktikák: s.aktív_taktikák.filter((_, i) => i !== idx) }, karakter, data));
   }
 
   const allDisabled = data.taktikak.every(t => session.aktív_taktikák.some(a => a.név === t.név) || !isTaktikaAllowed(t.név, session, karakter, data));

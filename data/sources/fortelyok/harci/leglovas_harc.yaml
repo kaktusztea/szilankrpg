@@ -33,7 +33,7 @@ fokok:
         érték: 3
         feltétel: "harci_helyzet:léglovas_harc"
     hatástext:
-      - text: "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak."
+      - text: "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak, roham és galopp taktika nem használható."
       - text: "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
     módosítók:
       - cél: "TÉ"
@@ -73,7 +73,7 @@ fokok:
       - text: "Léglovas harc szituációban: TÉ:+3, VÉ:+3."
       - text: "Fegyverméret: +2 kategória bónusz"
       - text: "Forgatott fegyverméret-kategória minimum: 3"
-      - text: "Léglovas Manővereket végezhetsz."
+      - text: "Léglovas taktikákat (roham, galopp) alkalmazhatsz, Léglovas Manővereket végezhetsz."
     módosítók:
       - cél: "TÉ"
         érték: 3
@@ -112,7 +112,7 @@ fokok:
       - text: "Léglovas harc szituációban: TÉ:+6, VÉ:+6."
       - text: "Fegyverméret: +2 kategória bónusz"
       - text: "Forgatott fegyverméret-kategória minimum: 3"
-      - text: "Léglovas Manővereket végezhetsz."
+      - text: "Léglovas taktikákat (roham, galopp) alkalmazhatsz, Léglovas Manővereket végezhetsz."
     módosítók:
       - cél: "TÉ"
         érték: 6
@@ -151,7 +151,7 @@ fokok:
       - text: "TÉ:+9, VÉ:+9 léglovas bónusz."
       - text: "Fegyverméret: +2 kategória bónusz"
       - text: "Forgatott fegyverméret-kategória minimum: 3"
-      - text: "Léglovas Manővereket végezhetsz."
+      - text: "Léglovas taktikákat (roham, galopp) alkalmazhatsz, Léglovas Manővereket végezhetsz."
     módosítók:
       - cél: "TÉ"
         érték: 9

@@ -89,11 +89,11 @@ function TamadoPopup({ popup, fejléc, onTámadás, ...props }: Props) {
 
 function ManoverPopup({ popup, fejléc, nyitott, ...props }: Props & { nyitott: Extract<HarcPopup, { t: 'manőver' }> }) {
   const { data, karakter, session, setSession } = props;
-  const { hc, aktívTÉ, aktívVÉ, sebzőDef } = fejléc;
+  const { hc, aktívTÉ, megakasztásTÉ, aktívVÉ, sebzőDef } = fejléc;
   return (
     <ManoverDobasPopup
       manőver={nyitott.manőver} mód={nyitott.mód} data={data} karakter={karakter} session={session} setSession={setSession}
-      manőverAlap={hc.manőverAlap} aktívTÉ={aktívTÉ} aktívVÉ={aktívVÉ}
+      manőverAlap={hc.manőverAlap} aktívTÉ={nyitott.mód === 'passzív' ? megakasztásTÉ : aktívTÉ} aktívVÉ={aktívVÉ}
       téHatások={collectDobásInfo(session, karakter, data, sebzőDef, hc.feltételTeljesül).téHatások}
       ellenpróbaHatások={collectManőverEllenpróbaHatások(session, karakter, data, hc.feltételTeljesül)}
       fegyverExtrák={kézbenLévőExtrák(sebzőDef, karakter, session, data)}

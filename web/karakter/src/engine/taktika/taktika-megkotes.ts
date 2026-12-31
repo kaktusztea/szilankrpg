@@ -3,6 +3,7 @@ import type { GameData } from '../data-loader';
 import type { Karakter, Session } from '../types';
 import { harcFejlécÉrtékek } from '../harc/harc-fejlec-calc';
 import type { TaktikaEntry, TaktikaMegkötés, TavfegyverAlap } from '../data-types';
+import { fortélyFok, fortélyNév } from '../azonosito';
 import { fegyverHarcmodorElem, lookupFegyver, helyzetDef, helyzetDefId, lookupTávfegyver, taktikaDef } from '../lookup';
 import { taktikaVÉ } from './taktika-helpers';
 import type { AktívTaktika } from '../types';
@@ -50,6 +51,15 @@ const MEGKÖTÉSEK: Partial<Record<string, (érték: TaktikaMegkötés['érték'
     const szükséges = [érték].flat() as string[];
     if (session.aktív_helyzetek.some(név => szükséges.includes(helyzetDef(data, név)?.id ?? ''))) return null;
     return `${szükséges.map(id => helyzetDefId(data, id)?.név ?? id).join(' / ')} helyzet szükséges`;
+  },
+  // An id that is a harci helyzet too (lovas_harc / léglovas_harc) counts only in that helyzet: no Lovas roham with the Léglovas harc.
+  'fortély:szükséges': (érték, { session, karakter, data }) => {
+    const szükséges = ([érték].flat() as string[]).filter(id => {
+      const helyzet = helyzetDefId(data, id)?.név;
+      return !helyzet || session.aktív_helyzetek.includes(helyzet);
+    });
+    if (szükséges.some(id => fortélyFok(karakter.fortélyok, id) > 0)) return null;
+    return `${szükséges.map(id => fortélyNév(id, data)).join(' / ')} fortély szükséges`;
   },
   'harcmodor:tiltott': (érték, { session, karakter, data }) => {
     const def = lookupFegyver(data.fegyverek, jobbFegyver(karakter, session)?.alap ?? '');

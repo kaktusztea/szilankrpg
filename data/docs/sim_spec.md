@@ -104,7 +104,7 @@ egyválasztós / többválasztós tábla; a táblák az eredmény `módosítóT�
 `beállít`: `{ ki, mező, érték }` - a karakter egy LÉTEZŐ mezőjének felülírása pont-elválasztott úttal
 (`session.aktív_státuszok`, `tulajdonságok.erő`, `fortélyok`). Új mezőt nem vesz fel.
 `session.aktív_taktikák`: a webapp-választó szabályai szerint ellenőrzi (`taktikaTiltásOka`, elérhető fok:
-`getExtraFokok`, VÉ-plafon: `véTúllép`); tiltott választás = `SimHiba`. Kiváró több harcképes ellenfél ellen: hiba. A forgatókönyv `módosít` mezőjét nem ellenőrzi. `kombóSzabad: true`: nincs ellenőrzés (a kombókereső nem-`mai` szabálymódja; a megkötéseket és a ±VÉ-t ott a kombó-generálás tartja).
+`getExtraFokok`, VÉ-plafon: `véTúllép`, kötelező társ: `kötelezőTársak`); tiltott választás = `SimHiba`. Kiváró több harcképes ellenfél ellen: hiba. A forgatókönyv `módosít` mezőjét nem ellenőrzi. `kombóSzabad: true`: nincs ellenőrzés (a kombókereső nem-`mai` szabálymódja; a megkötéseket és a ±VÉ-t ott a kombó-generálás tartja).
 Kiváró TÉ +3: csak a kör 1. támadására, és csak ha a kezdeményezés óta nem kapott sebet (`harc.kiváróSeb`); különben a csapás Kiváró nélkül számol.
 
 `kör_vége`: kör számláló +1; a le nem adott támadások elvesznek (eredmény: `kimaradtTámadások`).
@@ -271,6 +271,8 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   legjobb `jelolt` + az üres. Mohó keresés: állapotonként a legjobb jelölt, 2 menet, ugyanazokon a seedeken; pontszám: az
   `a` oldalának átlagos győzelmi aránya a helyzeteken. Végül `n-vegso` harccal: nincs taktika / `taktikai_ai` / a talált
   stratégia, helyzetenként. Nem-`mai` szabálynál a bejelentés `kombóSzabad`.
+- **1 támadás** (md/065_02): a kezdeményezéskor 1 közelharci hely a sorban, a fegyver támadásszámától függetlenül. A `TÉ:+3` a több-támadás
+  levonást váltja ki: Megakasztásnál (ott nincs levonás) nem jár még egyszer, a Kaszabolás csapásán a `-3` ilyenkor is él.
 - **Plusz támadás** (md/065_02): a kezdeményezéskor +1 közelharci támadás a sorban, és azonnali VÉ csökkenés
   (`konstansok.harc_feloldás.plusz_támadás_vé_csökkenés`, a szorzó / plafon érvényes); eredmény: `pluszTámadásVéCsökkenés`.
 

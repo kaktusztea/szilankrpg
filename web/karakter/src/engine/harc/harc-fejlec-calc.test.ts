@@ -37,3 +37,25 @@ describe('harcFejlécÉrtékek: sebzőDef', () => {
     expect(név(['Gyengébb kéz'])).toBe('Tőr');
   });
 });
+
+/** md/066_04: the multi-attack penalty does not apply to a Megakasztás (the Manőver popup shows this TÉ in passive mode). */
+describe('harcFejlécÉrtékek: megakasztásTÉ', () => {
+  const data = loadGameDataSync();
+  const k = data.testKarakter;
+  const té = (gyorsaság: number, ...nevek: string[]) => {
+    const karakter = { ...k, tulajdonságok: { ...k.tulajdonságok, gyorsaság } };
+    const r = harcFejlécÉrtékek(data, karakter, { ...k.session, aktív_taktikák: nevek.map(név => ({ név })), aktív_helyzetek: [], aktív_státuszok: [] });
+    return { támadások: r.ctx!.result.támadások, aktív: r.aktívTÉ!, megakasztás: r.megakasztásTÉ! };
+  };
+  it('2+ attacks: without the -3; the 1 támadás taktika does not add to it', () => {
+    const sima = té(20), egy = té(20, '1 támadás');
+    expect(sima.támadások).toBeGreaterThanOrEqual(2);
+    expect(sima.megakasztás).toBe(sima.aktív + 3);
+    expect(egy.megakasztás).toBe(egy.aktív);
+    expect(egy.megakasztás).toBe(sima.megakasztás);
+  });
+  it('a single attack: no penalty, the same TÉ', () => {
+    const r = té(-5);
+    expect([r.támadások, r.megakasztás]).toEqual([1, r.aktív]);
+  });
+});

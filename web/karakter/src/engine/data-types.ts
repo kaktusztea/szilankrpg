@@ -148,6 +148,8 @@ export interface TaktikaEntry {
   /** The modifiers hold only for the round's 1st attack, and only without a wound since the kezdeményezés (Kiváró; headless sim). */
   érvényesség?: 'első_támadás_seb_nélkül';
   megkötések?: TaktikaMegkötés[];
+  /** Taktika id that is compulsory next to this one, as long as its own megkötések allow it (Lovas roham: 1 támadás). */
+  kötelező_társ?: string;
   kombó_mód: string;
   kombó_lista: string[];
   fortély_bővítés?: { fortély: string; extra_fokok_per_fok: number };

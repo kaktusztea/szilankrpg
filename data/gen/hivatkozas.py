@@ -193,6 +193,7 @@ def id_hivatkozasi_hibak():
     for t in load_yaml(os.path.join(src, 'taktikak.yaml'))['taktikák']:
         for mk in lst(t.get('megkötések')):
             if mk.get('típus') == 'harcmodor': hm(f"taktika {t['név']} megkötés", mk['érték'])
+            if mk.get('típus') == 'fortély': fort(f"taktika {t['név']} megkötés", mk['érték'])
         for x in lst(t.get('szűrő_harcmodorok')): hm(f"taktika {t['név']} szűrő_harcmodorok", x)
     for h in load_yaml(os.path.join(src, 'harci_helyzetek.yaml'))['harci_helyzetek']:
         for ti in lst(h.get('tiltások')):

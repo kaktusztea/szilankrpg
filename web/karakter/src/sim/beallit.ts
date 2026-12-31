@@ -3,6 +3,7 @@ import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import { taktikaDef } from '../engine/lookup';
 import { getExtraFokok } from '../engine/taktika/taktika-helpers';
+import { kötelezőTársak } from '../engine/taktika/kotelezo-taktika';
 import { taktikaTiltásOka, véTúllép } from '../engine/taktika/taktika-megkotes';
 import { SimHiba } from './kocka';
 import { harcos, mezőÍr, type Változás, type Világ } from './vilag';
@@ -14,7 +15,7 @@ export interface BeállítLépés { lépés: 'beállít'; ki: string; mező: str
 
 const TAKTIKA_MEZŐ = 'session.aktív_taktikák';
 
-/** The taktikák must be a legal pick, as in the webapp picker: megkötések, kombó, available fok, VÉ ceiling. */
+/** The taktikák must be a legal pick, as in the webapp picker: megkötések, kombó, available fok, VÉ ceiling, compulsory társ. */
 export function taktikaHiba(karakter: Karakter, ellenfélSzám: number, data: GameData): string | null {
   const lista = karakter.session.aktív_taktikák;
   for (let i = 0; i < lista.length; i++) {
@@ -31,7 +32,8 @@ export function taktikaHiba(karakter: Karakter, ellenfélSzám: number, data: Ga
     if (ellenfélSzám > 1 && def.megkötések?.some(m => m.típus === 'többes_harc' && m.mód === 'tiltott')) return `${t.név}: több ellenfél (${ellenfélSzám}) ellen nem választható`;
     if (véTúllép(előtte, t.név, t.fok, data)) return `${t.név}: VÉ-eltolás ±${data.konstansok.taktika_vé_eltolás_limit} fölé menne`;
   }
-  return null;
+  const hiányzó = kötelezőTársak(karakter.session, karakter, data).find(t => !lista.some(a => a.név === t.taktika.név));
+  return hiányzó ? `${hiányzó.forrás}: kötelező mellé: ${hiányzó.taktika.név}` : null;
 }
 
 /** Weapon ids after the change: a new list needs ids and must keep the weapon in hand; a hand can only refer to an existing weapon. */

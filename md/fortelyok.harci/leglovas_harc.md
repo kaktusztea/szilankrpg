@@ -33,6 +33,7 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 🌟 **Hatás**:
 
 - `TÉ:+3, VÉ:+3` léglovas bónusz
+- [Léglovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz.
 - [Léglovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz.
 - Fegyverméretre: `+2` bónusz
 
@@ -49,6 +50,7 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 🌟 **Hatás**:
 
 - `TÉ:+6, VÉ:+6` léglovas bónusz
+- [Léglovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz.
 - [Léglovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz.
 - Fegyverméretre: `+2` bónusz
 
@@ -65,6 +67,7 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 🌟 **Hatás**:
 
 - `TÉ:+9, VÉ:+9` léglovas bónusz
+- [Léglovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz.
 - [Léglovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz.
 - Fegyverméretre: `+2` bónusz
 

@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
-import type { Session } from '../engine/types';
+import type { Karakter, Session } from '../engine/types';
 import type { ModositoTabla } from '../engine/data-types';
+import { taktikaHiba } from './beallit';
 import { futtat, végrehajt, visszajátszik, type Lépés } from './feloldas';
 import { stratégiaKombó, type Stratégia } from './szabaly-strategia';
 import { táblaVálasztás, type TáblaÁllapot } from './tabla-valasztas';
@@ -151,5 +152,39 @@ describe('napló és stratégia', () => {
       '<': [false, false, true], '<=': [false, true, true], '=': [false, true, false],
       '!=': [true, false, true], '>=': [true, true, false], '>': [true, false, false],
     });
+  });
+});
+
+it('1 támadás (md/065_02): one place in the támadási sor, although the weapon allows more', () => {
+  const k = { ...data.testKarakter, tulajdonságok: { ...data.testKarakter.tulajdonságok, gyorsaság: 20 } };
+  const helyek = (név?: string) => {
+    const v = világ({ aktív_taktikák: név ? [{ név }] : [] });
+    v.harcosok[0].karakter = { ...k, session: v.harcosok[0].karakter.session };
+    return lép(v, kezdeményezés).harc!.sor.filter(x => x.ki === 'a').length;
+  };
+  expect(helyek()).toBeGreaterThanOrEqual(2);
+  expect(helyek('1 támadás')).toBe(1);
+});
+
+it('Megakasztás: no multi-attack penalty, and the 1 támadás does not give the +3 on top of that', () => {
+  const té = (név?: string) => {
+    const v = világ({}, { aktív_taktikák: név ? [{ név }] : [] });
+    for (const h of v.harcosok) h.karakter = { ...h.karakter, tulajdonságok: { ...h.karakter.tulajdonságok, gyorsaság: 20 } };
+    const m = lép(v, { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'áttörés', követelmény: 'mind' });
+    return (egy(m, { lépés: 'manőver_fázis' }, [2]).bejegyzés.eredmény as { té: number }).té;
+  };
+  expect(té('1 támadás')).toBe(té());
+});
+
+describe('beállít: kötelező társ-taktika (md/067_03)', () => {
+  const k = data.testKarakter;
+  const hiba = (gyorsaság: number, ...nevek: string[]) => taktikaHiba({
+    ...k, tulajdonságok: { ...k.tulajdonságok, gyorsaság }, fortélyok: [...k.fortélyok, { id: 'lovas_harc', fok: 1 }],
+    session: { ...k.session, aktív_helyzetek: ['Lovas harc'], aktív_taktikák: nevek.map(név => ({ név })) },
+  } as Karakter, 1, data);
+  it('Lovas roham with 2+ attacks: refused without the 1 támadás; with one attack it stands alone', () => {
+    expect(hiba(20, '(Lég)Lovas roham')).toBe('(Lég)Lovas roham: kötelező mellé: 1 támadás');
+    expect(hiba(20, '(Lég)Lovas roham', '1 támadás')).toBeNull();
+    expect(hiba(-5, '(Lég)Lovas roham')).toBeNull();
   });
 });

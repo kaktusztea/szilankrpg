@@ -29,7 +29,7 @@ Megpróbálsz áttörni az ellenfél sorain, lendületed és hátasod erejét ki
 - Nehézség: `4`
 - Ellenpróba célszámba a legmagasabb ellenfél **Manőver Alap** érték számít be
 - Fázisok: `(V)égrehajtás, (E)llenpróba`
-- 🟥 Erős követelmény: galopp vagy gyorsabb tempó
+- 🟥 Erős követelmény: galopp vagy gyorsabb tempó. Lovaglás képzettségpróba nem kell.
 - Helyzetfüggő módosítók:
   - Ellenfelek száma:
     - `0`: 1-2 fő

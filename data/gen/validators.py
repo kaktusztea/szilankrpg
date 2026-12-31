@@ -89,7 +89,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
     """Validate aktív fül YAML sources against schemas."""
     errors = []
     # Taktikák
-    valid_megkotes_tipus = {'harci_helyzet', 'harcmodor', 'szituáció', 'támadások', 'többes_harc', 'per_küzdelem', 'távfegyver_kategória', 'nekifutás'}
+    valid_megkotes_tipus = {'harci_helyzet', 'fortély', 'harcmodor', 'szituáció', 'támadások', 'többes_harc', 'per_küzdelem', 'távfegyver_kategória', 'nekifutás'}
     valid_megkotes_mod = {'tiltott', 'szükséges', 'min', 'max'}
     for i, t in enumerate(taktikak):
         ctx = f"taktikák[{i}] ({t.get('név', '?')})"
@@ -110,6 +110,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if t.get('oldal', 'védő') != 'védő':
             errors.append(f"{ctx}: 'oldal' invalid: '{t.get('oldal')}' (érvényes: védő)")
         if not t.get('fokozatos') and not isinstance(t.get('módosítók', {}), dict): errors.append(f"{ctx}: 'módosítók' nem dict")
+        if 'kötelező_társ' in t and not any(x.get('id') == t['kötelező_társ'] and not x.get('fokozatos') and x is not t for x in taktikak):
+            errors.append(f"{ctx}: 'kötelező_társ' invalid: '{t['kötelező_társ']}' (másik, nem fokozatos taktika id-ja kell)")
         # Nem-fokozatos taktika opcionális strukturált hatások egy dobáscélra/numerikus célra.
         # Több elem egy célra: §42.3 precedencia (override = bázis-csere, utána flat/szorzó).
         # elszenvedett_vé_csökkentés_alap: a taktikát alkalmazó ELSZENVEDETT VÉ csökkentése (Teljes Védekezés: 1 + k20P).

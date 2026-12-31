@@ -92,7 +92,6 @@ interface CsapásHelyzet {
   /** The attacker's TÉ and the weapon that wounds (kétkezes harc: the Gyengébb kéz helyzet decides). */
   té: number;
   sebző: NonNullable<Fejléc['sebző']>;
-  támadások: number;
   /** The target's VÉ, and the part its shield / parrying weapon gives. */
   célVÉ: number;
   célPajzsVÉ: number;
@@ -120,7 +119,6 @@ function csapásHelyzet(v: Világ, ki: string, cél: string, l: CsapásOpció, d
     fegyverviszony: pár.fv,
     té: th.aktívTÉ,
     sebző: th.sebző,
-    támadások: th.ctx.result.támadások,
     célVÉ: ch.aktívVÉ,
     célPajzsVÉ: ch.ctx.veBónusz,
     taktika: taktikaVéCsökkentésÁllapot(data, tk, tk.session, th.hc.feltételTeljesül, th.hc.helyzetVéCsökkentés),
@@ -171,14 +169,15 @@ function fegyverMód(h: CsapásHelyzet) {
 type FegyverMód = ReturnType<typeof fegyverMód>;
 
 /** The TÉ change that comes from the kind of the blow. */
-function fajtaTÉ({ l, támadások, data }: CsapásHelyzet): number {
-  const levonás = data.konstansok.több_támadás_TÉ_levonás;
+function fajtaTÉ({ l, th, té, data }: CsapásHelyzet): number {
+  /** The multi-attack penalty in the TÉ (a single attack or the 1 támadás taktika: none), as a positive number. */
+  const levonva = (th.megakasztásTÉ ?? té) - té;
   switch (l.fajta) {
     case 'végrehajtás': return l.extraTÉ ?? 0;
     // An extra attack: the multi-attack penalty does not apply (md/066_04) - taken back out of the TÉ.
-    case 'megakasztás': return támadások >= 2 ? -levonás : 0;
-    // Kaszabolás bonus attack: the usual -3 always applies (already in the TÉ when there are 2+ attacks).
-    default: return l.tétel?.bónusz && támadások < 2 ? levonás : 0;
+    case 'megakasztás': return levonva;
+    // Kaszabolás bonus attack: the usual -3 always applies (may be in the TÉ already).
+    default: return l.tétel?.bónusz && !levonva ? data.konstansok.több_támadás_TÉ_levonás : 0;
   }
 }
 

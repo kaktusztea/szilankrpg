@@ -47,9 +47,11 @@ Csak 1 támadást adsz le a körben:
   több-támadás TÉ levonás (-3) nem érvényesül
 ```
 
-❌ Roham, Öngyilkos roham, Plusz támadás, Teljes Védekezés, Fárasztás, (Lég)Lovas roham taktikával együtt
+❌ Roham, Öngyilkos roham, Plusz támadás, Teljes Védekezés, Fárasztás taktikával együtt
 
 ✅ Minden **más** taktikával együtt
+
+❗ [Lovas / Léglovas roham](067_03_lovas_harci_taktikak.md#lovas-roham--léglovas-roham) és [Lovas támadás galoppból](067_03_lovas_harci_taktikak.md#lovas-támadás-galoppból) taktika mellett **kötelező**
 
 Ha **legalább** `2 db` támadásod van, de úgy döntesz, hogy csak `1 db`-ot adsz le a körben, azt az eredeti (levonás nélküli) `TÉ`-vel teheted meg. Ez a több-támadásos modellhez képest `TÉ:+3` bónuszt jelent.
 

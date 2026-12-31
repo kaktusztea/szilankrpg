@@ -5,6 +5,7 @@ import { TaktikaPickerList } from './TaktikaPickerList';
 import { TaktikaFokPicker } from './TaktikaFokPicker';
 import type { HarcTerület } from '../../engine/taktika/taktika-helpers';
 import { taktikaDef } from '../../engine/lookup';
+import { kötelezőTaktikaSzinkron } from '../../engine/taktika/kotelezo-taktika';
 import './picker.css';
 import type { SessionProps } from '../session-props';
 
@@ -23,27 +24,31 @@ interface Props extends SessionProps {
 export function TaktikaPickerPopup({ data, karakter, session, setSession, pushUndo, onClose, terület }: Props) {
   const [fokválasztó, setFokválasztó] = useState<string | null>(null);
 
+  /** A compulsory társ (Lovas roham: 1 támadás) comes and goes with its taktika. */
+  const setTaktikák = (f: (l: AktívTaktika[]) => AktívTaktika[]) =>
+    setSession(s => kötelezőTaktikaSzinkron(s, { ...s, aktív_taktikák: f(s.aktív_taktikák) }, karakter, data));
+
   function addTaktika(név: string) {
     const def = taktikaDef(data, név);
     if (!def) return;
     pushUndo(`Taktika: ${név}`, [{ field: 'session', prev: session }]);
     const entry: AktívTaktika = { név, fok: def.fokozatos ? def.fokok?.[0]?.fok ?? 1 : undefined };
-    setSession(s => ({ ...s, aktív_taktikák: [...s.aktív_taktikák, entry] }));
+    setTaktikák(l => [...l, entry]);
   }
 
   function removeTaktika(név: string) {
     pushUndo(`Taktika−: ${név}`, [{ field: 'session', prev: session }]);
-    setSession(s => ({ ...s, aktív_taktikák: s.aktív_taktikák.filter(t => t.név !== név) }));
+    setTaktikák(l => l.filter(t => t.név !== név));
   }
 
   function handleFokSelect(fok: number, isNew: boolean) {
     if (!fokválasztó) return;
     if (!isNew) {
       pushUndo(`Taktika: ${fokválasztó} fok→${fok}`, [{ field: 'session', prev: session }]);
-      setSession(s => ({ ...s, aktív_taktikák: s.aktív_taktikák.map(t => t.név === fokválasztó ? { ...t, fok } : t) }));
+      setTaktikák(l => l.map(t => t.név === fokválasztó ? { ...t, fok } : t));
     } else {
       pushUndo(`Taktika: ${fokválasztó}`, [{ field: 'session', prev: session }]);
-      setSession(s => ({ ...s, aktív_taktikák: [...s.aktív_taktikák, { név: fokválasztó!, fok }] }));
+      setTaktikák(l => [...l, { név: fokválasztó, fok }]);
     }
     setFokválasztó(null);
   }

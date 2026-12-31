@@ -1286,7 +1286,7 @@ Egy körben aktív harci taktika(ák). Feltétel kulcs: `taktika:név`.
 
 | Taktika | Módosítók | Kombó ✅ | Kombó ❌ |
 |---------|-----------|---------|---------|
-| 1 támadás | TÉ:+3 (több-tám levonás nem érvényesül) | minden más | Roham, Ö.roham, Plusz tám, Teljes Véd, Fárasztás, (Lég)Lovas roham |
+| 1 támadás | TÉ:+3 (több-tám levonás nem érvényesül) | minden más ((Lég)Lovas roham / galopp mellett kötelező) | Roham, Ö.roham, Plusz tám, Teljes Véd, Fárasztás |
 | Érintő | TÉ:+3, sebzés:0 | Védő, Kezdeményező, 1 tám, Plusz tám | más |
 | Fárasztás | VÉ csökk: 3/kör (+fortély+fegyverelőny) | - | más |
 | Kezdeményező | KÉ:+3, VÉ:-3 (fix) | Támadó (VÉ ±12-ig), Érintő, Visszafogott, 1 tám | más |
@@ -1300,8 +1300,8 @@ Egy körben aktív harci taktika(ák). Feltétel kulcs: `taktika:név`.
 | Teljes Védekezés | VÉ:+8, nem támad/varázsol, hátrál; saját VÉcsökk: 0; ellene fix 1+k20P (+Fárasztó bónusz) | - | más |
 | Visszafogott | TÉ:-10, Hátrány-2 sebzésdobás | Kezdeményező, Kiváró, 1 tám, Tettetés | más |
 | Tettetés | - (informatív) | Kiváró, Visszafogott, 1 tám | más |
-| (Lég)Lovas roham | TÉ:+6, SP:+10 (szükséges: lovas_harc / léglovas_harc, §38) | - | más |
-| (Lég)Lovas támadás galoppból | TÉ:+3, SP:+5 (szükséges: lovas_harc / léglovas_harc, §38) | 1 tám | más |
+| (Lég)Lovas roham | TÉ:+6, SP:+10 (szükséges: lovas_harc / léglovas_harc helyzet + fortély, §38) | 1 tám (kötelező) | más |
+| (Lég)Lovas támadás galoppból | TÉ:+3, SP:+5 (szükséges: lovas_harc / léglovas_harc helyzet + fortély, §38) | 1 tám (kötelező) | más |
 
 note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A tábla ÁTTEKINTŐ, nem kanonikus: a számok és a kombó-listák forrása a `data/sources/taktikak.yaml` (eltérésnél az nyer); a táblában csak a mechanika-megjegyzések miatt marad.
       "Választható" értékek (pl. Támadás erőből TÉ:-1..-3, Támadó 3 / MAX) → a játékos az Aktív fülön megadja a fokozatot.
@@ -1350,6 +1350,8 @@ taktika, `getExtraFokok`; legalább az alap legmagasabb fok, pl. Támadó: 3); a
 
 **Kikényszerítés**: a kötelező taktika zárolt (nem kapcsolható ki, a foka nem állítható). `kötelezőTaktikaKényszer` (idempotens) visszaírja a hiányzó / eltérő fokú kötelező taktikát; a `useTaktikaInvalidation` futtatja státusz-, fegyver- és képzettség-változásra, így a `MAX` fok követi a fegyverváltást / harcmodor-szintet. A kötelező taktika nem esik ki megkötés miatt (a státusz erősebb), helyette a vele nem kombinálható többi taktika esik ki; a kombó-szabály a felvételt is tiltja. `kötelezőTaktikaOka` = a kötelezővé tevő státusz felirata (UI-zár). Státusz megszűnésekor `kötelezőTaktikaSzinkron` törli a taktikát.
 
+**Kötelező társ** (taktika `kötelező_társ`, taktika id): amíg a taktika aktív, a társa is kötelező (zárolt, ugyanaz a kikényszerítés), és vele együtt kerül le. Csak ha a társ megkötései engedik: (Lég)Lovas roham / galopp → `1_támadás`, tehát csak legalább 2 támadásnál (md/067_03; egy támadásnál nincs levonás, amit kiváltana). A sim nem teszi hozzá magától: a társ nélküli bejelentés `SimHiba` (`taktikaHiba`).
+
 #### Engedélyezés és invalidáció (meta-kód)
 
 ```
@@ -1360,6 +1362,8 @@ taktikaTiltásOka(taktika, session, karakter) → null (engedélyezett) | az ELS
   4. megkötések[], sorban:
        harci_helyzet / tiltott        : a helyzet aktív                          → tiltott
        harci_helyzet / szükséges      : egyik felsorolt helyzet sem aktív        → tiltott
+       fortély / szükséges            : egyik felsorolt fortély sincs meg        → tiltott
+                                        (harci helyzettel azonos id, pl. lovas_harc: csak az aktív helyzeté számít)
        harcmodor / tiltott            : az aktív (jobb kéz) fegyver kategóriájának harcmodora == érték → tiltott
        támadások / min                : az aktív fegyver támadásszáma (§46.2) < érték → tiltott
        távfegyver_kategória / szükséges: nincs aktív távfegyver VAGY kategóriája ∉ érték → tiltott
@@ -1376,7 +1380,7 @@ invalidáció - minden változáskor: fortélyok, aktív (jobb / bal / táv) feg
                                    státuszok, fegyverek, képzettségek:
   session = kötelezőTaktikaKényszer(session)            // a kötelező taktikák a kötelező fokon bent vannak
   minden aktív taktikára:
-    kötelező                                            → marad (a státusz erősebb a megkötésnél)
+    kötelező (státusz vagy kötelező_társ)               → marad (a státusz erősebb a megkötésnél)
     taktikaTiltásOka != null                            → kiesik
     fokozatos ÉS fok > alap legmagasabb fok:
       nincs fortély_bővítés                             → kiesik
@@ -1456,11 +1460,11 @@ Data layer mezők:
     Fárasztás: harci_helyzet/tiltott/Fegyverhátrány,
               harci_helyzet/tiltott/Láthatatlan - részlegesen,
               harci_helyzet/tiltott/Láthatatlan - teljesen
-    (Lég)Lovas roham, (Lég)Lovas támadás galoppból: harci_helyzet/szükséges/[lovas_harc, léglovas_harc]
+    (Lég)Lovas roham, (Lég)Lovas támadás galoppból: harci_helyzet/szükséges/[lovas_harc, léglovas_harc] + fortély/szükséges/[lovas_harc, léglovas_harc]
     Roham, Öngyilkos roham: harcmodor/tiltott/Ostorharc + harci_helyzet/tiltott/Lovas harc, Léglovas harc
     Támadó: harci_helyzet/tiltott/Orvtámadás · Védő: …/Meglepetés, Orvtámadás · Támadás erőből: harcmodor/tiltott/Ostorharc
     1 támadás: támadások/min/2
-    Kiértékelt típusok (taktika-megkotes.ts): harci_helyzet (tiltott/szükséges), harcmodor (tiltott), támadások (min),
+    Kiértékelt típusok (taktika-megkotes.ts): harci_helyzet (tiltott/szükséges), fortély (szükséges), harcmodor (tiltott), támadások (min),
     távfegyver_kategória (szükséges). Informatív (nem kiértékelt): többes_harc (Kiváró), per_küzdelem (Öngyilkos roham max 1); a webappban mindkettő informatív, a headless sim érvényesíti (§44.4). A sim a Kiváró KÉ-átengedését (taktika `átengedi_ké`) és feltételes TÉ +3-át (`érvényesség: első_támadás_seb_nélkül`) is modellezi (sim_spec `kezdeményezés`, `beállít`).
 
 ### 21.4 Manőverek
@@ -1904,6 +1908,8 @@ konstansok.több_támadás_TÉ_levonás: -3
 Alkalmazás: `fegyver_támadások > 1` → TÉ + több_támadás_TÉ_levonás (megjelenítési rétegben: HarcFegyverTable
 → computeTÉ, `harcFejlécÉrtékek`, `harcRészletek`; NEM a fegyver_TÉ reactive szabályban).
 Az "1 támadás" taktika `TÉ: +3` módosítója generikusan kioltja (taktikaMods-on keresztül).
+Megakasztásra a levonás nem hat (md/066_04): `harcFejlécÉrtékek().megakasztásTÉ` = TÉ a levonás nélkül (1 támadás taktikával = `aktívTÉ`). Ezt
+mutatja a Manőver popup passzív módban, és ezzel számol a sim.
 
 ---
 
@@ -3362,13 +3368,17 @@ Két új taktika a `taktikak.yaml`-ba:
   módosítók:
     TÉ: 6
     SP: 10
-  megjegyzés: "1 oda-vissza csapás. VÉ büntetés NINCS. Lovaglás próba: 12."
+  megjegyzés: "1 oda-vissza csapás. VÉ büntetés NINCS. Elég hely kell a begyorsuláshoz (KM)."
+  kötelező_társ: "1_támadás"
   megkötések:
   - típus: "harci_helyzet"
     mód: "szükséges"
     érték: ["lovas_harc", "léglovas_harc"]
+  - típus: "fortély"
+    mód: "szükséges"
+    érték: ["lovas_harc", "léglovas_harc"]
   kombó_mód: "whitelist"
-  kombó_lista: []
+  kombó_lista: ["1 támadás"]
   fortély_bővítés: null
   id: "lovas_roham"
 
@@ -3377,16 +3387,22 @@ Két új taktika a `taktikak.yaml`-ba:
   módosítók:
     TÉ: 3
     SP: 5
-  megjegyzés: "1 oda-vissza csapás. VÉ büntetés NINCS. Lovaglás próba: 9."
+  megjegyzés: "1 oda-vissza csapás. VÉ büntetés NINCS. Hely kell a begyorsuláshoz (KM), rohamnál kevesebb."
+  kötelező_társ: "1_támadás"
   megkötések:
   - típus: "harci_helyzet"
     mód: "szükséges"
     érték: ["lovas_harc", "léglovas_harc"]
+  - típus: "fortély"
+    mód: "szükséges"
+    érték: ["lovas_harc", "léglovas_harc"]
   kombó_mód: "whitelist"
-  kombó_lista: []
+  kombó_lista: ["1 támadás"]
   fortély_bővítés: null
   id: "lovas_támadás_galoppból"
 ```
+
+Képzettségpróba nincs: a fortély 1. foka elég (md/067_03). Az `1 támadás` kötelező társ (§21.1).
 
 Fontos: A "(Lég)Lovas roham" kiváltja a gyalogos "Roham"-ot és "Öngyilkos roham"-ot.
 Megkötés: `harci_helyzet/szükséges` - **új megkötés típus** (eddig csak `tiltott` létezik).

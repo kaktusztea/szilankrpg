@@ -4433,7 +4433,7 @@
       {
         "fok": 0,
         "hatás": [
-          "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak.",
+          "Léglovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak, roham és galopp taktika nem használható.",
           "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
         ],
         "követelmény": [
@@ -4480,7 +4480,7 @@
           "Léglovas harc szituációban: TÉ:+3, VÉ:+3.",
           "Fegyverméret: +2 kategória bónusz",
           "Forgatott fegyverméret-kategória minimum: 3",
-          "Léglovas Manővereket végezhetsz."
+          "Léglovas taktikákat (roham, galopp) alkalmazhatsz, Léglovas Manővereket végezhetsz."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 3.szint",
@@ -4544,7 +4544,7 @@
           "Léglovas harc szituációban: TÉ:+6, VÉ:+6.",
           "Fegyverméret: +2 kategória bónusz",
           "Forgatott fegyverméret-kategória minimum: 3",
-          "Léglovas Manővereket végezhetsz."
+          "Léglovas taktikákat (roham, galopp) alkalmazhatsz, Léglovas Manővereket végezhetsz."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 6.szint",
@@ -4608,7 +4608,7 @@
           "TÉ:+9, VÉ:+9 léglovas bónusz.",
           "Fegyverméret: +2 kategória bónusz",
           "Forgatott fegyverméret-kategória minimum: 3",
-          "Léglovas Manővereket végezhetsz."
+          "Léglovas taktikákat (roham, galopp) alkalmazhatsz, Léglovas Manővereket végezhetsz."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 9.szint",
@@ -4690,7 +4690,7 @@
       {
         "fok": 0,
         "hatás": [
-          "Lovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak.",
+          "Lovas harc fortély nélkül: TÉ:-9, VÉ:-9. A fortély bónuszai NEM járnak, roham és galopp taktika nem használható.",
           "Fegyverméret: +2 kategória bónusz (a hátas előnye, képzetlenül is jár)"
         ],
         "követelmény": [
@@ -4737,7 +4737,7 @@
           "Lovas harc szituációban: TÉ:+3, VÉ:+3.",
           "Fegyverméret: +2 kategória bónusz",
           "Forgatott fegyverméret-kategória minimum: 3",
-          "Lovas Manővereket végezhetsz."
+          "Lovas taktikákat (roham, galopp) alkalmazhatsz, Lovas Manővereket végezhetsz."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 6.szint",
@@ -4801,7 +4801,7 @@
           "Lovas harc szituációban: TÉ:+6, VÉ:+6.",
           "Fegyverméret: +2 kategória bónusz",
           "Forgatott fegyverméret-kategória minimum: 3",
-          "Lovas Manővereket végezhetsz."
+          "Lovas taktikákat (roham, galopp) alkalmazhatsz, Lovas Manővereket végezhetsz."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 9.szint",
@@ -4865,7 +4865,7 @@
           "TÉ:+9, VÉ:+9 lovas bónusz.",
           "Fegyverméret: +2 kategória bónusz",
           "Forgatott fegyverméret-kategória minimum: 3",
-          "Lovas Manővereket végezhetsz."
+          "Lovas taktikákat (roham, galopp) alkalmazhatsz, Lovas Manővereket végezhetsz."
         ],
         "követelmény": [
           "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 12.szint",

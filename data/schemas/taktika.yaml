@@ -35,12 +35,13 @@ taktikák:
     átengedi_ké: false         # opcionális, boolean - az alkalmazó átengedi a Kezdeményezést: a többiek után cselekszik (Kiváró; headless sim)
     érvényesség: ""            # opcionális, enum: "első_támadás_seb_nélkül" - a módosítók csak a kör 1. támadására élnek, és csak ha a kezdeményezés óta nem kapott sebet (Kiváró; headless sim)
     # Megkötések: kontextuális feltételek a taktika alkalmazhatóságára
-    # típus: "harci_helyzet" | "harcmodor" | "szituáció" | "támadások" | "többes_harc" | "per_küzdelem" | "nekifutás"
+    # típus: "harci_helyzet" | "fortély" | "harcmodor" | "szituáció" | "támadások" | "többes_harc" | "per_küzdelem" | "nekifutás"
     #   nekifutás (mód: "szükséges"): min 5-10 m nekifutás kell, közelharcban álló nem jelentheti be (Roham, md/065_02; headless sim)
     # mód: "tiltott" | "szükséges" | "min" | "max"
     # érték: string | string[] | number (opcionális, típus-függő)
     megkötések:                # opcionális, lista
       - { típus: "", mód: "", érték: "" }
+    kötelező_társ: ""          # opcionális, taktika id (nem fokozatos) - amíg ez a taktika aktív, a társ is kötelező, ha a megkötései engedik (Lovas roham: 1 támadás, csak 2+ támadásnál)
     kombó_mód: "whitelist"     # kötelező, enum: "whitelist" | "blacklist"
     kombó_lista: []            # kötelező, string lista (taktika nevek)
     # Fortély bővítés: ha egy fortély extra taktika fokokat engedélyez

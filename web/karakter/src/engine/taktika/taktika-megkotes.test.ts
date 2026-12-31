@@ -27,7 +27,10 @@ describe('megkötés: harci helyzet, harcmodor', () => {
   it('tiltott / szükséges helyzet', () => {
     expect(oka('Védő', session([], ['Meglepetés']))).toBe('Meglepetés helyzetben tiltott');
     expect(oka('(Lég)Lovas roham')).toBe('Lovas harc / Léglovas harc helyzet szükséges');
-    expect(oka('(Lég)Lovas roham', session([], ['Lovas harc']))).toBeNull();
+    expect(oka('(Lég)Lovas roham', session([], ['Lovas harc']))).toBe('Lovas harc fortély szükséges');
+    const fortéllyal = (id: string) => ({ ...k, fortélyok: [...k.fortélyok, { id, fok: 1 }] }) as Karakter;
+    expect(oka('(Lég)Lovas roham', session([], ['Lovas harc']), fortéllyal('lovas_harc'))).toBeNull();
+    expect(oka('(Lég)Lovas roham', session([], ['Lovas harc']), fortéllyal('léglovas_harc'))).toBe('Lovas harc fortély szükséges');
   });
   it('minden taktikát tiltó helyzet (Orvtámadás)', () => {
     expect(oka('Visszafogott', session([], ['Orvtámadás']))).toBe('Orvtámadás helyzet minden taktikát tilt');

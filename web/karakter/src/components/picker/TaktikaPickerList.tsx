@@ -26,7 +26,7 @@ interface Tétel {
   aktív: boolean;
   /** Why it cannot be switched on (exclusion / restriction). */
   tiltásOk: string | null;
-  /** Why it cannot be switched off (a státusz makes it compulsory). */
+  /** Why it cannot be switched off (a státusz / another taktika makes it compulsory). */
   kötelezőOk: string | null;
 }
 

@@ -20,8 +20,7 @@
       "Öngyilkos roham",
       "Plusz támadás",
       "Teljes Védekezés",
-      "Fárasztás",
-      "(Lég)Lovas roham"
+      "Fárasztás"
     ],
     "fortély_bővítés": null,
     "szűrő_harcmodorok": [],
@@ -441,7 +440,8 @@
       "TÉ": 6,
       "SP": 10
     },
-    "megjegyzés": "1 oda-vissza csapás. VÉ büntetés NINCS. Lovaglás próba: 12.",
+    "megjegyzés": "1 oda-vissza csapás. VÉ büntetés NINCS. Elég hely kell a begyorsuláshoz (KM).",
+    "kötelező_társ": "1_támadás",
     "megkötések": [
       {
         "típus": "harci_helyzet",
@@ -450,10 +450,20 @@
           "lovas_harc",
           "léglovas_harc"
         ]
+      },
+      {
+        "típus": "fortély",
+        "mód": "szükséges",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ]
       }
     ],
     "kombó_mód": "whitelist",
-    "kombó_lista": [],
+    "kombó_lista": [
+      "1 támadás"
+    ],
     "fortély_bővítés": null,
     "szűrő_harcmodorok": [],
     "feltétel_kulcs": "taktika:lovas_roham"
@@ -466,10 +476,19 @@
       "TÉ": 3,
       "SP": 5
     },
-    "megjegyzés": "1 oda-vissza csapás. VÉ büntetés NINCS. Lovaglás próba: 9.",
+    "megjegyzés": "1 oda-vissza csapás. VÉ büntetés NINCS. Hely kell a begyorsuláshoz (KM), rohamnál kevesebb.",
+    "kötelező_társ": "1_támadás",
     "megkötések": [
       {
         "típus": "harci_helyzet",
+        "mód": "szükséges",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ]
+      },
+      {
+        "típus": "fortély",
         "mód": "szükséges",
         "érték": [
           "lovas_harc",

@@ -126,6 +126,10 @@ export function kezdeményezés(v: Világ, l: KezdeményezésLépés, data: Game
     return távharcolók.has(id) ? távTámadások(k, data).szám : harcFejlécÉrtékek(data, k).ctx?.result.támadások ?? 0;
   };
   const támadások = Object.fromEntries(ids.map(id => [id, támadásszám(id)]));
+  // 1 támadás (md/065_02): a single melee attack this round, whatever the weapon would allow.
+  for (const id of ids) {
+    if (!távharcolók.has(id) && taktikáiKözt(harcos(v, id).karakter, data, t => t.id === '1_támadás')) támadások[id] = Math.min(1, támadások[id]);
+  }
   // Plusz támadás (md/065_02): +1 melee attack this round, paid with an immediate VÉ csökkenés.
   const plusz = ids.filter(id => !távharcolók.has(id) && támadások[id] > 0 && taktikáiKözt(harcos(v, id).karakter, data, t => t.id === 'plusz_támadás'));
   for (const id of plusz) támadások[id]++;
