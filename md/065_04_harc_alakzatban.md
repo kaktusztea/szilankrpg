@@ -177,51 +177,38 @@ Mindig az alakzat nyeri a kezdeményezést a személyekkel szemben.
 
 ---
 
-## VÉ csökkenés alakzat ellen alacsonyabb
+## VÉ csökkentés Alakzat ellen
 
 ```
-Ennyi jön le VÉ csökkentésedből
+Egyén ennyit csökkent
+az Alakzat VÉ-jén
 
--2: alaphelyzetben
--3: az Alakzat Teljes Védekezésben
+0 VÉ: sikertelen támadás
+1 VÉ: sikertelen támadás
+      Fegyverelőnyből
+1 VÉ: találat
 ```
 
-Az alakzat ellen harcoló **egyén** ugyanúgy csökkent `Védő Értéket`, mint normál harc esetében - fegyverméret különbségtől függően, viszont:
-
-Az alakzat **ellen** leadott minden `VÉ` csökkentésből, tehát az alakzat által elszenvedett `VÉ` csökkenésből mindig `-2` levonandó, mivel egy alakzat nem úgy fárad, mint egy egyedül harcoló lény, sokkal nehezebb a "kifulladására" játszani.
-
-Amennyiben az Alakzat [Teljes Védekezés](065_02_harci_taktikak.md#teljes-védekezés-taktika) taktikába áll be, akkor a fenti mérséklő hatás `-3` értékre módosul.
-
-**Tipp**: ezen hatás ellen megfontolandó lehet a [Plusz támadás taktika](065_02_harci_taktikak.md#plusz-támadás-taktika).
+Egy Alakzat nem úgy fárad, mint egy egyedül harcoló lény, sokkal nehezebb a "kifulladására" játszani. Ezért itt fix értéket használunk.
 
 <br />
 
 ---
 
-## VÉ csökkentés alakzat által és fegyverméret különbségek
-
-Az alakzat jellemző főfegyvere vs egyén **fegyverhosszának** különbsége adja a fegyverméret különbség megállapítását.
-
-Az Alakzat sikertelen támadásai által okozott `VÉ` csökkentés egy fix érték, amely az alábbiak szerint kerül kiszámításra.
-
-### Alakzat VÉ csökkentése (fix értékek)
+## VÉ csökkentés Alakzat által
 
 ```
-3 VÉ: Alakzat Fegyverhátrányban
-3 VÉ: Alakzat Fegyverazonosságnál
-4 VÉ: Alakzat Fegyverelőnyben
+Alakzat ennyit csökkent
+az egyén VÉ-jén
+sikertelen támadással
+
+3 VÉ
++1: Alakzat Fegyverelőnyben
++1: 5+ fős Alakzat
++1: Fárasztó taktika
 ```
 
-### Túlerő módosítója
-
-```
-VÉ csökkentés
-
-+0 VÉ: 3 főnél (legkisebb Alakzat)
-+1 VÉ: 5+ főnél (nem additív)
-```
-
-Tehát az egyén - a számára legrosszabb esetben - minden körben `-5 VÉ csökkenést` szenved el.
+Az Alakzat jellemző főfegyverének és az egyén fegyverének **fegyverhossza** dönti el a [Fegyverelőnyt](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny). Ez igaz az Alakzat ellen végrehajtott támadásokra is.
 
 <br />
 
@@ -359,6 +346,8 @@ VÉ csökkentés/kör: 2
 
 +1 VÉ extra csökkentés: Fárasztó taktika
 ```
+
+A fenti `VÉ` csökkentés fix, az egyén és Alakzat közti értékek itt nem számítanak.
 
 A [Távoltartás és a Terelés](#alakzat-manőverei) egymás ellen is használható:
 

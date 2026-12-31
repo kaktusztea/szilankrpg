@@ -2352,25 +2352,23 @@ Az alakzat mindig nyeri a kezdeményezést egyének ellen.
 Az alakzat 1 támadást kap minden egyéni ellenfélre (max = alakzat létszáma).
 ```
 
-### 28.6 VÉ csökkentés alakzat ellen
+### 28.6 VÉ csökkentés alakzat ellen (fix értékek)
 
 ```
-Az alakzat ellen elszenvedett VÉ csökkentésből levonás:
-  -2: normál helyzetben
-  -3: ha az Alakzat Teljes Védekezés taktikában van
+Egyén támadása az Alakzat VÉ-jén (nincs k20P):
+  0: sikertelen támadás
+  1: sikertelen támadás Fegyverelőnyből
+  1: találat
 ```
 
 ### 28.7 VÉ csökkentés alakzat által (fix értékek)
 
 ```
-3 VÉ: Alakzat Fegyverhátrányban vagy Fegyverazonosságnál
-4 VÉ: Alakzat Fegyverelőnyben
-
-Túlerő módosító:
-  +0: 3 fő (legkisebb alakzat)
+Az Alakzat sikertelen támadása az egyén VÉ-jén:
+  3
+  +1: Alakzat Fegyverelőnyben
   +1: 5+ fő
-
-Legrosszabb eset az egyén számára sebző támadásnál: -5 VÉ/kör
+  +1: Fárasztó taktika
 ```
 
 ### 28.8 Alakzat ÉP
@@ -2387,7 +2385,7 @@ Engedélyezett taktikák (fix értékek):
   Támadó:   TÉ: +3, VÉ: -6
   Védő:     VÉ: +5, TÉ: -10
   Roham:    TÉ: +4, VÉ: -8
-  Fárasztó:  +1 VÉ EXTRA csökkentés (a §28.7 fegyverhossz-alapértékre adódik)
+  Fárasztó:  +1 VÉ EXTRA csökkentés (§28.7)
 
 Manőverek: csak Távoltartás és Terelés (1 támadásért).
   Fázis: csak Ellenpróba
@@ -2417,7 +2415,7 @@ manőverezőnek szóló támadása vész el.
 
 ```
 Mindkét alakzat: 1 támadás/kör
-VÉ csökkentés/kör: 2
+VÉ csökkentés/kör: 2 (fix, a §28.6 / §28.7 értékei itt nem számítanak)
 Túlerő: +1 VÉ csökkentés / +3 ember (max +5)
 Fárasztó taktika: +1 VÉ EXTRA csökkentés (ua. mint egyén ellen - §28.9)
 Manőver: Távoltartás, Terelés (§28.9), a célszámban az ellenfél Alakzat Manőver Alapja; Terelésnél az Alakzat 1 ellenfél
