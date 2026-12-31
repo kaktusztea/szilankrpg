@@ -119,8 +119,8 @@ function pythonFeltétel(mid: string, v: Világ, id: string, cél: string, data:
     case 'mögékerülés': return !helyzetek(k).includes(HÁTULRÓL);
     case 'rávetődés_hátulról_észrevétlenül': return helyzetek(k).includes(ORVTÁMADÁS);
     case 'rávetődés_hátulról_egyszerűen': return helyzetek(k).includes(HÁTULRÓL);
-    case 'földrevitel': return hm >= 5 && célNemFekszik;
-    case 'gáncsolás': return hm >= 5 && helyzetek(k).includes(BELHARCI) && célNemFekszik;
+    case 'földrevitel': return hm >= 6 && célNemFekszik;
+    case 'gáncsolás': return hm >= 6 && helyzetek(k).includes(BELHARCI) && célNemFekszik;
     case 'átdobás': return helyzetek(k).includes(BELHARCI) && célNemFekszik;
     case 'lábkirántás_szálfegyverrel': return fegyverKategória(k, data) === 'lándzsavívó' && célNemFekszik;
     case 'felállás_földről': return helyzetek(k).includes(FÖLDÖN);
