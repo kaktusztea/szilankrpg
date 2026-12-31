@@ -2760,12 +2760,12 @@
     "hatás": {
       "aktív": [
         "Feltétel: galopp/roham tempó, áttörés az ellenfél sorain.",
-        "Sikernél ellenfelek szétszóródnak, hátrány a következő körben.",
+        "Sikernél ellenfelek szétszóródnak: Elvesztett egyensúly a következő kör végéig (kivéve Akrobatika + Ügyesség >= 12).",
         "Feltétel: Nehézség 4-10 (ellenfelek száma és fegyverzete függvénye)."
       ],
       "passzív": [
         "Feltétel: lovas ellenfeled galopp/roham tempóban áttör a sorotokon.",
-        "Sikernél szétszóródtok, hátrány a következő körben.",
+        "Sikernél szétszóródtok: Elvesztett egyensúly a következő kör végéig (kivéve Akrobatika + Ügyesség >= 12).",
         "Feltétel: Nehézség 4-10 (létszámotok és fegyverzetetek függvénye)."
       ]
     },

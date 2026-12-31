@@ -78,7 +78,23 @@ Többszörös támadás elvesztése
 Mozgás - feleződik
 ```
 
-A hatások alapból a kör végéig tartanak, kivéve, ha azonnal sikeres [Akrobatika](kepzettsegek.primer/altalanos/akrobatika.md) képzettségpróbát dobsz Nehéz (`12`) célszám ellen.
+A hatások a kör végéig tartanak.
+
+Nem veszted el egyensúlyod, ha biztos tudásból megvan:
+
+```
+Akrobatika szint + Ügyesség + módosítók
+      >=  12
+```
+
+🔆 Az [Akrobatika helyzetfüggő módosítói](kepzettsegek.primer/altalanos/akrobatika.md#helyzetfüggő-módosítók) itt is számítanak, például a merev páncél vagy a csúszós talaj.
+
+🔆 **Emlékeztető**: a hajlékony páncél `-3`, a merev pedig `-6` Akrobatika módosítót jelent. Merev vértben tehát `18` értékű Akrobatika + Ügyesség kellene a talpon maradáshoz. A **Lovas áttörés** ezért (is) hatásos a vértes gyalogság ellen.
+
+Okozza:
+
+- [Lovas áttörés](067_04_lovas_manoverek.md#️-lovas-áttörés) manőver: a következő kör végéig tart
+- [`k20 → 1` Támadó dobás](064_02_02_tamado_dobas.md#k20--1-dobás): ha elcsúszol (KM döntéseként)
 
 ❌ Kizárja: Magasabbról, Levegőből támadás
 

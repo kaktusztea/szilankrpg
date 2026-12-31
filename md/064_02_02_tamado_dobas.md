@@ -35,8 +35,10 @@ HA a támadó dobás sikertelen, akkor narratív hátrányt kaphatsz a KM-től. 
 • fegyvered beakadhat egy páncélba
   nem tudod kihúzni
 • elejted a fegyvered
-• elcsúszol
+• elcsúszol → Elvesztett egyensúly
 ```
+
+→ [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly) harci helyzet
 
 ---
 

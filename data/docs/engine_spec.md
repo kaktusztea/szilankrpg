@@ -3424,7 +3424,7 @@ Három meglévő manőver bővítés + 1 placeholder kiegészítés a `manoverek
   típus: "lovas"
   nehézség: "4-10"
   fázisok: "V,E"
-  hatás: "Áttörés ellenfél sorain. Sikernél ellenfelek szétszóródnak, hátrány a következő körben."
+  hatás: "Áttörés ellenfél sorain. Sikernél ellenfelek szétszóródnak: Elvesztett egyensúly a következő kör végéig."
   id: "lovas_áttörés"
 
 - név: "Lovas, léglovas megakasztása"

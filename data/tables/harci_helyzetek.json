@@ -197,10 +197,13 @@
   },
   {
     "név": "Elvesztett egyensúly",
-    "infó": "Hátrány-1 Támadó dobásra, többsz. tám. elvesztés, mozgás feleződik. Akrobatika(12) megoldja.",
+    "infó": "Hátrány-1 Támadó dobásra, többsz. tám. elvesztés, mozgás feleződik. Akrobatika + Ügyesség >= 12: nem kerülsz bele.",
     "megjegyzések": [
       {
-        "text": "A hatások alapból a kör végéig tartanak, kivéve, ha azonnal sikeres Akrobatika képzettségpróbát dobsz Nehéz (12) célszám ellen."
+        "text": "A hatások a kör végéig tartanak. Nem veszíted el az egyensúlyod, ha Akrobatika szint + Ügyesség + módosítók >= 12. Dobni nem kell."
+      },
+      {
+        "text": "Okozza: Lovas áttörés manőver (a következő kör végéig); k20 → 1 dobás, ha elcsúszol (KM)."
       }
     ],
     "hatások": [

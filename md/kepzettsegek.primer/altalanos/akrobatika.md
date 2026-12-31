@@ -47,6 +47,7 @@ Ez a földön végzett akrobatikázásra nem vonatkozik, csak távolságot áthi
 
 ### Kapcsolódik
 
+- [Elvesztett egyensúly](../../065_03_03_negativ_helyzetek.md#elvesztett-egyensúly) harci helyzet: Akrobatika + Ügyesség legalább `12` megvéd tőle, dobás nélkül
 - [Harci akrobatika](../../fortelyok.harci/harci_akrobatika.md) fortély
 - [Lövéskitérés fejlesztése](../../fortelyok.tavharc/loveskiteres_fejlesztese.md)
 

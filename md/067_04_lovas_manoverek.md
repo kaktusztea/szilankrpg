@@ -29,7 +29,7 @@ Megpróbálsz áttörni az ellenfél sorain, lendületed és hátasod erejét ki
 - Nehézség: `[4-10]` (ellenfelek száma és fegyverzete függvénye)
 - Fázisok: `(V)égrehajtás, (E)llenpróba`
 - 🟥 Erős követelmény: galopp vagy gyorsabb tempó
-- Hatás: Az áttörési kísérlet sikeres esetén az ellenfelek szétszóródnak, és hátrányt szenvednek a következő körben.
+- Hatás: Sikeres áttörési kísérlet esetén ellenfeleid szétszóródnak, és a következő kör végéig [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly) harci helyzetbe kerülnek.
 
 <br />
 

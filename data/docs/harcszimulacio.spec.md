@@ -868,7 +868,7 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Blokkolt - közepesen | negatív | Hátrány-1 té_dobás; mozgás ×0,5 |
 | Blokkolt - erősen | negatív | Hátrány-2 té_dobás; mozgás ×0,5 |
 | Csúszós talaj | negatív | Hátrány-1 té_dobás |
-| Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. `Akrobatika` próba `12` megoldja |
+| Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. Akrobatika + Ügyesség >= `12` megvéd tőle, dobás nélkül |
 | Földön fekve | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2** |
 | Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt) |
 | Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ mozgás (lecövekelt); csak Puszta kéz |
