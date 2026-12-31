@@ -130,7 +130,7 @@ manőverek:
       - "A fegyvered eltörik."
   id: "fegyvertörés"
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "egyéb", leírás: "A használt fegyver Harcmodor-követelménye teljesül" }
     - { erősség: "erős", típus: "egyéb", leírás: "Nem karom/szarv ellen (ott Csonkolás)" }
     - { erősség: "erős", típus: "egyéb", leírás: "Hajlékony fegyver (pl. Ostor) ellen: vágó aktor használata" }
@@ -194,6 +194,7 @@ manőverek:
       V: "Ellenfeled egy köríves támadása egyszerre több célpontra, rád is; találat esetén külön sebzés jár."
       E: "Sikertelen: a VÉ csökkentést az ellenfeled által kiválasztott fél kapja. Körönként max 1x."
   követelmények:
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "egyéb", leírás: "Csak közvetlenül ellened harcolók ellen" }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyverhátrány"], nincs: true, leírás: "Egyik ellenfél sincs Fegyverelőnyben" }
   helyzetfüggő_módosítók:
@@ -220,7 +221,7 @@ manőverek:
   gépi_hatás:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyverhátrány"], nincs: true, leírás: "Ellenfél nincs Fegyverelőnyben veled szemben" }
   helyzetfüggő_módosítók:
     - kategória: "Erő különbség"
@@ -314,6 +315,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Fegyver lánccsapdában" }
     - { típus: "helyzet_be", kire: "cél", érték: "Helyhez kötve" }
   követelmények:
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "normál", típus: "fortély", név: "mesterfegyver", érték: 1 }
     - { erősség: "erős", típus: "egyéb", leírás: "Láncos fegyver használata" }
     - { erősség: "erős", típus: "egyéb", leírás: "Ellenfél fegyverhossz: minimum 1" }
@@ -341,7 +343,7 @@ manőverek:
       - "A fegyvered kiesik a kezedből."
   id: "lefegyverzés"
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "egyéb", leírás: "Kardvívás / Lándzsavívás / Ostorharc harcmodor" }
   helyzetfüggő_módosítók:
     - kategória: "Saját fegyver alkalmassága"
@@ -403,6 +405,7 @@ manőverek:
   gépi_hatás:
     - { típus: "seb", kire: "cél", érték: 1, seb_típus: "V" }
   követelmények:
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "normál", típus: "fortély", név: "mesterfegyver", érték: 2 }
     - { erősség: "erős", típus: "egyéb", leírás: "Legfeljebb 3 fegyverhossz-kategória hosszú hegyes szúrófegyver" }
   helyzetfüggő_módosítók:
@@ -452,7 +455,7 @@ manőverek:
   gépi_hatás:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "normál", típus: "fortély", név: "pajzshasználat", érték: 2 }
     - { erősség: "erős", típus: "egyéb", leírás: "Nagy vagy Közepes pajzs" }
   helyzetfüggő_módosítók:
@@ -484,7 +487,7 @@ manőverek:
     passzív:
       V: "Ellenfeled alattomos ütést mér rád (+ vaskesztyű/szegecs/Erőbónusz beleszámít)."
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor/közelharc", érték: 4 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor/közelharc", érték: 6 }
     - { erősség: "normál", típus: "egyéb", leírás: "Forgatott fegyverre: Mesterfegyver 1.fok" }
 - név: "Precíz támadás - páncéltalan területre"
   típus: "általános"
@@ -499,7 +502,7 @@ manőverek:
   gépi_hatás:
     - { típus: "sebzés", kire: "cél", sfé: false, csupasz: true }
   követelmények:
-    - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás 6.szint" }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély" }
     - { erősség: "erős", típus: "egyéb", leírás: "Célpont páncél lefedettség 100% alatti" }
   végrehajtás_té_módosító: 0
@@ -537,7 +540,7 @@ manőverek:
   gépi_hatás:
     - { típus: "sebzés", kire: "cél", sfé: false, csupasz: true, érték: 5 }
   követelmények:
-    - { erősség: "normál", típus: "egyéb", leírás: "Közelharc VAGY Kardvívás VAGY Lándzsavívás 6.szint" }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású célpont VAGY Különleges faj boncolása (X) fortély" }
     - { erősség: "erős", típus: "egyéb", leírás: "Célpont páncél lefedettség 100% alatti (kivéve Precíz támadás - rések között extrás fegyver)" }
     - erősség: "erős"
@@ -622,7 +625,7 @@ manőverek:
     passzív:
       M: "Ellenfeled megszakító támadása. Találat esetén (nem sebez) elveszíted a következő támadásodat. Ha Alakzat végzi, nincs ilyen fázis: jelöld találatnak."
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyverelőny"] }
   helyzetfüggő_módosítók:
     - kategória: "Alakzat végzi"
@@ -689,6 +692,7 @@ manőverek:
       - "Ha már Vérző (2) státuszban vagy: csak sima Sebzés dobás ér, más hatás nincs (Vérzést okozó csapdánál is: sima k20 Sebzés)."
   id: "véreztetés"
   követelmények:
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
     - { erősség: "erős", típus: "fortély", név: "élettan", érték: 1 }
   helyzetfüggő_módosítók:
     - kategória: "Vérzés mértéke"
@@ -864,7 +868,7 @@ manőverek:
   gépi_hatás:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor/közelharc", érték: 5 }
+    - { erősség: "normál", típus: "képzettség", név: "harcmodor/közelharc", érték: 6 }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"

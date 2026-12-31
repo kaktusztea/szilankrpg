@@ -121,7 +121,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor – `6.szint`
 - 🟥 Erős követelmény: karmok/szarvak ellen nem használható (ott **Csonkolás** szükséges).
 - 🟥 Erős követelmény: hajlékony fegyver (pl. Ostor) ellen vágó aktor használata: a fegyvert nem eltöröd, hanem elvágod.
 - Helyzetfüggő módosítók:
@@ -170,6 +170,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Ellenfél Manőver Alap: a legmagasabb értékű ellenfélé számít
 - Ellenfél `VÉ`: a legmagasabb értékű ellenfélé számít
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - Helyzetfüggő módosítók:
   - Ellenfelek száma:
     - `0`: 2 ellenfél
@@ -201,7 +202,7 @@ Harc közben kirúgod ellenfeled lábát, vagy nekifutásból felökleled. A hat
 
 - Nehézség: `8`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Aktuális harcmodor - `5.szint`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény: Ellenfeled nem lehet [Fegyverelőnyben](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) veled szemben
 - Helyzetfüggő módosítók:
   - Erő különbség:
@@ -269,6 +270,7 @@ Láncos fegyverekkel hajthatod végre.
 - Nehézség: `9`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény:
+  - Aktuális harcmodor - `6.szint`
   - Láncos fegyveredre: [Mesterfegyver fortély](fortelyok.harci/mesterfegyver.md) – `1.fok`
 - 🟥 Erős követelmény:
   - Láncos fegyver használata
@@ -302,7 +304,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor – `6.szint`
 - 🟥 Erős követelmény: Kardvívás / Lándzsavívás / Ostorharc harcmodor
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
@@ -366,7 +368,9 @@ Lásd a [Lovas, léglovas manőverek](067_04_lovas_manoverek.md) oldalán.
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Mesterfegyver – `2.fok`
+- 🟨 Normál követelmény:
+  - Aktuális harcmodor - `6.szint`
+  - Mesterfegyver – `2.fok`
 - 🟥 Erős követelmény: legfeljebb `3` fegyverhossz-kategória hosszú hegyes szúrófegyver
 - Helyzetfüggő módosítók:
   - Jel bonyolultsága:
@@ -408,7 +412,7 @@ Megpróbálsz ellenfeled mögé kerülni. Nem titokban, sunnyogva, lopakodva, ha
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény:
-  - Aktuális harcmodor: - `5.szint`
+  - Aktuális harcmodor - `6.szint`
   - Pajzshasználat – `2.fok`
 - 🟥 Erős követelmény: Nagy és Közepes pajzzsal lehetséges csak
 - Helyzetfüggő módosítók:
@@ -430,7 +434,7 @@ Megpróbálsz ellenfeled mögé kerülni. Nem titokban, sunnyogva, lopakodva, ha
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény:
-  - Közelharc – `4.szint`
+  - Közelharc – `6.szint`
   - Forgatott fegyverre: Mesterfegyver – `1.fok`
 
 **Hatás**:
@@ -451,7 +455,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
 - Nehézség: `5`
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
-- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
   - Célpont páncél lefedettség `100%` alatti
@@ -487,7 +491,7 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
-- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) VAGY [Lándzsavívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
   - Célpont páncél lefedettség `100%` alatti (kivéve: [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) fegyver-extrával)
@@ -562,7 +566,7 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 - Nehézség: `5`
 - Fázisok: `Megakasztás* Ellenpróba`
   - Alakzatban: csak `Ellenpróba`, a Megszakító támadás elmarad. Lásd [Alakzat manőverei](065_04_harc_alakzatban.md#alakzat-manőverei)
-- 🟨 Normál követelmény: Aktuális Harcmodor - `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor - `6.szint`
 - 🟥 Erős követelmény: [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny)
 - Helyzetfüggő módosítók:
   - [Alakzat végzi](065_04_harc_alakzatban.md#alakzat-manőverei):
@@ -614,6 +618,7 @@ Egyszerre több ellenfélre is alkalmazható, de csoportot terelni nehezebb.
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény: [Élettan](fortelyok.altalanos/elettan.md) fortély
 - Helyzetfüggő módosítók:
   - Vérzés mértéke (dobás előtt kell bejelenteni):

@@ -82,9 +82,9 @@ def manover_kovetelmeny_teljesul(mid, harcos: "S.Harcos", cel):
     if mid == "rávetődés_hátulról_egyszerűen":
         return harcos.helyzet == "hátulról"
     if mid == "földrevitel":
-        return harcos.profil.harcmodor_szint >= 5 and cel is not None and cel.helyzet != "földön_fekve"
+        return harcos.profil.harcmodor_szint >= 6 and cel is not None and cel.helyzet != "földön_fekve"
     if mid == "gáncsolás":
-        return (harcos.profil.harcmodor_szint >= 5 and harcos.helyzet == "belharci_helyzet"
+        return (harcos.profil.harcmodor_szint >= 6 and harcos.helyzet == "belharci_helyzet"
                 and cel is not None and cel.helyzet != "földön_fekve")
     if mid == "átdobás":
         return harcos.helyzet == "belharci_helyzet" and cel is not None and cel.helyzet != "földön_fekve"

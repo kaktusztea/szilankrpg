@@ -138,6 +138,8 @@ Hiánya:
 
 Jártassági küszöb - például adott **Harcmodor** szint, **fortély** fok. Ha nem teljesül bármelyik, jár a büntetés (nem halmozódik).
 
+🔆 Ahol a Manőver **Harcmodor** szintet kér, az mindig `6.szint`.
+
 ### 🟥 Erős Manőver-követelmények
 
 ```

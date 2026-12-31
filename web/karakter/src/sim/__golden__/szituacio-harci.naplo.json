@@ -2436,7 +2436,7 @@
       ],
       "követelmény": {
         "teljesülések": [
-          null,
+          true,
           null,
           null,
           true

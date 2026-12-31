@@ -268,7 +268,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor",
-        "érték": 5
+        "érték": 6
       },
       {
         "erősség": "erős",
@@ -448,6 +448,12 @@
     },
     "követelmények": [
       {
+        "erősség": "normál",
+        "típus": "képzettség",
+        "név": "harcmodor",
+        "érték": 6
+      },
+      {
         "erősség": "erős",
         "típus": "egyéb",
         "leírás": "Csak közvetlenül ellened harcolók ellen"
@@ -524,7 +530,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor",
-        "érték": 5
+        "érték": 6
       },
       {
         "erősség": "erős",
@@ -747,6 +753,12 @@
     "követelmények": [
       {
         "erősség": "normál",
+        "típus": "képzettség",
+        "név": "harcmodor",
+        "érték": 6
+      },
+      {
+        "erősség": "normál",
         "típus": "fortély",
         "név": "mesterfegyver",
         "érték": 1
@@ -826,7 +838,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor",
-        "érték": 5
+        "érték": 6
       },
       {
         "erősség": "erős",
@@ -988,6 +1000,12 @@
     "követelmények": [
       {
         "erősség": "normál",
+        "típus": "képzettség",
+        "név": "harcmodor",
+        "érték": 6
+      },
+      {
+        "erősség": "normál",
         "típus": "fortély",
         "név": "mesterfegyver",
         "érték": 2
@@ -1121,7 +1139,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor",
-        "érték": 5
+        "érték": 6
       },
       {
         "erősség": "normál",
@@ -1202,7 +1220,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor/közelharc",
-        "érték": 4
+        "érték": 6
       },
       {
         "erősség": "normál",
@@ -1241,8 +1259,9 @@
     "követelmények": [
       {
         "erősség": "normál",
-        "típus": "egyéb",
-        "leírás": "Közelharc VAGY Kardvívás 6.szint"
+        "típus": "képzettség",
+        "név": "harcmodor",
+        "érték": 6
       },
       {
         "erősség": "erős",
@@ -1362,8 +1381,9 @@
     "követelmények": [
       {
         "erősség": "normál",
-        "típus": "egyéb",
-        "leírás": "Közelharc VAGY Kardvívás VAGY Lándzsavívás 6.szint"
+        "típus": "képzettség",
+        "név": "harcmodor",
+        "érték": 6
       },
       {
         "erősség": "erős",
@@ -1603,7 +1623,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor",
-        "érték": 5
+        "érték": 6
       },
       {
         "erősség": "erős",
@@ -1764,6 +1784,12 @@
     },
     "id": "véreztetés",
     "követelmények": [
+      {
+        "erősség": "normál",
+        "típus": "képzettség",
+        "név": "harcmodor",
+        "érték": 6
+      },
       {
         "erősség": "erős",
         "típus": "fortély",
@@ -2257,7 +2283,7 @@
         "erősség": "normál",
         "típus": "képzettség",
         "név": "harcmodor/közelharc",
-        "érték": 5
+        "érték": 6
       },
       {
         "erősség": "erős",

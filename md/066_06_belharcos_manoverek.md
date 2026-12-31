@@ -126,7 +126,7 @@
 
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Közelharc - `5.szint`
+- 🟨 Normál követelmény: Közelharc - `6.szint`
 
 **Hatás**: Sikeresen kigáncsoltad ellenfeled lábát, aki a földre zuhan.
 

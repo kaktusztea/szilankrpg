@@ -1204,6 +1204,7 @@
       "követelmény": {
         "teljesülések": [
           true,
+          true,
           null
         ],
         "döntés": "mind"
