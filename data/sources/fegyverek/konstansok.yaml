@@ -224,8 +224,7 @@ taktikai_ai:
     belharcból_kibontakozás:          {helyzet: null, irány: én}
     mögékerülés:                      {helyzet: hátulról, irány: én}
     földrevitel:                      {helyzet: földön_fekve, irány: cél}
-    gáncsolás:                        {helyzet: földön_fekve, irány: cél}
-    átdobás:                          {helyzet: földön_fekve, irány: cél}
+    átdobás_gáncsolás:                {helyzet: földön_fekve, irány: cél}
     pajzzsal_felöklelés:              {helyzet: földön_fekve, irány: cél}
     lábkirántás_szálfegyverrel:       {helyzet: földön_fekve, irány: cél}
     felállás_földről:                 {helyzet: null, irány: én}

@@ -131,7 +131,7 @@ Hátrány-2 TÉ dobásra
 VÉ veszteség duplázódik
 ```
 
-Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás](066_06_belharcos_manoverek.md#átdobás), [Gáncsolás](066_06_belharcos_manoverek.md#gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver, [Távharc Lábra tekeredik](068_01_03_fegyver_extrak.md#távharc-lábra-tekeredik) extra
+Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás, Gáncsolás](066_06_belharcos_manoverek.md#átdobás-gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver, [Távharc Lábra tekeredik](068_01_03_fegyver_extrak.md#távharc-lábra-tekeredik) extra
 
 Megszűnteti: [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver
 

@@ -83,10 +83,7 @@ def manover_kovetelmeny_teljesul(mid, harcos: "S.Harcos", cel):
         return harcos.helyzet == "hátulról"
     if mid == "földrevitel":
         return harcos.profil.harcmodor_szint >= 6 and cel is not None and cel.helyzet != "földön_fekve"
-    if mid == "gáncsolás":
-        return (harcos.profil.harcmodor_szint >= 6 and harcos.helyzet == "belharci_helyzet"
-                and cel is not None and cel.helyzet != "földön_fekve")
-    if mid == "átdobás":
+    if mid == "átdobás_gáncsolás":
         return harcos.helyzet == "belharci_helyzet" and cel is not None and cel.helyzet != "földön_fekve"
     if mid == "pajzzsal_felöklelés":
         return cel is not None and cel.helyzet != "földön_fekve"   # Pajzshasználat fortély feltétel egyszerűsítve kihagyva
@@ -259,10 +256,8 @@ def dontesi_szabalyok(harcos: "S.Harcos", ctx):
 
     if manover_kovetelmeny_teljesul("földrevitel", harcos, ctx["cel"]):
         szabalyok.append(("földrevitel", 1.0))
-    if manover_kovetelmeny_teljesul("gáncsolás", harcos, ctx["cel"]):
-        szabalyok.append(("gáncsolás", 1.0))
-    if manover_kovetelmeny_teljesul("átdobás", harcos, ctx["cel"]):
-        szabalyok.append(("átdobás", 1.0))
+    if manover_kovetelmeny_teljesul("átdobás_gáncsolás", harcos, ctx["cel"]):
+        szabalyok.append(("átdobás_gáncsolás", 2.0))
     if manover_kovetelmeny_teljesul("lábkirántás_szálfegyverrel", harcos, ctx["cel"]):
         szabalyok.append(("lábkirántás_szálfegyverrel", 1.0))
     for mid in ("rávetődés_hátulról_észrevétlenül", "rávetődés_hátulról_egyszerűen"):
@@ -360,7 +355,7 @@ def alkalmaz_dontes(harcos: "S.Harcos", akcio, ctx):
             szit_mod = belharcba_kerules_helyzetfuggo_mod(ctx)
         elif akcio == "mögékerülés":
             szit_mod = mogekerules_helyzetfuggo_mod(ctx)
-        elif akcio in ("földrevitel", "gáncsolás", "átdobás", "pajzzsal_felöklelés"):
+        elif akcio in ("földrevitel", "átdobás_gáncsolás", "pajzzsal_felöklelés"):
             szit_mod = belharcba_kerules_helyzetfuggo_mod(ctx)   # "Erő különbség" ugyanaz a mintázat
         else:
             szit_mod = 0

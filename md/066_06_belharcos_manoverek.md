@@ -2,10 +2,9 @@
 
 - [Belharcba kerülés](#belharcba-ker%C3%BCl%C3%A9s)
 - [Belharcból kibontakozás](#belharcb%C3%B3l-kibontakoz%C3%A1s)
-- [Átdobás](#%C3%A1tdob%C3%A1s)
+- [Átdobás, Gáncsolás](#átdobás-gáncsolás)
 - [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s)
 - [Leszorításból kijövetel](#leszor%C3%ADt%C3%A1sb%C3%B3l-kij%C3%B6vetel)
-- [Gáncsolás](#g%C3%A1ncsol%C3%A1s)
 - [Kéztörés](#k%C3%A9zt%C3%B6r%C3%A9s)
 - [Lábtörés](#l%C3%A1bt%C3%B6r%C3%A9s)
 - [Lefejelés](#lefejel%C3%A9s)
@@ -78,15 +77,19 @@
 
 ---
 
-### Átdobás
+### Átdobás, Gáncsolás
+
+Belharc közben fogást találsz ellenfeleden és átdobod a vállad felett, vagy kigáncsolod a lábát. A hatás ugyanaz.
 
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
 
-**Hatás**:
+**Hatás**: Ellenfeled a földre kerül.
 
-- Belharc közben fogást találsz ellenfeleden és átdobod a vállad felett, aki ezáltal földre kerül.
-- Innentől ellenfeled a [Harc földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói szerint harcol.
+- [Harc földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói vonatkoznak rá.
+- [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver sikeres alkalmazásával kelhet fel.
+
+Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_05_altalanos_manoverek.md#földrevitel) kell próbálkoznod.
 
 <br />
 
@@ -117,23 +120,6 @@
 
 - Megszűnik rajtad a [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
 - [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
-
-<br />
-
----
-
-### Gáncsolás
-
-- Nehézség: `7`
-- Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Közelharc - `6.szint`
-
-**Hatás**: Sikeresen kigáncsoltad ellenfeled lábát, aki a földre zuhan.
-
-- [Harc földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói vonatkoznak rá.
-- [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver sikeres alkalmazásával kelhet fel
-
-Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_05_altalanos_manoverek.md#földrevitel) kell próbálkoznod.
 
 <br />
 

@@ -707,7 +707,7 @@ manőverek:
         - { érték: 0, leírás: "Vágás egyenes penge", feltétel: "fegyver_sebzésjelleg:vágó-egyenes" }
         - { érték: 2, leírás: "Vágás íves penge", feltétel: "fegyver_sebzésjelleg:vágó-íves" }
         - { érték: 99, leírás: "Zúzó fegyver: nem alkalmas véreztetésre", feltétel: "fegyver_sebzésjelleg:zúzó" }
-- név: "Átdobás"
+- név: "Átdobás, Gáncsolás"
   típus: "belharcos"
   nehézség: 7
   fázisok: "V,E"
@@ -716,7 +716,7 @@ manőverek:
       - "Ellenfeled a földre került (Földön fekve módosítók)."
     passzív:
       - "A földre kerültél (Földön fekve módosítók)."
-  id: "átdobás"
+  id: "átdobás_gáncsolás"
   gépi_hatás:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
@@ -847,29 +847,6 @@ manőverek:
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["leszorítva_1_harcol"] }
-  helyzetfüggő_módosítók:
-    - kategória: "Belharc körülmények (KM)"
-      mód: "single"
-      sorok:
-        - { érték: 6, leírás: "Testméret / páncél / Erő előny" }
-        - { érték: 3, leírás: "Testméret / páncél / Erő előny" }
-        - { érték: -3, leírás: "Testméret / páncél / Erő hátrány" }
-        - { érték: -6, leírás: "Testméret / páncél / Erő hátrány" }
-- név: "Gáncsolás"
-  típus: "belharcos"
-  nehézség: 7
-  fázisok: "V,E"
-  hatás:
-    aktív:
-      - "Ellenfél földre kerül (Földön fekve módosítók)."
-    passzív:
-      - "Földre kerültél (Földön fekve módosítók)."
-  id: "gáncsolás"
-  gépi_hatás:
-    - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
-  követelmények:
-    - { erősség: "normál", típus: "képzettség", név: "harcmodor/közelharc", érték: 6 }
-    - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"

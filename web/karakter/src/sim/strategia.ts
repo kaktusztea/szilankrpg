@@ -108,6 +108,12 @@ function helyzetFelmérés(v: Világ, id: string, data: GameData, emlék: AiEml�
   };
 }
 
+/** The Normál requirement on the current harcmodor (manoverek.yaml), 0 if none. */
+function harcmodorKövetelmény(mid: string, data: GameData): number {
+  const k = data.manoverek.find(m => m.id === mid)?.követelmények?.find(x => x.típus === 'képzettség' && x.név === 'harcmodor');
+  return typeof k?.érték === 'number' ? k.érték : 0;
+}
+
 /** Python `manover_kovetelmeny_teljesul`: the candidate filter (and the KM's answer where the engine cannot decide). */
 function pythonFeltétel(mid: string, v: Világ, id: string, cél: string, data: GameData, hm: number): boolean {
   const k = harcos(v, id).karakter;
@@ -119,9 +125,8 @@ function pythonFeltétel(mid: string, v: Világ, id: string, cél: string, data:
     case 'mögékerülés': return !helyzetek(k).includes(HÁTULRÓL);
     case 'rávetődés_hátulról_észrevétlenül': return helyzetek(k).includes(ORVTÁMADÁS);
     case 'rávetődés_hátulról_egyszerűen': return helyzetek(k).includes(HÁTULRÓL);
-    case 'földrevitel': return hm >= 6 && célNemFekszik;
-    case 'gáncsolás': return hm >= 6 && helyzetek(k).includes(BELHARCI) && célNemFekszik;
-    case 'átdobás': return helyzetek(k).includes(BELHARCI) && célNemFekszik;
+    case 'földrevitel': return hm >= harcmodorKövetelmény(mid, data) && célNemFekszik;
+    case 'átdobás_gáncsolás': return helyzetek(k).includes(BELHARCI) && célNemFekszik;
     case 'lábkirántás_szálfegyverrel': return fegyverKategória(k, data) === 'lándzsavívó' && célNemFekszik;
     case 'felállás_földről': return helyzetek(k).includes(FÖLDÖN);
     default: return false;
@@ -137,7 +142,7 @@ function pythonHelyzetMód(mid: string, h: Helyzet): { kat: RegExp; mod: number 
     if (arány >= 4) return { kat: /túlerő/i, mod: -4 };
     return { kat: /túlerő/i, mod: arány === 3 ? -2 : 0 };
   }
-  const erős = ['belharcba_kerülés', 'földrevitel', 'gáncsolás', 'átdobás', 'pajzzsal_felöklelés'].includes(mid);
+  const erős = ['belharcba_kerülés', 'földrevitel', 'átdobás_gáncsolás', 'pajzzsal_felöklelés'].includes(mid);
   return { kat: /belharc körülmények|erő különbség/i, mod: erős ? -3 * Math.sign(h.erőKülönbség) : 0 };
 }
 
@@ -181,7 +186,9 @@ function szabályok(v: Világ, id: string, data: GameData, h: Helyzet): [string,
   if (h.belharcban && h.sajátÉpArány < 0.4) m('belharcból_kibontakozás', 2.5);
   if (h.túlerőEllene >= 1) m('mögékerülés', 1.5);
   m('felállás_földről', 5.0);
-  for (const mid of ['földrevitel', 'gáncsolás', 'átdobás', 'lábkirántás_szálfegyverrel']) m(mid, 1.0);
+  m('földrevitel', 1.0);
+  m('átdobás_gáncsolás', 2.0);
+  m('lábkirántás_szálfegyverrel', 1.0);
   for (const mid of ['rávetődés_hátulról_észrevétlenül', 'rávetődés_hátulról_egyszerűen']) m(mid, 2.0);
   if (!h.belharcban) {
     if (h.rohamElérhető && h.fegyverviszony !== 'fegyverhátrány') sz.push(['taktika:roham', 1.2]);
