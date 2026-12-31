@@ -450,7 +450,7 @@ Természetesen az esetleges "kiegészítők", mint *vaskesztyű*, *szegecsek* é
 
 ### Precíz támadás - páncéltalan területre
 
-A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing alól kilógó lábszárat). Meglepetés esetén is kell **Ellenpróbát** dobni.
+A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing alól kilógó lábszárat).
 
 - Nehézség: `5`
 - Fázisok: `Végrehajtás, Ellenpróba`
@@ -469,7 +469,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
     - `-99`: `100%` - nincs fedetlen terület
   - Fegyver:
     - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával ÉS [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély felvéve
-    - `0`: Egykezes kardvívó fegyver / Puszta kéz
+    - `0`: minden más fegyver
     - `-2`: Zúzófegyver
   - Taktika:
     - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása

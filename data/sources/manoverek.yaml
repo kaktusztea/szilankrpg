@@ -520,7 +520,7 @@ manőverek:
       mód: "single"
       sorok:
         - { extra_ref: "manover_preciz_tamadas_pontosabb" }
-        - { érték: 0, leírás: "Egykezes kardvívó fegyver / Puszta kéz" }
+        - { érték: 0, leírás: "Minden más fegyver" }
         - { érték: -2, leírás: "Zúzófegyver" }
     - kategória: "Taktika"
       mód: "single"
