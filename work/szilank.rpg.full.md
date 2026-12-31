@@ -9091,7 +9091,7 @@ Alább összesen 4 különálló ilyen harcmodor képzettség általános leír�
 - Hajítás
 - Íjászat 🤝
 - Lövészet 🤝
-- Ostromlövészet 🤝
+- Ostromlövészet
 
 <br />
 
@@ -9106,7 +9106,7 @@ Alább összesen 4 különálló ilyen harcmodor képzettség általános leír�
 
 - [Harcmodor](harcmodor.md) képzettség
 - [Mesterfegyver](../../fortelyok.harci/mesterfegyver.md) fortély egyes fokainak követelménye
-- [Csoportos fizikai képzettségpróba](../../030_06_02_csoportos_kepzettsegproba.md#️-1-csoportos-fizikai-képzettségpróba) szerint használjuk íjász/lövész alakzatok esetén.
+- [Területlövésnél](../../077_teruletloves.md) a lövészek **átlagos** Íjászat / Lövészet szintje számít.
 
 <br />
 
@@ -9682,7 +9682,7 @@ Fontos: NEM tartozik a képzettség alá a kellékek használata, készítése. 
 
 ### 🟥 Erős kiterjesztés
 
-- ❗ [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Ha érintett az adott kultúrkör
+- ❗ [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Ha érintett az adott kultúrkör. Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában előadni egyik művészeti ágban sem.
 - ❗ [Nyelvismeret](../fortelyok.kiemelt/nyelvismeret.md) fortély (adott nyelv) ha érintett (Színjátszás, Irodalom, Éneklés esetén)
 - [Bűvészet](../fortelyok.szabad/buveszet.md): "Amint látják a kártya a tűz martaléka lett... hm... úgy tűnik nagyuram, kedves hitvese csipkefodrai között még megvan egyben!"
 - [Éneklés](../fortelyok.szabad/enekles.md): nézők előtt dalolsz a hallgatók örömére.
@@ -10130,8 +10130,8 @@ Hamisíthatsz is - ebben segíthet a [Hamisítás](../fortelyok.altalanos/hamisi
 
 ### 🟥 Erős kiterjesztés
 
-- [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Ha érintett az adott kultúrkör. Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában alkotni.
-- [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md): Ha érintett az adott ősi kultúrkör. Ekkor enélkül érvényes a levonás mindegyik meglevő művészeti ágra.
+- [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Ha érintett az adott kultúrkör. Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában alkotni egyik művészeti ágban sem.
+- [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md): Ha érintett az adott ősi kultúrkör. Ennek ismerete nélkül **nem** tudsz az adott ősi kultúrkör stílusában alkotni egyik művészeti ágban sem.
 - [Festészet](../fortelyok.szabad/festeszet.md): Vászonra álmodod a lelkedben születő képeket.
 - [Kalligráfia](../fortelyok.szabad/kalligrafia.md): Mesterien bánsz a pennával, festett betűidben ott lakozik az örökkévalóság.
 - [Szobrászat](../fortelyok.szabad/szobraszat.md): Kezed alatt agyagból, kőből, fából, fémből készülnek a mesteri alkotások.
@@ -10639,7 +10639,7 @@ Próba dobható.
 ### 🟨 Normál kiterjesztés
 
 - ❗ [Kultúrkör](../fortelyok.kiemelt/kulturkor.md): Az adott, kapcsolódó **Kultúrkör** ismerete sokszor (nem mindig) szükséges.
-- ❗ [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md): Az adott, kapcsolódó **Ősi Kultúrkör** ismerete néha (nem mindig) szükséges, akkor is csak [Történelemismeret](../fortelyok.altalanos/tortenelemismeret.md) fortéllyal együtt.
+- ❗ [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md): Az adott, kapcsolódó **Ősi Kultúrkör** ismerete néha (nem mindig) szükséges.
 - ❗ [Helyismeret](../fortelyok.kiemelt/helyismeret.md): csak ha konkrétan helyi témával kapcsolatos ismeretről van szó, akkor szükséges. Ne legyünk túl szigorúak.
 - [Tájtípus: barlangi](../fortelyok.szabad/tajtipus_barlangi.md)
 - [Tájtípus: dzsungel](../fortelyok.szabad/tajtipus_dzsungel.md)
@@ -10990,7 +10990,20 @@ Sokszor fordul elő, hogy fel kell jutni olyan helyekre, ahova egy átlagember n
 
 ### Pihenés
 
-Ha a terep (próba) nehézsége nem nagyobb a Mászás képzettségnél, akkor azon a terepen a mászó bárhol képes megállva kipihenni magát.
+A falon ott tudsz megállni és megpihenni - rontott próba után is -, ahol ez megvan. Dobni nem kell:
+
+```
+Mászás szint + Edzettség + módosítók
+      >=  Nehézség
+
++3: Perem, amin ülni lehet
++6: Kikötés (ék)
+```
+
+- A Nehézség a körülményektől függ, jellemzően alacsonyabb, mint magáé a mászásé.
+- A [Helyzetfüggő módosítók](#helyzetfüggő-módosítók) is számítanak, például a kötél vagy a túlsúly. A Mentő dobás `-3` módosítója itt **nem** jár.
+
+🔆 Ez alapos pihenésnek számít, a [bevetett Erő](#️-erő-tulajdonság-bevetése-mentődobásnál-) is visszatér.
 
 ### Kapcsolódik
 
@@ -11011,7 +11024,7 @@ Ha a terep (próba) nehézsége nem nagyobb a Mászás képzettségnél, akkor a
 Az Erő `0` feletti részét vetheted be.
 
 ```
-→ Pihenésben 1 pont / perc tér vissza
+→ Az Erő egy alapos pihenésig 0
 ```
 
 #### ⚜️ Sérülten mászni
@@ -11028,24 +11041,7 @@ Ilyen esetben [Összetett képzettségpróba](../030_06_01_kepzettsegproba.md#ö
 
 ### Rontott mászás próba után
 
-Ha a rontott Mászás próba végzetes lenne, akkor természetesen [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) vagy jogosult, aminek **Vállalás** dobását **Erő** Tulajdonsággal tudod megtámogatni.
-
----
-
-### Megállás ÉS pihenés a falon rontás után
-
-Előfordul, hogy egy **rontott** Mászás képzettségpróba dobás után meg kell állni, pihenni a falon.
-
-Ehhez 2 próbának kell meglennie **biztos tudásból**:
-
-- Edzettség tulajdonságpróba (a fenti körülményektől függ)
-- Mászás képzettségpróba (a fenti körülményektől függ)
-
-A Nehézség a körülményektől függ, de jellemzően alacsonyabb, mint az eredeti próba. Az alábbi tényezők adhatnak bónuszt:
-
-- van-e kikötés valahova
-- van-e rendes biztosítás
-- van-e perem, amin ülni lehet
+Ha a rontott Mászás próba végzetes lenne, akkor természetesen [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) vagy jogosult **Edzettség** Tulajdonsággal, aminek **Vállalás** dobását **Erő** Tulajdonsággal tudod megtámogatni.
 
 ---
 
@@ -12552,6 +12548,7 @@ Dobásmódosító: -3
 
 Ha a Mentdobás során [Vállalást](#v%C3%A1llal%C3%A1s-%C3%A9s-kritikus-hiba) is végzel, akkor annak választott értékébe (`1/2/3`) beforgatható egy konkrét **Tulajdonság** pontjaidnak `0` feletti része.
 
+- A Mentődobás **előtt**, a Vállalással együtt kell bejelenteni.
 - Minden beforgatott pont `1` vállalás-kritikus-rontás pontot semlegesít.
 - Az összes `0` feletti Tulajdonság pontod elhasználódik, akkor is, ha túcsordul a Vállalás értékén
 - KM mondja meg, melyik Tulajdonság használandó - lehet fizikai és szellemi is
@@ -12723,7 +12720,7 @@ A [Csoportos képzettségpróba](030_06_02_csoportos_kepzettsegproba.md) fejezet
 
 - [Alakzatharc](kepzettsegek.primer/harci/alakzatharc.md) → [Vezető: Alakzatparancsnok](fortelyok.harci/vezeto_alakzatparancsnok.md) (fizikai)
 - [Észlelés](kepzettsegek.primer/altalanos/eszleles.md) → [Vezető: Testőrparancsnok](fortelyok.harci/vezeto_testorparancsnok.md) (**szellemi**)
-- [Íjászat/Lövészet/Ostromlövészet](kepzettsegek.primer/harci/tavolsagi_harcmodor.md) → [Vezető: Íjászparancsnok](fortelyok.harci/vezeto_ijaszparancsnok.md) (fizikai)
+- [Íjászat/Lövészet](kepzettsegek.primer/harci/tavolsagi_harcmodor.md) → [Vezető: Íjászparancsnok](fortelyok.harci/vezeto_ijaszparancsnok.md) (a lövészek **átlagos** szintje, lásd [Területlövés](077_teruletloves.md))
 - [Lopakodás/rejtőzés](kepzettsegek.primer/altalanos/lopakodas_rejtozes.md) → [Vezető: Fejvadász Strategis](fortelyok.harci/vezeto_fejvadasz_strategis.md) (fizikai)
 - [Lovaglás](kepzettsegek.szekunder/lovaglas.md) → [Vezető: Lovaskapitány](fortelyok.harci/vezeto_lovaskapitany.md) (fizikai)
 - [Léglovaglás](kepzettsegek.szekunder/leglovaglas.md) → [Vezető: Léglovaskapitány](fortelyok.harci/vezeto_leglovaskapitany.md) (fizikai)
@@ -14017,13 +14014,13 @@ A víz mélye a te közeged, ritkábban kell feljönnöd levegőért.
 
 🔒[Úszás](uszas.md): `1.fok`
 
-🌟 `1 + Edzettség perc` ideig bírod a víz alatt
+🌟 `1 + Edzettség perc` (legalább `1` perc) ideig bírod a víz alatt
 
 ### 1. fok
 
 🔒Úszás: `2.fok`
 
-🌟 `1 + (2x Edzettség) perc` ideig bírod a víz alatt
+🌟 `1 + (2x Edzettség) perc` (legalább `1` perc) ideig bírod a víz alatt
 
 ---
 
@@ -14294,6 +14291,7 @@ A mechanikus szerkezetek ismerete sok esetben lehet megkövetelt tudás.
 - [Csapdaállítás](../kepzettsegek.szekunder/csapdaallitas.md): mechanikus csapdák állításához követelmény lehet a Mechanika
 - [Kézművesség](../kepzettsegek.szekunder/kezmuvesseg.md): egyes kézműves szakmák igényelhetik
 - [Kvantikum](../kepzettsegek.szekunder/kvantikum.md): "Rittyentettem egy átemelő darut, amivel könnyebb lesz az öntözés."
+- [Lexikum](../kepzettsegek.szekunder/lexikum.md): Mechanikus zárak készítése. **Nem** helyettesíti a [Zárnyitás](../kepzettsegek.szekunder/zarnyitas.md) képzettséget
 
 ### Bónuszt ad erre
 
@@ -14467,11 +14465,13 @@ Mi tartozik bele ebbe az ismeretbe? Az adott ősi kultúrkörön belül:
 - [Rejtjelfejtő](../fortelyok.szabad/rejtjelfejto.md) fortély
 - [Történelemismeret](tortenelemismeret.md) fortély
 
-### Kiterjeszti ezt
+### Kiterjeszti ezeket
 
 - [Értékbecslés](../kepzettsegek.szekunder/ertekbecsles.md): Az adott **Ősi kultúrkör** idejében készült műkincsek felismerése, értékük felmérése.
+- [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md): Ennek ismerete nélkül **nem** tudsz az adott ősi kultúrkör stílusában alkotni egyik művészeti ágban sem.
 - [Lexikum](../kepzettsegek.szekunder/lexikum.md): Az adott, kapcsolódó **Ősi kultúrkör** ismerete néha (nem mindig) szükséges.
   Gyakran párban terjeszti ki például [Építészet](epiteszet.md) ÉS **Ősi kultúrkör** fortély.
+- [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md): Ha érintett az adott ősi kultúrkör. Enélkül érvényes a levonás mindegyik művészeti ágra.
 
 ---
 
@@ -14648,7 +14648,7 @@ Olyan edzett vagy, hogy szinte a jég hátán is megélsz.
 
 - [Fizikai Státuszok](../082_statuszok.md#%EF%B8%8F-fizikai-1-f%C3%A1radts%C3%A1g-fejf%C3%A1j%C3%A1s) nálad `1 fokkal` enyhülnek. Pl. Kimerültség → Fáradtság.
 - Bármilyen áldatlan körülmények között is alszol, ugyanúgy ki tudod pihenni magad.
-- `Edzettség x 5` napig bírod élelem nélkül (víz nélkül nem!)
+- `Edzettség x 5` napig (legalább `5` napig) bírod élelem nélkül (víz nélkül nem!)
 
 ---
 
@@ -14694,7 +14694,7 @@ A fortély nélkül történelmi témában nem dobhatsz próbát [Lexikum](../ke
 
 - A [Lexikum](../kepzettsegek.szekunder/lexikum.md) és [Hadászat](../kepzettsegek.primer/altalanos/hadaszat.md) próbákra jár a Kiterjesztés-szabályban leírt 2. fokos bónusz.
 - Már magában foglalja az ősi kultúrák ismeretét is - de **csak a történelmüket** és legendáikat!
-- FONTOS: Ha az ősi kultúrák egyéb aspektusaira is kíváncsi vagy, akkor a Történelemismeret mellett az [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortélyra IS szükséged van a **Lexikum** képzettség kiterjesztésénél (`E`).
+- FONTOS: Az ősi kultúrák egyéb aspektusaihoz (pl. szokások, jelképek) az [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély terjeszti ki a **Lexikum** képzettséget (`N`). Ha a kérdés egyben történelmi is, mindkét fortély szükséges.
 
 ---
 
@@ -17120,20 +17120,20 @@ A [Lopakodás/rejtőzés](../kepzettsegek.primer/altalanos/lopakodas_rejtozes.md
 
 ### Alapeset
 
-Az [Íjászat, Lövészet, Ostromlövészet](../kepzettsegek.primer/harci/tavolsagi_harcmodor.md) képzettséget [csoportos fizikai képzettségpróba](../030_06_02_csoportos_kepzettsegproba.md#️-1-csoportos-fizikai-képzettségpróba) szerint használjuk íjász/lövész alakzatok esetén.
+[Területlövésnél](../077_teruletloves.md) a lövészek **átlagos** [Íjászat / Lövészet](../kepzettsegek.primer/harci/tavolsagi_harcmodor.md) szintje számít.
 
 <br />
 
 ### 1. fok
 
-A [Harc alakzatban](../065_04_harc_alakzatban.md) fejezet szerint kiszámolt **Távolsági harcmodor** értéket egy jó parancsnok képes koordinálásával megemelni.
+Egy jó parancsnok összehangolja a lövészeket, így a célpontok nehezebben ússzák meg a [Területlövést](../077_teruletloves.md).
 
 🔒 **Követelmény**:
 
-- Íjászat/Lövészet/Ostromlövészet - `6.szint`
+- Íjászat/Lövészet - `6.szint`
 - Összeszokott tagokat igényel
 
-🌟 `+2` bónusz az **Alakzatszintre**
+🌟 Területlövésnél `-2` a célpontok dobására
 
 <br />
 
@@ -17141,10 +17141,10 @@ A [Harc alakzatban](../065_04_harc_alakzatban.md) fejezet szerint kiszámolt **T
 
 🔒 **Követelmény**:
 
-- Íjászat/Lövészet/Ostromlövészet - `9.szint`
+- Íjászat/Lövészet - `9.szint`
 - Összeszokott tagokat igényel
 
-🌟 `+4` bónusz az **Alakzatszintre**
+🌟 Területlövésnél `-4` a célpontok dobására
 
 ---
 
@@ -17520,9 +17520,10 @@ Mi tartozik bele ebbe az ismeretbe? Az adott kultúrkörön belül:
 
 ### Kiterjeszti ezeket
 
-- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md): enélkül érvényes a levonás mindegyik lenti művészeti ágra.
+- [Álcázás/álruha](../kepzettsegek.szekunder/alcazas_alruha.md)
+- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md): Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában előadni egyik művészeti ágban sem.
 - [Etikett](../kepzettsegek.szekunder/etikett.md): Nélküle általános etikett szabályokra és megérzéseidre támaszkodsz csak. Ha ismered az adott kultúrkört, akkor nincs levonás.
-- [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md): enélkül érvényes a levonás mindegyik alá tartozó művészeti ágra.
+- [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md): Ennek ismerete nélkül **nem** tudsz az adott kultúrkör stílusában alkotni egyik művészeti ágban sem.
 - [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md): enélkül érvényes a levonás mindegyik alá tartozó művészeti ágra.
 - [Lexikum](../kepzettsegek.szekunder/lexikum.md): Az adott, kapcsolódó **Kultúrkör** ismerete sokszor (nem mindig) szükséges, hiánya esetén jár a standard levonás.
 - [Városi jártasság](../kepzettsegek.szekunder/varosi_jartassag.md): Az adott kultúrkör ismerete képes pótolni a Helyismeret hiányát. Ha ez megvan, de az nem, akkor sem jár a levonás.
@@ -17705,8 +17706,11 @@ Minden nyelvet, amit legalább **Alap** szinten beszélsz, képes vagy olvasni �
 - [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély
 - [Kultúrkör](kulturkor.md) fortély
 - [Szájról olvasás](../fortelyok.altalanos/szajrol_olvasas.md) fortély
-- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md) képzettség
-- [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md) képzettség
+
+### Kiterjeszti ezeket
+
+- [Előadóművészet](../kepzettsegek.szekunder/eloadomuveszet.md): az adott nyelv, ha érintett (Színjátszás, Irodalom, Éneklés esetén)
+- [Művészetismeret](../kepzettsegek.szekunder/muveszetismeret.md): Udvari fok (ahol szükségesnek érezzük)
 
 ---
 
@@ -18547,7 +18551,7 @@ A passzív fogyasztásra (Művészetismeret) csak a "[Nyelvismeret](../fortelyok
 ### Kapcsolódik
 
 - [Hamisítás](../fortelyok.altalanos/hamisitas.md) fortély: ha hamisított, vagy annak sejtett művel van dolgod. Ekkor ennek hiánya is levonást okoz.
-- [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély: Ha érintett az adott ősi kultúrkör. Ekkor ennek hiánya is levonást okoz.
+- [Ősi kultúrkör](../fortelyok.altalanos/osi_kulturkor.md) fortély: Ha érintett az adott ősi kultúrkör. Hiányában alkotni **nem** tudsz a stílusában, felismerni csak levonással.
 - [Hamisítás és felismerése](../szituaciok/hamisitas_es_felismerese.md) szituáció
 
 ---
@@ -21210,7 +21214,7 @@ Szerencséjére a testőr elégnek találja a megtorlást és felzárkózik gazd
 
 ## Sebesülés
 
-Ha a karakter találatot kap, harcértékeit - fizikumától függően - levonások sújtják. Persze a seb, ami egy nyeszlett alakot az összeesés szélére sodor, még bőven belefér egy edzett korgnak. A fentiek modellezésére kerültek bevezetésre a **Sebesülés kategóriák**.
+Ha a karakter megsebesül, **Támadó Értékét** - fizikumától függően - levonások sújtják. Persze a seb, ami egy nyeszlett alakot az összeesés szélére sodor, még bőven belefér egy edzett korgnak. A fentiek modellezésére kerültek bevezetésre a **Sebesülés kategóriák**.
 
 ---
 
@@ -21316,6 +21320,8 @@ Különbséget teszünk harcon belüli és azon kívüli fájdalomtűrés közö
 ### `1.` Fájdalomtűrés harc közben
 
 Ha harc közben más sebesülés kategóriába (`S`) lép a karakter, akkor statikus `TÉ` levonást kap büntetésül. Az első (`S1`) kategóriában lévő karaktert még nem sújtják negatív módosítók, sérülése – számára – olyan könnyű, ami még nem akadályozza a harcban. Az `S2`, `S3` és `S4` kategóriákba kerülve viszont már `TÉ` büntetések sújtják.
+
+🔆 A harcértékek közül a sebesülés kategóriák **csak** a `TÉ`-t csökkentik, a `VÉ`-t nem.
 
 ```
 TÉ levonás alap
@@ -21562,6 +21568,8 @@ A Támadó Érték szimbolizálja a harcos azon tulajdonságát, hogy az adott f
 + Több-támadás levonása
     Ha legalább 2 támadásod van:
     fix TÉ:-3 minden támadásra (1.-re is)
++ Sebesülés levonása
+    S2, S3, S4 kategóriában
 + Speciális
   - Fortélyokból adódó módosítók
   - Harci helyzetből adódó módosítók
@@ -21609,8 +21617,9 @@ A Védő Érték szimbolizálja a karakter közelharcban nyújtott azon képess�
     csak értékének fele számít be.
 + Speciális
     - Harc során bekövetkező csökkenés
-      (nem sebző találat esetén)
     - Sebesülésből adódó csökkenés
+      (találatonként -3)
+      Pihenéssel mindkettő visszatér.
     - Fortélyokból adódó módosítók
     - Harci helyzetből adódó módosítók
       (harc alulról, harc megrendülten, stb)
@@ -21863,6 +21872,11 @@ Tehát ha **Akció** helyett **is** mozogsz, akkor ez a maximálisan megtehető 
 ```
 2x (5 + Gyorsaság) méter
 ```
+
+### Akció elvesztése
+
+Ha egy szabály cselekedete Akciót igényel (pl. szabadulás, kihúzás), akkor csak a körből hátralévő támadásaidat veszíted el.\
+A már leadott támadásaidat nem érinti. Ha nincs már több támadásod (vagy már varázsoltál), akkor a következő kör Akcióját veszíted el.
 
 <br />
 
@@ -22265,8 +22279,8 @@ Lásd: [Fárasztó taktika](065_02_harci_taktikak.md#fárasztó-taktika-)
 ```
 1 kör nyugodt pihenéssel töltött idő
   → visszatér a harcban
-    elvesztett VÉ
-  → seb okozta csökkenés megmarad
+    elvesztett összes VÉ
+    (sebesüléstől elvesztettek is)
 ```
 
 ```
@@ -22922,6 +22936,8 @@ Tűz: x2 SP
 ## Védő Érték regenerálódása
 
 A karakternek minimum `1 kör`, zavartalan, ellazult, nyugodt, fenyegetéstől mentes testi ÉS szellemi pihenésre van szüksége, hogy visszanyerje **Védő Értékét**.
+
+🔆 Ilyenkor a harcban elvesztett **összes** `VÉ` visszatér, a találatoktól elvesztett is.
 
 Ha például üldözik és ő megbújik egy kis beugróban, akkor Védő Értéke NEM regenerálódik, mert bármikor rajtaüthetnek, nem engedhet ki, figyelme továbbra is ki van hegyezve.
 
@@ -25242,7 +25258,6 @@ Alakzatharchoz jelentős helyre van szükség. Épületen belül, csatornában, 
 Ha van a csoportban olyan, aki a lentiek közül valamelyikkel bír - és elvállalja a vezetést -, az bónuszt ad a lenti Támadószint, Védekezőszint számításánál:
 
 - [Vezető: Alakzatparancsnok](fortelyok.harci/vezeto_alakzatparancsnok.md)  (gyalogos alakzat esetén)
-- [Vezető: Íjászparancsnok](fortelyok.harci/vezeto_ijaszparancsnok.md)  (íjász/lövész alakzat esetén)
 - [Vezető: Lovaskapitány](fortelyok.harci/vezeto_lovaskapitany.md)  (lovas alakzat esetén)
 - [Vezető: Léglovaskapitány](fortelyok.harci/vezeto_leglovaskapitany.md)  (léglovas alakzat esetén)
 
@@ -26149,9 +26164,6 @@ Harcoló felek között, vagy akár veled harcolni vágyó ellenfél mellett els
   - Erő különbség:
     - `+2`: Erő Tulajdonság min `2` ponttal magasabb
     - `-2`: Erő Tulajdonság min `2` ponttal alacsonyabb
-  - Pajzsos ellenfél:
-    - `-1`: Közepes pajzs
-    - `-2`: Nagy pajzs
   - Fegyver:
     - `+2`: [Manőver Áttörés alkalmas](068_01_03_fegyver_extrak.md#manőver-áttörés-alkalmas) fegyver-extra ÉS [Manőverfókuszok: Kitörés](fortelyok.harci/manoverfokuszok_kitores.md) fortély felvéve
 
@@ -26334,16 +26346,15 @@ Harc közben kirúgod ellenfeled lábát, vagy nekifutásból felökleled. A hat
 
 ### Lábkirántás szálfegyverrel
 
-Csak kétlábú ellenfelek ellen alkalmazható, több lábbal rendelkező ellenfélnél [Földrevitellel](#földrevitel) kell próbálkoznod.
-
 - Nehézség: `6`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény: Lándzsavívás – `6.szint`
 - 🟥 Erős követelmény:
   - Szálfegyver használata
   - Csak kétlábú ellenfelek ellen (több lábbal rendelkezőnél [Földrevitel](#földrevitel))
-- Súlyos / nehézpáncélos ellenfélnél opcionális Erő ellenpróba (KM dönt). Ez a tényező kevésbé hangsúlyos, mint a sima **Gáncsolásnál**.
 - Helyzetfüggő módosítók:
+  - Ellenfél:
+    - `-3`: Súlyos / nehézpáncélos
   - Fegyver:
     - `+2`: [Manőver Lábkirántás könnyebb](068_01_03_fegyver_extrak.md#manőver-lábkirántás-könnyebb) fegyver-extra
 
@@ -26767,7 +26778,7 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 Átjutva a nagyobb fegyverek fenyegetésén testközelbe lavírozod magad.
 
-- Nehézség: `9`
+- Nehézség: `8`
 - Fázisok: `Megakasztás, Ellenpróba`
 - 🟥 Erős követelmény:
   - Belharcos fegyver és **Közelharc** harcmodor használata
@@ -26776,13 +26787,11 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
   - Ellenfél helyzete:
     - `+4`: Ellenfél háttal áll
   - Ellenfél pajzsa:
-    - `-2`: Kis pajzs
-    - `-4`: Közepes pajzs
-    - `-6`: Nagy pajzs
+    - `-1`: Kis pajzs
+    - `-2`: Közepes pajzs
+    - `-3`: Nagy pajzs
 
 **Hatás**: Sikeresen bekerültél belharcba, innentől a **[Belharci helyzetnél](065_03_02_semleges_helyzetek.md#belharci-helyzet)** leírt módosítók érvényesülnek.
-
-🔆 **Nagy siker**: `4`-gyel túldobott Ellenpróbánál még sebző **Megakasztás** támadást elszenvedve is bekerülsz belharci szituációba, szóval mindenképp dobjatok Ellenpróbát.
 
 🔆 Az ellenfél dönthet úgy, hogy szándékosan beenged belharcba → nincs szükség a Manőverre.
 
@@ -27342,7 +27351,7 @@ Hátasoddal vadul forgolódsz, amely ki-kirúg ide-oda, borzasztó nehéz közel
 - Hatás:
   - Soron kívüli megelőző `(M)egakasztást` dobhatsz **minden** veled harcérintkezésben levő ellenfeled ellen.
   - Ha a támadás sikeres, az ellenfél elveszíti a támadást, de nem sebződik. Látható, hogy így főleg a feléd irányuló támadásokat háríthatod el.
-  - Távolsági Védő Értéked számításánál a [Szorzó - Mozgás módosítód](072_02_tavharc_ve_szorzo.md#szorzó---mozgás-módosító-célpont) **Kiszámíthatatlan** (`6x`) lesz.
+  - Távolsági Védő Értéked számításánál a [Szorzó - Mozgás módosítód](072_02_tavharc_ve_szorzo.md#szorzó---mozgás-módosító-célpont) **Kiszámíthatatlan** lesz.
 
 <br />
 
@@ -28009,13 +28018,18 @@ Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:  Kisebb hajítófegyver
-             Cél Pajzs-VÉ: -3 (kihúzásig)
-             Harci helyzet: Blokkolt - közepesen
+        Cél Pajzs-VÉ: -3
+        Harci helyzet: Blokkolt - közepesen
+        Kihúzás: 1 Akció elhasználásával
+        (1. támadás utáni 'maradék' is elég,
+        ha van még támadás)
 ```
 
 Hajítófegyver, pajzsba dobva megakad benne és akadályozza annak használatát.
 
 Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Pajzsbénító - szálfegyver
 
@@ -28025,13 +28039,18 @@ Táp:     +2
 Állapot: aktív
 Feltétel: cél pajzsot használ; Célzó dobás találat: pajzsot
 Hatás:  Szálfegyver
-             Cél Pajzs-VÉ: -5 (kihúzásig)
-             Harci helyzet: Blokkolt - erősen
+        Cél Pajzs-VÉ: -5
+        Harci helyzet: Blokkolt - erősen
+        Kihúzás: 1 Akció elhasználásával
+        (1. támadás utáni 'maradék' is elég,
+        ha van még támadás)
 ```
 
 Hajított szálfegyver (dárda, pilum): a pajzsba fúródva a nyele lehúzza a pajzsot, és használhatatlanná teszi.
 
 Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Pajzs megkerülése
 
@@ -28105,13 +28124,16 @@ Táp:     +4
 Állapot: aktív
 Feltétel: Célzó dobás találat
 Hatás:    Harci helyzet: Blokkolt - erősen
-             (amíg a célpont egy Akcióval
-             ki nem szabadítja magát)
+          Szabadulás: 1 Akció elhasználásával
+          (1. támadás utáni 'maradék' is elég,
+          ha van még támadás)
 ```
 
 A célpontra borul, és erősen akadályozza a mozgásban. Példa: Dobóháló.
 
 Harci helyzet: [Blokkolt - erősen](065_03_03_negativ_helyzetek.md#blokkolt---erősen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Távharc Értékek csak készítő kezében
 
@@ -28134,13 +28156,16 @@ Táp:     +2
 Állapot: aktív
 Feltétel: Célzó dobás találat
 Hatás:    Harci helyzet: Blokkolt - közepesen
-             (amíg a célpont egy Akcióval
-             ki nem szabadítja magát)
+          Szabadulás: 1 Akció elhasználásával
+          (1. támadás utáni 'maradék' is elég,
+          ha van még támadás)
 ```
 
 A célpontra szorul, és akadályozza a mozgásban. Példa: Lasszó.
 
 Harci helyzet: [Blokkolt - közepesen](065_03_03_negativ_helyzetek.md#blokkolt---közepesen)
+
+Akció elvesztése: [Akció elvesztése](063_01_harci_kor.md#akció-elvesztése)
 
 ### Távharc Közeli célra pontos
 
@@ -33101,7 +33126,11 @@ Szorzó =
 + Méret módosító  (célponté)
 + Észlelhetőség   (célponté)
 + Szél ereje
+
+(legalább 1)
 ```
+
+🔆 Ha az összeg `1` alá kerülne (pl. nagy, álldogáló célpont), a **Szorzó** értéke akkor is `1`.
 
 ---
 
@@ -33261,23 +33290,6 @@ A célpont távolsági `Védő értéke` reprezentálja eltalálásának nehézs
 Támadó          Célpont
 CÉ + k20   vs   Távolsági VÉ
 ```
-
-<br />
-
-#### 🔆 Speciális eset: Szorzó értéke `1` alá kerülne
-
-Ritkán fordul elő, leggyakrabban álldogáló, nagy méretű célok esetén. Ilyenkor a `Védő Érték` negatív értéket is felvehet a negatív **Szorzó** miatt. Ez nem gond, hiszen a `CÉ` alap `-15` alappal indul, viszont a célpont `VÉ` számítása módosul:
-
-```
-Célpont VÉ =
-  Cella
-    -   ──→ kivonás (!)
-  Szorzó
-
-(kivonás Szorzó negatív értéke miatt)
-```
-
-→ Ha a **Szorzó** értéke éppen `0`, a célpont `Védő Értéke` akkor is kiszámolható a fenti képlettel.
 
 ---
 
@@ -33732,47 +33744,90 @@ Kapcsolódik: [Lövéskitérés](073_tavharci_taktikak.md#lövéskitérés)
 
 ## Területlövés
 
-Ha több íjász próbál egy területet megszórni, tehát nem direkt célzott lövést leadni, akkor egyszerűsített játékmechanikát alkalmazunk. Csak íjakkal alkalmazható, nyílpuskával **nem**.
+Ha több íjász vagy nyílpuskás próbál egy területet megszórni, tehát nem direkt célzott lövést leadni, akkor egyszerűsített játékmechanikát alkalmazunk. Csak íjakkal és nyílpuskákkal alkalmazható.
 
 ```
-K: lövészek átlagos
-   Távolsági harcmodor képzettsége
+K: Lövészek átlagos
+   Íjászat / Lövészet
+   harcmodor szintje ↓
+```
+
+⚜️ Minden területen tartózkodó **Célpont** egyénileg dob ugyanarra az **Alap** értékre, amit a KM számít ki!
+
+```
+Nehézség: 10
+    vs
+Alap + k20 + Pajzs
+            (ha van, a lövészek
+             felé tartva)
+
+Alap =
+  + Távolság / 10 ↓
+  + Lövészek aránya
+  - K
+  - Vezető: Íjászparancsnok: (2 fokonként)
 ```
 
 ```
-Célszám =
-   + 10
-   + (Távolság / 20) ↓
-   - (K / 3) ↓
-   - Lövészek száma
-   + 3: Kis pajzs (lövészek felé tartva)
-   + 6: Közepes pajzs
-   + 9: nagy pajzs
+Pajzs
+  +3: Kis pajzs
+  +6: Közepes pajzs
+  +9: Nagy pajzs
 ```
 
 ```
-Célpont dob!
-k20  vs  Célszám
+Lövészek aránya (célpontokhoz képest)
+  +6: jelentősen kevesebben
+  +3: kevesebben
+   0: ugyanannyian
+  -3: több lövész
+  -6: sokkal többen
+      (lövészosztag)
 ```
 
-⚜️ Minden területen tartózkodó **Célpont** dob `k20` kockával egyénlieg: amennyiben dobása eléri a Célszámot, akkor eltalálja egy lövedék.
+🔆 A pajzs kivételével minden módosító közös: elég egyszer összeadni, a KM pedig bemondja a célpontoknak. Körönként dobnak, amíg lövik őket és hatótávon belül vannak. Ne legyünk kegyetlenek, ha megvan a távolság és hőseink aktívan menekülnek, elég lehet `1-2` kör is.
 
-### Több találat
+🔆 Nyílpuskával az [újratöltés](075_nyilpuskak_ujratoltese.md) miatt alapesetben csak minden `2.körben` lőnek.
+
+Kapcsolódik: [Vezető: Íjászparancsnok](fortelyok.harci/vezeto_ijaszparancsnok.md) fortély, ha van ilyen a lövészek közt.
+
+### Találatok száma
 
 ```
-Minden +3-mal túldobott Célszám:
-  +1 találatot kap az adott célpont
+Dobás végeredménye
+(módosítókkal együtt)
+
+10 vagy több : megúsztad
+0-9          : 1 találat ért
+0 alatt      : 2 találat ért
 ```
 
 ### Sebzés
 
-A támadó csapat egységes íjtípust választ, minden találat ezzel sebez.
+A támadó csapat egységes fegyvertípust választ, minden találat ezzel sebez. Mesterfegyver és Erőbónuszok nem számítanak.
 
 ```
 Sebzés találatonként =
-  + Választott íj sebzése
-  + Lövészek átlagos Erőbónusza ↓
-  + Lövészek átlagos Mesterfegyver bónusza ↓
+  k20 + Választott fegyver sebzése
+```
+
+### ⚡Példa
+
+`10` íjász lő `4` célpontra, `60` méterről. Az íjászok átlagos szintje `6`, parancsnokuk nincs.
+
+```
+Alap = -6
+  +6: Távolság (60m / 10)
+  -6: sokkal többen (lövészosztag)
+  -6: K
+```
+
+```
+Dobás: 17 - 6     = 11: megúszta
+Dobás: 12 - 6     =  6: 1 találat
+Dobás:  9 - 6 + 6 =  9: 1 találat
+            (közepes pajzs)
+Dobás:  3 - 6     = -3: 2 találat
 ```
 
 ---
@@ -37869,7 +37924,8 @@ Lezárt állapotban (fiolában, tablettában, stb) eddig áll el.
 ```
 
 ```
-+2: Sűrű: kis mennyiség is elég 1 adaghoz
++2: Sűrű: 1 teljes adag kevés anyagban
+    is elfér, nehezebb észrevenni
 +3: Színtelen
 +3: Szagtalan/ízetlen (egyben értendő)
 -3: nem baj, ha büdös / feltűnő ízű
@@ -38094,11 +38150,11 @@ Ezeket a **dobásmódosítókat** a KM adja hozzá az áldozat dobásához fejbe
 ```
 -3: Színtelen
 -3: Szagtalan
+-2: Sűrű
 
 +3: büdös / feltűnő ízű
 
--3: Kis adag
--3: Kis adag és "Sűrű"
+-2: Kis adag
 +3: Nagy adag
 ```
 
@@ -38117,11 +38173,11 @@ Ezeket a **dobásmódosítókat** a KM adja hozzá az áldozat dobásához fejbe
 ```
 -1: Színtelen
 -1: Szagtalan
+-1: Sűrű
 
 +1: büdös / feltűnő ízű
 
 -1: Kis adag
--1: Kis adag és "Sűrű"
 +1: Nagy adag
 ```
 
@@ -38207,7 +38263,7 @@ A  [Méregérzékelés](145_meregerzekeles.md) és [Méregazonosítás](146_mere
 
 ```
 → (1) Erősség:       10 (a legerősebb)
-→ (2) Súlyosság:      1 (Alvás)
+→ (2) Súlyosság:      4 (Alvás)
 → (3) Hatáskezdet:   +5 (Azonnal)
 → (4) Hatástartam:   +3 (pár óra)
 → (5) Bomlási idő:    4 (1 nap folyadékban)
@@ -38217,7 +38273,7 @@ A  [Méregérzékelés](145_meregerzekeles.md) és [Méregazonosítás](146_mere
 ```
 
 ```
-Komplexitás: 23
+Komplexitás: 26
  → Biztos tudás: Mk 9
 ```
 
@@ -38234,6 +38290,7 @@ A méregellenállást `10` ellen (**méreg erőssége**) kell dobni, még egy ki
 ```
 → (1) Erősség:        6
 → (2) Súlyosság:      5 (Halál)
+     +2: 2 fokkal enyhébb (kábultság, részleges bénulás)
 → (3) Hatáskezdet:   +4 (Következő körben)
 → (4) Hatástartam:   +2 (harc végéig / rövid jelenet)
 → (5) Bomlási idő:    2 (10 perc a pengére locsolva)
@@ -38243,11 +38300,11 @@ A méregellenállást `10` ellen (**méreg erőssége**) kell dobni, még egy ki
 ```
 
 ```
-Komplexitás: 19
+Komplexitás: 21
  → Biztos tudás: Mk 7
 ```
 
-🔆 A fenti fegyverméreg erőssége az átlagosnál kicsit erősebbnek mondható, de egy magas Edzettséggel bíró áldozat jó eséllyel megússza az elsődleges hatását (halál) és "csak" lebénul, vagy erős bódulatba kerül.
+🔆 A fenti fegyverméreg erőssége az átlagosnál kicsit erősebbnek mondható, de egy magas Edzettséggel bíró áldozat jó eséllyel megússza az elsődleges hatását (halál) és "csak" részlegesen lebénul, vagy kábult lesz ([Másodlagos hatás](141_mereggenerator.md#másodlagos-hatás)).
 
 Fontos, hogy amennyiben 10 percen belül nem kerül a pengéről véráramba, akkor nagyon gyorsan elveszíti hatóerejét.
 
@@ -38304,7 +38361,7 @@ A vajákos a **Kimutatási idő** (`0`) és az **Elállás** (`0`) értékeivel 
 Gyenge emésztőrendszeri étel/italméreg.
 
 ```
-→ (1) Erősség:         2
+→ (1) Erősség:         3
 → (2) Súlyosság:       1 (Enyhe rosszullét, hányás)
 → (3) Hatáskezdet:    +1 (1 napon belül - lassú)
 → (4) Hatástartam:    +3 (pár óra, elhúzódó)
@@ -38315,10 +38372,10 @@ Gyenge emésztőrendszeri étel/italméreg.
 ```
 
 ```
-Komplexitás: 9
+Komplexitás: 10
 ```
 
-Olcsó, közönséges szer: hasi görcsöt, hasmenést okoz, de Életerőt nem fogyaszt. Sikeres Méregellenállás esetén is marad néhány óra enyhe rosszullét (ez a méreg Súlyosság-hatása, nem külön másodlagos hatás). Arra jó, hogy valakit jó időre helyhez kössön - őrszolgálatot, utazást ellehetetlenítsen. Kezdő méregkeverő is kikeveri.
+Olcsó, közönséges szer: hasi görcsöt, hasmenést okoz, de Életerőt nem fogyaszt. Arra jó, hogy valakit jó időre helyhez kössön - őrszolgálatot, utazást ellehetetlenítsen. Kezdő méregkeverő is kikeveri.
 
 <br />
 
@@ -39220,18 +39277,19 @@ Képzőművészet + Érzékenység
       vs
 🔆Felismerő
 Értékbecslés + Intelligencia
-
 ```
 
 ```
-+ mindkettőre kiterjesztés:
-  Hamisítás kiterjesztés (N)
-  Kultúrkör fortély (N)
+🔆Készítő kiterjesztései
+  🟨 Hamisítás
+  🟥 Kultúrkör
+  🟥 az érintett művészeti ág:
+     Festészet / Kalligráfia / Szobrászat
 
-+ valamelyikre kiterjesztés ezekből:
-  Festészet fortély (N)
-  Kalligráfia fortély (N)
-  Szobrászat fortély (N)
+🔆Felismerő kiterjesztései
+  🟨 Hamisítás
+  🟨 az érintett művészeti ág:
+     Festészet / Szobrászat
 ```
 
 → Képzettség: [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md)\
@@ -39252,14 +39310,17 @@ Művészetismeret + Intelligencia
 ```
 
 ```
-+ mindkettőre kiterjesztés:
-  🟨 Hamisítás fortély
-  🟥 Kultúrkör fortély
+🔆Készítő kiterjesztései
+  🟨 Hamisítás
+  🟥 Kultúrkör
+  🟥 az érintett művészeti ág:
+     Festészet / Kalligráfia / Szobrászat
 
-+ valamelyikre kiterjesztés ezekből:
-  🟥 Festészet fortély
-  🟥 Kalligráfia fortély
-  🟥 Szobrászat fortély
+🔆Felismerő kiterjesztései
+  🟨 Hamisítás
+  🟨 Kultúrkör
+  🟨 az érintett művészeti ág:
+     Festészet / Kalligráfia / Szobrászat
 ```
 
 → Képzettség: [Képzőművészet](../kepzettsegek.szekunder/kepzomuveszet.md)\
@@ -39971,27 +40032,27 @@ A lépést elérte, de nem bírja már a testsúlyát rendesen áthelyezni, a vi
 
 ⚙️ Tetves [Vállalást](../030_06_01_kepzettsegproba.md#v%C3%A1llal%C3%A1s-%C3%A9s-kritikus-hiba) alkalmaz a maximálisan lehetséges `+3` értékkel - ezzel nullázza is a fenti `-3` büntetést.
 
+⚙️ Még a dobás előtt úgy dönt, beveti `+2`-es **Erő** Tulajdonságát, hogy csökkentse a Vállalás kockázatát (kötelezően az összes pontot fel kell használnia).
+
+⚙️ Az `Erő` Tulajdonsága egy alapos pihenésig `0` értékre csökken.
+
 ```
 15 (Nehézség)
 vs
-9 + k10
+10 + k10
   +7 (Mászás)
-  +2 (Erő)
+  +3 (Edzettség)
   -3 Mentődobás büntetése
   +3 Vállalás 🔆
 ```
 
 ```
 k10 dobás
-🎲 6 → (15  vs  15)
+🎲 6 → (16  vs  15)
    → épphogy megvan ✅
 ```
 
 ### Vállalás dobás
-
-⚙️ Tetves úgy dönt, beveti `+2`-es **Erő** Tulajdonságát, hogy csökkentse a Vállalás kockázatát (kötelezően az összes pontot fel kell használnia).
-
-⚙️ Az `Erő` Tulajdonsága az aktuális jelenet idejére `0` értékre csökken.
 
 ```
 k6
@@ -40008,31 +40069,15 @@ Tetves minden erejét bevetve felgyűrte magát a `11 cm` széles kiszögellésr
 
 ---
 
-## ⚙️ [Megállás és pihenés a falon rontás után](../kepzettsegek.szekunder/maszas.md#megállás-és-pihenés-a-falon-rontás-után)
+## ⚙️ [Pihenés a falon](../kepzettsegek.szekunder/maszas.md#pihenés)
 
-Ez **2 biztos tudást** igényel, hogy meg tudja-e tartani magát tartósan. Ebben segíti a **perem** és az **ék**.
-
-### 1️⃣ **Edzettség** Tulajdonságpróba: Nagyon nehéz (`6`)
+Meg tudja-e tartani magát tartósan? Dobni nem kell, **biztos tudásból** kell meglennie. Ebben segíti a **perem** és az **ék**.
 
 ```
-+3: Edzettség
+Nehézség: Rendkívül nehéz (18)
 
-Helyzetfüggő módosítók
-+2: Ék
-+1: Perem
-```
-
-```
-
-(6 + k6)  vs  6
-→ megvan biztos tudásból ✅
-```
-
-### 2️⃣ **Mászás** képzettségpróba : Nagyon nehéz (`18`)
-
-```
  7: Mászás szint
-+3: Ügyesség
++3: Edzettség
 
 Helyzetfüggő módosítók
 +6: Ék
@@ -40040,13 +40085,13 @@ Helyzetfüggő módosítók
 ```
 
 ```
-(19 + k10)  vs  18
+19  vs  18
  → megvan biztos tudásból ✅
 ```
 
 A biztosítás miatt megy a pihenés és sokkal könnyebb lesz elrugaszkodni is.
 
-Az ék és a perem együtt ad annyit ami már rég biztos tudásból megvan, lehet pihenni, pár perc múlva visszatér az eredeti **Erő** Tulajdonság értéke (`+2`) és utána sokkal könnyebb lesz elrugaszkodni is.
+Az ék és a perem együtt ad annyit ami már rég biztos tudásból megvan, lehet pihenni. Ez alapos pihenésnek számít: visszatér az eredeti **Erő** Tulajdonság értéke (`+2`) és utána sokkal könnyebb lesz elrugaszkodni is.
 
 ⚙️ Ha egy nem képzett mászót tesznek ugyanide, annak nem lesz meg a biztos tudása a pihenéshez, és azon túl, hogy nem tudja visszanyerni az **Erő** Tulajdonságát sem, jó eséllyel leesik.
 
@@ -40712,6 +40757,7 @@ Mindenki az adott látási viszonyoknak megfelelő módosítókkal harcol:
 
 ```
 1 + Edzettség perc
+  (legalább 1 perc)
 ```
 
 → Fortély: [Úszás](../fortelyok.altalanos/uszas.md) - `1.fok` **követelmény**
