@@ -43,11 +43,6 @@ manőverek:
       sorok:
         - { érték: 2, leírás: "Erő Tulajdonság min 2 ponttal magasabb" }
         - { érték: -2, leírás: "Erő Tulajdonság min 2 ponttal alacsonyabb" }
-    - kategória: "Pajzsos ellenfél"
-      mód: "single"
-      sorok:
-        - { érték: -1, leírás: "Közepes pajzs" }
-        - { érték: -2, leírás: "Nagy pajzs" }
     - kategória: "Fegyver"
       mód: "single"
       sorok:
@@ -739,9 +734,9 @@ manőverek:
     - kategória: "Ellenfél pajzsa"
       mód: "single"
       sorok:
-        - { érték: -2, leírás: "Kis pajzs" }
-        - { érték: -4, leírás: "Közepes pajzs" }
-        - { érték: -6, leírás: "Nagy pajzs" }
+        - { érték: -1, leírás: "Kis pajzs" }
+        - { érték: -2, leírás: "Közepes pajzs" }
+        - { érték: -3, leírás: "Nagy pajzs" }
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
       sorok:

@@ -75,20 +75,6 @@
         ]
       },
       {
-        "kategória": "Pajzsos ellenfél",
-        "mód": "single",
-        "sorok": [
-          {
-            "érték": -1,
-            "leírás": "Közepes pajzs"
-          },
-          {
-            "érték": -2,
-            "leírás": "Nagy pajzs"
-          }
-        ]
-      },
-      {
         "kategória": "Fegyver",
         "mód": "single",
         "sorok": [
@@ -1929,15 +1915,15 @@
         "mód": "single",
         "sorok": [
           {
-            "érték": -2,
+            "érték": -1,
             "leírás": "Kis pajzs"
           },
           {
-            "érték": -4,
+            "érték": -2,
             "leírás": "Közepes pajzs"
           },
           {
-            "érték": -6,
+            "érték": -3,
             "leírás": "Nagy pajzs"
           }
         ]

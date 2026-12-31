@@ -45,9 +45,9 @@
   - Ellenfél helyzete:
     - `+4`: Ellenfél háttal áll
   - Ellenfél pajzsa:
-    - `-2`: Kis pajzs
-    - `-4`: Közepes pajzs
-    - `-6`: Nagy pajzs
+    - `-1`: Kis pajzs
+    - `-2`: Közepes pajzs
+    - `-3`: Nagy pajzs
 
 **Hatás**: Sikeresen bekerültél belharcba, innentől a **[Belharci helyzetnél](065_03_02_semleges_helyzetek.md#belharci-helyzet)** leírt módosítók érvényesülnek.
 

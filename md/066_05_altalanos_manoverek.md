@@ -62,9 +62,6 @@ Harcoló felek között, vagy akár veled harcolni vágyó ellenfél mellett els
   - Erő különbség:
     - `+2`: Erő Tulajdonság min `2` ponttal magasabb
     - `-2`: Erő Tulajdonság min `2` ponttal alacsonyabb
-  - Pajzsos ellenfél:
-    - `-1`: Közepes pajzs
-    - `-2`: Nagy pajzs
   - Fegyver:
     - `+2`: [Manőver Áttörés alkalmas](068_01_03_fegyver_extrak.md#manőver-áttörés-alkalmas) fegyver-extra ÉS [Manőverfókuszok: Kitörés](fortelyok.harci/manoverfokuszok_kitores.md) fortély felvéve
 
