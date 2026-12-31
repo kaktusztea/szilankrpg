@@ -16,6 +16,7 @@ Hajlékonyvért, vagy páncél nélkül
 ```
 
 ⚡ Példák össz fegyverméretre:
+
 - `1 db` hosszú kard.
 - `1 db` rövidkard + `1 db` tőr.
 
