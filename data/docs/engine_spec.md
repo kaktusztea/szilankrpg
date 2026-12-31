@@ -4580,7 +4580,7 @@ A két fél csatolása az `engine/harc/talalat.ts` + `engine/harc/tamadas-allapo
 - Csökkenésnél a „VÉ veszteség duplázódik" szorzó (helyzet / státusz) és a `maxVéCsökk` plafon él - ugyanaz, mint a Harc fül
   VÉ gombjánál (`useVeCsokkenes`, amely ezt hívja).
 - Regeneráció (md/064_02_09): `vé_csökkenés = MAX(0, vé_csökkenés - r)`. Forrás: fortély `vé_regeneráció` (flat) +
-  `vé_regeneráció_előző_kör` × az előző körben elvesztett (fáradás-) VÉ (Harcos elme 3. fok, Teljes Védekezés feltétellel).
+  `vé_regeneráció_előző_kör` × az előző körben elvesztett VÉ, a találatból eredő is (Harcos elme 3. fok, ha az előző körben Teljes Védekezésben volt).
 - Győzelmi szabály: `harc_feloldás.győzelmi_vé_visszanyerés` (3).
 
 ### 44.2 Támadás feloldása

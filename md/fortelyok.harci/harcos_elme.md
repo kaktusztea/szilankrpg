@@ -35,14 +35,25 @@ Visszanyersz: 2 VÉ
 🔒 **Követelmény**:
 
 - Harcmodor - `12.szint` (nem-távolsági)
-- [Teljes Védekezés Taktika](../065_02_harci_taktikak.md#teljes-védekezés-taktika) alkalmazása folyamatosan
 
-🌟 **Hatás**:
+🌟 **Hatás**: Minden kör elején
 
 ```
 Visszanyersz: 2 VÉ
-  + minden előző harci kör
-    során elvesztett VÉ-t is
+
+Ha előző körben
+Teljes Védekezés taktikában voltál:
+   + az abban a körben elvesztett
+     összes VÉ is visszatér
+```
+
+⚡ Példa: [Teljes Védekezés](../065_02_harci_taktikak.md#teljes-védekezés-taktika) után onnan folytatod, ahol az előző kört kezdted, `+2 VÉ`-vel.
+
+```
+Teljes VÉ: 45
+Előző kör elején: 40
+A körben elvesztettél 7 VÉ-t: 33
+Új kör elején: 33 + 7 + 2 = 42
 ```
 
 ---

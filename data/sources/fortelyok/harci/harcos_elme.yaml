@@ -44,13 +44,14 @@ fokok:
   - { cél: "vé_regeneráció", érték: 2, mód: "flat" }
 - fok: 3
   követelménytext:
-    - text: "Teljes Védekezés Taktika alkalmazása folyamatosan."
+    - text: "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 12.szint"
   követelmények: 
   - név: ["harcmodor/közelharc", "harcmodor/kardvívás", "harcmodor/rombolás", "harcmodor/lándzsavívás", "harcmodor/ostorharc"]
     érték: 12
     típus: "képzettség"
   hatástext: 
-  - text: "Visszanyersz: 2 VÉ + minden előző harci körben elvesztett VÉ-t is."
+  - text: "Minden kör elején visszanyersz: 2 VÉ."
+  - text: "Ha az előző körben Teljes Védekezés taktikában voltál: + az abban a körben elvesztett összes VÉ is visszatér."
   módosítók:
   - { cél: "vé_regeneráció", érték: 2, mód: "flat" }
   - { cél: "vé_regeneráció_előző_kör", érték: 1, mód: "flat", feltétel: "taktika:teljes_védekezés" }

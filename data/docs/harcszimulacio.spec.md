@@ -551,7 +551,7 @@ miatt meredeken), tehát a halálozási ütem gyorsul.
 ```
 kör_eleji_regeneráció(harcos):
     r = harcos_elme_fok(harcos)              # 1.fok → 1,  2.fok → 2
-    ha 3.fok ÉS folyamatos Teljes Védekezés:
+    ha 3.fok ÉS az előző körben Teljes Védekezésben volt:
         r = 2 + (az előző körben elvesztett teljes VÉ)
     harcos.állapot.vé_csökkenés = MAX(0, harcos.állapot.vé_csökkenés - r)
     # nincs külön seb-VÉ: a találatból eredő csökkenés is regenerálódik (KM, 2026-12-03)
@@ -1028,7 +1028,7 @@ Ezek nem harcértéket adnak, a szimulátornak külön kell kezelnie őket. (Az 
 
 | Fortély | Hatás | Szimulációs teendő |
 |---|---|---|
-| **Harcos elme** | 1.fok: kör elején +1 VÉ · 2.fok: +2 VÉ · 3.fok: +2 és az előző körben elvesztett teljes VÉ (folyamatos Teljes Védekezés mellett) | §5.4 regeneráció |
+| **Harcos elme** | 1.fok: kör elején +1 VÉ · 2.fok: +2 VÉ · 3.fok: +2, és ha az előző körben Teljes Védekezésben volt, az abban a körben elvesztett teljes VÉ is | §5.4 regeneráció |
 | **Fárasztás** | Fárasztó taktikánál `+1` extra VÉ csökkentés | §6.5 A) ág |
 | **Kaszabolás** | Harcképtelenné tett ellenfél után +1 soron kívüli támadás közeli ellenfélre; 1.fok: max 1×/kör, 2.fok: max 2×/kör | §6.5 G) ág |
 | **Elpusztíthatatlan** | 1.fok: 1 ÉP · 2.fok: 2 ÉP fordítható FP-vé sebesüléskor | §6.6 |

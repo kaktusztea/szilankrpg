@@ -3846,10 +3846,11 @@
       {
         "fok": 3,
         "hatás": [
-          "Visszanyersz: 2 VÉ + minden előző harci körben elvesztett VÉ-t is."
+          "Minden kör elején visszanyersz: 2 VÉ.",
+          "Ha az előző körben Teljes Védekezés taktikában voltál: + az abban a körben elvesztett összes VÉ is visszatér."
         ],
         "követelmény": [
-          "Teljes Védekezés Taktika alkalmazása folyamatosan."
+          "Közelharc VAGY Kardvívás VAGY Rombolás VAGY Lándzsavívás VAGY Ostorharc - 12.szint"
         ],
         "követelmények": [
           {
