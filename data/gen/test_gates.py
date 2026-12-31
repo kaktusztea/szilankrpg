@@ -28,6 +28,7 @@ from .validators import (
 )
 from .szituaciok import szituacio_hibak, szituacio_mapping
 from .fajok import keret_hibak
+from .proba_hatranyok import MD_FAJL, kesz_lista, lap_frissitve, lista_md
 from .listak import nyelv_hibak, tradicio_hibak, tavharc_szorzo_hibak
 from .hivatkozas import enyhites_hiba, id_hivatkozasi_hibak, manover_ref_hibak, kepz_ref_hiba, fortely_ids, modosito_tablak
 from .kiterjesztes_check import kiterjesztes_sync_hibak, kiterjesztes_leiras_hibak, md_tetel_leiras_van
@@ -657,6 +658,33 @@ class MdFegyverBlokk(unittest.TestCase):
         akadály = {w['név']: w['akadály'] for w in self.export.build()}
         self.assertEqual([akadály[n] for n in ('Kis Pajzs', 'Közepes Pajzs', 'Nagy Pajzs', 'Bot, hosszú', 'Pika, széles hegyű')], [0, 1, 2, 0, 2])
         self.assertIn('  Felszerelés pont: 2;  Akadály: 1\n', self.sync.blokk(self._fegyver('kétkezes', akadály=1, felszerelés_pont=2)))
+
+
+class ProbaHatranyokTeszt(unittest.TestCase):
+    """md/030_07: generated from the statuses (gen/proba_hatranyok.py), so a manual edit or a stale page fails."""
+
+    def test_lap_egyezik_az_adattal(self):
+        with open(MD_FAJL, encoding='utf-8') as f:
+            lap = f.read()
+        self.assertEqual(lap, lap_frissitve(lap, kesz_lista()), 'Futtasd: python3 data/generate_tables.py --force')
+        self.assertNotEqual(lap, lap_frissitve(lap, kesz_lista().replace('Bódultság', 'Más')))
+        self.assertIsNone(lap_frissitve(lap.replace('hatranyok_end', ''), kesz_lista()))
+
+    def test_lista(self):
+        def hatás(mód, cél, **k):
+            return {'mód': mód, 'cél': cél, **k}
+        szorongás = [hatás('hátrány', 'szociális_próba', érték=-1, alcél=f'tulajdonság:{t}') for t in ('önuralom', 'érzékenység')]
+        fokok = [{'fok': 1, 'alcím': 'Gyenge', 'hatások': szorongás + [hatás('előny', 'képzettségpróba', érték=1)]},
+                 {'fok': 2, 'alcím': 'Hátrány-2', 'hatások': [hatás('letilt', 'varázslás', megjegyzés='mindig')]}]
+        lista = lista_md([{'név': 'Próba', 'fokok': fokok}], {1: -1})
+        self.assertIn('`Hátrány-1`\n\n- Próba (`1`) Gyenge - Önuralom / Érzékenység használatakor\n', lista)   # merged into one line
+        self.assertIn('Nem varázsolhatsz\n\n- Próba (`2`) - mindig', lista)
+        self.assertIn('Automatikus kudarc\n\n- Felszerelés keret aktuális értéke: `-1` alatt', lista)
+        self.assertEqual(lista.count('Próba (`'), 2)   # Előny is not listed
+        # a general penalty keeps its own line next to a narrowed one; a new Hátrány grade gets its own group
+        vegyes = [hatás('hátrány', 'szellemi_próba', érték=-3), hatás('hátrány', 'szellemi_próba', érték=-3, alcél='képzettség:észlelés')]
+        lista = lista_md([{'név': 'Próba', 'fokok': [{'fok': 1, 'alcím': 'Gyenge', 'hatások': vegyes}]}], {1: -1})
+        self.assertIn('`Hátrány-3`\n\n- Próba (`1`) Gyenge\n- Próba (`1`) Gyenge - Észlelés', lista)
 
 
 if __name__ == '__main__':

@@ -33,6 +33,7 @@ from gen.fajok import generate_fajok  # noqa: E402
 from gen.szituaciok import generate_szituaciok  # noqa: E402
 from gen.aktiv_ful import generate_aktiv_ful  # noqa: E402
 from gen.listak import generate_listak  # noqa: E402
+from gen.proba_hatranyok import generate_proba_hatranyok  # noqa: E402
 from gen.fegyverek_v2 import sum_figyelmeztetes, generate_fegyverek_v2, generate_sebzesjelleg_pancel_matrix, generate_fegyver_extrak, generate_fegyver_idea_tabla, generate_tavfegyverek_v2  # noqa: E402
 from gen.naming_lint import lint as lint_naming  # noqa: E402
 from gen.kiterjesztes_check import kiterjesztes_sync_hibak, kiterjesztes_leiras_hibak  # noqa: E402
@@ -48,6 +49,7 @@ GENERATORS = [
     generate_fajok,
     generate_szituaciok,
     generate_aktiv_ful,
+    generate_proba_hatranyok,   # md/030_07 from statuszok.json
     generate_listak,
     generate_fegyverek_v2,
     generate_sebzesjelleg_pancel_matrix,

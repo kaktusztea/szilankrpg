@@ -6,36 +6,43 @@ A Fizikai / Szellemi / Szociális kategóriák jelentése: [Próba-kategóriák]
 
 ---
 
+<!-- tag: md_lista_proba_hatranyok_start -->
+<!-- generált lista (data/gen/proba_hatranyok.py): kézzel ne szerkeszd, a forrás a data/sources/ statuszok.yaml és konstansok.yaml -->
+
 ### Képzettségpróba hátrányok (összes)
 
 `Hátrány-1`
 
-- Átkozott Képzettség (`1`) (adott Képzettségre)
-- Átkozott Viselkedés (`1`) (KM határozza meg)
+- Átkozott Képzettség (`1`) - adott Képzettségre
+- Átkozott Viselkedés (`1`) - KM határozza meg
 - Eszmélet (`1`) Bódultság
-- Érzékvesztés (`1`) Zavart (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Hangulat (`2`) Inspirált (koncentrációt igénylő feladatokra)
-- Hangulat (`4`) Obszesszív (kivéve az obszesszió tárgyát)
+- Érzékvesztés (`1`) Zavart - Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
+- Hangulat (`2`) Inspirált - koncentrációt igénylő feladatokra
+- Hangulat (`4`) Obszesszív - kivéve az obszesszió tárgyát
 - Sérült (`1`) S3
-- Szellemi (`1`) Kialvatlanság (Észlelés)
+- Szellemi (`1`) Kialvatlanság - Észlelés
 
 `Hátrány-2`
 
-- Átkozott Képzettség (`2`) (adott Képzettségre)
-- Átkozott Viselkedés (`2`) (KM határozza meg)
+- Átkozott Képzettség (`2`) - adott Képzettségre
+- Átkozott Viselkedés (`2`) - KM határozza meg
 - Eszmélet (`2`) Kábultság
-- Érzékvesztés (`2`) Részleges (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Hangulat (`3`) Eufórikus (koncentrációt igénylő feladatokra)
+- Érzékvesztés (`2`) Részleges - Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
+- Hangulat (`3`) Eufórikus - koncentrációt igénylő feladatokra
 - Sérült (`2`) S4
 
 Automatikus kudarc
 
 - Eszmélet (`3`) Ájulás
 - Eszmélet (`4`) Kóma
-- Érzékvesztés (`3`) Teljes (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Hangulat (`4`) Obszesszív (amire a KM kijelöli)
+- Érzékvesztés (`3`) Teljes - Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
 - Sérült (`3`) Haldoklás
 - Zavar (`3`) Sokk
+
+Egyéb
+
+- Hangulat (`1`) Fogékony - KM adhat Előny+1 vagy Hátrány-1 szituáció függően
+- Hangulat (`4`) Obszesszív - Automatikus kudarc (KM mondja meg mire)
 
 ---
 
@@ -53,6 +60,10 @@ Automatikus kudarc
 - Láb (`1`) Használhatatlan
 - Rosszullét (`2`) Erős
 
+Automatikus kudarc
+
+- Felszerelés keret aktuális értéke: `-2` alatt
+
 ---
 
 ### Szellemi képzettségpróba hátrányok
@@ -67,7 +78,7 @@ Automatikus kudarc
 
 - Fizikai (`2`) Kimerültség
 - Fizikai (`3`) Elcsigázottság
-- Szellemi (`3`) Delírium (nem-mágikus)
+- Szellemi (`3`) Delírium - nem-mágikus
 - Zavar (`1`) Kizökkent
 
 Automatikus kudarc
@@ -83,12 +94,12 @@ Automatikus kudarc
 
 - Félelem (`1`) Szorongás
 - Szellemi (`2`) Eltompultság
-- Trauma (`1`) Lélekrepedés (Önuralom / Érzékenység használatakor)
+- Trauma (`1`) Lélekrepedés - Önuralom / Érzékenység használatakor
 
 `Hátrány-2`
 
 - Szellemi (`3`) Delírium
-- Trauma (`2`) Lélektörés (Önuralom / Érzékenység használatakor)
+- Trauma (`2`) Lélektörés - Önuralom / Érzékenység használatakor
 - Zavar (`1`) Kizökkent
 
 Automatikus kudarc
@@ -103,11 +114,27 @@ Automatikus kudarc
 
 `Hátrány-1`
 
-- Szellemi (`2`) Eltompultság (random mágia hatás esélye ↑)
+- Szellemi (`2`) Eltompultság - random mágia hatás esélye ↑
 
 `Hátrány-2`
 
 - Szellemi (`3`) Delírium
+
+Nem varázsolhatsz
+
+- Eszmélet (`2`) Kábultság
+- Eszmélet (`3`) Ájulás
+- Eszmélet (`4`) Kóma
+- Félelem (`3`) Bénító félelem
+- Sérült (`3`) Haldoklás
+- Zavar (`3`) Sokk
+
+Egyéb
+
+- Eszmélet (`1`) Bódultság - Varázslás: szabad varázslás elvesztése - kivéve papok: ők részegen is tudnak
+- Hangulat (`3`) Eufórikus - Ellenséges varázstudó Asztrálmágia Komplexitás-próbájára Hátrány-1 (az asztrális befolyásolásnak jobban ellenáll az eufórikus személy)
+
+<!-- tag: md_lista_proba_hatranyok_end -->
 
 <br />
 

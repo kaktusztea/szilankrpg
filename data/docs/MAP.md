@@ -19,6 +19,7 @@ data/
                              fajok.keret_hibak (faj md ↔ tulajdonság_keretek szinkron build-gate),
                              kiterjesztes_check (képzettség md ↔ kiterjesztesek.json szinkron build-gate),
                              tulajdonsag (tulajdonság_kategóriák → tulajdonság_sorrend + esemény próba-kategóriák, gate)
+                             proba_hatranyok (statuszok.json → md/030_07 listái a tag-pár közé; a lapot kézzel ne szerkeszd)
                              hatas_sablon (hatasok.yaml sablonok validálása + a státuszok `hatás: <id>` sorainak kifejtése)
                              common.hibak_kilep (gate-kimenet + SystemExit), hivatkozas.id_hivatkozasi_hibak /
                              manover_ref_hibak; test_gates.py (gate-ek pozitív + negatív tesztje, `npm run test:gates`)
@@ -506,6 +507,8 @@ overlays/                  Globális overlay-ek (menü, mentés, slot, undo, stb
 | `fegyverek/extrak.yaml` | Fegyver-extrák (pl. `cél_páncél` SP-hatások; kötelező `előjel`: pozitív / negatív / semleges, a tulajdonosra nézve - az md/068_01_03 szekciói) | `fegyver_extrak.json` |
 
 Md-ből generált táblák (forrásuk az md; GitHub Action írja): `kepzettseg_kp.json` (`code/process_kp_igeny.py`), `harcmodor_kepzettsegek_bonuszok.json` (`code/process_harcmodor_kepzettseg_bonuszok.py`).
+
+Adatból generált md: `md/030_07_kepzettsegproba_hatranyok.md` listái (`statuszok.yaml` + `konstansok.yaml` `felszerelés.hátrány_sáv`; `data/gen/proba_hatranyok.py`, a `generate_tables.py` része; egyezés-gate: `test_gates.py`).
 
 **`fegyverek/` almappa** (`extrak.yaml`, `fegyverek.yaml`, `konstansok.yaml`, `sebzesjelleg_pancel_matrix.yaml` + séma/`fegyverek_fixed.json`) - a Fegyvergenerátor v2 forrásai. A `fegyverek/konstansok.yaml` a modell-táblák mellett a generátor-scriptek szabály-konstansait is hordozza (a `modell.py` tölti be): `extra_származtatás` (paraméter → extra szabály-tábla, md/068_10 „Paraméterből származó extrák"), `harcszimulátor` (belharcos extra, referencia fegyver, kategória → harcmodor, taktika-listák), `taktikai_ai` (bekötött manőverek helyzet-hatása/iránya, belharc-küszöb). A `fegyverek.yaml` opcionális `extrak_kivétel` mezője a származtatott extrák közül zár ki (pl. Rapír, Tőr, kígyó: nincs Precíz támadás pontosabb). A `fegyverek_v2.json` + `sebzesjelleg_pancel_matrix.json` + `fegyver_extrak.json` a `generate_tables.py` build-gate-be van kötve (`data/gen/fegyverek_v2.py`), a webapp runtime ezeket olvassa. A séma-validáció a `fegyverek.schema.yaml` / `extrak.schema.yaml`-hoz mér, a naming-lint hatóköre kiterjed az almappára. (A migrációs napló: `STUDY.fegyvergenerator_v2` a wikiben.)
 

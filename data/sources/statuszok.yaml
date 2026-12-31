@@ -313,7 +313,7 @@ státuszok:
     hatások:
     - hatás: érzék_kioltott
       érzék: "{alkategória}"
-      megjegyzés: Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára (automatikus kudarc)
+      megjegyzés: Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
 - id: félelem
   név: Félelem
   kategória: szellemi
@@ -466,7 +466,7 @@ státuszok:
     - hatás: hátrány
       érték: -1
       cél: képzettségpróba
-      megjegyzés: minden más
+      megjegyzés: kivéve az obszesszió tárgyát
       szituációs: true
     - hatás: narratív
       cél: képzettségpróba
@@ -709,7 +709,7 @@ státuszok:
     - hatás: hátrány
       érték: -1
       cél: varázslás
-      megjegyzés: random hatás esélye ↑
+      megjegyzés: random mágia hatás esélye ↑
   - fok: 3
     alcím: Delírium
     hatások:

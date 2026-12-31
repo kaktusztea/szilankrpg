@@ -1118,7 +1118,7 @@
             "mód": "letilt",
             "cél": "érzék_próba",
             "alcél": "érzék:{alkategória}",
-            "megjegyzés": "Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára (automatikus kudarc)",
+            "megjegyzés": "Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára",
             "hatás_id": "érzék_kioltott",
             "hatás_név": "Érzék - automatikus kudarc ({alkategória})"
           }
@@ -1497,7 +1497,7 @@
             "érték": -1,
             "cél": "képzettségpróba",
             "szituációs": true,
-            "megjegyzés": "minden más",
+            "megjegyzés": "kivéve az obszesszió tárgyát",
             "hatás_id": "hátrány",
             "hatás_név": "Hátrány-1: Képzettségpróba"
           },
@@ -2040,7 +2040,7 @@
             "mód": "hátrány",
             "érték": -1,
             "cél": "varázslás",
-            "megjegyzés": "random hatás esélye ↑",
+            "megjegyzés": "random mágia hatás esélye ↑",
             "hatás_id": "hátrány",
             "hatás_név": "Hátrány-1: Varázslás képesség"
           }
