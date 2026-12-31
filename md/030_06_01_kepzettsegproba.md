@@ -360,6 +360,7 @@ Dobásmódosító: -3
 
 Ha a Mentdobás során [Vállalást](#v%C3%A1llal%C3%A1s-%C3%A9s-kritikus-hiba) is végzel, akkor annak választott értékébe (`1/2/3`) beforgatható egy konkrét **Tulajdonság** pontjaidnak `0` feletti része.
 
+- A Mentődobás **előtt**, a Vállalással együtt kell bejelenteni.
 - Minden beforgatott pont `1` vállalás-kritikus-rontás pontot semlegesít.
 - Az összes `0` feletti Tulajdonság pontod elhasználódik, akkor is, ha túcsordul a Vállalás értékén
 - KM mondja meg, melyik Tulajdonság használandó - lehet fizikai és szellemi is

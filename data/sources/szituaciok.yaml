@@ -608,7 +608,7 @@ szituációk:
       - id: "mentődobás"
         név: "Mentődobás rontott próba után"
         képzettség: "mászás"
-        tulajdonság: ["ügyesség", "edzettség", "erő"]
+        tulajdonság: ["edzettség"]
         módosítók:
           - { név: "mentődobás", érték: -3 }
         megjegyzés: "Nehézség: a rontott próbáé (KM). Vállalással a -3 kioltható (sim: vállalás)."

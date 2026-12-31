@@ -2274,7 +2274,7 @@
         "line": "Rontott mászás próba után azonnal egy soron kívüli Mentő Mászás képzettségpróbát kell dobni (sima, nem összetett) Edzettség Tulajdonsággal. Módosító: -3."
       },
       {
-        "line": "Erő bevetése: a rontás utáni Mentő dobásnál Erő pontokat tehetsz a próbába, ezzel az Erő Tulajdonság ideiglenesen csökken (legföljebb +0 értékig). Az elköltött pontok a mászó szituáció végéig nem térnek vissza, pihenésben 1 pont / perc."
+        "line": "Erő bevetése: ha a Mentő dobásnál Vállalsz is, vele együtt, a dobás előtt bevetheted a 0 feletti Erődet. Minden pontja eggyel kevesebb Kritikus hibát okozó szám a Vállalás k6 dobásán. Az összes pont elhasználódik, az Erő egy alapos pihenésig 0 marad."
       },
       {
         "line": "Hosszabb mászandó úthoz Összetett képzettségpróbát dobj Edzettség Tulajdonsággal."

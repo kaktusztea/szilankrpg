@@ -1271,9 +1271,7 @@
         "név": "Mentődobás rontott próba után",
         "képzettség": "mászás",
         "tulajdonság": [
-          "ügyesség",
-          "edzettség",
-          "erő"
+          "edzettség"
         ],
         "módosítók": [
           {

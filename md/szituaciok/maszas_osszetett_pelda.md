@@ -58,27 +58,27 @@ A lépést elérte, de nem bírja már a testsúlyát rendesen áthelyezni, a vi
 
 ⚙️ Tetves [Vállalást](../030_06_01_kepzettsegproba.md#v%C3%A1llal%C3%A1s-%C3%A9s-kritikus-hiba) alkalmaz a maximálisan lehetséges `+3` értékkel - ezzel nullázza is a fenti `-3` büntetést.
 
+⚙️ Még a dobás előtt úgy dönt, beveti `+2`-es **Erő** Tulajdonságát, hogy csökkentse a Vállalás kockázatát (kötelezően az összes pontot fel kell használnia).
+
+⚙️ Az `Erő` Tulajdonsága egy alapos pihenésig `0` értékre csökken.
+
 ```
 15 (Nehézség)
 vs
-9 + k10
+10 + k10
   +7 (Mászás)
-  +2 (Erő)
+  +3 (Edzettség)
   -3 Mentődobás büntetése
   +3 Vállalás 🔆
 ```
 
 ```
 k10 dobás
-🎲 6 → (15  vs  15)
+🎲 6 → (16  vs  15)
    → épphogy megvan ✅
 ```
 
 ### Vállalás dobás
-
-⚙️ Tetves úgy dönt, beveti `+2`-es **Erő** Tulajdonságát, hogy csökkentse a Vállalás kockázatát (kötelezően az összes pontot fel kell használnia).
-
-⚙️ Az `Erő` Tulajdonsága az aktuális jelenet idejére `0` értékre csökken.
 
 ```
 k6
@@ -95,31 +95,15 @@ Tetves minden erejét bevetve felgyűrte magát a `11 cm` széles kiszögellésr
 
 ---
 
-## ⚙️ [Megállás és pihenés a falon rontás után](../kepzettsegek.szekunder/maszas.md#megállás-és-pihenés-a-falon-rontás-után)
+## ⚙️ [Pihenés a falon](../kepzettsegek.szekunder/maszas.md#pihenés)
 
-Ez **2 biztos tudást** igényel, hogy meg tudja-e tartani magát tartósan. Ebben segíti a **perem** és az **ék**.
-
-### 1️⃣ **Edzettség** Tulajdonságpróba: Nagyon nehéz (`6`)
+Meg tudja-e tartani magát tartósan? Dobni nem kell, **biztos tudásból** kell meglennie. Ebben segíti a **perem** és az **ék**.
 
 ```
-+3: Edzettség
+Nehézség: Rendkívül nehéz (18)
 
-Helyzetfüggő módosítók
-+2: Ék
-+1: Perem
-```
-
-```
-
-(6 + k6)  vs  6
-→ megvan biztos tudásból ✅
-```
-
-### 2️⃣ **Mászás** képzettségpróba : Nagyon nehéz (`18`)
-
-```
  7: Mászás szint
-+3: Ügyesség
++3: Edzettség
 
 Helyzetfüggő módosítók
 +6: Ék
@@ -127,13 +111,13 @@ Helyzetfüggő módosítók
 ```
 
 ```
-(19 + k10)  vs  18
+19  vs  18
  → megvan biztos tudásból ✅
 ```
 
 A biztosítás miatt megy a pihenés és sokkal könnyebb lesz elrugaszkodni is.
 
-Az ék és a perem együtt ad annyit ami már rég biztos tudásból megvan, lehet pihenni, pár perc múlva visszatér az eredeti **Erő** Tulajdonság értéke (`+2`) és utána sokkal könnyebb lesz elrugaszkodni is.
+Az ék és a perem együtt ad annyit ami már rég biztos tudásból megvan, lehet pihenni. Ez alapos pihenésnek számít: visszatér az eredeti **Erő** Tulajdonság értéke (`+2`) és utána sokkal könnyebb lesz elrugaszkodni is.
 
 ⚙️ Ha egy nem képzett mászót tesznek ugyanide, annak nem lesz meg a biztos tudása a pihenéshez, és azon túl, hogy nem tudja visszanyerni az **Erő** Tulajdonságát sem, jó eséllyel leesik.
 

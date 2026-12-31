@@ -45,7 +45,20 @@ Sokszor fordul elő, hogy fel kell jutni olyan helyekre, ahova egy átlagember n
 
 ### Pihenés
 
-Ha a terep (próba) nehézsége nem nagyobb a Mászás képzettségnél, akkor azon a terepen a mászó bárhol képes megállva kipihenni magát.
+A falon ott tudsz megállni és megpihenni - rontott próba után is -, ahol ez megvan. Dobni nem kell:
+
+```
+Mászás szint + Edzettség + módosítók
+      >=  Nehézség
+
++3: Perem, amin ülni lehet
++6: Kikötés (ék)
+```
+
+- A Nehézség a körülményektől függ, jellemzően alacsonyabb, mint magáé a mászásé.
+- A [Helyzetfüggő módosítók](#helyzetfüggő-módosítók) is számítanak, például a kötél vagy a túlsúly. A Mentő dobás `-3` módosítója itt **nem** jár.
+
+🔆 Ez alapos pihenésnek számít, a [bevetett Erő](#️-erő-tulajdonság-bevetése-mentődobásnál-) is visszatér.
 
 ### Kapcsolódik
 
@@ -66,7 +79,7 @@ Ha a terep (próba) nehézsége nem nagyobb a Mászás képzettségnél, akkor a
 Az Erő `0` feletti részét vetheted be.
 
 ```
-→ Pihenésben 1 pont / perc tér vissza
+→ Az Erő egy alapos pihenésig 0
 ```
 
 #### ⚜️ Sérülten mászni
@@ -83,24 +96,7 @@ Ilyen esetben [Összetett képzettségpróba](../030_06_01_kepzettsegproba.md#ö
 
 ### Rontott mászás próba után
 
-Ha a rontott Mászás próba végzetes lenne, akkor természetesen [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) vagy jogosult, aminek **Vállalás** dobását **Erő** Tulajdonsággal tudod megtámogatni.
-
----
-
-### Megállás ÉS pihenés a falon rontás után
-
-Előfordul, hogy egy **rontott** Mászás képzettségpróba dobás után meg kell állni, pihenni a falon.
-
-Ehhez 2 próbának kell meglennie **biztos tudásból**:
-
-- Edzettség tulajdonságpróba (a fenti körülményektől függ)
-- Mászás képzettségpróba (a fenti körülményektől függ)
-
-A Nehézség a körülményektől függ, de jellemzően alacsonyabb, mint az eredeti próba. Az alábbi tényezők adhatnak bónuszt:
-
-- van-e kikötés valahova
-- van-e rendes biztosítás
-- van-e perem, amin ülni lehet
+Ha a rontott Mászás próba végzetes lenne, akkor természetesen [mentődobásra](../030_06_01_kepzettsegproba.md#mentődobás) vagy jogosult **Edzettség** Tulajdonsággal, aminek **Vállalás** dobását **Erő** Tulajdonsággal tudod megtámogatni.
 
 ---
 
