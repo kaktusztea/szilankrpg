@@ -240,6 +240,8 @@ export interface StatuszHatas {
   /** Helyzetfüggő (KM dönti): a próba popupban kapcsolható, alapból ki - nem számít automatikusan (engine_spec §22.4). */
   szituációs?: boolean;
   feltétel?: string;
+  /** `letilt manőver`: manőver ids that can still be carried out (Teljes Védekezés: the two kibontakozás). */
+  kivéve?: string[];
   /** A Hatás-sablon (hatasok.yaml) id-je és kitöltött neve (build-idejű kifejtés, engine_spec §22.4). */
   hatás_id?: string;
   hatás_név?: string;

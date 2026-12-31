@@ -1,7 +1,7 @@
 import type { TéDobás } from '../../engine/types';
-import { collectDobásInfo, collectManőverEllenpróbaHatások } from '../../engine/harc/combat-roll-info';
+import { collectDobásInfo, collectManőverEllenpróbaHatások, manőverTiltásOka } from '../../engine/harc/combat-roll-info';
 import type { harcFejlécÉrtékek } from '../../engine/harc/harc-fejlec-calc';
-import { helyzetKövetelményHiány, kézbenLévőExtrák } from '../../engine/harc/manover';
+import { kézbenLévőExtrák } from '../../engine/harc/manover';
 import type { FegyverResult } from '../../engine/harc/types';
 import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import { Ikon } from '../common/Ikon';
@@ -144,11 +144,6 @@ export function HarcPopups(props: Props) {
         <TiltvaInfoPopup cím="Harcképtelen" szöveg={harcképtelenSzöveg(session, data)} források={popup.harcképtelen}
           onFelülbírál={() => nyit(nyitott.tovább)} onClose={bezár} />
       );
-    case 'manőverTiltva':
-      return (
-        <TiltvaInfoPopup cím="Manőver nem végezhető" szöveg="Csak védekező félként vehetsz részt egy manőverben."
-          források={popup.manőverTiltók} onFelülbírál={() => nyit(nyitott.tovább)} onClose={bezár} />
-      );
     case 'fegyverfogás':
       return (
         <HarcFegyverfogas data={data} karakter={karakter} session={session} onClose={bezár}
@@ -168,7 +163,7 @@ export function HarcPopups(props: Props) {
     case 'manőverLista':
       return (
         <ManoverPicker fázis="lista" manoverek={data.manoverek} onPick={manőver => popup.nyitManőver(manőver, nyitott.mód)} onClose={bezár}
-          hiány={nyitott.mód === 'aktív' ? m => helyzetKövetelményHiány(m.követelmények, karakter, data, session) : undefined} />
+          tiltásOka={nyitott.mód === 'aktív' ? m => manőverTiltásOka(m, session, karakter, data, { feltételTeljesül: hc.feltételTeljesül }) : undefined} />
       );
     case 'manőver':
       return <ManoverPopup {...props} nyitott={nyitott} />;

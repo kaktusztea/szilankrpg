@@ -4,9 +4,9 @@ import type { ManoverEntry, ManoverGépiHatás, ModositoTabla } from '../engine/
 import { clampEHSzint, EH_SZINT_MAX, type Kocka } from '../engine/dice';
 import { manőverDobás } from '../engine/harc/dobasok';
 import { harcFejlécÉrtékek } from './harc-cache';
-import { collectManőverEllenpróbaHatások, netElőnySzint } from '../engine/harc/combat-roll-info';
+import { collectManőverEllenpróbaHatások, manőverTiltásOka, netElőnySzint } from '../engine/harc/combat-roll-info';
 import {
-  aktívFegyverInfo, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, aktívKönnyítések, könnyítettFázisok, követelményÁllapot, helyzetKövetelményHiány,
+  aktívFegyverInfo, fegyverMódHiány, követelményCimke, gépiHelyzetVáltozás, fázisCselekvő, getBelharcFok, aktívKönnyítések, könnyítettFázisok, követelményÁllapot,
   manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP, manőverVégeredmény, parseFázisok, szitModKezdőÁllapot,
   manőverBüntetve, sikertelenManőverVéCsökkentés, szitModÁllapot, szitTáblákMódszerint, type KövetelményDöntés,
 } from '../engine/harc/manover';
@@ -128,8 +128,8 @@ export function manőver(v: Világ, l: ManőverLépés, data: GameData) {
 
   // Harci helyzet requirements see the pair's Fegyverviszony; an Erős one missing: not selectable (nothing consumed).
   const { tk, ck } = párFegyverviszony(v, l.ki, l.cél, data);
-  const hiány = helyzetKövetelményHiány(def.követelmények, t, data, tk.session, ck.session);
-  if (hiány != null) throw new SimHiba(`${l.ki}: ${def.név} nem választható - hiányzó Erős követelmény: ${hiány}`);
+  const tiltás = manőverTiltásOka(def, tk.session, tk, data, { célSession: ck.session });
+  if (tiltás) throw new SimHiba(`${l.ki}: ${def.név} nem választható - ${tiltás}`);
   const köv = követelményÁllapot(def.követelmények, t, data, tk.session, aktívFegyverInfo(t, t.session, data), ck.session);
   const döntés = követelményDöntés(def, köv, l.követelmény);
   const { mp, ellenMp } = mpVállalás(l, t, c, könnyítések.map(h => h.név), data);

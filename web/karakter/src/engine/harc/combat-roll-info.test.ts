@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc-computed';
 import { elsődlegesMód } from './fegyver-helpers';
-import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltóForrások, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
+import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltásOka, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
 import type { Session, Karakter } from '../types';
 import type { GameData } from '../data-loader';
 import type { SebzésjellegPáncélMátrix, FegyverAlap } from '../data-types';
@@ -314,30 +314,34 @@ describe('harcképtelenForrások', () => {
   });
 });
 
-// Manőver nem végezhető (md/081): `letilt manőver` sources; no real source uses it unconditionally yet → injected status.
-describe('manőverTiltóForrások', () => {
+// One answer for the picker and the sim: `letilt manőver` of any source (with `kivéve`), then the Erős harci_helyzet requirement.
+describe('manőverTiltásOka', () => {
   const teszt = { ...data.statuszok[0], id: 'teszt_tiltó', név: 'Teszt tiltó', alkategóriák: [],
     fokok: [{ fok: 1, hatások: [{ mód: 'letilt', cél: 'manőver', hatás_id: 'manőver_nem_végezhető', hatás_név: 'Manőver nem végezhető' }] }] };
   const tiltóval = { ...data, statuszok: [...data.statuszok, teszt] } as GameData;
-  const források = (st: string[]) => {
-    const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: st } as Session;
-    return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, tiltóval);
+  const oka = (id: string, s: Partial<Session>) => {
+    const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [], aktív_státuszok: [], ...s } as Session;
+    return manőverTiltásOka(data.manoverek.find(m => m.id === id)!, session, { ...alap, fortélyok: [], session } as Karakter, tiltóval);
   };
 
-  it('a letilt manőver forrás megjelenik; Harcképtelenség nem tiltja külön a manővert', () => {
-    expect(források(['teszt_tiltó (1)'])).toHaveLength(1);
-    expect(források(['teszt_tiltó (1)'])[0]).toMatch(/Manőver nem végezhető/);
-    expect(források(['bénultság (1)'])).toEqual([]);
-    expect(források([])).toEqual([]);
+  it('státusz: tilt; a Harcképtelenség nem ez a tiltás; forrás nélkül szabad', () => {
+    expect(oka('áttörés', { aktív_státuszok: ['teszt_tiltó (1)'] })).toMatch(/^Tiltja: Teszt tiltó.*Manőver nem végezhető$/);
+    expect(oka('áttörés', { aktív_státuszok: ['bénultság (1)'] })).toBeNull();
+    expect(oka('áttörés', {})).toBeNull();
   });
-
-  it('Leszorítva - tehetetlen (valódi adat): tiltja az aktív manővert, a harcol nem', () => {
-    const helyzet = (h: string) => {
-      const session = { ...alap.session, aktív_taktikák: [], aktív_helyzetek: [h], aktív_státuszok: [] } as Session;
-      return manőverTiltóForrások(session, { ...alap, fortélyok: [], session } as Karakter, data);
-    };
-    expect(helyzet('Leszorítva - tehetetlen')).toHaveLength(1);
-    expect(helyzet('Leszorítva - harcol')).toEqual([]);
+  it('harci helyzet: Leszorítva - tehetetlen tilt, a harcol nem', () => {
+    expect(oka('áttörés', { aktív_helyzetek: ['Leszorítva - tehetetlen'] })).toBe('Tiltja: Leszorítva - tehetetlen');
+    expect(oka('áttörés', { aktív_helyzetek: ['Leszorítva - harcol'] })).toBeNull();
+  });
+  it('taktika `kivéve` listával: Teljes Védekezés - csak a két kibontakozás', () => {
+    const védekezve = (id: string) => oka(id, { aktív_taktikák: [{ név: 'Teljes Védekezés' }], aktív_helyzetek: ['Belharci helyzet'] });
+    const szabad = data.manoverek.filter(m => védekezve(m.id) === null).map(m => m.id);
+    expect(szabad.sort()).toEqual(['belharcból_kibontakozás', 'kibontakozás']);
+    expect(védekezve('áttörés')).toBe('Tiltja: Teljes Védekezés');
+  });
+  it('hiányzó Erős harci helyzet követelmény', () => {
+    expect(oka('felállás_földről', {})).toMatch(/^Hiányzó követelmény: .*Földön fekve/);
+    expect(oka('felállás_földről', { aktív_helyzetek: ['Földön fekve'] })).toBeNull();
   });
 });
 

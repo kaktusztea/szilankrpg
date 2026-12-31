@@ -1,19 +1,23 @@
 ## Harci taktikák
 
-- [1 támadás taktika](#1-t%C3%A1mad%C3%A1s-taktika)
-- [Érintő taktika](#%C3%A9rint%C5%91-taktika-)
-- [Fárasztó taktika](#f%C3%A1raszt%C3%B3-taktika-)
-- [Kezdeményező taktika](#kezdem%C3%A9nyez%C5%91-taktika)
-- [Kiváró taktika](#kiv%C3%A1r%C3%B3-taktika)
-- [Öngyilkos roham taktika](#%C3%B6ngyilkos-roham-taktika)
-- [Plusz támadás taktika](#plusz-t%C3%A1mad%C3%A1s-taktika)
-- [Roham taktika](#roham-taktika)
-- [Támadás erőből taktika](#t%C3%A1mad%C3%A1s-er%C5%91b%C5%91l-taktika)
-- [Támadó taktika](#t%C3%A1mad%C3%B3-taktika)
-- [Teljes Védekezés taktika](#teljes-v%C3%A9dekez%C3%A9s-taktika)
-- [Tettetés](#tettetés)
-- [Védő taktika](#v%C3%A9d%C5%91-taktika)
-- [Visszafogott taktika](#visszafogott-taktika-)
+- [Harci taktikák](#harci-taktikák)
+  - [🔆 Taktika bejelentése](#-taktika-bejelentése)
+  - [🔆 Ökölszabály Védő Érték eltolásra](#-ökölszabály-védő-érték-eltolásra)
+  - [🔆 Harcmodor szint: MAX](#-harcmodor-szint-max)
+  - [1 támadás taktika](#1-támadás-taktika)
+  - [Érintő taktika ⇄](#érintő-taktika-)
+  - [Fárasztó taktika ⇄](#fárasztó-taktika-)
+  - [Kezdeményező taktika](#kezdeményező-taktika)
+  - [Kiváró Taktika](#kiváró-taktika)
+  - [Öngyilkos roham taktika](#öngyilkos-roham-taktika)
+  - [Plusz támadás taktika](#plusz-támadás-taktika)
+  - [Roham taktika](#roham-taktika)
+  - [Támadás erőből taktika](#támadás-erőből-taktika)
+  - [Támadó taktika](#támadó-taktika)
+  - [Teljes Védekezés Taktika](#teljes-védekezés-taktika)
+  - [Tettetés](#tettetés)
+  - [Védő taktika](#védő-taktika)
+  - [Visszafogott taktika ⇄](#visszafogott-taktika-)
 
 A Harci taktikák egy adott kör során a **harci jelleg** általános eltolását valósítják meg egy adott irányba. Ez az eltolás tudatos, egy tendenciát modellez, ezért is térnek el a **Harci taktikák** és a [Harci helyzetek](065_03_00_harci_helyzetek.md) (amelyeket harci **Státuszokként** értelmezünk).
 
@@ -81,7 +85,7 @@ Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiá
 ### Fárasztó taktika ⇄
 
 ```
-3 VÉ: Fárasztás taktika
+3 VÉ: Fárasztó taktika
   +1: Fárasztás fortély
   +1: Fegyverelőnyben
 ```
@@ -279,20 +283,24 @@ A támadásra helyezed a hangsúlyt. Lehetőségeidhez mérten folyamatosan nyom
 ```
 VÉ:+8, folyamatos hátrálás
 
-Nem támadhatsz, nem varázsolhatsz, VÉ csökkentés: 0
+Nem támadhatsz, nem varázsolhatsz
+Nem okozol VÉ csökkentést
 
 Ellenfél VÉ csökkentése rajtad:
-  (1 + k20P)
-  + "Fárasztó taktika" bónusza
+  → k20P + 1
 ```
-
-❌ Más taktikával együtt
 
 A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. A kör közben nem változtathatsz a taktikádon és csak a következő körben támadhatsz újra.
 
-🔆 A [lények méretkülönbségéből](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) adódó `VÉ` módosító továbbra is hozzáadódik/levonódik a fenti  `1 + k20P` dobáshoz/dobásból.
+❌ Más taktikával együtt
 
-🔆 Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a Teljes Védekezés helyett a [Védő taktika](#védő-taktika) `MAX` fokozatát kell használnod.
+🔆 Manőverek: **csak** [Kibontakozás](066_05_altalanos_manoverek.md#kibontakozás) és [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcból-kibontakozás) végezhető.
+
+🔆 [Lények méretkülönbsége](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) `VÉ` módosító számít.
+
+🔆 [Fárasztó taktika](#fárasztó-taktika-) változatlan értékekkel hat rád.
+
+🔆 Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a ~~Teljes Védekezés~~ helyett a [Védő taktika](#védő-taktika) `MAX` fokozatát kell használnod.
 
 ---
 

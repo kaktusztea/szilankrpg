@@ -61,7 +61,7 @@ export function AktivTaktikak({ data, karakter, session, setSession, pushUndo, t
                     // One effect per line, like the Státuszok section
                     <div className="aktiv-taktika-hatas aktiv-statusz-hatasok">
                       {hatásEntry.hatások.map((h, j) => {
-                        const txt = fmtHatás({ mód: h.mód, cél: h.cél, érték: h.érték, megjegyzés: h.megjegyzés }, eseményNév);
+                        const txt = fmtHatás({ mód: h.mód, cél: h.cél, érték: h.érték, megjegyzés: h.megjegyzés, kivéve: h.kivéve }, eseményNév);
                         return txt ? <div key={j}>{fmtHatásSzöveg(txt)}</div> : null;
                       })}
                     </div>

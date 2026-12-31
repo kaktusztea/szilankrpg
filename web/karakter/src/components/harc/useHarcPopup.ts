@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ManoverEntry } from '../../engine/data-types';
-import { harcképtelenForrások, manőverTiltóForrások } from '../../engine/harc/combat-roll-info';
+import { harcképtelenForrások } from '../../engine/harc/combat-roll-info';
 import type { harcFejlécÉrtékek } from '../../engine/harc/harc-fejlec-calc';
 import type { FegyverResult } from '../../engine/harc/types';
 import { taktikaVéCsökkentésÁllapot } from '../../engine/harc/ve-csokkentes-calc';
@@ -14,7 +14,6 @@ export type HarcPopup =
   /** Harcképtelen info; `tovább`: a „Felülbírál" után nyíló (tiltott) popup. */
   | { t: 'harcképtelen'; tovább: HarcPopup }
   /** Manőver nem végezhető info (md/081); `tovább`: the (blocked) active Manőver popup after „Felülbírál". */
-  | { t: 'manőverTiltva'; tovább: HarcPopup }
   | { t: 'véHistory' } | { t: 'támInfo'; result: FegyverResult } | { t: 'fegyverInfo'; result: FegyverResult }
   | { t: 'fegyverfogás' } | { t: 'páncélInfo' }
   | { t: 'manőverMód' } | { t: 'manőverLista'; mód: Mód } | { t: 'manőver'; manőver: ManoverEntry; mód: Mód };
@@ -38,9 +37,6 @@ export function useHarcPopup(
   // Harcképtelen (státusz `letilt harci_képesség`, md/081): nincs Támadó / aktív Manőver dobás, csak info.
   const harcképtelen = useMemo(() => harcképtelenForrások(session, karakter, data, feltételTeljesül),
     [session, karakter, data, feltételTeljesül]);
-  // Manőver nem végezhető (`letilt manőver`, md/081): no active Manőver, only info; passive (Ellenpróba) allowed.
-  const manőverTiltók = useMemo(() => manőverTiltóForrások(session, karakter, data, feltételTeljesül),
-    [session, karakter, data, feltételTeljesül]);
 
   // A TÉ chip / ProbaHub TÉ chip közös dispatch-e: Harcképtelen → info, Teljes Védekezés → info, különben a támadás.
   const nyitTámadó = useCallback(() => {
@@ -49,11 +45,10 @@ export function useHarcPopup(
     nyit(harcképtelen.length ? { t: 'harcképtelen', tovább } : tovább);
   }, [aktívTÉ, harcképtelen, teljesVédekezésDef, támadásFajta]);
 
-  // Harcképtelen / manőver-tiltás: aktív manővert nem hajthatsz végre (info); passzívnál az Ellenpróba marad (ManoverDobasPopup).
+  // Harcképtelen: aktív manővert nem hajthatsz végre (info); passzívnál az Ellenpróba marad (ManoverDobasPopup).
   function nyitManőver(manőver: ManoverEntry, mód: Mód) {
     const tovább: HarcPopup = { t: 'manőver', manőver, mód };
     if (mód === 'aktív' && harcképtelen.length) nyit({ t: 'harcképtelen', tovább });
-    else if (mód === 'aktív' && manőverTiltók.length) nyit({ t: 'manőverTiltva', tovább });
     else nyit(tovább);
   }
 
@@ -65,5 +60,5 @@ export function useHarcPopup(
     onPendingDobásConsumed?.();
   }, [pendingDobás, nyitTámadó, onPendingDobásConsumed]);
 
-  return { nyitott, nyit, bezár, nyitTámadó, nyitManőver, taktika, támadásFajta, harcképtelen, manőverTiltók };
+  return { nyitott, nyit, bezár, nyitTámadó, nyitManőver, taktika, támadásFajta, harcképtelen };
 }

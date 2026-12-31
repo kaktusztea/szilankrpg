@@ -7,7 +7,7 @@ harci_helyzetek:
     id: ""                     # kötelező, string (feltétel_kulcs generáláshoz)
     infó: ""                   # kötelező, string (rövid hatás leírás)
     megjegyzések: []           # opcionális, lista ({ text: "" } elemek - hosszabb, narratív kontextus/szabály-finomítás)
-    hatások: []                # kötelező, lista (strukturált hatások, üres ha nem gépesített)
+    hatások: []                # kötelező, lista (strukturált hatások, üres ha nem gépesített; `letilt manőver` mellett opcionális `kivéve`: manőver id lista)
     tiltja_taktikákat: false   # opcionális, bool (ha true: összes taktika disabled amíg aktív)
     kizár_helyzetek: []        # opcionális, lista (ezen helyzetek nem adhatók hozzá amíg ez aktív)
     nullázza_helyzetek: []     # opcionális, lista (ezen helyzetek `hatások[]`-a nem él, amíg ez aktív; a helyzet maga aktív marad)

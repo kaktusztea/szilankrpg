@@ -36,6 +36,8 @@ export interface Effekt {
   szituációs?: boolean;
   /** Státusz-sor: a Hatás-sablon kitöltött neve (pl. „Harcképtelenség"), feliratokhoz (§22.4). */
   hatásNév?: string;
+  /** `letilt manőver`: the exceptions (manőver ids). */
+  kivéve?: string[];
   forrás: {
     típus: EffektForrásTípus; név: string;
     /** fortély-forrásnál a fortély-id, státusz-forrásnál a státusz-id */ id?: string;
@@ -176,7 +178,7 @@ export function gyűjtTaktikaEffektek(
     }
     for (const h of taktikaHatások(def, fok)) {
       if (h.feltétel && !feltételTeljesül(h.feltétel)) continue;
-      ki.push({ cél: h.cél, mód: h.mód, érték: h.érték, ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), forrás });
+      ki.push({ cél: h.cél, mód: h.mód, érték: h.érték, ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), ...(h.kivéve ? { kivéve: h.kivéve } : {}), forrás });
     }
   }
   const limit = data.konstansok.taktika_vé_eltolás_limit;
@@ -199,7 +201,7 @@ export function gyűjtHelyzetEffektek(session: Session, data: GameData): Effekt[
     const név = def.név;
     for (const h of def.hatások ?? []) {
       ki.push({ cél: h.cél, ...(h.alcél ? { alcél: h.alcél } : {}), mód: h.mód, érték: h.érték,
-        ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), forrás: { típus: 'helyzet', név } });
+        ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), ...(h.kivéve ? { kivéve: h.kivéve } : {}), forrás: { típus: 'helyzet', név } });
     }
   }
   return ki;

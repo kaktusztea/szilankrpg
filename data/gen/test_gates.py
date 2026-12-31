@@ -272,6 +272,12 @@ class AktivFulGates(unittest.TestCase):
         for rossz in ('nincs_ilyen', 'támadó', 'lovas_roham'):   # ismeretlen, fokozatos, önmaga
             self._aktiv_ful_bukik('taktikak', 'lovas_roham', lambda t, r=rossz: t.update(kötelező_társ=r))
 
+    def test_letilt_manover_kiveve_bukik(self):
+        for rossz in ({'mód': 'letilt', 'cél': 'manőver', 'kivéve': ['nincs_ilyen']}, {'mód': 'letilt', 'cél': 'manőver', 'kivéve': []},
+                      {'mód': 'letilt', 'cél': 'té_dobás', 'kivéve': ['kibontakozás']}):
+            self._aktiv_ful_bukik('taktikak', 'teljes_védekezés', lambda t, r=rossz: t['hatások'].append(r))
+            self._aktiv_ful_bukik('helyzetek', 'leszorítva_2_tehetetlen', lambda h, r=rossz: h['hatások'].append(r))
+
     def test_taktika_ervenyesseg_bukik(self):
         self._aktiv_ful_bukik('taktikak', 'kiváró', lambda t: t.update(érvényesség='mindig'))
         self._aktiv_ful_bukik('taktikak', 'kiváró', lambda t: t.update(átengedi_ké='igen'))

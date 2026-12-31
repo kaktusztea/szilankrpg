@@ -376,9 +376,17 @@
         "cél": "elszenvedett_vé_csökkentés_alap",
         "megjegyzés": "Ellenfeled VÉ csökkentése: 1+k20P (fegyverviszonytól függetlenül)",
         "feltétel": ""
+      },
+      {
+        "mód": "letilt",
+        "cél": "manőver",
+        "kivéve": [
+          "kibontakozás",
+          "belharcból_kibontakozás"
+        ]
       }
     ],
-    "megjegyzés": "Nem támadsz, hátrálsz. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+    "megjegyzés": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
     "támadódobás": "nincs",
     "kombó_mód": "whitelist",
     "kombó_lista": [],

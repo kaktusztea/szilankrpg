@@ -19,6 +19,7 @@ taktikák:
     # Pl. Visszafogott: Hátrány-2 a sebzésdobásra (a módosítók.TÉ mellett).
     # mód enum: "előny" | "hátrány" | "enyhít" | "szöveges" | "flat" | "override" | "szorzó" (konstansok.yaml effekt_módok).
     # feltétel: opcionális, string ("harci_helyzet:xyz" / "taktika:xyz" prefix) - csak akkor aktív, ha teljesül.
+    # `letilt manőver` (engine_spec §22.3 "Manőver nem végezhető"): `kivéve` = manőver id lista, ezek mégis végezhetők (Teljes Védekezés).
     # Több elem egy célra: a §42.3 precedencia (override = bázis-csere → flat → szorzó), a lista-sorrend nem számít.
     # Pl. Fárasztás: [override 3, flat +1 (feltétel: Fegyverelőny)] → 3, vagy Fegyverelőnyben 4.
     # Pl. Roham: [szorzó 2] a Fegyverviszony-alapú VÉ csökkentésre (bázis+k20P) × 2.

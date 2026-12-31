@@ -78,7 +78,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 |------|-----------|
 | `reactive.ts` | Rule engine: evaluate, buildContext, `evalRule` (egy szabály skalár inputokkal, a TS-képletmásolatok helyett; minden deklarált input kötelező) |
 | `harc/aktiv-fegyver-ctx.ts` | Aktív fegyver kontextus feloldás (kétkezes > fogás > pajzs > jobb kéz) |
-| `harc/combat-roll-info.ts` | KÉ (`collectKéDobásInfo`, automatikus kudarc) / Harcképtelen és Manőver-tiltó források (`harcképtelenForrások`, `manőverTiltóForrások`) / Támadó / Sebzés / CÉ dobás-hatások + SP-bónuszok (a közös `engine/effekt.ts` gyűjtőből, dobás-célokra szűrve) |
+| `harc/combat-roll-info.ts` | KÉ (`collectKéDobásInfo`, automatikus kudarc) / Harcképtelen források (`harcképtelenForrások`) / miért nem végezhető egy manőver (`manőverTiltásOka`: app + sim közös) / Támadó / Sebzés / CÉ dobás-hatások + SP-bónuszok (a közös `engine/effekt.ts` gyűjtőből, dobás-célokra szűrve) |
 | `harc/ep-logic.ts` | ÉP sebesülés/gyógyulás pure logika (engine_spec §45); `applySebFpCserével` (Elpusztíthatatlan ÉP → FP - ÉP tábla Seb ablak + sim) |
 | `harc/fegyver-calc.ts` | Per-fegyver TÉ/VÉ/SP/harckeret (optimalizált: 5 rule/fegyver) |
 | `harc/fegyver-helpers.ts` | Fegyver segéd (pajzs-fegyvernév, lookup wrapperek) |

@@ -7,7 +7,7 @@ import { parseStátusz, hatásKitöltve } from '../../engine/statusz';
 
 // --- Types ---
 
-interface HatásEntry { cél: string; mód: string; érték?: number; megjegyzés?: string; alcél?: string; hatás_név?: string }
+interface HatásEntry { cél: string; mód: string; érték?: number; megjegyzés?: string; alcél?: string; hatás_név?: string; kivéve?: string[] }
 export interface StátuszPerElem { név: string; alcím?: string; hatások: HatásEntry[] }
 export interface TaktikaHatásPerElem { név: string; hatások: HatásEntry[] }
 /** Row of a fortély; fok 0 = alapeset: what happens without the fortély. */

@@ -15,15 +15,15 @@ interface Props {
   onMód?: (mód: 'aktív' | 'passzív') => void;
   onPick?: (manőver: ManoverEntry) => void;
   onClose: () => void;
-  /** Aktív módban: a nem teljesülő Erős harci helyzet követelmény leírása (→ nem választható), különben null */
-  hiány?: (m: ManoverEntry) => string | null;
+  /** Aktív módban: miért nem választható (`manőverTiltásOka`), különben null */
+  tiltásOka?: (m: ManoverEntry) => string | null;
 }
 
 /**
  * Manőver választó két lépésben: előbb mód (aktív = én hajtom végre / passzív = ellenem),
  * majd a manőver kiválasztása típus szerint csoportosítva (Harc fül).
  */
-export function ManoverPicker({ fázis, manoverek, onMód, onPick, onClose, hiány }: Props) {
+export function ManoverPicker({ fázis, manoverek, onMód, onPick, onClose, tiltásOka }: Props) {
   if (fázis === 'mód') {
     return (
       <PickerOverlay title="Manőver mód" onClose={onClose}>
@@ -48,12 +48,12 @@ export function ManoverPicker({ fázis, manoverek, onMód, onPick, onClose, hiá
           <div key={típus} className={`manover-cat manover-cat-${típus}`}>
             <div className="aktiv-picker-category">{TÍPUS_LABEL[típus]}</div>
             {items.map(m => {
-              const ok = hiány?.(m);
+              const ok = tiltásOka?.(m);
               return (
                 <button type="button" key={m.név} disabled={!!ok}
                   className={`aktiv-picker-item${ok ? ' aktiv-picker-item-disabled-inline' : ''}`} onClick={() => onPick?.(m)}>
                   <span className="aktiv-picker-item-name">{m.név}</span>
-                  <span className="aktiv-picker-item-details">{ok ? `Hiányzó követelmény: ${ok}` : `Nehézség: ${m.nehézség} • Fázisok: ${m.fázisok}`}</span>
+                  <span className="aktiv-picker-item-details">{ok ? ok : `Nehézség: ${m.nehézség} • Fázisok: ${m.fázisok}`}</span>
                   <span className="aktiv-picker-item-hatas">{m.hatás.aktív.join(' ')}</span>
                 </button>
               );

@@ -115,7 +115,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         # Nem-fokozatos taktika opcionális strukturált hatások egy dobáscélra/numerikus célra.
         # Több elem egy célra: §42.3 precedencia (override = bázis-csere, utána flat/szorzó).
         # elszenvedett_vé_csökkentés_alap: a taktikát alkalmazó ELSZENVEDETT VÉ csökkentése (Teljes Védekezés: 1 + k20P).
-        valid_hatas_cel = {'té_dobás', 'sebzésdobás', 'cé_dobás', 'vé_csökkentés', 'elszenvedett_vé_csökkentés_alap'}
+        valid_hatas_cel = {'té_dobás', 'sebzésdobás', 'cé_dobás', 'vé_csökkentés', 'elszenvedett_vé_csökkentés_alap', 'manőver'}
         if not t.get('fokozatos'):
             for j, h in enumerate(t.get('hatások') or []):
                 hctx = f"{ctx} hatások[{j}]"
@@ -133,6 +133,12 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
             # érték kötelező kivéve többes_harc, nekifutás
             if mk.get('típus') not in ('többes_harc', 'nekifutás') and 'érték' not in mk:
                 errors.append(f"{mctx}: hiányzó 'érték' (típus: {mk.get('típus')})")
+    # `kivéve`: csak `letilt manőver` hatáson, létező manőver-id-kkal
+    manover_ids = {m.get('id') for m in manoverek}
+    for x in [*taktikak, *helyzetek]:
+        for h in x.get('hatások') or []:
+            if 'kivéve' in h and ((h.get('mód'), h.get('cél')) != ('letilt', 'manőver') or not h['kivéve'] or set(h['kivéve']) - manover_ids):
+                errors.append(f"{x.get('név')}: 'kivéve' csak `letilt manőver` hatáson, létező manőver-id-kkal: {h}")
     # Harci helyzetek
     tiltas_ids = set()
     for i, h in enumerate(helyzetek):

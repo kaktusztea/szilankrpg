@@ -62,6 +62,30 @@ describe('Teljes Védekezés: nincs támadás (md/065_02)', () => {
   });
 });
 
+describe('Teljes Védekezés: manőver és VÉ csökkentés (md/065_02)', () => {
+  it('manőver közül csak a két kibontakozás megy', () => {
+    const védekező = világ({ aktív_taktikák: [{ név: 'Teljes Védekezés' }], aktív_helyzetek: ['Belharci helyzet'] });
+    const próbál = (manőver: string) => lép(védekező, { lépés: 'manőver', ki: 'a', cél: 'b', manőver, követelmény: 'mind' });
+    expect(() => próbál('áttörés')).toThrow(/Áttörés nem választható - Tiltja: Teljes Védekezés/);
+    expect(próbál('kibontakozás').harc!.manőver!.manőver).toBe('kibontakozás');
+    expect(próbál('belharcból_kibontakozás').harc!.manőver!.manőver).toBe('belharcból_kibontakozás');
+  });
+  /** `a` misses with a k20 of 3 (k20P 0): what is left is the base of the Fegyverviszony. */
+  it.each([['Tőr', 'Kard, hosszú', 0, 1], ['Kard, hosszú', 'Kard, hosszú', 1, 1], ['Kard, hosszú', 'Tőr', 2, 1]])(
+    '%s a(z) %s ellen: normál %i, Teljes Védekezésben %i', (támadó, védő, normál, védekezve) => {
+      const csökkentés = (taktikák: Session['aktív_taktikák']) => {
+        const v = világ({}, { aktív_taktikák: taktikák });
+        [támadó, védő].forEach((alap, i) => {
+          const k = v.harcosok[i].karakter;
+          v.harcosok[i].karakter = { ...k, fegyverek: k.fegyverek.map(f => (f.id === k.session.aktív_fegyver ? { ...f, alap } : f)) };
+        });
+        const r = egy(v, { lépés: 'támadás', ki: 'a', cél: 'b', eh: 0, kézi: -100 }, [3]).bejegyzés.eredmény as { véCsökkentés: { végső: number } };
+        return r.véCsökkentés.végső;
+      };
+      expect([csökkentés([]), csökkentés([{ név: 'Teljes Védekezés' }])]).toEqual([normál, védekezve]);
+    });
+});
+
 describe('manőver gépi hatásai', () => {
   /** Carried through with sure rolls: hits with +100 TÉ, the Ellenpróba won. */
   function végigvitt(v: Világ, manőver: string) {

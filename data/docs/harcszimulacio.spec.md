@@ -589,7 +589,7 @@ fordíthatja pozitívba.
 | Forrás | Hatás |
 |---|---|
 | `Plusz támadás` taktika | a választás pillanatában `vé_csökkenés += 3` |
-| `Teljes Védekezés` taktikát alkalmazó **maga szenved el** | `1 + k20P` az ellenfelei minden támadásától, fegyverhossz-viszonytól **függetlenül** (a Fárasztó taktika bónuszuk megmarad) - §13.9 |
+| `Teljes Védekezés` taktikát alkalmazó **maga szenved el** | `1 + k20P` az ellenfelei minden támadásától, fegyverhossz-viszonytól **függetlenül**; a Fárasztó taktikájuk változatlan értékkel hat - §13.9 |
 | Sikertelen manőver | fix `1` (`manőver.sikertelen_manőver_vé_csökkentés`), ha a manőver leírásában van Végrehajtás fázis (akkor is, ha egy helyzet miatt kimaradt), egyébként `0`; nincs k20P (`md/066_04`, engine_spec §47.5) |
 | Sikertelen **Megakasztás** (M fázis, az ellenfél extra támadása) | ❗ **NEM** okoz VÉ csökkentést (explicit kivétel, `md/066_04`) |
 | `Precíz támadás` manőverekkel (páncéltalan területre / pontra) végzett támadás | VÉ csökkentést **NEM** okoz |
@@ -832,7 +832,7 @@ Forrás: `data/tables/taktikak.json`. `📶` = skálázható (§6.4).
 | **Támadás erőből** 📶 | fok n: TÉ -n, SP +n | Ostorharcban ❌ | ✅ Kiváró, Plusz tám, 1 tám |
 | **Támadó** 📶 | fok 3 vagy MAX (n): TÉ +n, VÉ -2n | Orvtámadás helyzetben ❌ | ✅ Kezdeményező, Kiváró, Plusz tám, 1 tám |
 | **Védő** 📶 | fok 3 vagy MAX (n): VÉ +n, TÉ -2n | Meglepetés/Orvtámadás helyzetben ❌ | ✅ Érintő, 1 tám |
-| **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál (ha nem tud: helyette Védő `MAX`). **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P` (a Fárasztó taktika bónuszuk megmarad) - lásd §13.9 az értelmezésről. Ha nem tud hátrálni, a KM `VÉ+3`-ig csökkentheti | ❌ minden más |
+| **Teljes Védekezés** | VÉ **+8** | Nem támad, nem varázsol, folyamatosan hátrál (ha nem tud: helyette Védő `MAX`). **Az ellenfelei által rajta okozott** VÉ csökkentés `1 + k20P`; a Fárasztó taktikájuk változatlan értékkel hat - lásd §13.9 az értelmezésről. Manőver csak Kibontakozás, Belharcból kibontakozás. | ❌ minden más |
 | **Visszafogott** | TÉ -10 | `Hátrány-2` a Sebzésdobásra | ✅ Kezdeményező, Kiváró, 1 tám, Tettetés |
 | **Tettetés** | - | Informatív. Találatnál dönthet úgy, hogy nem sebez, csak VÉ csökkentést okoz | ✅ Kiváró, Visszafogott, 1 tám |
 | **(Lég)Lovas roham** | TÉ +6, SP +10 | 1 oda-vissza csapás. **VÉ büntetés NINCS.** Csak lovas/léglovas helyzetben, Lovas / Léglovas harc fortéllyal (próba nincs) | ✅ 1 tám (≥2 támadásnál kötelező) |

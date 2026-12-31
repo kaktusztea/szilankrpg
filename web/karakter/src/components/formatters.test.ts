@@ -14,6 +14,7 @@ describe('fmtHatás', () => {
 
   it('letilt / max_limit / arányos / enyhít', () => {
     expect(fmtHatás({ mód: 'letilt', cél: 'kezdeményezés' }, név)).toBe('❌ Letiltva: Kezdeményezés');
+    expect(fmtHatás({ mód: 'letilt', cél: 'kezdeményezés', kivéve: ['x'] }, név)).toBe('❌ Letiltva: Kezdeményezés (kivételekkel)');
     expect(fmtHatás({ mód: 'max_limit', cél: 'té_dobás', érték: 5 }, név)).toBe('max 5: TÉ dobás');
     expect(fmtHatás({ mód: 'szorzó', cél: 'té_dobás', érték: 2 }, név)).toBe('×2: TÉ dobás');
     expect(fmtHatás({ mód: 'enyhít', cél: 'té_dobás', érték: 1 }, név)).toBe('Enyhítés+1: TÉ dobás');

@@ -11,8 +11,8 @@ import { createFeltételEvaluator } from '../feltetel-eval';
 import { gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, gyűjtStátuszEffektek, gyűjtFortélyEffektek, kockaSzint, type Effekt } from '../effekt';
 import { tiltásokFegyverre } from '../fegyver-effekt';
 import { lookupTávfegyver, taktikaDef, helyzetDef } from '../lookup';
-import { használatHiány } from './manover';
-import type { FegyverAlap, KonstansokRaw } from '../data-types';
+import { használatHiány, helyzetKövetelményHiány } from './manover';
+import type { FegyverAlap, KonstansokRaw, ManoverEntry } from '../data-types';
 
 type DobásCél = 'ké_dobás' | 'té_dobás' | 'sebzésdobás' | 'cé_dobás' | 'manőver_ellenpróba';
 
@@ -73,6 +73,8 @@ function forrásCímke(e: Effekt): string {
   return f.név;
 }
 
+const tiltóFelirat = (e: Effekt): string => (e.hatásNév ? `${forrásCímke(e)}: ${e.hatásNév}` : forrásCímke(e));
+
 /**
  * Az aktív források (helyzet → taktika → státusz → fortély) dobás-hatásai a `célFilter` céljaira, forrás-sorrendben,
  * + az SP-bónuszok (taktika + fortély `SP` flat) és a taktika-megjegyzések (a hívó szűri cél szerint).
@@ -106,8 +108,8 @@ function collectSessionHatások(
       érték: e.érték ?? 0, megjegyzés: e.megjegyzés,
     }));
   // Tiltó (letilt) források a cél-szűrőre (pl. Automatikus kudarc KÉ dobásra) - „Forrás: Hatás" felirat, duplikátum nélkül.
-  const letiltók = [...new Set(effektek.filter(e => célFilter.has(e.cél) && e.mód === 'letilt')
-    .map(e => (e.hatásNév ? `${forrásCímke(e)}: ${e.hatásNév}` : forrásCímke(e))))];
+  const tiltóEffektek = effektek.filter(e => célFilter.has(e.cél) && e.mód === 'letilt');
+  const letiltók = [...new Set(tiltóEffektek.map(tiltóFelirat))];
   // SP-bónusz: taktika mindig (a hívó dönt), fortély csak sebzésdobás-szűrőnél (mint eddig).
   const spBónuszok: StatikusBónusz[] = effektek
     .filter(e => e.cél === 'SP' && e.mód === 'flat' && typeof e.érték === 'number'
@@ -120,7 +122,7 @@ function collectSessionHatások(
     if (def?.megjegyzés) taktikaMegjegyzések.push({ forrás: at.név, szöveg: def.megjegyzés });
   }
 
-  return { hatások, spBónuszok, taktikaMegjegyzések, letiltók };
+  return { hatások, spBónuszok, taktikaMegjegyzések, letiltók, tiltóEffektek };
 }
 
 // ─── Public API ──────────────────────────────────────────────────────────────
@@ -202,13 +204,20 @@ export function harcképtelenForrások(
 }
 
 /**
- * Sources of "Manőver nem végezhető" (`letilt manőver`, md/081): non-empty → no active Manőver
- * (info popup, KM may override); passive participation (Ellenpróba) stays allowed.
+ * Why the karakter cannot carry out this manőver now, or null. The one answer for the webapp picker and the sim, all from data:
+ * - "Manőver nem végezhető" (`letilt manőver`, md/081) of any active helyzet / taktika / státusz / fortély, unless its `kivéve` lists the manőver;
+ * - a missing Erős harci_helyzet requirement of the manőver (`célSession`: only the sim knows the opponent's).
+ * Being the target of a manőver is never restricted.
  */
-export function manőverTiltóForrások(
-  session: Session, karakter: Karakter, data: GameData, feltételTeljesül?: (feltétel: unknown) => boolean,
-): string[] {
-  return collectSessionHatások(session, karakter, data, new Set(['manőver']), undefined, feltételTeljesül).letiltók;
+export function manőverTiltásOka(
+  manőver: Pick<ManoverEntry, 'id' | 'követelmények'>, session: Session, karakter: Karakter, data: GameData,
+  o: { célSession?: Session; feltételTeljesül?: (feltétel: unknown) => boolean } = {},
+): string | null {
+  const tiltó = collectSessionHatások(session, karakter, data, new Set(['manőver']), undefined, o.feltételTeljesül).tiltóEffektek
+    .find(e => !e.kivéve?.includes(manőver.id));
+  if (tiltó) return `Tiltja: ${tiltóFelirat(tiltó)}`;
+  const hiány = helyzetKövetelményHiány(manőver.követelmények, karakter, data, session, o.célSession);
+  return hiány == null ? null : `Hiányzó követelmény: ${hiány}`;
 }
 
 /** Az aktív harci helyzetek ⚠ megjegyzései egy dobás-célra (harci_helyzetek.yaml `megjegyzés_dobásra`), aktiválási sorrendben. */

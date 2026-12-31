@@ -1274,7 +1274,7 @@ A Manőver dobás popup (§21.4) viszont interaktív dobás-módosítókat haszn
   - Meglepetés / Orvtámadás könnyítés (`könnyítettFázisok`, md/066_03): Meglepetés → kimarad a Megakasztás (M), a Végrehajtás (V) marad (TÉ:+5, az Előny+1 a helyzet `té_dobás` hatásaként); Orvtámadás → csak az Ellenpróba (E) marad. Aktív módban a saját `aktív_helyzetek`-ből; passzív módban a popup kézi „Ellenem: Nincs / Meglepetés / Orvtámadás" kapcsolójából (az áldozatot érő helyzetet a session nem tartja nyilván) - ilyenkor ugyanaz a fázissor, és nincs ellen-MP (`manőverMaxMP(…, könnyített)` = 0). A kihagyott fázisok és a felirat a helyzet `manőver_könnyítés` mezőjéből jönnek (harci_helyzetek.yaml). A kapcsoló az első fázis-eredmény / dobás után zárolt; váltáskor a fázis-eredmények és a költött MP nullázódik.
     - Erősség: 🟨 `normál` (hiány → Ellenpróba `Hátrány-2`, nem halmozódik; a saját státusz E/H-ja a `manőver_ellenpróba` célra - pl. Eszmélet: Bódultság `-1`, Kábultság `-2` - előjelesen hozzáadódik, clamp `[-2,+2]`, `collectManőverEllenpróbaHatások`) · 🟥 `erős` (hiány → auto-kudarc, nem dobható; dominál a Normál felett).
     - Ellenőrizhetőség: gépi (`típus: képzettség|fortély`, `név`+`érték` küszöb - a webapp auto-értékeli a karakterből; „Harcmodor" = bármely harcmodor-képzettség max szintje) · gépi fegyver (aktív (jobb kéz) fegyver kell, nélküle manuális: `típus: fegyver_kategória` - `érték` a kategória; `típus: fegyver_sebzéstípus` - `érték` V/S/Z, a jelleg kezdőbetűje, alap az elsődleges mód, `bármely_mód: true` = a fegyver bármelyik módja) · gépi VAGY (`típus: vagy`, `feltételek`: legalább 2 gépi al-feltétel erősség nélkül - bármelyik teljesül → teljesül, mind hamis → hiány, különben manuális; a felirat `leírás` vagy az al-feltételek ` VAGY `-gyal; pl. Precíz támadás - pontra: Szúró mód VAGY ostorharc) · gépi harci helyzet (`típus: harci_helyzet`, `kire: alkalmazó|cél`, `érték: [helyzet id-k]` - bármelyik aktív elég, `nincs: true` = egyik sem lehet aktív; a `leírás`-t a generátor tölti, ha nincs; a feltétel a yaml-rekordban él, szövegillesztés nincs) · informatív (`típus: egyéb`, `leírás` - a játékos/KM dönt).
-    - Erős `harci_helyzet` hiány (`helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
+    - Erős `harci_helyzet` hiány (`manőverTiltásOka` → `helyzetKövetelményHiány`): a manőver nem választható - webapp `ManoverPicker` aktív módban szürke + ok; sim `manőver` lépés: SimHiba (a támadás nem használódik el). Passzív módban nincs szűrés. `kire: cél` csak a simben értékelhető (a webapp nem ismeri az ellenfél sessionjét → null, KM dönt). A Fegyverelőny / Fegyverhátrány a simben a pár fegyverviszonyából (`párFegyverviszony`) jön.
     - Használt fegyvermód (csak sim, `fegyverMódHiány`): a V lépés (V nélkül a sebző E lépés) választott `mód`-jának is teljesítenie kell az Erős fegyver-követelményeket (a mód `jelleg`-ével, mint egyetlen mód) - különben SimHiba. Pl. Precíz támadás - pontra lovagi karddal csak a szúró móddal. A webapp nem tudja, melyik móddal dobsz: ott csak a fegyver dönt.
     - 0. lépés UI: minden követelmény listázva (gépieknél ✓/✗ auto-eredmény), 3 gomb: „Teljesül mind" (tiltva, ha gépi Normál hiány), „Normál hiány" (→ Hátrány-2), „Erős hiány" (→ auto-kudarc). Gépi Erős hiány → azonnali auto-kudarc, döntés nem választható.
   - `gépi_hatás` (sikeres manőver gépi következménye; `{típus, kire: alkalmazó|cél, érték?, seb_típus?, sfé?, csupasz?}`, build-validált): `helyzet_be` / `helyzet_ki` (`érték` = harci helyzet neve), `seb` (`érték` ÉP + `seb_típus` S/V/Z/FP), `sebzés` (fegyveres sebzés, mint találatnál; `sfé: false` = a célpont SFÉ-je nem érvényesül, `csupasz: true` = a sebzésjelleg-módosító a `csupasz` oszlop szerint, `érték` = + ÉP bónusz az SFÉ után - Precíz támadás: mindkettő `sfé: false`, páncéltalan területre `csupasz: true`, pontra `érték: 5`), `támadás_vesztés` (a cél következő támadása elvész), `halál`. A webapp ebből csak a SAJÁT oldal harci helyzet változását alkalmazza, gombbal (`gépiHelyzetVáltozás`; aktív = `kire: ki`, passzív = `kire: cél`); minden mást (sebzés, seb, támadás-vesztés, halál) a játékos / KM visz fel a hatás-szöveg alapján. A sim mindet alkalmazza (§44.2).
@@ -1297,7 +1297,7 @@ Egy körben aktív harci taktika(ák). Feltétel kulcs: `taktika:név`.
 | Támadás erőből 📶 | TÉ:-1..-3, SP:+1..+3 (alap max 3) | Kiváró, Plusz tám, 1 tám | más |
 | Támadó 📶 | 3: TÉ:+3, VÉ:-6; MAX: TÉ:+X, VÉ:-2X | Kezdeményező, Kiváró, Plusz tám, 1 tám | más |
 | Védő 📶 | 3: VÉ:+3, TÉ:-6; MAX: VÉ:+X, TÉ:-2X | Érintő, 1 tám | más |
-| Teljes Védekezés | VÉ:+8, nem támad/varázsol, hátrál; saját VÉcsökk: 0; ellene fix 1+k20P (+Fárasztó bónusz) | - | más |
+| Teljes Védekezés | VÉ:+8, nem támad/varázsol, hátrál; saját VÉcsökk: 0; ellene fix 1+k20P; manőver csak Kibontakozás, Belharcból kibontakozás | - | más |
 | Visszafogott | TÉ:-10, Hátrány-2 sebzésdobás | Kezdeményező, Kiváró, 1 tám, Tettetés | más |
 | Tettetés | - (informatív) | Kiváró, Visszafogott, 1 tám | más |
 | (Lég)Lovas roham | TÉ:+6, SP:+10 (szükséges: lovas_harc / léglovas_harc helyzet + fortély, §38) | 1 tám (kötelező) | más |
@@ -1313,9 +1313,10 @@ note: Forrás: tables/taktikak.json (kombó: `kombó_mód` + `kombó_lista`). A 
         `vé_csökkentés` (Fárasztás) = a TÉ chip a VÉ csökkentés popupot nyitja; `nincs` (Teljes Védekezés) = info popup.
         Kód: `ve-csokkentes-calc.ts` `taktikaVéCsökkentésÁllapot` / `támadódobástTiltóTaktika`; enum gate: `validate_aktiv_ful`.
       Teljes Védekezés (md/065_02): a karakter maga NEM okoz VÉ-csökkentést (saját VÉcsökk: 0). Az ellene irányuló
-        VÉ-csökkentés fix `1 + k20P` (NEM a fegyverviszony-tábla k20P/1+k20P/2+k20P), kiegészülve a Fárasztó taktika
-        bónuszával. A lények méretkülönbség-módosítója továbbra is hozzáadódik/levonódik. (A webapp a data `megjegyzés`-ében
-        hordozza + a TÉ-chip info popup jelzi; a saját-VÉcsökk tiltás és az 1+k20P nem kalkulált, informatív.)
+        VÉ-csökkentés fix `1 + k20P` (NEM a fegyverviszony-tábla k20P/1+k20P/2+k20P). A Fárasztó taktika és a lények
+        méretkülönbség-módosítója változatlanul hat. (A webapp a data `megjegyzés`-ében hordozza + a TÉ-chip info popup jelzi, nem
+        kalkulálja; a sim számolja: `override elszenvedett_vé_csökkentés_alap`.)
+        Manőver: csak Kibontakozás és Belharcból kibontakozás (`letilt manőver` hatás `kivéve` listával, l. „Manőver nem végezhető").
       Körönként maximum 1 manőver alkalmazható.
       Visszafogott: nem-skálázható taktika. A `-10 TÉ` a `módosítók.TÉ`-ben, a Hátrány-2 sebzésdobás strukturált
       `hatások` listában (`hatás: hátrány, cél: sebzésdobás`). Nem-fokozatos taktika is hordozhat strukturált
@@ -1698,9 +1699,13 @@ Célzó dobás helyett `TiltvaInfoPopup`; passzív Manővernél `könnyítettFá
 és a Végrehajtás (az ellenfél auto sikere) kimarad, csak az Ellenpróba; a KÉ dobás engedélyezett; VÉ box ⚠. A többi tiltás
 (`mozgás`, `varázslás`, `pszi`, `beszéd`) csak felirat (nincs hozzá dobás a webappban).
 
-Manőver nem végezhető (`letilt manőver`, md/081): `manőverTiltóForrások()` (`combat-roll-info.ts`). Nem üres → aktív Manőver
-helyett `TiltvaInfoPopup` (Felülbírál gombbal; a Harcképtelen tiltás előbb jön); passzív Manőver (Ellenpróba) változatlan.
-Forrás: Leszorítva - tehetetlen harci helyzet (a Minden támadás elvesztése `max_limit 0` forrása is).
+Manőver nem végezhető (`letilt manőver`, md/081): bármely aktív forrás (harci helyzet, taktika, státusz, fortély) `hatások` sora tilthatja az aktív
+manővert; harci helyzetnél és taktikánál `kivéve: [manőver-id]` = ezek mégis végezhetők (build-gate: létező id, csak `letilt manőver` mellett).
+Egyetlen kiértékelő: `manőverTiltásOka()` (`combat-roll-info.ts`) = a `letilt manőver` hatások, majd a manőver Erős `harci_helyzet` követelménye
+(`helyzetKövetelményHiány`); a visszaadott szöveg a tiltás oka. Webapp: a `ManoverPicker` szürke sora (aktív mód); sim: a `manőver` lépés SimHiba.
+Passzív részvétel (Ellenpróba) változatlan. Új tiltás = új adatsor, kód nem kell. A `99`-es Helyzetfüggő sorok külön maradnak (a dobás
+módosítói közt látszanak, a páncéltól / fegyvertől is függhetnek).
+Forrás: Teljes Védekezés taktika (kivéve a két kibontakozás), Leszorítva - tehetetlen harci helyzet (a Minden támadás elvesztése `max_limit 0` forrása is).
 Minden támadás elvesztése (md/081): `max_limit 0 támadások_száma` (a Többszörös támadás elvesztése `max_limit 1` párja).
 
 API: `calcStátuszPróbaEH(…, képzettség, csoport, érzék?, tulajdonság?)` (`képzettségPróbaÁllapot`: a választott Tulajdonság),

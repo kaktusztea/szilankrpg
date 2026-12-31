@@ -41,7 +41,7 @@ function alcélNév(alcél: string | undefined, képzettségNév?: (id: string) 
  * pl. „Mozgás - feleződik", „Előny+1: Képzettségpróba (Fájdalomtűrés) - áfiumok …"; egyébként (taktika) mód/cél alapján.
  */
 export function fmtHatás(
-  h: { mód: string; cél: string; érték?: number; megjegyzés?: string; alcél?: string; hatás_név?: string },
+  h: { mód: string; cél: string; érték?: number; megjegyzés?: string; alcél?: string; hatás_név?: string; kivéve?: string[] },
   eseményNév: (id: string) => string, képzettségNév?: (id: string) => string | undefined,
 ): string | null {
   const op = h.mód;
@@ -50,7 +50,7 @@ export function fmtHatás(
     const a = alcélNév(h.alcél, képzettségNév);
     return `${h.hatás_név}${a ? ` (${a})` : ''}${h.megjegyzés ? ` - ${h.megjegyzés}` : ''}`;
   }
-  if (op === 'letilt') return `❌ Letiltva: ${eseményNév(h.cél)}`;
+  if (op === 'letilt') return `❌ Letiltva: ${eseményNév(h.cél)}${h.kivéve ? ' (kivételekkel)' : ''}`;
   if (op === 'előny' || op === 'hátrány') return `${op === 'előny' ? 'Előny' : 'Hátrány'}${(h.érték ?? 0) > 0 ? '+' : ''}${h.érték ?? 0}: ${eseményNév(h.cél)}`;
   if (op === 'szorzó') return `×${h.érték ?? 1}: ${eseményNév(h.cél)}`;
   if (op === 'max_limit') return `max ${h.érték}: ${eseményNév(h.cél)}`;
