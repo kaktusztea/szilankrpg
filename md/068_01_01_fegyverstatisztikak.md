@@ -95,7 +95,8 @@ A fegyver sebzésmódjai (pl. pengehegy, vágóél, buzogányfej). Egy több-mó
 
 ```
 → szúró
-→ vágó
+→ vágó-egyenes
+→ vágó-íves
 → zúzó
 ```
 
