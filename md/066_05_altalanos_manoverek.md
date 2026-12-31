@@ -148,13 +148,13 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - Fázisok: `Megakasztás, Ellenpróba`
 - 🟥 Erős követelmény: [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) harci helyzet
 - Helyzetfüggő módosítók:
-  - Akrobatika (`Akrobatika szint / 3`, lefelé kerekítve - automatikus):
-    - `0`: Akrobatika `0-2`. szint
-    - `+1`: Akrobatika `3-5`. szint
-    - `+2`: Akrobatika `6-8`. szint
-    - `+3`: Akrobatika `9-11`. szint
-    - `+4`: Akrobatika `12-14`. szint
-    - `+5`: Akrobatika `15`. szint
+  - [Akrobatika](kepzettsegek.primer/altalanos/akrobatika.md) képzettség:
+    - `0`: 0-2. szint
+    - `+1`: 3-5. szint
+    - `+2`: 6-8. szint
+    - `+3`: 9-11. szint
+    - `+4`: 12-14. szint
+    - `+5`: 15. szint
 
 **Hatás**: Sikerült harc közben a földről feltápászkodnod, folytathatod a harcot, immár levonások nélkül.
 
