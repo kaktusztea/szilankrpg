@@ -578,12 +578,16 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 
 ### Terelés
 
-Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor emelkedik a nehézség (KM dönt).
+Egyszerre több ellenfélre is alkalmazható, de csoportot terelni nehezebb.
 
 - Nehézség: `8`
 - Fázisok: `Ellenpróba`
 - 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - Helyzetfüggő módosítók:
+  - Ellenfelek száma:
+    - `0`: 1 ellenfél
+    - `-2`: 2-3 ellenfél
+    - `-4`: 4 vagy több
   - Harci alakzat:
     - `+3`: Alakzatban (nagy előny, KM)
     - `+2`: Alakzatban (KM)

@@ -86,9 +86,10 @@ VÉ: -10
 Lovaglás/Léglovaglás képzettségpróba
 (körönként)
 
-Nehézség: 12-15 között
-          (Nehéz, Nagyon nehéz)
+Nehézség: 12 (Nehéz)
 ```
+
+Vad hátasnál a [Lovaglás](kepzettsegek.szekunder/lovaglas.md#helyzetfüggő-módosítók) / [Léglovaglás](kepzettsegek.szekunder/leglovaglas.md#helyzetfüggő-módosítók) `-3` módosítója is jár.
 
 ---
 

@@ -3422,23 +3422,25 @@ Három meglévő manőver bővítés + 1 placeholder kiegészítés a `manoverek
 
 - név: "Lovas áttörés"
   típus: "lovas"
-  nehézség: "4-10"
+  nehézség: 4
   fázisok: "V,E"
-  hatás: "Áttörés ellenfél sorain. Sikernél ellenfelek szétszóródnak: Elvesztett egyensúly a következő kör végéig."
+  hatás: "Áttörés ellenfél sorain. Célszámba a legmagasabb ellenfél Manőver Alap számít. Sikernél ellenfelek szétszóródnak: Elvesztett egyensúly a következő kör végéig."
+  helyzetfüggő_módosítók: ellenfelek száma (0 / -2 / -4), szálfegyver (-2)
   id: "lovas_áttörés"
 
 - név: "Lovas, léglovas megakasztása"
   típus: "lovas"
   nehézség: 4
   fázisok: "M,E"
-  hatás: "GYALOGOS végzi lovas ellen. Szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges. Sebző dobás a lovasra."
+  hatás: "GYALOGOS végzi lovas ellen. Szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges. Sebző dobás a lovasra, 10 ÉP sebtől Hátasról leesés 1. pont (nyeregben marad-e)."
   id: "lovas_megakasztása"
 
 - név: "Lóhátról lerántás"
   típus: "lovas"
-  nehézség: "6-12"
+  nehézség: 6
   fázisok: "M,V,E"
-  hatás: "GYALOGOS végzi. Sikernél a lovas földre kerül."
+  hatás: "GYALOGOS végzi. Sikernél a lovas földre kerül, sebződés: Hátasról leesés 2. pont."
+  helyzetfüggő_módosítók: hátas mozgása (0 / -3 / -6), Lóhátról lerántás alkalmas fegyver-extra (+2)
   id: "lóhátról_lerántás"
 ```
 
@@ -3466,7 +3468,7 @@ Leesés → Akrobatika próba:
 ```
 TÉ: nem támadhatsz
 VÉ: -10
-Lovaglás/Léglovaglás képzettségpróba körönként (Nehézség: 12-15)
+Lovaglás/Léglovaglás képzettségpróba körönként (Nehézség: 12, vad hátasnál a képzettség -3 módosítójával)
 ```
 
 A webapp nem modellezi külön - informatív szöveg, KM kezeli.

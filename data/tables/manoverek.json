@@ -1667,6 +1667,24 @@
     ],
     "helyzetfüggő_módosítók": [
       {
+        "kategória": "Ellenfelek száma",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "1 ellenfél"
+          },
+          {
+            "érték": -2,
+            "leírás": "2-3 ellenfél"
+          },
+          {
+            "érték": -4,
+            "leírás": "4 vagy több"
+          }
+        ]
+      },
+      {
         "kategória": "Harci alakzat",
         "mód": "single",
         "sorok": [
@@ -2695,14 +2713,12 @@
       "aktív": [
         "Feltétel: GYALOGOS végzi lovas ellen.",
         "Feltétel: közvetlen harcérintkezés szükséges.",
-        "Sikernél a lovas földre kerül.",
-        "Feltétel: Nehézség 6-12 (hátas mozgása, lovas figyelme függvénye)."
+        "Sikernél a lovas földre kerül, és a Hátasról leesés szituáció 2. pontja szerint sebződik (Akrobatika próba)."
       ],
       "passzív": [
         "Feltétel: gyalogos ellenfeled végzi ellened (lovas vagy).",
         "Feltétel: közvetlen harcérintkezés szükséges.",
-        "Sikernél a földre kerülsz a hátasról.",
-        "Feltétel: Nehézség 6-12 (hátasod mozgása, figyelmed függvénye)."
+        "Sikernél a földre kerülsz a hátasról, és a Hátasról leesés szituáció 2. pontja szerint sebződsz (Akrobatika próba)."
       ]
     },
     "id": "lóhátról_lerántás",
@@ -2733,6 +2749,24 @@
     ],
     "helyzetfüggő_módosítók": [
       {
+        "kategória": "Hátas mozgása",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "Áll, lassú"
+          },
+          {
+            "érték": -3,
+            "leírás": "Üget"
+          },
+          {
+            "érték": -6,
+            "leírás": "Vágtázik"
+          }
+        ]
+      },
+      {
         "kategória": "Fegyver",
         "mód": "single",
         "sorok": [
@@ -2761,12 +2795,12 @@
       "aktív": [
         "Feltétel: galopp/roham tempó, áttörés az ellenfél sorain.",
         "Sikernél ellenfelek szétszóródnak: Elvesztett egyensúly a következő kör végéig (kivéve Akrobatika + Ügyesség >= 12).",
-        "Feltétel: Nehézség 4-10 (ellenfelek száma és fegyverzete függvénye)."
+        "Célszámba a legmagasabb ellenfél Manőver Alap számít."
       ],
       "passzív": [
         "Feltétel: lovas ellenfeled galopp/roham tempóban áttör a sorotokon.",
         "Sikernél szétszóródtok: Elvesztett egyensúly a következő kör végéig (kivéve Akrobatika + Ügyesség >= 12).",
-        "Feltétel: Nehézség 4-10 (létszámotok és fegyverzetetek függvénye)."
+        "Célszámba a köztetek legmagasabb Manőver Alap számít."
       ]
     },
     "id": "lovas_áttörés",
@@ -2777,7 +2811,36 @@
         "leírás": "Galopp vagy gyorsabb tempó"
       }
     ],
-    "helyzetfüggő_módosítók": [],
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Ellenfelek száma",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 0,
+            "leírás": "1-2 fő"
+          },
+          {
+            "érték": -2,
+            "leírás": "3-4 fő"
+          },
+          {
+            "érték": -4,
+            "leírás": "5 vagy több"
+          }
+        ]
+      },
+      {
+        "kategória": "Ellenfelek fegyvere",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": -2,
+            "leírás": "Szálfegyver"
+          }
+        ]
+      }
+    ],
     "fázis_info": {
       "aktív": {},
       "passzív": {}
@@ -2796,12 +2859,12 @@
       "aktív": [
         "Feltétel: GYALOGOS végzi lovas ellen.",
         "Feltétel: szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges.",
-        "Sebző dobás a lovasra, aki elveszíti támadását."
+        "Sebző dobás a lovasra, aki elveszíti támadását. Legalább 10 ÉP sebnél a Hátasról leesés szituáció 1. pontja szerint próbát dob, hogy nyeregben marad-e."
       ],
       "passzív": [
         "Feltétel: gyalogos ellenfeled végzi ellened (lovas vagy).",
         "Feltétel: szúró szálfegyver VAGY romboló fegyver + Fegyverelőny szükséges (nála).",
-        "Sebző dobást kapsz, és elveszíted a támadásodat."
+        "Sebző dobást kapsz, és elveszíted a támadásodat. Legalább 10 ÉP sebnél a Hátasról leesés szituáció 1. pontja szerint próbát dobsz, hogy nyeregben maradsz-e."
       ]
     },
     "id": "lovas_megakasztása",
