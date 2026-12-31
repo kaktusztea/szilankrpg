@@ -22,7 +22,7 @@ lövész_mozgás:
 célpont_méret:
   - { id: 1, leírás: "Óriás", szorzó: -3 }
   - { id: 2, leírás: "Lovas, bölény", szorzó: -2 }
-  - { id: 3, leírás: "Ogre / ló oldalról / 2 harcoló ember", szorzó: -1 }
+  - { id: 3, leírás: "Ogre / ló oldalról", szorzó: -1 }
   - { id: 4, leírás: "Átlagos ember/elf méretű", szorzó: 0 }
   - { id: 5, leírás: "Törpe, sas, hiúz / félfedezék mögött", szorzó: 1 }
   - { id: 6, leírás: "Fej, dinnye, macska", szorzó: 2 }

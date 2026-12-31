@@ -43,8 +43,7 @@ Célpont mozgás jellege
     Csak konkrét harcoló fél eltalálása jó
 
 2x: Harcoló csoport (bárki jó találatnak)
-    Ezt is a Méret módosító
-    értékénél szimuláljuk
+    A Méret módosító itt 0x
 3x: Szándékosan kitérő célpont
     Rontott Akrobatikapróbája után
     a Lövész Célzó dobást tesz
@@ -86,7 +85,7 @@ Méret módosító
 0x: átlagos ember/elf méretű
 
 -1x: ogre
--1x: ló oldalról, 2 harcoló ember
+-1x: ló oldalról
 -2x: lovas, bölény
 -3x: óriás
 ```
