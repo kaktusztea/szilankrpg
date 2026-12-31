@@ -26,8 +26,8 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 
 🔒 **Követelmény:**
 
-- Harcmodor - `3.szint`
-- Léglovaglás - `3.szint`
+- Harcmodor - `6.szint`
+- Léglovaglás - `6.szint`
 - Minimum fegyverméret: `3`
 
 🌟 **Hatás**:
@@ -43,8 +43,8 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 
 🔒 **Követelmény:**
 
-- Harcmodor - `6.szint`
-- Léglovaglás - `6.szint`
+- Harcmodor - `9.szint`
+- Léglovaglás - `9.szint`
 - Minimum fegyverméret: `3`
 
 🌟 **Hatás**:
@@ -60,8 +60,8 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 
 🔒  **Követelmény:**
 
-- Harcmodor - `9.szint`
-- Léglovaglás - `9.szint`
+- Harcmodor - `12.szint`
+- Léglovaglás - `12.szint`
 - Minimum fegyverméret: `3`
 
 🌟 **Hatás**:

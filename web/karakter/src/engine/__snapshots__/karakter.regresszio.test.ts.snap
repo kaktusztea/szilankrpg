@@ -66,7 +66,7 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
       "Lovaglás ≥ 6",
     ],
     "Léglovas harc (1)": [
-      "Léglovaglás ≥ 3",
+      "Léglovaglás ≥ 6",
     ],
     "Lövés hátasról (1)": [
       "Lovaglás/Léglovaglás ≥ 6",
@@ -294,8 +294,8 @@ exports[`karakter számított értékei - id-átállás regressziós snapshot > 
       "Lovaglás ≥ 12",
     ],
     "Léglovas harc (3)": [
-      "Harcmodor ≥ 9",
-      "Léglovaglás ≥ 9",
+      "Harcmodor ≥ 12",
+      "Léglovaglás ≥ 12",
     ],
     "Lövés hátasról (2)": [
       "Lovaglás/Léglovaglás ≥ 9",
