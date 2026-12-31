@@ -681,6 +681,16 @@
     ],
     "helyzetfüggő_módosítók": [
       {
+        "kategória": "Ellenfél",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": -3,
+            "leírás": "Súlyos / nehézpáncélos"
+          }
+        ]
+      },
+      {
         "kategória": "Fegyver",
         "mód": "single",
         "sorok": [

@@ -284,6 +284,10 @@ manőverek:
     - { erősség: "erős", típus: "egyéb", leírás: "Szálfegyver használata" }
     - { erősség: "erős", típus: "egyéb", leírás: "Csak kétlábú ellenfél ellen" }
   helyzetfüggő_módosítók:
+    - kategória: "Ellenfél"
+      mód: "single"
+      sorok:
+        - { érték: -3, leírás: "Súlyos / nehézpáncélos" }
     - kategória: "Fegyver"
       mód: "single"
       sorok:

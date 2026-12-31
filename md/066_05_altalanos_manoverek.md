@@ -244,16 +244,15 @@ Harc közben kirúgod ellenfeled lábát, vagy nekifutásból felökleled. A hat
 
 ### Lábkirántás szálfegyverrel
 
-Csak kétlábú ellenfelek ellen alkalmazható, több lábbal rendelkező ellenfélnél [Földrevitellel](#földrevitel) kell próbálkoznod.
-
 - Nehézség: `6`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény: Lándzsavívás – `6.szint`
 - 🟥 Erős követelmény:
   - Szálfegyver használata
   - Csak kétlábú ellenfelek ellen (több lábbal rendelkezőnél [Földrevitel](#földrevitel))
-- Súlyos / nehézpáncélos ellenfélnél opcionális Erő ellenpróba (KM dönt). Ez a tényező kevésbé hangsúlyos, mint a sima **Gáncsolásnál**.
 - Helyzetfüggő módosítók:
+  - Ellenfél:
+    - `-3`: Súlyos / nehézpáncélos
   - Fegyver:
     - `+2`: [Manőver Lábkirántás könnyebb](068_01_03_fegyver_extrak.md#manőver-lábkirántás-könnyebb) fegyver-extra
 
