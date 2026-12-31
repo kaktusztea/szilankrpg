@@ -2385,11 +2385,17 @@ Minden 28 ÉP veszteségnél: -1 fő → újraszámolás (VÉ, létszám bónusz
 ```
 Engedélyezett taktikák (fix értékek):
   Támadó:   TÉ: +3, VÉ: -6
-  Védő:     VÉ: +4, TÉ: -8
+  Védő:     VÉ: +5, TÉ: -10
   Roham:    TÉ: +4, VÉ: -8
   Fárasztó:  +1 VÉ EXTRA csökkentés (a §28.7 fegyverhossz-alapértékre adódik)
 
-Manőverek: NEM használhatók alakzatban.
+Manőverek: csak Távoltartás és Terelés (1 támadásért).
+  Fázis: csak Ellenpróba
+  Manőver Alap = FLOOR(AVG(tagok Manőver Alapja))
+  Ellenpróba: +2 (3-4 fő) / +4 (5+ fő); Újrapróbálkozás -2 nem jár
+  Normál követelmény: a legalacsonyabb Harcmodor szint
+  Fegyver-extra (+2): a jellemző főfegyver szerint jár; Manőverfókuszok: Helyezkedések fortély (+2): nem jár
+  Manőver Pont: nem használható
 ```
 
 ### 28.10 Tiltott taktikák alakzat ellen
@@ -2402,6 +2408,11 @@ Nem használható egyén által alakzat ellen:
   - Visszafogott taktika
 ```
 
+Manőver egyén által alakzat ellen: használható. Célszám: az Alakzat Manőver Alapja (§28.9); az ellenfelek száma szerinti
+módosítónál az Alakzat létszáma. Az egyénileg értelmezhető manőver (pl. Lefegyverzés) az Alakzat 1 tagját érinti.
+Megakasztás: az Alakzat összesen 1-et ad le (Alakzat_TÉ), a "fejenként" támadó manővereknél is (Átsiklás, Kibontakozás). Távoltartás ellene: csak a
+manőverezőnek szóló támadása vész el.
+
 ### 28.11 Alakzat vs Alakzat
 
 ```
@@ -2409,6 +2420,7 @@ Mindkét alakzat: 1 támadás/kör
 VÉ csökkentés/kör: 2
 Túlerő: +1 VÉ csökkentés / +3 ember (max +5)
 Fárasztó taktika: +1 VÉ EXTRA csökkentés (ua. mint egyén ellen - §28.9)
+Manőver: Távoltartás, Terelés (§28.9), a célszámban az ellenfél Alakzat Manőver Alapja; Terelésnél az Alakzat 1 ellenfél
 Max létszám modellezéshez: 20 fő / alakzat
 ```
 

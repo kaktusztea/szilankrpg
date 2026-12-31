@@ -3,7 +3,7 @@
 - Körönként maximum `1 db` manőver alkalmazható.
 - Egy Manőver végrehajtása `1 támadást` emészt fel.
 - Nem szükséges hozzá nyert kezdeményezés.
-- Manővert Ellenfél **ellen** alkalmazunk.
+- Manővert Ellenfél **ellen** alkalmazunk. Alakzat ellen: [lásd itt](065_04_harc_alakzatban.md#manőverek-alakzat-ellen).
 - Egy Manőver `3` opcionális fázisból épülhet fel (`M V E`). Lásd: [Manőver végbevitele](066_04_manover_vegbevitele.md).
 - Ha minden kötelező fázisa sikeres a végrehajtó szempontjából (`V E`) és sikertelen a védekező szempontjából (`M`), akkor az adott Manőver "Hatás" részénél leírtak következnek be.
 

@@ -75,6 +75,7 @@ A lenti értékeket célszerű játékalkalom **előtt** kiszámítani, így nem
 
 - [Lovaglás bónuszai](067_01_lovas_harc_szabalyai.md#lovasléglovas-harcértékek-kiszámítása) is beszámítanak az alapértékekbe, ha hátasokon harcol az alakzat
 - Íjászok/Lövészek esetén `TÉ` helyett a `CÉ` az, amelyre a harcmodorból adódó bónusz jár
+- Az Alakzatnak Manőver Alapja is van, lásd: [Alakzat manőverei](#alakzat-manőverei)
 
 <br />
 
@@ -275,14 +276,35 @@ A jellemző főfegyver sebzése.
 Az Alakzat számára kizárólag az alábbi taktikák engedélyezettek és azok is csak fix értékekkel:
 
 ```
-TÉ:+3 / VÉ:-6: Támadó taktika (fix)
+TÉ:+3 / VÉ:-6:  Támadó taktika (fix)
 VÉ:+5 / TÉ:-10: Védő taktika (fix)
-TÉ:+4 / VÉ:-8: Roham taktika
+TÉ:+4 / VÉ:-8:  Roham taktika
 
 +1 VÉ extra csökkentés: Fárasztó taktika
 ```
 
-Manőverek használata alakzatban nem lehetséges.
+### Alakzat manőverei
+
+Alakzat kizárólag két Manővert használhat: [Távoltartás](066_05_altalanos_manoverek.md#távoltartás) és [Terelés](066_05_altalanos_manoverek.md#terelés).
+
+```
+Fázis: csak Ellenpróba kell!
+Ára:   Alakzat 1 támadása
+
+Alakzat Manőver Alapja
+  = tagok Manőver Alapjának átlaga ↓
+
+Ellenpróba dobásra
+  +2: 3-4 fő az Alakzatban
+  +4: 5+ fő az Alakzatban
+```
+
+- [Manőver újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` büntetése Alakzatra **nem** vonatkozik.
+- Manőver Normál követelmény (Harcmodor szint): a tagok közül a legalacsonyabb számít.
+- [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) (Távoltartás): a jellemző főfegyver szerint.
+- [Távoltartás alkalmas](068_01_03_fegyver_extrak.md#manőver-távoltartás-alkalmas) / [Terelés alkalmas](068_01_03_fegyver_extrak.md#manőver-terelés-alkalmas) fegyver-extra: `+2` bónusza jár, a jellemző főfegyver szerint.
+- [Manőverfókuszok: Helyezkedések](fortelyok.harci/manoverfokuszok_helyezkedesek.md) fortély (Terelés): `+2` bónusza **nem** jár.
+- [Manőver Pontot](066_02_manover_pontok.md) nem használhat.
 
 <br />
 
@@ -296,6 +318,22 @@ Egy Alakzat ellen az alábbi taktikák NEM használhatóak:
 - [Kezdeményező taktika](065_02_harci_taktikak.md#kezdeményező-taktika): nincs értelme, mert az alakzaté a Kezdeményezés amúgy is
 - [Kiváró taktika](065_02_harci_taktikak.md#kiváró-taktika): nincs értelme, mert az alakzaté a Kezdeményezés amúgy is
 - [Visszafogott taktika](065_02_harci_taktikak.md#visszafogott-taktika-): egy Alakzatot nem lehet visszafogottan megütni, mint egy személyt
+
+<br />
+
+---
+
+## Manőverek Alakzat ellen
+
+Egyén Alakzat ellen is végezhet Manővert:
+
+- Célszámba az Alakzat [Manőver Alapja](#alakzat-manőverei) számít.
+- Ahol az ellenfelek száma módosít, ott az Alakzat létszáma számít.
+- [Megakasztás](066_04_manover_vegbevitele.md#️1-megakasztás-m): az Alakzat összesen `1` db-ot ad le, az Alakzat `TÉ` értékével - akkor is, ha a Manőver leírása szerint az ellenfelek egyenként támadhatnának.
+- [Távoltartás](066_05_altalanos_manoverek.md#távoltartás): az Alakzatnak csak az ellened szóló támadása vész el.
+- Az egyénileg értelmezhető Manőverek (pl. [Lefegyverzés](066_05_altalanos_manoverek.md#lefegyverzés)) az Alakzat `1` tagját érintik, ezért nem sok értelmük van, legfeljebb kis létszámú alakzatnál.
+
+🔆 Két Alakzat egymás elleni manőverei: [Alakzat vs Alakzat](#alakzat-vs-alakzat).
 
 <br />
 
@@ -321,6 +359,11 @@ VÉ csökkentés/kör: 2
 
 +1 VÉ extra csökkentés: Fárasztó taktika
 ```
+
+A [Távoltartás és a Terelés](#alakzat-manőverei) egymás ellen is használható:
+
+- Célszámba az ellenfél Alakzat Manőver Alapja számít.
+- Terelésnél az ellenfél Alakzat `1` ellenfélnek számít.
 
 ---
 

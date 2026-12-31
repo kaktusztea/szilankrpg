@@ -561,16 +561,17 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 
 - Nehézség: `5`
 - Fázisok: `Megakasztás* Ellenpróba`
+  - Alakzatban: csak `Ellenpróba`, a Megszakító támadás elmarad. Lásd [Alakzat manőverei](065_04_harc_alakzatban.md#alakzat-manőverei)
 - 🟨 Normál követelmény: Aktuális Harcmodor - `5.szint`
 - 🟥 Erős követelmény: [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny)
 - Helyzetfüggő módosítók:
-  - Harci alakzat:
-    - `+4`: Alakzatban (nagy előny, KM)
-    - `+2`: Alakzatban (kis előny, KM)
+  - [Alakzat végzi](065_04_harc_alakzatban.md#alakzat-manőverei):
+    - `+2`: 3-4 fő az Alakzatban
+    - `+4`: 5+ fő az Alakzatban
   - Fegyver:
     - `+2`: [Manőver Távoltartás alkalmas](068_01_03_fegyver_extrak.md#manőver-távoltartás-alkalmas) fegyver-extra
 
-**Hatás**: leadhatsz `TÉ:+5`-gyel egy Megszakító támadást (speciális eset, mert itt TE alkalmazhatod ezt a fázist). Ha a támadás sikeres, akkor nem okozol sebzést, de ellenfeled elveszíti következő támadását.
+**Hatás**: leadhatsz `TÉ:+5`-gyel egy Megszakító támadást (speciális eset, mert itt TE alkalmazhatod ezt a fázist). Ha a támadás sikeres, akkor nem okozol sebzést, de ellenfeled elveszíti következő támadását. Alakzatban ehhez elég a sikeres Ellenpróba.
 
 <br />
 
@@ -581,6 +582,7 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 Egyszerre több ellenfélre is alkalmazható, de csoportot terelni nehezebb.
 
 - Nehézség: `8`
+- Ellenpróba célszámba a legmagasabb ellenfél **Manőver Alap** érték számít be
 - Fázisok: `Ellenpróba`
 - 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - Helyzetfüggő módosítók:
@@ -588,10 +590,9 @@ Egyszerre több ellenfélre is alkalmazható, de csoportot terelni nehezebb.
     - `0`: 1 ellenfél
     - `-2`: 2-3 ellenfél
     - `-4`: 4 vagy több
-  - Harci alakzat:
-    - `+3`: Alakzatban (nagy előny, KM)
-    - `+2`: Alakzatban (KM)
-    - `+1`: Alakzatban (kis előny, KM)
+  - [Alakzat végzi](065_04_harc_alakzatban.md#alakzat-manőverei):
+    - `+2`: 3-4 fő az Alakzatban
+    - `+4`: 5+ fő az Alakzatban
   - Ellenfél mérete:
     - `-1`: Kissé nagyobb (KM)
     - `-2`: Nagyobb (KM)

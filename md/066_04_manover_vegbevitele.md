@@ -153,7 +153,7 @@ Például megfelelő **fegyvertípus**, **harci helyzet**, **anatómia**, megel�
 
 ### Újrapróbálkozás
 
-A Manőver ha sikeres volt, ha nem – az Ellenfél legközelebb már számít az ilyen jellegű támadásra, ezért amennyiben ismét ezt a Manővert kísérli meg az alkalmazó, akkor az **Ellenpróba** során `-2` Helyzetfüggő módosítót kapsz dobásodra. Ez a büntetés **nem** halmozódik.
+A Manőver ha sikeres volt, ha nem – az Ellenfél legközelebb már számít az ilyen jellegű támadásra, ezért amennyiben ismét ezt a Manővert kísérli meg az alkalmazó, akkor az **Ellenpróba** során `-2` Helyzetfüggő módosítót kapsz dobásodra. Ez a büntetés **nem** halmozódik. [Alakzatra](065_04_harc_alakzatban.md#alakzat-manőverei) nem vonatkozik.
 
 A fenti módosító akkor is megjelenhet, ha az Ellenfél az alkalmazót már látta korábban küzdeni és egy konkrét Manővert gyakran alkalmazni. KM dönt.
 

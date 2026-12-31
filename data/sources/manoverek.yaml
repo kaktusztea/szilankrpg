@@ -607,8 +607,10 @@ manőverek:
   hatás:
     aktív:
       - "Ellenfeled elveszíti következő támadását (nem okozol sebzést)."
+      - "Alakzatban: csak Ellenpróba, az Alakzat Manőver Alapjával (a tagok átlaga ↓). Manőver Pont és Újrapróbálkozás büntetés nincs."
     passzív:
       - "Elveszíted a következő támadásodat (ellenfeled nem okoz sebzést)."
+      - "Alakzat ellened: csak Ellenpróba, az Alakzat Manőver Alapjával (a tagok átlaga ↓). Manőver Pontja és Újrapróbálkozás büntetése nincs."
   id: "távoltartás"
   gépi_hatás:
     - { típus: "támadás_vesztés", kire: "cél" }
@@ -616,18 +618,18 @@ manőverek:
     M: "én"
   fázis_info:
     aktív:
-      M: "Megszakító támadás TÉ:+5 bónusszal. Siker = eltaláltad (nem sebzel), ellenfeled elveszíti a következő támadását."
+      M: "Megszakító támadás TÉ:+5 bónusszal. Siker = eltaláltad (nem sebzel), ellenfeled elveszíti a következő támadását. Alakzatban nincs ilyen fázis: jelöld találatnak."
     passzív:
-      M: "Ellenfeled megszakító támadása. Találat esetén (nem sebez) elveszíted a következő támadásodat."
+      M: "Ellenfeled megszakító támadása. Találat esetén (nem sebez) elveszíted a következő támadásodat. Ha Alakzat végzi, nincs ilyen fázis: jelöld találatnak."
   követelmények:
     - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 5 }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyverelőny"] }
   helyzetfüggő_módosítók:
-    - kategória: "Harci alakzat"
+    - kategória: "Alakzat végzi"
       mód: "single"
       sorok:
-        - { érték: 4, leírás: "Alakzatban (nagy előny, KM)" }
-        - { érték: 2, leírás: "Alakzatban (kis előny, KM)" }
+        - { érték: 2, leírás: "3-4 fő az Alakzatban" }
+        - { érték: 4, leírás: "5+ fő az Alakzatban" }
     - kategória: "Fegyver"
       mód: "single"
       sorok:
@@ -639,8 +641,12 @@ manőverek:
   hatás:
     aktív:
       - "Ellenféledet a kívánt irányba terelted."
+      - "Több ellenfélnél a célszámba a legmagasabb Manőver Alap számít."
+      - "Alakzatban: az Alakzat Manőver Alapjával (a tagok átlaga ↓). Manőver Pont, Helyezkedések fortély bónusz és Újrapróbálkozás büntetés nincs."
     passzív:
       - "Ellenfeled a kívánt irányba terelt téged."
+      - "Ha többeteket terel, a célszámba a köztetek legmagasabb Manőver Alap számít."
+      - "Alakzat ellened: az Alakzat Manőver Alapjával (a tagok átlaga ↓). Manőver Pontja, Helyezkedések fortély bónusza és Újrapróbálkozás büntetése nincs."
   id: "terelés"
   követelmények:
     - { erősség: "normál", típus: "képzettség", név: "harcmodor", érték: 6 }
@@ -651,12 +657,11 @@ manőverek:
         - { érték: 0, leírás: "1 ellenfél" }
         - { érték: -2, leírás: "2-3 ellenfél" }
         - { érték: -4, leírás: "4 vagy több" }
-    - kategória: "Harci alakzat"
+    - kategória: "Alakzat végzi"
       mód: "single"
       sorok:
-        - { érték: 3, leírás: "Alakzatban (nagy előny, KM)" }
-        - { érték: 2, leírás: "Alakzatban (KM)" }
-        - { érték: 1, leírás: "Alakzatban (kis előny, KM)" }
+        - { érték: 2, leírás: "3-4 fő az Alakzatban" }
+        - { érték: 4, leírás: "5+ fő az Alakzatban" }
     - kategória: "Ellenfél mérete"
       mód: "single"
       sorok:
