@@ -5354,6 +5354,7 @@ Ez a földön végzett akrobatikázásra nem vonatkozik, csak távolságot áthi
 
 ### Kapcsolódik
 
+- [Elvesztett egyensúly](../../065_03_03_negativ_helyzetek.md#elvesztett-egyensúly) harci helyzet: Akrobatika + Ügyesség legalább `12` megvéd tőle, dobás nélkül
 - [Harci akrobatika](../../fortelyok.harci/harci_akrobatika.md) fortély
 - [Lövéskitérés fejlesztése](../../fortelyok.tavharc/loveskiteres_fejlesztese.md)
 
@@ -12752,36 +12753,43 @@ A Fizikai / Szellemi / Szociális kategóriák jelentése: [Próba-kategóriák]
 
 ---
 
+<!-- tag: md_lista_proba_hatranyok_start -->
+<!-- generált lista (data/gen/proba_hatranyok.py): kézzel ne szerkeszd, a forrás a data/sources/ statuszok.yaml és konstansok.yaml -->
+
 ### Képzettségpróba hátrányok (összes)
 
 `Hátrány-1`
 
-- Átkozott Képzettség (`1`) (adott Képzettségre)
-- Átkozott Viselkedés (`1`) (KM határozza meg)
+- Átkozott Képzettség (`1`) - adott Képzettségre
+- Átkozott Viselkedés (`1`) - KM határozza meg
 - Eszmélet (`1`) Bódultság
-- Érzékvesztés (`1`) Zavart (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Hangulat (`2`) Inspirált (koncentrációt igénylő feladatokra)
-- Hangulat (`4`) Obszesszív (kivéve az obszesszió tárgyát)
+- Érzékvesztés (`1`) Zavart - Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
+- Hangulat (`2`) Inspirált - koncentrációt igénylő feladatokra
+- Hangulat (`4`) Obszesszív - kivéve az obszesszió tárgyát
 - Sérült (`1`) S3
-- Szellemi (`1`) Kialvatlanság (Észlelés)
+- Szellemi (`1`) Kialvatlanság - Észlelés
 
 `Hátrány-2`
 
-- Átkozott Képzettség (`2`) (adott Képzettségre)
-- Átkozott Viselkedés (`2`) (KM határozza meg)
+- Átkozott Képzettség (`2`) - adott Képzettségre
+- Átkozott Viselkedés (`2`) - KM határozza meg
 - Eszmélet (`2`) Kábultság
-- Érzékvesztés (`2`) Részleges (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Hangulat (`3`) Eufórikus (koncentrációt igénylő feladatokra)
+- Érzékvesztés (`2`) Részleges - Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
+- Hangulat (`3`) Eufórikus - koncentrációt igénylő feladatokra
 - Sérült (`2`) S4
 
 Automatikus kudarc
 
 - Eszmélet (`3`) Ájulás
 - Eszmélet (`4`) Kóma
-- Érzékvesztés (`3`) Teljes (Érzék Tulajdonságpróba, ill. Érzékenységgel dobott Képzettségpróba)
-- Hangulat (`4`) Obszesszív (amire a KM kijelöli)
+- Érzékvesztés (`3`) Teljes - Érzék(x) Tulajdonságpróbára, Érzékenységgel dobott Képzettségpróbára
 - Sérült (`3`) Haldoklás
 - Zavar (`3`) Sokk
+
+Egyéb
+
+- Hangulat (`1`) Fogékony - KM adhat Előny+1 vagy Hátrány-1 szituáció függően
+- Hangulat (`4`) Obszesszív - Automatikus kudarc (KM mondja meg mire)
 
 ---
 
@@ -12799,6 +12807,10 @@ Automatikus kudarc
 - Láb (`1`) Használhatatlan
 - Rosszullét (`2`) Erős
 
+Automatikus kudarc
+
+- Felszerelés keret aktuális értéke: `-2` alatt
+
 ---
 
 ### Szellemi képzettségpróba hátrányok
@@ -12813,7 +12825,7 @@ Automatikus kudarc
 
 - Fizikai (`2`) Kimerültség
 - Fizikai (`3`) Elcsigázottság
-- Szellemi (`3`) Delírium (nem-mágikus)
+- Szellemi (`3`) Delírium - nem-mágikus
 - Zavar (`1`) Kizökkent
 
 Automatikus kudarc
@@ -12829,12 +12841,12 @@ Automatikus kudarc
 
 - Félelem (`1`) Szorongás
 - Szellemi (`2`) Eltompultság
-- Trauma (`1`) Lélekrepedés (Önuralom / Érzékenység használatakor)
+- Trauma (`1`) Lélekrepedés - Önuralom / Érzékenység használatakor
 
 `Hátrány-2`
 
 - Szellemi (`3`) Delírium
-- Trauma (`2`) Lélektörés (Önuralom / Érzékenység használatakor)
+- Trauma (`2`) Lélektörés - Önuralom / Érzékenység használatakor
 - Zavar (`1`) Kizökkent
 
 Automatikus kudarc
@@ -12849,11 +12861,27 @@ Automatikus kudarc
 
 `Hátrány-1`
 
-- Szellemi (`2`) Eltompultság (random mágia hatás esélye ↑)
+- Szellemi (`2`) Eltompultság - random mágia hatás esélye ↑
 
 `Hátrány-2`
 
 - Szellemi (`3`) Delírium
+
+Nem varázsolhatsz
+
+- Eszmélet (`2`) Kábultság
+- Eszmélet (`3`) Ájulás
+- Eszmélet (`4`) Kóma
+- Félelem (`3`) Bénító félelem
+- Sérült (`3`) Haldoklás
+- Zavar (`3`) Sokk
+
+Egyéb
+
+- Eszmélet (`1`) Bódultság - Varázslás: szabad varázslás elvesztése - kivéve papok: ők részegen is tudnak
+- Hangulat (`3`) Eufórikus - Ellenséges varázstudó Asztrálmágia Komplexitás-próbájára Hátrány-1 (az asztrális befolyásolásnak jobban ellenáll az eufórikus személy)
+
+<!-- tag: md_lista_proba_hatranyok_end -->
 
 <br />
 
@@ -15585,14 +15613,30 @@ Kivételesen gyorsan mozdulsz a harcban.
 
 Küzdelem közben akrobatikus elemeket - ugrásokat, vetődéseket, pörgéseket - alkalmazol, amelyek előnyhöz juttatnak a földhözragadt kis senkik ellen...
 
+### Követelmény mindhárom fokon
+
+```
+Hajlékonyvért, vagy páncél nélkül
+
+Össz fegyverméret: legfeljebb 3
+ → kivéve, két kézzel forgatva:
+   • Bot, hosszú
+   • Lándzsa
+```
+
+⚡ Példák össz fegyverméretre:
+
+- `1 db` hosszú kard.
+- `1 db` rövidkard + `1 db` tőr.
+
+<br />
+
 ### 1. fok
 
 🔒 **Követelmény**:
 
 - Akrobatika - `6.szint`
-- Csak posztó, fegyverkabát, bőr páncél struktúrában
-- Maximum `MGT:5` értékű vértben (Erő módosítót is beleszámolva)
-- Maximum össz fegyverméret: 3
+- Maximum `MGT:5` értékű vértben (Erő módosító beleszámítva)
 
 🌟 **Hatás**: `TÉ:+1, VÉ:+1`
 
@@ -15603,9 +15647,7 @@ Küzdelem közben akrobatikus elemeket - ugrásokat, vetődéseket, pörgéseket
 🔒 **Követelmény**:
 
 - Akrobatika - `9.szint`
-- Csak posztó, fegyverkabát, bőr páncél struktúrában
-- Maximum `MGT:5` értékű vértben (Erő módosítót is beleszámolva)
-- Maximum össz fegyverméret: 3
+- Maximum `MGT:5` értékű vértben (Erő módosító beleszámítva)
 
 🌟 **Hatás**: `TÉ:+2, VÉ:+2`
 
@@ -15616,27 +15658,19 @@ Küzdelem közben akrobatikus elemeket - ugrásokat, vetődéseket, pörgéseket
 🔒 **Követelmény**:
 
 - Akrobatika - `12.szint`
-- Csak Hajlékonyvértben
-- Maximum `MGT:10` értékű vértben (Erő módosítót is beleszámolva)
-- Maximum össz fegyverméret: 3
+- Maximum `MGT:10` értékű vértben (Erő módosító beleszámítva)
 
 🌟 **Hatás**: `TÉ:+3, VÉ:+3`
 
 ---
 
-### Általános követelmények
-
-#### Fegyverek
-
-A forgatott fegyverek össz fegyverhossza nem lehet nagyobb, mint `3` (Például `1 db` hosszú kard, vagy `1 db` rövidkard és `1 db` tőr), továbbá súlyuk is fontos tényező (KM dönt).
-
-Lándzsavívásban két kézzel forgatott szálfegyverekkel lehet (nincs fegyverméret-korlát), de csak a könnyű, fából készültek, mint a hosszú bot, vagy fából készült lándzsa használható - ha van elég hely.
+### Általános szabályok
 
 #### Alkalmazás
 
 Ha olyan a szituáció, hogy az alkalmazó nem képes, vagy nem akarja alkalmazni harca közben ezt a stílust (pl. túl feltűnő lenne az ugrabugrálása), akkor nem kapja meg a leírt bónuszokat.
 
-[Fizikai (3) Elcsigázottság](../082_statuszok.md#%EF%B8%8F-fizikai-3-elcsig%C3%A1zotts%C3%A1g) Státusz alatt nem alkalmazható ([Fortély hatás letiltása](../081_hatasok.md#-fortély-hatás-letiltása-x)).
+🔆 [Fizikai (3) Elcsigázottság](../082_statuszok.md#%EF%B8%8F-fizikai-3-elcsig%C3%A1zotts%C3%A1g) Státusz alatt **nem** alkalmazható ([Fortély hatás letiltása](../081_hatasok.md#-fortély-hatás-letiltása-x)).
 
 #### Helyigény
 
@@ -15776,14 +15810,25 @@ Visszanyersz: 2 VÉ
 🔒 **Követelmény**:
 
 - Harcmodor - `12.szint` (nem-távolsági)
-- [Teljes Védekezés Taktika](../065_02_harci_taktikak.md#teljes-védekezés-taktika) alkalmazása folyamatosan
 
-🌟 **Hatás**:
+🌟 **Hatás**: Minden kör elején
 
 ```
 Visszanyersz: 2 VÉ
-  + minden előző harci kör
-    során elvesztett VÉ-t is
+
+Ha előző körben
+Teljes Védekezés taktikában voltál:
+   + az abban a körben elvesztett
+     összes VÉ is visszatér
+```
+
+⚡ Példa: [Teljes Védekezés](../065_02_harci_taktikak.md#teljes-védekezés-taktika) után onnan folytatod, ahol az előző kört kezdted, `+2 VÉ`-vel.
+
+```
+Teljes VÉ: 45
+Előző kör elején: 40
+A körben elvesztettél 7 VÉ-t: 33
+Új kör elején: 33 + 7 + 2 = 42
 ```
 
 ---
@@ -16126,13 +16171,14 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 
 🔒 **Követelmény:**
 
-- Harcmodor - `3.szint`
-- Léglovaglás - `3.szint`
+- Harcmodor - `6.szint`
+- Léglovaglás - `6.szint`
 - Minimum fegyverméret: `3`
 
 🌟 **Hatás**:
 
 - `TÉ:+3, VÉ:+3` léglovas bónusz
+- [Léglovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz.
 - [Léglovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz.
 - Fegyverméretre: `+2` bónusz
 
@@ -16142,13 +16188,14 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 
 🔒 **Követelmény:**
 
-- Harcmodor - `6.szint`
-- Léglovaglás - `6.szint`
+- Harcmodor - `9.szint`
+- Léglovaglás - `9.szint`
 - Minimum fegyverméret: `3`
 
 🌟 **Hatás**:
 
 - `TÉ:+6, VÉ:+6` léglovas bónusz
+- [Léglovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz.
 - [Léglovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz.
 - Fegyverméretre: `+2` bónusz
 
@@ -16158,13 +16205,14 @@ Repülő hátason ülve sem esel kétségbe, ha harcolni kell.
 
 🔒  **Követelmény:**
 
-- Harcmodor - `9.szint`
-- Léglovaglás - `9.szint`
+- Harcmodor - `12.szint`
+- Léglovaglás - `12.szint`
 - Minimum fegyverméret: `3`
 
 🌟 **Hatás**:
 
 - `TÉ:+9, VÉ:+9` léglovas bónusz
+- [Léglovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz.
 - [Léglovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz.
 - Fegyverméretre: `+2` bónusz
 
@@ -16210,6 +16258,7 @@ Hátason ülve sem esel kétségbe, ha harcolni kell.
 🌟 **Hatás**:
 
 - `TÉ:+3, VÉ:+3` lovas bónusz
+- [Lovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz
 - [Lovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz
 - Fegyverméretre: `+2` bónusz
 
@@ -16226,6 +16275,7 @@ Hátason ülve sem esel kétségbe, ha harcolni kell.
 🌟 **Hatás**:
 
 - `TÉ:+6, VÉ:+6` lovas bónusz
+- [Lovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz
 - [Lovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz
 - Fegyverméretre: `+2` bónusz
 
@@ -16242,6 +16292,7 @@ Hátason ülve sem esel kétségbe, ha harcolni kell.
 🌟 **Hatás**:
 
 - `TÉ:+9, VÉ:+9` lovas bónusz
+- [Lovas taktikákat](../067_03_lovas_harci_taktikak.md) (roham, galopp) alkalmazhatsz
 - [Lovas Manővereket](../067_04_lovas_manoverek.md) végezhetsz
 - Fegyverméretre: `+2` bónusz
 
@@ -22459,8 +22510,10 @@ HA a támadó dobás sikertelen, akkor narratív hátrányt kaphatsz a KM-től. 
 • fegyvered beakadhat egy páncélba
   nem tudod kihúzni
 • elejted a fegyvered
-• elcsúszol
+• elcsúszol → Elvesztett egyensúly
 ```
+
+→ [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly) harci helyzet
 
 ---
 
@@ -22593,7 +22646,7 @@ A páncélokról bővebben a [Páncélok](069_00_vertek_pancelok.md) fejezetben 
 
 ## Fegyverek sebzés jellege, típusa
 
-Találat után a támadó eldönti, milyen **jelleggel** sebez (Szúró / Vágó-egyenes / Vágó-íves / Zúzó), és a fegyver **sebzéstípusa** (elsődleges / másodlagos / alkalmatlan) alapján kaphat a Sebzésdobásra esetleges Hátrányt. A sebzésjelleg a megtámadott páncélok típusától függően változik.
+A támadó **még a támadó dobás előtt** bejelenti, milyen **jelleggel** sebez (Szúró / Vágó-egyenes / Vágó-íves / Zúzó). A fegyver **sebzéstípusa** (elsődleges / másodlagos / alkalmatlan) alapján Hátrányt kaphat a Sebzésdobásra. A sebzésjelleg a megtámadott páncél típusától függően módosítja a Sebzést (`SP`).
 
 Bővebben lásd a [Fegyverek sebzése](068_01_04_fegyverek_sebzese.md) oldalon.
 
@@ -23854,20 +23907,24 @@ Bővebben lásd: [Hárítófegyver használat](fortelyok.harci/haritofegyver_has
 
 ## Harci taktikák
 
-- [1 támadás taktika](#1-t%C3%A1mad%C3%A1s-taktika)
-- [Érintő taktika](#%C3%A9rint%C5%91-taktika-)
-- [Fárasztó taktika](#f%C3%A1raszt%C3%B3-taktika-)
-- [Kezdeményező taktika](#kezdem%C3%A9nyez%C5%91-taktika)
-- [Kiváró taktika](#kiv%C3%A1r%C3%B3-taktika)
-- [Öngyilkos roham taktika](#%C3%B6ngyilkos-roham-taktika)
-- [Plusz támadás taktika](#plusz-t%C3%A1mad%C3%A1s-taktika)
-- [Roham taktika](#roham-taktika)
-- [Támadás erőből taktika](#t%C3%A1mad%C3%A1s-er%C5%91b%C5%91l-taktika)
-- [Támadó taktika](#t%C3%A1mad%C3%B3-taktika)
-- [Teljes Védekezés taktika](#teljes-v%C3%A9dekez%C3%A9s-taktika)
-- [Tettetés](#tettetés)
-- [Védő taktika](#v%C3%A9d%C5%91-taktika)
-- [Visszafogott taktika](#visszafogott-taktika-)
+- [Harci taktikák](#harci-taktikák)
+  - [🔆 Taktika bejelentése](#-taktika-bejelentése)
+  - [🔆 Ökölszabály Védő Érték eltolásra](#-ökölszabály-védő-érték-eltolásra)
+  - [🔆 Harcmodor szint: MAX](#-harcmodor-szint-max)
+  - [1 támadás taktika](#1-támadás-taktika)
+  - [Érintő taktika ⇄](#érintő-taktika-)
+  - [Fárasztó taktika ⇄](#fárasztó-taktika-)
+  - [Kezdeményező taktika](#kezdeményező-taktika)
+  - [Kiváró Taktika](#kiváró-taktika)
+  - [Öngyilkos roham taktika](#öngyilkos-roham-taktika)
+  - [Plusz támadás taktika](#plusz-támadás-taktika)
+  - [Roham taktika](#roham-taktika)
+  - [Támadás erőből taktika](#támadás-erőből-taktika)
+  - [Támadó taktika](#támadó-taktika)
+  - [Teljes Védekezés Taktika](#teljes-védekezés-taktika)
+  - [Tettetés](#tettetés)
+  - [Védő taktika](#védő-taktika)
+  - [Visszafogott taktika ⇄](#visszafogott-taktika-)
 
 A Harci taktikák egy adott kör során a **harci jelleg** általános eltolását valósítják meg egy adott irányba. Ez az eltolás tudatos, egy tendenciát modellez, ezért is térnek el a **Harci taktikák** és a [Harci helyzetek](065_03_00_harci_helyzetek.md) (amelyeket harci **Státuszokként** értelmezünk).
 
@@ -23901,9 +23958,11 @@ Csak 1 támadást adsz le a körben:
   több-támadás TÉ levonás (-3) nem érvényesül
 ```
 
-❌ Roham, Öngyilkos roham, Plusz támadás, Teljes Védekezés, Fárasztás, (Lég)Lovas roham taktikával együtt
+❌ Roham, Öngyilkos roham, Plusz támadás, Teljes Védekezés, Fárasztás taktikával együtt
 
 ✅ Minden **más** taktikával együtt
+
+❗ [Lovas / Léglovas roham](067_03_lovas_harci_taktikak.md#lovas-roham--léglovas-roham) és [Lovas támadás galoppból](067_03_lovas_harci_taktikak.md#lovas-támadás-galoppból) taktika mellett **kötelező**
 
 Ha **legalább** `2 db` támadásod van, de úgy döntesz, hogy csak `1 db`-ot adsz le a körben, azt az eredeti (levonás nélküli) `TÉ`-vel teheted meg. Ez a több-támadásos modellhez képest `TÉ:+3` bónuszt jelent.
 
@@ -23933,7 +23992,7 @@ Csak meg akarsz érinteni valakit harc közben. A pontos helyet **nem** definiá
 ### Fárasztó taktika ⇄
 
 ```
-3 VÉ: Fárasztás taktika
+3 VÉ: Fárasztó taktika
   +1: Fárasztás fortély
   +1: Fegyverelőnyben
 ```
@@ -24131,20 +24190,24 @@ A támadásra helyezed a hangsúlyt. Lehetőségeidhez mérten folyamatosan nyom
 ```
 VÉ:+8, folyamatos hátrálás
 
-Nem támadhatsz, nem varázsolhatsz, VÉ csökkentés: 0
+Nem támadhatsz, nem varázsolhatsz
+Nem okozol VÉ csökkentést
 
 Ellenfél VÉ csökkentése rajtad:
-  (1 + k20P)
-  + "Fárasztó taktika" bónusza
+  → k20P + 1
 ```
-
-❌ Más taktikával együtt
 
 A következő körben csak a védekezéssel törődsz, folyamatosan hátrálsz. A kör közben nem változtathatsz a taktikádon és csak a következő körben támadhatsz újra.
 
-🔆 A [lények méretkülönbségéből](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) adódó `VÉ` módosító továbbra is hozzáadódik/levonódik a fenti  `1 + k20P` dobáshoz/dobásból.
+❌ Más taktikával együtt
 
-🔆 Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a Teljes Védekezés helyett a [Védő taktika](#védő-taktika) `MAX` fokozatát kell használnod.
+🔆 Manőverek: **csak** [Kibontakozás](066_05_altalanos_manoverek.md#kibontakozás) és [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcból-kibontakozás) végezhető.
+
+🔆 [Lények méretkülönbsége](065_03_03_negativ_helyzetek.md#lények-méret-különbsége) `VÉ` módosító számít.
+
+🔆 [Fárasztó taktika](#fárasztó-taktika-) változatlan értékekkel hat rád.
+
+🔆 Ha nem tudsz folyamatosan hátrálni (pl. egy fal miatt), akkor a ~~Teljes Védekezés~~ helyett a [Védő taktika](#védő-taktika) `MAX` fokozatát kell használnod.
 
 ---
 
@@ -24795,7 +24858,23 @@ Többszörös támadás elvesztése
 Mozgás - feleződik
 ```
 
-A hatások alapból a kör végéig tartanak, kivéve, ha azonnal sikeres [Akrobatika](kepzettsegek.primer/altalanos/akrobatika.md) képzettségpróbát dobsz Nehéz (`12`) célszám ellen.
+A hatások a kör végéig tartanak.
+
+Nem veszted el egyensúlyod, ha biztos tudásból megvan:
+
+```
+Akrobatika szint + Ügyesség + módosítók
+      >=  12
+```
+
+🔆 Az [Akrobatika helyzetfüggő módosítói](kepzettsegek.primer/altalanos/akrobatika.md#helyzetfüggő-módosítók) itt is számítanak, például a merev páncél vagy a csúszós talaj.
+
+🔆 **Emlékeztető**: a hajlékony páncél `-3`, a merev pedig `-6` Akrobatika módosítót jelent. Merev vértben tehát `18` értékű Akrobatika + Ügyesség kellene a talpon maradáshoz. A **Lovas áttörés** ezért (is) hatásos a vértes gyalogság ellen.
+
+Okozza:
+
+- [Lovas áttörés](067_04_lovas_manoverek.md#️-lovas-áttörés) manőver: a következő kör végéig tart
+- [`k20 → 1` Támadó dobás](064_02_02_tamado_dobas.md#k20--1-dobás): ha elcsúszol (KM döntéseként)
 
 ❌ Kizárja: Magasabbról, Levegőből támadás
 
@@ -24832,7 +24911,7 @@ Hátrány-2 TÉ dobásra
 VÉ veszteség duplázódik
 ```
 
-Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás](066_06_belharcos_manoverek.md#átdobás), [Gáncsolás](066_06_belharcos_manoverek.md#gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver, [Távharc Lábra tekeredik](068_01_03_fegyver_extrak.md#távharc-lábra-tekeredik) extra
+Okozza: [Földrevitel](066_05_altalanos_manoverek.md#földrevitel), [Lábkirántás szálfegyverrel](066_05_altalanos_manoverek.md#lábkirántás-szálfegyverrel), [Pajzzsal felöklelés](066_05_altalanos_manoverek.md#pajzzsal-felöklelés), [Átdobás, Gáncsolás](066_06_belharcos_manoverek.md#átdobás-gáncsolás), [Lóhátról lerántás](067_04_lovas_manoverek.md#️-lóhátról-lerántás) manőver, [Távharc Lábra tekeredik](068_01_03_fegyver_extrak.md#távharc-lábra-tekeredik) extra
 
 Megszűnteti: [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver
 
@@ -25312,6 +25391,7 @@ A lenti értékeket célszerű játékalkalom **előtt** kiszámítani, így nem
 
 - [Lovaglás bónuszai](067_01_lovas_harc_szabalyai.md#lovasléglovas-harcértékek-kiszámítása) is beszámítanak az alapértékekbe, ha hátasokon harcol az alakzat
 - Íjászok/Lövészek esetén `TÉ` helyett a `CÉ` az, amelyre a harcmodorból adódó bónusz jár
+- Az Alakzatnak Manőver Alapja is van, lásd: [Alakzat manőverei](#alakzat-manőverei)
 
 <br />
 
@@ -25413,51 +25493,38 @@ Mindig az alakzat nyeri a kezdeményezést a személyekkel szemben.
 
 ---
 
-## VÉ csökkenés alakzat ellen alacsonyabb
+## VÉ csökkentés Alakzat ellen
 
 ```
-Ennyi jön le VÉ csökkentésedből
+Egyén ennyit csökkent
+az Alakzat VÉ-jén
 
--2: alaphelyzetben
--3: az Alakzat Teljes Védekezésben
+0 VÉ: sikertelen támadás
+1 VÉ: sikertelen támadás
+      Fegyverelőnyből
+1 VÉ: találat
 ```
 
-Az alakzat ellen harcoló **egyén** ugyanúgy csökkent `Védő Értéket`, mint normál harc esetében - fegyverméret különbségtől függően, viszont:
-
-Az alakzat **ellen** leadott minden `VÉ` csökkentésből, tehát az alakzat által elszenvedett `VÉ` csökkenésből mindig `-2` levonandó, mivel egy alakzat nem úgy fárad, mint egy egyedül harcoló lény, sokkal nehezebb a "kifulladására" játszani.
-
-Amennyiben az Alakzat [Teljes Védekezés](065_02_harci_taktikak.md#teljes-védekezés-taktika) taktikába áll be, akkor a fenti mérséklő hatás `-3` értékre módosul.
-
-**Tipp**: ezen hatás ellen megfontolandó lehet a [Plusz támadás taktika](065_02_harci_taktikak.md#plusz-támadás-taktika).
+Egy Alakzat nem úgy fárad, mint egy egyedül harcoló lény, sokkal nehezebb a "kifulladására" játszani. Ezért itt fix értéket használunk.
 
 <br />
 
 ---
 
-## VÉ csökkentés alakzat által és fegyverméret különbségek
-
-Az alakzat jellemző főfegyvere vs egyén **fegyverhosszának** különbsége adja a fegyverméret különbség megállapítását.
-
-Az Alakzat sikertelen támadásai által okozott `VÉ` csökkentés egy fix érték, amely az alábbiak szerint kerül kiszámításra.
-
-### Alakzat VÉ csökkentése (fix értékek)
+## VÉ csökkentés Alakzat által
 
 ```
-3 VÉ: Alakzat Fegyverhátrányban
-3 VÉ: Alakzat Fegyverazonosságnál
-4 VÉ: Alakzat Fegyverelőnyben
+Alakzat ennyit csökkent
+az egyén VÉ-jén
+sikertelen támadással
+
+3 VÉ
++1: Alakzat Fegyverelőnyben
++1: 5+ fős Alakzat
++1: Fárasztó taktika
 ```
 
-### Túlerő módosítója
-
-```
-VÉ csökkentés
-
-+0 VÉ: 3 főnél (legkisebb Alakzat)
-+1 VÉ: 5+ főnél (nem additív)
-```
-
-Tehát az egyén - a számára legrosszabb esetben - minden körben `-5 VÉ csökkenést` szenved el.
+Az Alakzat jellemző főfegyverének és az egyén fegyverének **fegyverhossza** dönti el a [Fegyverelőnyt](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny). Ez igaz az Alakzat ellen végrehajtott támadásokra is.
 
 <br />
 
@@ -25512,14 +25579,35 @@ A jellemző főfegyver sebzése.
 Az Alakzat számára kizárólag az alábbi taktikák engedélyezettek és azok is csak fix értékekkel:
 
 ```
-TÉ:+3 / VÉ:-6: Támadó taktika (fix)
+TÉ:+3 / VÉ:-6:  Támadó taktika (fix)
 VÉ:+5 / TÉ:-10: Védő taktika (fix)
-TÉ:+4 / VÉ:-8: Roham taktika
+TÉ:+4 / VÉ:-8:  Roham taktika
 
 +1 VÉ extra csökkentés: Fárasztó taktika
 ```
 
-Manőverek használata alakzatban nem lehetséges.
+### Alakzat manőverei
+
+Alakzat kizárólag két Manővert használhat: [Távoltartás](066_05_altalanos_manoverek.md#távoltartás) és [Terelés](066_05_altalanos_manoverek.md#terelés).
+
+```
+Fázis: csak Ellenpróba kell!
+Ára:   Alakzat 1 támadása
+
+Alakzat Manőver Alapja
+  = tagok Manőver Alapjának átlaga ↓
+
+Ellenpróba dobásra
+  +2: 3-4 fő az Alakzatban
+  +4: 5+ fő az Alakzatban
+```
+
+- [Manőver újrapróbálkozás](066_04_manover_vegbevitele.md#újrapróbálkozás): `-2` büntetése Alakzatra **nem** vonatkozik.
+- Manőver Normál követelmény (Harcmodor szint): a tagok közül a legalacsonyabb számít.
+- [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) (Távoltartás): a jellemző főfegyver szerint.
+- [Távoltartás alkalmas](068_01_03_fegyver_extrak.md#manőver-távoltartás-alkalmas) / [Terelés alkalmas](068_01_03_fegyver_extrak.md#manőver-terelés-alkalmas) fegyver-extra: `+2` bónusza jár, a jellemző főfegyver szerint.
+- [Manőverfókuszok: Helyezkedések](fortelyok.harci/manoverfokuszok_helyezkedesek.md) fortély (Terelés): `+2` bónusza **nem** jár.
+- [Manőver Pontot](066_02_manover_pontok.md) nem használhat.
 
 <br />
 
@@ -25533,6 +25621,22 @@ Egy Alakzat ellen az alábbi taktikák NEM használhatóak:
 - [Kezdeményező taktika](065_02_harci_taktikak.md#kezdeményező-taktika): nincs értelme, mert az alakzaté a Kezdeményezés amúgy is
 - [Kiváró taktika](065_02_harci_taktikak.md#kiváró-taktika): nincs értelme, mert az alakzaté a Kezdeményezés amúgy is
 - [Visszafogott taktika](065_02_harci_taktikak.md#visszafogott-taktika-): egy Alakzatot nem lehet visszafogottan megütni, mint egy személyt
+
+<br />
+
+---
+
+## Manőverek Alakzat ellen
+
+Egyén Alakzat ellen is végezhet Manővert:
+
+- Célszámba az Alakzat [Manőver Alapja](#alakzat-manőverei) számít.
+- Ahol az ellenfelek száma módosít, ott az Alakzat létszáma számít.
+- [Megakasztás](066_04_manover_vegbevitele.md#️1-megakasztás-m): az Alakzat összesen `1` db-ot ad le, az Alakzat `TÉ` értékével - akkor is, ha a Manőver leírása szerint az ellenfelek egyenként támadhatnának.
+- [Távoltartás](066_05_altalanos_manoverek.md#távoltartás): az Alakzatnak csak az ellened szóló támadása vész el.
+- Az egyénileg értelmezhető Manőverek (pl. [Lefegyverzés](066_05_altalanos_manoverek.md#lefegyverzés)) az Alakzat `1` tagját érintik, ezért nem sok értelmük van, legfeljebb kis létszámú alakzatnál.
+
+🔆 Két Alakzat egymás elleni manőverei: [Alakzat vs Alakzat](#alakzat-vs-alakzat).
 
 <br />
 
@@ -25558,6 +25662,13 @@ VÉ csökkentés/kör: 2
 
 +1 VÉ extra csökkentés: Fárasztó taktika
 ```
+
+A fenti `VÉ` csökkentés fix, az egyén és Alakzat közti értékek itt nem számítanak.
+
+A [Távoltartás és a Terelés](#alakzat-manőverei) egymás ellen is használható:
+
+- Célszámba az ellenfél Alakzat Manőver Alapja számít.
+- Terelésnél az ellenfél Alakzat `1` ellenfélnek számít.
 
 ---
 
@@ -25828,7 +25939,7 @@ A komolyabb, kidolgozottabb Nem Játékos Karakter ellenfelek viszont egy külö
 - Körönként maximum `1 db` manőver alkalmazható.
 - Egy Manőver végrehajtása `1 támadást` emészt fel.
 - Nem szükséges hozzá nyert kezdeményezés.
-- Manővert Ellenfél **ellen** alkalmazunk.
+- Manővert Ellenfél **ellen** alkalmazunk. Alakzat ellen: [lásd itt](065_04_harc_alakzatban.md#manőverek-alakzat-ellen).
 - Egy Manőver `3` opcionális fázisból épülhet fel (`M V E`). Lásd: [Manőver végbevitele](066_04_manover_vegbevitele.md).
 - Ha minden kötelező fázisa sikeres a végrehajtó szempontjából (`V E`) és sikertelen a védekező szempontjából (`M`), akkor az adott Manőver "Hatás" részénél leírtak következnek be.
 
@@ -25889,7 +26000,7 @@ A Fegyverméret-kategóriák adta különbségek az **Ellenpróbánál** (`E`) *
 A KM bármikor rögtönözhet új Manővert, mindössze az alábbiakat kell meghatároznia:
 
 - Nehézség `[2;12]`
-- 🟨 Normál követelmények: jártassági küszöb (Harcmodor szint, fortély fok); hiányuk `Hátrány-2` dobás büntetést okoz
+- 🟨 Normál követelmények: jártassági küszöb (Harcmodor `6.szint`, fortély fok); hiányuk `Hátrány-2` dobás büntetést okoz
 - Fázisok (`M V E`)
 - Hatás
 - 🟥 Erős követelmények: fizikai / eszköz / szituációs előfeltétel; hiányuk letiltja a Manővert
@@ -26060,6 +26171,8 @@ Hiánya:
 
 Jártassági küszöb - például adott **Harcmodor** szint, **fortély** fok. Ha nem teljesül bármelyik, jár a büntetés (nem halmozódik).
 
+🔆 Ahol a Manőver **Harcmodor** szintet kér, az mindig `6.szint`.
+
 ### 🟥 Erős Manőver-követelmények
 
 ```
@@ -26075,7 +26188,7 @@ Például megfelelő **fegyvertípus**, **harci helyzet**, **anatómia**, megel�
 
 ### Újrapróbálkozás
 
-A Manőver ha sikeres volt, ha nem – az Ellenfél legközelebb már számít az ilyen jellegű támadásra, ezért amennyiben ismét ezt a Manővert kísérli meg az alkalmazó, akkor az **Ellenpróba** során `-2` Helyzetfüggő módosítót kapsz dobásodra. Ez a büntetés **nem** halmozódik.
+A Manőver ha sikeres volt, ha nem – az Ellenfél legközelebb már számít az ilyen jellegű támadásra, ezért amennyiben ismét ezt a Manővert kísérli meg az alkalmazó, akkor az **Ellenpróba** során `-2` Helyzetfüggő módosítót kapsz dobásodra. Ez a büntetés **nem** halmozódik. [Alakzatra](065_04_harc_alakzatban.md#alakzat-manőverei) nem vonatkozik.
 
 A fenti módosító akkor is megjelenhet, ha az Ellenfél az alkalmazót már látta korábban küzdeni és egy konkrét Manővert gyakran alkalmazni. KM dönt.
 
@@ -26223,7 +26336,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor – `6.szint`
 - 🟥 Erős követelmény: karmok/szarvak ellen nem használható (ott **Csonkolás** szükséges).
 - 🟥 Erős követelmény: hajlékony fegyver (pl. Ostor) ellen vágó aktor használata: a fegyvert nem eltöröd, hanem elvágod.
 - Helyzetfüggő módosítók:
@@ -26250,13 +26363,13 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - Fázisok: `Megakasztás, Ellenpróba`
 - 🟥 Erős követelmény: [Földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) harci helyzet
 - Helyzetfüggő módosítók:
-  - Akrobatika (`Akrobatika szint / 3`, lefelé kerekítve - automatikus):
-    - `0`: Akrobatika `0-2`. szint
-    - `+1`: Akrobatika `3-5`. szint
-    - `+2`: Akrobatika `6-8`. szint
-    - `+3`: Akrobatika `9-11`. szint
-    - `+4`: Akrobatika `12-14`. szint
-    - `+5`: Akrobatika `15`. szint
+  - [Akrobatika](kepzettsegek.primer/altalanos/akrobatika.md) képzettség:
+    - `0`: 0-2. szint
+    - `+1`: 3-5. szint
+    - `+2`: 6-8. szint
+    - `+3`: 9-11. szint
+    - `+4`: 12-14. szint
+    - `+5`: 15. szint
 
 **Hatás**: Sikerült harc közben a földről feltápászkodnod, folytathatod a harcot, immár levonások nélkül.
 
@@ -26272,6 +26385,7 @@ Eltöröd ellenfeled fegyverét. Azokkal a fegyverekkel végezheted, amelyek Har
 - Fázisok: `Végrehajtás, Ellenpróba`
 - Ellenfél Manőver Alap: a legmagasabb értékű ellenfélé számít
 - Ellenfél `VÉ`: a legmagasabb értékű ellenfélé számít
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - Helyzetfüggő módosítók:
   - Ellenfelek száma:
     - `0`: 2 ellenfél
@@ -26303,7 +26417,7 @@ Harc közben kirúgod ellenfeled lábát, vagy nekifutásból felökleled. A hat
 
 - Nehézség: `8`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Aktuális harcmodor - `5.szint`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény: Ellenfeled nem lehet [Fegyverelőnyben](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny) veled szemben
 - Helyzetfüggő módosítók:
   - Erő különbség:
@@ -26371,6 +26485,7 @@ Láncos fegyverekkel hajthatod végre.
 - Nehézség: `9`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény:
+  - Aktuális harcmodor - `6.szint`
   - Láncos fegyveredre: [Mesterfegyver fortély](fortelyok.harci/mesterfegyver.md) – `1.fok`
 - 🟥 Erős követelmény:
   - Láncos fegyver használata
@@ -26404,7 +26519,7 @@ Ha meg akarod fosztani ellenfeledet fegyverétől, akkor lefegyverezés manőver
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Aktuális Harcmodor – `5.szint`
+- 🟨 Normál követelmény: Aktuális Harcmodor – `6.szint`
 - 🟥 Erős követelmény: Kardvívás / Lándzsavívás / Ostorharc harcmodor
 - Helyzetfüggő módosítók:
   - Saját fegyver alkalmassága:
@@ -26468,7 +26583,9 @@ Lásd a [Lovas, léglovas manőverek](067_04_lovas_manoverek.md) oldalán.
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Mesterfegyver – `2.fok`
+- 🟨 Normál követelmény:
+  - Aktuális harcmodor - `6.szint`
+  - Mesterfegyver – `2.fok`
 - 🟥 Erős követelmény: legfeljebb `3` fegyverhossz-kategória hosszú hegyes szúrófegyver
 - Helyzetfüggő módosítók:
   - Jel bonyolultsága:
@@ -26510,7 +26627,7 @@ Megpróbálsz ellenfeled mögé kerülni. Nem titokban, sunnyogva, lopakodva, ha
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény:
-  - Aktuális harcmodor: - `5.szint`
+  - Aktuális harcmodor - `6.szint`
   - Pajzshasználat – `2.fok`
 - 🟥 Erős követelmény: Nagy és Közepes pajzzsal lehetséges csak
 - Helyzetfüggő módosítók:
@@ -26532,7 +26649,7 @@ Megpróbálsz ellenfeled mögé kerülni. Nem titokban, sunnyogva, lopakodva, ha
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
 - 🟨 Normál követelmény:
-  - Közelharc – `4.szint`
+  - Közelharc – `6.szint`
   - Forgatott fegyverre: Mesterfegyver – `1.fok`
 
 **Hatás**:
@@ -26548,12 +26665,12 @@ Természetesen az esetleges "kiegészítők", mint *vaskesztyű*, *szegecsek* é
 
 ### Precíz támadás - páncéltalan területre
 
-A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing alól kilógó lábszárat). Meglepetés esetén is kell **Ellenpróbát** dobni.
+A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing alól kilógó lábszárat).
 
 - Nehézség: `5`
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
-- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
   - Célpont páncél lefedettség `100%` alatti
@@ -26567,7 +26684,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
     - `-99`: `100%` - nincs fedetlen terület
   - Fegyver:
     - `+2`: [Manőver Precíz támadás pontosabb](068_01_03_fegyver_extrak.md#manőver-precíz-támadás-pontosabb) fegyver-extrával ÉS [Manőverfókuszok: Szike](fortelyok.harci/manoverfokuszok_szike.md) fortély felvéve
-    - `0`: Egykezes kardvívó fegyver / Puszta kéz
+    - `0`: minden más fegyver
     - `-2`: Zúzófegyver
   - Taktika:
     - `-99`: [Roham](065_02_harci_taktikak.md#roham-taktika) és [Öngyilkos roham](065_02_harci_taktikak.md#öngyilkos-roham-taktika) taktika alkalmazása
@@ -26589,7 +26706,7 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
-- 🟨 Normál követelmény: [Közelharc](kepzettsegek.primer/harci/harcmodor.md) VAGY [Kardvívás](kepzettsegek.primer/harci/harcmodor.md) VAGY [Lándzsavívás](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
   - Célpont páncél lefedettség `100%` alatti (kivéve: [Manőver Precíz támadás - rések között](068_01_03_fegyver_extrak.md#manőver-precíz-támadás---rések-között) fegyver-extrával)
@@ -26663,16 +26780,17 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 
 - Nehézség: `5`
 - Fázisok: `Megakasztás* Ellenpróba`
-- 🟨 Normál követelmény: Aktuális Harcmodor - `5.szint`
+  - Alakzatban: csak `Ellenpróba`, a Megszakító támadás elmarad. Lásd [Alakzat manőverei](065_04_harc_alakzatban.md#alakzat-manőverei)
+- 🟨 Normál követelmény: Aktuális Harcmodor - `6.szint`
 - 🟥 Erős követelmény: [Fegyverelőny](065_03_04_fegyver_harci_helyzetek.md#️-fegyverelőny)
 - Helyzetfüggő módosítók:
-  - Harci alakzat:
-    - `+4`: Alakzatban (nagy előny, KM)
-    - `+2`: Alakzatban (kis előny, KM)
+  - [Alakzat végzi](065_04_harc_alakzatban.md#alakzat-manőverei):
+    - `+2`: 3-4 fő az Alakzatban
+    - `+4`: 5+ fő az Alakzatban
   - Fegyver:
     - `+2`: [Manőver Távoltartás alkalmas](068_01_03_fegyver_extrak.md#manőver-távoltartás-alkalmas) fegyver-extra
 
-**Hatás**: leadhatsz `TÉ:+5`-gyel egy Megszakító támadást (speciális eset, mert itt TE alkalmazhatod ezt a fázist). Ha a támadás sikeres, akkor nem okozol sebzést, de ellenfeled elveszíti következő támadását.
+**Hatás**: leadhatsz `TÉ:+5`-gyel egy Megszakító támadást (speciális eset, mert itt TE alkalmazhatod ezt a fázist). Ha a támadás sikeres, akkor nem okozol sebzést, de ellenfeled elveszíti következő támadását. Alakzatban ehhez elég a sikeres Ellenpróba.
 
 <br />
 
@@ -26680,16 +26798,20 @@ Ha kezedben legalább `2` fegyverhossz-kategóriával nagyobb fegyver forog, min
 
 ### Terelés
 
-Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor emelkedik a nehézség (KM dönt).
+Egyszerre több ellenfélre is alkalmazható, de csoportot terelni nehezebb.
 
 - Nehézség: `8`
+- Ellenpróba célszámba a legmagasabb ellenfél **Manőver Alap** érték számít be
 - Fázisok: `Ellenpróba`
 - 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - Helyzetfüggő módosítók:
-  - Harci alakzat:
-    - `+3`: Alakzatban (nagy előny, KM)
-    - `+2`: Alakzatban (KM)
-    - `+1`: Alakzatban (kis előny, KM)
+  - Ellenfelek száma:
+    - `0`: 1 ellenfél
+    - `-2`: 2-3 ellenfél
+    - `-4`: 4 vagy több
+  - [Alakzat végzi](065_04_harc_alakzatban.md#alakzat-manőverei):
+    - `+2`: 3-4 fő az Alakzatban
+    - `+4`: 5+ fő az Alakzatban
   - Ellenfél mérete:
     - `-1`: Kissé nagyobb (KM)
     - `-2`: Nagyobb (KM)
@@ -26711,6 +26833,7 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
+- 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény: [Élettan](fortelyok.altalanos/elettan.md) fortély
 - Helyzetfüggő módosítók:
   - Vérzés mértéke (dobás előtt kell bejelenteni):
@@ -26744,10 +26867,9 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 - [Belharcba kerülés](#belharcba-ker%C3%BCl%C3%A9s)
 - [Belharcból kibontakozás](#belharcb%C3%B3l-kibontakoz%C3%A1s)
-- [Átdobás](#%C3%A1tdob%C3%A1s)
+- [Átdobás, Gáncsolás](#átdobás-gáncsolás)
 - [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s)
 - [Leszorításból kijövetel](#leszor%C3%ADt%C3%A1sb%C3%B3l-kij%C3%B6vetel)
-- [Gáncsolás](#g%C3%A1ncsol%C3%A1s)
 - [Kéztörés](#k%C3%A9zt%C3%B6r%C3%A9s)
 - [Lábtörés](#l%C3%A1bt%C3%B6r%C3%A9s)
 - [Lefejelés](#lefejel%C3%A9s)
@@ -26820,15 +26942,19 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 ---
 
-### Átdobás
+### Átdobás, Gáncsolás
+
+Belharc közben fogást találsz ellenfeleden és átdobod a vállad felett, vagy kigáncsolod a lábát. A hatás ugyanaz.
 
 - Nehézség: `7`
 - Fázisok: `Végrehajtás, Ellenpróba`
 
-**Hatás**:
+**Hatás**: Ellenfeled a földre kerül.
 
-- Belharc közben fogást találsz ellenfeleden és átdobod a vállad felett, aki ezáltal földre kerül.
-- Innentől ellenfeled a [Harc földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói szerint harcol.
+- [Harc földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói vonatkoznak rá.
+- [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver sikeres alkalmazásával kelhet fel.
+
+Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_05_altalanos_manoverek.md#földrevitel) kell próbálkoznod.
 
 <br />
 
@@ -26859,23 +26985,6 @@ Alkalmazható egyszerre, csoportosan is. Csoportot terelni nehezebb. Ilyenkor em
 
 - Megszűnik rajtad a [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
 - [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
-
-<br />
-
----
-
-### Gáncsolás
-
-- Nehézség: `7`
-- Fázisok: `Végrehajtás, Ellenpróba`
-- 🟨 Normál követelmény: Közelharc - `5.szint`
-
-**Hatás**: Sikeresen kigáncsoltad ellenfeled lábát, aki a földre zuhan.
-
-- [Harc földön fekve](065_03_03_negativ_helyzetek.md#földön-fekve) módosítói vonatkoznak rá.
-- [Felállás földről](066_05_altalanos_manoverek.md#felállás-földről) manőver sikeres alkalmazásával kelhet fel
-
-Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_05_altalanos_manoverek.md#földrevitel) kell próbálkoznod.
 
 <br />
 
@@ -27160,7 +27269,7 @@ A fortély bónuszai
 nem járnak
 ```
 
-Hiába van **Lovaglás/Léglovaglás** képzettséged magas szinten, a [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély nélkül képzetlen vagy a lovas harcban. Ilyen - képzetlen - helyzetben a fenti `TÉ/VÉ` büntetések járnak, és a fortély egyetlen bónusza sem jár. A Fegyverméretre adott `+2` viszont igen, mert az a hátas előnye, nem a képzettségedé.
+Hiába van **Lovaglás/Léglovaglás** képzettséged magas szinten, a [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély nélkül képzetlen vagy a lovas harcban. Ilyen - képzetlen - helyzetben a fenti `TÉ/VÉ` büntetések járnak, és a fortély egyetlen bónusza sem jár. [Lovas roham és galopp taktikát](067_03_lovas_harci_taktikak.md) sem használhatsz. A Fegyverméretre adott `+2` viszont igen, mert az a hátas előnye, nem a képzettségedé.
 
 ---
 
@@ -27234,9 +27343,10 @@ VÉ: -10
 Lovaglás/Léglovaglás képzettségpróba
 (körönként)
 
-Nehézség: 12-15 között
-          (Nehéz, Nagyon nehéz)
+Nehézség: 12 (Nehéz)
 ```
+
+Vad hátasnál a [Lovaglás](kepzettsegek.szekunder/lovaglas.md#helyzetfüggő-módosítók) / [Léglovaglás](kepzettsegek.szekunder/leglovaglas.md#helyzetfüggő-módosítók) `-3` módosítója is jár.
 
 ---
 
@@ -27273,15 +27383,15 @@ Ahogy a gyalogos küzdelemben, itt is alkalmazhatóak a hagyományos [Harci takt
 ### Lovas roham / Léglovas roham
 
 ```
-(Lég)Lovaglás képzettségpróba
-  Célszám: 12
-
-Ha megvan:
- TÉ: +6
- SP: +10
- 1 támadó csapás lehetséges
- 1 visszacsapás lehetséges
+TÉ: +6
+SP: +10
+1 támadó csapás lehetséges
+1 visszacsapás lehetséges
 ```
+
+🔒 **Követelmény**: [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély - `1.fok`. Képzettségpróba nem kell.
+
+✅ **[1 támadás taktika](065_02_harci_taktikak.md#1-támadás-taktika)** kötelező.
 
 ❌ Más taktikával együtt
 
@@ -27293,7 +27403,7 @@ Nincs elsöprőbb, mint egy (lég)lovas roham! Persze megfelelő feltételek sz�
 
 Ilyen támadásnál összesen `1-1` oda- és visszatámadásra van lehetőség, utána a támadó továbbrobog.
 
-Követelmény a megfelelő mennyiségű és dőlésszögű hely a begyorsuláshoz. A KM dönt, hogy az adott terepen, az adott hátassal a karakter el tudja-e érni a rohamhoz szükséges sebességet. Itt a fentieken túl kalkulálja be az állat állapotát, erejét, illetve a súlyt is, amit cipel. Ha sikerül elegendően begyorsulni, akkor a megkapja a fenti módosítókat.
+Követelmény a megfelelő mennyiségű és dőlésszögű hely a begyorsuláshoz. A KM dönt, hogy az adott terepen, az adott hátassal a karakter el tudja-e érni a rohamhoz szükséges sebességet. Itt a fentieken túl kalkulálja be az állat állapotát, erejét, illetve a súlyt is, amit cipel. Ha sikerül elegendően begyorsulni, akkor megkapja a fenti módosítókat. Ha ehhez kevés a hely, még támadhat [galoppból](#lovas-támadás-galoppból).
 
 <br />
 
@@ -27302,17 +27412,15 @@ Követelmény a megfelelő mennyiségű és dőlésszögű hely a begyorsulásho
 ### Lovas támadás galoppból
 
 ```
-(Lég)Lovaglás képzettségpróba
-  Célszám: 9
-
-Ha megvan:
- TÉ: +3
- SP: +5
- 1 támadó csapás lehetséges
- 1 visszacsapás lehetséges
+TÉ: +3
+SP: +5
+1 támadó csapás lehetséges
+1 visszacsapás lehetséges
 ```
 
-✅ **1 támadás taktikával** együtt
+🔒 **Követelmény**: [Lovas harc](fortelyok.harci/lovas_harc.md) / [Léglovas harc](fortelyok.harci/leglovas_harc.md) fortély - `1.fok`. Képzettségpróba nem kell.
+
+✅ **[1 támadás taktikával](065_02_harci_taktikak.md#1-támadás-taktika)** együtt. Kötelező, ha legalább `2` támadásod van.
 
 ❌ Más taktikával együtt
 
@@ -27361,10 +27469,18 @@ Hátasoddal vadul forgolódsz, amely ki-kirúg ide-oda, borzasztó nehéz közel
 
 Megpróbálsz áttörni az ellenfél sorain, lendületed és hátasod erejét kihasználva.
 
-- Nehézség: `[4-10]` (ellenfelek száma és fegyverzete függvénye)
+- Nehézség: `4`
+- Ellenpróba célszámba a legmagasabb ellenfél **Manőver Alap** érték számít be
 - Fázisok: `(V)égrehajtás, (E)llenpróba`
-- 🟥 Erős követelmény: galopp vagy gyorsabb tempó
-- Hatás: Az áttörési kísérlet sikeres esetén az ellenfelek szétszóródnak, és hátrányt szenvednek a következő körben.
+- 🟥 Erős követelmény: galopp vagy gyorsabb tempó. Lovaglás képzettségpróba nem kell.
+- Helyzetfüggő módosítók:
+  - Ellenfelek száma:
+    - `0`: 1-2 fő
+    - `-2`: 3-4 fő
+    - `-4`: 5 vagy több
+  - Ellenfelek fegyvere:
+    - `-2`: szálfegyver
+- Hatás: Sikeres áttörési kísérlet esetén ellenfeleid szétszóródnak, és a következő kör végéig [Elvesztett egyensúly](065_03_03_negativ_helyzetek.md#elvesztett-egyensúly) harci helyzetbe kerülnek.
 
 <br />
 
@@ -27386,7 +27502,7 @@ Megveted lábad és szálfegyvered végét a földbe támasztod. A fegyver hegye
 - Helyzetfüggő módosítók:
   - Fegyver:
     - `+2`: [Manőver Lovas megakasztása](068_01_03_fegyver_extrak.md#manőver-lovas-megakasztása) fegyver-extra
-- Hatás: Sebző dobást teszel a lovasra mielőtt az lecsaphatna rád. A lovas elveszíti támadását és - döfésed effektív sebzésétől függően - továbbrobog, megtorpan, esetleg kiesik a nyeregből ([Lovaglás](kepzettsegek.szekunder/lovaglas.md)/[Léglovaglás](kepzettsegek.szekunder/leglovaglas.md) képzettségpróba). Sikertelen manőver esetén a lovas zavartalanul leadhatja rád rohamozó támadását.
+- Hatás: Sebző dobást teszel a lovasra mielőtt az lecsaphatna rád. A lovas elveszíti támadását, és továbbrobog vagy megtorpan. Ha legalább `10 ÉP` sebet kapott, a [Hátasról leesés](szituaciok/hatasrol_leeses.md) `1.` pontja szerint próbát dob, hogy nyeregben marad-e. Sikertelen manőver esetén a lovas zavartalanul leadhatja rád rohamozó támadását.
 
 <br />
 
@@ -27398,15 +27514,19 @@ Megpróbálod lerántani lovas ellenfeled a nyergéből.
 
 ❗Nem a lovas, hanem **gyalogos ellenfele** végezheti!
 
-- Nehézség: `[6-12]` (függ attól, hogy milyen a hátas mozgása, a lovas hova figyel)
+- Nehézség: `6`
 - Fázisok: `(M)egakasztás, (V)égrehajtás, (E)llenpróba`
 - 🟥 Erős követelmény:
   - **Gyalogos ellenfél** végezheti (nem a lovas)
   - Csak közvetlen harcérintkezés alatt végezhető
 - Helyzetfüggő módosítók:
+  - Hátas mozgása:
+    - `0`: áll, lassú
+    - `-3`: üget
+    - `-6`: vágtázik
   - Fegyver:
     - `+2`: [Manőver Lóhátról lerántás alkalmas](068_01_03_fegyver_extrak.md#manőver-lóhátról-lerántás-alkalmas) fegyver-extra
-- Hatás: Sikeres próbálkozás esetén a lovas a földre kerül.
+- Hatás: Sikeres próbálkozás esetén a lovas a földre kerül, és a [Hátasról leesés](szituaciok/hatasrol_leeses.md) `2.` pontja szerint sebződik.
 
 Megjegyzés: A `(M)egakasztás` lépés csak akkor történik a lovas részéről, ha a látóterében vagy.
 
@@ -27592,7 +27712,8 @@ A fegyver sebzésmódjai (pl. pengehegy, vágóél, buzogányfej). Egy több-mó
 
 ```
 → szúró
-→ vágó
+→ vágó-egyenes
+→ vágó-íves
 → zúzó
 ```
 
@@ -33153,8 +33274,7 @@ Célpont mozgás jellege
     Csak konkrét harcoló fél eltalálása jó
 
 2x: Harcoló csoport (bárki jó találatnak)
-    Ezt is a Méret módosító
-    értékénél szimuláljuk
+    A Méret módosító itt 0x
 3x: Szándékosan kitérő célpont
     Rontott Akrobatikapróbája után
     a Lövész Célzó dobást tesz
@@ -33196,7 +33316,7 @@ Méret módosító
 0x: átlagos ember/elf méretű
 
 -1x: ogre
--1x: ló oldalról, 2 harcoló ember
+-1x: ló oldalról
 -2x: lovas, bölény
 -3x: óriás
 ```
