@@ -329,9 +329,20 @@ describe('manőverTiltásOka', () => {
     expect(oka('áttörés', { aktív_státuszok: ['bénultság (1)'] })).toBeNull();
     expect(oka('áttörés', {})).toBeNull();
   });
-  it('harci helyzet: Leszorítva - tehetetlen tilt, a harcol nem', () => {
-    expect(oka('áttörés', { aktív_helyzetek: ['Leszorítva - tehetetlen'] })).toBe('Tiltja: Leszorítva - tehetetlen');
-    expect(oka('áttörés', { aktív_helyzetek: ['Leszorítva - harcol'] })).toBeNull();
+  it('Leszorítva - tehetetlen: a Támadó és a Célzó dobásnál is ott a figyelmeztetés', () => {
+    const s = { ...data.testKarakter.session, aktív_helyzetek: ['Leszorítva - tehetetlen'] };
+    const k = { ...data.testKarakter, session: s };
+    const sor = { forrás: 'Leszorítva - tehetetlen', szöveg: expect.stringContaining('Nem támadhatsz') as string };
+    expect(collectDobásInfo(s, k, data).téMegjegyzések).toContainEqual(sor);
+    expect(collectCéDobásInfo(s, k, data).céMegjegyzések).toContainEqual(sor);
+  });
+  it('harci helyzet: Leszorítva - tehetetlen tilt (kivéve a kijövetel), a Leszorítva - harcol csak a két kibontakozást', () => {
+    const lefogva = { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - tehetetlen'] };
+    const leszorítva = { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - harcol'] };
+    for (const id of ['áttörés', 'kibontakozás', 'belharcból_kibontakozás']) expect(oka(id, lefogva)).toBe('Tiltja: Leszorítva - tehetetlen');
+    expect(oka('leszorításból_kijövetel', lefogva)).toBeNull();
+    for (const id of ['áttörés', 'leszorításból_kijövetel']) expect(oka(id, leszorítva)).toBeNull();
+    for (const id of ['kibontakozás', 'belharcból_kibontakozás']) expect(oka(id, leszorítva)).toBe('Tiltja: Leszorítva - harcol');
   });
   it('taktika `kivéve` listával: Teljes Védekezés - csak a két kibontakozás', () => {
     const védekezve = (id: string) => oka(id, { aktív_taktikák: [{ név: 'Teljes Védekezés' }], aktív_helyzetek: ['Belharci helyzet'] });

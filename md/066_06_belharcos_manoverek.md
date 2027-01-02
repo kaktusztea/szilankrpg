@@ -4,6 +4,7 @@
 - [Belharcból kibontakozás](#belharcb%C3%B3l-kibontakoz%C3%A1s)
 - [Átdobás, Gáncsolás](#átdobás-gáncsolás)
 - [Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s)
+- [Feszítés, Leszorítás 2](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s-2)
 - [Leszorításból kijövetel](#leszor%C3%ADt%C3%A1sb%C3%B3l-kij%C3%B6vetel)
 - [Kéztörés](#k%C3%A9zt%C3%B6r%C3%A9s)
 - [Lábtörés](#l%C3%A1bt%C3%B6r%C3%A9s)
@@ -69,7 +70,7 @@
 
 **Hatás**: Sikeresen kibontakoztál belharcból. Most sima harci szituációban vagy ellenfeleddel.
 
-🔆 Ha belharcban sebzel, automatikusan, bármilyen dobás nélkül kibontakozhatsz a belharci szituációból.
+🔆 Ha belharcban sebzel, automatikusan, bármilyen dobás nélkül kibontakozhatsz a belharci szituációból. Leszorítva ez sem megy.
 
 **Kapcsolódik**: [Manőverfókuszok: Belharcmozgás](fortelyok.harci/manoverfokuszok_belharcmozgas.md) fortély
 
@@ -105,6 +106,26 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 - Ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzetbe került.
 - Te [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzetbe kerülsz, a leszorítás végéig.
 - Ellenfeled bármikor elengedheted, ekkor mindkét harci helyzet megszűnik.
+- Teljes lefogáshoz: [Feszítés, Leszorítás 2](#feszítés-leszorítás-2) manőverrel folytathatod.
+
+<br />
+
+---
+
+### Feszítés, Leszorítás 2
+
+A leszorított ellenfelet teljesen lefogod, akár tartósan is - például hogy foglyul ejtsd.
+
+- Nehézség: `6`
+- Fázisok: `Ellenpróba`
+- 🟥 Erős követelmény: ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzetben van, és te szorítod le
+
+**Hatás**:
+
+- Ellenfeled [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen) harci helyzetbe került, a **Leszorítva - harcol** megszűnik.
+- Te [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) maradsz, amíg tartod.
+- Addig tarthatod, ameddig akarod, ehhez nem kell dobnod. Bármikor elengedheted, ekkor mindkét harci helyzet megszűnik.
+- A lefogott ellenfél [megkötözhető](065_03_03_negativ_helyzetek.md#megkötözés).
 
 <br />
 
@@ -112,13 +133,16 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 
 ### Leszorításból kijövetel
 
-- Nehézség: `8`
-- Fázisok: `Végrehajtás, Ellenpróba`
-- 🟥 Erős követelmény: [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) harci helyzet (rajtad)
+- Nehézség: `6`
+- Fázisok: `Ellenpróba`
+- 🟥 Erős követelmény: [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen) harci helyzet (rajtad)
+- Helyzetfüggő módosítók:
+  - Saját helyzeted:
+    - `-3`: [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen)
 
 **Hatás**: Sikeresen kijöttél a leszorításból.
 
-- Megszűnik rajtad a [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
+- Megszűnik rajtad a [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy a [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen), a leszorítón a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet.
 - [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) megmarad.
 
 <br />
@@ -188,7 +212,7 @@ Körülmények: súlyos, soklábú ellenfélnél inkább [Földrevitellel](066_0
 
 - Nehézség: `12`
 - Fázisok: `Végrehajtás Ellenpróba`
-- 🟥 Erős követelmény: ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen) harci helyzetben van ([Feszítés, Leszorítás](#fesz%C3%ADt%C3%A9s-leszor%C3%ADt%C3%A1s) Manőver)
+- 🟥 Erős követelmény: ellenfeled [Leszorítva - harcol](065_03_03_negativ_helyzetek.md#leszorítva---harcol) vagy [Leszorítva - tehetetlen](065_03_03_negativ_helyzetek.md#leszorítva---tehetetlen) harci helyzetben van
 
 **Hatás**:
 

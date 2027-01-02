@@ -1701,11 +1701,12 @@ Célzó dobás helyett `TiltvaInfoPopup`; passzív Manővernél `könnyítettFá
 
 Manőver nem végezhető (`letilt manőver`, md/081): bármely aktív forrás (harci helyzet, taktika, státusz, fortély) `hatások` sora tilthatja az aktív
 manővert; harci helyzetnél és taktikánál `kivéve: [manőver-id]` = ezek mégis végezhetők (build-gate: létező id, csak `letilt manőver` mellett).
+Egy adott manőver tiltása harci helyzetnél: `letilt` + cél `manőver:<id>` (build-gate: létező id). Pl. Leszorítva - harcol: a két kibontakozás.
 Egyetlen kiértékelő: `manőverTiltásOka()` (`combat-roll-info.ts`) = a `letilt manőver` hatások, majd a manőver Erős `harci_helyzet` követelménye
 (`helyzetKövetelményHiány`); a visszaadott szöveg a tiltás oka. Webapp: a `ManoverPicker` szürke sora (aktív mód); sim: a `manőver` lépés SimHiba.
 Passzív részvétel (Ellenpróba) változatlan. Új tiltás = új adatsor, kód nem kell. A `99`-es Helyzetfüggő sorok külön maradnak (a dobás
 módosítói közt látszanak, a páncéltól / fegyvertől is függhetnek).
-Forrás: Teljes Védekezés taktika (kivéve a két kibontakozás), Leszorítva - tehetetlen harci helyzet (a Minden támadás elvesztése `max_limit 0` forrása is).
+Forrás: Teljes Védekezés taktika (kivéve a két kibontakozás), Leszorítva - tehetetlen harci helyzet (kivéve a Leszorításból kijövetel; `letilt té_dobás` / `cé_dobás` + `max_limit 1 támadások_száma`: az egy támadás csak erre a manőverre költhető; a sim a támadást és a lövést elutasítja, a Megakasztás elmarad: `csapas.ts nemTámad`, `tavharc.ts lőhetEllenőrzés`).
 Minden támadás elvesztése (md/081): `max_limit 0 támadások_száma` (a Többszörös támadás elvesztése `max_limit 1` párja).
 
 API: `calcStátuszPróbaEH(…, képzettség, csoport, érzék?, tulajdonság?)` (`képzettségPróbaÁllapot`: a választott Tulajdonság),

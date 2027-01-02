@@ -507,7 +507,7 @@ sikertelen_támadás_VÉ_csökkentés(támadó, védő):
 
     HA támadó taktikája Roham VAGY Öngyilkos roham (első oda-vissza csapás):
         alap × 2
-    HA védőn "VÉ veszteség duplázódik" hatás aktív:  # Földön fekve, Helyhez kötve, Leszorítva (mindkettő),
+    HA védőn "VÉ veszteség duplázódik" hatás aktív:  # Földön fekve, Helyhez kötve, Leszorítva - harcol, Leszorítva - tehetetlen,
         alap × 2                                     # VÉ kiterjesztés, Fizikai(2)/(3) státusz
     # Halmozás (2026-10-16): oldalon belül a LEGNAGYOBB szorzó számít (több védő oldali
     # duplázó együtt is csak ×2); a támadó és a védő oldal szorzódik → plafon ×4 (engine_spec §42.3).
@@ -871,8 +871,8 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. Akrobatika + Ügyesség >= `12` megvéd tőle, dobás nélkül |
 | Földön fekve | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2** |
 | Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt) |
-| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ mozgás (lecövekelt); csak Puszta kéz |
-| Leszorítva - tehetetlen | negatív | **támadások: 0**; ❌ ké_dobás; ❌ manőver (aktív); **VÉ veszteség ×2**; ❌ mozgás; ❌ varázslás, pszí |
+| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ Kibontakozás, Belharcból kibontakozás; ❌ mozgás (lecövekelt); csak Puszta kéz |
+| Leszorítva - tehetetlen | negatív | ❌ té_dobás, cé_dobás; **támadások: max 1** (csak a Leszorításból kijövetelre); ❌ ké_dobás; ❌ manőver (aktív, kivéve Leszorításból kijövetel); **VÉ veszteség ×2**; ❌ mozgás; ❌ varázslás, pszí |
 | Gyengébb kéz | negatív | Hátrány-1 té_dobás (`Kétkezesség` fortély kioltja) |
 | Vakharc - félhomályban | negatív | Hátrány-1 té_dobás (`Vakharc fejlesztése` 1.foktól kioltja); nullázza a részleges láthatatlanságot |
 | Vakharc - sötétben | negatív | Hátrány-2 té_dobás (`Vakharc fejlesztése` 1.fok: -1, 2.foktól kioltja); nullázza a láthatatlanságot |
@@ -982,7 +982,7 @@ támadások_effektív(h):
     n = származtatott.támadások
     HA "Plusz támadás" taktika aktív:  n += 1
     HA Eszmélet (1) aktív:             n = MAX(1, n - 1)       # flat -1, min_limit 1
-    HA 'max_limit X' hatás aktív:      n = MIN(n, X)           # X = 1 vagy 0 (Leszorítva - tehetetlen)
+    HA 'max_limit X' hatás aktív:      n = MIN(n, X)           # X = 1 (pl. Leszorítva - tehetetlen)
     return n
 ```
 

@@ -325,17 +325,19 @@ def validate_statuszok(statuszok, effekt_modok, esemenyek):
     hibak_kilep("Státusz validációs hibák", errors)
 
 
-def validate_harci_helyzet_hatasok(helyzetek, effekt_modok, esemenyek, harcertek_celok):
+def validate_harci_helyzet_hatasok(helyzetek, effekt_modok, esemenyek, harcertek_celok, manoverek):
     """Validate harci_helyzetek.yaml `hatások[]` - mód a konstansok.effekt_módok-ból, cél esemény-id VAGY
-    csupasz harcérték-cél (konstansok.yaml → harcérték_célok, engine_spec §42.4)."""
+    csupasz harcérték-cél (konstansok.yaml → harcérték_célok, engine_spec §42.4); `letilt` módnál `manőver:<id>` is
+    (egy adott manőver tiltása, létező id)."""
     errors = []
     valid_cel = {e['id'] for e in esemenyek} | set(harcertek_celok)
+    manover_celok = {f"manőver:{m['id']}" for m in manoverek}
     for h in helyzetek:
         for k, x in enumerate(h.get('hatások') or []):
             hctx = f"harci_helyzetek ({h.get('név', '?')}) hatások[{k}]"
             if not isinstance(x, dict): errors.append(f"{hctx}: nem objektum"); continue
             if x.get('mód') not in effekt_modok: errors.append(f"{hctx}: ismeretlen mód: '{x.get('mód')}'")
-            if x.get('cél') not in valid_cel: errors.append(f"{hctx}: ismeretlen cél: '{x.get('cél')}'")
+            if x.get('cél') not in (valid_cel | manover_celok if x.get('mód') == 'letilt' else valid_cel): errors.append(f"{hctx}: ismeretlen cél: '{x.get('cél')}'")
         # megjegyzés_dobásra: cél = létező esemény-id, szöveg nem üres
         for cél, szöveg in (h.get('megjegyzés_dobásra') or {}).items():
             hctx = f"harci_helyzetek ({h.get('név', '?')}) megjegyzés_dobásra[{cél}]"

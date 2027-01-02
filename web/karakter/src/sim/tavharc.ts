@@ -1,3 +1,4 @@
+import { helyzetLetilt } from '../engine/effekt';
 import { aktívTávfegyver } from '../engine/fegyver-id';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter, Session } from '../engine/types';
@@ -96,6 +97,11 @@ interface LövésHelyzet {
   extraKontextus: ExtraKontextus;
   /** `pajzsba`: the weapon's Pajzsbénító extra. */
   bénítóExtra: string | undefined;
+}
+
+/** A helyzet with `letilt cé_dobás` (Leszorítva - tehetetlen): no ranged attack (the melee pair: harc/csapas.ts `nemTámad`). */
+function lőhetEllenőrzés(ki: string, k: Karakter, data: GameData) {
+  if (helyzetLetilt(k.session, data, 'cé_dobás')) throw new SimHiba(`${ki}: a harci helyzete tiltja a távharci támadást (passz)`);
 }
 
 /** The shooter may shoot now: in its ranged turn, not reloading. Returns the queue without this attack. */
@@ -201,6 +207,7 @@ function lövésTalálat(v: Világ, { l, data, k, ts, def, fegyverAlap, extraKon
 
 export function lövés(v: Világ, l: LövésLépés, data: GameData, kocka: Kocka): { világ: Világ; eredmény: Részlet } {
   párEllenőrzés(v, l.ki, l.cél, data);
+  lőhetEllenőrzés(l.ki, harcos(v, l.ki).karakter, data);
   if (!(l.távolság > 0)) throw new SimHiba('távolság: pozitív (méter)');
   if (Math.abs(l.eh ?? 0) > EH_SZINT_MAX || Math.abs(l.sebzésEh ?? 0) > EH_SZINT_MAX) throw new SimHiba('eh / sebzésEh: -2..+2');
   const { tétel, kimaradt, világ: soron } = lövésSora(v, l.ki, data);
@@ -304,6 +311,7 @@ export function területlövés(v: Világ, l: TerületlövésLépés, data: Game
   const lövészKarakterek = l.lövészek.map(id => {
     const h = harcos(v, id);
     if (h.halott) throw new SimHiba(`${id} halott`);
+    lőhetEllenőrzés(id, h.karakter, data);
     világ = újratöltésKönyvelés(távTámadásFelhasznál(világ, id), id, h.karakter, fegyver, data);
     return h.karakter;
   });

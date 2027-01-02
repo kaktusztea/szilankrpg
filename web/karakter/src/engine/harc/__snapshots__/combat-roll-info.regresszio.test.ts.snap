@@ -334,6 +334,30 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Leszorítva - tehetetlen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+  },
   "helyzet Levegőből támadás": {
     "c": {
       "céHatások": [],
@@ -1553,6 +1577,30 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
         },
       ],
       "téMegjegyzések": [],
+    },
+  },
+  "helyzet Leszorítva - tehetetlen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
     },
   },
   "helyzet Levegőből támadás": {
@@ -2776,6 +2824,30 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Leszorítva - tehetetlen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+  },
   "helyzet Levegőből támadás": {
     "c": {
       "céHatások": [],
@@ -3962,6 +4034,30 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Leszorítva - tehetetlen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+  },
   "helyzet Levegőből támadás": {
     "c": {
       "céHatások": [],
@@ -5080,6 +5176,30 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
         },
       ],
       "téMegjegyzések": [],
+    },
+  },
+  "helyzet Leszorítva - tehetetlen": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - tehetetlen",
+          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+        },
+      ],
     },
   },
   "helyzet Levegőből támadás": {

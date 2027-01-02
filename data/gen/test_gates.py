@@ -142,7 +142,7 @@ class AktivFulGates(unittest.TestCase):
         self.assertEqual(id_hibak([(s['név'], s) for s in st], 'státusz'), [])
         self.assertEqual(kifejt_statuszok(st, A.hatasok, A.esemenyek, A.taktikak, fortely_lista(SOURCES_DIR), hivatkozas_kotelezo=True), [])
         validate_statuszok(st, A.effekt_modok, A.esemenyek)
-        validate_harci_helyzet_hatasok(A.helyzetek, A.effekt_modok, A.esemenyek, A.harcertek_celok)
+        validate_harci_helyzet_hatasok(A.helyzetek, A.effekt_modok, A.esemenyek, A.harcertek_celok, A.manoverek)
         self.assertEqual(sablon_hibak(A.hatasok, A.effekt_modok, A.esemenyek), [])
         validate_effekt_hivatkozasok(A.helyzetek, A.extrak, A.statuszok)
 
@@ -249,12 +249,18 @@ class AktivFulGates(unittest.TestCase):
     def test_helyzet_hatas_ismeretlen_mod_bukik(self):
         h = copy.deepcopy(self.A.helyzetek)
         next(x for x in h if x.get('hatások'))['hatások'][0]['mód'] = 'nincs_ilyen_mód'
-        bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok)
+        bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok, self.A.manoverek)
+
+    def test_helyzet_manover_tiltas_bukik(self):
+        for rossz in ({'mód': 'letilt', 'cél': 'manőver:nincs_ilyen'}, {'mód': 'hátrány', 'érték': -1, 'cél': 'manőver:kibontakozás'}):
+            h = copy.deepcopy(self.A.helyzetek)
+            next(x for x in h if x['id'] == 'leszorítva_1_harcol')['hatások'].append(rossz)
+            bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok, self.A.manoverek)
 
     def test_helyzet_megjegyzes_dobasra_ismeretlen_cel_bukik(self):
         h = copy.deepcopy(self.A.helyzetek)
         next(x for x in h if x.get('megjegyzés_dobásra'))['megjegyzés_dobásra']['nincs_ilyen_cél'] = 'szöveg'
-        bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok)
+        bukik(self, validate_harci_helyzet_hatasok, h, self.A.effekt_modok, self.A.esemenyek, self.A.harcertek_celok, self.A.manoverek)
 
     def _aktiv_ful_bukik(self, lista, elem_id, ront):
         """A valódi adat egy elemének elrontott másolata: a validate_aktiv_ful gate-nek buknia kell."""

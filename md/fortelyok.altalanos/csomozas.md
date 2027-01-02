@@ -2,7 +2,7 @@
 
 A lenti két fortély egymással "szimbiózisban" létezik. Egy jól megkötött csomóból nehezebb szabadulni, egy képzett szabadulóművész trükkös csomókból is kibújik.
 
-Megkötözés/szabadulás szituációban (akár egymás távollétében) Ügyesség tulajdonság-ellenpróba dobandó. Mindkét fortély esetén az alábbi bónuszok járnak:
+[Megkötözés](../065_03_03_negativ_helyzetek.md#megkötözés)/szabadulás szituációban (akár egymás távollétében) Ügyesség tulajdonság-ellenpróba dobandó. Mindkét fortély esetén az alábbi bónuszok járnak:
 
 ```
 Ügyesség ellenpróba bónuszai

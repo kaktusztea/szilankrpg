@@ -217,7 +217,7 @@ A [Fegyverméret-különbség](065_03_04_fegyver_harci_helyzetek.md#fegyverviszo
 
 ## Leszorítva - harcol
 
-Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (lásd [Pusztakezes harc](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc)).
+Belharcban leszorítottak: nem tudsz elmozdulni, és csak [Puszta kéz](065_03_04_fegyver_harci_helyzetek.md#pusztakezes-harc) értékeivel harcolhatsz.
 
 ```
 Automatikus kudarc: KÉ dobás
@@ -226,23 +226,15 @@ VÉ veszteség duplázódik
 Mozgás - lecövekelt
 ```
 
-```
-Körönként
-  Fájdalomtűrés + Önuralom próba
-  Célszám: 15
+A leszorító közben teljes lefogást is alkalmazhat: [Feszítés, Leszorítás 2](066_06_belharcos_manoverek.md#feszítés-leszorítás-2) manőver → [Leszorítva - tehetetlen](#leszorítva---tehetetlen).
 
-Rontáskor: "Leszorítva - tehetetlen"
-           harci helyzetbe kerülsz le
-```
-
-Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver (leszorító fél [Helyhez kötve](#helyhez-kötve) harci helyzetbe kerül)
-
-Megszűnteti:
-
-- [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver
-- Ha a leszorító fél elenged
-
-[Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+- Okozza: [Feszítés, Leszorítás](066_06_belharcos_manoverek.md#feszítés-leszorítás) manőver
+- Leszorító fél: [Helyhez kötve](#helyhez-kötve) harci helyzetben
+- Megszűnteti:
+  - [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver
+  - Ha a leszorító fél elenged, kilép a harcból, vagy harcképtelenné válik
+- [Kibontakozás](066_05_altalanos_manoverek.md#kibontakozás) és [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcból-kibontakozás) manőver tiltott ❌
+- [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
 
 ❌ Kizárja: Leszorítva - tehetetlen, Földön fekve, Helyhez kötve
 
@@ -252,34 +244,36 @@ Megszűnteti:
 
 ## Leszorítva - tehetetlen
 
+Teljesen lefogtak: nem tudsz mozdulni, harcolni. Addig tart, amíg a leszorító fél tart, akár harc után is. Körönként dobni nem kell.
+
 ```
 Automatikus kudarc: KÉ dobás
-Minden támadás elvesztése
+Nem támadhatsz
 VÉ veszteség duplázódik
-Manőver nem végezhető
 
 Mozgás - lecövekelt
 Varázslás képesség elvesztése
 Pszí használat elvesztése
 ```
 
-```
-Körönként
-  Fájdalomtűrés + Önuralom próba
-  Célszám: 18
-
-Sikerkor: "Leszorítva - harcol"
-           harci helyzetbe kerülsz vissza
-```
-
-Megszűnteti:
-
-- Sikeres Fájdalomtűrés próba (lásd fenn)
-- Ha a leszorító fél elenged
-
-[Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
+- Okozza: [Feszítés, Leszorítás 2](066_06_belharcos_manoverek.md#feszítés-leszorítás-2) manőver
+- Megszűnteti:
+  - [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver (körönként `1x`, `-3` módosítóval). ❌ Más manőver tiltott.
+  - Ha a leszorító fél elenged, kilép a harcból, vagy harcképtelenné válik
+- [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
 
 ❌ Kizárja: Leszorítva - harcol, Földön fekve, Helyhez kötve
+
+### Megkötözés
+
+A tehetetlen, leszorított ellenfél megkötözhető, ha van mivel.
+
+- Státusz: ✴️ [Bénultság (1) Cselekvőképtelenség](082_statuszok.md#%EF%B8%8F-b%C3%A9nults%C3%A1g-1-cselekv%C5%91k%C3%A9ptelens%C3%A9g) szabadulásig
+- Kiszabadulás: [Csomózás / Kötelékből szabadulás](fortelyok.altalanos/csomozas.md).
+
+⭕TODO: Varázsolhat-e a megkötözött? A Bénultság (1) engedi a szellemi képességeket, a Leszorítva - tehetetlen viszont tiltja a varázslást. A mágiarendszerrel együtt döntendő el.⭕
+
+⭕TODO: Használhat-e pszít a megkötözött? Ugyanez az eltérés, a mágiarendszerrel együtt döntendő el.⭕
 
 <br />
 

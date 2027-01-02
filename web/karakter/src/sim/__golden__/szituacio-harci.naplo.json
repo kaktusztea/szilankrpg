@@ -1991,7 +1991,9 @@
       },
       "gépiHatás": [
         "a: - Belharci helyzet",
-        "b: - Belharci helyzet"
+        "b: - Belharci helyzet",
+        "b: - Leszorítva - harcol",
+        "a: - Helyhez kötve"
       ]
     },
     "változás": [
@@ -2008,9 +2010,7 @@
           "Belharci helyzet",
           "Helyhez kötve"
         ],
-        "utána": [
-          "Helyhez kötve"
-        ]
+        "utána": []
       },
       {
         "harcos": "b",
@@ -2019,9 +2019,7 @@
           "Belharci helyzet",
           "Leszorítva - harcol"
         ],
-        "utána": [
-          "Leszorítva - harcol"
-        ]
+        "utána": []
       }
     ]
   },
@@ -2148,9 +2146,7 @@
       {
         "harcos": "a",
         "mező": "session.aktív_helyzetek",
-        "előtte": [
-          "Helyhez kötve"
-        ],
+        "előtte": [],
         "utána": []
       }
     ]
@@ -2250,9 +2246,7 @@
       {
         "harcos": "b",
         "mező": "session.aktív_helyzetek",
-        "előtte": [
-          "Leszorítva - harcol"
-        ],
+        "előtte": [],
         "utána": []
       }
     ]

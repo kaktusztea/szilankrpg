@@ -590,6 +590,21 @@
       {
         "típus": "közelharcból_ki",
         "kire": "alkalmazó"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Leszorítva - harcol"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Leszorítva - tehetetlen"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "alkalmazó",
+        "érték": "Helyhez kötve"
       }
     ],
     "fázis_info": {
@@ -2041,14 +2056,29 @@
         "típus": "helyzet_ki",
         "kire": "cél",
         "érték": "Belharci helyzet"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Leszorítva - harcol"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Leszorítva - tehetetlen"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "alkalmazó",
+        "érték": "Helyhez kötve"
       }
     ],
     "fázis_info": {
       "aktív": {
-        "E": "Ha belharcban sebzel, bármilyen dobás nélkül automatikusan kibontakozol."
+        "E": "Ha belharcban sebzel, bármilyen dobás nélkül automatikusan kibontakozol (leszorítva nem)."
       },
       "passzív": {
-        "E": "Ha ellenfeled belharcban sebez, bármilyen dobás nélkül automatikusan kibontakozik."
+        "E": "Ha ellenfeled belharcban sebez, bármilyen dobás nélkül automatikusan kibontakozik (leszorítva nem)."
       }
     },
     "követelmények": [
@@ -2130,14 +2160,6 @@
         "érték": "Helyhez kötve"
       }
     ],
-    "fázis_info": {
-      "aktív": {
-        "E": "Fenntartás: az áldozat körönként Fájdalomtűrés + Önuralom próbát dob (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzet."
-      },
-      "passzív": {
-        "E": "Fenntartás: körönként Fájdalomtűrés + Önuralom próbát dobsz (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzet."
-      }
-    },
     "követelmények": [
       {
         "erősség": "erős",
@@ -2173,6 +2195,92 @@
         ]
       }
     ],
+    "fázis_info": {
+      "aktív": {},
+      "passzív": {}
+    },
+    "fázis_cselekvő": {},
+    "ellenpróba_bünteti": false,
+    "végrehajtás_té_módosító": 5
+  },
+  {
+    "név": "Feszítés, Leszorítás 2.",
+    "típus": "belharcos",
+    "nehézség": 6,
+    "fázisok": "E",
+    "hatás": {
+      "aktív": [
+        "Ellenfél: Leszorítva - tehetetlen harci helyzet (a Leszorítva - harcol helyett).",
+        "Te: Helyhez kötve maradsz, amíg tartod. Fenntartani dobás nélkül lehet.",
+        "Bármikor elengedheted: mindkét helyzet megszűnik."
+      ],
+      "passzív": [
+        "Rajtad: Leszorítva - tehetetlen harci helyzet (a Leszorítva - harcol helyett).",
+        "Ellenfeled: Helyhez kötve marad, amíg tart. Fenntartani dobás nélkül lehet.",
+        "Ellenfeled bármikor elengedhet."
+      ]
+    },
+    "id": "feszítés_leszorítás_2",
+    "gépi_hatás": [
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Leszorítva - harcol"
+      },
+      {
+        "típus": "helyzet_be",
+        "kire": "cél",
+        "érték": "Leszorítva - tehetetlen"
+      }
+    ],
+    "követelmények": [
+      {
+        "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "alkalmazó",
+        "érték": [
+          "belharci_helyzet"
+        ],
+        "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "cél",
+        "érték": [
+          "leszorítva_1_harcol"
+        ],
+        "leírás": "Ellenfél: Leszorítva - harcol harci helyzet"
+      }
+    ],
+    "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Belharc körülmények (KM)",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": 6,
+            "leírás": "Testméret / páncél / Erő előny"
+          },
+          {
+            "érték": 3,
+            "leírás": "Testméret / páncél / Erő előny"
+          },
+          {
+            "érték": -3,
+            "leírás": "Testméret / páncél / Erő hátrány"
+          },
+          {
+            "érték": -6,
+            "leírás": "Testméret / páncél / Erő hátrány"
+          }
+        ]
+      }
+    ],
+    "fázis_info": {
+      "aktív": {},
+      "passzív": {}
+    },
     "fázis_cselekvő": {},
     "ellenpróba_bünteti": false,
     "végrehajtás_té_módosító": 5
@@ -2180,15 +2288,15 @@
   {
     "név": "Leszorításból kijövetel",
     "típus": "belharcos",
-    "nehézség": 8,
-    "fázisok": "V,E",
+    "nehézség": 6,
+    "fázisok": "E",
     "hatás": {
       "aktív": [
-        "Megszűnik rajtad a Leszorítva - harcol, a leszorítón a Helyhez kötve harci helyzet.",
+        "Megszűnik rajtad a Leszorítva - harcol vagy a Leszorítva - tehetetlen, a leszorítón a Helyhez kötve harci helyzet.",
         "Belharci szituáció megmarad."
       ],
       "passzív": [
-        "Ellenfeleden megszűnik a Leszorítva - harcol, rajtad a Helyhez kötve harci helyzet.",
+        "Ellenfeleden megszűnik a Leszorítva - harcol vagy a Leszorítva - tehetetlen, rajtad a Helyhez kötve harci helyzet.",
         "Belharci szituáció megmarad."
       ]
     },
@@ -2198,6 +2306,11 @@
         "típus": "helyzet_ki",
         "kire": "alkalmazó",
         "érték": "Leszorítva - harcol"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "alkalmazó",
+        "érték": "Leszorítva - tehetetlen"
       },
       {
         "típus": "helyzet_ki",
@@ -2220,12 +2333,24 @@
         "típus": "harci_helyzet",
         "kire": "alkalmazó",
         "érték": [
-          "leszorítva_1_harcol"
+          "leszorítva_1_harcol",
+          "leszorítva_2_tehetetlen"
         ],
-        "leírás": "Leszorítva - harcol harci helyzet"
+        "leírás": "Leszorítva - harcol vagy Leszorítva - tehetetlen harci helyzet"
       }
     ],
     "helyzetfüggő_módosítók": [
+      {
+        "kategória": "Saját helyzeted",
+        "mód": "single",
+        "sorok": [
+          {
+            "érték": -3,
+            "leírás": "Leszorítva - tehetetlen",
+            "feltétel": "harci_helyzet:leszorítva_2_tehetetlen"
+          }
+        ]
+      },
       {
         "kategória": "Belharc körülmények (KM)",
         "mód": "single",
@@ -2534,11 +2659,11 @@
     "hatás": {
       "aktív": [
         "Kitörted ellenfeled nyakát: 1 körön belül meghal (elfszabású anatómia).",
-        "Feltétel: ellenfeled Leszorítva (harcol vagy tehetetlen) harci helyzetben van."
+        "Feltétel: ellenfeled Leszorítva - harcol vagy Leszorítva - tehetetlen harci helyzetben van."
       ],
       "passzív": [
         "Ellenfeled kitörte a nyakad: 1 körön belül meghalsz (elfszabású anatómia).",
-        "Feltétel: Leszorítva (harcol vagy tehetetlen) harci helyzetben vagy."
+        "Feltétel: Leszorítva - harcol vagy Leszorítva - tehetetlen harci helyzetben vagy."
       ]
     },
     "id": "nyaktörés",

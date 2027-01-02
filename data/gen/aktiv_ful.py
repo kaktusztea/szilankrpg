@@ -50,7 +50,7 @@ def generate_aktiv_ful():
     hibak_kilep("Hatás-sablon validációs hibák", sablon_hibak(hatasok, effekt_modok, esemenyek))
     hibak_kilep("Státusz hatás-hivatkozás hibák", kifejt_statuszok(statuszok, hatasok, esemenyek, taktikak, fortely_lista(SOURCES_DIR), hivatkozas_kotelezo=True))
     validate_statuszok(statuszok, effekt_modok, esemenyek)
-    validate_harci_helyzet_hatasok(helyzetek, effekt_modok, esemenyek, _konstansok.get('harcérték_célok', []))
+    validate_harci_helyzet_hatasok(helyzetek, effekt_modok, esemenyek, _konstansok.get('harcérték_célok', []), manoverek)
     validate_effekt_hivatkozasok(helyzetek, extrak, statuszok)
 
     # feltétel_kulcs generálás id-ból (yaml-ban nincs, JSON-ban kell)

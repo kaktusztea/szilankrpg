@@ -143,7 +143,7 @@ export function collectDobásInfo(
     session, karakter, data, new Set(['té_dobás', 'sebzésdobás']), aktívFegyver, feltételTeljesül);
   const téHatások = hatások.filter(e => e.cél === 'té_dobás');
   const sebzésHatások = hatások.filter(e => e.cél !== 'té_dobás');
-  const téMegjegyzések = taktikaMegjegyzések.filter(m => /támadódobás/i.test(m.szöveg));
+  const téMegjegyzések = [...helyzetDobásMegjegyzések(session, data, 'té_dobás'), ...taktikaMegjegyzések.filter(m => /támadódobás/i.test(m.szöveg))];
   const sebzésMegjegyzések = taktikaMegjegyzések.filter(m => !/támadódobás/i.test(m.szöveg) && /sebz/i.test(m.szöveg));
 
   for (const { leírás, hiány } of aktívFegyver ? használatHiány(aktívFegyver, karakter, data, session) : []) {
@@ -205,7 +205,8 @@ export function harcképtelenForrások(
 
 /**
  * Why the karakter cannot carry out this manőver now, or null. The one answer for the webapp picker and the sim, all from data:
- * - "Manőver nem végezhető" (`letilt manőver`, md/081) of any active helyzet / taktika / státusz / fortély, unless its `kivéve` lists the manőver;
+ * - "Manőver nem végezhető" (`letilt manőver`, md/081) of any active helyzet / taktika / státusz / fortély, unless its `kivéve` lists the manőver,
+ *   or the ban of this one manőver (`letilt manőver:<id>`, e.g. Leszorítva - harcol);
  * - a missing Erős harci_helyzet requirement of the manőver (`célSession`: only the sim knows the opponent's).
  * Being the target of a manőver is never restricted.
  */
@@ -213,7 +214,7 @@ export function manőverTiltásOka(
   manőver: Pick<ManoverEntry, 'id' | 'követelmények'>, session: Session, karakter: Karakter, data: GameData,
   o: { célSession?: Session; feltételTeljesül?: (feltétel: unknown) => boolean } = {},
 ): string | null {
-  const tiltó = collectSessionHatások(session, karakter, data, new Set(['manőver']), undefined, o.feltételTeljesül).tiltóEffektek
+  const tiltó = collectSessionHatások(session, karakter, data, new Set(['manőver', `manőver:${manőver.id}`]), undefined, o.feltételTeljesül).tiltóEffektek
     .find(e => !e.kivéve?.includes(manőver.id));
   if (tiltó) return `Tiltja: ${tiltóFelirat(tiltó)}`;
   const hiány = helyzetKövetelményHiány(manőver.követelmények, karakter, data, session, o.célSession);

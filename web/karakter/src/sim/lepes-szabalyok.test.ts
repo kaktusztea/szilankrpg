@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { loadGameDataSync } from '../__tests__/load-gamedata';
 import type { Karakter, Session } from '../engine/types';
 import type { ModositoTabla } from '../engine/data-types';
+import { autoFuttat } from './auto';
 import { taktikaHiba } from './beallit';
 import { futtat, végrehajt, visszajátszik, type Lépés } from './feloldas';
 import { stratégiaKombó, type Stratégia } from './szabaly-strategia';
@@ -53,7 +54,7 @@ describe('támadási sor', () => {
 
 describe('Teljes Védekezés: nincs támadás (md/065_02)', () => {
   const védekező = () => világ({ aktív_taktikák: [{ név: 'Teljes Védekezés' }] });
-  it('a támadás hiba', () => expect(() => lép(védekező(), { lépés: 'támadás', ki: 'a', cél: 'b' })).toThrow(/Teljes Védekezés taktika - nem támad/));
+  it('a támadás hiba', () => expect(() => lép(védekező(), { lépés: 'támadás', ki: 'a', cél: 'b' })).toThrow(/Teljes Védekezés - nem támad/));
   it('a manőver Megakasztása elmarad, a manőver megy tovább', () => {
     const v = lép(világ({}, { aktív_taktikák: [{ név: 'Teljes Védekezés' }] }), { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'áttörés', követelmény: 'mind' });
     expect(v.harc!.manőver!.fázisok[0]).toBe('M');
@@ -101,6 +102,33 @@ describe('manőver gépi hatásai', () => {
     const r = végigvitt(világ({ aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver: 'tőr_1' }, { aktív_helyzetek: ['Leszorítva - harcol'] }), 'nyaktörés');
     expect(r.bejegyzés.eredmény).toMatchObject({ végeredmény: 'sikeres', gépiHatás: ['b: meghal'] });
     expect([harcos(r.világ, 'a').halott, harcos(r.világ, 'b').halott]).toEqual([undefined, true]);
+  });
+  it('Feszítés, Leszorítás 2. → kijövetel: a tehetetlen csak kijöhet (-3), egy támadása van rá a körben', () => {
+    const helyzetek = (v: Világ) => ['a', 'b'].map(id => harcos(v, id).karakter.session.aktív_helyzetek);
+    const leszorítva = világ({ aktív_helyzetek: ['Belharci helyzet', 'Helyhez kötve'], aktív_fegyver: 'tőr_1' },
+      { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - harcol'], aktív_fegyver: 'tőr_1' });
+    const lefogva = { ...végigvitt(leszorítva, 'feszítés_leszorítás_2').világ, harc: null };
+    expect(helyzetek(lefogva)).toEqual([['Belharci helyzet', 'Helyhez kötve'], ['Belharci helyzet', 'Leszorítva - tehetetlen']]);
+    expect(() => lép(lefogva, { lépés: 'támadás', ki: 'b', cél: 'a' })).toThrow('b: Leszorítva - tehetetlen - nem támad');
+    for (const l of [{ lépés: 'lövés', ki: 'b', cél: 'a', távolság: 1 },
+      { lépés: 'területlövés', lövészek: ['b'], célpontok: ['a'], fegyver: 'Rövid íj', távolság: 30 }]) {
+      expect(() => lép(lefogva, l)).toThrow('b: a harci helyzete tiltja a távharci támadást');
+    }
+
+    let kör = lép(lefogva, kezdeményezés);
+    expect(kör.harc!.sor.filter(t => t.ki === 'b')).toHaveLength(1);
+    while (kör.harc!.sor[0].ki !== 'b') kör = lép(kör, { lépés: 'passz', ki: 'a' });
+    const próba = egy(kör, { lépés: 'manőver', ki: 'b', cél: 'a', manőver: 'leszorításból_kijövetel', követelmény: 'mind', mp: 2 });
+    expect(próba.bejegyzés.eredmény).toMatchObject({ fázisok: ['E'], szitMod: { aktív: -3 } });
+    const kint = egy(próba.világ, { lépés: 'manőver_fázis', kézi: 10 }, [10]).világ;
+    expect(helyzetek(kint)).toEqual([['Belharci helyzet'], ['Belharci helyzet']]);
+
+    // The automatic fight passes for him; the holder leaving lets him go.
+    const auto = autoFuttat(lefogva, data, { irányítás: { a: 'egyszeru', b: 'egyszeru' }, maxKör: 1 }).napló.map(n => n.lépés);
+    expect(auto).toContainEqual({ lépés: 'passz', ki: 'b' });
+    const kilép = lép(lefogva, { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'belharcból_kibontakozás', követelmény: 'mind' }, { lépés: 'manőver_fázis' });
+    expect(kilép.harc!.manőver!.eredmények[0]).toBe('nem');  // no Megakasztás from him
+    expect(helyzetek(egy(kilép, { lépés: 'manőver_fázis', kézi: 20 }, [10]).világ)).toEqual([[], []]);
   });
   it('Távoltartás: a cél elveszti a következő támadását; ha nincs több, a KM-re hagyja', () => {
     // Fegyverelőny comes from the weapon lengths: a two-handed sword against a one-handed one.

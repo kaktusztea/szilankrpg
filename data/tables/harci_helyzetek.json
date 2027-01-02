@@ -684,19 +684,19 @@
   },
   {
     "név": "Leszorítva - harcol",
-    "infó": "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel harcolhat.",
+    "infó": "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel harcolhat. Kibontakozás és Belharcból kibontakozás manőver tiltott.",
     "megjegyzések": [
       {
         "text": "Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (Pusztakezes harc)."
       },
       {
-        "text": "Körönként Fájdalomtűrés + Önuralom próba (célszám 15). Rontáskor: Leszorítva - tehetetlen harci helyzetbe kerülsz."
+        "text": "Körönként dobni nem kell. A leszorító fél a Feszítés, Leszorítás 2. manőverrel teljesen lefoghat (Leszorítva - tehetetlen harci helyzet)."
       },
       {
         "text": "Okozza: Feszítés, Leszorítás manőver (a leszorító fél Helyhez kötve harci helyzetbe kerül)."
       },
       {
-        "text": "Megszűnteti: Leszorításból kijövetel manőver, vagy ha a leszorító fél elenged. A Belharci helyzet megmarad."
+        "text": "Megszűnteti: Leszorításból kijövetel manőver, vagy ha a leszorító fél elenged / kilép a harcból / harcképtelenné válik. A Belharci helyzet megmarad."
       }
     ],
     "hatások": [
@@ -719,6 +719,16 @@
         "mód": "letilt",
         "cél": "mozgás",
         "megjegyzés": "Mozgás - lecövekelt"
+      },
+      {
+        "mód": "letilt",
+        "cél": "manőver:kibontakozás",
+        "megjegyzés": "Kibontakozás manőver tiltott"
+      },
+      {
+        "mód": "letilt",
+        "cél": "manőver:belharcból_kibontakozás",
+        "megjegyzés": "Belharcból kibontakozás manőver tiltott"
       }
     ],
     "id": "leszorítva_1_harcol",
@@ -734,21 +744,37 @@
   },
   {
     "név": "Leszorítva - tehetetlen",
-    "infó": "Minden támadás elvesztése, KÉ: automatikus kudarc, manőver nem végezhető, VÉ veszteség duplázódik, mozgás lecövekelt, varázslás és pszí elvesztése.",
+    "infó": "Nem támadhatsz, KÉ: automatikus kudarc, VÉ veszteség duplázódik, mozgás lecövekelt, varázslás és pszí elvesztése. Manőver közül csak a Leszorításból kijövetel végezhető (-3).",
     "megjegyzések": [
       {
-        "text": "Körönként Fájdalomtűrés + Önuralom próba (célszám 18). Sikerkor: Leszorítva - harcol harci helyzetbe kerülsz vissza."
+        "text": "Teljesen lefogtak. Addig tart, amíg a leszorító fél tart; körönként dobni nem kell."
       },
       {
-        "text": "Megszűnteti: ha a leszorító fél elenged. A Belharci helyzet megmarad."
+        "text": "Okozza: Feszítés, Leszorítás 2. manőver (Leszorítva - harcol harci helyzetből)."
+      },
+      {
+        "text": "Megszűnteti: Leszorításból kijövetel manőver, vagy ha a leszorító fél elenged / kilép a harcból / harcképtelenné válik. A Belharci helyzet megmarad."
+      },
+      {
+        "text": "Megkötözhető: utána Bénultság (1) státusz szabadulásig (Csomózás / Kötelékből szabadulás)."
       }
     ],
     "hatások": [
       {
+        "mód": "letilt",
+        "cél": "té_dobás",
+        "megjegyzés": "Nem támadhatsz"
+      },
+      {
+        "mód": "letilt",
+        "cél": "cé_dobás",
+        "megjegyzés": "Nem támadhatsz (távharc)"
+      },
+      {
         "mód": "max_limit",
-        "érték": 0,
+        "érték": 1,
         "cél": "támadások_száma",
-        "megjegyzés": "Minden támadás elvesztése"
+        "megjegyzés": "Csak a Leszorításból kijövetel manőverre"
       },
       {
         "mód": "letilt",
@@ -758,7 +784,10 @@
       {
         "mód": "letilt",
         "cél": "manőver",
-        "megjegyzés": "Manőver nem végezhető"
+        "kivéve": [
+          "leszorításból_kijövetel"
+        ],
+        "megjegyzés": "Manőver nem végezhető (kivétel: Leszorításból kijövetel)"
       },
       {
         "mód": "szorzó",
@@ -790,6 +819,10 @@
       "földön_fekve",
       "helyhez_kötve"
     ],
+    "megjegyzés_dobásra": {
+      "té_dobás": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+      "cé_dobás": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető."
+    },
     "feltétel_kulcs": "harci_helyzet:leszorítva_2_tehetetlen"
   },
   {

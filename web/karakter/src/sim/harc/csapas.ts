@@ -4,7 +4,7 @@ import type { Karakter, Session } from '../../engine/types';
 import { SP_NINCS } from '../../engine/data-types';
 import { clampEHSzint, EH_SZINT_MAX, type Kocka } from '../../engine/dice';
 import { sebzésDobás, támadóDobás } from '../../engine/harc/dobasok';
-import { helyzetLetilt, gyűjtFortélyEffektek, hatóHelyzetek } from '../../engine/effekt';
+import { helyzetLetilt, gyűjtFortélyEffektek, gyűjtHelyzetEffektek, hatóHelyzetek } from '../../engine/effekt';
 import type { CélPajzs } from '../../engine/extrak-info-calc';
 import { harcFejlécÉrtékek, fortélyCélérték } from '../harc-cache';
 import { collectDobásInfo, netElőnySzint, type DobásHatás } from '../../engine/harc/combat-roll-info';
@@ -145,10 +145,10 @@ function véVeszteségCélon(v: Világ, h: CsapásHelyzet, érték: number): { v
   return { világ: rohamCsere(új, h.ki, h.cél, h.data), tényleges: r.diff };
 }
 
-/** Teljes Védekezés: no attack at all - a Megakasztás just does not happen (the manőver goes on). */
-function nemTámad(v: Világ, h: CsapásHelyzet): CsapásEredmény {
-  if (h.l.fajta !== 'megakasztás') throw new SimHiba(`${h.ki}: Teljes Védekezés taktika - nem támad (passz)`);
-  return { világ: v, eredmény: { ...h.fej, kimenet: 'nem_támad', ok: 'Teljes Védekezés' }, talált: false };
+/** Teljes Védekezés, or a helyzet with `letilt té_dobás` (Leszorítva - tehetetlen): no attack at all - a Megakasztás just does not happen (the manőver goes on). */
+function nemTámad(v: Világ, h: CsapásHelyzet, ok: string): CsapásEredmény {
+  if (h.l.fajta !== 'megakasztás') throw new SimHiba(`${h.ki}: ${ok} - nem támad (passz)`);
+  return { világ: v, eredmény: { ...h.fej, kimenet: 'nem_támad', ok }, talált: false };
 }
 
 /** Fárasztás (md/065_02): no Támadó dobás - a fixed VÉ csökkentés on the target. */
@@ -341,7 +341,9 @@ function talált(v: Világ, h: CsapásHelyzet, mód: FegyverMód, d: CsapásDob�
 export function csapás(v: Világ, ki: string, cél: string, l: CsapásOpció, data: GameData, kocka: Kocka): CsapásEredmény {
   const h = csapásHelyzet(v, ki, cél, l, data);
   const kezdet = közelharcbaLép(v, ki, cél);
-  if (h.taktika.teljesVédekezésDef && l.fajta !== 'sebzés') return nemTámad(kezdet, h);
+  const nemTámadOka = h.taktika.teljesVédekezésDef?.név
+    ?? gyűjtHelyzetEffektek(h.tk.session, data).find(e => e.mód === 'letilt' && e.cél === 'té_dobás')?.forrás.név;
+  if (nemTámadOka && l.fajta !== 'sebzés') return nemTámad(kezdet, h, nemTámadOka);
   if (h.taktika.fárasztásEredmény && l.fajta === 'támadás') return fárasztás(kezdet, h, h.taktika.fárasztásEredmény.végső);
 
   const mód = fegyverMód(h);
