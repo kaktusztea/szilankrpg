@@ -7,7 +7,7 @@ export type { AktívFegyverInfo } from './targyak';
 export { szitFeltételTeljesül, szitModKezdőÁllapot, szitModSentinelLehetetlen, szitModSentinelExtraId, szitTáblákMódszerint, szitModÁllapot } from './helyzetfuggo';
 export { követelményTeljesül, használatHiány, helyzetKövetelményHiány, fegyverMódHiány, követelményÁllapot, követelményCimke, követelményJelölés } from './kovetelmeny';
 export type { KövetelményDöntés, KövetelményÁllapot } from './kovetelmeny';
-export { könnyítőHelyzetek, aktívKönnyítések, parseFázisok, könnyítettFázisok, fejlécChip, fázisCselekvő, manőverFázisSikeres, manőverBüntetve, getFázisFelirat, FÁZIS_FELIRAT, manőverVégeredmény } from './fazis';
+export { könnyítőHelyzetek, aktívKönnyítések, parseFázisok, könnyítettFázisok, fázisokMegakasztóNélkül, fejlécChip, fázisCselekvő, manőverFázisSikeres, manőverBüntetve, getFázisFelirat, FÁZIS_FELIRAT, manőverVégeredmény } from './fazis';
 export type { KönnyítőHelyzet } from './fazis';
 export { calcManőverPont, getBelharcFok, ellenpróbaBiztosKudarc, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverMaxMP } from './ellenproba';
 export { eredményHatás, sikertelenManőverVéCsökkentés, gépiHelyzetVáltozás } from './hatas';

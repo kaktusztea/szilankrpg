@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import { célPajzsExtra, type ExtraKontextus } from '../../engine/extrak-info-calc';
-import type { DobásHatás } from '../../engine/harc/combat-roll-info';
+import type { DobásHatás, DobásMegjegyzés } from '../../engine/harc/combat-roll-info';
 import type { ManoverEntry } from '../../engine/data-types';
 import type { Mód } from '../../engine/harc/manover';
 import { PopupOverlay } from '../PopupOverlay';
@@ -13,6 +13,7 @@ import { ManoverKovetelmenyLepes, ManoverMpLepes, ManoverVegeredmeny } from './M
 import { ManoverEllenemPicker, ManoverMegszakitas, ManoverSzitPicker, ManoverTePopup } from './ManoverAlPopupok';
 import { ManoverFazisok } from './ManoverFazisTorzs';
 import { ManoverFejlecChip } from './ManoverFazisReszek';
+import { mondatokraTörve } from './TiltvaInfoPopup';
 import { useManőverFolyamat, type ManőverFolyamat } from './useManoverFolyamat';
 import './dobas.css';
 import './manover-dobas.css';
@@ -45,6 +46,8 @@ interface Props {
   onTéDobás?: (té: number | undefined, vé_csökkentés: number) => void;
   /** Harcképtelen (md/081, `harcképtelenForrások`): passzív módban a Megakasztás / Végrehajtás kimarad, csak az Ellenpróba. */
   harcképtelen?: boolean;
+  /** Nem támadhat (`tiltók('té_dobás')`): passzív módban a Megakasztás kimarad (md/066_04). */
+  támadásTiltók?: DobásMegjegyzés[];
   onClose: () => void;
 }
 
@@ -62,6 +65,12 @@ function Könnyítések({ m, onEllenem }: { m: ManőverFolyamat; onEllenem: () =
       {m.harcképtelenKönnyítés && (
         <div className="manover-konnyites-chip">
           Harcképtelen: a Megakasztás automatikus kudarc, a Végrehajtás automatikus siker (az ellenfélé) - csak az Ellenpróbát dobod
+        </div>
+      )}
+
+      {m.megakasztásTiltók.length > 0 && (
+        <div className="manover-konnyites-chip">
+          Nem támadhatsz, nincs Megakasztásod. {m.megakasztásTiltók.map(t => mondatokraTörve(`${t.forrás}: ${t.szöveg}`)[0]).join(' ')}
         </div>
       )}
 
@@ -98,11 +107,11 @@ function VégeredményAkció({ m, onVéCsökkentés }: { m: ManőverFolyamat; on
 
 export function ManoverDobasPopup({
   manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ: alapTÉ, aktívVÉ, téHatások = [], ellenpróbaHatások = [],
-  fegyverExtrák, sebzőExtrák, extraKontextus, onTéDobás, harcképtelen = false, onClose,
+  fegyverExtrák, sebzőExtrák, extraKontextus, onTéDobás, harcképtelen = false, támadásTiltók = [], onClose,
 }: Props) {
   const { bónusz: pajzsBónusz, bónuszok: extraBónuszok, kontextus: pajzsKontextus, sáv: pajzsSáv } = useCélPajzs(session, data, sebzőExtrák, extraKontextus, mód === 'passzív');
   const aktívTÉ = alapTÉ != null ? alapTÉ + pajzsBónusz : null;
-  const m = useManőverFolyamat({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ, téHatások, ellenpróbaHatások, harcképtelen });
+  const m = useManőverFolyamat({ manőver, mód, karakter, session, setSession, data, manőverAlap, aktívTÉ, téHatások, ellenpróbaHatások, harcképtelen, támadásTiltók });
   const { mp, követelmény, szit, végeredmény } = m;
   const folyamatban = végeredmény === 'folyamatban';
   // The TÉ-by-shield extra is listed only where the "Ellenfél pajzsa" bar shows: own Végrehajtás, or the passive side's Megakasztás.
@@ -148,7 +157,7 @@ export function ManoverDobasPopup({
           <ManoverFazisok m={m} aktívVÉ={aktívVÉ} pajzsSáv={pajzsSáv} extraBónuszok={extraBónuszok} onSzit={() => setAlPopup('szit')} onTé={() => setAlPopup('té')} />
 
           {végeredmény !== 'folyamatban' && (
-            <ManoverVegeredmeny végeredmény={végeredmény} mód={mód} manőver={manőver} büntetve={m.büntetve}
+            <ManoverVegeredmeny végeredmény={végeredmény} mód={mód} manőver={manőver} büntetve={m.büntetve} nemTámadhat={m.nemTámadhat}
               immunisLeírás={szit.immunis ? szit.immunisLeírás : null}
               // The V roll (if any) + the fixed VÉ csökkentés go to the TÉ-chip history, the flow closes.
               alsóAkció={<VégeredményAkció m={m} onVéCsökkentés={() => { onTéDobás?.(m.vÖsszeg ?? undefined, m.véCsökkentés); onClose(); }} />}

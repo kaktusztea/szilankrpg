@@ -69,6 +69,10 @@ export function fázisCselekvő(
   return fázis === 'M' ? 'ellenfél' : 'én';
 }
 
+/** The phases against a victim who cannot attack (md/066_04): no Megakasztás, unless the manőver's user rolls it. */
+export const fázisokMegakasztóNélkül = (manőver: Pick<ManoverEntry, 'fázisok' | 'fázis_cselekvő'>): ManőverFázis[] =>
+  parseFázisok(manőver.fázisok).filter(f => f !== 'M' || fázisCselekvő(f, manőver.fázis_cselekvő) === 'én');
+
 /** What decides a phase's success (manoverek.yaml). */
 type SikerSzabály = Pick<ManoverEntry, 'ellenpróba_bünteti' | 'fázis_cselekvő'>;
 

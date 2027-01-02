@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { aktívKönnyítések, könnyítettFázisok, könnyítőHelyzetek } from '.';
+import { aktívKönnyítések, fázisokMegakasztóNélkül, könnyítettFázisok, könnyítőHelyzetek } from '.';
 import type { Session } from '../../types';
 import { loadGameDataSync } from '../../../__tests__/load-gamedata';
 
@@ -36,5 +36,16 @@ describe('könnyítettFázisok (md/066_03)', () => {
     expect(könnyítettFázisok(['M', 'V', 'E'], [], true)).toEqual(['E']);
     expect(könnyítettFázisok(['V'], [], true)).toEqual([]);
     expect(könnyítettFázisok(['M', 'V', 'E'], könnyítés(['Meglepetés']), true)).toEqual(['E']);
+  });
+});
+
+describe('fázisokMegakasztóNélkül (md/066_04: aki nem támadhat, nem is akaszthat meg)', () => {
+  const fázisok = (id: string) => fázisokMegakasztóNélkül(data.manoverek.find(m => m.id === id)!);
+  it('az áldozat Megakasztása kiesik, a többi fázis marad', () => {
+    expect(fázisok('belharcba_kerülés')).toEqual(['E']);
+    expect(fázisok('áttörés')).toEqual(['V', 'E']);
+  });
+  it('ahol az alkalmazó dobja a Megakasztást, ott marad', () => {
+    expect(fázisok('távoltartás')).toEqual(['M', 'E']);
   });
 });

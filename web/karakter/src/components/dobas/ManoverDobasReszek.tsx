@@ -109,8 +109,8 @@ export function ManoverKovetelmenyLepes({ követelmények, állapot, döntés, s
 function fázisFelirat(fázis: ManőverFázis, mód: Mód, manőver: ManoverEntry): { siker: string; kudarc: string } {
   if (!manőver.ellenpróba_bünteti || fázis !== 'E') return getFázisFelirat(fázis, mód, fázisCselekvő(fázis, manőver.fázis_cselekvő));
   return mód === 'passzív'
-    ? { siker: 'Átjutott', kudarc: 'Megcsapkodod (1x)' }
-    : { siker: 'Sikeres', kudarc: 'Rontott (megcsapkodnak)' };
+    ? { siker: 'Átjutott', kudarc: 'Nem érte el' }
+    : { siker: 'Sikeres', kudarc: 'Nem értem el' };
 }
 
 /**
@@ -138,9 +138,10 @@ export function ManoverFazisChipek({ fázis, mód, manőver, biztosRontás, leti
 }
 
 /** Text and colour of the result bar; the colour is from the user's side (a manőver that succeeds against me is bad). */
-function végeredményFelirat(sikeres: boolean, passzív: boolean, büntetve: boolean): { felirat: string; osztály: string } {
+function végeredményFelirat(sikeres: boolean, passzív: boolean, büntetve: boolean, nemTámadhat: boolean): { felirat: string; osztály: string } {
   if (büntetve) {
-    return { felirat: passzív ? '⚠ Átjutott, de megcsaptad (1x)' : '⚠ Sikeres, de megcsaptak (1x)', osztály: 'manover-veg-buntetve' };
+    const passzívFelirat = nemTámadhat ? '⚠ Átjutott, nem támadhatsz rá' : '⚠ Átjutott, de megakaszthatod (1x)';
+    return { felirat: passzív ? passzívFelirat : '⚠ Sikeres, de megakaszthatnak (1x)', osztály: 'manover-veg-buntetve' };
   }
   return {
     felirat: `Manőver ${sikeres ? 'sikeres' : 'sikertelen'}${passzív ? ' ellened' : ''}`,
@@ -149,10 +150,12 @@ function végeredményFelirat(sikeres: boolean, passzív: boolean, büntetve: bo
 }
 
 /** Végeredmény-sáv (sikeres / sikertelen / büntetve) + a hatás-mondatok. */
-export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, immunisLeírás, alsóAkció, lekerülGomb }: {
+export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, nemTámadhat, immunisLeírás, alsóAkció, lekerülGomb }: {
   végeredmény: 'sikeres' | 'sikertelen'; mód: Mód; manőver: ManoverEntry;
   /** Bünteti-manőver sikeres, de rontott ellenpróbával (SÁRGA átmeneti állapot). */
   büntetve: boolean;
+  /** Passzív: nem támadhat, tehát a büntetés (Megakasztás) sem jár (md/066_04). */
+  nemTámadhat: boolean;
   immunisLeírás: string | null;
   /** Opcionális akció a sáv alján (pl. rontott V → Ellenfél VÉ csökkentés gomb) - a sávon belül. */
   alsóAkció?: ReactNode;
@@ -161,7 +164,7 @@ export function ManoverVegeredmeny({ végeredmény, mód, manőver, büntetve, i
 }) {
   const passzív = mód === 'passzív';
   const sikeres = végeredmény === 'sikeres';
-  const { felirat, osztály } = végeredményFelirat(sikeres, passzív, büntetve);
+  const { felirat, osztály } = végeredményFelirat(sikeres, passzív, büntetve, nemTámadhat);
   return (
     <div className={`manover-dobas-veg ${osztály}`} role="status">
       {!büntetve && <><Ikon név={sikeres ? 'pipa' : 'kudarc'} /> </>}{felirat}

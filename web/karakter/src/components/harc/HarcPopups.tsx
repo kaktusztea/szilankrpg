@@ -100,7 +100,7 @@ function ManoverPopup({ popup, fejléc, nyitott, ...props }: Props & { nyitott: 
       sebzőExtrák={sebzőDef?.extrák}
       extraKontextus={hc.extraKontextus}
       onTéDobás={(té, vé_csökkentés) => setSession(prev => ({ ...prev, té_dobások: pushTéDobás(prev.té_dobások ?? [], { té, vé_csökkentés }) }))}
-      harcképtelen={popup.harcképtelen.length > 0}
+      harcképtelen={popup.harcképtelen.length > 0} támadásTiltók={popup.támadásTiltók}
       onClose={popup.bezár}
     />
   );

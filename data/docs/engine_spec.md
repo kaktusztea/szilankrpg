@@ -1704,7 +1704,8 @@ Nem támadhat (`letilt té_dobás` / `cé_dobás`): bármely aktív forrás (har
 `tiltók(cél, …)` (`combat-roll-info.ts`) → `{forrás, szöveg}` lista (szöveg: a hatás `megjegyzés`-e, taktikánál ennek hiányában a taktikáé); ugyanez adja a
 `mozgás` tiltását (§17.8). Forrás: Teljes Védekezés, Leszorítva - tehetetlen; csak a kézben lévő tiltott fegyverrel (`feltétel: "tiltás:<id>"`, §42.4):
 Leszorítva - harcol, Fegyver lánccsapdában, Lovas / Léglovas harc. Webapp: a Támadó / Célzó dobás helyett `TiltvaInfoPopup` „Nem támadhatsz"
-(„Felülbírál" után dobható, a tiltás ⚠ sorként látszik); ha a popupon belül kapcsolják be, ott nem enged dobni. Sim: a támadás / lövés SimHiba, a Megakasztás elmarad,
+(„Felülbírál" után dobható, a tiltás ⚠ sorként látszik); ha a popupon belül kapcsolják be, ott nem enged dobni; passzív
+Manővernél a Megakasztás kimarad (`fázisokMegakasztóNélkül`, md/066_04). Sim: a támadás / lövés SimHiba, a Megakasztás elmarad,
 az automata harc puszta kézre vált, ha úgy támadhat, különben passz. A tiltó szöveget NE ismételd a `megjegyzés_dobásra` mezőben.
 
 Manőver nem végezhető (`letilt manőver`, md/081): bármely aktív forrás (harci helyzet, taktika, státusz, fortély) `hatások` sora tilthatja az aktív

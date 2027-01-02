@@ -452,6 +452,8 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
 - Lovas harc döntései, csatamágia (md/076).
 - Manőverek feltételes hatásai (Leütés hátulról Ájulás / Bódultság, Véreztetés, Lefegyverzés / Fegyvertörés fegyvervesztése):
   ezek a `hatás` szövegben vannak, `beállít`-tal alkalmazhatók.
+- Ki szorít le kit: a sim nem jegyzi. A Kibontakozás és a Belharcból kibontakozás sikere ezért a célpontról mindig leveszi a
+  Leszorítva helyzetet, akkor is, ha egy harmadik fél szorítja le. 3+ résztvevős harcban ilyenkor `beállít`-tal tedd vissza.
 - Látás: a Vakharc helyzetet te állítod, harcosonként a saját látása szerint. Infralátás / Ultralátás 1. fok sötétben: `Vakharc -
   félhomályban`; Ultralátás 2+ (Infralátás 2, ha van hőkép-eltérés): nincs Vakharc helyzet. A Láthatatlan nullázása és a Vakharc
   fejlesztése automatikus. Ha a láthatatlant valamely érzékkel meglátják (1-2 fok Előny elvész): KM-döntés, `eh`.

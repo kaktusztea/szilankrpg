@@ -35,6 +35,8 @@ Ha a Megakasztás találatot ér el (nem kell, hogy valós sebzést is okozzon),
 
 🔆 Ha a Megakasztás sikertelen, **NEM** ❗ okoz `VÉ` csökkentést (mint egy sima sikertelen támadás).
 
+🔆 Aki nem támadhat (pl. Teljes Védekezés, Leszorítva - tehetetlen), az Megakasztást sem dobhat.
+
 <br />
 
 ---

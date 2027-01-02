@@ -3,10 +3,10 @@ import type { Karakter, Session, SetSession } from '../../engine/types';
 import type { GameData } from '../../engine/data-loader';
 import type { ManoverEntry } from '../../engine/data-types';
 import type { ProbaDobás } from '../../engine/dice';
-import { netElőnySzint, type DobásHatás } from '../../engine/harc/combat-roll-info';
+import { netElőnySzint, type DobásHatás, type DobásMegjegyzés } from '../../engine/harc/combat-roll-info';
 import {
   type Mód, type FázisEredmény, type KövetelményDöntés, type KönnyítőHelyzet,
-  követelményÁllapot, parseFázisok, könnyítettFázisok, aktívKönnyítések, aktívFegyverInfo, getBelharcFok,
+  követelményÁllapot, parseFázisok, könnyítettFázisok, fázisokMegakasztóNélkül, aktívKönnyítések, aktívFegyverInfo, getBelharcFok,
   gépiHelyzetVáltozás, manőverMaxMP, manőverEllenpróbaForrások, manőverEllenpróbaMódosító, manőverVégeredmény,
   ellenpróbaBiztosKudarc, fázisCselekvő, manőverFázisSikeres, manőverBüntetve, sikertelenManőverVéCsökkentés,
   szitModKezdőÁllapot, szitTáblákMódszerint, szitModÁllapot,
@@ -25,6 +25,7 @@ interface Bemenet {
   téHatások: DobásHatás[];
   ellenpróbaHatások: DobásHatás[];
   harcképtelen: boolean;
+  támadásTiltók: DobásMegjegyzés[];
 }
 
 /** Everything the parts of the Manőver popup read from the flow. */
@@ -45,11 +46,15 @@ function useSzitMódosítók({ manőver, mód, karakter, session, data }: Bemene
 }
 
 /** Which phases are played, and their results. */
-function useFázisok({ manőver, mód, session, data, harcképtelen }: Bemenet) {
-  const összes = parseFázisok(manőver.fázisok);
+function useFázisok({ manőver, mód, session, data, harcképtelen, támadásTiltók }: Bemenet) {
+  const eredeti = parseFázisok(manőver.fázisok);
   // Harcképtelen (md/081), passzív: a Megakasztás / Végrehajtás kimarad, csak az Ellenpróba.
   const csakEllenpróba = harcképtelen && mód === 'passzív';
-  const könnyítések = mód === 'aktív' ? aktívKönnyítések(session, data) : [];
+  // What leaves phases out is fixed at opening: the result's own buttons ("Lekerül", "Harci helyzet") change the helyzetek.
+  // Passive side that cannot attack: no Megakasztás.
+  const [tiltók] = useState(() => (mód === 'passzív' && !harcképtelen ? támadásTiltók : []));
+  const összes = tiltók.length ? fázisokMegakasztóNélkül(manőver) : eredeti;
+  const [könnyítések] = useState(() => (mód === 'aktív' ? aktívKönnyítések(session, data) : []));
   // Passzív: az engem (áldozatot) érő Meglepetés / Orvtámadás (md/066_03) - a session nem tartja nyilván, kézi kapcsoló.
   const [ellenem, setEllenem] = useState<KönnyítőHelyzet | null>(null);
   const maradó = (h: KönnyítőHelyzet | null) => könnyítettFázisok(összes, h ? [h] : könnyítések, csakEllenpróba);
@@ -58,6 +63,9 @@ function useFázisok({ manőver, mód, session, data, harcképtelen }: Bemenet) 
   return {
     fázisok, eredmények, setEredmények, könnyítések, ellenem,
     harcképtelenKönnyítés: csakEllenpróba && összes.some(f => f !== 'E'),
+    megakasztásTiltók: összes.length < eredeti.length ? tiltók : [],
+    /** Passive side that cannot attack at all: no Megakasztás after an Átsiklás / Kibontakozás either. */
+    nemTámadhat: csakEllenpróba || tiltók.length > 0,
     /** The phase list changes: its results start again. */
     váltEllenem: (h: KönnyítőHelyzet | null) => { setEllenem(h); setEredmények(maradó(h).map(() => 'pending')); },
   };
@@ -176,7 +184,7 @@ export function useManőverFolyamat(b: Bemenet) {
     vanHaladás: fázisHaladás || mp.költött > 0 || követelmény.döntés !== követelmény.állapot.kezdőDöntés,
     /** Passzív "Ellenem" kapcsoló: a fázissor változik → a fázis-eredmények és az ellen-MP újraindul. */
     váltEllenem: (h: KönnyítőHelyzet | null) => { váltFázisok(h); mp.nulláz(); },
-    // Bünteti-manőver (Átsiklás/Kibontakozás) sikeres, de rontott ellenpróbával: átment, de megcsaphatták / megcsaptad.
+    // Bünteti-manőver (Átsiklás/Kibontakozás) sikeres, de rontott ellenpróbával: átment, de megakaszthatják / megakaszthatod.
     büntetve: végeredmény === 'sikeres' && manőverBüntetve(manőver, fázisok, eredmények),
     // Sikertelen manőver → fix VÉ csökkentés az ELLENFÉLEN, ha a definíciójában van Végrehajtás (md/066_04).
     // CSAK aktív módban és ha legalább egy fázis lezajlott (a meg nem kísérelt manővernél nincs); csak megjelenítés.
