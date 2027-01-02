@@ -126,7 +126,7 @@ Csak az 1. támadásra:
   VÉ csökkentés bónusz: +2
 ```
 
-🔆 [Meglepetés és Manőverek viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---meglepetés)
+🔆 [Meglepetés és Manőverek viszonya](066_03_manover_szabalyok.md#️-manőverek--meglepetés-harci-helyzet)
 
 🔆 [Támadó taktikával](065_02_harci_taktikak.md#támadó-taktika) használható
 
@@ -179,7 +179,7 @@ Módosítók • csak az 1.támadásra!
 
 → Manőver: [Precíz támadás - páncéltalan területre](066_05_altalanos_manoverek.md#precíz-támadás---páncéltalan-területre) és [Precíz támadás - pontra](066_05_altalanos_manoverek.md#precíz-támadás---pontra) használható (páncél megkerüléséhez) ✅\
 → Manőver: [Leütés hátulról](066_05_altalanos_manoverek.md#leütés-hátulról), [Rávetődés hátulról - észrevétlenül](066_05_altalanos_manoverek.md#rávetődés-hátulról---észrevétlenül) - követelményük az **Orvtámadás** helyzet\
-→ [Manőverek és Orvtámadás viszonya](066_03_manover_szabalyok.md#️-harci-helyzetek-és-manőverek---orvtámadás): `(E)llenpróba` dobás csak
+→ [Manőverek és Orvtámadás viszonya](066_03_manover_szabalyok.md#️-manőverek--orvtámadás-harci-helyzet): `(E)llenpróba` dobás csak
 
 <br />
 

@@ -81,7 +81,7 @@ Lecsapod vagy megnyomorítod ellenfeled kezét, vagy lábát.
   - `8`: kéz csonkolása
   - `10`: láb csonkolása
 - Fázisok: `Végrehajtás, Ellenpróba`
-  - **Végrehajtás** során **❗ nem kapod meg a +5 TÉ módosítót ❗**, sima támadást dobsz! Ha a Végrehajtás sikeres, dobhatod az **Ellenpróbát**.
+  - **Végrehajtás**: ❗ nincs `TÉ:+5`, sima támadást dobsz
 - 🟨 Normál követelmény: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
 - 🟥 Erős követelmény:
   - Vágó aktor használata
@@ -102,7 +102,7 @@ Lecsapod vagy megnyomorítod ellenfeled kezét, vagy lábát.
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-- **Végrehajtás** fázisra **NEM JÁR** a `TÉ:+5` módosító
+  - **Végrehajtás**: ❗ nincs `TÉ:+5`, sima támadást dobsz
 
 **Hatás**: Olyan helyzetet alakítasz ki, ahol az ellenfél fegyvere már nem fenyeget, te viszont életfontosságú pont mellé helyezed fegyvered - például a nyakára teszed fegyveredet, - míg ő kiszolgáltatottan féltérdre rogy. Ha megmozdul, végzel vele.
 
@@ -455,7 +455,7 @@ A célpont páncéllal nem fedett testrészét veszed célba (pl. a láncing al�
 
 - Nehézség: `5`
 - Fázisok: `Végrehajtás, Ellenpróba`
-  - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
+  - **Végrehajtás**: ❗ nincs `TÉ:+5`, sima támadást dobsz
 - 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély
@@ -491,7 +491,7 @@ Létfontosságú érme méretű, páncéllal nem fedett pontot veszel célba ext
 
 - Nehézség: `10`
 - Fázisok: `Végrehajtás, Ellenpróba`
-  - **Végrehajtás**: ❗NINCS  `+5 TÉ` módosító - sima támadást dobsz!
+  - **Végrehajtás**: ❗ nincs `TÉ:+5`, sima támadást dobsz
 - 🟨 Normál követelmény: Aktuális harcmodor - `6.szint`
 - 🟥 Erős követelmény:
   - Csak elfszabásúak ellen, VAGY megvan [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) (X) fortély

@@ -11,16 +11,16 @@
 
 ---
 
-## ⚜️ Harci helyzetek és Manőverek - Meglepetés
+## ⚜️ Manőverek + Meglepetés harci helyzet
 
 [Meglepett](065_03_01_pozitiv_helyzetek.md#meglepetés) az Ellenfél:
 
 - Kimarad a **Megakasztás** (`M`) fázis a védő oldalán (ha van)
-- **Végrehajtás** dobásnál továbbra is `TÉ:+5` + `Előny+1` a dobásra
+- **Végrehajtás** dobásra `Előny+1` jár, a manőver szokásos `TÉ` módosítója mellett
 - Támadó tehet bele `Manőver Pontot`
 - Áldozat **nem** tehet bele "ellen" `Manőver Pontot`
 
-## ⚜️ Harci helyzetek és Manőverek - Orvtámadás
+## ⚜️ Manőverek + Orvtámadás harci helyzet
 
 Vannak Manőverek, amelyek [Orvtámadás](065_03_01_pozitiv_helyzetek.md#orvtámadás) harci helyzetet igényelnek.
 
@@ -65,7 +65,7 @@ A KM bármikor rögtönözhet új Manővert, mindössze az alábbiakat kell megh
 
 - Nehézség `[2;12]`
 - 🟨 Normál követelmények: jártassági küszöb (Harcmodor `6.szint`, fortély fok); hiányuk `Hátrány-2` dobás büntetést okoz
-- Fázisok (`M V E`)
+- Fázisok (`M V E`). Ha a manőver rendes fegyversebzést okoz, a Végrehajtásra általában ne járjon `TÉ:+5`
 - Hatás
 - 🟥 Erős követelmények: fizikai / eszköz / szituációs előfeltétel; hiányuk letiltja a Manővert
 
