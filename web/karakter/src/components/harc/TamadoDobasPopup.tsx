@@ -9,15 +9,14 @@ import { MegjegyzesLista, DobasKeplet, BontasNyil, k20Eredmény, k20BontásSzöv
 import { aktívTerületen } from '../../engine/taktika/taktika-helpers';
 import type { ProbaDobás } from '../../engine/dice';
 import { támadóDobás } from '../../engine/harc/dobasok';
-import type { DobásInfo } from '../../engine/harc/combat-roll-info';
-import { támadódobástTiltóTaktika } from '../../engine/harc/ve-csokkentes-calc';
-import { netElőnySzint, fegyverSpBónuszok } from '../../engine/harc/combat-roll-info';
+import type { DobásInfo, DobásMegjegyzés } from '../../engine/harc/combat-roll-info';
+import { támadódobásTaktika } from '../../engine/harc/ve-csokkentes-calc';
+import { netElőnySzint, fegyverSpBónuszok, tiltók } from '../../engine/harc/combat-roll-info';
 import { támadóMód, sebzésAlapElőny } from '../../engine/harc/tamadas-allapot';
 import { ExtrakInfo } from '../dobas/ExtrakInfo';
 import { useCélPajzs } from '../dobas/CelPajzsSav';
 import { KeziBonuszBtn } from '../dobas/KeziBonuszBtn';
 import type { ExtraKontextus, KapcsoltExtrák } from '../../engine/extrak-info-calc';
-import { taktikaDef } from '../../engine/lookup';
 import type { FegyverResultMód } from '../../engine/harc/types';
 import { TaktikaHelyzetChipek } from '../dobas/TaktikaHelyzetChipek';
 import type { SessionProps } from '../session-props';
@@ -112,11 +111,11 @@ function ModGomb({ mód, sebzéstípus, onClick }: { mód: FegyverResultMód | u
   );
 }
 
-/** A taktika switched on in this popup forbids the roll: its reason stands in the place of the buttons. */
-function TiltottDobas({ taktika, ok, onBezár }: { taktika: string; ok: string; onBezár: () => void }) {
+/** A taktika / helyzet switched on in this popup forbids the roll: its reason stands in the place of the buttons. */
+function TiltottDobas({ tiltó, onBezár }: { tiltó: DobásMegjegyzés; onBezár: () => void }) {
   return (
     <>
-      <MegjegyzesLista lista={[{ forrás: taktika, szöveg: ok }]} />
+      <MegjegyzesLista lista={[tiltó]} />
       <div className="dobas-btn-row">
         <button type="button" className="tamado-ve-csokkentes-btn" onClick={onBezár}>Bezár</button>
       </div>
@@ -161,12 +160,14 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
   // Másodlagos sebzéstípus → Hátrány−1 (a Sebzés popupba beépítve adjuk át).
   const sebzésElőny = sebzésAlapElőny(k20Érték, aktívSebzéstípus, data.konstansok);
 
-  // Ha a popupon BELÜL olyan taktikát kapcsolnak be, ami kizárja a rendes Támadó dobást (Fárasztás /
-  // Teljes Védekezés), a dobás-fázisban nem engedünk dobni (csak Bezár). A tiltás oka a taktika saját
-  // `megjegyzés`-éből jön (egy igazságforrás: taktikak.yaml) - l. HarcScreen.onTéClick ugyanezen ágai.
+  // Ha a popupon BELÜL olyan taktikát / helyzetet kapcsolnak be, ami kizárja a rendes Támadó dobást (Fárasztás / `letilt té_dobás`),
+  // a dobás-fázisban nem engedünk dobni (csak Bezár). Ami már nyitáskor tiltott, azt a KM felülbírálta (useHarcPopup.nyitTámadó).
   // A chipek száma: csak a közelharci aktívak (a picker is csak ezeket mutatja).
   const aktívDb = aktívTerületen(session, data, 'közelharc');
-  const tiltóTaktika = támadódobástTiltóTaktika(session, data);
+  const támadásTiltók = tiltók('té_dobás', session, karakter, data);
+  const [felülbírált] = useState(() => támadásTiltók.map(t => t.forrás));
+  const csere = támadódobásTaktika(session, data);
+  const tiltó = csere ? { forrás: csere.név, szöveg: csere.megjegyzés ?? '' } : támadásTiltók.find(t => !felülbírált.includes(t.forrás));
 
   function rögzít(dobás: ProbaDobás) {
     setBontásNyitva(false);
@@ -246,20 +247,20 @@ export function TamadoDobasPopup({ té, sp, átütés, módok, fegyverNév, fegy
             onTalált={() => setAlPopup('sebzés')} onNemTalált={() => setAlPopup('véCsökkentés')} />
         ) : (
           <>
-            {!tiltóTaktika && <MegjegyzesLista lista={dobásInfo.téMegjegyzések} />}
+            {!tiltó && <MegjegyzesLista lista={dobásInfo.téMegjegyzések} />}
             <DobasKeplet alap={módTé} bónusz={pajzsBónusz + kéziBónusz} />
             {többMódú && <ModGomb mód={aktívMód} sebzéstípus={aktívSebzéstípus} onClick={() => setAlPopup('mód')} />}
-            {!tiltóTaktika && pajzsSáv}
+            {!tiltó && pajzsSáv}
             {/* Modifier pills above the E/H box (stepper + its sources); both share one column */}
             <div className="dobas-oszlop">
               <TaktikaHelyzetChipek taktikaDb={aktívDb.taktika} helyzetDb={aktívDb.helyzet}
                 onTaktika={() => setAlPopup('taktika')} onHelyzet={() => setAlPopup('helyzet')}>
-                {!tiltóTaktika && <KeziBonuszBtn bónusz={kéziBónusz} extrák={extraBónuszok} onChange={setKéziBónusz} />}
+                {!tiltó && <KeziBonuszBtn bónusz={kéziBónusz} extrák={extraBónuszok} onChange={setKéziBónusz} />}
               </TaktikaHelyzetChipek>
               <EhBlokk hatások={dobásInfo.téHatások} szint={szint} alapSzint={téHatásSzint} setSzint={setSzint} />
             </div>
-            {tiltóTaktika
-              ? <TiltottDobas taktika={tiltóTaktika} ok={taktikaDef(data, tiltóTaktika)?.megjegyzés ?? ''} onBezár={() => onClose(null)} />
+            {tiltó
+              ? <TiltottDobas tiltó={tiltó} onBezár={() => onClose(null)} />
               : <DobasGombok dob={() => támadóDobás(szint)} onDobás={rögzít} szint={szint} alap={aktívTé} alapLabel="TÉ" />}
           </>
         )}

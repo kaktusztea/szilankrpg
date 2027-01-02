@@ -870,8 +870,8 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Csúszós talaj | negatív | Hátrány-1 té_dobás |
 | Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. Akrobatika + Ügyesség >= `12` megvéd tőle, dobás nélkül |
 | Földön fekve | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2** |
-| Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt) |
-| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ Kibontakozás, Belharcból kibontakozás, Átsiklás, Mögékerülés, Áttörés; ❌ mozgás (lecövekelt); csak Puszta kéz |
+| Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt); ❌ Átsiklás, Mögékerülés, Áttörés |
+| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ Kibontakozás, Belharcból kibontakozás, Átsiklás, Mögékerülés, Áttörés; ❌ mozgás (lecövekelt); csak Puszta kézzel támadhat; ❌ cé_dobás |
 | Leszorítva - tehetetlen | negatív | ❌ té_dobás, cé_dobás; **támadások: max 1** (csak a Leszorításból kijövetelre); ❌ ké_dobás; ❌ manőver (aktív, kivéve Leszorításból kijövetel); **VÉ veszteség ×2**; ❌ mozgás; ❌ varázslás, pszí |
 | Gyengébb kéz | negatív | Hátrány-1 té_dobás (`Kétkezesség` fortély kioltja) |
 | Vakharc - félhomályban | negatív | Hátrány-1 té_dobás (`Vakharc fejlesztése` 1.foktól kioltja); nullázza a részleges láthatatlanságot |
@@ -879,7 +879,7 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Tűz ruhán - ég | negatív | Hátrány-1 té_dobás; `(-5 + k20)` SP / kör, SFÉ nem számít. Eloltás: 1 kör |
 | Tűz ruhán - lángol | negatív | Hátrány-2 té_dobás; `(0 + k20)` SP / kör, SFÉ nem számít. Harcban elolthatatlan |
 | Vér elvakít | negatív | Hátrány-1 té_dobás; Hátrány-1 Érzék(Látás). 1 támadás feláldozásával kitörölhető |
-| Fegyver lánccsapdában | negatív | A csapdába ejtett fegyver nem használható, amíg ki nem szabadítod. Ha elengeded: lefegyvereztek; ha tartod: Helyhez kötve |
+| Fegyver lánccsapdában | negatív | A csapdába ejtett fegyverrel nem lehet támadni, amíg ki nem szabadítod. Ha elengeded: lefegyvereztek; ha tartod: Helyhez kötve |
 | Védő Érték kiterjesztése másra | semleges | Többszörös támadás elvesztése; **VÉ veszteség ×2** (`Testőr` fortély mérsékli) |
 | Lények méret különbsége | negatív | `+1 VÉ csökkentés` / lénykategória-különbség a nagyobb javára |
 | Vadállatok elleni harc | semleges | Nincs számszerű hatása (az állatok általában Belharci helyzetben, Közelharccal küzdenek) |

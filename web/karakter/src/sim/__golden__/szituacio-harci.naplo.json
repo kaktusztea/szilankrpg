@@ -1660,6 +1660,7 @@
       ],
       "követelmény": {
         "teljesülések": [
+          true,
           true
         ],
         "döntés": "mind"
@@ -1864,6 +1865,7 @@
       ],
       "követelmény": {
         "teljesülések": [
+          true,
           true
         ],
         "döntés": "mind"
@@ -1885,20 +1887,7 @@
     "lépés": {
       "lépés": "manőver_fázis"
     },
-    "dobások": [
-      {
-        "kocka": 20,
-        "érték": 1
-      },
-      {
-        "kocka": 20,
-        "érték": 10
-      },
-      {
-        "kocka": 20,
-        "érték": 10
-      }
-    ],
+    "dobások": [],
     "eredmény": {
       "manőver": "belharcból_kibontakozás",
       "fázis": "M",
@@ -1910,42 +1899,8 @@
       "kimaradt": [],
       "fegyver": "Kard, lovag",
       "fegyverviszony": "fegyverelőny",
-      "mód": {
-        "index": 0,
-        "fegyver": "Kard, lovag",
-        "jelleg": "vágó-egyenes",
-        "sebzéstípus": "elsődleges"
-      },
-      "módok": [
-        {
-          "jelleg": "vágó-egyenes",
-          "sebzéstípus": "elsődleges",
-          "TÉ": 41,
-          "SP": 11
-        },
-        {
-          "jelleg": "szúró",
-          "sebzéstípus": "másodlagos",
-          "TÉ": 41,
-          "SP": 11
-        }
-      ],
-      "té": 41,
-      "téEh": -2,
-      "téHatások": [
-        "Leszorítva - harcol: hátrány -2"
-      ],
-      "téDobás": {
-        "rolls": [
-          1,
-          10,
-          10
-        ],
-        "eredmény": 1
-      },
-      "támadóÉrték": 42,
-      "védőVÉ": 59,
-      "kimenet": "nem_talált",
+      "kimenet": "nem_támad",
+      "ok": "Leszorítva - harcol: Csak Puszta kézzel harcolhatsz",
       "végeredmény": "folyamatban",
       "következő": "E"
     },

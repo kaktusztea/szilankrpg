@@ -5,6 +5,7 @@ import type { ModositoTabla } from '../engine/data-types';
 import { autoFuttat } from './auto';
 import { taktikaHiba } from './beallit';
 import { futtat, végrehajt, visszajátszik, type Lépés } from './feloldas';
+import { jelenet } from './strategia';
 import { stratégiaKombó, type Stratégia } from './szabaly-strategia';
 import { táblaVálasztás, type TáblaÁllapot } from './tabla-valasztas';
 import { harcos, kezdőVilág, type Világ } from './vilag';
@@ -54,7 +55,7 @@ describe('támadási sor', () => {
 
 describe('Teljes Védekezés: nincs támadás (md/065_02)', () => {
   const védekező = () => világ({ aktív_taktikák: [{ név: 'Teljes Védekezés' }] });
-  it('a támadás hiba', () => expect(() => lép(védekező(), { lépés: 'támadás', ki: 'a', cél: 'b' })).toThrow(/Teljes Védekezés - nem támad/));
+  it('a támadás hiba', () => expect(() => lép(védekező(), { lépés: 'támadás', ki: 'a', cél: 'b' })).toThrow(/a: Teljes Védekezés: Nem támadsz.* - nem támad/));
   it('a manőver Megakasztása elmarad, a manőver megy tovább', () => {
     const v = lép(világ({}, { aktív_taktikák: [{ név: 'Teljes Védekezés' }] }), { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'áttörés', követelmény: 'mind' });
     expect(v.harc!.manőver!.fázisok[0]).toBe('M');
@@ -65,7 +66,7 @@ describe('Teljes Védekezés: nincs támadás (md/065_02)', () => {
 
 describe('Teljes Védekezés: manőver és VÉ csökkentés (md/065_02)', () => {
   it('manőver közül csak a két kibontakozás megy', () => {
-    const védekező = világ({ aktív_taktikák: [{ név: 'Teljes Védekezés' }], aktív_helyzetek: ['Belharci helyzet'] });
+    const védekező = világ({ aktív_taktikák: [{ név: 'Teljes Védekezés' }], aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver: 'tőr_1' });
     const próbál = (manőver: string) => lép(védekező, { lépés: 'manőver', ki: 'a', cél: 'b', manőver, követelmény: 'mind' });
     expect(() => próbál('áttörés')).toThrow(/Áttörés nem választható - Tiltja: Teljes Védekezés/);
     expect(próbál('kibontakozás').harc!.manőver!.manőver).toBe('kibontakozás');
@@ -109,10 +110,10 @@ describe('manőver gépi hatásai', () => {
       { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - harcol'], aktív_fegyver: 'tőr_1' });
     const lefogva = { ...végigvitt(leszorítva, 'feszítés_leszorítás_2').világ, harc: null };
     expect(helyzetek(lefogva)).toEqual([['Belharci helyzet', 'Helyhez kötve'], ['Belharci helyzet', 'Leszorítva - tehetetlen']]);
-    expect(() => lép(lefogva, { lépés: 'támadás', ki: 'b', cél: 'a' })).toThrow('b: Leszorítva - tehetetlen - nem támad');
+    expect(() => lép(lefogva, { lépés: 'támadás', ki: 'b', cél: 'a' })).toThrow('b: Leszorítva - tehetetlen: Csak a Leszorításból kijövetel manőver végezhető - nem támad');
     for (const l of [{ lépés: 'lövés', ki: 'b', cél: 'a', távolság: 1 },
       { lépés: 'területlövés', lövészek: ['b'], célpontok: ['a'], fegyver: 'Rövid íj', távolság: 30 }]) {
-      expect(() => lép(lefogva, l)).toThrow('b: a harci helyzete tiltja a távharci támadást');
+      expect(() => lép(lefogva, l)).toThrow('b: Leszorítva - tehetetlen: Csak a Leszorításból kijövetel manőver végezhető - nem lő');
     }
 
     let kör = lép(lefogva, kezdeményezés);
@@ -130,6 +131,12 @@ describe('manőver gépi hatásai', () => {
     expect(kilép.harc!.manőver!.eredmények[0]).toBe('nem');  // no Megakasztás from him
     expect(helyzetek(egy(kilép, { lépés: 'manőver_fázis', kézi: 20 }, [10]).világ)).toEqual([[], []]);
   });
+  it('Belharcból kibontakozás: a rávetődő Hátulról támadása is megszűnik', () => {
+    const v = világ({ aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver: 'tőr_1' }, { aktív_helyzetek: ['Belharci helyzet', 'Hátulról támadás'] });
+    const M = lép(v, { lépés: 'manőver', ki: 'a', cél: 'b', manőver: 'belharcból_kibontakozás', követelmény: 'mind' }, { lépés: 'manőver_fázis', eh: 0, kézi: -100 });
+    const r = egy(M, { lépés: 'manőver_fázis', kézi: 20 }, [10]);
+    expect(harcos(r.világ, 'b').karakter.session.aktív_helyzetek).toEqual([]);
+  });
   it('Távoltartás: a cél elveszti a következő támadását; ha nincs több, a KM-re hagyja', () => {
     // Fegyverelőny comes from the weapon lengths: a two-handed sword against a one-handed one.
     function fölényben(): Világ {
@@ -146,6 +153,60 @@ describe('manőver gépi hatásai', () => {
     const r = végigvitt(kör, 'távoltartás');
     expect(r.bejegyzés.eredmény).toMatchObject({ gépiHatás: ['b: elveszti a következő támadását'] });
     expect(támadásai(r.világ)).toBe(támadásai(kör) - 1);
+  });
+});
+
+describe('harci helyzet tiltásai (harci_helyzetek.yaml `tiltások`, `letilt`)', () => {
+  const ütés = { lépés: 'támadás', ki: 'a', cél: 'b' };
+  const egykézben = { fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '' } as const;
+  const leszorítva = { ...egykézben, aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - harcol'] };
+  it('leszorítva csak Puszta kézzel harcol, nem lő; az automata harc puszta kézre vált', () => {
+    const karddal = világ({ ...leszorítva, aktív_fegyver: 'kard_lovag_1' });
+    expect(() => lép(karddal, ütés)).toThrow('a: Leszorítva - harcol: Csak Puszta kézzel harcolhatsz - nem támad');
+    expect(() => lép(karddal, { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 1 })).toThrow('a: Leszorítva - harcol: Csak Puszta kézzel harcolhatsz - nem lő');
+    expect(() => lép(világ({ ...leszorítva, aktív_fegyver: 'puszta_kéz' }), ütés)).not.toThrow();
+    const ellen = { aktív_helyzetek: ['Leszorítva - tehetetlen'] };  // passes, so `a` surely gets his turn
+    const auto = autoFuttat(világ({ ...leszorítva, aktív_fegyver: 'kard_lovag_1' }, ellen), data, { irányítás: { a: 'egyszeru', b: 'egyszeru' }, maxKör: 1 });
+    expect(auto.napló.map(n => n.lépés)).toContainEqual({ lépés: 'beállít', ki: 'a', mező: 'session.aktív_fegyver', érték: 'puszta_kéz' });
+  });
+  it('tiltott fegyverrel Végrehajtásos manőver el sem indul; Végrehajtás nélküli igen', () => {
+    const próbál = (aktív_fegyver: string, manőver: string) => () => lép(világ({ ...leszorítva, aktív_fegyver }), { lépés: 'manőver', ki: 'a', cél: 'b', manőver, követelmény: 'mind' });
+    expect(próbál('tőr_1', 'átdobás_gáncsolás')).toThrow('nem választható - Tiltja: Leszorítva - harcol: Csak Puszta kézzel harcolhatsz');
+    expect(próbál('puszta_kéz', 'átdobás_gáncsolás')).not.toThrow();
+    expect(próbál('tőr_1', 'leszorításból_kijövetel')).not.toThrow();
+  });
+  it('az AI-nak felkínált manőverek közt nincs tiltott; a célpont helyzetéhez kötött marad', () => {
+    const kínált = (a: Partial<Session>) => jelenet(világ(a), data).harcosok[0].manőverek.map(m => m.id);
+    expect(kínált({ aktív_helyzetek: [] })).toContain('mögékerülés');
+    expect(kínált({ aktív_helyzetek: ['Helyhez kötve'] })).not.toContain('mögékerülés');
+    expect(kínált({ aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver: 'puszta_kéz' })).toContain('feszítés_leszorítás_2');
+  });
+  it('hátasról kétkezes fegyverrel nem támad', () => {
+    const v = világ({ ...egykézben, aktív_helyzetek: ['Lovas harc'], aktív_fegyver: 'kard_lovag_1' });
+    expect(() => lép(v, ütés)).not.toThrow();
+    const k = v.harcosok[0].karakter;
+    v.harcosok[0].karakter = { ...k, fegyverek: k.fegyverek.map(f => (f.id === 'kard_lovag_1' ? { ...f, alap: 'Kard, kétkezes' } : f)) };
+    expect(() => lép(v, ütés)).toThrow('a: Lovas harc: Kétkezes kézifegyver hátasról nem forgatható - nem támad');
+  });
+  it('helyhez kötve / leszorítva nincs Lövéskitérés', () => {
+    const lövés = { lépés: 'lövés', ki: 'a', cél: 'b', távolság: 30, kitérés: Object.keys(data.konstansok.lövéskitérés)[0] };
+    for (const h of ['Helyhez kötve', 'Leszorítva - harcol', 'Leszorítva - tehetetlen']) {
+      expect(() => lép(világ({}, { aktív_helyzetek: [h] }), lövés)).toThrow(`kitérés: a célpont nem tud helyet változtatni (${h})`);
+    }
+    expect(() => lép(világ(), lövés)).not.toThrow();
+  });
+  it('manőver követelmények: lovas, lánccsapda, belharcos fegyver', () => {
+    const próbál = (manőver: string, a: Partial<Session>, b: Partial<Session> = {}) => () => lép(világ(a, b), { lépés: 'manőver', ki: 'a', cél: 'b', manőver, követelmény: 'mind' });
+    const lovas = { aktív_helyzetek: ['Lovas harc'] };
+    expect(próbál('lovas_áttörés', {})).toThrow(/nem választható - Hiányzó követelmény: Lovas/);
+    expect(próbál('lovas_áttörés', lovas)).not.toThrow();
+    expect(próbál('lóhátról_lerántás', {})).toThrow(/nem választható - Hiányzó követelmény: Ellenfél: lovas/);
+    expect(próbál('lóhátról_lerántás', {}, lovas)).not.toThrow();
+    expect(próbál('lánccsapdából_szabadítás', {})).toThrow(/nem választható - Hiányzó követelmény: Fegyver lánccsapdában/);
+    expect(próbál('lánccsapdából_szabadítás', { aktív_helyzetek: ['Fegyver lánccsapdában'] })).not.toThrow();
+    const belharc = (aktív_fegyver: string) => ({ ...egykézben, aktív_helyzetek: ['Belharci helyzet'], aktív_fegyver });
+    expect(próbál('kéztörés', belharc('kard_lovag_1'))).toThrow(/Erős követelmény gépileg hiányzik/);
+    for (const f of ['tőr_1', 'puszta_kéz']) expect(próbál('kéztörés', belharc(f))).not.toThrow();
   });
 });
 

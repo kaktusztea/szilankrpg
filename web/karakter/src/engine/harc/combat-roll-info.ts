@@ -9,9 +9,9 @@ import type { GameData } from '../data-loader';
 import { buildAktívFeltételek } from '../feltetelek';
 import { createFeltételEvaluator } from '../feltetel-eval';
 import { gyűjtHelyzetEffektek, gyűjtTaktikaEffektek, gyűjtStátuszEffektek, gyűjtFortélyEffektek, kockaSzint, type Effekt } from '../effekt';
-import { tiltásokFegyverre } from '../fegyver-effekt';
+import { aktívTiltások, tiltásokFegyverre } from '../fegyver-effekt';
 import { lookupTávfegyver, taktikaDef, helyzetDef } from '../lookup';
-import { használatHiány, helyzetKövetelményHiány } from './manover';
+import { aktívKönnyítések, használatHiány, helyzetKövetelményHiány, könnyítettFázisok, parseFázisok } from './manover';
 import type { FegyverAlap, KonstansokRaw, ManoverEntry } from '../data-types';
 
 type DobásCél = 'ké_dobás' | 'té_dobás' | 'sebzésdobás' | 'cé_dobás' | 'manőver_ellenpróba';
@@ -84,19 +84,18 @@ function collectSessionHatások(
   session: Session, karakter: Karakter, data: GameData, célFilter: Set<string>, fegyver?: FegyverAlap,
   teljesKiértékelő?: (feltétel: unknown) => boolean,
 ) {
-  // A kézben lévő fegyver kulcsai (mint a fegyversor fortély-feltételei, calcHarcComputed): fegyver_kategória + tiltás.
+  // A kézben lévő fegyver kulcsai (mint a fegyversor fortély-feltételei, calcHarcComputed): fegyver_kategória + tiltás (fegyver nélkül: mindkét kézé).
   const feltételek = buildAktívFeltételek(session, data);
-  if (fegyver) {
-    feltételek.add(`fegyver_kategória:${fegyver.kategória}`);
-    for (const t of tiltásokFegyverre(fegyver, session, data, feltételek)) feltételek.add(`tiltás:${t.id}`);
-  }
+  const tiltások = fegyver ? tiltásokFegyverre(fegyver, session, data, feltételek) : aktívTiltások(karakter, session, data, feltételek);
+  if (fegyver) feltételek.add(`fegyver_kategória:${fegyver.kategória}`);
+  for (const t of tiltások) feltételek.add(`tiltás:${t.id}`);
   const saját = createFeltételEvaluator(feltételek, session, new Map(), new Map(), new Map()).feltételTeljesül;
   // A „prefix:érték" kulcsokat a saját (fegyverre szabott) halmaz dönti el; a strukturált predikátumot - ha a hívó
   // átadja - a teljes harc-kontextus (computed: páncél_merev / páncél_lefedettség, tulajdonságok; calcHarcComputed),
   // különben csak a session-mezők.
   const feltételTeljesül = (f: unknown) => (Array.isArray(f) && teljesKiértékelő ? teljesKiértékelő(f) : saját(f));
   const effektek = [
-    ...gyűjtHelyzetEffektek(session, data),
+    ...gyűjtHelyzetEffektek(session, data, feltételTeljesül),
     ...gyűjtTaktikaEffektek(session, data, karakter, feltételTeljesül),
     ...gyűjtStátuszEffektek(session, data),
     ...gyűjtFortélyEffektek(karakter, session, data, feltételek, feltételTeljesül),
@@ -143,7 +142,7 @@ export function collectDobásInfo(
     session, karakter, data, new Set(['té_dobás', 'sebzésdobás']), aktívFegyver, feltételTeljesül);
   const téHatások = hatások.filter(e => e.cél === 'té_dobás');
   const sebzésHatások = hatások.filter(e => e.cél !== 'té_dobás');
-  const téMegjegyzések = [...helyzetDobásMegjegyzések(session, data, 'té_dobás'), ...taktikaMegjegyzések.filter(m => /támadódobás/i.test(m.szöveg))];
+  const téMegjegyzések = [...tiltók('té_dobás', session, karakter, data, feltételTeljesül), ...helyzetDobásMegjegyzések(session, data, 'té_dobás'), ...taktikaMegjegyzések.filter(m => /támadódobás/i.test(m.szöveg))];
   const sebzésMegjegyzések = taktikaMegjegyzések.filter(m => !/támadódobás/i.test(m.szöveg) && /sebz/i.test(m.szöveg));
 
   for (const { leírás, hiány } of aktívFegyver ? használatHiány(aktívFegyver, karakter, data, session) : []) {
@@ -193,6 +192,18 @@ export function collectManőverEllenpróbaHatások(
 }
 
 /**
+ * What bans this cél (`letilt <cél>`, e.g. té_dobás / cé_dobás / mozgás) for the karakter now, from any active helyzet / taktika / státusz / fortély,
+ * the helyzet bans on the weapons in hand included; `szöveg`: the hatás' megjegyzés, or the taktika's own. Empty = free.
+ */
+export function tiltók(
+  cél: string, session: Session, karakter: Karakter, data: GameData, feltételTeljesül?: (feltétel: unknown) => boolean,
+): DobásMegjegyzés[] {
+  return collectSessionHatások(session, karakter, data, new Set([cél]), undefined, feltételTeljesül).tiltóEffektek.map(e => ({
+    forrás: tiltóFelirat(e), szöveg: e.megjegyzés ?? (e.forrás.típus === 'taktika' ? taktikaDef(data, e.forrás.név)?.megjegyzés : undefined) ?? '',
+  }));
+}
+
+/**
  * A harci képességet tiltó források (Harcképtelenség, Mozgás - képtelen: `letilt harci_képesség`, md/081) feliratai.
  * Nem üres → nincs Támadó / Célzó / aktív Manőver dobás; passzív Manővernél a Megakasztás auto kudarc, a Végrehajtás
  * auto siker (az ellenfélé), az Ellenpróba marad. KÉ dobás engedélyezett.
@@ -207,16 +218,21 @@ export function harcképtelenForrások(
  * Why the karakter cannot carry out this manőver now, or null. The one answer for the webapp picker and the sim, all from data:
  * - "Manőver nem végezhető" (`letilt manőver`, md/081) of any active helyzet / taktika / státusz / fortély, unless its `kivéve` lists the manőver,
  *   or the ban of this one manőver (`letilt manőver:<id>`, e.g. Leszorítva - harcol);
+ * - with a Végrehajtás (an attack roll) also what bans the attack (`letilt té_dobás`, e.g. the weapon in hand);
  * - a missing Erős harci_helyzet requirement of the manőver (`célSession`: only the sim knows the opponent's).
  * Being the target of a manőver is never restricted.
  */
 export function manőverTiltásOka(
-  manőver: Pick<ManoverEntry, 'id' | 'követelmények'>, session: Session, karakter: Karakter, data: GameData,
+  manőver: Pick<ManoverEntry, 'id' | 'fázisok' | 'követelmények'>, session: Session, karakter: Karakter, data: GameData,
   o: { célSession?: Session; feltételTeljesül?: (feltétel: unknown) => boolean } = {},
 ): string | null {
   const tiltó = collectSessionHatások(session, karakter, data, new Set(['manőver', `manőver:${manőver.id}`]), undefined, o.feltételTeljesül).tiltóEffektek
     .find(e => !e.kivéve?.includes(manőver.id));
   if (tiltó) return `Tiltja: ${tiltóFelirat(tiltó)}`;
+  if (könnyítettFázisok(parseFázisok(manőver.fázisok), aktívKönnyítések(session, data)).includes('V')) {
+    const [nemTámad] = tiltók('té_dobás', session, karakter, data, o.feltételTeljesül);
+    if (nemTámad) return `Tiltja: ${nemTámad.forrás}: ${nemTámad.szöveg}`;
+  }
   const hiány = helyzetKövetelményHiány(manőver.követelmények, karakter, data, session, o.célSession);
   return hiány == null ? null : `Hiányzó követelmény: ${hiány}`;
 }
@@ -248,7 +264,7 @@ export function collectCéDobásInfo(session: Session, karakter: Karakter, data:
     if (tDef?.szűrő_harcmodorok?.length && !tDef.szűrő_harcmodorok.includes(aktívHarcmodor)) return false;
     return true;
   });
-  return { céHatások: hatások, céMegjegyzések: [...helyzetDobásMegjegyzések(session, data, 'cé_dobás'), ...taktikaCéMegjegyzések] };
+  return { céHatások: hatások, céMegjegyzések: [...tiltók('cé_dobás', session, karakter, data), ...helyzetDobásMegjegyzések(session, data, 'cé_dobás'), ...taktikaCéMegjegyzések] };
 }
 
 /** A hatás-lista nettó Előny/Hátrány szintje (előjeles összeg, clamp [-2,+2]) - `kockaSzint` (§42.3). */

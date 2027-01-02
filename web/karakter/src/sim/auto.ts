@@ -1,6 +1,8 @@
 import type { GameData } from '../engine/data-loader';
-import type { AktívTaktika } from '../engine/types';
-import { helyzetLetilt } from '../engine/effekt';
+import type { AktívTaktika, Session } from '../engine/types';
+import { PUSZTA_KÉZ_ID } from '../engine/fegyver-id';
+import { tiltók } from '../engine/harc/combat-roll-info';
+import { EGYFEGYVERES } from '../engine/taktika/helyzet-helpers';
 import { taktikaDef } from '../engine/lookup';
 import { SimHiba, mulberry32 } from './kocka';
 import { harcos, type Világ } from './vilag';
@@ -15,7 +17,7 @@ import { AI_STRATÉGIA, stratégiaKombó, type Stratégia } from './szabaly-stra
  * controller - the built-in `taktikai_ai` (sim/strategia.ts) or `kulso` (an AI agent / script: the generator stops with a
  * question and continues with the answer). Everything happens through ordinary steps, so the journal is replayable.
  * Round: kör_eleje → decisions (taktika / planned manőver; the agent may also declare távharc) → kezdeményezés → the
- * attack queue (a planned manőver on the first own attack, its phases automatically; Teljes Védekezés, Leszorítva - tehetetlen → passz) → kör_vége.
+ * attack queue (a planned manőver on the first own attack, its phases automatically; `letilt té_dobás`: bare hands if those may attack, else passz) → kör_vége.
  * Dying: a Haldoklás-próba every `haldoklásKör` rounds (0: only at the end of the fight; md/061_03 "2 percenként" has no
  * fixed round count, md/063_01).
  */
@@ -214,7 +216,14 @@ class AutoHarc {
     const terv = this.tervek[ki];
     this.tervek[ki] = undefined;
     const cél = célválasztás(this.világ, ki, this.data);
-    if (this.taktikaAktív(ki, 'teljes_védekezés') || helyzetLetilt(harcos(this.világ, ki).karakter.session, this.data, 'té_dobás')) { this.lép({ lépés: 'passz', ki }); return; }
+    const { karakter } = harcos(this.világ, ki);
+    const nemTámadhat = (session: Session) => tiltók('té_dobás', session, karakter, this.data).length > 0;
+    if (nemTámadhat(karakter.session)) {
+      const pusztaKéz = { ...EGYFEGYVERES, aktív_fegyver: PUSZTA_KÉZ_ID };
+      if (nemTámadhat({ ...karakter.session, ...pusztaKéz })) { this.lép({ lépés: 'passz', ki }); return; }
+      // shortcut: drops to bare hands for the rest of the fight; pick the left hand's / another weapon if a strategy needs it
+      for (const [mező, érték] of Object.entries(pusztaKéz)) this.lép({ lépés: 'beállít', ki, mező: `session.${mező}`, érték });
+    }
     if (terv && !harcképtelen(harcos(this.világ, terv.cél), this.data)) {
       try { yield* this.akció(terv); return; } catch (e) { if (!(e instanceof SimHiba)) throw e; }
     }

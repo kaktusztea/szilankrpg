@@ -290,7 +290,7 @@ lévő fegyver id-je (vagy előbb állítsd `puszta_kéz`-re).
   fortély elemeivel elöl; a Tőr, Kő, Ramiera saját távfegyver), utánuk az Alkalmi tárgy. Fortély nélkül is választható; a
   hajítás-helyzet (Hátrány a CÉ- és a sebzésdobásra) magától hat, a fortély mérsékli. A sorrend: `nezet` / `allapot`.
 - Szorzó-id-k: `data/tables/tavharc_szorzok.json`. `kitérés`: a cél Lövéskitérése, a bejövő fegyver kategóriája
-  (`nem_alkalmas_tárgyak`, `korlátosan_alkalmas`, `dobófegyverek`, `íjak`, `nyílpuskák`).
+  (`nem_alkalmas_tárgyak`, `korlátosan_alkalmas`, `dobófegyverek`, `íjak`, `nyílpuskák`). Helyhez kötött / leszorított célnál hiba.
 - Nyílpuska: lövés után a következő kör újratöltés (nincs támadás), hacsak a fortély nem enyhíti. Kharei nyílpuska: 5 körön át lő, utána 1 kör újratöltés.
 - `páros: true`: Páros, kétkezes hajítás (hajítófegyver, 2 dobás Hátrány-1-gyel).
 - `pajzsba: true`: Pajzsbénító fegyverrel (Dárda, Hajítóbárd, Dobóháló) a cél pajzsába; találat: nincs seb, Pajzs-VÉ -3 / -5 és
@@ -419,7 +419,7 @@ A Python `code/fegyvergenerator/taktikai_ai.py` portja. Érdemes ismerni, mert k
   fegyvere van; Mögékerülés túlerőben; földrevitelek; Felállás, ha a földön fekszik).
 - Célpont: mindig a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél.
 - Ellen-MP: véletlenszerű, a manőver veszélyessége szerint.
-- Csak közelharcban dönt (távharci és lovas döntést nem hoz). Teljes Védekezésben passzol.
+- Csak közelharcban dönt (távharci és lovas döntést nem hoz). Ha nem támadhat (Teljes Védekezés, leszorítva, ...), puszta kézre vált, ha úgy támadhat, különben passzol.
 
 ---
 

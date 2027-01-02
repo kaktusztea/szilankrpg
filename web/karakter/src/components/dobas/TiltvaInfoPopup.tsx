@@ -1,7 +1,7 @@
 import { PopupOverlay } from '../PopupOverlay';
-import { gyűjtStátuszEffektek } from '../../engine/effekt';
+import { tiltók, type DobásMegjegyzés } from '../../engine/harc/combat-roll-info';
 import type { GameData } from '../../engine/data-loader';
-import type { Session } from '../../engine/types';
+import type { Karakter, Session } from '../../engine/types';
 
 interface Props {
   cím: string;
@@ -15,12 +15,11 @@ interface Props {
 
 /**
  * A Harcképtelenség (md/081) szövege az info popupban (Harc fül TÉ / aktív Manőver, Távharc CÉ dobás). Az általános
- * mondatok nem mondhatnak ellent egy másik aktív státusznak: mozgást tiltó státusz („Mozgás - képtelen / lecövekelt") mellett nincs „tudsz mozogni",
+ * mondatok nem mondhatnak ellent egy másik aktív státusznak: mozgást tiltó státusz / harci helyzet („Mozgás - képtelen / lecövekelt") mellett nincs „tudsz mozogni",
  * a KÉ dobást tiltó státusz (pl. Zavar (3), Eszmélet (3)) mellett a KÉ automatikus kudarc.
  */
-export function harcképtelenSzöveg(session: Pick<Session, 'aktív_státuszok'>, data: Pick<GameData, 'statuszok'>): string {
-  const eff = gyűjtStátuszEffektek(session, data);
-  const tilt = (cél: string) => eff.some(e => e.mód === 'letilt' && e.cél === cél);
+export function harcképtelenSzöveg(session: Session, karakter: Karakter, data: GameData): string {
+  const tilt = (cél: string) => tiltók(cél, session, karakter, data).length > 0;
   return [
     tilt('mozgás') ? 'Helyet változtatni és harcolni sem tudsz.' : 'Tudsz mozogni, menni, de harcolni nem.',
     'Ellened minden támadás automatikus Sebzés.',
@@ -33,10 +32,12 @@ export function mondatokraTörve(szöveg: string): string[] {
   return szöveg.split('. ').map(s => s.trim()).filter(Boolean).map(s => s.endsWith('.') ? s : `${s}.`);
 }
 
+/** What bans the roll (`tiltók`), as the text of the info popup: "Forrás: ok." per ban. */
+export const tiltásSzöveg = (lista: DobásMegjegyzés[]): string => lista.flatMap(t => mondatokraTörve(`${t.forrás}: ${t.szöveg}`)).join(' ');
+
 /**
- * Info popup: ha egy taktika (pl. Teljes Védekezés, md/065_02) letiltja a Támadó dobást,
- * a TÉ chip erre a popupra nyit a dobás-popup helyett - a taktika `megjegyzés` szövegét mutatja,
- * mondatonként sortörve. Ugyanez a Harcképtelen tiltásnál (státusz `letilt harci_képesség`), a források listájával.
+ * Info popup: ha egy taktika / harci helyzet (pl. Teljes Védekezés, md/065_02; Leszorítva - harcol karddal) letiltja a Támadó / Célzó dobást,
+ * a dobás-popup helyett ez nyílik a tiltó forrásokkal (`tiltásSzöveg`), mondatonként sortörve. Ugyanez a Harcképtelen tiltásnál (státusz `letilt harci_képesség`), a források listájával.
  * Mellékatt/Escape bezár; a „Felülbírál" gomb (ha van `onFelülbírál`) mégis a dobáshoz enged.
  */
 export function TiltvaInfoPopup({ cím, szöveg, források = [], onFelülbírál, onClose }: Props) {

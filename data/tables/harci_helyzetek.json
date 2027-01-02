@@ -439,7 +439,7 @@
   },
   {
     "név": "Helyhez kötve",
-    "infó": "Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt.",
+    "infó": "Hátrány-1 TÉ dobásra, VÉ veszteség duplázódik, mozgás lecövekelt. Átsiklás, Mögékerülés és Áttörés manőver tiltott.",
     "megjegyzések": [
       {
         "text": "Valami helyhez rögzít: nem tudsz helyet változtatni, kitérni (pl. Garott, Lánccsapda)."
@@ -466,6 +466,21 @@
         "mód": "letilt",
         "cél": "mozgás",
         "megjegyzés": "Mozgás - lecövekelt"
+      },
+      {
+        "mód": "letilt",
+        "cél": "manőver:átsiklás",
+        "megjegyzés": "Átsiklás manőver tiltott"
+      },
+      {
+        "mód": "letilt",
+        "cél": "manőver:mögékerülés",
+        "megjegyzés": "Mögékerülés manőver tiltott"
+      },
+      {
+        "mód": "letilt",
+        "cél": "manőver:áttörés",
+        "megjegyzés": "Áttörés manőver tiltott"
       }
     ],
     "id": "helyhez_kötve",
@@ -501,7 +516,28 @@
         "text": "Megszűnteti: Lánccsapdából szabadítás manőver, vagy a fegyver elengedése."
       }
     ],
-    "hatások": [],
+    "hatások": [
+      {
+        "mód": "letilt",
+        "cél": "té_dobás",
+        "feltétel": "tiltás:lánccsapda_fegyver",
+        "megjegyzés": "Foglyul ejtett fegyver nem használható"
+      }
+    ],
+    "fegyver_foglyul": true,
+    "tiltások": [
+      {
+        "id": "lánccsapda_fegyver",
+        "leírás": "Foglyul ejtett fegyver nem használható",
+        "feltétel": [
+          {
+            "forrás": "fegyver.foglyul_ejtett",
+            "operátor": "==",
+            "érték": true
+          }
+        ]
+      }
+    ],
     "id": "fegyver_lánccsapdában",
     "csoport": "negatív",
     "rejtett": false,
@@ -744,6 +780,30 @@
         "mód": "letilt",
         "cél": "manőver:áttörés",
         "megjegyzés": "Áttörés manőver tiltott"
+      },
+      {
+        "mód": "letilt",
+        "cél": "cé_dobás",
+        "megjegyzés": "Csak Puszta kézzel harcolhatsz"
+      },
+      {
+        "mód": "letilt",
+        "cél": "té_dobás",
+        "feltétel": "tiltás:leszorítva_fegyver",
+        "megjegyzés": "Csak Puszta kézzel harcolhatsz"
+      }
+    ],
+    "tiltások": [
+      {
+        "id": "leszorítva_fegyver",
+        "leírás": "Csak Puszta kézzel harcolhatsz",
+        "feltétel": [
+          {
+            "forrás": "fegyver.név",
+            "operátor": "!=",
+            "érték": "Puszta kéz"
+          }
+        ]
       }
     ],
     "id": "leszorítva_1_harcol",
@@ -778,12 +838,12 @@
       {
         "mód": "letilt",
         "cél": "té_dobás",
-        "megjegyzés": "Nem támadhatsz"
+        "megjegyzés": "Csak a Leszorításból kijövetel manőver végezhető"
       },
       {
         "mód": "letilt",
         "cél": "cé_dobás",
-        "megjegyzés": "Nem támadhatsz (távharc)"
+        "megjegyzés": "Csak a Leszorításból kijövetel manőver végezhető"
       },
       {
         "mód": "max_limit",
@@ -834,10 +894,6 @@
       "földön_fekve",
       "helyhez_kötve"
     ],
-    "megjegyzés_dobásra": {
-      "té_dobás": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
-      "cé_dobás": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető."
-    },
     "feltétel_kulcs": "harci_helyzet:leszorítva_2_tehetetlen"
   },
   {
@@ -1360,7 +1416,14 @@
         "text": "Kétkezes kézifegyver nem forgatható, másfélkezes csak egy kézzel."
       }
     ],
-    "hatások": [],
+    "hatások": [
+      {
+        "mód": "letilt",
+        "cél": "té_dobás",
+        "feltétel": "tiltás:lovas_harc_kétkezes",
+        "megjegyzés": "Kétkezes kézifegyver hátasról nem forgatható"
+      }
+    ],
     "id": "lovas_harc",
     "egy_kéz": true,
     "tiltások": [
@@ -1410,7 +1473,14 @@
         "text": "Kétkezes kézifegyver nem forgatható, másfélkezes csak egy kézzel."
       }
     ],
-    "hatások": [],
+    "hatások": [
+      {
+        "mód": "letilt",
+        "cél": "té_dobás",
+        "feltétel": "tiltás:léglovas_harc_kétkezes",
+        "megjegyzés": "Kétkezes kézifegyver hátasról nem forgatható"
+      }
+    ],
     "id": "léglovas_harc",
     "egy_kéz": true,
     "tiltások": [

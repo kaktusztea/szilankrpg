@@ -824,8 +824,18 @@
         "érték": "Helyhez kötve"
       }
     ],
+    "követelmények": [
+      {
+        "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "alkalmazó",
+        "érték": [
+          "fegyver_lánccsapdában"
+        ],
+        "leírás": "Fegyver lánccsapdában harci helyzet"
+      }
+    ],
     "helyzetfüggő_módosítók": [],
-    "követelmények": [],
     "fázis_info": {
       "aktív": {},
       "passzív": {}
@@ -1893,6 +1903,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2071,6 +2090,11 @@
         "típus": "helyzet_ki",
         "kire": "alkalmazó",
         "érték": "Helyhez kötve"
+      },
+      {
+        "típus": "helyzet_ki",
+        "kire": "cél",
+        "érték": "Hátulról támadás"
       }
     ],
     "fázis_info": {
@@ -2090,6 +2114,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2169,6 +2202,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2242,6 +2284,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       },
       {
         "erősség": "erős",
@@ -2330,6 +2381,15 @@
       },
       {
         "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
+      },
+      {
+        "erősség": "erős",
         "típus": "harci_helyzet",
         "kire": "alkalmazó",
         "érték": [
@@ -2413,6 +2473,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2478,6 +2547,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2543,6 +2621,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2600,6 +2687,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       }
     ],
     "helyzetfüggő_módosítók": [
@@ -2682,6 +2778,15 @@
           "belharci_helyzet"
         ],
         "leírás": "Belharci helyzet harci helyzet"
+      },
+      {
+        "erősség": "erős",
+        "típus": "fegyver_tiltás",
+        "érték": [
+          "belharc_harcmodor",
+          "belharc_fegyver"
+        ],
+        "leírás": "Közelharc harcmodor kötelező, Belharcos fegyver extra kell"
       },
       {
         "erősség": "erős",
@@ -2826,6 +2931,16 @@
       },
       {
         "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "cél",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
+        "leírás": "Ellenfél: lovas (hátason ül)"
+      },
+      {
+        "erősség": "erős",
         "típus": "egyéb",
         "leírás": "Közvetlen harcérintkezés"
       }
@@ -2888,6 +3003,16 @@
     },
     "id": "lovas_áttörés",
     "követelmények": [
+      {
+        "erősség": "erős",
+        "típus": "harci_helyzet",
+        "kire": "alkalmazó",
+        "érték": [
+          "lovas_harc",
+          "léglovas_harc"
+        ],
+        "leírás": "Lovas (hátason ülő) hajtja végre"
+      },
       {
         "erősség": "erős",
         "típus": "egyéb",

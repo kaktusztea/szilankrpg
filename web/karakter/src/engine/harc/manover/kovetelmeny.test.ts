@@ -223,3 +223,9 @@ describe('követelményCimke', () => {
     expect(követelményCimke({ erősség: 'normál', típus: 'fortély', név: 'lovas_harc', érték: 2 }, data)).toBe('Lovas harc 2.fok');
   });
 });
+
+it('követelményCimke: every requirement of the manőverek has a readable label (no raw id)', () => {
+  const cimkék = data.manoverek.flatMap(m => m.követelmények.map(k => követelményCimke(k, data)));
+  expect(cimkék.filter(c => !c.trim() || /_|undefined/.test(c))).toEqual([]);
+  expect(cimkék).toContain('Közelharc harcmodor kötelező, Belharcos fegyver extra kell');
+});

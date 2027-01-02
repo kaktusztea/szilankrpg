@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { loadGameDataSync, loadTestKarakter } from '../../__tests__/load-gamedata';
 import { calcHarcComputed } from './harc-computed';
 import { elsődlegesMód } from './fegyver-helpers';
-import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, manőverTiltásOka, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
+import { collectDobásInfo, collectCéDobásInfo, collectKéDobásInfo, collectManőverEllenpróbaHatások, harcképtelenForrások, tiltók, manőverTiltásOka, helyzetDobásMegjegyzések, fegyverSpBónuszok, netElőnySzint, sebzésPáncélDelta, távjellegMátrixKulcs, type DobásHatás } from './combat-roll-info';
 import type { Session, Karakter } from '../types';
 import type { GameData } from '../data-loader';
 import type { SebzésjellegPáncélMátrix, FegyverAlap } from '../data-types';
@@ -42,7 +42,7 @@ const session = {
   fegyverfogás: 'egykezes',
 } as unknown as Session;
 
-const karakter = { fortélyok: [] } as unknown as Karakter;
+const karakter = { fortélyok: [], fegyverek: [] } as unknown as Karakter;
 
 describe('collectDobásInfo - nem-fokozatos taktika strukturált hatás', () => {
   it('a Visszafogott Hátrány-2 eljut a sebzésHatások közé', () => {
@@ -61,8 +61,8 @@ describe('collectDobásInfo - nem-fokozatos taktika strukturált hatás', () => 
 });
 
 describe('collectDobásInfo - Erő-követelmény (md/064_02_06)', () => {
-  const karakterGyenge = { fortélyok: [], tulajdonságok: { erő: 1 } } as unknown as Karakter;
-  const karakterErős = { fortélyok: [], tulajdonságok: { erő: 3 } } as unknown as Karakter;
+  const karakterGyenge = { fortélyok: [], fegyverek: [], tulajdonságok: { erő: 1 } } as unknown as Karakter;
+  const karakterErős = { fortélyok: [], fegyverek: [], tulajdonságok: { erő: 3 } } as unknown as Karakter;
   const nehézFegyver = data.fegyverek.find(f => f.név === 'Alabárd')!;   // nehéz: Erő 2
   const sessionNincsTaktika = { aktív_helyzetek: [], aktív_taktikák: [], aktív_státuszok: [], fegyverfogás: 'egykezes' } as unknown as Session;
 
@@ -84,7 +84,7 @@ describe('collectDobásInfo - Erő-követelmény (md/064_02_06)', () => {
     const { fegyverek } = data;
     const hiány = (név: string, k: Karakter) => collectDobásInfo(sessionNincsTaktika, k, makeData(), fegyverek.find(f => f.név === név))
       .téHatások.filter(x => x.forrás.includes('hiányzik: Erő')).map(x => x.érték);
-    const erőNélkül = { fortélyok: [], tulajdonságok: { erő: 0 } } as unknown as Karakter;
+    const erőNélkül = { fortélyok: [], fegyverek: [], tulajdonságok: { erő: 0 } } as unknown as Karakter;
     expect(['Kis Pajzs', 'Közepes Pajzs', 'Nagy Pajzs'].map(n => hiány(n, erőNélkül))).toEqual([[], [-1], [-1]]);
     expect(['Közepes Pajzs', 'Nagy Pajzs'].map(n => hiány(n, karakterGyenge))).toEqual([[], [-1]]);
   });
@@ -324,6 +324,11 @@ describe('manőverTiltásOka', () => {
     return manőverTiltásOka(data.manoverek.find(m => m.id === id)!, session, { ...alap, fortélyok: [], session } as Karakter, tiltóval);
   };
 
+  it('Helyhez kötve: az ellenfélen átjutó manőverek tiltva, a Kibontakozás nem', () => {
+    const tiltva = (id: string) => oka(id, { aktív_helyzetek: ['Helyhez kötve'] });
+    expect(['átsiklás', 'mögékerülés', 'áttörés'].map(tiltva)).toEqual(Array(3).fill('Tiltja: Helyhez kötve'));
+    expect(tiltva('kibontakozás')).toBeNull();
+  });
   it('státusz: tilt; a Harcképtelenség nem ez a tiltás; forrás nélkül szabad', () => {
     expect(oka('áttörés', { aktív_státuszok: ['teszt_tiltó (1)'] })).toMatch(/^Tiltja: Teszt tiltó.*Manőver nem végezhető$/);
     expect(oka('áttörés', { aktív_státuszok: ['bénultság (1)'] })).toBeNull();
@@ -332,13 +337,23 @@ describe('manőverTiltásOka', () => {
   it('Leszorítva - tehetetlen: a Támadó és a Célzó dobásnál is ott a figyelmeztetés', () => {
     const s = { ...data.testKarakter.session, aktív_helyzetek: ['Leszorítva - tehetetlen'] };
     const k = { ...data.testKarakter, session: s };
-    const sor = { forrás: 'Leszorítva - tehetetlen', szöveg: expect.stringContaining('Nem támadhatsz') as string };
+    const sor = { forrás: 'Leszorítva - tehetetlen', szöveg: 'Csak a Leszorításból kijövetel manőver végezhető' };
     expect(collectDobásInfo(s, k, data).téMegjegyzések).toContainEqual(sor);
     expect(collectCéDobásInfo(s, k, data).céMegjegyzések).toContainEqual(sor);
   });
+  it('tiltók: egy válasz bármely forrásra; a feltételes helyzet-hatás csak a tiltott fegyverrel él', () => {
+    const k = data.testKarakter;
+    const forrás = (cél: string, patch: Partial<Session>) => tiltók(cél, { ...k.session, fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '', ...patch }, k, data).map(t => t.forrás);
+    const leszorítva = { aktív_helyzetek: ['Leszorítva - harcol'] };
+    expect(forrás('té_dobás', { ...leszorítva, aktív_fegyver: 'kard_lovag_1' })).toEqual(['Leszorítva - harcol']);
+    expect(forrás('té_dobás', { ...leszorítva, aktív_fegyver: 'puszta_kéz' })).toEqual([]);
+    for (const cél of ['té_dobás', 'cé_dobás']) expect(forrás(cél, { aktív_taktikák: [{ név: 'Teljes Védekezés' }] })).toEqual(['Teljes Védekezés']);
+    expect(forrás('té_dobás', { aktív_taktikák: [{ név: 'Fárasztás' }, { név: 'Roham' }] })).toEqual([]);
+    expect(forrás('mozgás', { aktív_helyzetek: ['Helyhez kötve'], aktív_státuszok: ['bénultság (1)'] })).toHaveLength(2);
+  });
   it('harci helyzet: Leszorítva - tehetetlen tilt (kivéve a kijövetel), a Leszorítva - harcol csak a helyváltoztatókat', () => {
     const lefogva = { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - tehetetlen'] };
-    const leszorítva = { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - harcol'] };
+    const leszorítva = { aktív_helyzetek: ['Belharci helyzet', 'Leszorítva - harcol'], fegyverfogás: 'egyfegyveres', aktív_fegyver: 'puszta_kéz' } as const;
     for (const id of ['áttörés', 'kibontakozás', 'belharcból_kibontakozás']) expect(oka(id, lefogva)).toBe('Tiltja: Leszorítva - tehetetlen');
     expect(oka('leszorításból_kijövetel', lefogva)).toBeNull();
     for (const id of ['átdobás_gáncsolás', 'leszorításból_kijövetel']) expect(oka(id, leszorítva)).toBeNull();

@@ -169,6 +169,8 @@ Okozza: [Garott](068_02_kozelharci_fegyverek.md#garottos-támadás) (a használ�
 
 Enyhíti: [Helyhez kötve fejlesztése](fortelyok.harci/helyhez_kotve_fejlesztese.md) fortély
 
+[Átsiklás](066_05_altalanos_manoverek.md#átsiklás), [Mögékerülés](066_05_altalanos_manoverek.md#mögékerülés) és [Áttörés](066_05_altalanos_manoverek.md#áttörés) manőver tiltott ❌
+
 ❌ Kizárja: Lovas harc, Léglovas harc, Harci szekér, Földön fekve, Levegőből támadás
 
 <br />

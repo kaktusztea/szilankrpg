@@ -34,7 +34,6 @@ describe('taktikaVéCsökkentésÁllapot regression', () => {
           const r = taktikaVéCsökkentésÁllapot(data, kk, session, hc.feltételTeljesül, hc.helyzetVéCsökkentés);
           out[`${név} | ${tk.join('+')} | ${hs.join('+') || '-'}`] = {
             fárasztás: r.fárasztásEredmény, szorzó: r.véCsökkentésSzorzó, forrás: r.véCsökkentésSzorzóForrás ?? null,
-            tv: !!r.teljesVédekezésDef,
           };
         }
       }

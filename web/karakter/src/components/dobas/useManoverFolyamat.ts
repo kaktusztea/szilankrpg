@@ -160,10 +160,10 @@ export function useManőverFolyamat(b: Bemenet) {
   }, [végeredmény, vanLejátszottFázis, mp.költött, setSession]);
 
   // Successful manőver: the own side's harci helyzet changes of `gépi_hatás` (aktív = applier, passzív = target) by a button.
-  const helyzetVáltozás = (helyzetek: string[]) => gépiHelyzetVáltozás(manőver.gépi_hatás, oldal, helyzetek);
+  const helyzetVáltozás = (s: Session) => gépiHelyzetVáltozás(manőver.gépi_hatás, oldal, s, data, karakter.fegyverek);
   const [helyzetAlkalmazva, setHelyzetAlkalmazva] = useState(false);
   function alkalmazHelyzet() {
-    setSession(prev => ({ ...prev, aktív_helyzetek: helyzetVáltozás(prev.aktív_helyzetek).helyzetek }));
+    setSession(prev => helyzetVáltozás(prev).session);
     setHelyzetAlkalmazva(true);
   }
 
@@ -181,6 +181,6 @@ export function useManőverFolyamat(b: Bemenet) {
     // Sikertelen manőver → fix VÉ csökkentés az ELLENFÉLEN, ha a definíciójában van Végrehajtás (md/066_04).
     // CSAK aktív módban és ha legalább egy fázis lezajlott (a meg nem kísérelt manővernél nincs); csak megjelenítés.
     véCsökkentés: aktív && végeredmény === 'sikertelen' && vanLejátszottFázis ? sikertelenManőverVéCsökkentés(manőver, mk) : 0,
-    helyzet: { változás: helyzetVáltozás(session.aktív_helyzetek).változás, alkalmazva: helyzetAlkalmazva, alkalmaz: alkalmazHelyzet },
+    helyzet: { változás: helyzetVáltozás(session).változás, alkalmazva: helyzetAlkalmazva, alkalmaz: alkalmazHelyzet },
   };
 }

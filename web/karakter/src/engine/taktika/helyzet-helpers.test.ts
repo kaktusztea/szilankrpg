@@ -5,6 +5,7 @@ import {
 } from './helyzet-helpers';
 import { helyzetDef } from '../lookup';
 import { loadGameDataSync } from '../../__tests__/load-gamedata';
+import { tiltók } from '../harc/combat-roll-info';
 import type { Session } from '../types';
 
 describe('helyzetFelvéve (helyzet switched on from the picker)', () => {
@@ -13,17 +14,29 @@ describe('helyzetFelvéve (helyzet switched on from the picker)', () => {
   const s = (patch: Partial<Session>): Session => ({ ...alap, aktív_helyzetek: [], aktív_taktikák: [], ...patch });
 
   it('adds the helyzet and drops the helyzetek it excludes (kizár_helyzetek: id → név)', () => {
-    const ki = helyzetFelvéve(s({ aktív_helyzetek: ['Meglepetés', 'Belharci helyzet'] }), 'Orvtámadás', data);
+    const ki = helyzetFelvéve(s({ aktív_helyzetek: ['Meglepetés', 'Belharci helyzet'] }), 'Orvtámadás', data, []);
     expect(ki.aktív_helyzetek).toEqual(['Belharci helyzet', 'Orvtámadás']);
+  });
+  it('an already active one stays single, its rival goes off (pajzsba akadás: Blokkolt)', () => {
+    const ki = helyzetFelvéve(s({ aktív_helyzetek: ['Blokkolt - közepesen', 'Blokkolt - erősen'] }), 'Blokkolt - erősen', data, []);
+    expect(ki.aktív_helyzetek).toEqual(['Blokkolt - erősen']);
   });
   it('tiltja_taktikákat clears the taktikák, otherwise they stay', () => {
     const taktikák = [{ név: 'Roham' }];
-    expect(helyzetFelvéve(s({ aktív_taktikák: taktikák }), 'Orvtámadás', data).aktív_taktikák).toEqual([]);
-    expect(helyzetFelvéve(s({ aktív_taktikák: taktikák }), 'Belharci helyzet', data).aktív_taktikák).toBe(taktikák);
+    expect(helyzetFelvéve(s({ aktív_taktikák: taktikák }), 'Orvtámadás', data, []).aktív_taktikák).toEqual([]);
+    expect(helyzetFelvéve(s({ aktív_taktikák: taktikák }), 'Belharci helyzet', data, []).aktív_taktikák).toBe(taktikák);
   });
   it('a forbidden fegyverfogás falls back to egyfegyveres (Lovas harc: no kétkezes)', () => {
-    const ki = helyzetFelvéve(s({ fegyverfogás: 'kétkezes', aktív_fegyver_bal: 'tőr_1' }), 'Lovas harc', data);
+    const ki = helyzetFelvéve(s({ fegyverfogás: 'kétkezes', aktív_fegyver_bal: 'tőr_1' }), 'Lovas harc', data, []);
     expect(ki).toMatchObject({ fegyverfogás: 'egyfegyveres', aktív_fegyver_bal: '' });
+  });
+  it('Fegyver lánccsapdában: the weapon in hand is captured - only that one is banned', () => {
+    const k = data.testKarakter;
+    const csapdában = helyzetFelvéve(s({ aktív_fegyver: 'kard_lovag_1' }), 'Fegyver lánccsapdában', data, k.fegyverek);
+    const tiltás = (aktív_fegyver: string, session = csapdában) => tiltók('té_dobás', { ...session, fegyverfogás: 'egyfegyveres', aktív_fegyver }, k, data)[0]?.forrás;
+    expect(['kard_lovag_1', 'tőr_1', 'puszta_kéz'].map(id => tiltás(id))).toEqual(['Fegyver lánccsapdában', undefined, undefined]);
+    // Switched on by hand, without the captured weapon: whatever is held.
+    expect(tiltás('tőr_1', s({ aktív_helyzetek: ['Fegyver lánccsapdában'] }))).toBe('Fegyver lánccsapdában');
   });
 });
 

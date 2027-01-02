@@ -135,6 +135,8 @@ export interface Session {
   té_dobások: TéDobás[];
   /** Pajzsbénító extra id (md/068_01_03): a pajzsba akadt fegyver extrája, kihúzásig (l. pajzsBénítás). */
   pajzs_bénítás?: string;
+  /** Name of the captured weapon (Fegyver lánccsapdában); missing: the one(s) in hand. Counts only while the helyzet is on. */
+  foglyul_ejtett_fegyver?: string;
 }
 
 /** Egy Támadó dobás naplóbejegyzés: TÉ eredmény + opcionális Sebzés (SP) és/vagy VÉ csökkentés eredmény. */

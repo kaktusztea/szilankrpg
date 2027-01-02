@@ -5,6 +5,7 @@ import type { GameData } from '../../data-loader';
 import type { ManoverKövetelmény, HasználatKövetelmény, FegyverAlap } from '../../data-types';
 import { helyzetDefId, lookupFegyver } from '../../lookup';
 import { aktívStátuszIdk } from '../../statusz';
+import { jobbKézTiltások } from '../../fegyver-effekt';
 import type { AktívFegyverInfo } from './targyak';
 
 /**
@@ -31,6 +32,8 @@ const KÖVETELMÉNYEK: Partial<Record<KövetelményElem['típus'], (köv: Követ
     return van !== !!köv.nincs;
   },
   státusz: (köv, { session }) => (session ? aktívStátuszIdk(session.aktív_státuszok).has(köv.név ?? '') !== !!köv.nincs : null),
+  fegyver_tiltás: (köv, { karakter, data, session }) =>
+    (session ? !jobbKézTiltások(karakter, session, data).some(t => (köv.érték as string[]).includes(t.id)) : null),
   fegyver_kategória: (köv, { aktívFegyver }) => (aktívFegyver ? aktívFegyver.kategória === String(köv.érték ?? '') : null),
   fegyver_sebzéstípus: (köv, { aktívFegyver }) => {
     if (!aktívFegyver) return null;
@@ -59,6 +62,7 @@ function követelményÉrték(köv: KövetelményElem, forrás: KövetelményFor
  * "harci_helyzet": a `kire` (alkalmazó: `session`, célpont: `célSession`) bármely `érték` helyzete aktív
  *   (`nincs`: egyik sem); a session hiányában null (a webapp nem ismeri az ellenfelet: KM dönt).
  * "státusz": a `név` id-jű státusz aktív (`nincs`: nem aktív); a session hiányában null.
+ * "fegyver_tiltás": az ügyesebb kéz fegyverére az `érték` egyik tiltása sem él (harci_helyzetek.yaml `tiltások`, §42.4); puszta kéz: teljesül.
  * Fegyver-alapú gépi típusok (aktívFegyver nélkül null = manuális):
  *   - "fegyver_kategória": az aktív fegyver Kategóriája == érték → true, egyébként false;
  *   - "fegyver_sebzéstípus": az aktív fegyver jelleg-szavának kezdőbetűje == érték-betű (V/S/Z) → true
@@ -141,7 +145,7 @@ export function követelményÁllapot(
 /** Egy követelménysor emberi olvasású címkéje (minden típusra). Képzettség / fortély: a megjelenített név (nem az id). */
 export function követelményCimke(köv: ManoverKövetelmény, data: Pick<GameData, 'kepzettsegDefs' | 'fortelySummaries'>): string {
   switch (köv.típus) {
-    case 'egyéb': return köv.leírás ?? '';
+    case 'egyéb': case 'harci_helyzet': case 'fegyver_tiltás': case 'státusz': return köv.leírás ?? '';
     case 'vagy': return köv.leírás ?? (köv.feltételek ?? []).map(f => követelményCimke({ ...f, erősség: köv.erősség }, data)).join(' VAGY ');
     case 'fegyver_kategória': return `${köv.érték} harcmodor`;
     case 'fegyver_sebzéstípus': {

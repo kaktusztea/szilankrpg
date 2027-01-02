@@ -291,6 +291,7 @@ Láncos fegyverrel foglyul ejtett fegyveredet kiszabadítod.
 
 - Nehézség: `7`
 - Fázisok: `Ellenpróba`
+- 🟥 Erős követelmény: [Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) harci helyzet
 
 **Hatás**: kiszabadítottad fegyveredet a láncos csapdából. A [Fegyver lánccsapdában](065_03_03_negativ_helyzetek.md#fegyver-lánccsapdában) és a [Helyhez kötve](065_03_03_negativ_helyzetek.md#helyhez-kötve) harci helyzet megszűnik.
 

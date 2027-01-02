@@ -106,7 +106,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `tavharc/tavharc-calc.ts`, `tavharc/loveskiteres-calc.ts`, `tavharc/mesterfegyver-calc.ts`, `tavharc/tavfegyver-ertekek.ts` | Távharc (engine_spec §17; Lövéskitérés §17.8): CÉ bontás, szorzó-összeg, cél VÉ (szorzó × cella), támadásszám, újratöltés, táv-SP, Lövéskitérés (Akrobatika érték, célszám), Mesterfegyver; `tavfegyver-ertekek.ts`: a kártyák statjai, választható (virtuális) fegyverek, `aktívTávfegyverÉrtékek` - a Távharc fül és a `sim/` közös logikája |
 | `proba/proba-allapot.ts` | Tulajdonság- és Képzettségpróba állapota a választásokból (`tulajdonságPróbaÁllapot`, `képzettségPróbaÁllapot`), kontextus karakterből (`…PróbaKontextus`, `próbaMódosítóTáblák`), dobás + kiértékelés (`próbaDobás`) - a próba-popupok és a `sim/` közös szabálylogikája |
 | `proba/proba-forrasok.ts` | A próbák fortély-forrásai karakterre bontva (Tulajdonságok fül + Próba-hub közös): próba-bónuszok tulajdonságonként / képzettségenként, próba-enyhítések |
-| `taktika/helyzet-helpers.ts` | Helyzet elérhetőség, `helyzetFelvéve` (felvétel session-logikája: kizárt helyzetek, taktika-tiltás, tiltott fegyverfogás), min fegyverhossz, infó szöveg |
+| `taktika/helyzet-helpers.ts` | Helyzet elérhetőség, `helyzetFelvéve` (felvétel session-logikája: kizárt helyzetek, taktika-tiltás, tiltott fegyverfogás, foglyul ejtett fegyver), `helyzetKizárja`, min fegyverhossz, infó szöveg |
 | `taktika/taktika-helpers.ts` | Taktika módosító-formázás + fok-bővítés (getTaktikaMods, getExtraFokok, formatFokMods) |
 | `taktika/kotelezo-taktika.ts` | `kötelezőTaktikák` / `kötelezőTaktikaKényszer` / `kötelezőTaktikaOka`: a státuszok `taktika_kötelező` Hatásából és az aktív taktikák `kötelező_társ` mezőjéből (`kötelezőTársak`) automatikusan aktív, zárolt taktikák (`MAX` fok feloldása, kikényszerítés; §21.1) |
 | `taktika/taktika-megkotes.ts` | Taktika megkötés-kiértékelés (engine_spec §21.1): `taktikaTiltásOka` az egyetlen szabálylista (session/fegyver/harcmodor/támadás/távfegyver + kombó), `isTaktikaAllowed` = nincs tiltás oka |
@@ -118,7 +118,7 @@ code/                        Python scriptek (generate.markdown.py + lib/JinjaHa
 | `game-data-fajlok.ts` | A GameData táblafájl-listája + összeállítás - a böngésző (`data-loader.ts`) és a Node (`sim/load-gamedata.ts`) betöltő közös forrása |
 | `fortely-mods.ts` | calcFortelyMods - burkoló az `effekt.ts` gyűjtő fölött (fortély + alapeset → célonkénti Record) |
 | `effekt.ts` | Egységes effekt-modell (§42 3. fázis): `gyűjtFortélyEffektek`, `gyűjtTaktikaEffektek` (taktikánként + VÉ-plafon korrekciós sor), `gyűjtHelyzetEffektek`, `gyűjtStátuszEffektek`, `értékCélra`, `arányÖsszeg`, `kockaSzint` (E/H nettó szint); a harci dobás-hatások (`combat-roll-info.ts`) és a próba-státusz (`statusz-proba.ts`) is ebből; regressziós snapshot: `effekt.regresszio.test.ts`; a `calcFortelyMods` / `calcTaktikaMods` ennek burkolói |
-| `fegyver-effekt.ts` | Fegyverenként élő hatások (§42.4): `tiltásokFegyverre`, `aktívTiltások`, `fegyverOverrideÉrtékek` (alapérték-csere), `fegyverJárulékHatások` (Beszorítva), `fegyverhátrányosExtra` |
+| `fegyver-effekt.ts` | Fegyverenként élő hatások (§42.4): `tiltásokFegyverre`, `aktívTiltások`, `jobbKézTiltások`, `fegyverOverrideÉrtékek` (alapérték-csere), `fegyverJárulékHatások` (Beszorítva), `fegyverhátrányosExtra` |
 | `azonosito.ts` | Fortély/képzettség azonosítás (séma v3): `képzKulcs` / `bontKépzKulcs` (`<id>/<elem>`), `fortélyNév` / `képzettségNév` / `harcmodorNév` (id → megjelenített név), `képzettségSzint`; konstansok `HARCMODOR_ID`, `TRADÍCIÓ_ID`, `EGYEDI_FORTÉLY_ID` |
 | `fegyver-id.ts` | Fegyver-példány id: `újFegyverId`, `jobbFegyver` / `balFegyver` / `aktívTávfegyver` (session-hivatkozás → példány), `PUSZTA_KÉZ_ID` / `PAJZS_ID` / `ALKALMI_TÁRGY_ID` / `alkalmatlanId`, `fegyverFelvéve`, `alapSession`, `fegyverIdHiba` / `fegyverHivatkozásHiba` (engine_spec §30.3) |
 | `mf-utils.ts` | `mfKövetelményHiány` (a fegyver harcmodorára szűkített követelmény, §25), `findMfFokByName` (egyetlen MF egyeztető - közelharc, kétkezes, hárító, távharc; engine_spec §25) + `findMfFok` (fegyvertáblából) + `getMfBónusz` |
@@ -292,7 +292,7 @@ harc/                      Harc fül (harcértékek, ÉP, fegyvertábla)
   ManoverErtekek.tsx       MA (képlet) és MP (választó) a fejlécben
   TeHistory.tsx            Támadó dobás előzmény (TÉ / SP / VÉ, legutóbbi 3)
   HarcFegyver.css / HarcPopups.css  A fegyver-szekció + fegyvertábla, ill. a fül popupjainak stílusa
-  TamadoDobasPopup.tsx     Támadó dobás popup (manuális/auto k20, bónuszok; tiltó taktika: `taktikak.yaml` `támadódobás`)
+  TamadoDobasPopup.tsx     Támadó dobás popup (manuális/auto k20, bónuszok; tiltás: `tiltók('té_dobás')`, Fárasztás: `támadódobás`)
   KeDobasPopup.tsx         Kezdeményezés (KÉ) dobás popup (E/H léptető, Harci helyzet kapszula; Harc fül KÉ box + ProbaHub 🎲)
   DobasPopup.ts            Dobás-előzmény FIFO segédek (`pushDobás`, `pushTéDobás`; max 3)
   PancelInfoPopup.tsx      SFÉ infó popup (páncél részletek)
@@ -419,7 +419,7 @@ dobas/                     Dobás-popup készlet (Támadó / Sebzés / CÉ / Man
   ManualDicePicker.tsx     Manuális kockadobás érték választó
   SebzesPopup.tsx          Sebzésdobás popup (SP bontás, mód-választó, kötelező "Ellenfél páncél" választó → sebzésjelleg×páncél mátrix + cél_páncél SP-delta, másodlagos passzív info-label, újradobás)
   TaktikaHelyzetChipek.tsx Taktika / Harci helyzet gyors-chipek (Támadó + Célzó dobás popup)
-  TiltvaInfoPopup.tsx      Tiltás-indok infó popup (Teljes védekezés taktika; Harcképtelen: TÉ / aktív Manőver / CÉ dobás helyett, a tiltó forrásokkal; „Felülbírál" gomb)
+  TiltvaInfoPopup.tsx      Tiltás-indok infó popup (Nem támadhatsz: `letilt té_dobás` / `cé_dobás`; Harcképtelen: TÉ / aktív Manőver / CÉ dobás helyett, a tiltó forrásokkal; „Felülbírál" gomb)
   VeCsokkentesPopup.tsx    VÉ csökkentés popup (fegyverviszony választó + taktika / harci helyzet hatások, k20P; a Roham/Öngyilkos roham ×2 szorzó forrás-taktikája kiírva a gombon és a bontásban)
 
 picker/                    Taktika- / helyzet-választók (Aktív fül + dobás-popupok; fület nem importálhat)

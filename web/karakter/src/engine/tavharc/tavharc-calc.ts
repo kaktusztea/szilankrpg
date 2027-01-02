@@ -4,11 +4,12 @@ import { képzettségSzint, fortélyFok } from '../azonosito';
 import type { Karakter, Session } from '../types';
 import { buildAktívFeltételek } from '../feltetelek';
 import { getMfFok } from './mesterfegyver-calc';
-import { gyűjtFortélyEffektek, értékCélra } from '../effekt';
+import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, értékCélra } from '../effekt';
 import { extraBónuszok } from '../extrak-effekt';
 import { bónuszÖsszeg, type StatikusBónusz } from '../harc/combat-roll-info';
 import type { ExtraKontextus } from '../extrak-info-calc';
-import { harcmodorBónusz, helyzetDef, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
+import { harcmodorBónusz, helyzetDefId, lookupFegyver, lookupTávfegyver, taktikaDef } from '../lookup';
+import { helyzetFelvéve } from '../taktika/helyzet-helpers';
 import { harcmodorSzűri } from '../taktika/taktika-megkotes';
 import { buildPajzsFegyverNév, ideaDelta } from '../utils';
 import type { TavfegyverAlap, TavharcSzorzok, TavharcSzorzoEntry } from '../data-types';
@@ -81,8 +82,7 @@ export function távharcSession(k: Karakter, session: Session, data: GameData, a
   const def = id ? helyzetDefId(data, id) : undefined;
   if (!def || session.aktív_helyzetek.includes(def.név)) return session;
   // A manually set, mutually exclusive hajítás helyzet (the other throw type) gives way.
-  const kizárt = new Set((def.kizár_helyzetek ?? []).map(x => helyzetDefId(data, x)?.név));
-  return { ...session, aktív_helyzetek: [...session.aktív_helyzetek.filter(h => !kizárt.has(h)), def.név] };
+  return helyzetFelvéve(session, def.név, data, k.fegyverek);
 }
 
 // --- Aktív távfegyver definíció ---
@@ -105,10 +105,7 @@ export function getAktívTfDef(
 // --- CÉ kalkuláció ---
 
 /** Flat CÉ of the active helyzetek. */
-const helyzetCÉ = (session: Session, data: GameData): number => session.aktív_helyzetek
-  .flatMap(név => helyzetDef(data, név)?.hatások ?? [])
-  .filter(h => h.cél === 'CÉ' && h.mód === 'flat')
-  .reduce((s, h) => s + (h.érték ?? 0), 0);
+const helyzetCÉ = (session: Session, data: GameData): number => értékCélra(gyűjtHelyzetEffektek(session, data), 'CÉ');
 
 /** CÉ módosító of the active taktikák that work with this weapon's harcmodor. */
 const taktikaCÉ = (session: Session, data: GameData, távfegyver: TavfegyverAlap | undefined): number => session.aktív_taktikák

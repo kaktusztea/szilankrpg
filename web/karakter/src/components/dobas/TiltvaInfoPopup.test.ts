@@ -34,9 +34,11 @@ describe('harcképtelenSzöveg', () => {
     throw new Error(cél);
   };
   it('nem mond ellent a mozgást és a KÉ dobást tiltó státusznak', () => {
-    const szöveg = (...aktív_státuszok: string[]) => harcképtelenSzöveg({ aktív_státuszok }, data);
+    const szöveg = (...aktív_státuszok: string[]) => harcképtelenSzöveg({ ...data.testKarakter.session, aktív_státuszok }, data.testKarakter, data);
     expect(szöveg()).toBe('Tudsz mozogni, menni, de harcolni nem. Ellened minden támadás automatikus Sebzés. KÉ dobás engedélyezett.');
     expect(szöveg(tiltó('mozgás', 'ké_dobás'))).toMatch(/^Helyet változtatni és harcolni sem tudsz\. .*KÉ dobás engedélyezett\.$/);
+    const kötve = { ...data.testKarakter.session, aktív_helyzetek: ['Helyhez kötve'] };
+    expect(harcképtelenSzöveg(kötve, data.testKarakter, data)).toMatch(/^Helyet változtatni és harcolni sem tudsz\./);
     expect(szöveg(tiltó('ké_dobás'))).toMatch(/KÉ dobás: automatikus kudarc\.$/);
   });
 });

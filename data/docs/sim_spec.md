@@ -211,7 +211,7 @@ Számolás: `engine/tavharc/` (a Távharc fül is ezt hívja). Fegyver: a lövé
   saját támadás helyén. Célpont: a legkevesebb ÉP-jű, aztán a legkisebb VÉ-jű harcképes ellenfél. Ellen-MP: súlyozott
   véletlen (Python `ellenfel_mp_counter_dontes`). A Python közelítései helyett: követelmény = engine (a KM-döntést a Python
   feltétel adja), MP = a valódi keret (max), helyzetfüggő = a manőver táblájának legközelebbi sora (Erő-különbség, Túlerő).
-  Teljes Védekezésben passz. Csak közelharc (mint a Python). A véletlen a forgatókönyv seedjéből: determinisztikus.
+  Ha nem támadhat (`letilt té_dobás`): puszta kézre vált, ha úgy támadhat, különben passz. Csak közelharc (mint a Python). A véletlen a forgatókönyv seedjéből: determinisztikus.
 - **`egyszeru`**: nincs döntés (taktika, manőver), mindig a választott célt (`taktikai_ai` célválasztás) támadja, Teljes
   Védekezésben passz - a Python `harcszimulator.kuzdelem` megfelelője (F4e összevetés).
 - **`kulso`** (AI agent / script): stdout soronként `{ kérdés: { fajta, ki, jelenet, hiba? } }`, stdin soronként a válasz:

@@ -128,6 +128,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Fegyver lánccsapdában": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Fegyver lánccsapdában",
+          "szöveg": "Foglyul ejtett fegyver nem használható",
+        },
+      ],
+    },
+  },
   "helyzet Földön fekve": {
     "c": {
       "céHatások": [],
@@ -315,7 +334,12 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
   "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
-      "céMegjegyzések": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
     "d": {
       "sebzésHatások": [],
@@ -331,7 +355,12 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
           "érték": -2,
         },
       ],
-      "téMegjegyzések": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
   },
   "helyzet Leszorítva - tehetetlen": {
@@ -340,7 +369,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "céMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -353,7 +382,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       "téMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -1057,6 +1086,30 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 0 1`] = `
       ],
       "téHatások": [],
       "téMegjegyzések": [],
+    },
+  },
+  "taktika Teljes Védekezés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
     },
   },
   "taktika Tettetés": {
@@ -1366,6 +1419,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Fegyver lánccsapdában": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Fegyver lánccsapdában",
+          "szöveg": "Foglyul ejtett fegyver nem használható",
+        },
+      ],
+    },
+  },
   "helyzet Földön fekve": {
     "c": {
       "céHatások": [],
@@ -1560,7 +1632,12 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
   "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
-      "céMegjegyzések": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
     "d": {
       "sebzésHatások": [],
@@ -1576,7 +1653,12 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
           "érték": -2,
         },
       ],
-      "téMegjegyzések": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
   },
   "helyzet Leszorítva - tehetetlen": {
@@ -1585,7 +1667,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "céMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -1598,7 +1680,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       "téMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -2302,6 +2384,30 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 1 1`] = `
       ],
       "téHatások": [],
       "téMegjegyzések": [],
+    },
+  },
+  "taktika Teljes Védekezés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
     },
   },
   "taktika Tettetés": {
@@ -2611,6 +2717,25 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Fegyver lánccsapdában": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Fegyver lánccsapdában",
+          "szöveg": "Foglyul ejtett fegyver nem használható",
+        },
+      ],
+    },
+  },
   "helyzet Földön fekve": {
     "c": {
       "céHatások": [],
@@ -2805,7 +2930,12 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
   "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
-      "céMegjegyzések": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
     "d": {
       "sebzésHatások": [],
@@ -2821,7 +2951,12 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
           "érték": -2,
         },
       ],
-      "téMegjegyzések": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
   },
   "helyzet Leszorítva - tehetetlen": {
@@ -2830,7 +2965,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "céMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -2843,7 +2978,7 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       "téMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -3547,6 +3682,30 @@ exports[`harci dobás-hatások regressziós snapshot > minden fortély 2 1`] = `
       ],
       "téHatások": [],
       "téMegjegyzések": [],
+    },
+  },
+  "taktika Teljes Védekezés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
     },
   },
   "taktika Tettetés": {
@@ -3856,6 +4015,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Fegyver lánccsapdában": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Fegyver lánccsapdában",
+          "szöveg": "Foglyul ejtett fegyver nem használható",
+        },
+      ],
+    },
+  },
   "helyzet Földön fekve": {
     "c": {
       "céHatások": [],
@@ -4015,7 +4193,12 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
   "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
-      "céMegjegyzések": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
     "d": {
       "sebzésHatások": [],
@@ -4031,7 +4214,12 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
           "érték": -2,
         },
       ],
-      "téMegjegyzések": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
   },
   "helyzet Leszorítva - tehetetlen": {
@@ -4040,7 +4228,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "céMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -4053,7 +4241,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -4707,6 +4895,30 @@ exports[`harci dobás-hatások regressziós snapshot > teszt2 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "taktika Teljes Védekezés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
+    },
+  },
   "taktika Tettetés": {
     "c": {
       "céHatások": [],
@@ -5000,6 +5212,25 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "téMegjegyzések": [],
     },
   },
+  "helyzet Fegyver lánccsapdában": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Fegyver lánccsapdában",
+          "szöveg": "Foglyul ejtett fegyver nem használható",
+        },
+      ],
+    },
+  },
   "helyzet Földön fekve": {
     "c": {
       "céHatások": [],
@@ -5159,7 +5390,12 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
   "helyzet Leszorítva - harcol": {
     "c": {
       "céHatások": [],
-      "céMegjegyzések": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
     "d": {
       "sebzésHatások": [],
@@ -5175,7 +5411,12 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
           "érték": -2,
         },
       ],
-      "téMegjegyzések": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Leszorítva - harcol",
+          "szöveg": "Csak Puszta kézzel harcolhatsz",
+        },
+      ],
     },
   },
   "helyzet Leszorítva - tehetetlen": {
@@ -5184,7 +5425,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "céMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -5197,7 +5438,7 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       "téMegjegyzések": [
         {
           "forrás": "Leszorítva - tehetetlen",
-          "szöveg": "Nem támadhatsz: csak a Leszorításból kijövetel manőver végezhető.",
+          "szöveg": "Csak a Leszorításból kijövetel manőver végezhető",
         },
       ],
     },
@@ -5823,6 +6064,30 @@ exports[`harci dobás-hatások regressziós snapshot > teszt3 1`] = `
       ],
       "téHatások": [],
       "téMegjegyzések": [],
+    },
+  },
+  "taktika Teljes Védekezés": {
+    "c": {
+      "céHatások": [],
+      "céMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
+    },
+    "d": {
+      "sebzésHatások": [],
+      "sebzésMegjegyzések": [],
+      "sebzésTiltók": [],
+      "spBónuszok": [],
+      "téHatások": [],
+      "téMegjegyzések": [
+        {
+          "forrás": "Teljes Védekezés",
+          "szöveg": "Nem támadsz, hátrálsz. Manőver közül csak Kibontakozás, Belharcból kibontakozás. Ellenfeled VÉ csökkentése: 1+k20P. Ha nem tudsz hátrálni: helyette Védő taktika MAX.",
+        },
+      ],
     },
   },
   "taktika Tettetés": {

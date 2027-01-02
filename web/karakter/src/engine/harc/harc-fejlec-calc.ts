@@ -6,7 +6,7 @@ import { calcFtEnyhítés } from './pancel-calc';
 import { buildRubrikák } from './ep-logic';
 import { computeTÉ, computeVÉ } from './shared';
 import { aktívJobbFegyverNév, resolveAktívFegyverContext } from './aktiv-fegyver-ctx';
-import { gyűjtFortélyEffektek, gyűjtHelyzetEffektek, értékCélra } from '../effekt';
+import { gyűjtFortélyEffektek, helyzetLetilt, értékCélra } from '../effekt';
 import { lookupFegyver, taktikaDef } from '../lookup';
 
 /**
@@ -31,7 +31,7 @@ export function harcFejlécÉrtékek(data: GameData, karakter: Karakter, session
   const aktívVÉ = ctx ? computeVÉ(ctx.result.VÉ, ctx.veBónusz, hc.taktikaMods['VÉ'] + hc.helyzetMods.VÉ, session.vé_csökkenés) : null;
   // md/065_05: in kétkezes harc the dominant hand's weapon deals the damage - unless attacking with the weaker hand
   // (Gyengébb kéz helyzet: `letilt ügyesebb_kéz_sebzés`): then the left hand's weapon (SP, Átütés, módok).
-  const gyengébbKéz = !!hc.kétkezesResult && gyűjtHelyzetEffektek(session, data).some(e => e.mód === 'letilt' && e.cél === 'ügyesebb_kéz_sebzés');
+  const gyengébbKéz = !!hc.kétkezesResult && helyzetLetilt(session, data, 'ügyesebb_kéz_sebzés');
   const balNév = gyengébbKéz ? lookupFegyver(data.fegyverek, balFegyver(karakter, session)?.alap ?? '')?.név : undefined;
   const sebző = (balNév && hc.fegyverResults.find(r => r.fegyver_név === balNév)) || ctx?.result;
   // The kétkezes result carries a joined name ("Kard + Tőr"), which is no weapon: its damage comes from the dominant hand's.

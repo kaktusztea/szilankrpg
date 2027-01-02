@@ -1,3 +1,4 @@
+import { manőverTiltásOka } from '../engine/harc/combat-roll-info';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter } from '../engine/types';
 import { fortélyCélérték, harcFejlécÉrtékek } from './harc-cache';
@@ -168,7 +169,7 @@ function manőverLépés(mid: string, v: Világ, id: string, cél: string, data:
   const k = harcos(v, id).karakter;
   const { tk, ck } = párFegyverviszony(v, id, cél, data);
   const köv = követelményÁllapot(def.követelmények ?? [], k, data, tk.session, aktívFegyverInfo(k, k.session, data), ck.session);
-  if (köv.erősHiány) return null;
+  if (köv.erősHiány || manőverTiltásOka(def, tk.session, tk, data, { célSession: ck.session })) return null;
   // The KM's answer where the engine cannot decide.
   const kérdéses = !!def.követelmények?.length && köv.kezdőDöntés === 'pending';
   const követelmény: ManőverLépés['követelmény'] = köv.normálHiány ? 'normál' : 'mind';
@@ -226,7 +227,7 @@ export function aiKörDöntés(v: Világ, id: string, data: GameData, rnd: Rnd, 
   const akció = súlyozott(szabályok(v, id, data, h), rnd);
   if (akció.startsWith('manőver:') && h.cél) {
     const l = manőverLépés(akció.slice('manőver:'.length), v, id, h.cél, data, h);
-    return l ? { lépések: [], manőver: l, akció } : { lépések: [], akció: `${akció} (Erős követelmény hiányzik)` };
+    return l ? { lépések: [], manőver: l, akció } : { lépések: [], akció: `${akció} (nem végezhető)` };
   }
   // A taktika roll only means "no manőver this round" (the Python weights keep the manőver rate); the taktika itself is
   // set by sim/auto.ts from AI_STRATÉGIA (sim/szabaly-strategia.ts).
@@ -277,7 +278,7 @@ function nézet(v: Világ, id: string, data: GameData) {
     véRegeneráció: fortélyCélérték(data, k, 'vé_regeneráció'), fájdalomtűrés: képzettségSzint(k.képzettségek, 'fájdalomtűrés'),
     vé_csökkenés: k.session.vé_csökkenés, manőverPont: manőverMaxMP(k, k.session, data, 'aktív'),
     taktikák: k.session.aktív_taktikák, helyzetek: k.session.aktív_helyzetek, státuszok: k.session.aktív_státuszok,
-    manőverek: data.manoverek.filter(m => m.típus !== 'lovas').map(m => {
+    manőverek: data.manoverek.filter(m => m.típus !== 'lovas' && !manőverTiltásOka(m, k.session, k, data)).map(m => {
       const köv = követelményÁllapot(m.követelmények ?? [], k, data, k.session, aktívFegyverInfo(k, k.session, data));
       return { id: m.id, nehézség: m.nehézség, fázisok: m.fázisok,
         követelmény: követelményCímke(köv) };

@@ -92,7 +92,6 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
 
   const aktívFegyverDef = aktívFegyver(k, session, data);
   const aktívFeltételek = harciFeltételek(k, session, data, aktívFegyverDef?.kategória ?? 'közelharci');
-  const helyzetEffektek = gyűjtHelyzetEffektek(session, data);
   const státuszEffektek = gyűjtStátuszEffektek(session, data);
 
   const ctx = buildContext(k.tulajdonságok, k.tsz, konstansok, {
@@ -106,6 +105,7 @@ export function calcHarcComputed(data: GameData, karakter: Karakter, session: Se
   const számolt = (id: string): number => computed.get(id) ?? 0;
   const páncélÉrték = (id: string): number => (session.aktív_páncél ? számolt(id) : 0);
   const { feltételTeljesül } = createFeltételEvaluator(aktívFeltételek, session, computed, ctx, stringCtx);
+  const helyzetEffektek = gyűjtHelyzetEffektek(session, data, feltételTeljesül);
 
   const taktikaMods = calcTaktikaMods(session, data, k);
   const helyzetMods = { VÉ: értékCélra(helyzetEffektek, 'VÉ') };

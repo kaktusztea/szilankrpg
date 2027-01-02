@@ -66,9 +66,12 @@ def generate_aktiv_ful():
         _resolve_extra_ref_sorok(m, extrak_by_id, _immunis_sentinel)
         köv = m.get('követelmények')
         m['követelmények'] = köv if isinstance(köv, list) else []
-        # harci_helyzet követelmény: a megjelenített szöveg a helyzet-nevekből, ha a yaml nem ad sajátot.
+        # harci_helyzet / fegyver_tiltás követelmény: a megjelenített szöveg a helyzet-nevekből (ha a yaml nem ad sajátot) / a tiltásokból.
         helyzet_nev = {h['id']: h['név'] for h in helyzetek}
+        tiltas_leiras = {t['id']: t['leírás'] for h in helyzetek for t in h.get('tiltások') or []}
         for k in m['követelmények']:
+            if k.get('típus') == 'fegyver_tiltás':
+                k['leírás'] = ', '.join(tiltas_leiras[i] for i in k['érték'])
             if k.get('típus') == 'harci_helyzet' and not k.get('leírás'):
                 nevek = ' vagy '.join(helyzet_nev[i] for i in k['érték'])
                 k['leírás'] = f"{'Ellenfél: ' if k.get('kire') == 'cél' else ''}{'nincs ' if k.get('nincs') else ''}{nevek} harci helyzet"

@@ -6,7 +6,7 @@ import type { FegyverResult } from '../../engine/harc/types';
 import { sessionFegyverviszony } from '../../engine/taktika/helyzet-helpers';
 import { Ikon } from '../common/Ikon';
 import { ManoverDobasPopup } from '../dobas/ManoverDobasPopup';
-import { harcképtelenSzöveg, TiltvaInfoPopup } from '../dobas/TiltvaInfoPopup';
+import { harcképtelenSzöveg, tiltásSzöveg, TiltvaInfoPopup } from '../dobas/TiltvaInfoPopup';
 import { VeCsokkentesPopup } from '../dobas/VeCsokkentesPopup';
 import { PopupOverlay } from '../PopupOverlay';
 import { pushDobás, pushTéDobás } from './DobasPopup';
@@ -134,14 +134,14 @@ export function HarcPopups(props: Props) {
         <VeCsokkentesPopup k20={0} kijelölt={sessionFegyverviszony(session, data)} alapTáblázat={data.konstansok.vé_csökkentés_alap}
           taktikaVéCsökkentés={taktika.fárasztásEredmény} taktikaCím="Fárasztás taktika" onClose={bezár} />
       );
-    case 'teljesVédekezés':
+    case 'nemTámadhat':
       return (
-        <TiltvaInfoPopup cím="Teljes védekezés taktika" szöveg={taktika.teljesVédekezésDef?.megjegyzés ?? ''}
-          onFelülbírál={() => nyit({ t: popup.támadásFajta })} onClose={bezár} />
+        <TiltvaInfoPopup cím="Nem támadhatsz" szöveg={tiltásSzöveg(popup.támadásTiltók)}
+          onFelülbírál={() => nyit(nyitott.tovább)} onClose={bezár} />
       );
     case 'harcképtelen':
       return (
-        <TiltvaInfoPopup cím="Harcképtelen" szöveg={harcképtelenSzöveg(session, data)} források={popup.harcképtelen}
+        <TiltvaInfoPopup cím="Harcképtelen" szöveg={harcképtelenSzöveg(session, karakter, data)} források={popup.harcképtelen}
           onFelülbírál={() => nyit(nyitott.tovább)} onClose={bezár} />
       );
     case 'fegyverfogás':

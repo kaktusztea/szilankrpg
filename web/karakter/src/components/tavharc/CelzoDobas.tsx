@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { collectCéDobásInfo, collectDobásInfo, harcképtelenForrások, netElőnySzint, távjellegMátrixKulcs } from '../../engine/harc/combat-roll-info';
+import { collectCéDobásInfo, collectDobásInfo, harcképtelenForrások, netElőnySzint, tiltók, távjellegMátrixKulcs } from '../../engine/harc/combat-roll-info';
 import type { KapcsoltExtrák } from '../../engine/extrak-info-calc';
 import { extraCÉBónuszok } from '../../engine/tavharc/tavharc-calc';
 import type { AktívTávfegyverÉrtékek } from '../../engine/tavharc/tavfegyver-ertekek';
-import { harcképtelenSzöveg, TiltvaInfoPopup } from '../dobas/TiltvaInfoPopup';
+import { harcképtelenSzöveg, tiltásSzöveg, TiltvaInfoPopup } from '../dobas/TiltvaInfoPopup';
 import type { SessionProps } from '../session-props';
 import { CélzóDobasPopup } from './CelzoDobasPopup';
 
@@ -13,18 +13,20 @@ interface Props extends SessionProps {
   onClose: () => void;
 }
 
-/** Célzó dobás of the active ranged weapon; Harcképtelen (md/081): an info popup instead, which the GM can overrule for this roll. */
+/** Célzó dobás of the active ranged weapon; Harcképtelen (md/081) or `letilt cé_dobás`: an info popup instead, which the GM can overrule for this roll. */
 export function CelzoDobas({ értékek, vé, onClose, ...sp }: Props) {
   const { data, karakter, session } = sp;
   const { def, bontás, távSP, távSession } = értékek;
   const [kapcsoltExtrák, setKapcsoltExtrák] = useState<KapcsoltExtrák>({});
   const extraKontextus = { ...értékek.extraKontextus, kapcsoltExtrák };
   const harcképtelen = useMemo(() => harcképtelenForrások(session, karakter, data), [session, karakter, data]);
+  const célzásTiltók = useMemo(() => tiltók('cé_dobás', session, karakter, data), [session, karakter, data]);
   const [felülbírálva, setFelülbírálva] = useState(false);
 
-  if (harcképtelen.length > 0 && !felülbírálva) {
+  if (harcképtelen.length + célzásTiltók.length > 0 && !felülbírálva) {
     return (
-      <TiltvaInfoPopup cím="Harcképtelen" szöveg={harcképtelenSzöveg(session, data)} források={harcképtelen}
+      <TiltvaInfoPopup cím={harcképtelen.length ? 'Harcképtelen' : 'Nem támadhatsz'} források={harcképtelen}
+        szöveg={harcképtelen.length ? harcképtelenSzöveg(session, karakter, data) : tiltásSzöveg(célzásTiltók)}
         onFelülbírál={() => setFelülbírálva(true)} onClose={onClose} />
     );
   }

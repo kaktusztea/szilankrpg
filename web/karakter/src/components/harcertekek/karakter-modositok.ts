@@ -2,7 +2,7 @@ import { fortélyFokkal } from '../../engine/azonosito';
 import type { GameData } from '../../engine/data-loader';
 import { pajzsBénítás } from '../../engine/harc/pancel-calc';
 import { lookupFegyver } from '../../engine/lookup';
-import { kézSzinkron } from '../../engine/taktika/helyzet-helpers';
+import { helyzetFelvéve, kézSzinkron } from '../../engine/taktika/helyzet-helpers';
 import type { FegyverPeldany, Karakter } from '../../engine/types';
 
 /** Karakter changes of the Harcértékek fül's popups: each returns the changed karakter. */
@@ -31,7 +31,6 @@ export function fegyverNélkül(k: Karakter, idx: number, data: GameData): Karak
 export function pajzsBénítással(k: Karakter, extraId: string, data: GameData): Karakter {
   const régi = pajzsBénítás(data, k.session.pajzs_bénítás)?.helyzet;
   const új = pajzsBénítás(data, extraId)?.helyzet;
-  const helyzetek = k.session.aktív_helyzetek.filter(h => h !== régi);
-  if (új && !helyzetek.includes(új)) helyzetek.push(új);
-  return { ...k, session: { ...k.session, pajzs_bénítás: extraId || undefined, aktív_helyzetek: helyzetek } };
+  const session = { ...k.session, pajzs_bénítás: extraId || undefined, aktív_helyzetek: k.session.aktív_helyzetek.filter(h => h !== régi) };
+  return { ...k, session: új ? helyzetFelvéve(session, új, data, k.fegyverek) : session };
 }

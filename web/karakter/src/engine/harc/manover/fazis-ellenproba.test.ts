@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { parseFázisok, manőverFázisSikeres, manőverBüntetve, sikertelenManőverVéCsökkentés, ellenpróbaBiztosKudarc, manőverEllenpróbaMódosító, manőverEllenpróbaForrások, manőverVégeredmény, gépiHelyzetVáltozás } from '.';
 import type { FázisEredmény } from '.';
+import { loadGameDataSync } from '../../../__tests__/load-gamedata';
 
 describe('parseFázisok', () => {
   it('parses "M,V,E" → [M, V, E]', () => {
@@ -112,8 +113,20 @@ describe('gépiHelyzetVáltozás (manoverek.yaml gépi_hatás, popup gomb + sim)
     { típus: 'helyzet_ki' as const, kire: 'alkalmazó' as const, érték: 'Földön fekve' },
     { típus: 'seb' as const, kire: 'cél' as const, érték: 5, seb_típus: 'Z' as const },
   ];
+  const data = loadGameDataSync();
+  const változás = (hatások: Parameters<typeof gépiHelyzetVáltozás>[0], kire: 'alkalmazó' | 'cél', aktív_helyzetek: string[]) => {
+    const r = gépiHelyzetVáltozás(hatások, kire, { ...data.testKarakter.session, aktív_helyzetek }, data, []);
+    return [r.session.aktív_helyzetek, r.változás];
+  };
   it('csak a saját oldal helyzetei; meglévőt nem duplikál, hiányzót nem vesz le', () => {
-    expect(gépiHelyzetVáltozás(h, 'alkalmazó', ['Földön fekve'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: ['+ Belharci helyzet', '- Földön fekve'] });
-    expect(gépiHelyzetVáltozás(h, 'cél', ['Belharci helyzet'])).toEqual({ helyzetek: ['Belharci helyzet'], változás: [] });
+    expect(változás(h, 'alkalmazó', ['Földön fekve'])).toEqual([['Belharci helyzet'], ['+ Belharci helyzet', '- Földön fekve']]);
+    expect(változás(h, 'cél', ['Belharci helyzet'])).toEqual([['Belharci helyzet'], []]);
+  });
+  it('az új helyzet leveszi, amit kizár; amit egy aktív helyzet egyoldalúan kizár, nem kerül fel', () => {
+    const be = (név: string) => [{ típus: 'helyzet_be' as const, kire: 'cél' as const, érték: név }];
+    expect(változás(be('Földön fekve'), 'cél', ['Lovas harc'])).toEqual([['Földön fekve'], ['+ Földön fekve', '- Lovas harc']]);
+    expect(változás(be('Földön fekve'), 'cél', ['Leszorítva - harcol'])).toEqual([['Leszorítva - harcol'], []]);
+    // Orvtámadás goes off with the manőver itself, so it blocks nothing.
+    expect(változás(be('Hátulról támadás'), 'cél', ['Orvtámadás'])[0]).toContain('Hátulról támadás');
   });
 });

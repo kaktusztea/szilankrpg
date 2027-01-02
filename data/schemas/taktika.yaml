@@ -30,8 +30,8 @@ taktikák:
       - { fok: 1, TÉ: 0, VÉ: 0, KÉ: 0, SP: 0 }
     megjegyzés: ""             # opcionális, string
     # A taktika kizárja a rendes Támadó dobást (a Harc fül TÉ chipje és a Támadó dobás popup ehhez igazodik):
-    # "vé_csökkentés" = a TÉ chip a VÉ csökkentés popupot nyitja (Fárasztás); "nincs" = nem támad, csak info (Teljes Védekezés).
-    támadódobás: ""            # opcionális, enum: "vé_csökkentés" | "nincs"
+    # "vé_csökkentés" = a TÉ chip a VÉ csökkentés popupot nyitja (Fárasztás).
+    támadódobás: ""            # opcionális, enum: "vé_csökkentés" (a Támadó dobás helyett; a nem támadó taktika: `hatások` letilt té_dobás)
     lejárat: ""                # opcionális, enum: "első_csere" - a taktika az első oda-vissza csapás után lejár (Roham; headless sim)
     átengedi_ké: false         # opcionális, boolean - az alkalmazó átengedi a Kezdeményezést: a többiek után cselekszik (Kiváró; headless sim)
     érvényesség: ""            # opcionális, enum: "első_támadás_seb_nélkül" - a módosítók csak a kör 1. támadására élnek, és csak ha a kezdeményezés óta nem kapott sebet (Kiváró; headless sim)

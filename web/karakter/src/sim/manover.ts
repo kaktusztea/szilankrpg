@@ -293,10 +293,10 @@ type GépiHatás = (v: Világ, id: string, h: ManoverGépiHatás, c: FázisKonte
 
 const eseményekkel = (sor: string, események: string[] | undefined): string => (események?.length ? `${sor} - ${események.join(', ')}` : sor);
 
-const helyzetVáltozás: GépiHatás = (v, id, h) => {
-  const s = harcos(v, id).karakter.session;
-  const r = gépiHelyzetVáltozás([h], h.kire, s.aktív_helyzetek);
-  return { világ: cserél(v, id, x => sessionCsere(x, { ...s, aktív_helyzetek: r.helyzetek })), sorok: r.változás.map(x => `${id}: ${x}`) };
+const helyzetVáltozás: GépiHatás = (v, id, h, { data }) => {
+  const k = harcos(v, id).karakter;
+  const r = gépiHelyzetVáltozás([h], h.kire, k.session, data, k.fegyverek);
+  return { világ: cserél(v, id, x => sessionCsere(x, r.session)), sorok: r.változás.map(x => `${id}: ${x}`) };
 };
 
 const fixSeb: GépiHatás = (v, id, h, { data }) => {

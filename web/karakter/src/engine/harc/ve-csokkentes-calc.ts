@@ -131,18 +131,17 @@ export function fortélyVéCsökkentésBővítések(
 }
 
 /**
- * A Harc fül taktika-függő VÉ-csökkentés állapota (md/065_02). A Támadó dobást kizáró taktikákat a
- * `taktikak.yaml` `támadódobás` mezője jelöli (nincs név a kódban):
- * - `vé_csökkentés` (Fárasztás): a TÉ chip direktben a VÉ csökkentés popupot nyitja (taktika-override + fortély-bővítés);
+ * A Harc fül taktika-függő VÉ-csökkentés állapota (md/065_02):
+ * - `támadódobás: vé_csökkentés` (Fárasztás; `taktikak.yaml`, nincs név a kódban): a TÉ chip direktben a VÉ csökkentés popupot nyitja (taktika-override + fortély-bővítés);
  * - Roham / Öngyilkos roham: a Fegyverviszony-alapú VÉ csökkentés szorzója (oldalon belül a legnagyobb, §42.3),
- *   a szorzót adó taktikák nevével (bontás-felirat);
- * - `nincs` (Teljes Védekezés): nem támad - a TÉ chip info popupot nyit.
+ *   a szorzót adó taktikák nevével (bontás-felirat).
+ * A nem támadó taktika (Teljes Védekezés) `letilt té_dobás` hatás: `combat-roll-info.ts` `tiltók`.
  */
 export function taktikaVéCsökkentésÁllapot(
   data: GameData, karakter: Karakter, session: Session,
   feltételTeljesül: (feltétel: string) => boolean, helyzetVéCsökkentés: FortélyMódosítóBontás[],
 ) {
-  const fárasztásDef = támadódobásTaktika(session, data, 'vé_csökkentés');
+  const fárasztásDef = támadódobásTaktika(session, data);
   const fárasztásEredmény = fárasztásDef
     ? calcTaktikaVéCsökkentés(fárasztásDef.hatások, fortélyVéCsökkentésBővítések(karakter, session, data, feltételTeljesül),
       feltételTeljesül, helyzetVéCsökkentés)
@@ -159,27 +158,10 @@ export function taktikaVéCsökkentésÁllapot(
     fárasztásDef, fárasztásEredmény,
     véCsökkentésSzorzó: szorzó,
     véCsökkentésSzorzóForrás: szorzóForrások.join(', ') || undefined,
-    teljesVédekezésDef: támadódobásTaktika(session, data, 'nincs'),
   };
 }
 
-/** Az első aktív taktika, amely kizárja a rendes Támadó dobást (`támadódobás` mező), opcionálisan adott módra szűrve. */
-function támadódobásTaktika(
-  session: Session, data: GameData, mód?: TaktikaEntry['támadódobás'],
-): TaktikaEntry | undefined {
-  for (const t of session.aktív_taktikák) {
-    const def = taktikaDef(data, t.név);
-    if (def?.támadódobás && (!mód || def.támadódobás === mód)) return def;
-  }
-  return undefined;
-}
-
-/**
- * A rendes Támadó dobást kizáró aktív taktika NEVE, ha van ilyen (különben null) - `taktikak.yaml` `támadódobás`
- * (Fárasztás: VÉ csökkentés; Teljes Védekezés: nem támad). A Támadó dobás popup erre figyel, ha a taktikát a popupon
- * BELÜL kapcsolják be (akkor is érvényesülnie kell, nem csak a popup újranyitásakor) - l. HarcScreen.onTéClick.
- * A visszaadott névvel a popup a taktika `megjegyzés`-ét mutatja.
- */
-export function támadódobástTiltóTaktika(session: Session, data: GameData): string | null {
-  return támadódobásTaktika(session, data)?.név ?? null;
+/** Az aktív taktika, amely a rendes Támadó dobás helyett mást dob (`támadódobás` mező: Fárasztás → VÉ csökkentés). */
+export function támadódobásTaktika(session: Session, data: GameData): TaktikaEntry | undefined {
+  return session.aktív_taktikák.map(t => taktikaDef(data, t.név)).find(def => def?.támadódobás);
 }

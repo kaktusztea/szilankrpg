@@ -5,8 +5,8 @@ import re
 
 from .common import SOURCES_DIR, forras_fajlok, hibak_kilep, load_yaml
 
-# A tiltás-feltételek fegyverenként kiértékelt forrásai (web: engine/effekt.ts → tiltásokFegyverre).
-TILTAS_FORRASOK = {'fegyver.fegyverhossz', 'fegyver.harcmodor', 'fegyver.forgatás'}
+# A tiltás-feltételek fegyverenként kiértékelt forrásai (web: engine/fegyver-effekt.ts → tiltásokFegyverre).
+TILTAS_FORRASOK = {'fegyver.fegyverhossz', 'fegyver.harcmodor', 'fegyver.forgatás', 'fegyver.név', 'fegyver.foglyul_ejtett'}
 
 
 def tiltas_ids_of(helyzetek):
@@ -71,6 +71,10 @@ def validate_effekt_hivatkozasok(helyzetek, extrak, statuszok=()):
             if x not in helyzet_ids: errors.append(f"harci_helyzetek ({h.get('név')}) nullázza_helyzetek: ismeretlen harci helyzet '{x}'")
         for p in (h.get('fegyver_override') or {}).get('feltétel') or []:
             ref(p.get('forrás'), f"harci_helyzetek ({h.get('név')}) fegyver_override")
+        for x in h.get('hatások') or []:
+            # a helyzet-hatás feltétele csak fegyver-tiltás lehet (más kulcsot a gyűjtő nem kap)
+            if x.get('feltétel') and not x['feltétel'].startswith('tiltás:'): errors.append(f"harci_helyzetek ({h.get('név')}) hatások.feltétel: 'tiltás:<id>' kell: '{x['feltétel']}'")
+            ref(x.get('feltétel'), f"harci_helyzetek ({h.get('név')}) hatások.feltétel")
     for e in extrak:
         for x in e.get('hatás') or []:
             ref(x.get('cél'), f"extrak [{e.get('id')}] hatás.cél")
@@ -100,8 +104,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         if km not in ('whitelist', 'blacklist'): errors.append(f"{ctx}: 'kombó_mód' invalid: '{km}'")
         if not isinstance(t.get('kombó_lista'), list): errors.append(f"{ctx}: 'kombó_lista' nem lista")
         if t.get('fokozatos') and not t.get('fokok'): errors.append(f"{ctx}: fokozatos de nincs 'fokok'")
-        if t.get('támadódobás', 'vé_csökkentés') not in ('vé_csökkentés', 'nincs'):
-            errors.append(f"{ctx}: 'támadódobás' invalid: '{t.get('támadódobás')}' (érvényes: vé_csökkentés | nincs)")
+        if t.get('támadódobás', 'vé_csökkentés') != 'vé_csökkentés':
+            errors.append(f"{ctx}: 'támadódobás' invalid: '{t.get('támadódobás')}' (érvényes: vé_csökkentés)")
         if t.get('lejárat', 'első_csere') != 'első_csere':
             errors.append(f"{ctx}: 'lejárat' invalid: '{t.get('lejárat')}' (érvényes: első_csere)")
         if t.get('érvényesség', 'első_támadás_seb_nélkül') != 'első_támadás_seb_nélkül':
@@ -115,7 +119,7 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
         # Nem-fokozatos taktika opcionális strukturált hatások egy dobáscélra/numerikus célra.
         # Több elem egy célra: §42.3 precedencia (override = bázis-csere, utána flat/szorzó).
         # elszenvedett_vé_csökkentés_alap: a taktikát alkalmazó ELSZENVEDETT VÉ csökkentése (Teljes Védekezés: 1 + k20P).
-        valid_hatas_cel = {'té_dobás', 'sebzésdobás', 'cé_dobás', 'vé_csökkentés', 'elszenvedett_vé_csökkentés_alap', 'manőver'}
+        valid_hatas_cel = {'té_dobás', 'sebzésdobás', 'cé_dobás', 'vé_csökkentés', 'elszenvedett_vé_csökkentés_alap', 'manőver', 'varázslás'}
         if not t.get('fokozatos'):
             for j, h in enumerate(t.get('hatások') or []):
                 hctx = f"{ctx} hatások[{j}]"
@@ -194,6 +198,8 @@ def validate_aktiv_ful(taktikak, helyzetek, _szituaciok, manoverek, effekt_modok
                 if (set(k) - {'erősség', 'típus', 'feltételek', 'leírás'} or not isinstance(fs, list) or len(fs) < 2
                         or any(f.get('típus') not in ('képzettség', 'fortély', 'fegyver_kategória', 'fegyver_sebzéstípus') or 'erősség' in f for f in fs)):
                     errors.append(f"{ctx}: vagy követelmény {{erősség, feltételek: [>=2 gépi (képzettség / fortély / fegyver_*), erősség nélkül], leírás?}} kell: {k}")
+            if k.get('típus') == 'fegyver_tiltás' and (not k.get('érték') or not isinstance(k['érték'], list) or set(k['érték']) - tiltas_ids):
+                errors.append(f"{ctx}: fegyver_tiltás követelmény {{erősség, érték: [létező harci helyzet tiltás-id...]}} kell: {k}")
             if k.get('típus') == 'harci_helyzet':
                 ids = k.get('érték')
                 if (set(k) - {'erősség', 'típus', 'kire', 'érték', 'nincs', 'leírás'} or k.get('kire') not in ('alkalmazó', 'cél')

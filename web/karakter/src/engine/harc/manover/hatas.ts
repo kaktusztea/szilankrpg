@@ -1,5 +1,7 @@
 import type { GameData } from '../../data-loader';
 import type { ManoverEntry, ManoverGépiHatás } from '../../data-types';
+import type { Karakter, Session } from '../../types';
+import { helyzetFelvéve, helyzetKizárja } from '../../taktika/helyzet-helpers';
 import { parseFázisok } from './fazis';
 
 /**
@@ -26,18 +28,21 @@ export function sikertelenManőverVéCsökkentés(manőver: Pick<ManoverEntry, '
 
 /**
  * The harci helyzet changes of a successful manőver's `gépi_hatás` on one side (`kire`: the applier `alkalmazó` or the
- * target `cél`): the new `aktív_helyzetek` + the changes as "+ név" / "- név". Same for the popup button and the sim.
+ * target `cél`): the new session + the changes as "+ név" / "- név". Same for the popup button and the sim.
+ * A new helyzet goes on like from the picker (`helyzetFelvéve`: what it excludes goes off); one that an active helyzet
+ * excludes one-sidedly does not go on (Földrevitel on a Leszorítva target).
  */
 export function gépiHelyzetVáltozás(
-  hatások: ManoverGépiHatás[], kire: 'alkalmazó' | 'cél', helyzetek: string[],
-): { helyzetek: string[]; változás: string[] } {
-  let új = helyzetek;
-  const változás: string[] = [];
+  hatások: ManoverGépiHatás[], kire: 'alkalmazó' | 'cél', session: Session, data: GameData, fegyverek: Karakter['fegyverek'],
+): { session: Session; változás: string[] } {
+  let új = session;
   for (const h of hatások) {
-    if (h.kire !== kire || (h.típus !== 'helyzet_be' && h.típus !== 'helyzet_ki')) continue;
     const név = String(h.érték);
-    if (h.típus === 'helyzet_be' && !új.includes(név)) { új = [...új, név]; változás.push(`+ ${név}`); }
-    if (h.típus === 'helyzet_ki' && új.includes(név)) { új = új.filter(n => n !== név); változás.push(`- ${név}`); }
+    if (h.kire !== kire) continue;
+    if (h.típus === 'helyzet_be' && !új.aktív_helyzetek.includes(név) && !helyzetKizárja(új, név, data)) új = helyzetFelvéve(új, név, data, fegyverek);
+    if (h.típus === 'helyzet_ki' && új.aktív_helyzetek.includes(név)) új = { ...új, aktív_helyzetek: új.aktív_helyzetek.filter(n => n !== név) };
   }
-  return { helyzetek: új, változás };
+  const előtte = session.aktív_helyzetek;
+  const utána = új.aktív_helyzetek;
+  return { session: új, változás: [...utána.filter(n => !előtte.includes(n)).map(n => `+ ${n}`), ...előtte.filter(n => !utána.includes(n)).map(n => `- ${n}`)] };
 }

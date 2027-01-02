@@ -141,3 +141,4 @@ session:
   ké_dobások: []              # number[] - KÉ dobás history (max 3, newest first)
   té_dobások: []              # { té?, sp?, vé_csökkentés? }[] - Támadó dobás history (max 3, newest first)
   pajzs_bénítás: ""           # opcionális - a pajzsba akadt fegyver extrája (Pajzsbénító), kihúzásig
+  foglyul_ejtett_fegyver: ""  # opcionális - a Fegyver lánccsapdában harci helyzet foglyul ejtett fegyvere (alap név); hiányzik = a kézben lévők

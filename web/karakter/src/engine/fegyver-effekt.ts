@@ -7,23 +7,26 @@ import { buildAktívFeltételek } from './feltetelek';
 import { extraFeltételTeljesül } from './extrak-info-calc';
 import { fegyverHarcmodorElem, helyzetDef, lookupFegyver } from './lookup';
 import { buildPajzsFegyverNév } from './utils';
+import { isPusztaKéz } from './harc/fegyver-helpers';
 
 /**
  * Effects that hold per weapon in hand (engine_spec §42.4): bans, base value swaps, item share multipliers.
  *
  * Egy harci helyzet nevesített `tiltások[]`-a fegyverenként értékelődik ki (forrás: fegyver.fegyverhossz /
- * fegyver.harcmodor / fegyver.forgatás; üres feltétel = minden fegyverre él). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver
+ * fegyver.harcmodor / fegyver.forgatás / fegyver.név / fegyver.foglyul_ejtett; üres feltétel = minden fegyverre él). Feltételben `tiltás:<id>`-ként hivatkozható; a fegyver
  * egy extrája `{cél: "tiltás:<id>", mód: letilt}` hatással feloldja (pl. belharcos_fegyver → belharc_fegyver).
  */
 
 interface AktívTiltás { id: string; leírás: string; helyzet: string }
 
+/** The weapon (or shield) in the dominant hand; undefined = bare hand. */
+const jobbKézDef = (k: Karakter, session: Session, data: GameData): FegyverAlap | undefined =>
+  lookupFegyver(data.fegyverek, (session.aktív_fegyver === PAJZS_ID ? buildPajzsFegyverNév(k) : jobbFegyver(k, session)?.alap) ?? '');
+
 /** A kézben lévő fegyverek: jobb kéz (vagy pajzs) + bal kéz kétkezes / hárító fogásnál. Üres = puszta kéz. */
 function aktívFegyverDefek(k: Karakter, session: Session, data: GameData): FegyverAlap[] {
   const ki: FegyverAlap[] = [];
-  const jobb = session.aktív_fegyver === PAJZS_ID
-    ? lookupFegyver(data.fegyverek, buildPajzsFegyverNév(k) ?? '')
-    : lookupFegyver(data.fegyverek, jobbFegyver(k, session)?.alap ?? '');
+  const jobb = jobbKézDef(k, session, data);
   if (jobb) ki.push(jobb);
   if (session.fegyverfogás === 'kétkezes' || session.fegyverfogás === 'fegyver_hárító') {
     const bal = lookupFegyver(data.fegyverek, balFegyver(k, session)?.alap ?? '');
@@ -83,8 +86,11 @@ export function tiltásokFegyverre(fDef: FegyverAlap, session: Session, data: Ga
     .map(n => helyzetDef(data, n))
     .filter(h => h?.tiltások?.length);
   if (!helyzetek.length) return [];
-  const ctx = new Map([['fegyver.fegyverhossz', fDef.fegyverhossz]]);
+  // shortcut: the captured weapon is known by name, so two of the same kind are both banned; store the instance id if that matters
+  const foglyul = !isPusztaKéz(fDef.név) && (session.foglyul_ejtett_fegyver ?? fDef.név) === fDef.név;
+  const ctx = new Map([['fegyver.fegyverhossz', fDef.fegyverhossz], ['fegyver.foglyul_ejtett', Number(foglyul)]]);
   const sctx = new Map([
+    ['fegyver.név', fDef.név],
     ['fegyver.harcmodor', fegyverHarcmodorElem(data, fDef.kategória)],
     // `egykezes_módok`: only kétkezes weapons have it, and with a lost hand the row holds those modes
     ['fegyver.forgatás', fDef.egykezes_módok ? 'kétkezes' : fDef.módok[0]?.Forgatás ?? ''],
@@ -107,6 +113,12 @@ export function aktívTiltások(k: Karakter, session: Session, data: GameData, a
     for (const t of tiltásokFegyverre(fDef, session, data, aktívFeltételek)) ki.set(t.id, t);
   }
   return [...ki.values()];
+}
+
+/** The bans on the weapon in the dominant hand alone (manőver requirement `fegyver_tiltás`). */
+export function jobbKézTiltások(k: Karakter, session: Session, data: GameData): AktívTiltás[] {
+  const def = jobbKézDef(k, session, data);
+  return def ? tiltásokFegyverre(def, session, data, buildAktívFeltételek(session, data)) : [];
 }
 
 const FEGYVER_KOMPONENS = 'felszerelés:fegyver';

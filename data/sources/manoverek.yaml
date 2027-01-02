@@ -335,6 +335,8 @@ manőverek:
   gépi_hatás:
     - { típus: "helyzet_ki", kire: "alkalmazó", érték: "Fegyver lánccsapdában" }
     - { típus: "helyzet_ki", kire: "alkalmazó", érték: "Helyhez kötve" }
+  követelmények:
+    - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["fegyver_lánccsapdában"] }
 - név: "Lefegyverzés"
   típus: "általános"
   nehézség: 10
@@ -724,6 +726,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -784,6 +787,7 @@ manőverek:
     - { típus: "helyzet_ki", kire: "cél", érték: "Leszorítva - harcol" }
     - { típus: "helyzet_ki", kire: "cél", érték: "Leszorítva - tehetetlen" }
     - { típus: "helyzet_ki", kire: "alkalmazó", érték: "Helyhez kötve" }
+    - { típus: "helyzet_ki", kire: "cél", érték: "Hátulról támadás" }
   fázis_info:
     aktív:
       E: "Ha belharcban sebzel, bármilyen dobás nélkül automatikusan kibontakozol (leszorítva nem)."
@@ -791,6 +795,7 @@ manőverek:
       E: "Ha ellenfeled belharcban sebez, bármilyen dobás nélkül automatikusan kibontakozik (leszorítva nem)."
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Rávetődés"
       mód: "single"
@@ -822,6 +827,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "alkalmazó", érték: "Helyhez kötve" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -849,6 +855,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Leszorítva - tehetetlen" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
     - { erősség: "erős", típus: "harci_helyzet", kire: "cél", érték: ["leszorítva_1_harcol"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
@@ -876,6 +883,7 @@ manőverek:
     - { típus: "helyzet_ki", kire: "cél", érték: "Helyhez kötve" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["leszorítva_1_harcol", "leszorítva_2_tehetetlen"] }
   helyzetfüggő_módosítók:
     - kategória: "Saját helyzeted"
@@ -903,6 +911,7 @@ manőverek:
     - { típus: "seb", kire: "cél", érték: 7, seb_típus: "Z" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -925,6 +934,7 @@ manőverek:
     - { típus: "seb", kire: "cél", érték: 9, seb_típus: "Z" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -947,6 +957,7 @@ manőverek:
     - { típus: "seb", kire: "cél", érték: 5, seb_típus: "Z" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Belharc körülmények (KM)"
       mód: "single"
@@ -967,6 +978,7 @@ manőverek:
   id: "leforgatás_irányítás"
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
   helyzetfüggő_módosítók:
     - kategória: "Ellenfél helyzete"
       mód: "single"
@@ -996,6 +1008,7 @@ manőverek:
     - { típus: "halál", kire: "cél" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["belharci_helyzet"] }
+    - { erősség: "erős", típus: "fegyver_tiltás", érték: ["belharc_harcmodor", "belharc_fegyver"] }
     - { erősség: "erős", típus: "harci_helyzet", kire: "cél", érték: ["leszorítva_1_harcol", "leszorítva_2_tehetetlen"] }
     - { erősség: "erős", típus: "egyéb", leírás: "Elfszabású anatómia" }
   helyzetfüggő_módosítók:
@@ -1052,6 +1065,7 @@ manőverek:
     - { típus: "helyzet_be", kire: "cél", érték: "Földön fekve" }
   követelmények:
     - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["lovas_harc", "léglovas_harc"], nincs: true, leírás: "Gyalogos ellenfél végzi (nem a lovas)" }
+    - { erősség: "erős", típus: "harci_helyzet", kire: "cél", érték: ["lovas_harc", "léglovas_harc"], leírás: "Ellenfél: lovas (hátason ül)" }
     - { erősség: "erős", típus: "egyéb", leírás: "Közvetlen harcérintkezés" }
   helyzetfüggő_módosítók:
     - kategória: "Hátas mozgása"
@@ -1079,6 +1093,7 @@ manőverek:
       - "Célszámba a köztetek legmagasabb Manőver Alap számít."
   id: "lovas_áttörés"
   követelmények:
+    - { erősség: "erős", típus: "harci_helyzet", kire: "alkalmazó", érték: ["lovas_harc", "léglovas_harc"], leírás: "Lovas (hátason ülő) hajtja végre" }
     - { erősség: "erős", típus: "egyéb", leírás: "Galopp vagy gyorsabb tempó" }
   helyzetfüggő_módosítók:
     - kategória: "Ellenfelek száma"

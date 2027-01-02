@@ -171,6 +171,12 @@ class AktivFulGates(unittest.TestCase):
             m[0]['követelmények'] = [{'erősség': 'erős', 'típus': 'harci_helyzet', 'kire': 'alkalmazó', **k}]
             bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
 
+    def test_manover_fegyver_tiltas_kovetelmeny_bukik(self):
+        for érték in (['nincs_ilyen'], [], 'belharc_fegyver'):
+            m = copy.deepcopy(self.A.manoverek)
+            m[0]['követelmények'] = [{'erősség': 'erős', 'típus': 'fegyver_tiltás', 'érték': érték}]
+            bukik(self, validate_aktiv_ful, self.A.taktikak, self.A.helyzetek, [], m, self.A.effekt_modok)
+
     def test_gepi_hatas_sebzes_sfe_bukik(self):
         for gh in ({'típus': 'seb', 'kire': 'cél', 'érték': 1, 'seb_típus': 'S', 'sfé': False},
                    {'típus': 'sebzés', 'kire': 'cél', 'sfé': 'nem'}, {'típus': 'sebzés', 'kire': 'cél', 'érték': -1}):
@@ -267,6 +273,12 @@ class AktivFulGates(unittest.TestCase):
         adat = {'taktikak': copy.deepcopy(self.A.taktikak), 'helyzetek': copy.deepcopy(self.A.helyzetek)}
         ront(next(x for x in adat[lista] if x['id'] == elem_id))
         bukik(self, validate_aktiv_ful, adat['taktikak'], adat['helyzetek'], [], self.A.manoverek, self.A.effekt_modok)
+
+    def test_helyzet_hatas_feltetel_bukik(self):
+        for rossz in ('tiltás:nincs_ilyen', 'taktika:roham'):
+            h = copy.deepcopy(self.A.helyzetek)
+            next(x for e in h for x in e['hatások'] if x.get('feltétel'))['feltétel'] = rossz
+            bukik(self, validate_effekt_hivatkozasok, h, [])
 
     def test_helyzet_pajzs_max_meret_bukik(self):
         self._aktiv_ful_bukik('helyzetek', 'belharci_helyzet', lambda h: h.update(pajzs_max_méret='óriás'))

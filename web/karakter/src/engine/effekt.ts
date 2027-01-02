@@ -194,12 +194,16 @@ export function hatóHelyzetek(session: Pick<Session, 'aktív_helyzetek'>, data:
   return defek.filter(d => !nullázott.has(d.id));
 }
 
-/** Az aktív harci helyzetek `hatások[]`-a közös alakban (saját oldali hatások: pl. Takarásban VÉ +5, Meglepetés vé_csökkentés +2). */
-export function gyűjtHelyzetEffektek(session: Session, data: GameData): Effekt[] {
+/**
+ * Az aktív harci helyzetek `hatások[]`-a közös alakban (saját oldali hatások: pl. Takarásban VÉ +5, Meglepetés vé_csökkentés +2).
+ * Feltételes hatás (`tiltás:<id>`: a kézben lévő fegyverre él-e) csak kiértékelővel: nélküle kimarad.
+ */
+export function gyűjtHelyzetEffektek(session: Session, data: GameData, feltételTeljesül: (feltétel: unknown) => boolean = f => !f): Effekt[] {
   const ki: Effekt[] = [];
   for (const def of hatóHelyzetek(session, data)) {
     const név = def.név;
     for (const h of def.hatások ?? []) {
+      if (h.feltétel && !feltételTeljesül(h.feltétel)) continue;
       ki.push({ cél: h.cél, ...(h.alcél ? { alcél: h.alcél } : {}), mód: h.mód, érték: h.érték,
         ...(h.megjegyzés ? { megjegyzés: h.megjegyzés } : {}), ...(h.kivéve ? { kivéve: h.kivéve } : {}), forrás: { típus: 'helyzet', név } });
     }

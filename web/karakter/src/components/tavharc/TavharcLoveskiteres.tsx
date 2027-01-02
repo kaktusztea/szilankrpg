@@ -4,6 +4,7 @@ import type { GameData } from '../../engine/data-loader';
 import { PopupOverlay } from '../PopupOverlay';
 import { lövéskitérésDobás } from '../../engine/harc/dobasok';
 import { probaSiker } from '../../engine/proba/proba-common';
+import { tiltók } from '../../engine/harc/combat-roll-info';
 import { calcAkrobatikaÉrték, lövéskitérésEsély as esély } from '../../engine/tavharc/loveskiteres-calc';
 
 interface Props {
@@ -28,7 +29,8 @@ function esélyFelirat(e: number): string {
 const sávCímke = (sávok: { max_táv: number }[], i: number) => `${i === 0 ? 0 : sávok[i - 1].max_táv}-${sávok[i].max_táv} m`;
 
 /** Roll button; `esély` null = no distance chosen yet. Nothing to roll when the dodge is impossible or sure. */
-function KitérésGomb({ esély: e, vanKategória, onClick }: { esély: number | null; vanKategória: boolean; onClick: () => void }) {
+function KitérésGomb({ esély: e, tiltó, vanKategória, onClick }: { esély: number | null; tiltó?: string; vanKategória: boolean; onClick: () => void }) {
+  if (tiltó) return <button type="button" className="th-lk-kiteres-btn lehetetlen" disabled>Nem tudsz kitérni: {tiltó}</button>;
   if (e === null) return <button type="button" className="th-lk-kiteres-btn" disabled>{vanKategória ? 'Válassz távot' : 'Kitérés'}</button>;
   if (e <= 0) return <button type="button" className="th-lk-kiteres-btn lehetetlen" disabled>Lehetetlen</button>;
   if (e >= 1) return <button type="button" className="th-lk-kiteres-btn biztos" disabled>Biztos kitérés</button>;
@@ -110,7 +112,7 @@ export function TavharcLoveskiteres({ karakter, data }: Props) {
         </div>
       )}
 
-      <KitérésGomb esély={célszám === null ? null : esély(akrobatika, célszám)} vanKategória={kat !== null} onClick={() => setK10(lövéskitérésDobás())} />
+      <KitérésGomb tiltó={tiltók('mozgás', karakter.session, karakter, data)[0]?.forrás} esély={célszám === null ? null : esély(akrobatika, célszám)} vanKategória={kat !== null} onClick={() => setK10(lövéskitérésDobás())} />
 
       {k10 !== null && célszám !== null && <EredményPopup akrobatika={akrobatika} k10={k10} célszám={célszám} onClose={() => setK10(null)} />}
     </div>

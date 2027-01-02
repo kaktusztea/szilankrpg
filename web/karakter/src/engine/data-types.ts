@@ -142,8 +142,8 @@ export interface TaktikaEntry {
   hatások?: StatuszHatas[];
   fokok?: { fok: number; TÉ?: number; VÉ?: number; KÉ?: number; SP?: number; hatások?: StatuszHatas[] }[];
   megjegyzés?: string;
-  /** A taktika kizárja a rendes Támadó dobást: `vé_csökkentés` = a TÉ chip a VÉ csökkentést nyitja (Fárasztás), `nincs` = nem támad (Teljes Védekezés). */
-  támadódobás?: 'vé_csökkentés' | 'nincs';
+  /** A taktika kizárja a rendes Támadó dobást: helyette a TÉ chip a VÉ csökkentést nyitja (Fárasztás). */
+  támadódobás?: 'vé_csökkentés';
   /** `első_csere`: a taktika az első oda-vissza csapás után lejár (Roham; headless sim). */
   lejárat?: 'első_csere';
   /** The user gives up the Kezdeményezés: acts after the rest (Kiváró; headless sim). */
@@ -191,6 +191,8 @@ export interface HarciHelyzetEntry {
   megjegyzés_dobásra?: Record<string, string>;
   /** Nevesített tiltások (§42.4): fegyverenként kiértékelve, `tiltás:<id>`-ként hivatkozható. */
   tiltások?: { id: string; leírás: string; feltétel: { forrás: string; operátor: string; érték: unknown }[] }[];
+  /** Switched on, the weapon in the dominant hand is captured (`session.foglyul_ejtett_fegyver`). */
+  fegyver_foglyul?: boolean;
   fegyver_override?: {
     feltétel: { forrás: string; operátor: string; érték: unknown }[];
     módosítók: { cél: string; alcél?: string; érték: number; mód: string }[];
@@ -201,9 +203,9 @@ export interface HarciHelyzetEntry {
 export interface HasználatKövetelmény extends Omit<ManoverKövetelmény, 'erősség'> { leírás: string; hiány: 'tiltás' | ExtraHatás[] }
 export interface ManoverKövetelmény {
   erősség: 'normál' | 'erős';
-  típus: 'képzettség' | 'fortély' | 'tulajdonság' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'harci_helyzet' | 'státusz' | 'kéz' | 'vagy' | 'egyéb';
+  típus: 'képzettség' | 'fortély' | 'tulajdonság' | 'fegyver_kategória' | 'fegyver_sebzéstípus' | 'fegyver_tiltás' | 'harci_helyzet' | 'státusz' | 'kéz' | 'vagy' | 'egyéb';
   név?: string;               // gépi (képzettség / fortély; tulajdonság: csak fegyver-használatnál, Min Erő)
-  /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik) */
+  /** gépi: képzettség szint/fortély fok (szám); fegyver kategória-kulcs/sebzéstípus-betű (string); harci_helyzet: id-k (bármelyik); fegyver_tiltás: tiltás-id-k (egyik sem) */
   érték?: number | string | string[];
   /** harci_helyzet: kinek a helyzete (alkalmazó / célpont); `nincs` (státusznál is): egyik sem lehet aktív. */
   kire?: 'alkalmazó' | 'cél';

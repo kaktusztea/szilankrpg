@@ -65,18 +65,32 @@ export function státuszFogásSzinkron(s: Session, data: GameData): Session {
 
 /**
  * Session after switching on a helyzet: the helyzetek it excludes (`kizár_helyzetek`) are dropped, `tiltja_taktikákat`
- * clears the taktikák, a `tiltott_fegyverfogások` hit falls back to egyfegyveres (no kétkezes / pajzs / bal kéz).
+ * clears the taktikák, a `tiltott_fegyverfogások` hit falls back to egyfegyveres (no kétkezes / pajzs / bal kéz),
+ * `fegyver_foglyul` notes the weapon in the dominant hand as captured.
  */
-export function helyzetFelvéve(s: Session, név: string, data: GameData): Session {
+export function helyzetFelvéve(s: Session, név: string, data: GameData, fegyverek: Karakter['fegyverek']): Session {
   const def = helyzetDef(data, név);
   const kizártNevek = (def?.kizár_helyzetek ?? []).map(id => helyzetDefId(data, id)?.név);
   const fogásTiltott = !!def?.tiltott_fegyverfogások?.includes(s.fegyverfogás);
   return {
     ...s,
     ...(fogásTiltott ? EGYFEGYVERES : {}),
-    aktív_helyzetek: [...s.aktív_helyzetek, név].filter(h => !kizártNevek.includes(h)),
+    ...(def?.fegyver_foglyul ? { foglyul_ejtett_fegyver: jobbFegyver({ fegyverek }, s)?.alap ?? '' } : {}),
+    aktív_helyzetek: [...new Set([...s.aktív_helyzetek, név])].filter(h => !kizártNevek.includes(h)),
     aktív_taktikák: def?.tiltja_taktikákat ? [] : s.aktív_taktikák,
   };
+}
+
+/**
+ * An active helyzet excludes this one, but not the other way round: a manőver cannot put it on. Not counted: a helyzet
+ * that goes off with the manőver itself (`lekerül`, Orvtámadás).
+ */
+export function helyzetKizárja(s: Session, név: string, data: GameData): boolean {
+  const új = helyzetDef(data, név);
+  return !!új && s.aktív_helyzetek.some(n => {
+    const aktív = helyzetDef(data, n);
+    return !!aktív?.kizár_helyzetek?.includes(új.id) && !új.kizár_helyzetek?.includes(aktív.id) && !aktív.lekerül?.includes('manőver');
+  });
 }
 
 /** Min fegyverhossz figyelmeztetés */

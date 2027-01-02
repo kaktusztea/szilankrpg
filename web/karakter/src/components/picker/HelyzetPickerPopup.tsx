@@ -22,10 +22,10 @@ export const FV_NÉV: Record<Fegyverviszony, string> = { fegyverhátrány: 'Fegy
  * Combat situation toggle window: active ones carry a check mark (tap = off), the excluded ones (kizár_helyzetek / hidden) are dimmed.
  * session.aktív_helyzetek is the only state, so the Aktív tab and the Támadó dobás popup switch the same thing.
  */
-export function HelyzetPickerPopup({ data, session, setSession, pushUndo, onClose, terület }: Props) {
+export function HelyzetPickerPopup({ data, karakter, session, setSession, pushUndo, onClose, terület }: Props) {
   function addHelyzet(név: string) {
     pushUndo(`Helyzet: ${név}`, [{ field: 'session', prev: session }]);
-    setSession(s => helyzetFelvéve(s, név, data));
+    setSession(s => helyzetFelvéve(s, név, data, karakter.fegyverek));
   }
 
   function removeHelyzet(név: string) {

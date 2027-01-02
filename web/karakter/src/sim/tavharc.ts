@@ -1,4 +1,3 @@
-import { helyzetLetilt } from '../engine/effekt';
 import { aktívTávfegyver } from '../engine/fegyver-id';
 import type { GameData } from '../engine/data-loader';
 import type { Karakter, Session } from '../engine/types';
@@ -8,7 +7,7 @@ import { tartomány } from '../engine/utils';
 import { clampEHSzint, EH_SZINT_MAX, type Kocka } from '../engine/dice';
 import { céDobás as céKocka, lövéskitérésDobás, sebzésDobás } from '../engine/harc/dobasok';
 import { harcFejlécÉrtékek } from './harc-cache';
-import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK20ból, távjellegMátrixKulcs } from '../engine/harc/combat-roll-info';
+import { collectCéDobásInfo, collectDobásInfo, netElőnySzint, sebzésElőnyK20ból, távjellegMátrixKulcs, tiltók } from '../engine/harc/combat-roll-info';
 import { aktuálisSFÉ, sebTípus } from '../engine/harc/talalat';
 import { karakterPáncélosztály, páncélSpDelta, találatSFÉ } from '../engine/harc/tamadas-allapot';
 import { calcAkrobatikaÉrték } from '../engine/tavharc/loveskiteres-calc';
@@ -19,6 +18,7 @@ import { lookupTávfegyver } from '../engine/lookup';
 import { fortélyFok } from '../engine/azonosito';
 import { cserél, pajzsotHasznál, párEllenőrzés, sebAlkalmaz, sessionCsere, sorbólKövetkező } from './harc';
 import { pajzsBénítás } from '../engine/harc/pancel-calc';
+import { helyzetFelvéve } from '../engine/taktika/helyzet-helpers';
 
 /**
  * Távharc (md/07x): Célzó dobás CÉ + k20 vs cél VÉ (szorzók összege × cella, md/072), találat → Sebzésdobás (k20, Előny a
@@ -99,9 +99,10 @@ interface LövésHelyzet {
   bénítóExtra: string | undefined;
 }
 
-/** A helyzet with `letilt cé_dobás` (Leszorítva - tehetetlen): no ranged attack (the melee pair: harc/csapas.ts `nemTámad`). */
+/** `letilt cé_dobás` (Leszorítva, Teljes Védekezés): no ranged attack (the melee pair: harc/csapas.ts `nemTámad`). */
 function lőhetEllenőrzés(ki: string, k: Karakter, data: GameData) {
-  if (helyzetLetilt(k.session, data, 'cé_dobás')) throw new SimHiba(`${ki}: a harci helyzete tiltja a távharci támadást (passz)`);
+  const [tiltó] = tiltók('cé_dobás', k.session, k, data);
+  if (tiltó) throw new SimHiba(`${ki}: ${tiltó.forrás}: ${tiltó.szöveg} - nem lő (passz)`);
 }
 
 /** The shooter may shoot now: in its ranged turn, not reloading. Returns the queue without this attack. */
@@ -161,6 +162,8 @@ function szorzóÁllapot(sz: TavharcSzorzok, választás: LövésLépés['szorz�
 /** Lövéskitérés (md/073), before the Célzó dobás: Akrobatika + Gyorsaság + k10 vs the category's target number at the distance. */
 function lövéskitérés(kategória: string, cél: Karakter, távolság: number, data: GameData, kocka: Kocka) {
   if (!Object.keys(data.konstansok.lövéskitérés).includes(kategória)) throw new SimHiba(`kitérés: ${Object.keys(data.konstansok.lövéskitérés).join(' / ')}`);
+  const [tiltó] = tiltók('mozgás', cél.session, cél, data);
+  if (tiltó) throw new SimHiba(`kitérés: a célpont nem tud helyet változtatni (${tiltó.forrás})`);
   const { sávok } = data.konstansok.lövéskitérés[kategória];
   // Beyond the last band the farthest band's target number applies.
   const { célszám } = sávok.find(s => távolság <= s.max_táv) ?? sávok[sávok.length - 1];
@@ -174,8 +177,8 @@ function lövéskitérés(kategória: string, cél: Karakter, távolság: number
 function pajzsbaAkad(v: Világ, cél: string, extra: string, data: GameData) {
   const bénítás = pajzsBénítás(data, extra)!;
   const világ = cserél(v, cél, h => {
-    const s = h.karakter.session;
-    return sessionCsere(h, { ...s, pajzs_bénítás: extra, aktív_helyzetek: [...new Set([...s.aktív_helyzetek, bénítás.helyzet])] });
+    const { session, fegyverek } = h.karakter;
+    return sessionCsere(h, { ...helyzetFelvéve(session, bénítás.helyzet, data, fegyverek), pajzs_bénítás: extra });
   });
   return { világ, eredmény: { kimenet: 'pajzsba', pajzsBénítás: { extra, ...bénítás } } };
 }
