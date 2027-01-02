@@ -78,21 +78,26 @@ Harcoló felek között, vagy akár veled harcolni vágyó ellenfél mellett els
 Lecsapod vagy megnyomorítod ellenfeled kezét, vagy lábát.
 
 - Nehézség:
-  - `8`: kéz csonkolása
+  - `9`: kéz csonkolása
   - `10`: láb csonkolása
 - Fázisok: `Végrehajtás, Ellenpróba`
   - **Végrehajtás**: ❗ nincs `TÉ:+5`, sima támadást dobsz
 - 🟨 Normál követelmény: [Harcmodor](kepzettsegek.primer/harci/harcmodor.md) - `6.szint`
-- 🟥 Erős követelmény:
-  - Vágó aktor használata
-  - Kéz csonkolása: min (áldozat `max ÉP / 3`) ↑ sebzés szükséges
-  - Láb csonkolása: min (áldozat `max ÉP / 2`) ↑ sebzés szükséges
+- 🟥 Erős követelmény: vágó aktor használata
 - alapból csak elfszabásúak ellen használható, ha anatómiájuk nem titok, VAGY nem ismeretlen az alkalmazó számára (van rá [Különleges faj boncolása](fortelyok.szabad/kulonleges_faj_boncolasa.md) fortélya).
 - Helyzetfüggő módosítók:
   - Fegyver:
     - `+2`: [Manőver Csonkolás alkalmas](068_01_03_fegyver_extrak.md#manőver-csonkolás-alkalmas) fegyver-extra (kéz és láb csonkolásra is)
 
-**Hatás**: levágtad ellenfeled választott végtagját: [Kéz (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-k%C3%A9z-1-haszn%C3%A1lhatatlan) / [Láb (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-l%C3%A1b-1-haszn%C3%A1lhatatlan) Státusz (végleges).
+**Hatás**: ha a bevitt `ÉP` sebzés eléri a küszöböt, levágtad ellenfeled választott végtagját: [Kéz (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-k%C3%A9z-1-haszn%C3%A1lhatatlan) / [Láb (1) Használhatatlan](082_statuszok.md#%EF%B8%8F-l%C3%A1b-1-haszn%C3%A1lhatatlan) Státusz (végleges). Ha nem éri el, csak a rendes sebzést okoztad.
+
+```
+Küszöb (áldozat ÉP táblázatából)
+  Kéz: 1 S Kategória ÉP
+  Láb: 2 S Kategória ÉP
+```
+
+🔆 Csak a seb mérete számít, az nem, hogy melyik [oszlopba](061_01_eletero_pont.md#életerő-pontok-elosztása) jelölöd.
 
 <br />
 
@@ -343,8 +348,9 @@ Célod ellenfeled ájulása. A [Precíz támadás - pontra](#precíz-támadás--
 
 **Hatás**:
 
-- Sebzés >= Áldozat `Max ÉP / 4 ↓`, akkor Státusz: ✴️ [Eszmélet (3) Ájulás](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-3-%C3%A1jul%C3%A1s)
-- Ha kisebb, az áldozat eszméletén marad, de Státusz: ✴️ [Eszmélet (1) Bódultság](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g)
+- Sebzés legalább `1` [S Kategória](061_01_eletero_pont.md#életerő-pontok-elosztása) `ÉP`
+  - Igen → Státusz: ✴️ [Eszmélet (3) Ájulás](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-3-%C3%A1jul%C3%A1s)
+  - Nem → Státusz: ✴️ [Eszmélet (1) Bódultság](082_statuszok.md#%EF%B8%8F-eszm%C3%A9let-1-b%C3%B3dults%C3%A1g) + áldozat eszméletén marad
 - **Orvtámadás** harci helyzet megszűnik.
 - Sebzés: `FP` sebesülésként jelenik (minden `5.FP → 1 ÉP`).
 - **Fegyver markolat** sebzés:
