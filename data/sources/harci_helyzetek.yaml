@@ -349,7 +349,7 @@ harci_helyzetek:
   tiltja_taktikákat: false
   kizár_helyzetek: ["lovas_harc", "harci_szekér", "magasabbról", "belharci_helyzet", "földön_fekve", "helyhez_kötve", "takarásban", "elvesztett_egyensúly"]
 - név: "Leszorítva - harcol"
-  infó: "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel harcolhat. Kibontakozás és Belharcból kibontakozás manőver tiltott."
+  infó: "Hátrány-2 TÉ dobásra, VÉ veszteség duplázódik, KÉ: automatikus kudarc, mozgás lecövekelt. Csak Puszta kézzel harcolhat. Kibontakozás, Belharcból kibontakozás, Átsiklás, Mögékerülés és Áttörés manőver tiltott."
   megjegyzések:
   - text: "Belharcban leszorítottak: nem tudsz elmozdulni, és csak Puszta kézzel harcolhatsz (Pusztakezes harc)."
   - text: "Körönként dobni nem kell. A leszorító fél a Feszítés, Leszorítás 2. manőverrel teljesen lefoghat (Leszorítva - tehetetlen harci helyzet)."
@@ -374,6 +374,15 @@ harci_helyzetek:
   - mód: "letilt"
     cél: "manőver:belharcból_kibontakozás"
     megjegyzés: "Belharcból kibontakozás manőver tiltott"
+  - mód: "letilt"
+    cél: "manőver:átsiklás"
+    megjegyzés: "Átsiklás manőver tiltott"
+  - mód: "letilt"
+    cél: "manőver:mögékerülés"
+    megjegyzés: "Mögékerülés manőver tiltott"
+  - mód: "letilt"
+    cél: "manőver:áttörés"
+    megjegyzés: "Áttörés manőver tiltott"
   id: "leszorítva_1_harcol"
   csoport: "negatív"
   rejtett: false

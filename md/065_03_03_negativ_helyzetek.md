@@ -233,7 +233,7 @@ A leszorító közben teljes lefogást is alkalmazhat: [Feszítés, Leszorítás
 - Megszűnteti:
   - [Leszorításból kijövetel](066_06_belharcos_manoverek.md#leszorításból-kijövetel) manőver
   - Ha a leszorító fél elenged, kilép a harcból, vagy harcképtelenné válik
-- [Kibontakozás](066_05_altalanos_manoverek.md#kibontakozás) és [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcból-kibontakozás) manőver tiltott ❌
+- [Kibontakozás](066_05_altalanos_manoverek.md#kibontakozás), [Belharcból kibontakozás](066_06_belharcos_manoverek.md#belharcból-kibontakozás), [Átsiklás](066_05_altalanos_manoverek.md#átsiklás), [Mögékerülés](066_05_altalanos_manoverek.md#mögékerülés) és [Áttörés](066_05_altalanos_manoverek.md#áttörés) manőver tiltott ❌
 - [Belharci helyzet](065_03_02_semleges_helyzetek.md#belharci-helyzet) a megszűnés után is megmarad.
 
 ❌ Kizárja: Leszorítva - tehetetlen, Földön fekve, Helyhez kötve

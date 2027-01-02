@@ -871,7 +871,7 @@ nem dobásra készített tárgyakkal, Lövés reflexből, Nyílpuska újratölt�
 | Elvesztett egyensúly | negatív | Hátrány-1 té_dobás; többszörös támadás elvesztése; mozgás feleződik. Akrobatika + Ügyesség >= `12` megvéd tőle, dobás nélkül |
 | Földön fekve | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2** |
 | Helyhez kötve | negatív | Hátrány-1 té_dobás; **VÉ veszteség ×2**; ❌ mozgás (lecövekelt) |
-| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ Kibontakozás, Belharcból kibontakozás; ❌ mozgás (lecövekelt); csak Puszta kéz |
+| Leszorítva - harcol | negatív | Hátrány-2 té_dobás; **VÉ veszteség ×2**; ❌ ké_dobás (automatikus kudarc); ❌ Kibontakozás, Belharcból kibontakozás, Átsiklás, Mögékerülés, Áttörés; ❌ mozgás (lecövekelt); csak Puszta kéz |
 | Leszorítva - tehetetlen | negatív | ❌ té_dobás, cé_dobás; **támadások: max 1** (csak a Leszorításból kijövetelre); ❌ ké_dobás; ❌ manőver (aktív, kivéve Leszorításból kijövetel); **VÉ veszteség ×2**; ❌ mozgás; ❌ varázslás, pszí |
 | Gyengébb kéz | negatív | Hátrány-1 té_dobás (`Kétkezesség` fortély kioltja) |
 | Vakharc - félhomályban | negatív | Hátrány-1 té_dobás (`Vakharc fejlesztése` 1.foktól kioltja); nullázza a részleges láthatatlanságot |

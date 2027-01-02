@@ -1701,7 +1701,7 @@ Célzó dobás helyett `TiltvaInfoPopup`; passzív Manővernél `könnyítettFá
 
 Manőver nem végezhető (`letilt manőver`, md/081): bármely aktív forrás (harci helyzet, taktika, státusz, fortély) `hatások` sora tilthatja az aktív
 manővert; harci helyzetnél és taktikánál `kivéve: [manőver-id]` = ezek mégis végezhetők (build-gate: létező id, csak `letilt manőver` mellett).
-Egy adott manőver tiltása harci helyzetnél: `letilt` + cél `manőver:<id>` (build-gate: létező id). Pl. Leszorítva - harcol: a két kibontakozás.
+Egy adott manőver tiltása harci helyzetnél: `letilt` + cél `manőver:<id>` (build-gate: létező id). Pl. Leszorítva - harcol: Átsiklás, Mögékerülés, Áttörés + a két kibontakozás.
 Egyetlen kiértékelő: `manőverTiltásOka()` (`combat-roll-info.ts`) = a `letilt manőver` hatások, majd a manőver Erős `harci_helyzet` követelménye
 (`helyzetKövetelményHiány`); a visszaadott szöveg a tiltás oka. Webapp: a `ManoverPicker` szürke sora (aktív mód); sim: a `manőver` lépés SimHiba.
 Passzív részvétel (Ellenpróba) változatlan. Új tiltás = új adatsor, kód nem kell. A `99`-es Helyzetfüggő sorok külön maradnak (a dobás
